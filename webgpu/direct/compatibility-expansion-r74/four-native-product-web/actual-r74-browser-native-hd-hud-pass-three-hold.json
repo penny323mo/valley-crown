@@ -1,0 +1,271 @@
+{
+  "schema": "vc-r74-actual-native-product-browser-proof/1",
+  "stage_sha256": "189af4163f67e82ce9ff25cf082efed9480525376157bf954484091e12ddd65c",
+  "pack_sha256": "9f3acf515f29f47120d92aad797c30cbbe8813f717d44c38228b6f44e048f390",
+  "actual_browser_run": true,
+  "phone_performance_verified": false,
+  "native_pass": true,
+  "native_hd_pass": true,
+  "native_hud_pass": true,
+  "native_identity": [
+    1,
+    "-9223371874501654964"
+  ],
+  "native_opening_tick": 1,
+  "lease_pass": false,
+  "renewal_pass": false,
+  "trusted_input_pass": false,
+  "restoration_pass": false,
+  "pass": false,
+  "screenshots": [
+    {
+      "path": "actual-r67-native-title.png",
+      "sha256": "da8a8ce6b9152f489365ee4ca05fb4ea170c6f90c71d3afc42a7e3a926dca5ad",
+      "bytes": 714306,
+      "actual_browser_pixels": true,
+      "qualified": true,
+      "before_state": "native-ready",
+      "after_state": "native-ready"
+    },
+    {
+      "path": "actual-native-product-before.png",
+      "sha256": "b7053094e4c8500497f1ab496fe13387dbfa26f0f45b2f963b7db38155d4df56",
+      "bytes": 639697,
+      "actual_browser_pixels": true,
+      "qualified": true,
+      "before_state": "native-ready",
+      "after_state": "native-ready",
+      "native_hd_binding_verified": true,
+      "native_hud_geometry_verified": true
+    }
+  ],
+  "failure": "ValueError('actual renderer HOLD: Error: R69 actual native frozen-scene ACK HOLD {\"reason\":\"startup_transition_not_eligible\",\"status\":{\"actual_match_paused\":false,\"actual_native_process_disabled\":false,\"actual_watchdog_always_mode\":true,\"actual_watchdog_outside_frozen_subtree\":true,\"actual_watchdog_pulses\":180,\"digest\":\"\",\"frozen_model_instance\":\"\",\"frozen_sequence\":0,\"frozen_session\":0,\"frozen_tick\":-1,\"native_3d_enabled\":true,\"native_canvas_retained\":true,\"native_changed_process\":false,\"native_simulation_ticks_frozen\":false,\"nonce\":\"\",\"reason\":\"initial\",\"remaining_ms\":0,\"schema\":\"vc-r69-frozen-visible-scene/1\",\"state\":\"native\"}}')",
+  "exact_pack_transfer": true,
+  "elapsed_seconds": 148.47,
+  "page_errors": [],
+  "actual_native_hd": {
+    "actual_own_warden_structural_slots": [
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+        "role": "Stone",
+        "slot": 0
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+        "role": "Castle_Stone",
+        "slot": 8
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+        "role": "Castle_Stone",
+        "slot": 12
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+        "role": "Castle_Stone",
+        "slot": 15
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+        "role": "Castle_Stone",
+        "slot": 18
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+        "role": "Castle_Stone",
+        "slot": 21
+      }
+    ],
+    "actual_raster_verified": false,
+    "ground_error": "",
+    "ground_source_pixels": [
+      2048,
+      2048
+    ],
+    "ground_source_sha256": [
+      "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+    ],
+    "keep_error": "",
+    "native_ground_actual_bound": true,
+    "phone_verified": false,
+    "schema": "vc-r70-native-four-hd-bindings/1"
+  },
+  "actual_native_hud": {
+    "actual_controls": {
+      "commands": {
+        "name": "CommandDeck",
+        "rect": [
+          820,
+          444,
+          126,
+          82
+        ],
+        "visible": true
+      },
+      "expand": {
+        "enabled": true,
+        "name": "ExpandTacticalMap",
+        "rect": [
+          171,
+          472,
+          54,
+          54
+        ],
+        "visible": true
+      },
+      "feedback": {
+        "name": "FieldFeedbackTray",
+        "rect": [
+          232,
+          471,
+          227,
+          55
+        ],
+        "visible": true
+      },
+      "header": {
+        "name": "TeamHeader",
+        "rect": [
+          14,
+          14,
+          354,
+          47
+        ],
+        "visible": true
+      },
+      "home": {
+        "enabled": true,
+        "name": "TeamHome",
+        "rect": [
+          752,
+          16,
+          72,
+          54
+        ],
+        "visible": true
+      },
+      "ledger": {
+        "name": "RealmResourceLedger",
+        "rect": [
+          19,
+          15,
+          344,
+          45
+        ],
+        "visible": true
+      },
+      "menu": {
+        "enabled": true,
+        "name": "RealmMatchMenu",
+        "rect": [
+          828,
+          16,
+          54,
+          54
+        ],
+        "visible": true
+      },
+      "minimap": {
+        "name": "TacticalMap",
+        "rect": [
+          14,
+          361,
+          150,
+          165
+        ],
+        "visible": true
+      },
+      "navigation": {
+        "name": "RealmNavigationDock",
+        "rect": [
+          749,
+          14,
+          136,
+          58
+        ],
+        "visible": true
+      },
+      "pause": {
+        "enabled": true,
+        "name": "PauseMatch",
+        "rect": [
+          892,
+          14,
+          54,
+          54
+        ],
+        "visible": true
+      },
+      "status": {
+        "name": "R70ActualMatchStatusDock",
+        "rect": [
+          375,
+          14,
+          85,
+          53
+        ],
+        "visible": true
+      }
+    },
+    "actual_css_scale": 1,
+    "actual_css_scale_measured": true,
+    "actual_geometry_hold": false,
+    "actual_layout": "bottom_corner_side",
+    "actual_layout_scale": 1,
+    "actual_layout_scale_source": "actual_web_canvas_css",
+    "actual_mounted": true,
+    "actual_native_command_identity_retained": true,
+    "actual_safe_rect": [
+      14,
+      14,
+      932,
+      512
+    ],
+    "actual_touch_min_logical": 54,
+    "actual_touch_reference_hold": false,
+    "actual_web_css_viewport": [
+      960,
+      540
+    ],
+    "schema": "vc-r72-native-hud-geometry/1"
+  },
+  "raw_receipt_sha256": "ea9a08a7bebb65c2c0aab5ddd2be49ffec69be805c9ffab0736584c93f16e9e0",
+  "raw_receipt_bytes": 97387,
+  "actual_request_count": 337,
+  "actual_response_count": 337,
+  "actual_response_statuses": [
+    200
+  ],
+  "interpretation": "Actual brand-new native product Web route, genuine R67 native title and native battle screenshots qualified, actual existing native 2K binding and browser-measured HUD geometry passed. Optional R69-style Three lease held before freeze: startup_transition_not_eligible; reported actual root watchdog pulses180 ALWAYS/outside true, native still enabled and unpaused. Specific failing predicate not isolated; no claim of real GPU handoff, trusted unit input, current renewal or same-model fallback. No same-run retry or public deployment."
+}

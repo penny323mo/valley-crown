@@ -1,0 +1,30 @@
+--- a/frontier_r51_spacing_view.gd
++++ b/frontier_r51_spacing_view.gd
+@@ -10,6 +10,8 @@
+ const R53Forecourt=preload("res://frontier_r53_spacing_gate_forecourt.gd")
+ const R53RegionalTerrain=preload("res://frontier_v15_civic_crossroads_product_terrain.gd")
+ const R67Title=preload("res://frontier_r67_native_immersive_title.gd")
++const R70NativeHD=preload("res://frontier_r70_native_four_hd.gd")
++var r70_native_hd=R70NativeHD.new()
+ var product_landscape
+ var r53_landscape_attempted:=false
+ var title_new:Button
+@@ -180,10 +182,18 @@
+ 		super.draw_ground(town_court);return
+ 	terrain_art=R53RegionalTerrain.new()
+ 	world.add_child(terrain_art.build(sim.map,CELL,sight_texture,true,true,true,true,true,false,true,true))
++	r70_native_hd.bind_ground(self)
++
++func refresh(delta:float):
++	super.refresh(delta)
++	if not r70_native_hd.keep_attempted and SpacingScope.active_view(self):r70_native_hd.bind_own_keep(self)
++
++func r70_native_hd_receipt()->Dictionary:return r70_native_hd.receipt(self)
+ 
+ func _r53_release_landscape():
+ 	if is_instance_valid(product_landscape):product_landscape.restore()
+ 	product_landscape=null;r53_landscape_attempted=false
++	r70_native_hd.reset()
+ 
+ func r53_refresh_actual_landscape()->bool:
+ 	if not SpacingScope.active_view(self) or terrain_art==null or not terrain_art.paid_court_enabled:return false

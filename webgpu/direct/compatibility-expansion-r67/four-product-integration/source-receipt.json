@@ -1,0 +1,100 @@
+{
+  "all_derived_view_authority_after_start_identical": true,
+  "base_actual_r66_squad_proof": {
+    "anchor": "(50, -16)",
+    "arrived": 12,
+    "distinct_goals": 12,
+    "errors": [],
+    "fixture_units": 12,
+    "native_tick": 45,
+    "ordered": 12,
+    "paid_production_tested": false,
+    "pass": true,
+    "physical_phone_tested": false,
+    "rank_depth_means": [
+      1.57648158073425,
+      0.0,
+      -1.57648158073425
+    ],
+    "scope": "R66 exact live 4P squad dispatch and native fixed-tick arrival; fixture military spawned for scale, no browser/paid production claim"
+  },
+  "base_actual_r66_squad_proof_log_sha256": "cbb0d5ce7c20b117d95744a11214c0f243b4909f6b143cccc5014f3a5cbf1971",
+  "base_imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "base_r66_source_receipt_sha256": "8e9b499247ea546efb7676a40854bc202a07d1672ed9081f0eb504ea48de60ca",
+  "base_source": [
+    1887,
+    "3d3ab79b43458ee809909d4097aa2a389ee00402baadfca1b9d00a9342be7900"
+  ],
+  "base_source_imports_all_unchanged": true,
+  "browser": false,
+  "candidate_imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "candidate_source": [
+    1889,
+    "34906cd9a7b836f21d781e6fde64bd86200a659346aebaa6fd4be87c89a8c4eb"
+  ],
+  "deploy": false,
+  "exact_source_differences": {
+    "frontier_compact_fortified_match.gd": {
+      "after": "840df4cf9bbc8869066a327c3aa454d1f26babdffa10951e6860c4e27153804b",
+      "before": "b58cfb22a877e5b1a7aae05f04f5d28e878aada26645ac7347d9ffef0a08fff4"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "edde9268d8bf680b12237dd08e00fc3a5f7f1eca490a4fe66ff79b5637d551ac",
+      "before": "8613635a6a60b1170d3cbe4a8ed8da930db29cd396600756fc1435ce14922604"
+    },
+    "frontier_r67_committed_infantry_motion.gd": {
+      "after": "9c3c007643d2cb92dff93e83631367a3063b71311047493e970f2df4fe96010b",
+      "before": null
+    },
+    "frontier_r67_native_immersive_title.gd": {
+      "after": "73e8a194b7da9541a6ecebe3420fb85fc5e7dc9111ce62dd2ca3c8fa8cd88e23",
+      "before": null
+    },
+    "frontier_team_match.gd": {
+      "after": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+      "before": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f"
+    },
+    "frontier_team_view.gd": {
+      "after": "e85ca39cdc6df323a5f4a3184d7b2bac2fa8c144a3963d49fa8a28b201220046",
+      "before": "97e978e52e30360456791d9bb1d77091008b278276b25146ad71e6c2cc9c19de"
+    }
+  },
+  "export": false,
+  "godot_check_only": {
+    "actual_process_exit": 0,
+    "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+    "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+    "script": "res://frontier_r51_spacing_view.gd",
+    "source_and_imports_unchanged_after_check": true
+  },
+  "independent_no_hardlinks": true,
+  "motion_read_only_visual_observer_source_not_runtime_tested": true,
+  "native_runtime_tested": false,
+  "push": false,
+  "save_policy_codec_excluded_and_legacy_fences_unchanged": true,
+  "schema": "vc-r67-four-native-composed-product-source/1",
+  "source_inputs": {
+    "motion_receipt_sha256": "f5d3bb37445ac1661c635f2ccb91da7cd4e60e5bdf3e0d169b3a935b9d015dee",
+    "title_final_receipt_sha256": "e5d2acda79e902e72ab9b46ff3d2b4b2a4258c7c287eea9cbe5240f5b8eba9c5",
+    "title_receipt_sha256": "c2028e58bdb89bb8b057e5ddae86d11bb45595ea76d3262e308056b245cbbcce"
+  },
+  "title_start_callback_unchanged": true,
+  "unchanged_critical_pins": {
+    "export_presets.cfg": "c4d53a65b57f02d628efbf67194be2b4b835628cd74428bca4e17ce1362152c9",
+    "frontier_r51_spacing_ai.gd": "9e8e15dc0b29b371f2f4fd8a8374b0c76f59fc12e5177706c7aed927b423059b",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r51_spacing_slot_fence.gd": "c691c70c32615fd6fb8a9aa07e6879df1aa0681934edc768e4b872fe4d0de1c1",
+    "frontier_r61_native_presentation_bridge.gd": "0f1ff13a8f2423399fe09383b9ab42f4ed09145fc4909fcd851796cfd4dbf4fa",
+    "frontier_r66_command_art_hud.gd": "e0d31730837711884fb4962136428478ced781f88d54ce89c66d33e72be407d2",
+    "frontier_r66_spacing_squad_formation.gd": "4758d752319a28cf1c14f711bdcbf42edc5bda0ea0b4d2b401eec7b6602829b8",
+    "frontier_r66_tactical_regroup.gd": "ff3be3ec35e76ccbca178839535fe6537101b781ea851b43f1b7b4abd425fde7",
+    "project.godot": "ce91a45a402f4efd007c9c52d4344e4f10530063df312beb478acf23c5c8cb87"
+  }
+}

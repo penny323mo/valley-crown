@@ -1,0 +1,26 @@
+{
+  "schema": "vc-r83-native-worker-hooks/1",
+  "base_reference": {
+    "sha256": "2d389aa5778398d9e652fe200accf6053edf05a905b239a9d39abc10ea1341c6",
+    "bytes": 19544
+  },
+  "instructions": "Compose onto latest merged exact native 4P after R82 architecture/environment, preserve all hooks; no source overwritten.",
+  "hooks": [
+    {
+      "anchor": "var r82_native_architecture=R82NativeArchitecture.new()",
+      "after": "\nconst R83WorkerDetail=preload(\"res://frontier_r83_native_worker_detail.gd\")\nvar r83_worker_detail=R83WorkerDetail.new()"
+    },
+    {
+      "anchor": "\t\tresult[\"native_architecture_hd\"]=r82_native_architecture.receipt(self)",
+      "after": "\n\t\tresult[\"native_worker_detail\"]=r83_worker_detail.receipt(self)"
+    },
+    {
+      "anchor": "\tr82_native_architecture.tick(self)",
+      "after": "\n\tr83_worker_detail.tick(self)"
+    },
+    {
+      "anchor": "\tr82_native_architecture.reset()",
+      "before": "\tr83_worker_detail.reset()\n"
+    }
+  ]
+}

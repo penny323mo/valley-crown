@@ -1,0 +1,87 @@
+{
+  "actual": {
+    "actual_ordered": [
+      1
+    ],
+    "actual_selected": [
+      1
+    ],
+    "arrival_tick": 20,
+    "arrived": true,
+    "browser": false,
+    "failures": [],
+    "ground": [
+      47,
+      -129
+    ],
+    "move_reply_source": {
+      "actual_ordered": [
+        1
+      ],
+      "actual_selected": [
+        1
+      ],
+      "cell": [
+        47.0,
+        -129.0
+      ],
+      "schema": "vc-r71-six-semantic-input/1",
+      "source_sequence": 10,
+      "source_tick": 0,
+      "type": "ground_move"
+    },
+    "pass": true,
+    "physical_touch": false,
+    "public": false,
+    "scope": "actual native 6P semantic actor and ground dispatcher fixture; not browser touch or game deployment",
+    "selected": 1,
+    "selected_reply_source": {
+      "actual_ordered": [],
+      "actual_selected": [
+        1
+      ],
+      "cell": null,
+      "schema": "vc-r71-six-semantic-input/1",
+      "source_sequence": 7,
+      "source_tick": 0,
+      "type": "select_actor"
+    }
+  },
+  "actual_native_run": true,
+  "actual_packed_runtime": false,
+  "ancestors_unchanged": true,
+  "browser": false,
+  "deployment": false,
+  "engine_sha": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "errors": [],
+  "exit": 0,
+  "export_receipt_sha256": "b60be560a9152660a05b678e762ad3b8174a841f3c2754d09b741c29b4b05abf",
+  "fixture_sha256": "b1c4e41f7c1ea7327784f2128f18c7e15f1a9aca7f2819bd00ace022e82446ff",
+  "imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "native_log_bytes": 762,
+  "native_log_sha256": "1ed44d4822652edad66dfce8e3ae1d368a79b9c793aa36b0c0c9370a38a79828",
+  "pack_and_outputs_unchanged": true,
+  "pack_sha256": "19bd461f2c720e77b9e8fce182fbee30ad96b0ed1acaf8a0d26a318e77c9c4ad",
+  "pass": true,
+  "physical_touch": false,
+  "prior_native_proof_sha256": "a84db562105bf4392c88a97a72754c187ca51d4dd966246847de326b3e8f4a52",
+  "proof_source": [
+    1864,
+    "9e47f9298c22179f87c0c0ec10805679ded2f71a451148c183c41862792ed1dd"
+  ],
+  "public": false,
+  "push": false,
+  "schema": "vc-r71-six-post-export-native-qualification/1",
+  "semanticInputProfile": "vc-r71-six-semantic-input/1",
+  "source": [
+    1863,
+    "59e0ff2b40a9fa6a471b3d968ee34e38ca5cde6e85b7bb5519c81cc4ec567e1d"
+  ],
+  "source_audit_sha256": "59da022bee501fb9ddd652efba7e5faab4927aaf0efdb5b0b066907d90726cc0",
+  "source_replay_bound_to_exact_actual_pack_and_export": true,
+  "source_unchanged": true,
+  "wall_seconds": 20.26
+}

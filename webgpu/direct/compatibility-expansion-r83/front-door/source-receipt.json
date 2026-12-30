@@ -1,0 +1,113 @@
+{
+  "source_only": true,
+  "modes": [
+    {
+      "id": "duel",
+      "perTeam": 1,
+      "name": "雙雄對決",
+      "holdReason": "R80 actual browser paid house/touch HOLD",
+      "stage_sha256": "b14780c645603efad09f0b7956edcff74a139238b78b7b2ff3359afcfff89206",
+      "entry_sha256": "22d4eadbe668ce3529bd388199e5ec8ad5389912667c8be2f94c98cb1afab08e",
+      "entry_bytes": 5947,
+      "pack_sha256": "3e3f8e64542c3a5d43277bfe6019a94c515b7c2c3a4f3eb1b8fb1f0efded5cd4",
+      "pack_bytes": 78014256,
+      "observed_receipt_sha256": "281c03738fe8a98fd0b1b7aac6a5c49d9e46b0126c02b87decb095d27875f7ec",
+      "admission": "held",
+      "route": null,
+      "admissionProof": null,
+      "preview": null
+    },
+    {
+      "id": "crossroads",
+      "perTeam": 2,
+      "name": "木材前線",
+      "holdReason": "R81 actual native opening/HD/HUD passed; renderer lease and input HOLD",
+      "stage_sha256": "124760216ca16c0d449f09715ff33061f83c47253e520e52a22935d7b6b5e5ac",
+      "entry_sha256": "d26e475fa89e137c32a87e3ac5edcb366f0b9e32ffb166c987bbb9333df11c56",
+      "entry_bytes": 6239,
+      "pack_sha256": "6a4b6921d4cc62fe5818a2b3c2825360a5764b8d96a420ce4c39f42d47a0f6f0",
+      "pack_bytes": 76875324,
+      "observed_receipt_sha256": "281158c32bd6c2e8474dc15b508a5873c609082024023624cd42e94ec67b1c8f",
+      "admission": "held",
+      "route": null,
+      "admissionProof": null,
+      "preview": null
+    },
+    {
+      "id": "parallel",
+      "perTeam": 3,
+      "name": "三線戰場",
+      "holdReason": "R82 exact stage not browser qualified; prior R78 environment/input HOLD",
+      "stage_sha256": "9f3b8b9b0d175eb7d8f46a0f5f68aced9a2acb95f0f14cb71160f0974c8147cb",
+      "entry_sha256": "1254dfbf3af79d61de191562c849d75be035750f52d8049a9f81e6dfc7fe43d3",
+      "entry_bytes": 6304,
+      "pack_sha256": "2afcbb620ca628bd7c73783c1cdd545fa11bf5463a2ac036588ac20260aa1cce",
+      "pack_bytes": 58401364,
+      "observed_receipt_sha256": "0a8583922027a915d949bf7ae3747fe9782dcd4d9bcd92bd4333c7ed36ce63a3",
+      "admission": "held",
+      "route": null,
+      "admissionProof": null,
+      "preview": null
+    }
+  ],
+  "art": {
+    "/workspace/scratch/539b1a9434de/vc-r81-four-combined-product-source/project/art/native-r76-title/valley-title-artwork.webp": {
+      "sha256": "5749d0bb507dba4dabae093115ba412deca5db65339a1c26618ed02c4d96a4f5",
+      "bytes": 196308
+    },
+    "/workspace/scratch/539b1a9434de/vc-r81-four-combined-product-source/project/art/native-r76-title/royal-emblem.png": {
+      "sha256": "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964",
+      "bytes": 59370
+    }
+  },
+  "actual_native_title_source": {
+    "sha256": "078267ec0dd8010863b4c6f8c4bbe68705e10e22549a3515321018f20d7d9f84",
+    "bytes": 19239
+  },
+  "actual_r81_title": {
+    "sha256": "87e3e726fa54238d703520eff1da478b50984e378f38b6cf09e53eb1d4658c0d",
+    "bytes": 734319
+  },
+  "actual_r80_duel_opening": {
+    "sha256": "86590dc0953597c5ec7d8911a8d9549d5b1bd581e2050214e6f8b33e0208cb79",
+    "bytes": 377510
+  },
+  "actual_r78_environment": {
+    "sha256": "c8cbd23d1860592a022a087f3ad1d9e9d3ea3afe7e695e0a8f91d39cddb577dc",
+    "bytes": 822603
+  },
+  "dist": {
+    "contract.mjs": {
+      "sha256": "7bf6f455d92ce785488d1d7c8f1ac4a058cbf85e4bcf3375fe0056c355d40a72",
+      "bytes": 4183
+    },
+    "front-door-manifest.json": {
+      "sha256": "94848d990295768b919e0926a7b997586b9180b35663a350bcf7d69d559402df",
+      "bytes": 2264
+    },
+    "index.html": {
+      "sha256": "ac88521115a0993fe20d3e5788508f19bfd4ad544a3ebf1646b22fda1ccde9f5",
+      "bytes": 1190
+    },
+    "launcher.mjs": {
+      "sha256": "112e0e0f47bb5d2862d17dbdffb0dddbd80e37094c5dd2c9c2eed86a76a543bb",
+      "bytes": 4111
+    },
+    "observed-133afeba99c21e64a68b647a3047696dae44dc78e35dbdcdb29578c2a5732574.png": {
+      "sha256": "133afeba99c21e64a68b647a3047696dae44dc78e35dbdcdb29578c2a5732574",
+      "bytes": 640111
+    },
+    "royal-emblem.png": {
+      "sha256": "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964",
+      "bytes": 59370
+    },
+    "style.css": {
+      "sha256": "6887c7dd3c452209de544ec440a01bc77105ac988dd9dd12e93ecbe6b8ec03c6",
+      "bytes": 3810
+    },
+    "title-art.webp": {
+      "sha256": "5749d0bb507dba4dabae093115ba412deca5db65339a1c26618ed02c4d96a4f5",
+      "bytes": 196308
+    }
+  }
+}

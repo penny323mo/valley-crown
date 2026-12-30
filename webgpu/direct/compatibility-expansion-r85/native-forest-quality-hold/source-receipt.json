@@ -1,0 +1,216 @@
+{
+  "actual_prior_r74_browser_screenshot_sha256": "b7053094e4c8500497f1ab496fe13387dbfa26f0f45b2f963b7db38155d4df56",
+  "actual_r83_browser_screenshot_sha256": "2df7b2c3ec2225fdcfcc5307f5e690c98da4ae5b9147e4c16f8b8ccfc726f2fe",
+  "actual_screenshot_dimensions": [
+    960,
+    540
+  ],
+  "actual_source_import_mipmaps_generate": true,
+  "base_environment_sha256": "1c7ff7bc4a2f971a7bc8cf2fcfd8ae4b50717ba3d6a3cd9852a867e6ea0e37c9",
+  "base_source_receipt_sha256": "3d441c515f2401ceea9e2e36ea489b3f28d8b0e8f71737e928391d5cd5793454",
+  "browser": false,
+  "cause_confirmed": "source alpha/coverage differ sharply; source compositional regression two very sparse Scots pine replacing prior 5\u20137 native photo trees; actual raster visibly worse. Source leaf doubleSided=true and alphaMode=MASK, no blend requested, mipmaps enabled, material passed unchanged to combined SurfaceTool. Exact GPU culling/depth behavior NOT independently verified.",
+  "deploy": false,
+  "export": false,
+  "native_forest_replacement_admitted": false,
+  "new_raster_required_before_authored_admission": true,
+  "old_native_grove_tree_count": [
+    5,
+    7
+  ],
+  "old_native_photo_alpha_threshold": 0.19,
+  "output_environment_sha256": "f1a8c8eefa8edecb386ca91d998ab509580c24180f02d3e0d2d6a3625d3aac5d",
+  "push": false,
+  "r83_authored_leaf_alpha_cutoff": 0.5,
+  "r83_new_grove_composition": [
+    "scots_pine",
+    "norway_spruce",
+    "scots_pine"
+  ],
+  "r83_uniform_max_height": 3.35,
+  "representative_actual_visual_judgment": "R83 thin, sparse brown/black/red-looking branch flecks and only one dense spruce per group vs prior compact broad green grove; screenshots are genuine existing renders, not same exact tick",
+  "retain_original_native_photo_grove": true,
+  "retain_r82_ground_normal_maps": true,
+  "runtime": false,
+  "schema": "vc-r85-native-forest-raster-quality-hold/1",
+  "source_alpha": {
+    "tevy-norway-spruce-lod2-standard_spruce_needles_color_512.png": {
+      "mips_box_analysis_not_actual_gpu": {
+        "128": {
+          "alpha_coverage_percent": {
+            "128": 34.9365,
+            "192": 28.4302,
+            "49": 40.4968,
+            "64": 39.5813
+          },
+          "mean_alpha": 85.0472
+        },
+        "16": {
+          "alpha_coverage_percent": {
+            "128": 31.25,
+            "192": 19.9219,
+            "49": 53.5156,
+            "64": 46.0938
+          },
+          "mean_alpha": 85.0195
+        },
+        "256": {
+          "alpha_coverage_percent": {
+            "128": 35.1288,
+            "192": 30.2292,
+            "49": 38.9526,
+            "64": 38.5101
+          },
+          "mean_alpha": 85.0644
+        },
+        "32": {
+          "alpha_coverage_percent": {
+            "128": 34.1797,
+            "192": 24.6094,
+            "49": 46.1914,
+            "64": 43.75
+          },
+          "mean_alpha": 85.0186
+        },
+        "512": {
+          "alpha_coverage_percent": {
+            "128": 33.2584,
+            "192": 31.823,
+            "49": 34.8568,
+            "64": 34.766
+          },
+          "mean_alpha": 84.9872
+        },
+        "64": {
+          "alpha_coverage_percent": {
+            "128": 35.0586,
+            "192": 26.3672,
+            "49": 43.2617,
+            "64": 41.7969
+          },
+          "mean_alpha": 85.0327
+        },
+        "8": {
+          "alpha_coverage_percent": {
+            "128": 26.5625,
+            "192": 12.5,
+            "49": 57.8125,
+            "64": 51.5625
+          },
+          "mean_alpha": 85.0
+        }
+      },
+      "sha256": "39e7e2b9c1d47abca1c2272b4a3194323f45b95952ac58f34a7fd5bb33a3824f"
+    },
+    "tevy-scots-pine-lod2-standard_pine_needles_color_512.png": {
+      "mips_box_analysis_not_actual_gpu": {
+        "128": {
+          "alpha_coverage_percent": {
+            "128": 10.7239,
+            "192": 7.3547,
+            "49": 13.8306,
+            "64": 13.3911
+          },
+          "mean_alpha": 26.1119
+        },
+        "16": {
+          "alpha_coverage_percent": {
+            "128": 7.0312,
+            "192": 0.7812,
+            "49": 19.9219,
+            "64": 16.4062
+          },
+          "mean_alpha": 26.1055
+        },
+        "256": {
+          "alpha_coverage_percent": {
+            "128": 11.1572,
+            "192": 8.8699,
+            "49": 12.8098,
+            "64": 12.674
+          },
+          "mean_alpha": 26.1184
+        },
+        "32": {
+          "alpha_coverage_percent": {
+            "128": 9.375,
+            "192": 4.7852,
+            "49": 17.2852,
+            "64": 14.7461
+          },
+          "mean_alpha": 26.1006
+        },
+        "512": {
+          "alpha_coverage_percent": {
+            "128": 10.2051,
+            "192": 9.8888,
+            "49": 10.564,
+            "64": 10.553
+          },
+          "mean_alpha": 26.0881
+        },
+        "64": {
+          "alpha_coverage_percent": {
+            "128": 10.0586,
+            "192": 6.5186,
+            "49": 15.3564,
+            "64": 14.4043
+          },
+          "mean_alpha": 26.1143
+        },
+        "8": {
+          "alpha_coverage_percent": {
+            "128": 3.125,
+            "192": 0.0,
+            "49": 20.3125,
+            "64": 14.0625
+          },
+          "mean_alpha": 26.0469
+        }
+      },
+      "sha256": "d2d88a78bd2ffdbb8a4932f4e4439710239779cfbee4d5317553b51ac0e69a71"
+    }
+  },
+  "source_gltf_materials": {
+    "tevy-norway-spruce-lod2-standard.glb": {
+      "materials": [
+        {
+          "alphaCutoff": 0.5,
+          "alphaMode": "MASK",
+          "doubleSided": true,
+          "name": "spruce_needles_lod2"
+        },
+        {
+          "alphaCutoff": null,
+          "alphaMode": null,
+          "doubleSided": null,
+          "name": "spruce_bark_lod2"
+        }
+      ],
+      "sha256": "a1ebc556823c7d52eecd11db06a80ea74e4b06a1a358706d86f7f1308ad7d2d2"
+    },
+    "tevy-scots-pine-lod2-standard.glb": {
+      "materials": [
+        {
+          "alphaCutoff": null,
+          "alphaMode": null,
+          "doubleSided": null,
+          "name": "pine_branch_lod2"
+        },
+        {
+          "alphaCutoff": 0.5,
+          "alphaMode": "MASK",
+          "doubleSided": true,
+          "name": "pine_needles_lod2"
+        },
+        {
+          "alphaCutoff": null,
+          "alphaMode": null,
+          "doubleSided": null,
+          "name": "pine_bark_lod2"
+        }
+      ],
+      "sha256": "6b77a6175c5d469226a679773d3ec016631f3dc646dc05a225c809a81c04a9ac"
+    }
+  }
+}

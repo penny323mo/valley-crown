@@ -1,0 +1,118 @@
+--- a/frontier_r62_duel_art_view.gd
++++ b/frontier_r62_duel_art_view.gd
+@@ -39,6 +39,7 @@
+ func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
+ 
+ func _show_lab_menu():
++	r84_clear_observation()
+ 	web72_paid_event.clear()
+ 	duel_product_materials.reset()
+ 	_r62_release_landscape()
+@@ -185,6 +186,66 @@
+ 	var r:Rect2=_web72_clip(b)
+ 	return {"exists":true,"name":String(b.name),"caption":b.text,"visible_in_tree":b.is_visible_in_tree(),"disabled":b.disabled,"clip":_web72_rect(r),"callback_count":b.pressed.get_connections().size()}
+ 
++# R84 read-only native touch timing and rendered worker pose observation.
++# No browser command bridge, no pointer injection, no wider actor hit
++# radius, no selection/order writes. Actual inherited input runs once.
++var r84_pose:Dictionary={}
++var r84_pose_signature:Array=[]
++var r84_touch_trace:Array[Dictionary]=[]
++var r84_pose_model_id:int=0
++func r84_clear_observation():
++	r84_pose.clear();r84_pose_signature.clear();r84_touch_trace.clear();r84_pose_model_id=0
++func r84_sample_actual_pose():
++	if not DuelScope.active_view(self):return
++	var signature:Array=[sim.get_instance_id(),camera.global_transform,camera.size,get_viewport().get_visible_rect(),get_viewport().get_stretch_transform()]
++	if r84_pose_signature!=signature:
++		r84_pose.clear();r84_pose_signature=signature
++	if r84_pose_model_id!=sim.get_instance_id():
++		r84_touch_trace.clear();r84_pose_model_id=sim.get_instance_id()
++	var present:Dictionary={}
++	var now:int=Time.get_ticks_msec()
++	for id:int in sim.players[seat].worker_ids:
++		var a:Dictionary=sim._actor(seat,id,true)
++		if a.is_empty() or not units.has(id) or not is_instance_valid(units[id]) or not units[id].visible or not visible_now(a.pos) or not sim._visible(seat,a.pos):continue
++		var world_at:Vector3=units[id].position+Vector3.UP*.52
++		if camera.is_position_behind(world_at):continue
++		var at:Vector2=camera.unproject_position(world_at)
++		var old:Dictionary=r84_pose.get(id,{})
++		var stable_since:int=now
++		# Compare to a fixed stationary anchor, not only the last frame;
++		# accumulating slow motion may not masquerade as stationary.
++		if not old.is_empty() and at.distance_to(old.anchor)<=.5:stable_since=old.since
++		present[id]={"anchor":old.anchor if stable_since!=now and not old.is_empty() else at,"since":stable_since,"at":at,"tick":sim.ticks,"frame":Engine.get_process_frames(),"sample_ms":now}
++	r84_pose=present
++func r84_own_worker(id:int)->bool:
++	if id<0 or not DuelScope.active_view(self):return false
++	var a:Dictionary=sim._actor(seat,id,true)
++	return not a.is_empty() and units.has(id) and is_instance_valid(units[id]) and units[id].visible and visible_now(a.pos) and sim._visible(seat,a.pos)
++func _unhandled_input(event:InputEvent):
++	if not event is InputEventScreenTouch or event.device==InputEvent.DEVICE_ID_EMULATION or not DuelScope.active_view(self):
++		super._unhandled_input(event);return
++	# The actual routed native event (not DOM pointer position). Scope is
++	# own current-visible data only. No hidden/foreign actor ID disclosed.
++	var screen:Vector2=event.position
++	var before:Array=picked_units().duplicate()
++	var eligible:bool=preview_first_worker_tap_active()
++	var clear:bool=preview_worker_tap_clear_ground(screen) if eligible else false
++	var closest:int=preview_worker_tap_direct_id(screen) if eligible and clear else -1
++	var candidate:int=closest if r84_own_worker(closest) else -1
++	var prior_intent:int=int(preview_worker_tap.get("worker",-1))
++	var before_tick:int=sim.ticks
++	var now:int=Time.get_ticks_msec()
++	var point_row:Dictionary={}
++	if candidate>=0:
++		var world_at:Vector3=units[candidate].position+Vector3.UP*.52
++		var at:Vector2=camera.unproject_position(world_at)
++		point_row={"actor":candidate,"point":[at.x,at.y],"offset_px":at.distance_to(screen)}
++	var intent_before:int=prior_intent if r84_own_worker(prior_intent) else -1
++	super._unhandled_input(event)
++	var after:Array=picked_units().duplicate() if DuelScope.active_view(self) else []
++	var captured:int=int(preview_worker_tap.get("worker",-1))
++	r84_touch_trace.append({"index":event.index,"down":event.pressed,"canceled":event.canceled,"screen":[screen.x,screen.y],"actual_model":sim.get_instance_id(),"native_tick_before":before_tick,"native_tick_after":sim.ticks,"native_ms":now,"readback_sequence":web72_publish_seq,"first_pick_eligible":eligible,"clear_ground":clear,"own_direct_candidate":point_row,"owned_intent_before":intent_before,"owned_intent_after":captured if r84_own_worker(captured) else -1,"picked_before":before,"picked_after":after,"pending_after":pending})
++	if r84_touch_trace.size()>16:r84_touch_trace.pop_front()
+ func _publish_web_readback():
+ 	if not OS.has_feature("web"):return
+ 	var vp:Rect2=get_viewport().get_visible_rect()
+@@ -193,7 +254,7 @@
+ 	if title_active:_web72_button(title_new,"new_duel",rows)
+ 	var input_ready:bool=active and not match_paused and not orientation_suspended and debrief==null and not match_menu_open() and not expanded_map_open() and sim.winner<0
+ 	web72_publish_seq+=1
+-	var result:Dictionary={"schema":"vc-r83-duel-native-web-readback/1","private":true,"public":false,"native_canvas_only":true,"renderer_created":false,"native_draw_lease":false,"save_mode":"fresh_only_codec_unqualified","profile":DuelScope.PROFILE,"geometry":DuelScope.GEOMETRY_ID,"model":DuelScope.MODEL_ID,"viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":rows,"active":active,"model_bound":active,"sequence":web72_publish_seq,"input_allowed":input_ready}
++	var result:Dictionary={"schema":"vc-r84-duel-native-web-readback/1","private":true,"public":false,"native_canvas_only":true,"renderer_created":false,"native_draw_lease":false,"save_mode":"fresh_only_codec_unqualified","profile":DuelScope.PROFILE,"geometry":DuelScope.GEOMETRY_ID,"model":DuelScope.MODEL_ID,"viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":rows,"active":active,"model_bound":active,"sequence":web72_publish_seq,"input_allowed":input_ready}
+ 	if active:
+ 		var actors:Array=[]
+ 		var exclusions:Array=_web72_exclusions() if input_ready else []
+@@ -205,7 +266,11 @@
+ 			var at:Vector2=camera.unproject_position(world_at)
+ 			if not vp.has_point(at) or exclusions.any(func(r):return Rect2(r[0],r[1],r[2],r[3]).has_point(at)):continue
+ 			if preview_worker_tap_direct_id(at)!=id or not preview_worker_tap_clear_ground(at):continue
+-			actors.append({"id":id,"point":[at.x,at.y],"kind":"worker","cargo":a.cargo,"mode":a.mode})
++			var recent:Dictionary=r84_pose.get(id,{})
++			var stable:int=0
++			if not recent.is_empty() and recent.tick==sim.ticks and recent.at.distance_to(at)<=.5:
++				stable=maxi(0,int(recent.sample_ms)-int(recent.since))
++			actors.append({"id":id,"point":[at.x,at.y],"kind":"worker","cargo":a.cargo,"mode":a.mode,"actual_render_pose_stable_ms":stable,"actual_model_tick":sim.ticks,"native_classifier_direct_id":id})
+ 		var actual_house:Button
+ 		if grand_controls!=null:
+ 			var i:int=grand_controls.actions.find("grand_house")
+@@ -229,8 +294,8 @@
+ 		var cx:Vector2=camera.unproject_position(center+Vector3.RIGHT*CELL)-cp
+ 		var cz:Vector2=camera.unproject_position(center+Vector3.BACK*CELL)-cp
+ 		var ground:Dictionary={"origin_cell":[center.x/CELL,center.z/CELL],"origin_point":[cp.x,cp.y],"x_axis":[cx.x,cx.y],"z_axis":[cz.x,cz.y]}
+-		result.merge({"tick":sim.ticks,"seats":sim.players.size(),"width":sim.map.width,"radius":sim.map.radius,"hex":sim.map.hex,"keep_nodes":keep_views.size(),"fog_size":sight_now.size(),"ground":ground,"current_b64":Marshalls.raw_to_base64(sight_now),"world_input_exclusions":exclusions,"own_current_worker_points":actors,"picked":picked_units(),"pending":pending,"bank":sim.bank(seat),"sites":sites,"paid_event":web72_paid_event,"material_bindings":duel_product_materials.receipt(self),"native_detailed_keep":duel_detailed_keep.receipt(self),"mount":last_start},true)
+-	JavaScriptBridge.eval("window.ValleyCrownR83NativeReadback="+JSON.stringify(result),true)
++		result.merge({"tick":sim.ticks,"seats":sim.players.size(),"width":sim.map.width,"radius":sim.map.radius,"hex":sim.map.hex,"keep_nodes":keep_views.size(),"fog_size":sight_now.size(),"ground":ground,"current_b64":Marshalls.raw_to_base64(sight_now),"world_input_exclusions":exclusions,"own_current_worker_points":actors,"picked":picked_units(),"pending":pending,"bank":sim.bank(seat),"sites":sites,"paid_event":web72_paid_event,"material_bindings":duel_product_materials.receipt(self),"native_detailed_keep":duel_detailed_keep.receipt(self),"actual_native_world_touch_trace":r84_touch_trace,"native_observed_ms":Time.get_ticks_msec(),"mount":last_start},true)
++	JavaScriptBridge.eval("window.ValleyCrownR84NativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
+ 
+ func set_match_paused(paused:bool,background:bool=false):
+ 	super.set_match_paused(paused,background)
+@@ -300,6 +365,7 @@
+ 		duel_detailed_keep.refresh(self)
+ 		r62_refresh_actual_landscape()
+ 		duel_product_materials.refresh(self)
++		r84_sample_actual_pose()
+ 
+ ## Actual touch/click still reaches the existing authoritative point handler.
+ ## Just refine the visible rejection reason for this exact 2P housing route.

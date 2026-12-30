@@ -1,0 +1,11 @@
+--- a/frontier_compact_fortified_match.gd
++++ b/frontier_compact_fortified_match.gd
+@@ -37,6 +37,8 @@
+ 	# Existing keep hit has neither unit counter nor armour reception.
+ 	# Same actual HP clamp, cooldown and ordinary keep elimination.
+ 	var hit:float=spec.get("structure_hit",spec.hit)
++	var r67_previous_hp:float=target.data.hp
+ 	target.data.hp=maxf(0.0,target.data.hp-hit*ORDINARY_KEEP_FACTOR)
+ 	a.cool=spec.get("cooldown",1.0)
++	if a.kind in ["spear","bow"] and target.data.hp<r67_previous_hp and infantry_visual_action_committed.has_connections():infantry_visual_action_committed.emit(int(a.id),ticks,"attack")
+ 	if target.data.hp<=0.0:_lose_keep(order.id)

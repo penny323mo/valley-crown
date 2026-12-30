@@ -1,0 +1,243 @@
+{
+  "actual": {
+    "actual_r53_forecourt_mounted": true,
+    "actual_raster": false,
+    "browser": false,
+    "castle_architecture": {
+      "actual_raster_verified": false,
+      "current_onscreen_castle_roles": [
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+          "node": "body_dressed",
+          "normal_pixels": 1024,
+          "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+          "old_diffuse_pixels": 256,
+          "role": "dressed_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 6702,
+          "uv_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "node": "body_wood",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "role": "wood_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 48,
+          "uv_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        {
+          "arm_pixels": 1024,
+          "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "node": "portcullis_wood",
+          "normal_pixels": 1024,
+          "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+          "old_diffuse_pixels": 128,
+          "role": "wood_l1",
+          "slot": 0,
+          "source_diffuse_cw90": false,
+          "triangles": 180,
+          "uv_scale": [
+            1.0,
+            1.0
+          ]
+        }
+      ],
+      "current_onscreen_errors": [],
+      "current_onscreen_paid_halls": [],
+      "loaded_exact_maps": [
+        "dressed_diff",
+        "dressed_normal",
+        "dressed_arm",
+        "timber_diff",
+        "timber_normal",
+        "timber_arm"
+      ],
+      "phone_verified": false,
+      "schema": "vc-r82-native-architecture-material/1",
+      "source_errors": {}
+    },
+    "environment": {
+      "actual_active_grove_count": 2,
+      "actual_current_groves": [
+        {
+          "id": 1,
+          "surface_count": 5,
+          "trees": 3,
+          "triangles": 6404
+        },
+        {
+          "id": 4,
+          "surface_count": 5,
+          "trees": 3,
+          "triangles": 6404
+        }
+      ],
+      "actual_normal_maps_bound": true,
+      "actual_raster_verified": false,
+      "forest_error": "",
+      "ground_error": "",
+      "max_current_installed_groves": 6,
+      "normal_source_pixels": [
+        1024,
+        1024
+      ],
+      "normal_source_sha256": [
+        "c8591f9b01112d33c9227d62ec2a9d0cfccdb08bc7e24c204031d9456c14e957",
+        "a1225243fbb67d244bf36ab8493c7a961dfbe9f7461f5c3bdd8abf0685d86b12"
+      ],
+      "phone_verified": false,
+      "schema": "vc-r82-native-environment/1"
+    },
+    "failures": [],
+    "hall": {
+      "actual_footprint_cells": 21,
+      "architecture_errors": [],
+      "construction_ticks": 204,
+      "paid_wood": 70,
+      "rows": [
+        {
+          "kind": "barracks",
+          "material_slots": [
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "node": "AuthenticStoneDrillHall",
+              "normal_pixels": 1024,
+              "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "old_diffuse_pixels": 512,
+              "role": "Door_Wood",
+              "slot": 2,
+              "source_diffuse_cw90": false,
+              "triangles": 202,
+              "uv_scale": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "arm_pixels": 1024,
+              "arm_sha256": "057f0be2136690ea9cc141829a56f144021f004337662bd877a636e1434d0568",
+              "diffuse_pixels": 2048,
+              "diffuse_sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+              "node": "AuthenticStoneDrillHall",
+              "normal_pixels": 1024,
+              "normal_sha256": "aa776f439d73918958eb7e33700fb8423232d56272edfe14508b97ceb3a23b5b",
+              "old_diffuse_pixels": 512,
+              "role": "Tile_Red",
+              "slot": 3,
+              "source_diffuse_cw90": false,
+              "triangles": 62,
+              "uv_scale": [
+                0.300000011920929,
+                0.300000011920929
+              ]
+            }
+          ],
+          "owner": 0,
+          "same_paid_source_mesh_and_transform": true,
+          "site": 0
+        }
+      ],
+      "site": 0,
+      "status": "actual_paid_completed"
+    },
+    "keep": {
+      "actual_mesh_roles": {
+        "dark_l1": 1260,
+        "dressed_l1": 6702,
+        "iron_l1": 84,
+        "lead_l1": 94,
+        "stone_l1": 7232,
+        "wood_l1": 228
+      },
+      "actual_native_local_bounds": [
+        -1.83013010025024,
+        0.0,
+        -1.22880256175995,
+        3.66026020050049,
+        3.14644479751587,
+        2.75643658638
+      ],
+      "actual_raster_verified": false,
+      "actual_visible_detail": true,
+      "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+      "binding_error": "",
+      "native_2k_structural_slots": [
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+          "normal_pixels": 1024,
+          "role": "stone_l1"
+        }
+      ],
+      "old_query_triangles": 8570,
+      "original_visible_query_body_retained": true,
+      "own_seat": 0,
+      "phone_verified": false,
+      "schema": "vc-r78-native-detailed-keep-bindings/1",
+      "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "source_triangles": 15600,
+      "uniform_fit_scale": 0.112970984769351
+    },
+    "keep_query_after": {
+      "layers": 0,
+      "old_mesh": -9223371830209804148,
+      "precinct": true,
+      "seat": 0,
+      "transform": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (61.2, 0.0, 0.0)]"
+    },
+    "keep_query_before": {
+      "layers": 1,
+      "old_mesh": -9223371830209804148,
+      "precinct": true,
+      "seat": 0,
+      "transform": "[X: (-0.0, 0.0, 1.0), Y: (0.0, 1.0, 0.0), Z: (-1.0, 0.0, -0.0), O: (61.2, 0.0, 0.0)]"
+    },
+    "pass": true,
+    "phone": false,
+    "public": false,
+    "schema": "vc-r82-native-combined-art-proof/1",
+    "scope": "actual native current material/mesh binding and ordinary paid barracks fixed ticks; no fixture treasury, no browser or GPU or screenshot"
+  },
+  "actual_native_run": true,
+  "actual_raster": false,
+  "browser": false,
+  "check_only_exit": 0,
+  "check_only_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "deploy": false,
+  "errors": [],
+  "exact_product_receipt_sha256": "4592662d6ceb5c4854770387912a211b542c6fb3a9af8200313baf8771b3bad8",
+  "exit": 0,
+  "export": false,
+  "pass": true,
+  "product_unchanged": true,
+  "push": false,
+  "raw_bytes": 5174,
+  "raw_sha256": "3ff7ab35fbd9f91154e57e9fdf8f66a7b31fa2736b8368e57e33563d2a3c8045",
+  "schema": "vc-r82-actual-native-combined-art-proof/1",
+  "source_before_sha256": "d31b025531b4010f1bee41436510ceda11b0921852b994b8cbecadfb0295946e",
+  "source_imports_unchanged": true,
+  "wall_seconds": 24.284
+}

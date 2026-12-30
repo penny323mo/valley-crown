@@ -1,0 +1,222 @@
+{
+  "scope": "detached exact source GLB geometry against source-derived R75 native role mask; no actual paid site, renderer, or GPU",
+  "map": 6,
+  "cell_m": 0.85,
+  "mask_cells": 31,
+  "axial_cells": [
+    [
+      1,
+      -3
+    ],
+    [
+      2,
+      -3
+    ],
+    [
+      -1,
+      -2
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      1,
+      -2
+    ],
+    [
+      2,
+      -2
+    ],
+    [
+      3,
+      -2
+    ],
+    [
+      -2,
+      -1
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      2,
+      -1
+    ],
+    [
+      3,
+      -1
+    ],
+    [
+      -2,
+      0
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      -3,
+      1
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      -3,
+      2
+    ],
+    [
+      -2,
+      2
+    ],
+    [
+      -1,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      -2,
+      3
+    ],
+    [
+      -1,
+      3
+    ]
+  ],
+  "source_native_dims": [
+    2.9,
+    2.9
+  ],
+  "team": [
+    {
+      "team": 0,
+      "sha256": "29b720dfce7542e8d8e388b81b796e715513b41ebfaa3c859f1c5f99debb197c",
+      "bounds": {
+        "min_x": -1.2924999755620945,
+        "max_x": 1.2924999755620945,
+        "min_z": -1.3024834918975827,
+        "max_z": 1.3024841169870456
+      },
+      "tested": [
+        {
+          "yaw_degrees": 0,
+          "triangles": 2428,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 60,
+          "triangles": 2428,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 120,
+          "triangles": 2428,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 180,
+          "triangles": 2428,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 240,
+          "triangles": 2428,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 300,
+          "triangles": 2428,
+          "failed": 0
+        }
+      ]
+    },
+    {
+      "team": 1,
+      "sha256": "cefac232d713d23f236b8f66be7e8e8e88414bc0e08aaa4a14c6ce18d61d3a97",
+      "bounds": {
+        "min_x": -1.2924999755620945,
+        "max_x": 1.2924999755620945,
+        "min_z": -1.3024834918975827,
+        "max_z": 1.3024841169870456
+      },
+      "tested": [
+        {
+          "yaw_degrees": 0,
+          "triangles": 2428,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 60,
+          "triangles": 2428,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 120,
+          "triangles": 2428,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 180,
+          "triangles": 2428,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 240,
+          "triangles": 2428,
+          "failed": 0
+        },
+        {
+          "yaw_degrees": 300,
+          "triangles": 2428,
+          "failed": 0
+        }
+      ]
+    }
+  ]
+}

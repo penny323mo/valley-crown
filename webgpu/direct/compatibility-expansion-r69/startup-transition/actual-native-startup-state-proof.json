@@ -1,0 +1,37 @@
+{
+  "scope": "Actual Godot 4.6.3 native startup freeze, real watchdog independent of frozen scene, actual native snapshot digest and same model state/resume/fallback; synthetic host attestation solely native state machine. NOT real GPU/browser pixels, no export/deployment.",
+  "pass": true,
+  "headless": true,
+  "actual_exit_clean": true,
+  "source": [
+    1890,
+    "68569e863d2dc021728dcccf55ecc8c04024ad94e28cb560cb45080da056ee5f"
+  ],
+  "imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "source_unchanged": true,
+  "native_log_sha256": "877f3176698776033bef5c9e1fc43ae5fd569615e4d937d107cee9459c7fb69a",
+  "native_log_bytes": 584,
+  "source_receipt_sha256": "04febb209b5fb4d53d8190454dbaa9c5a32a61a6f8d81608ca88cdce312c2bde",
+  "actual": {
+    "actual_browser_overlay": false,
+    "actual_expiry_reason": "startup_transition_expired",
+    "actual_gpu": false,
+    "actual_pixels": false,
+    "deployment": false,
+    "export": false,
+    "failures": [],
+    "frozen_digest": "5e6eff50c93ce1cec716944685660ee08b61a9fe36c6515629f56401be9b05c8",
+    "frozen_sequence": 2,
+    "frozen_tick": 1,
+    "headless": true,
+    "heartbeat_sequence": 3,
+    "last_tick": 7,
+    "pass": true,
+    "schema": "vc-r69-native-startup-state-proof/1",
+    "screenshot": false,
+    "synthetic_host_attestation_for_native_state_only": true
+  }
+}

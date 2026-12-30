@@ -1,0 +1,26 @@
+[
+  [
+    "var r78_detailed_keep=R78DetailedKeep.new()",
+    "var r78_detailed_keep=R78DetailedKeep.new()\nconst R82Environment=preload(\"res://frontier_r82_native_environment.gd\")\nvar r82_environment=R82Environment.new()"
+  ],
+  [
+    "r70_native_hd.bind_ground(self)",
+    "r70_native_hd.bind_ground(self)\n\tr82_environment.bind_ground(self)"
+  ],
+  [
+    "if not r78_detailed_keep.attempted and SpacingScope.active_view(self):r78_detailed_keep.bind(self)",
+    "if not r78_detailed_keep.attempted and SpacingScope.active_view(self):r78_detailed_keep.bind(self)\n\tr82_environment.refresh(self)"
+  ],
+  [
+    "result[\"native_detailed_keep\"]=r78_detailed_keep_receipt()",
+    "result[\"native_detailed_keep\"]=r78_detailed_keep_receipt()\n\t\tresult[\"native_environment\"]=r82_native_environment_receipt()"
+  ],
+  [
+    "func r78_detailed_keep_receipt()->Dictionary:return r78_detailed_keep.receipt(self)",
+    "func r78_detailed_keep_receipt()->Dictionary:return r78_detailed_keep.receipt(self)\nfunc r82_native_environment_receipt()->Dictionary:return r82_environment.receipt(self)"
+  ],
+  [
+    "r78_detailed_keep.reset()",
+    "r82_environment.reset()\n\tr78_detailed_keep.reset()"
+  ]
+]

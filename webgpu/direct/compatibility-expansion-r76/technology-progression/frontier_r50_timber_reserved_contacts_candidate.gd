@@ -1,0 +1,250 @@
+extends "res://frontier_r49_timber_native_traffic_candidate.gd"
+## Distinct dormant R50 source-only policy: proactive ordinary home stock
+## contact reservations and economical visible routes. Keep R49 hard walk
+## occupancy and bounded traffic/HOLD behavior intact.
+const THROUGHPUT_ID:="vc-r50-timber-reserved-contacts/1"
+const PLAN_EXTRA:=4
+const PLAN_MAX_DEPTH:=56
+const PLAN_TRACE_LIMIT:=256
+var throughput_requested:=false
+var throughput_plans:Array=[]
+var throughput_counts:Dictionary={}
+var throughput_hold_samples:Array=[]
+
+# R76 independent paid military production research. Existing AgeIII
+# market charter remains a distinct global policy; no shared/base save ABI.
+const R76_RESEARCH={
+	"infantry":{"facility":"barracks","kinds":["spear","bow","armour"],"costs":[[40,25,12],[65,45,30]],"ticks":[200,320],"factors":[1.0,.85,.72]},
+	"cavalry":{"facility":"stable","kinds":["horse"],"costs":[[45,20,15],[70,35,35]],"ticks":[220,340],"factors":[1.0,.80,.68]}
+}
+var r76_research_tiers:Dictionary={}
+var r76_research_jobs:Dictionary={}
+
+func _r76_reset_research():
+	r76_research_tiers.clear();r76_research_jobs.clear()
+
+func r76_research_scope()->bool:
+	return throughput_scope() and get_script().resource_path=="res://frontier_r50_timber_reserved_contacts_candidate.gd" and players.size()==4
+
+func r76_research_branch(site_id:int)->String:
+	if site_id<0 or site_id>=sites.size():return ""
+	for branch:String in R76_RESEARCH:
+		if sites[site_id].kind==R76_RESEARCH[branch].facility:return branch
+	return ""
+
+func r76_research_level(seat:int,branch:String)->int:
+	if not r76_research_scope() or not R76_RESEARCH.has(branch):return 0
+	return int(r76_research_tiers.get(seat,{}).get(branch,0))
+
+func r76_research_offer(seat:int,facility:int)->Dictionary:
+	if not r76_research_scope() or not _can_order(seat):return {}
+	var branch:=r76_research_branch(facility)
+	if branch.is_empty():return {}
+	var s:Dictionary=sites[facility]
+	if s.owner!=seat or not s.done or s.hp<=0.0 or not _live_hall_site(s) or not _visible(seat,s.pos):return {}
+	var level:=r76_research_level(seat,branch);var spec:Dictionary=R76_RESEARCH[branch]
+	var pending:Dictionary=r76_research_jobs.get(seat,{})
+	if level>=2:return {"branch":branch,"level":level,"facility":facility,"complete":true,"available":false,"pending":pending.duplicate(true)}
+	var next:=level+1;var fee:Array=spec.costs[level].duplicate()
+	var age_ok:bool=players[seat].age>=next+1
+	var affordable:bool=range(3).all(func(i):return players[seat].bank[i]>=fee[i])
+	return {"branch":branch,"level":level,"next":next,"facility":facility,"complete":false,"cost":fee,"ticks":spec.ticks[level],"factor":spec.factors[next],"required_age":next+1,"age_ok":age_ok,"affordable":affordable,"pending":pending.duplicate(true),"available":age_ok and affordable and pending.is_empty()}
+
+func r76_begin_research(seat:int,facility:int)->bool:
+	var row:=r76_research_offer(seat,facility)
+	if row.is_empty() or not row.get("available",false):return false
+	if not _pay(seat,row.cost):return false
+	# One paid independent project per player, associated with actual
+	# completed building. Existing production queues and rally stay intact.
+	r76_research_jobs[seat]={"branch":row.branch,"tier":row.next,"facility":facility,"ready_tick":ticks+int(row.ticks)}
+	return true
+
+func _r76_research_tick():
+	if not r76_research_scope():return
+	for seat:int in r76_research_jobs.keys():
+		var job:Dictionary=r76_research_jobs[seat]
+		var f:int=job.facility
+		# Lost building/eliminated owner: pending project canceled, no refund,
+		# no completion or reset of already learned branch tiers.
+		if not _live(seat) or f<0 or f>=sites.size() or sites[f].owner!=seat or not sites[f].done or not _live_hall_site(sites[f]) or sites[f].hp<=0.0 or r76_research_branch(f)!=job.branch:
+			r76_research_jobs.erase(seat);continue
+		if ticks<int(job.ready_tick):continue
+		var learned:Dictionary=r76_research_tiers.get(seat,{})
+		learned[job.branch]=job.tier;r76_research_tiers[seat]=learned
+		r76_research_jobs.erase(seat)
+
+func _guild_tick():
+	super._guild_tick()
+	_r76_research_tick()
+
+func training_seconds(seat:int,kind:String)->float:
+	var normal:float=super.training_seconds(seat,kind)
+	if not r76_research_scope() or not _live(seat) or normal<=0.0:return normal
+	for branch:String in R76_RESEARCH:
+		var spec:Dictionary=R76_RESEARCH[branch]
+		if kind not in spec.kinds:continue
+		var level:=r76_research_level(seat,branch)
+		if level==0:return normal
+		# Future queue entries only: no shortening of already paid queue
+		# rows. Existing global military charter can stack, bounded to 65%
+		# original training time so the combined economy stays reasonable.
+		var floor_time:float=ceilf(float(unit_spec(kind).time)*.65/DT-0.000001)*DT
+		return maxf(floor_time,snappedf(normal*float(spec.factors[level]),DT))
+	return normal
+
+func _reset_throughput():
+	throughput_plans.clear();throughput_counts.clear();throughput_hold_samples.clear()
+
+func setup(count:int,profile:String="classic",map_profile:String="compact",resource_profile:String="classic",landscape_profile:String="plain",requested_settlement:String="classic",map_pattern:int=0,requested_development:String="standard",requested_layout_identity:String=Layout.LEGACY_LAYOUT)->bool:
+	# The ordinary old API remains dormant, including R49 traffic policy.
+	throughput_requested=false;_reset_throughput();_r76_reset_research()
+	return super.setup(count,profile,map_profile,resource_profile,landscape_profile,requested_settlement,map_pattern,requested_development,requested_layout_identity)
+
+func setup_candidate()->bool:
+	throughput_requested=false;_reset_throughput();_r76_reset_research()
+	if not super.setup_candidate():return false
+	throughput_requested=true
+	# Native roster already allocated ALL seats and opening workers. Plan
+	# against all committed contacts, including those allocated later than
+	# this worker; no earlier speculative actors or altered spawn geometry.
+	for seat:int in players.size():
+		for id:int in _owned_traffic_ids(seat):
+			var a:Dictionary=people[id]
+			if _ordinary_home_seek(a):_throughput_home_plan(a,false,"opening")
+	return throughput_scope()
+
+func throughput_scope()->bool:
+	return throughput_requested and traffic_scope()
+
+func _native_home_job(a:Dictionary)->bool:
+	return a.kind=="worker" and _home_gather_route_seat(a,a.job)>=0 and not stock[a.job].has("farm_site") and not stock[a.job].has("woodlot_site")
+
+func _claiming_seek(a:Dictionary)->bool:
+	return a.hp>0.0 and a.kind=="worker" and a.mode=="gather" and a.phase=="seek"
+
+func _other_contact_claims(a:Dictionary)->Dictionary:
+	# Native own roster only. One priority claimant per currently shared
+	# goal: lowest ID. A lower ID retains its original legal contact; higher
+	# ID finds a distinct one rather than traveling to occupied destination.
+	var claims:Dictionary={}
+	var ids:Array=_owned_traffic_ids(a.seat)
+	# A worker already physically working the contact wins over a new
+	# claimant regardless of ID. Then resolve future duplicates by ID.
+	for id:int in ids:
+		var b:Dictionary=people[id]
+		if _claiming_seek(b) and b.pos==b.goal and not claims.has(b.goal):claims[b.goal]=id
+	for id:int in ids:
+		var b:Dictionary=people[id]
+		if not _claiming_seek(b):continue
+		var goal:Vector2i=b.goal
+		if not claims.has(goal):claims[goal]=id
+	# Do not block this actor's winning reservation on duplicate contact.
+	for p:Vector2i in claims.keys():
+		if claims[p]==a.id:claims.erase(p)
+	return claims
+
+func _stationary_traffic(a:Dictionary)->Dictionary:
+	# Only owned idle actors and actual stationary seek/build/repair/attack
+	# contacts: avoid reservations that will still occupy the route, not
+	# every transient moving worker. The R49 hard step gate still checks
+	# all current owned actor positions, including the moving ones.
+	var blocked:Dictionary={}
+	for id:int in _owned_traffic_ids(a.seat):
+		if id==a.id:continue
+		var b:Dictionary=people[id]
+		if b.hp<=0.0:continue
+		if b.mode=="idle" or (b.pos==b.goal and b.mode in ["gather","build","repair","attack","depot_build"]):
+			blocked[b.pos]=id
+	return blocked
+
+func _path_hits(path:Array,cursor:int,blocked:Dictionary,except_goal:Vector2i,common_delivery:bool)->bool:
+	for i:int in range(cursor,path.size()):
+		var p:Vector2i=path[i]
+		if common_delivery and p==except_goal and i==path.size()-1:continue
+		if blocked.has(p):return true
+	return false
+
+func _throughput_plan_note(a:Dictionary,why:String,event:String,before:Vector2i,before_steps:int,detail:Dictionary={}):
+	var key:String=why+"/"+event
+	throughput_counts[key]=int(throughput_counts.get(key,0))+1
+	if throughput_plans.size()>=PLAN_TRACE_LIMIT:throughput_plans.pop_front()
+	var cells:Array=[]
+	for p:Vector2i in a.path:cells.append(_traffic_cell_json(p))
+	throughput_plans.append({"tick":ticks,"seat":a.seat,"id":a.id,"job":a.job,"stock_kind":int(stock[a.job].kind),"phase":a.phase,"why":why,"event":event,"old_goal":_traffic_cell_json(before),"new_goal":_traffic_cell_json(a.goal),"old_remaining":before_steps,"new_remaining":a.path.size()-a.cursor,"path":cells,"detail":detail})
+
+func _throughput_home_plan(a:Dictionary,delivery:bool,why:String)->bool:
+	if not throughput_scope() or not _native_home_job(a):return false
+	if delivery:
+		# Do not override typed storehouse/satellite/forward delivery choice.
+		# Only an ordinary loaded home haul returning to the exact own entry.
+		if a.mode!="gather" or a.phase!="deliver" or a.cargo<=0 or a.has("storehouse_drop") or a.has("forward_drop") or a.goal!=players[a.seat].entry:return false
+	elif not _ordinary_home_seek(a):return false
+	var before:Vector2i=a.goal
+	var count:int=a.path.size()-a.cursor
+	if count<0 or count+PLAN_EXTRA>PLAN_MAX_DEPTH:return false
+	var claims:Dictionary=_other_contact_claims(a)
+	var blocked:Dictionary=_stationary_traffic(a)
+	for p:Vector2i in claims:blocked[p]=claims[p]
+	var occupied:Dictionary=_owned_traffic_cells(a)
+	var goal_reserved:bool=not delivery and (claims.has(before) or occupied.has(before))
+	var crosses:bool=_path_hits(a.path,a.cursor,blocked,before,delivery)
+	if not goal_reserved and not crosses:return false
+	var targets:Dictionary={}
+	var bound:int=count+PLAN_EXTRA
+	if delivery:
+		# Goal may currently contain a delivery peer: plan the lane toward
+		# the original common entry, but R49 will never execute an occupied
+		# final step. Work/deposit still requires exact native arrival.
+		blocked.erase(before)
+		if _visible(a.seat,before) and _free(before):targets[before]=bound
+	else:
+		# Legal native same stock radius3. No enemy lookup, arbitrary
+		# resource, remote harvest, adjacent delivery or cargo mutation.
+		for p:Vector2i in map.area(stock[a.job].pos,3):
+			if claims.has(p) or occupied.has(p) or not _visible(a.seat,p) or not _free(p):continue
+			targets[p]=bound
+	var found:Dictionary=_traffic_find(a,blocked,targets,bound)
+	var flags:Dictionary={"goal_reserved":goal_reserved,"crosses_work_contact":crosses,"blocked_cells":blocked.size(),"claim_cells":claims.size()}
+	if found.is_empty():
+		# Retain original native accepted route; R49 hard gate and bounded
+		# HOLD still apply. Never add a false accepted contact or pass-through.
+		_throughput_plan_note(a,why,"no_bounded_alternative",before,count,flags)
+		return false
+	if delivery and found.goal!=before:return false
+	if found.goal==before and found.cells==a.path.slice(a.cursor):return false
+	var pace:float=a.pace
+	if not _keep_path(a,found,false):return false
+	a.pace=pace
+	_throughput_plan_note(a,why,"planned",before,count,flags)
+	return true
+
+func gather(seat:int,id:int,node:int)->bool:
+	# All native gather eligibility/cargo/stock rules are evaluated first.
+	if not super.gather(seat,id,node):return false
+	var a:Dictionary=people[id]
+	if throughput_scope():_throughput_home_plan(a,false,"seek_assignment")
+	return true
+
+func _go_home(a:Dictionary):
+	# The existing native physical load and exact deposit choice comes first.
+	super._go_home(a)
+	if throughput_scope():_throughput_home_plan(a,true,"home_delivery")
+
+func _traffic_note(a:Dictionary,event:String,to:Vector2i,blocker:int=-1,detail:Dictionary={}):
+	super._traffic_note(a,event,to,blocker,detail)
+	if not throughput_scope():return
+	var resource:int=int(stock[a.job].kind) if a.mode=="gather" and a.job>=0 and a.job<stock.size() else -1
+	var key:String=str(a.mode)+"/"+str(a.phase)+"/"+str(resource)+"/"+event
+	throughput_counts[key]=int(throughput_counts.get(key,0))+1
+	if event!="hold":return
+	var blocker_info:Dictionary={}
+	if blocker>=0 and people.has(blocker):
+		var b:Dictionary=people[blocker]
+		if b.seat==a.seat:
+			var route:Array=[]
+			for p:Vector2i in b.path:route.append(_traffic_cell_json(p))
+			blocker_info={"id":b.id,"mode":b.mode,"phase":b.phase,"job":b.job,"cargo":b.cargo,"pos":_traffic_cell_json(b.pos),"goal":_traffic_cell_json(b.goal),"path":route,"cursor":b.cursor,"pace":b.pace}
+	var own_route:Array=[]
+	for p:Vector2i in a.path:own_route.append(_traffic_cell_json(p))
+	if throughput_hold_samples.size()>=PLAN_TRACE_LIMIT:throughput_hold_samples.pop_front()
+	throughput_hold_samples.append({"tick":ticks,"seat":a.seat,"id":a.id,"mode":a.mode,"phase":a.phase,"job":a.job,"stock_kind":resource,"cargo":a.cargo,"pos":_traffic_cell_json(a.pos),"goal":_traffic_cell_json(a.goal),"path":own_route,"cursor":a.cursor,"pace":a.pace,"to":_traffic_cell_json(to),"blocker":blocker_info,"detail":detail})

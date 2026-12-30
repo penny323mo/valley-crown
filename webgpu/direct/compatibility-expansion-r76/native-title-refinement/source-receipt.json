@@ -1,0 +1,67 @@
+{
+  "schema": "vc-r76-native-title-refinement-source/1",
+  "inputs": {
+    "frontier_r67_native_immersive_title.gd": {
+      "sha256": "73e8a194b7da9541a6ecebe3420fb85fc5e7dc9111ce62dd2ca3c8fa8cd88e23",
+      "bytes": 14985
+    },
+    "frontier_r51_spacing_view.gd": {
+      "sha256": "865d475fc655a16c2d5fd7d3fd4ef3f40583349dcac7da457a981f56e6112e99",
+      "bytes": 15053
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "sha256": "982088d05a5aeb90441e037b89f47f4d6a70a70a2bda9978133a1fdf10f4f088",
+      "bytes": 11178
+    },
+    "frontier_r69_startup_transition_bridge.gd": {
+      "sha256": "c28534d93e986983eede28d317f0eda19a7d4ccfa01bdeaaca2646f5d3299d92",
+      "bytes": 12839
+    }
+  },
+  "output_title": {
+    "file": "frontier_r67_native_immersive_title.gd",
+    "sha256": "078267ec0dd8010863b4c6f8c4bbe68705e10e22549a3515321018f20d7d9f84",
+    "bytes": 19239
+  },
+  "asset_files": {
+    "art/native-r76-title/ASSET-CONVERSION-RECEIPT.json": {
+      "sha256": "56a3aad3f896ca8e8fd33ee4d94846f2fcde66c03e38deba19341e25f0e837e3",
+      "bytes": 11487
+    },
+    "art/native-r76-title/TEVY-CASTLE-CC0.json": {
+      "sha256": "6ac4720ecec1f559d5fa2850605c149bf2d9d2855688a19d79453c2876a88cdc",
+      "bytes": 3498
+    },
+    "art/native-r76-title/royal-emblem.png": {
+      "sha256": "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964",
+      "bytes": 59370
+    },
+    "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": {
+      "sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "bytes": 2450932
+    },
+    "art/native-r76-title/valley-title-artwork.webp": {
+      "sha256": "5749d0bb507dba4dabae093115ba412deca5db65339a1c26618ed02c4d96a4f5",
+      "bytes": 196308
+    }
+  },
+  "actual_r74_view_start_callback_unchanged": true,
+  "title_button_identity_unchanged": true,
+  "title_actual_model_genuine_tevy": true,
+  "title_model_asset_format_conversion_not_game_export": true,
+  "native_runtime": false,
+  "native_import": false,
+  "browser": false,
+  "export": false,
+  "push": false,
+  "deployment": false,
+  "static_glb_structure_check": {
+    "status": "PASS_STANDARD_GLB_BUFFER_ACCESSOR_PNG_INDEX_BOUNDS",
+    "actual_glb_bytes": 2450932,
+    "triangles": 15600,
+    "mesh_count": 8,
+    "material_count": 6,
+    "texture_count": 15,
+    "native_import_or_render": false
+  }
+}

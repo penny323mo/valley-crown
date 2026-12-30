@@ -1,0 +1,40 @@
+{
+  "actual": {
+    "actual_browser_overlay": false,
+    "actual_expiry_reason": "startup_transition_expired",
+    "actual_gpu": false,
+    "actual_pixels": false,
+    "deployment": false,
+    "export": false,
+    "failures": [],
+    "frozen_digest": "5e6eff50c93ce1cec716944685660ee08b61a9fe36c6515629f56401be9b05c8",
+    "frozen_sequence": 2,
+    "frozen_tick": 1,
+    "headless": true,
+    "heartbeat_sequence": 3,
+    "last_tick": 6,
+    "pass": true,
+    "schema": "vc-r69-native-startup-state-proof/1",
+    "screenshot": false,
+    "synthetic_host_attestation_for_native_state_only": true
+  },
+  "actual_gpu": false,
+  "actual_native_run": true,
+  "browser": false,
+  "byte_audit_sha256": "db3e5e83244fd44a126b81d9110af77eff06e569c5094ba9f2ad00fc11637d4f",
+  "export_receipt_sha256": "edee976b1360612834f5ebedfce2056494ab12a0c2b33e0f378597a0e491d744",
+  "imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "pack_sha256": "228312c098d7d6790a1114984f2a11d4ba7efa214f856f09ec4727fce10b935e",
+  "pass": true,
+  "process_exit": 0,
+  "public": false,
+  "raw_native_log_sha256": "b75f1e4bcc8b0ef4286b7419c05394388f054776f6482cd274f7a7eb1edd78b9",
+  "schema": "vc-r69-actual-post-export-startup-native-proof/1",
+  "source": [
+    1896,
+    "4ea2f66894a32c67b967e4aadecf1191918d1eb7601d3a283e7bf954756401e0"
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "slug": "castle-keep",
+  "name": "Castle Keep",
+  "category": "buildings",
+  "tags": [
+    "landmark",
+    "castle",
+    "keep",
+    "medieval",
+    "fortress",
+    "tower",
+    "gatehouse",
+    "stone",
+    "fantasy",
+    "structure"
+  ],
+  "description": "Square stone castle keep about 25 m tall, with round corner turrets rising to 28 m and a gatehouse. Weathered coursed stone, corbelled crenellations, arrow slits, arched windows and a timber portcullis. Short curtain wall stubs left and right end in square cuts so longer walls can join them.",
+  "license": "CC0-1.0",
+  "version": 2,
+  "changes": "Fixed flickering where overlapping surfaces shared the same plane.",
+  "created": "2026-10-27",
+  "updated": "2026-11-06",
+  "units": "meters",
+  "up": "+Y",
+  "forward": "+Z",
+  "dimensions": {
+    "x": 32.4,
+    "y": 27.85,
+    "z": 24.4
+  },
+  "parts": [
+    "portcullis"
+  ],
+  "animations": [],
+  "wind": false,
+  "preview": "/models/castle-keep/v2/preview.webp",
+  "files": [
+    {
+      "lod": 0,
+      "path": "/models/castle-keep/v2/lod0.glb",
+      "bytes": 3769760,
+      "sha256": "e28e3d31fd547cafc484e453d384f30554d82c55bd98535308b4c844ac8411e0",
+      "triangles": 31902
+    },
+    {
+      "lod": 1,
+      "path": "/models/castle-keep/v2/lod1.glb",
+      "bytes": 1209296,
+      "sha256": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+      "triangles": 15600
+    },
+    {
+      "lod": 2,
+      "path": "/models/castle-keep/v2/lod2.glb",
+      "bytes": 255268,
+      "sha256": "21db454fa55190e229c1997e2bdb34815f1b787b7d0bab9cb64858be9ee225a7",
+      "triangles": 5336
+    }
+  ],
+  "versions": [
+    {
+      "version": 2,
+      "date": "2026-11-06",
+      "changes": "Fixed flickering where overlapping surfaces shared the same plane.",
+      "preview": "/models/castle-keep/v2/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/castle-keep/v2/lod0.glb",
+          "bytes": 3769760,
+          "sha256": "e28e3d31fd547cafc484e453d384f30554d82c55bd98535308b4c844ac8411e0",
+          "triangles": 31902
+        },
+        {
+          "lod": 1,
+          "path": "/models/castle-keep/v2/lod1.glb",
+          "bytes": 1209296,
+          "sha256": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+          "triangles": 15600
+        },
+        {
+          "lod": 2,
+          "path": "/models/castle-keep/v2/lod2.glb",
+          "bytes": 255268,
+          "sha256": "21db454fa55190e229c1997e2bdb34815f1b787b7d0bab9cb64858be9ee225a7",
+          "triangles": 5336
+        }
+      ]
+    },
+    {
+      "version": 1,
+      "date": "2026-10-27",
+      "changes": "First release.",
+      "preview": "/models/castle-keep/v1/preview.webp",
+      "files": [
+        {
+          "lod": 0,
+          "path": "/models/castle-keep/v1/lod0.glb",
+          "bytes": 3774460,
+          "sha256": "f1768f5eaba23ed687504f3b7ff8b09843ed7e8bb6209674a84e025043cca240",
+          "triangles": 32206
+        },
+        {
+          "lod": 1,
+          "path": "/models/castle-keep/v1/lod1.glb",
+          "bytes": 1211036,
+          "sha256": "56685c546ec8f7232ca34c4ab595976690b6311913de0d361c7bd58032f9231c",
+          "triangles": 15728
+        },
+        {
+          "lod": 2,
+          "path": "/models/castle-keep/v1/lod2.glb",
+          "bytes": 258844,
+          "sha256": "b6cc17cf47c6fdd31efef0e7b9f238371c945ae26340c847036ec558184e5744",
+          "triangles": 5448
+        }
+      ]
+    }
+  ]
+}

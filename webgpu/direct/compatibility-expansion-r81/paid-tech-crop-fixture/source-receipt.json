@@ -1,0 +1,41 @@
+{
+  "schema": "vc-r81-paid-tech-crop-fixture-source/1",
+  "inputs": {
+    "proof_r76_paid_military_research.gd": {
+      "sha256": "ceb672e2c5c11b357a3ae99bedc08648b7f0e0e2b5085d3540d4440254e65f3a",
+      "bytes": 7374
+    },
+    "frontier_team_match.gd": {
+      "sha256": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+      "bytes": 95162
+    },
+    "frontier_r49_timber_native_traffic_candidate.gd": {
+      "sha256": "5aacb7eb49b4c88c3bd7bebbbb5756077e69ecdf18eda968d533d50c706faa50",
+      "bytes": 12149
+    },
+    "frontier_r50_timber_reserved_contacts_candidate.gd": {
+      "sha256": "7544981dbd067a9b39ee2c18a3f76d7a82ff0f2c074abc20c189e369d92c6754",
+      "bytes": 13322
+    }
+  },
+  "output": {
+    "file": "proof_r76_paid_military_research.gd",
+    "sha256": "bb8353dbe75bd3fa9b2a578647551d7e14c439560907196f86fd0005ecac4ebb",
+    "bytes": 16576
+  },
+  "held_r80_native_log_sha256": "5b42452dcacbaaf30e6926b6cbe3c22ace5f9f289b8386a0cbea723c62fad001",
+  "production_model_unchanged": true,
+  "fixture_only_legal_owned_moves_actual_crop_deposit_lineage": true,
+  "actual_previous_crop_hold_root_cause_not_yet_proven": true,
+  "native_runtime": false,
+  "export": false,
+  "push": false,
+  "deployment": false,
+  "check_only": {
+    "actual_exit": 0,
+    "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+    "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+    "not_runtime": true
+  }
+}

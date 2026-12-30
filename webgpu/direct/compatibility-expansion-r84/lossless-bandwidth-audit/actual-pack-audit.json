@@ -1,0 +1,2154 @@
+{
+  "actual_export": false,
+  "actual_runtime": false,
+  "browser": false,
+  "cross_native_web_exact_matched_raw_bytes": 19791633,
+  "cross_native_web_exact_matches": [
+    {
+      "bytes": 2788295,
+      "path": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/grass_path_2_diff_2k.jpg"
+      ],
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+    },
+    {
+      "bytes": 4766204,
+      "path": "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/leafy_grass_diff_2k.jpg"
+      ],
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+    },
+    {
+      "bytes": 1711038,
+      "path": "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/modular_fort_01_wall_arm_derived_1k.png"
+      ],
+      "sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe"
+    },
+    {
+      "bytes": 3768092,
+      "path": "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/modular_fort_01_wall_diff_2k.jpg"
+      ],
+      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041"
+    },
+    {
+      "bytes": 2132786,
+      "path": "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/modular_fort_01_wall_nor_gl_derived_1k.png"
+      ],
+      "sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2"
+    },
+    {
+      "bytes": 1996574,
+      "path": "art/native-r82-environment/grass_path_2_nor_gl_derived_1k.png.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/grass_path_2_nor_gl_derived_1k.png"
+      ],
+      "sha256": "a1225243fbb67d244bf36ab8493c7a961dfbe9f7461f5c3bdd8abf0685d86b12"
+    },
+    {
+      "bytes": 2628644,
+      "path": "art/native-r82-environment/leafy_grass_nor_gl_derived_1k.png.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/leafy_grass_nor_gl_derived_1k.png"
+      ],
+      "sha256": "c8591f9b01112d33c9227d62ec2a9d0cfccdb08bc7e24c204031d9456c14e957"
+    }
+  ],
+  "deployment": false,
+  "duplicate_identical_entries": [
+    {
+      "bytes_each": 413036,
+      "paths": [
+        ".godot/imported/stone-keep-compound_tstone_normal.jpg-e1bf058404982c1a1d8d198216421f29.ctex",
+        ".godot/imported/stone-keep-compound_tstone_normal_17.jpg-a8bf15e142c0d99e944701b9f764a10d.ctex",
+        ".godot/imported/stone-keep-ensemble_tstone_normal.jpg-3be9fd2b315e0124b910637920c83c6b.ctex",
+        ".godot/imported/stone-keep-ensemble_tstone_normal_17.jpg-ad089e3beaefabc7b8926e1ed4845466.ctex"
+      ],
+      "potential_duplicate_bytes": 1239108,
+      "sha256": "73bb7d386deef17c2d4593c48b0e8e9fa4cf1f803687fd1d141adff5973ae4dc"
+    },
+    {
+      "bytes_each": 608124,
+      "paths": [
+        ".godot/imported/castle-keep-lod_slate_normal.jpg-0375a061ed7691b626fa808841c95204.ctex",
+        ".godot/imported/stone-keep-compound_slate_normal.jpg-e960bd93f81bdf26ac4caf6806db51dd.ctex",
+        ".godot/imported/stone-keep-ensemble_slate_normal.jpg-d97de46dcd50f1624ff86620020d35ab.ctex"
+      ],
+      "potential_duplicate_bytes": 1216248,
+      "sha256": "baf45cecfe0d7128e6b6490adeb471bc243f131b7574c70d1a172cdfb9ebd25f"
+    },
+    {
+      "bytes_each": 323422,
+      "paths": [
+        ".godot/imported/castle-keep-lod_boards_normal.jpg-775232a3b74269f51de033736a2baf69.ctex",
+        ".godot/imported/desert-fortress-lod_boards_normal.jpg-024f348a6d76f8fdcbc05e9d3e7473f9.ctex",
+        ".godot/imported/stone-keep-compound_boards_normal.jpg-27ede5f94bfb36d896ba72ec94c966ce.ctex",
+        ".godot/imported/stone-keep-ensemble_boards_normal.jpg-cacaee1604c7adc7ca62ac29a8a0975d.ctex"
+      ],
+      "potential_duplicate_bytes": 970266,
+      "sha256": "61c98973b7dcf5da7317b3a9daf12380ecf9c64c78e9beb67d38af7b5afd9ccd"
+    },
+    {
+      "bytes_each": 442286,
+      "paths": [
+        ".godot/imported/barracks_tiles_normal.jpg-e3f292c00c838e3bfcece7279bde771c.ctex",
+        ".godot/imported/stable_tiles_normal.jpg-f1670b74e228c56c17e605f3e261c390.ctex",
+        ".godot/imported/storehouse_tiles_normal.jpg-bf67136f1fcc92402b07c6e7cc2d7f3b.ctex"
+      ],
+      "potential_duplicate_bytes": 884572,
+      "sha256": "43e11244d84a5e5727efab9b07b335ca3061aa478d06086ce9dd8dd2e5183e65"
+    },
+    {
+      "bytes_each": 221560,
+      "paths": [
+        ".godot/imported/barracks_boards_normal.jpg-60245a7917fd67f7248d9a2a9039f3b9.ctex",
+        ".godot/imported/rider-cottage_boards_normal.jpg-632966217211ac7f3bcbe70457ef76d2.ctex",
+        ".godot/imported/stable_boards_normal.jpg-e1320f7b87ff0b8ad441d8ea892d3dc3.ctex",
+        ".godot/imported/storehouse_boards_normal.jpg-b094879eac0eab9e7280b57ba2f67236.ctex"
+      ],
+      "potential_duplicate_bytes": 664680,
+      "sha256": "ee8045bd1789674c5551dea94669056d645867fb56b00b6c3dfbe0b839031d0b"
+    },
+    {
+      "bytes_each": 612602,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_tiles_normal.jpg-3dcac69fd09cc9a83a338e6012259021.ctex",
+        ".godot/imported/siege-workshop_tiles_normal.jpg-3c55b379fb1b2fcd8f6eabcd270c2325.ctex"
+      ],
+      "potential_duplicate_bytes": 612602,
+      "sha256": "c3ac10b7928375865821ee75e6f5d1a328ad22ad76dffb99d870180d9dbe9713"
+    },
+    {
+      "bytes_each": 586666,
+      "paths": [
+        ".godot/imported/stone-keep-compound_slate_normal_21.jpg-5d8903fbb4a669f5079354ff00a68a00.ctex",
+        ".godot/imported/stone-keep-ensemble_slate_normal_21.jpg-03b0d6290e0e74fdd41e6ac74454fc3c.ctex"
+      ],
+      "potential_duplicate_bytes": 586666,
+      "sha256": "f136b088c1ab80dbb560b3717a5ee8da091ca031cbc3a5d9000dcc8d76de0a9a"
+    },
+    {
+      "bytes_each": 170710,
+      "paths": [
+        ".godot/imported/stone-keep-compound_grass_normal.jpg-5f8c46dac46952cb6cd0ca95e8950a40.ctex",
+        ".godot/imported/stone-keep-compound_grass_normal_19.jpg-4e7fdb914c6570caa372108ed6122022.ctex",
+        ".godot/imported/stone-keep-ensemble_grass_normal.jpg-9366eb917c86b37dfd7cb3d35b38c157.ctex",
+        ".godot/imported/stone-keep-ensemble_grass_normal_19.jpg-b8cfdacaafeb82cce0a31ae6c251807f.ctex"
+      ],
+      "potential_duplicate_bytes": 512130,
+      "sha256": "e5794db919a6dcddabe7d6b304b7fd9fa2a7cf656ff804f3489ba357ddaa97df"
+    },
+    {
+      "bytes_each": 251264,
+      "paths": [
+        ".godot/imported/barracks_tiles.jpg-9348a3af3b19d20485f232f042984c5f.ctex",
+        ".godot/imported/stable_tiles.jpg-a078b2884d8e7903c0641520c1cba8be.ctex",
+        ".godot/imported/storehouse_tiles.jpg-fb63fd6c4f4f23a6a031551790b2e649.ctex"
+      ],
+      "potential_duplicate_bytes": 502528,
+      "sha256": "dad64426ac86cdd19c8456e154c1a96f6fa71d4cb0d409d12df87fd4fd2ed2c6"
+    },
+    {
+      "bytes_each": 157708,
+      "paths": [
+        ".godot/imported/stone-keep-compound_earth_normal.jpg-3f0b94b167b168fb028aeaaafa2e7430.ctex",
+        ".godot/imported/stone-keep-compound_earth_normal_15.jpg-466709de536ea108d22ebc477a8a045c.ctex",
+        ".godot/imported/stone-keep-ensemble_earth_normal.jpg-d78fce18a0b166de550286724482343c.ctex",
+        ".godot/imported/stone-keep-ensemble_earth_normal_15.jpg-035e182f0fa8d22a2fb25827f6cb23b0.ctex"
+      ],
+      "potential_duplicate_bytes": 473124,
+      "sha256": "acce95fb538e31ca3e96510651dcdc724f31f84c68d83e13f261137dfe118ce6"
+    },
+    {
+      "bytes_each": 149900,
+      "paths": [
+        ".godot/imported/stone-keep-compound_tstone.jpg-58bd641bac069be698b9a8b222140da9.ctex",
+        ".godot/imported/stone-keep-compound_tstone_16.jpg-fe655a5aee4ebf72aa0651e09f15cc2e.ctex",
+        ".godot/imported/stone-keep-ensemble_tstone.jpg-92cd49ef093604e6e69e5aa00bc09eec.ctex",
+        ".godot/imported/stone-keep-ensemble_tstone_16.jpg-52c8c71c849d8be3b5e1f11eebccad04.ctex"
+      ],
+      "potential_duplicate_bytes": 449700,
+      "sha256": "827d994114be3f7c52809fb628f92466e099908c0af372f723d7f76dd0ccb59d"
+    },
+    {
+      "bytes_each": 218862,
+      "paths": [
+        ".godot/imported/castle-keep-lod_slate.jpg-b82cd26ed6b829409968e5b12842eb52.ctex",
+        ".godot/imported/stone-keep-compound_slate.jpg-73114d5af5411c45eb9417b8200b53a8.ctex",
+        ".godot/imported/stone-keep-ensemble_slate.jpg-f296e2aaf07647b32f5594182c7d83cf.ctex"
+      ],
+      "potential_duplicate_bytes": 437724,
+      "sha256": "b9deab9b2397ef8eec33a628b90524f85fa049000400af5ad9eaeaa080954732"
+    },
+    {
+      "bytes_each": 204724,
+      "paths": [
+        ".godot/imported/rider-cottage_oak_normal.jpg-e16ba47ecff974ef43576fddaca070ba.ctex",
+        ".godot/imported/stable_oak_normal.jpg-9a757d7c8ee8d17001f9b5d7be4cd48c.ctex",
+        ".godot/imported/storehouse_oak_normal.jpg-959b5e3c7d9990b23ea0c3607078fc99.ctex"
+      ],
+      "potential_duplicate_bytes": 409448,
+      "sha256": "d45ba0fabfec2a3f9bff816c2ebc91296308fe16972cb576ed53f61021fe0d49"
+    },
+    {
+      "bytes_each": 364924,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_tiles.jpg-f5fb26786ede0b7df7bf11340500d068.ctex",
+        ".godot/imported/siege-workshop_tiles.jpg-cdd72f92849cee65e0c8d2903bfea631.ctex"
+      ],
+      "potential_duplicate_bytes": 364924,
+      "sha256": "a94646391dde2918575f38195e9841ded28cebb5e679f5e92937ff062c870d12"
+    },
+    {
+      "bytes_each": 361330,
+      "paths": [
+        ".godot/imported/spearman_spearman_atlas.png-97d470087cc0bf69a3e73b40fcdbc74c.ctex",
+        ".godot/imported/villager_villager_atlas.png-98a6d76486f267f02e8509fc4ba6386a.ctex"
+      ],
+      "potential_duplicate_bytes": 361330,
+      "sha256": "d3bc9ea26549692d58f9b7f4ba32e95bd4552318a5b58f75abff5eface0f0200"
+    },
+    {
+      "bytes_each": 361012,
+      "paths": [
+        ".godot/imported/stone-keep-compound_planks_normal.jpg-06639e03196638499e76f305ccb43ded.ctex",
+        ".godot/imported/stone-keep-ensemble_planks_normal.jpg-41fe9e1fb2ab11323b3ba7e52a2d3787.ctex"
+      ],
+      "potential_duplicate_bytes": 361012,
+      "sha256": "f8da36505efba6cc708068c177480786381bb7978af58858c8aa3777f1875f14"
+    },
+    {
+      "bytes_each": 313666,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_boards_normal.jpg-7ebe8a07e0a12d1c9e0bebee21740bb8.ctex",
+        ".godot/imported/siege-workshop_boards_normal.jpg-c906a8c70cdaf58a81d9351d00c6ea3c.ctex"
+      ],
+      "potential_duplicate_bytes": 313666,
+      "sha256": "597360c06ba9fb4db3cfc4e4c401ee4357a5e8aa3e80cb4445834ae212ddcbd9"
+    },
+    {
+      "bytes_each": 290000,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_oak_normal.jpg-39f65eaddac14d0732f0aba628b1dd1d.ctex",
+        ".godot/imported/siege-workshop_oak_normal.jpg-2af328a539455edc65430fd7ecdedb70.ctex"
+      ],
+      "potential_duplicate_bytes": 290000,
+      "sha256": "50ad3cc72825e6c0d959ab555d084f6059e824e1f2940eff12c0199b3326ad01"
+    },
+    {
+      "bytes_each": 82406,
+      "paths": [
+        ".godot/imported/castle-keep-lod_boards.jpg-0bb46d77bfc2dbc388125ead01d71dc2.ctex",
+        ".godot/imported/desert-fortress-lod_boards.jpg-25b5c6baddb7469309810b6152be5538.ctex",
+        ".godot/imported/stone-keep-compound_boards.jpg-6aeca7ba178888ecfdbb0659544645ae.ctex",
+        ".godot/imported/stone-keep-ensemble_boards.jpg-c22147058f1e71a814fe4097d3b068e5.ctex"
+      ],
+      "potential_duplicate_bytes": 247218,
+      "sha256": "2a51a6ea3bf16d0fc5c3670c5e8752ddf672e178c58005ba9a32c8c3d096879f"
+    },
+    {
+      "bytes_each": 70428,
+      "paths": [
+        ".godot/imported/stone-keep-compound_grass.jpg-461218c3a7e8d97c4c28f3c53e34f8c4.ctex",
+        ".godot/imported/stone-keep-compound_grass_18.jpg-760745fd7f995437a1ba0e8c2cfc3431.ctex",
+        ".godot/imported/stone-keep-ensemble_grass.jpg-55c891d664541b10410b27dd7d993443.ctex",
+        ".godot/imported/stone-keep-ensemble_grass_18.jpg-8317fea6681201af568c09acc7514e08.ctex"
+      ],
+      "potential_duplicate_bytes": 211284,
+      "sha256": "de5fd258aaf26dc859cf2cbfdc7300684c0916564e0fcf8e20f055ab94870ff1"
+    },
+    {
+      "bytes_each": 190948,
+      "paths": [
+        ".godot/imported/stone-keep-compound_slate_20.jpg-7a4e415a7299e15597d6efb7a77ff449.ctex",
+        ".godot/imported/stone-keep-ensemble_slate_20.jpg-68ed2903638e6afbc3516d48e06a5c97.ctex"
+      ],
+      "potential_duplicate_bytes": 190948,
+      "sha256": "7d724b9bec77ee3ea8c70137371214f8bd78e44bdb9677c5e71eae580328a57a"
+    },
+    {
+      "bytes_each": 57490,
+      "paths": [
+        ".godot/imported/stone-keep-compound_earth.jpg-1af5cdb02907f339d3afed3cbeef48f0.ctex",
+        ".godot/imported/stone-keep-compound_earth_14.jpg-42ee7ad7dfd59b090a9d1fbe1fe7d297.ctex",
+        ".godot/imported/stone-keep-ensemble_earth.jpg-1b88f5234cbdde10620b1ab2c5c8211b.ctex",
+        ".godot/imported/stone-keep-ensemble_earth_14.jpg-055a8155e65e855c35f7496426d8f053.ctex"
+      ],
+      "potential_duplicate_bytes": 172470,
+      "sha256": "352ddcb5baefca2af7205cfd9f327e33b0ba7e9fc3092e008d9c6b3727db622f"
+    },
+    {
+      "bytes_each": 50442,
+      "paths": [
+        ".godot/imported/barracks_boards.jpg-46c2482c6448722d1aee77a5f6c64d6b.ctex",
+        ".godot/imported/rider-cottage_boards.jpg-e8b077b8f9e1d19994f44e23dc3a9018.ctex",
+        ".godot/imported/stable_boards.jpg-685c6a475c08ad118135b3349cd4d479.ctex",
+        ".godot/imported/storehouse_boards.jpg-4721a7396c2eb263288c506f756d1194.ctex"
+      ],
+      "potential_duplicate_bytes": 151326,
+      "sha256": "a8d876d8ab24510478a1a856e808f484981dabc75f52ec779ff57ad5bd57c491"
+    },
+    {
+      "bytes_each": 70146,
+      "paths": [
+        ".godot/imported/castle-keep-lod_masonry.jpg-f61a72640c197959dbf7a869b99640c7.ctex",
+        ".godot/imported/stone-keep-compound_masonry.jpg-a8b2c59740101e59d0da9fd800ac7bff.ctex",
+        ".godot/imported/stone-keep-ensemble_masonry.jpg-5835529cd8580df8c65f5745381fa55b.ctex"
+      ],
+      "potential_duplicate_bytes": 140292,
+      "sha256": "9afc508fe5ae41a298dd11336cec5c0c8f29636115086af01d7e280fb9268a5e"
+    },
+    {
+      "bytes_each": 90870,
+      "paths": [
+        ".godot/imported/stone-keep-compound_planks.jpg-4619a34bdb79909dffbc75f4af49c18e.ctex",
+        ".godot/imported/stone-keep-ensemble_planks.jpg-b39e175ed5fae0b991bc3dcec5798d85.ctex"
+      ],
+      "potential_duplicate_bytes": 90870,
+      "sha256": "5c27294ef0c12bfb87f13e55e97e4ca56b04339fe64f315310fe0103e25f92f1"
+    },
+    {
+      "bytes_each": 85280,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_boards.jpg-6ad3293459b949f5eaeee91bdab3b474.ctex",
+        ".godot/imported/siege-workshop_boards.jpg-38291f0ed8344e6ad85a31f55b2babe0.ctex"
+      ],
+      "potential_duplicate_bytes": 85280,
+      "sha256": "f1a5eb4c104f41e918c77021227966e90098ec71a6488cfcef9839afc72bad24"
+    },
+    {
+      "bytes_each": 33316,
+      "paths": [
+        ".godot/imported/rider-cottage_oak.jpg-d8c1e5174e4c00d824c154b9143eac8a.ctex",
+        ".godot/imported/stable_oak.jpg-30e0ef8d75da37e0bdc5a4b41135513a.ctex",
+        ".godot/imported/storehouse_oak.jpg-e8d597c4aeed935e771ca7d4289e7c30.ctex"
+      ],
+      "potential_duplicate_bytes": 66632,
+      "sha256": "37f70df0a15374ddd86b42477345afa8fdd9bfcbf4d8ac456ee4a1e95c29a43d"
+    },
+    {
+      "bytes_each": 64090,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_masonry.jpg-6393708c8e07a3a64f7c70807e073d9e.ctex",
+        ".godot/imported/siege-workshop_masonry.jpg-e43149762b75609b66f84ddc35fb0e79.ctex"
+      ],
+      "potential_duplicate_bytes": 64090,
+      "sha256": "ee064bb81fdf3ee026f09c68d688e76b571fd0cce8f48304c344a2917b63d241"
+    },
+    {
+      "bytes_each": 56896,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_oak.jpg-a0ff171bfadfd07d61309cbbe0b6a530.ctex",
+        ".godot/imported/siege-workshop_oak.jpg-1fab5a60d660a3eb88e0864d9e5f5651.ctex"
+      ],
+      "potential_duplicate_bytes": 56896,
+      "sha256": "c4a3d3254d4fb8fc16eb9b485513479d986a29f274275df8a2b3ee272433c50e"
+    },
+    {
+      "bytes_each": 50130,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_leaded.jpg-7f9381812e9a959cbe630137f36aa669.ctex",
+        ".godot/imported/siege-workshop_leaded.jpg-5382bc2eb765bae50e07329f1e1c0b5f.ctex"
+      ],
+      "potential_duplicate_bytes": 50130,
+      "sha256": "783f548f326b37488c4406b41d24dfed576e84c9f9936cd9707e6eaab8019d53"
+    },
+    {
+      "bytes_each": 45466,
+      "paths": [
+        "r3_frozen/frontier_team_match.gdc",
+        "r3_frozen/r3_frozen/frontier_team_match.gdc"
+      ],
+      "potential_duplicate_bytes": 45466,
+      "sha256": "1da9d897906f26facea95ad3bc3e340cd0b7df01b9db4284b18688d566b19d3c"
+    },
+    {
+      "bytes_each": 40416,
+      "paths": [
+        ".godot/imported/barracks_masonry.jpg-1887e01668dafb5e78bf6b16363ba410.ctex",
+        ".godot/imported/rider-cottage_masonry.jpg-ea7b0e4fb8331e912e1567471a89dbd2.ctex"
+      ],
+      "potential_duplicate_bytes": 40416,
+      "sha256": "135517b680072528f20d5ec7e8970028779269626eb2619e76b63fb45b7489e7"
+    },
+    {
+      "bytes_each": 9508,
+      "paths": [
+        ".godot/imported/castle-keep-lod_ashlar.jpg-b09a8d35b2869583d87cd44ec8ce5ec4.ctex",
+        ".godot/imported/desert-fortress-lod_ashlar.jpg-470f4d99d7bcd9615dc5771004108d60.ctex",
+        ".godot/imported/stone-keep-compound_ashlar.jpg-7cc0f8c5bd17abe0240d27d9f7721c4b.ctex",
+        ".godot/imported/stone-keep-ensemble_ashlar.jpg-53a97b08ea70ffe7bd26a96fcee2bbc7.ctex"
+      ],
+      "potential_duplicate_bytes": 28524,
+      "sha256": "dc1887bfa3daae8b1abc3df04442d418899e5b2214e8c9a7afe8d5f9a83fa33f"
+    },
+    {
+      "bytes_each": 24159,
+      "paths": [
+        "r3_frozen/frontier_match_checkpoint.gdc",
+        "r3_frozen/r3_frozen/frontier_match_checkpoint.gdc"
+      ],
+      "potential_duplicate_bytes": 24159,
+      "sha256": "6e2d0c8db73cb038199085e43670dac1805ee49eadd0e7d72fbfadca8dab4d30"
+    },
+    {
+      "bytes_each": 16577,
+      "paths": [
+        "r3_frozen/frontier_map_layout.gdc",
+        "r3_frozen/r3_frozen/frontier_map_layout.gdc"
+      ],
+      "potential_duplicate_bytes": 16577,
+      "sha256": "74e4ebea2bd75b44e7942c398202f9fbd142f30794d6096948decd9363a1e567"
+    },
+    {
+      "bytes_each": 16117,
+      "paths": [
+        "r3_frozen/frontier_realm_ai.gdc",
+        "r3_frozen/r3_frozen/frontier_realm_ai.gdc"
+      ],
+      "potential_duplicate_bytes": 16117,
+      "sha256": "0323d2277ce12017cb189a145c11e78ca79adc10770deeb56d108fb12f3a785c"
+    },
+    {
+      "bytes_each": 5884,
+      "paths": [
+        ".godot/imported/barracks_ashlar.jpg-6a45475fed48008b8a7de9f6a57fed79.ctex",
+        ".godot/imported/rider-cottage_ashlar.jpg-ec9040781b83372f11766e0122c3d226.ctex",
+        ".godot/imported/storehouse_ashlar.jpg-1f23205f88d2d018e10282052b9a5203.ctex"
+      ],
+      "potential_duplicate_bytes": 11768,
+      "sha256": "1a97b1775805e696955d7ebfdcb6db04401acfb6a8fbd3db65e8d5e970baddf7"
+    },
+    {
+      "bytes_each": 11556,
+      "paths": [
+        "r3_frozen/frontier_session_checkpoint.gdc",
+        "r3_frozen/r3_frozen/frontier_session_checkpoint.gdc"
+      ],
+      "potential_duplicate_bytes": 11556,
+      "sha256": "f71b024d8e04727806ac7416e18b8fb56b46357ed1e5a1500234273f443448b7"
+    },
+    {
+      "bytes_each": 9325,
+      "paths": [
+        "r3_frozen/frontier_realm_view_checkpoint.gdc",
+        "r3_frozen/r3_frozen/frontier_realm_view_checkpoint.gdc"
+      ],
+      "potential_duplicate_bytes": 9325,
+      "sha256": "3bb269d37017c58ba74bf46bfb289e83dd46d189170a715b8d148f39544304f0"
+    },
+    {
+      "bytes_each": 9312,
+      "paths": [
+        ".godot/imported/guarded-half-timbered-house-mobile_ashlar.jpg-35a55b6b57612137a277f44abc1735f1.ctex",
+        ".godot/imported/siege-workshop_ashlar.jpg-78d59e325eaa3f52ac48adee83b7bb17.ctex"
+      ],
+      "potential_duplicate_bytes": 9312,
+      "sha256": "e4de0377a15bc29e633a8932d498b902a7e929dfb4f5370e3326b786a1c33824"
+    },
+    {
+      "bytes_each": 8784,
+      "paths": [
+        "frontier_v14_civic_forest_dense_shell.gdc",
+        "frontier_v15_civic_crossroads_forest_dense_shell.gdc"
+      ],
+      "potential_duplicate_bytes": 8784,
+      "sha256": "5d7dabc5bb516ad8a2843e25d94d7ffd9e9cc242b28de5f026cb982d072c23dc"
+    },
+    {
+      "bytes_each": 8688,
+      "paths": [
+        "r3_frozen/frontier_team_ai.gdc",
+        "r3_frozen/r3_frozen/frontier_team_ai.gdc"
+      ],
+      "potential_duplicate_bytes": 8688,
+      "sha256": "289240b492d757bf2f748516e95b01dfd0fdc590d56f54a152268f24a99915fc"
+    },
+    {
+      "bytes_each": 5864,
+      "paths": [
+        "proof-r35.gdc",
+        "r35_native_food_access_proof.gdc"
+      ],
+      "potential_duplicate_bytes": 5864,
+      "sha256": "e5d73c5684f6188d45d859f05b3ea1db8c2e246b622867f92ebb4fac9a58135d"
+    },
+    {
+      "bytes_each": 5458,
+      "paths": [
+        "r3_frozen/frontier_conquest_ai.gdc",
+        "r3_frozen/r3_frozen/frontier_conquest_ai.gdc"
+      ],
+      "potential_duplicate_bytes": 5458,
+      "sha256": "f665b321ec110471bfda90c9397d1292049e7682e647ea02b3fc881d599ed9b0"
+    }
+  ],
+  "groups_bytes": {
+    ".godot/imported": 45986787,
+    "art/ASSET-CREDITS.md": 12752,
+    "art/GODOT-COPYRIGHT.txt": 99790,
+    "art/GODOT-LEGACY-NOTICES.txt": 2718,
+    "art/GODOT-LICENSE.txt": 1149,
+    "art/LANDSCAPE-CREDITS.md": 1829,
+    "art/REALM-FORT-PROVENANCE.json": 2906,
+    "art/REALM-THIRD-PARTY-NOTICES.txt": 6469,
+    "art/atmosphere": 564210,
+    "art/civic": 5737,
+    "art/fort": 9578,
+    "art/frontier_donor": 1693058,
+    "art/frontier_units": 5812,
+    "art/landscape": 2404,
+    "art/native-r70-hd": 15171290,
+    "art/native-r76-title": 20089,
+    "art/native-r80-paid-halls": 8064483,
+    "art/native-r82-architecture": 10559494,
+    "art/native-r82-environment": 4661875,
+    "art/settlement": 2979265,
+    "art/strongholds": 5905908,
+    "other": 5734191
+  },
+  "import_source_mapping": [
+    {
+      "bytes": 1368146,
+      "path": ".godot/imported/valley-title-artwork.webp-ec847877dce1661c5af6576e0d9a5b2c.ctex",
+      "source": "art/native-r76-title/valley-title-artwork.webp"
+    },
+    {
+      "bytes": 944622,
+      "path": ".godot/imported/cottage.glb-beb3b312a91eb07bc353f45dd765ab38.scn",
+      "source": "art/settlement/cottage.glb"
+    },
+    {
+      "bytes": 736230,
+      "path": ".godot/imported/realm-furrows-normal.jpg-e162da2c58bc6b5d45c8b347b016d4d9.ctex",
+      "source": "art/settlement/realm-furrows-normal.jpg"
+    },
+    {
+      "bytes": 709240,
+      "path": ".godot/imported/meadow_photo.jpg-af7d4784e42656080691fb736e109be5.ctex",
+      "source": "art/civic/meadow_photo.jpg"
+    },
+    {
+      "bytes": 614554,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_normal.png-0b9a9f68a1dbf3585c263df97769d06b.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_normal.png"
+    },
+    {
+      "bytes": 613792,
+      "path": ".godot/imported/realm-lookout_teamroof_normal.jpg-3a2a13942e8878c97c948cf15bc5adaf.ctex",
+      "source": "art/settlement/realm-lookout_teamroof_normal.jpg"
+    },
+    {
+      "bytes": 612602,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile_tiles_normal.jpg-3dcac69fd09cc9a83a338e6012259021.ctex",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_tiles_normal.jpg"
+    },
+    {
+      "bytes": 612602,
+      "path": ".godot/imported/siege-workshop_tiles_normal.jpg-3c55b379fb1b2fcd8f6eabcd270c2325.ctex",
+      "source": "art/settlement/siege-workshop_tiles_normal.jpg"
+    },
+    {
+      "bytes": 608124,
+      "path": ".godot/imported/castle-keep-lod_slate_normal.jpg-0375a061ed7691b626fa808841c95204.ctex",
+      "source": "art/strongholds/castle-keep-lod_slate_normal.jpg"
+    },
+    {
+      "bytes": 608124,
+      "path": ".godot/imported/stone-keep-compound_slate_normal.jpg-e960bd93f81bdf26ac4caf6806db51dd.ctex",
+      "source": "art/strongholds/stone-keep-compound_slate_normal.jpg"
+    },
+    {
+      "bytes": 608124,
+      "path": ".godot/imported/stone-keep-ensemble_slate_normal.jpg-d97de46dcd50f1624ff86620020d35ab.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_slate_normal.jpg"
+    },
+    {
+      "bytes": 606874,
+      "path": ".godot/imported/photo-ore-cluster_boulder_01_nor_gl_1k.jpg-40433ab9324edb47a368b586345f7bea.ctex",
+      "source": "art/landscape/photo-ore-cluster_boulder_01_nor_gl_1k.jpg"
+    },
+    {
+      "bytes": 590730,
+      "path": ".godot/imported/archer-role-art_archer_atlas.png-ae6d77889e8d5ffdcdbfd0aedf52eecf.ctex",
+      "source": "art/frontier_units/archer-role-art_archer_atlas.png"
+    },
+    {
+      "bytes": 586666,
+      "path": ".godot/imported/stone-keep-compound_slate_normal_21.jpg-5d8903fbb4a669f5079354ff00a68a00.ctex",
+      "source": "art/strongholds/stone-keep-compound_slate_normal_21.jpg"
+    },
+    {
+      "bytes": 586666,
+      "path": ".godot/imported/stone-keep-ensemble_slate_normal_21.jpg-03b0d6290e0e74fdd41e6ac74454fc3c.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_slate_normal_21.jpg"
+    },
+    {
+      "bytes": 565606,
+      "path": ".godot/imported/track_photo.jpg-d4445af2a0fe5c9c48ebce71c48b9fe1.ctex",
+      "source": "art/civic/track_photo.jpg"
+    },
+    {
+      "bytes": 533884,
+      "path": ".godot/imported/spearman-role-art_spearman_atlas.png-242271c0d78309af2fa720345fb56a49.ctex",
+      "source": "art/frontier_units/spearman-role-art_spearman_atlas.png"
+    },
+    {
+      "bytes": 505630,
+      "path": ".godot/imported/modular_fort_01_plaster_nor_gl_1k.jpg-888ebfb2636f66a62c1bbaf1dbcda75b.ctex",
+      "source": "art/fort/textures/modular_fort_01_plaster_nor_gl_1k.jpg"
+    },
+    {
+      "bytes": 479896,
+      "path": ".godot/imported/modular_fort_01_wall_nor_gl_1k.jpg-6a7902e6f17ac0c8d28d528feb47225a.ctex",
+      "source": "art/fort/textures/modular_fort_01_wall_nor_gl_1k.jpg"
+    },
+    {
+      "bytes": 444222,
+      "path": ".godot/imported/photo-ore-cluster_boulder_01_diff_1k.jpg-ddd93aea34937304b501c58c439c7f37.ctex",
+      "source": "art/landscape/photo-ore-cluster_boulder_01_diff_1k.jpg"
+    },
+    {
+      "bytes": 442286,
+      "path": ".godot/imported/barracks_tiles_normal.jpg-e3f292c00c838e3bfcece7279bde771c.ctex",
+      "source": "art/settlement/barracks_tiles_normal.jpg"
+    },
+    {
+      "bytes": 442286,
+      "path": ".godot/imported/stable_tiles_normal.jpg-f1670b74e228c56c17e605f3e261c390.ctex",
+      "source": "art/settlement/stable_tiles_normal.jpg"
+    },
+    {
+      "bytes": 442286,
+      "path": ".godot/imported/storehouse_tiles_normal.jpg-bf67136f1fcc92402b07c6e7cc2d7f3b.ctex",
+      "source": "art/settlement/storehouse_tiles_normal.jpg"
+    },
+    {
+      "bytes": 429626,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard.glb-8443dbc6ab78a33c3fb3f0f47560f1e0.scn",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard.glb"
+    },
+    {
+      "bytes": 428736,
+      "path": ".godot/imported/civic_grass.png-6b09a25d50a045dc70964bdabb5dade3.ctex",
+      "source": "art/civic/civic_grass.png"
+    },
+    {
+      "bytes": 413036,
+      "path": ".godot/imported/stone-keep-compound_tstone_normal.jpg-e1bf058404982c1a1d8d198216421f29.ctex",
+      "source": "art/strongholds/stone-keep-compound_tstone_normal.jpg"
+    },
+    {
+      "bytes": 413036,
+      "path": ".godot/imported/stone-keep-compound_tstone_normal_17.jpg-a8bf15e142c0d99e944701b9f764a10d.ctex",
+      "source": "art/strongholds/stone-keep-compound_tstone_normal_17.jpg"
+    },
+    {
+      "bytes": 413036,
+      "path": ".godot/imported/stone-keep-ensemble_tstone_normal.jpg-3be9fd2b315e0124b910637920c83c6b.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_tstone_normal.jpg"
+    },
+    {
+      "bytes": 413036,
+      "path": ".godot/imported/stone-keep-ensemble_tstone_normal_17.jpg-ad089e3beaefabc7b8926e1ed4845466.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_tstone_normal_17.jpg"
+    },
+    {
+      "bytes": 410608,
+      "path": ".godot/imported/tevy-norway-spruce-lod2-standard_spruce_needles_normal_512.png-ce86c5001ccea8d434160ff436110c7f.ctex",
+      "source": "art/native-r82-environment/tevy-norway-spruce-lod2-standard_spruce_needles_normal_512.png"
+    },
+    {
+      "bytes": 410463,
+      "path": ".godot/imported/fort.gltf-10b00b4f73055382be6b469ca63b1565.scn",
+      "source": "art/fort/fort.gltf"
+    },
+    {
+      "bytes": 406504,
+      "path": ".godot/imported/photo-ore-cluster_boulder_01_arm_1k.jpg-9c3fd15cf54866543707ce9340c67de3.ctex",
+      "source": "art/landscape/photo-ore-cluster_boulder_01_arm_1k.jpg"
+    },
+    {
+      "bytes": 402144,
+      "path": ".godot/imported/archer_archer_atlas.png-b45b4dc25831ba36d13ee03c2379c826.ctex",
+      "source": "art/frontier_units/archer_archer_atlas.png"
+    },
+    {
+      "bytes": 391994,
+      "path": ".godot/imported/civic_earth.png-17ab49f8655f3de65f0e615269f9d592.ctex",
+      "source": "art/civic/civic_earth.png"
+    },
+    {
+      "bytes": 387600,
+      "path": ".godot/imported/modular_fort_01_wall_arm_1k.jpg-2645d755957d12b5025625852c37af76.ctex",
+      "source": "art/fort/textures/modular_fort_01_wall_arm_1k.jpg"
+    },
+    {
+      "bytes": 384606,
+      "path": ".godot/imported/modular_fort_01_trim_nor_gl_1k.jpg-18c054c88df6e85337d4e4cd5fad90bb.ctex",
+      "source": "art/fort/textures/modular_fort_01_trim_nor_gl_1k.jpg"
+    },
+    {
+      "bytes": 373662,
+      "path": ".godot/imported/realm-lookout_teamroof.jpg-5e69acca62bb98e3f9f6b68f0cc3c9b9.ctex",
+      "source": "art/settlement/realm-lookout_teamroof.jpg"
+    },
+    {
+      "bytes": 364924,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile_tiles.jpg-f5fb26786ede0b7df7bf11340500d068.ctex",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_tiles.jpg"
+    },
+    {
+      "bytes": 364924,
+      "path": ".godot/imported/siege-workshop_tiles.jpg-cdd72f92849cee65e0c8d2903bfea631.ctex",
+      "source": "art/settlement/siege-workshop_tiles.jpg"
+    },
+    {
+      "bytes": 361330,
+      "path": ".godot/imported/spearman_spearman_atlas.png-97d470087cc0bf69a3e73b40fcdbc74c.ctex",
+      "source": "art/frontier_units/spearman_spearman_atlas.png"
+    },
+    {
+      "bytes": 361330,
+      "path": ".godot/imported/villager_villager_atlas.png-98a6d76486f267f02e8509fc4ba6386a.ctex",
+      "source": "art/frontier_units/villager_villager_atlas.png"
+    },
+    {
+      "bytes": 361014,
+      "path": ".godot/imported/realm-furrows-diffuse.jpg-9ab1c0fa189c7e3273d8774b0bf15e5b.ctex",
+      "source": "art/settlement/realm-furrows-diffuse.jpg"
+    },
+    {
+      "bytes": 361012,
+      "path": ".godot/imported/stone-keep-compound_planks_normal.jpg-06639e03196638499e76f305ccb43ded.ctex",
+      "source": "art/strongholds/stone-keep-compound_planks_normal.jpg"
+    },
+    {
+      "bytes": 361012,
+      "path": ".godot/imported/stone-keep-ensemble_planks_normal.jpg-41fe9e1fb2ab11323b3ba7e52a2d3787.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_planks_normal.jpg"
+    },
+    {
+      "bytes": 360106,
+      "path": ".godot/imported/field_display_hk.otf-c0690d634c430b326b69f2110a6abbe0.fontdata",
+      "source": "ui/fonts/field_display_hk.otf"
+    },
+    {
+      "bytes": 323422,
+      "path": ".godot/imported/castle-keep-lod_boards_normal.jpg-775232a3b74269f51de033736a2baf69.ctex",
+      "source": "art/strongholds/castle-keep-lod_boards_normal.jpg"
+    },
+    {
+      "bytes": 323422,
+      "path": ".godot/imported/desert-fortress-lod_boards_normal.jpg-024f348a6d76f8fdcbc05e9d3e7473f9.ctex",
+      "source": "art/strongholds/desert-fortress-lod_boards_normal.jpg"
+    },
+    {
+      "bytes": 323422,
+      "path": ".godot/imported/stone-keep-compound_boards_normal.jpg-27ede5f94bfb36d896ba72ec94c966ce.ctex",
+      "source": "art/strongholds/stone-keep-compound_boards_normal.jpg"
+    },
+    {
+      "bytes": 323422,
+      "path": ".godot/imported/stone-keep-ensemble_boards_normal.jpg-cacaee1604c7adc7ca62ac29a8a0975d.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_boards_normal.jpg"
+    },
+    {
+      "bytes": 313666,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile_boards_normal.jpg-7ebe8a07e0a12d1c9e0bebee21740bb8.ctex",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_boards_normal.jpg"
+    },
+    {
+      "bytes": 313666,
+      "path": ".godot/imported/siege-workshop_boards_normal.jpg-c906a8c70cdaf58a81d9351d00c6ea3c.ctex",
+      "source": "art/settlement/siege-workshop_boards_normal.jpg"
+    },
+    {
+      "bytes": 312632,
+      "path": ".godot/imported/realm-lookout_boards_normal.jpg-535e892486c39e26dcb760501db87bb1.ctex",
+      "source": "art/settlement/realm-lookout_boards_normal.jpg"
+    },
+    {
+      "bytes": 307198,
+      "path": ".godot/imported/tevy-norway-spruce-lod2-standard_spruce_needles_color_512.png-3ae1bcb8c2421e5f373bf4d10e5a0b84.ctex",
+      "source": "art/native-r82-environment/tevy-norway-spruce-lod2-standard_spruce_needles_color_512.png"
+    },
+    {
+      "bytes": 306476,
+      "path": ".godot/imported/modular_fort_01_trim_arm_1k.jpg-5b8a115908213ecc5da1321bcc497713.ctex",
+      "source": "art/fort/textures/modular_fort_01_trim_arm_1k.jpg"
+    },
+    {
+      "bytes": 304912,
+      "path": ".godot/imported/covered-ram-game_oakd_normal.jpg-74c2806ed54ce2665a6cd31de9f8a742.ctex",
+      "source": "art/frontier_donor/covered-ram-game_oakd_normal.jpg"
+    },
+    {
+      "bytes": 304862,
+      "path": ".godot/imported/forest.jpg-0fc20a14a6370d104c1f8aea8cd43069.ctex",
+      "source": "art/landscape/forest.jpg"
+    },
+    {
+      "bytes": 299470,
+      "path": ".godot/imported/covered-ram-game_oak_normal.jpg-c3966dce79ad814a8765aac5b129552f.ctex",
+      "source": "art/frontier_donor/covered-ram-game_oak_normal.jpg"
+    },
+    {
+      "bytes": 297570,
+      "path": ".godot/imported/modular_fort_01_wall_diff_1k.jpg-6514be516c70432fb000b96e6b026be9.ctex",
+      "source": "art/fort/textures/modular_fort_01_wall_diff_1k.jpg"
+    },
+    {
+      "bytes": 296428,
+      "path": ".godot/imported/modular_fort_01_plaster_arm_1k.jpg-595f514c182bbfcbb80cbd4829825700.ctex",
+      "source": "art/fort/textures/modular_fort_01_plaster_arm_1k.jpg"
+    },
+    {
+      "bytes": 290000,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile_oak_normal.jpg-39f65eaddac14d0732f0aba628b1dd1d.ctex",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_oak_normal.jpg"
+    },
+    {
+      "bytes": 290000,
+      "path": ".godot/imported/siege-workshop_oak_normal.jpg-2af328a539455edc65430fd7ecdedb70.ctex",
+      "source": "art/settlement/siege-workshop_oak_normal.jpg"
+    },
+    {
+      "bytes": 289442,
+      "path": ".godot/imported/modular_fort_01_trim_diff_1k.jpg-681dbfc5c0f4901ee3604693bca9d2cd.ctex",
+      "source": "art/fort/textures/modular_fort_01_trim_diff_1k.jpg"
+    },
+    {
+      "bytes": 287460,
+      "path": ".godot/imported/authentic-berry-shrub_branch-02.png-0a665ec9c7bd92eda335627da253d637.ctex",
+      "source": "art/landscape/authentic-berry-shrub_branch-02.png"
+    },
+    {
+      "bytes": 284312,
+      "path": ".godot/imported/cottage_diffuse.png-b0d6f63837e8280df06273b603004c6e.ctex",
+      "source": "art/settlement/cottage_diffuse.png"
+    },
+    {
+      "bytes": 280756,
+      "path": ".godot/imported/man-at-arms_normal.png-9f6512aa6fad07e9ecb8e2208672bfc1.ctex",
+      "source": "art/frontier_donor/man-at-arms_normal.png"
+    },
+    {
+      "bytes": 278174,
+      "path": ".godot/imported/modular_fort_01_plaster_diff_1k.jpg-f4bfe8432b6c46a4b684639baf670628.ctex",
+      "source": "art/fort/textures/modular_fort_01_plaster_diff_1k.jpg"
+    },
+    {
+      "bytes": 277838,
+      "path": ".godot/imported/realm-lookout_oak_normal.jpg-f87767f8c75d618280af3e6a0ec1cc66.ctex",
+      "source": "art/settlement/realm-lookout_oak_normal.jpg"
+    },
+    {
+      "bytes": 265398,
+      "path": ".godot/imported/villager.glb-ab52785762fe3ecdd7b0b80c0a08fcdd.scn",
+      "source": "art/frontier_units/villager.glb"
+    },
+    {
+      "bytes": 252389,
+      "path": ".godot/imported/stone-keep-compound.glb-c3d1bfa1f6552fd9e95f957aae086c24.scn",
+      "source": "art/strongholds/stone-keep-compound.glb"
+    },
+    {
+      "bytes": 252345,
+      "path": ".godot/imported/stone-keep-ensemble.glb-792bccd7039ed87b4988b253008d0551.scn",
+      "source": "art/strongholds/stone-keep-ensemble.glb"
+    },
+    {
+      "bytes": 251264,
+      "path": ".godot/imported/barracks_tiles.jpg-9348a3af3b19d20485f232f042984c5f.ctex",
+      "source": "art/settlement/barracks_tiles.jpg"
+    },
+    {
+      "bytes": 251264,
+      "path": ".godot/imported/stable_tiles.jpg-a078b2884d8e7903c0641520c1cba8be.ctex",
+      "source": "art/settlement/stable_tiles.jpg"
+    },
+    {
+      "bytes": 251264,
+      "path": ".godot/imported/storehouse_tiles.jpg-fb63fd6c4f4f23a6a031551790b2e649.ctex",
+      "source": "art/settlement/storehouse_tiles.jpg"
+    },
+    {
+      "bytes": 249487,
+      "path": ".godot/imported/archer-role-art.glb-44fb53841e3bc1c72edfd546afaf6bbd.scn",
+      "source": "art/frontier_units/archer-role-art.glb"
+    },
+    {
+      "bytes": 246170,
+      "path": ".godot/imported/cottage_normal.png-73a8b8a1fb78d0988d0b127063600fa1.ctex",
+      "source": "art/settlement/cottage_normal.png"
+    },
+    {
+      "bytes": 246014,
+      "path": ".godot/imported/archer.glb-47460940c57d1d062d8630a351a4fec9.scn",
+      "source": "art/frontier_units/archer.glb"
+    },
+    {
+      "bytes": 237175,
+      "path": ".godot/imported/field_hk.otf-c1cdb90ef26f4bdfd42dab9c62afbda9.fontdata",
+      "source": "ui/fonts/field_hk.otf"
+    },
+    {
+      "bytes": 235966,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_orm.png-8a66eb9afc50167c381a0cd83f05cef9.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_orm.png"
+    },
+    {
+      "bytes": 225003,
+      "path": ".godot/imported/desert-fortress-lod.glb-255dd23ad3b6236eb8c5cea18759a35e.scn",
+      "source": "art/strongholds/desert-fortress-lod.glb"
+    },
+    {
+      "bytes": 221560,
+      "path": ".godot/imported/barracks_boards_normal.jpg-60245a7917fd67f7248d9a2a9039f3b9.ctex",
+      "source": "art/settlement/barracks_boards_normal.jpg"
+    },
+    {
+      "bytes": 221560,
+      "path": ".godot/imported/rider-cottage_boards_normal.jpg-632966217211ac7f3bcbe70457ef76d2.ctex",
+      "source": "art/settlement/rider-cottage_boards_normal.jpg"
+    },
+    {
+      "bytes": 221560,
+      "path": ".godot/imported/stable_boards_normal.jpg-e1320f7b87ff0b8ad441d8ea892d3dc3.ctex",
+      "source": "art/settlement/stable_boards_normal.jpg"
+    },
+    {
+      "bytes": 221560,
+      "path": ".godot/imported/storehouse_boards_normal.jpg-b094879eac0eab9e7280b57ba2f67236.ctex",
+      "source": "art/settlement/storehouse_boards_normal.jpg"
+    },
+    {
+      "bytes": 218862,
+      "path": ".godot/imported/castle-keep-lod_slate.jpg-b82cd26ed6b829409968e5b12842eb52.ctex",
+      "source": "art/strongholds/castle-keep-lod_slate.jpg"
+    },
+    {
+      "bytes": 218862,
+      "path": ".godot/imported/stone-keep-compound_slate.jpg-73114d5af5411c45eb9417b8200b53a8.ctex",
+      "source": "art/strongholds/stone-keep-compound_slate.jpg"
+    },
+    {
+      "bytes": 218862,
+      "path": ".godot/imported/stone-keep-ensemble_slate.jpg-f296e2aaf07647b32f5594182c7d83cf.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_slate.jpg"
+    },
+    {
+      "bytes": 218520,
+      "path": ".godot/imported/cottage_orm.png-076424dc1560125fffa49dd4dee15de2.ctex",
+      "source": "art/settlement/cottage_orm.png"
+    },
+    {
+      "bytes": 215156,
+      "path": ".godot/imported/man-at-arms.glb-049aa2eb5a5d1412eb5face30847ff8c.scn",
+      "source": "art/frontier_donor/man-at-arms.glb"
+    },
+    {
+      "bytes": 212314,
+      "path": ".godot/imported/castle-keep-lod.glb-84e9ff826a7749439bfe5d850bdafda8.scn",
+      "source": "art/strongholds/castle-keep-lod.glb"
+    },
+    {
+      "bytes": 210310,
+      "path": ".godot/imported/spearman.glb-6d8fc654d0604964fd63a219c57e5ca5.scn",
+      "source": "art/frontier_units/spearman.glb"
+    },
+    {
+      "bytes": 209666,
+      "path": ".godot/imported/spearman-role-art.glb-c892f0ea3e918870b222a4336f54d992.scn",
+      "source": "art/frontier_units/spearman-role-art.glb"
+    },
+    {
+      "bytes": 207096,
+      "path": ".godot/imported/pine_bark.jpg-8fc6d178ab2593be815f9228b0338e39.ctex",
+      "source": "art/landscape/pine_bark.jpg"
+    },
+    {
+      "bytes": 204724,
+      "path": ".godot/imported/rider-cottage_oak_normal.jpg-e16ba47ecff974ef43576fddaca070ba.ctex",
+      "source": "art/settlement/rider-cottage_oak_normal.jpg"
+    },
+    {
+      "bytes": 204724,
+      "path": ".godot/imported/stable_oak_normal.jpg-9a757d7c8ee8d17001f9b5d7be4cd48c.ctex",
+      "source": "art/settlement/stable_oak_normal.jpg"
+    },
+    {
+      "bytes": 204724,
+      "path": ".godot/imported/storehouse_oak_normal.jpg-959b5e3c7d9990b23ea0c3607078fc99.ctex",
+      "source": "art/settlement/storehouse_oak_normal.jpg"
+    },
+    {
+      "bytes": 197542,
+      "path": ".godot/imported/authentic-berry-shrub_branch-01.png-da405440408a9df054af92388b013095.ctex",
+      "source": "art/landscape/authentic-berry-shrub_branch-01.png"
+    },
+    {
+      "bytes": 195964,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_color.png-d6fd0f0ee1b5fa2a8b2936803d7c299d.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_color.png"
+    },
+    {
+      "bytes": 193576,
+      "path": ".godot/imported/man-at-arms_base.png-96560d0c899f363a9c50d4cbb9879cdd.ctex",
+      "source": "art/frontier_donor/man-at-arms_base.png"
+    },
+    {
+      "bytes": 190948,
+      "path": ".godot/imported/stone-keep-compound_slate_20.jpg-7a4e415a7299e15597d6efb7a77ff449.ctex",
+      "source": "art/strongholds/stone-keep-compound_slate_20.jpg"
+    },
+    {
+      "bytes": 190948,
+      "path": ".godot/imported/stone-keep-ensemble_slate_20.jpg-68ed2903638e6afbc3516d48e06a5c97.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_slate_20.jpg"
+    },
+    {
+      "bytes": 180000,
+      "path": ".godot/imported/tevy-scots-pine-lod2-standard_pine_needles_normal_512.png-3fe44df9098c32b429041be24c1dc7e4.ctex",
+      "source": "art/native-r82-environment/tevy-scots-pine-lod2-standard_pine_needles_normal_512.png"
+    },
+    {
+      "bytes": 174701,
+      "path": ".godot/imported/covered-ram-game.glb-2b3f293cdd6bfd45b417ed6e698b9c04.scn",
+      "source": "art/frontier_donor/covered-ram-game.glb"
+    },
+    {
+      "bytes": 171296,
+      "path": ".godot/imported/command-folio-atlas.png-bdcbede15654b2530024a994dfd3935a.ctex",
+      "source": "ui/folios/command-folio-atlas.png"
+    },
+    {
+      "bytes": 170710,
+      "path": ".godot/imported/stone-keep-compound_grass_normal.jpg-5f8c46dac46952cb6cd0ca95e8950a40.ctex",
+      "source": "art/strongholds/stone-keep-compound_grass_normal.jpg"
+    },
+    {
+      "bytes": 170710,
+      "path": ".godot/imported/stone-keep-compound_grass_normal_19.jpg-4e7fdb914c6570caa372108ed6122022.ctex",
+      "source": "art/strongholds/stone-keep-compound_grass_normal_19.jpg"
+    },
+    {
+      "bytes": 170710,
+      "path": ".godot/imported/stone-keep-ensemble_grass_normal.jpg-9366eb917c86b37dfd7cb3d35b38c157.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_grass_normal.jpg"
+    },
+    {
+      "bytes": 170710,
+      "path": ".godot/imported/stone-keep-ensemble_grass_normal_19.jpg-b8cfdacaafeb82cce0a31ae6c251807f.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_grass_normal_19.jpg"
+    },
+    {
+      "bytes": 167170,
+      "path": ".godot/imported/realm-lookout_dirt_normal.jpg-c55524afe6ac78138d4514864856a409.ctex",
+      "source": "art/settlement/realm-lookout_dirt_normal.jpg"
+    },
+    {
+      "bytes": 158007,
+      "path": ".godot/imported/tevy-norway-spruce-lod2-standard.glb-36f64c3c1770e8337d5a1bc9e8b94f22.scn",
+      "source": "art/native-r82-environment/tevy-norway-spruce-lod2-standard.glb"
+    },
+    {
+      "bytes": 157708,
+      "path": ".godot/imported/stone-keep-compound_earth_normal.jpg-3f0b94b167b168fb028aeaaafa2e7430.ctex",
+      "source": "art/strongholds/stone-keep-compound_earth_normal.jpg"
+    },
+    {
+      "bytes": 157708,
+      "path": ".godot/imported/stone-keep-compound_earth_normal_15.jpg-466709de536ea108d22ebc477a8a045c.ctex",
+      "source": "art/strongholds/stone-keep-compound_earth_normal_15.jpg"
+    },
+    {
+      "bytes": 157708,
+      "path": ".godot/imported/stone-keep-ensemble_earth_normal.jpg-d78fce18a0b166de550286724482343c.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_earth_normal.jpg"
+    },
+    {
+      "bytes": 157708,
+      "path": ".godot/imported/stone-keep-ensemble_earth_normal_15.jpg-035e182f0fa8d22a2fb25827f6cb23b0.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_earth_normal_15.jpg"
+    },
+    {
+      "bytes": 149900,
+      "path": ".godot/imported/stone-keep-compound_tstone.jpg-58bd641bac069be698b9a8b222140da9.ctex",
+      "source": "art/strongholds/stone-keep-compound_tstone.jpg"
+    },
+    {
+      "bytes": 149900,
+      "path": ".godot/imported/stone-keep-compound_tstone_16.jpg-fe655a5aee4ebf72aa0651e09f15cc2e.ctex",
+      "source": "art/strongholds/stone-keep-compound_tstone_16.jpg"
+    },
+    {
+      "bytes": 149900,
+      "path": ".godot/imported/stone-keep-ensemble_tstone.jpg-92cd49ef093604e6e69e5aa00bc09eec.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_tstone.jpg"
+    },
+    {
+      "bytes": 149900,
+      "path": ".godot/imported/stone-keep-ensemble_tstone_16.jpg-52c8c71c849d8be3b5e1f11eebccad04.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_tstone_16.jpg"
+    },
+    {
+      "bytes": 136496,
+      "path": ".godot/imported/warden-atlas.png-aae4449dfd05bd9bd3f07cd257879fed.ctex",
+      "source": "art/frontier_donor/warden-atlas.png"
+    },
+    {
+      "bytes": 134818,
+      "path": ".godot/imported/r133-authentic-shield_woodh_normal.jpg-4abd940064aca6051641ac86880bbe08.ctex",
+      "source": "art/frontier_donor/r133-authentic-shield_woodh_normal.jpg"
+    },
+    {
+      "bytes": 123568,
+      "path": ".godot/imported/rider-cottage_thatch_normal.jpg-9e5e33e0e3570335dd4ed5c53c97fe89.ctex",
+      "source": "art/settlement/rider-cottage_thatch_normal.jpg"
+    },
+    {
+      "bytes": 120400,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_normal.png-ed6bf71c2219e5a5a9b5c994610fca18.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_normal.png"
+    },
+    {
+      "bytes": 118462,
+      "path": ".godot/imported/stable_hay_normal.jpg-d87b2571670ed9f99e85e4d8b764f0d8.ctex",
+      "source": "art/settlement/stable_hay_normal.jpg"
+    },
+    {
+      "bytes": 117070,
+      "path": ".godot/imported/tevy-scots-pine-lod2-standard_pine_needles_color_512.png-b838cc01a7b63e55f5e7e3715ad22122.ctex",
+      "source": "art/native-r82-environment/tevy-scots-pine-lod2-standard_pine_needles_color_512.png"
+    },
+    {
+      "bytes": 111968,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile_plaster_normal.jpg-9215bc05585ea1495f0ed1645143d1cc.ctex",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_plaster_normal.jpg"
+    },
+    {
+      "bytes": 111857,
+      "path": ".godot/imported/rider-cottage.glb-02729346c5dc175d021a206e0b8ff37f.scn",
+      "source": "art/settlement/rider-cottage.glb"
+    },
+    {
+      "bytes": 107486,
+      "path": ".godot/imported/wardens-cloth-albedo.png-20ba5823514bbd09fcfe40079f5ae687.ctex",
+      "source": "art/frontier_donor/wardens-cloth-albedo.png"
+    },
+    {
+      "bytes": 107186,
+      "path": ".godot/imported/riders-cloth-albedo.png-a834236dd449ae9d2b519d86ecc7ae64.ctex",
+      "source": "art/frontier_donor/riders-cloth-albedo.png"
+    },
+    {
+      "bytes": 106930,
+      "path": ".godot/imported/stable_hay.jpg-5b388c6f9862d1bb337f2262681fbfaf.ctex",
+      "source": "art/settlement/stable_hay.jpg"
+    },
+    {
+      "bytes": 106792,
+      "path": ".godot/imported/r133-neutral-wool-riders.png-5583d18b618d98da6258437a3a07ddeb.ctex",
+      "source": "art/frontier_donor/r133-neutral-wool-riders.png"
+    },
+    {
+      "bytes": 106094,
+      "path": ".godot/imported/r133-neutral-wool-wardens.png-cc0798958a1d3d59a084851c6b05fc53.ctex",
+      "source": "art/frontier_donor/r133-neutral-wool-wardens.png"
+    },
+    {
+      "bytes": 98253,
+      "path": ".godot/imported/r133-authentic-shield.glb-32dfaf450aa6906d6ccf6cacd7bdd36d.scn",
+      "source": "art/frontier_donor/r133-authentic-shield.glb"
+    },
+    {
+      "bytes": 96418,
+      "path": ".godot/imported/realm-lookout_boards.jpg-4d93747fd66567afca8ab47f6a67aa7b.ctex",
+      "source": "art/settlement/realm-lookout_boards.jpg"
+    },
+    {
+      "bytes": 93660,
+      "path": ".godot/imported/rider-cottage_thatch.jpg-2dc64f278282e6cb8c4901d307dabc7c.ctex",
+      "source": "art/settlement/rider-cottage_thatch.jpg"
+    },
+    {
+      "bytes": 90870,
+      "path": ".godot/imported/stone-keep-compound_planks.jpg-4619a34bdb79909dffbc75f4af49c18e.ctex",
+      "source": "art/strongholds/stone-keep-compound_planks.jpg"
+    },
+    {
+      "bytes": 90870,
+      "path": ".godot/imported/stone-keep-ensemble_planks.jpg-b39e175ed5fae0b991bc3dcec5798d85.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_planks.jpg"
+    },
+    {
+      "bytes": 86735,
+      "path": ".godot/imported/tevy-scots-pine-lod2-standard.glb-f27d6606b7fe9a1a8dac42021f32693c.scn",
+      "source": "art/native-r82-environment/tevy-scots-pine-lod2-standard.glb"
+    },
+    {
+      "bytes": 86368,
+      "path": ".godot/imported/desert-fortress-lod_sandstone.jpg-08f473e62017912757053c198e97d2e2.ctex",
+      "source": "art/strongholds/desert-fortress-lod_sandstone.jpg"
+    },
+    {
+      "bytes": 85559,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile.glb-26f7baff1941af9d018f3bf4920840a8.scn",
+      "source": "art/settlement/guarded-half-timbered-house-mobile.glb"
+    },
+    {
+      "bytes": 85280,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile_boards.jpg-6ad3293459b949f5eaeee91bdab3b474.ctex",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_boards.jpg"
+    },
+    {
+      "bytes": 85280,
+      "path": ".godot/imported/siege-workshop_boards.jpg-38291f0ed8344e6ad85a31f55b2babe0.ctex",
+      "source": "art/settlement/siege-workshop_boards.jpg"
+    },
+    {
+      "bytes": 82406,
+      "path": ".godot/imported/castle-keep-lod_boards.jpg-0bb46d77bfc2dbc388125ead01d71dc2.ctex",
+      "source": "art/strongholds/castle-keep-lod_boards.jpg"
+    },
+    {
+      "bytes": 82406,
+      "path": ".godot/imported/desert-fortress-lod_boards.jpg-25b5c6baddb7469309810b6152be5538.ctex",
+      "source": "art/strongholds/desert-fortress-lod_boards.jpg"
+    },
+    {
+      "bytes": 82406,
+      "path": ".godot/imported/stone-keep-compound_boards.jpg-6aeca7ba178888ecfdbb0659544645ae.ctex",
+      "source": "art/strongholds/stone-keep-compound_boards.jpg"
+    },
+    {
+      "bytes": 82406,
+      "path": ".godot/imported/stone-keep-ensemble_boards.jpg-c22147058f1e71a814fe4097d3b068e5.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_boards.jpg"
+    },
+    {
+      "bytes": 82348,
+      "path": ".godot/imported/pine_atlas.png-9735b5ceb84851ec5bdf0e617329a434.ctex",
+      "source": "art/landscape/pine_atlas.png"
+    },
+    {
+      "bytes": 81450,
+      "path": ".godot/imported/covered-ram-game_oak.jpg-e40993af83a58799bdb50b9a4dc43919.ctex",
+      "source": "art/frontier_donor/covered-ram-game_oak.jpg"
+    },
+    {
+      "bytes": 80576,
+      "path": ".godot/imported/tevy-scots-pine-lod2-standard_pine_bark_normal_128.png-36d905168f6345399f224d3b4b6a0c58.ctex",
+      "source": "art/native-r82-environment/tevy-scots-pine-lod2-standard_pine_bark_normal_128.png"
+    },
+    {
+      "bytes": 80126,
+      "path": ".godot/imported/rider-cottage_plaster_normal.jpg-3071093f7702915209553eb766e414e9.ctex",
+      "source": "art/settlement/rider-cottage_plaster_normal.jpg"
+    },
+    {
+      "bytes": 75286,
+      "path": ".godot/imported/r133-authentic-shield_woodh.jpg-01f38765866b9a4fb38b2d0d2977e3d2.ctex",
+      "source": "art/frontier_donor/r133-authentic-shield_woodh.jpg"
+    },
+    {
+      "bytes": 71958,
+      "path": ".godot/imported/covered-ram-game_hide.jpg-8a8f08015063645240925b3ab32eb0c1.ctex",
+      "source": "art/frontier_donor/covered-ram-game_hide.jpg"
+    },
+    {
+      "bytes": 70428,
+      "path": ".godot/imported/stone-keep-compound_grass.jpg-461218c3a7e8d97c4c28f3c53e34f8c4.ctex",
+      "source": "art/strongholds/stone-keep-compound_grass.jpg"
+    },
+    {
+      "bytes": 70428,
+      "path": ".godot/imported/stone-keep-compound_grass_18.jpg-760745fd7f995437a1ba0e8c2cfc3431.ctex",
+      "source": "art/strongholds/stone-keep-compound_grass_18.jpg"
+    },
+    {
+      "bytes": 70428,
+      "path": ".godot/imported/stone-keep-ensemble_grass.jpg-55c891d664541b10410b27dd7d993443.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_grass.jpg"
+    },
+    {
+      "bytes": 70428,
+      "path": ".godot/imported/stone-keep-ensemble_grass_18.jpg-8317fea6681201af568c09acc7514e08.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_grass_18.jpg"
+    },
+    {
+      "bytes": 70146,
+      "path": ".godot/imported/castle-keep-lod_masonry.jpg-f61a72640c197959dbf7a869b99640c7.ctex",
+      "source": "art/strongholds/castle-keep-lod_masonry.jpg"
+    },
+    {
+      "bytes": 70146,
+      "path": ".godot/imported/stone-keep-compound_masonry.jpg-a8b2c59740101e59d0da9fd800ac7bff.ctex",
+      "source": "art/strongholds/stone-keep-compound_masonry.jpg"
+    },
+    {
+      "bytes": 70146,
+      "path": ".godot/imported/stone-keep-ensemble_masonry.jpg-5835529cd8580df8c65f5745381fa55b.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_masonry.jpg"
+    },
+    {
+      "bytes": 69234,
+      "path": ".godot/imported/covered-ram-game_oakd.jpg-f051f3211b4474776e9b54d9b09588ef.ctex",
+      "source": "art/frontier_donor/covered-ram-game_oakd.jpg"
+    },
+    {
+      "bytes": 67031,
+      "path": ".godot/imported/photo-ore-cluster.glb-733976632c326df52771f9f3041b22ea.scn",
+      "source": "art/landscape/photo-ore-cluster.glb"
+    },
+    {
+      "bytes": 65528,
+      "path": ".godot/imported/realm-lookout_masonry.jpg-2595deb219b0714336e6c4aa46458863.ctex",
+      "source": "art/settlement/realm-lookout_masonry.jpg"
+    },
+    {
+      "bytes": 64998,
+      "path": ".godot/imported/tevy-scots-pine-lod2-standard_pine_bark_color_128.png-10b2bc64b00e612bfba932973b44fba0.ctex",
+      "source": "art/native-r82-environment/tevy-scots-pine-lod2-standard_pine_bark_color_128.png"
+    },
+    {
+      "bytes": 64090,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile_masonry.jpg-6393708c8e07a3a64f7c70807e073d9e.ctex",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_masonry.jpg"
+    },
+    {
+      "bytes": 64090,
+      "path": ".godot/imported/siege-workshop_masonry.jpg-e43149762b75609b66f84ddc35fb0e79.ctex",
+      "source": "art/settlement/siege-workshop_masonry.jpg"
+    },
+    {
+      "bytes": 63684,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_orm.png-55e8cbcc486f48c9094ff2816c478acf.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_orm.png"
+    },
+    {
+      "bytes": 61676,
+      "path": ".godot/imported/realm-lookout_oak.jpg-d75cf517d4836ac43fc5c3db75ecaad2.ctex",
+      "source": "art/settlement/realm-lookout_oak.jpg"
+    },
+    {
+      "bytes": 60378,
+      "path": ".godot/imported/storehouse.glb-73e4583f8a5866193a2664366a98b2c1.scn",
+      "source": "art/settlement/storehouse.glb"
+    },
+    {
+      "bytes": 58948,
+      "path": ".godot/imported/r133c-weathered-reed.png-1a8f3a1ff47d998ff6abefb361e886b4.ctex",
+      "source": "art/frontier_donor/r133c-weathered-reed.png"
+    },
+    {
+      "bytes": 58662,
+      "path": ".godot/imported/siege-workshop.glb-ceb2d1a267290e10bcc4c5b7457fbd09.scn",
+      "source": "art/settlement/siege-workshop.glb"
+    },
+    {
+      "bytes": 58476,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile_plaster.jpg-ed14ceef1b59e8a1f05f5898a56a1e62.ctex",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_plaster.jpg"
+    },
+    {
+      "bytes": 57490,
+      "path": ".godot/imported/stone-keep-compound_earth.jpg-1af5cdb02907f339d3afed3cbeef48f0.ctex",
+      "source": "art/strongholds/stone-keep-compound_earth.jpg"
+    },
+    {
+      "bytes": 57490,
+      "path": ".godot/imported/stone-keep-compound_earth_14.jpg-42ee7ad7dfd59b090a9d1fbe1fe7d297.ctex",
+      "source": "art/strongholds/stone-keep-compound_earth_14.jpg"
+    },
+    {
+      "bytes": 57490,
+      "path": ".godot/imported/stone-keep-ensemble_earth.jpg-1b88f5234cbdde10620b1ab2c5c8211b.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_earth.jpg"
+    },
+    {
+      "bytes": 57490,
+      "path": ".godot/imported/stone-keep-ensemble_earth_14.jpg-055a8155e65e855c35f7496426d8f053.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_earth_14.jpg"
+    },
+    {
+      "bytes": 56896,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile_oak.jpg-a0ff171bfadfd07d61309cbbe0b6a530.ctex",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_oak.jpg"
+    },
+    {
+      "bytes": 56896,
+      "path": ".godot/imported/siege-workshop_oak.jpg-1fab5a60d660a3eb88e0864d9e5f5651.ctex",
+      "source": "art/settlement/siege-workshop_oak.jpg"
+    },
+    {
+      "bytes": 56533,
+      "path": ".godot/imported/realm-lookout.glb-284a4075250fe657a8323d6d3c63cd57.scn",
+      "source": "art/settlement/realm-lookout.glb"
+    },
+    {
+      "bytes": 53980,
+      "path": ".godot/imported/realm-drilled-wheat_wheat_color_1024_256.png-fe192516fb7893c7240b7090d2c5d2a6.ctex",
+      "source": "art/settlement/realm-drilled-wheat_wheat_color_1024_256.png"
+    },
+    {
+      "bytes": 53495,
+      "path": ".godot/imported/fort_curtain_bastion.gltf-7eb37632ec59a2fd1e1979b50b2c66ff.scn",
+      "source": "art/fort/fort_curtain_bastion.gltf"
+    },
+    {
+      "bytes": 52038,
+      "path": ".godot/imported/barracks.glb-5a34e937a1ec2030e20702147b896df0.scn",
+      "source": "art/settlement/barracks.glb"
+    },
+    {
+      "bytes": 50442,
+      "path": ".godot/imported/barracks_boards.jpg-46c2482c6448722d1aee77a5f6c64d6b.ctex",
+      "source": "art/settlement/barracks_boards.jpg"
+    },
+    {
+      "bytes": 50442,
+      "path": ".godot/imported/rider-cottage_boards.jpg-e8b077b8f9e1d19994f44e23dc3a9018.ctex",
+      "source": "art/settlement/rider-cottage_boards.jpg"
+    },
+    {
+      "bytes": 50442,
+      "path": ".godot/imported/stable_boards.jpg-685c6a475c08ad118135b3349cd4d479.ctex",
+      "source": "art/settlement/stable_boards.jpg"
+    },
+    {
+      "bytes": 50442,
+      "path": ".godot/imported/storehouse_boards.jpg-4721a7396c2eb263288c506f756d1194.ctex",
+      "source": "art/settlement/storehouse_boards.jpg"
+    },
+    {
+      "bytes": 50266,
+      "path": ".godot/imported/royal-emblem.png-597a32dd473d5c9dda85c777e4607c95.ctex",
+      "source": "art/native-r76-title/royal-emblem.png"
+    },
+    {
+      "bytes": 50130,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile_leaded.jpg-7f9381812e9a959cbe630137f36aa669.ctex",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_leaded.jpg"
+    },
+    {
+      "bytes": 50130,
+      "path": ".godot/imported/siege-workshop_leaded.jpg-5382bc2eb765bae50e07329f1e1c0b5f.ctex",
+      "source": "art/settlement/siege-workshop_leaded.jpg"
+    },
+    {
+      "bytes": 42344,
+      "path": ".godot/imported/realm-lookout_dirt.jpg-8d6919b26f72b2618cca5c6dba205d48.ctex",
+      "source": "art/settlement/realm-lookout_dirt.jpg"
+    },
+    {
+      "bytes": 40416,
+      "path": ".godot/imported/barracks_masonry.jpg-1887e01668dafb5e78bf6b16363ba410.ctex",
+      "source": "art/settlement/barracks_masonry.jpg"
+    },
+    {
+      "bytes": 40416,
+      "path": ".godot/imported/rider-cottage_masonry.jpg-ea7b0e4fb8331e912e1567471a89dbd2.ctex",
+      "source": "art/settlement/rider-cottage_masonry.jpg"
+    },
+    {
+      "bytes": 40006,
+      "path": ".godot/imported/tevy-norway-spruce-lod2-standard_spruce_bark_normal_64.png-a8d1ac8617f196d8668af488252dab2d.ctex",
+      "source": "art/native-r82-environment/tevy-norway-spruce-lod2-standard_spruce_bark_normal_64.png"
+    },
+    {
+      "bytes": 39736,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_color.png-bd2fc93668facf9743f3115bf3b06178.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_color.png"
+    },
+    {
+      "bytes": 39408,
+      "path": ".godot/imported/rider-cottage_plaster.jpg-111fe3497fce89b95dc356137bc33c9f.ctex",
+      "source": "art/settlement/rider-cottage_plaster.jpg"
+    },
+    {
+      "bytes": 38973,
+      "path": ".godot/imported/fort_curtain.gltf-1e09bb48b6fc0b45091111b92ae75af8.scn",
+      "source": "art/fort/fort_curtain.gltf"
+    },
+    {
+      "bytes": 34814,
+      "path": ".godot/imported/stable.glb-12d127896af236fac7563b8d5b669809.scn",
+      "source": "art/settlement/stable.glb"
+    },
+    {
+      "bytes": 34438,
+      "path": ".godot/imported/rider-cottage_leaded.jpg-aa1fb5bd0373ca7db029b69616ad881d.ctex",
+      "source": "art/settlement/rider-cottage_leaded.jpg"
+    },
+    {
+      "bytes": 33748,
+      "path": ".godot/imported/r132b-stable-roof-nor-128.png-b68a52feb67498400380f5ce4609b5c6.ctex",
+      "source": "art/settlement/r132b-stable-roof-nor-128.png"
+    },
+    {
+      "bytes": 33316,
+      "path": ".godot/imported/rider-cottage_oak.jpg-d8c1e5174e4c00d824c154b9143eac8a.ctex",
+      "source": "art/settlement/rider-cottage_oak.jpg"
+    },
+    {
+      "bytes": 33316,
+      "path": ".godot/imported/stable_oak.jpg-30e0ef8d75da37e0bdc5a4b41135513a.ctex",
+      "source": "art/settlement/stable_oak.jpg"
+    },
+    {
+      "bytes": 33316,
+      "path": ".godot/imported/storehouse_oak.jpg-e8d597c4aeed935e771ca7d4289e7c30.ctex",
+      "source": "art/settlement/storehouse_oak.jpg"
+    },
+    {
+      "bytes": 30370,
+      "path": ".godot/imported/tevy-norway-spruce-lod2-standard_spruce_bark_color_64.png-d2ecd7a80cc84cc526fda67fbab7e5ef.ctex",
+      "source": "art/native-r82-environment/tevy-norway-spruce-lod2-standard_spruce_bark_color_64.png"
+    },
+    {
+      "bytes": 28962,
+      "path": ".godot/imported/r133-authentic-shield_sh_c.jpg-3e6bcb925c11c974d4532515d89ab1ec.ctex",
+      "source": "art/frontier_donor/r133-authentic-shield_sh_c.jpg"
+    },
+    {
+      "bytes": 24220,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_normal.png-daaf98ecd060e98370419a660571dcdf.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_normal.png"
+    },
+    {
+      "bytes": 19884,
+      "path": ".godot/imported/r132b-stable-roof-diff-128.png-8395478df6f47ab6b2b25efe513848f9.ctex",
+      "source": "art/settlement/r132b-stable-roof-diff-128.png"
+    },
+    {
+      "bytes": 18788,
+      "path": ".godot/imported/realm-drilled-wheat_wheat_normal_128.png-843b035d5bf7e15ca6b314595086c6c8.ctex",
+      "source": "art/settlement/realm-drilled-wheat_wheat_normal_128.png"
+    },
+    {
+      "bytes": 17884,
+      "path": ".godot/imported/r133-shield-riders.png-5fea8c61c44b3ddca59c44a98e647afc.ctex",
+      "source": "art/frontier_donor/r133-shield-riders.png"
+    },
+    {
+      "bytes": 17222,
+      "path": ".godot/imported/r133-shield-wardens.png-09ba1cfe154aa91d8c0ffa35b346cded.ctex",
+      "source": "art/frontier_donor/r133-shield-wardens.png"
+    },
+    {
+      "bytes": 17186,
+      "path": ".godot/imported/house.png-7923156ce13f614c0dd1313991d8b6a8.ctex",
+      "source": "ui/portraits/house.png"
+    },
+    {
+      "bytes": 16548,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_orm.png-66c6e267ef53039a95fc8beb15aa6014.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_orm.png"
+    },
+    {
+      "bytes": 16536,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_orm.png-5c3e8273de095823f0579a5b775ae5f4.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_orm.png"
+    },
+    {
+      "bytes": 16226,
+      "path": ".godot/imported/market.png-8a214fc45cbbbc17e48dfb74d2b91673.ctex",
+      "source": "ui/portraits/market.png"
+    },
+    {
+      "bytes": 14508,
+      "path": ".godot/imported/authentic-berry-shrub.glb-e653600b7f1ef4ece9ae45f5def2b5e1.scn",
+      "source": "art/landscape/authentic-berry-shrub.glb"
+    },
+    {
+      "bytes": 14188,
+      "path": ".godot/imported/stable.png-f58811b7bb31828981ad30a4178c4999.ctex",
+      "source": "ui/portraits/stable.png"
+    },
+    {
+      "bytes": 13972,
+      "path": ".godot/imported/siege_crew.png-c364d53839c7ba65457eda520ddb3b34.ctex",
+      "source": "ui/portraits/siege_crew.png"
+    },
+    {
+      "bytes": 13738,
+      "path": ".godot/imported/barracks.png-72ce5477335ee3eda213fc409fbd8723.ctex",
+      "source": "ui/portraits/barracks.png"
+    },
+    {
+      "bytes": 13400,
+      "path": ".godot/imported/siege_workshop.png-824e31d2c4a4d37ff554bd153ac1e99f.ctex",
+      "source": "ui/portraits/siege_workshop.png"
+    },
+    {
+      "bytes": 12996,
+      "path": ".godot/imported/realm-drilled-wheat.glb-3e41b0dcbb1cd2fd2b8742eba3f408a6.scn",
+      "source": "art/settlement/realm-drilled-wheat.glb"
+    },
+    {
+      "bytes": 12690,
+      "path": ".godot/imported/villager.png-1f9be043cd877d169a16019a0086f58d.ctex",
+      "source": "ui/portraits/villager.png"
+    },
+    {
+      "bytes": 12536,
+      "path": ".godot/imported/watchtower.png-4ad2840c1e24faf8f0da8e5f86b0ed15.ctex",
+      "source": "ui/portraits/watchtower.png"
+    },
+    {
+      "bytes": 11439,
+      "path": ".godot/imported/royal_display_hk_fallback.otf-5461b0cfd94c83cb27d5bf75f4391bf1.fontdata",
+      "source": "ui/fonts/royal_display_hk_fallback.otf"
+    },
+    {
+      "bytes": 11364,
+      "path": ".godot/imported/archer.png-398adba6df39acfec278e6bf12dc20cd.ctex",
+      "source": "ui/portraits/archer.png"
+    },
+    {
+      "bytes": 10768,
+      "path": ".godot/imported/woodlot.png-b498b3e86752478e57f36527870ebfc5.ctex",
+      "source": "ui/portraits/woodlot.png"
+    },
+    {
+      "bytes": 10532,
+      "path": ".godot/imported/farm.png-9c2c8e0bfe901d9a0ba95531093574c5.ctex",
+      "source": "ui/portraits/farm.png"
+    },
+    {
+      "bytes": 9890,
+      "path": ".godot/imported/cavalry.png-bfd154e20f4c7552e3e68b116d63abbf.ctex",
+      "source": "ui/portraits/cavalry.png"
+    },
+    {
+      "bytes": 9508,
+      "path": ".godot/imported/castle-keep-lod_ashlar.jpg-b09a8d35b2869583d87cd44ec8ce5ec4.ctex",
+      "source": "art/strongholds/castle-keep-lod_ashlar.jpg"
+    },
+    {
+      "bytes": 9508,
+      "path": ".godot/imported/desert-fortress-lod_ashlar.jpg-470f4d99d7bcd9615dc5771004108d60.ctex",
+      "source": "art/strongholds/desert-fortress-lod_ashlar.jpg"
+    },
+    {
+      "bytes": 9508,
+      "path": ".godot/imported/stone-keep-compound_ashlar.jpg-7cc0f8c5bd17abe0240d27d9f7721c4b.ctex",
+      "source": "art/strongholds/stone-keep-compound_ashlar.jpg"
+    },
+    {
+      "bytes": 9508,
+      "path": ".godot/imported/stone-keep-ensemble_ashlar.jpg-53a97b08ea70ffe7bd26a96fcee2bbc7.ctex",
+      "source": "art/strongholds/stone-keep-ensemble_ashlar.jpg"
+    },
+    {
+      "bytes": 9312,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile_ashlar.jpg-35a55b6b57612137a277f44abc1735f1.ctex",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_ashlar.jpg"
+    },
+    {
+      "bytes": 9312,
+      "path": ".godot/imported/siege-workshop_ashlar.jpg-78d59e325eaa3f52ac48adee83b7bb17.ctex",
+      "source": "art/settlement/siege-workshop_ashlar.jpg"
+    },
+    {
+      "bytes": 8588,
+      "path": ".godot/imported/spearman.png-e56d4dac8e3856449e7aaaeb0666ac50.ctex",
+      "source": "ui/portraits/spearman.png"
+    },
+    {
+      "bytes": 8512,
+      "path": ".godot/imported/armour.png-089f4df263f3d8dfd6a277bf925ec25f.ctex",
+      "source": "ui/portraits/armour.png"
+    },
+    {
+      "bytes": 8394,
+      "path": ".godot/imported/armour.png-dfccefbb6efee9b32dec3985a5ef0314.ctex",
+      "source": "ui/armour.png"
+    },
+    {
+      "bytes": 7910,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_color.png-1eeb61d7ca173f1d1ebcd8e19fcf29fb.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_color.png"
+    },
+    {
+      "bytes": 7686,
+      "path": ".godot/imported/royal_body_hk_fallback.otf-848baf00e2a11f75305b3a784fc1e33d.fontdata",
+      "source": "ui/fonts/royal_body_hk_fallback.otf"
+    },
+    {
+      "bytes": 6878,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_color.png-f7e657c78b0c8c28ef6f3668fb08d688.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_color.png"
+    },
+    {
+      "bytes": 6588,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_orm.png-8bb37533d4169f85c57bea1e3620ecf1.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_orm.png"
+    },
+    {
+      "bytes": 6090,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_normal.png-c4e91107fae762e27cd0f02239810789.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_normal.png"
+    },
+    {
+      "bytes": 5884,
+      "path": ".godot/imported/barracks_ashlar.jpg-6a45475fed48008b8a7de9f6a57fed79.ctex",
+      "source": "art/settlement/barracks_ashlar.jpg"
+    },
+    {
+      "bytes": 5884,
+      "path": ".godot/imported/rider-cottage_ashlar.jpg-ec9040781b83372f11766e0122c3d226.ctex",
+      "source": "art/settlement/rider-cottage_ashlar.jpg"
+    },
+    {
+      "bytes": 5884,
+      "path": ".godot/imported/storehouse_ashlar.jpg-1f23205f88d2d018e10282052b9a5203.ctex",
+      "source": "art/settlement/storehouse_ashlar.jpg"
+    },
+    {
+      "bytes": 2798,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_normal.png-013b374aec2ed964ae96a904767040f6.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_normal.png"
+    },
+    {
+      "bytes": 2444,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_color.png-0a03be7797238955be00a68b8d7dccbe.ctex",
+      "source": "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_color.png"
+    },
+    {
+      "bytes": 1298,
+      "path": ".godot/imported/woodlot.svg-304856acb6a1d6ec79d5b3a0ac5d9e4e.ctex",
+      "source": "ui/woodlot.svg"
+    },
+    {
+      "bytes": 1244,
+      "path": ".godot/imported/farm.svg-157c09e85ca0421d3ab50e325a4517c2.ctex",
+      "source": "ui/farm.svg"
+    },
+    {
+      "bytes": 1154,
+      "path": ".godot/imported/watchtower.svg-9eff8c55622cd01e3cef4caac58ff079.ctex",
+      "source": "ui/watchtower.svg"
+    },
+    {
+      "bytes": 1098,
+      "path": ".godot/imported/forward_depot.svg-b7b9d1c85856e7945e15547399668184.ctex",
+      "source": "ui/forward_depot.svg"
+    },
+    {
+      "bytes": 1010,
+      "path": ".godot/imported/man-at-arms_metal-rough.png-b6a0befa84b68acecc6bc3ba6e67819c.ctex",
+      "source": "art/frontier_donor/man-at-arms_metal-rough.png"
+    },
+    {
+      "bytes": 924,
+      "path": ".godot/imported/storehouse.svg-e88841faf8143a0fdab7c8117867e0d3.ctex",
+      "source": "ui/storehouse.svg"
+    },
+    {
+      "bytes": 850,
+      "path": ".godot/imported/stable.svg-28210c4eff8a67c2156a79e99cad298b.ctex",
+      "source": "ui/stable.svg"
+    },
+    {
+      "bytes": 840,
+      "path": ".godot/imported/cavalry.svg-ab7a17ee86c4129e5ab9fd8e2dbe4f9e.ctex",
+      "source": "ui/cavalry.svg"
+    },
+    {
+      "bytes": 814,
+      "path": ".godot/imported/siege_crew.svg-e1a38c356e9560183b91b7a4b0ce6303.ctex",
+      "source": "ui/siege_crew.svg"
+    },
+    {
+      "bytes": 808,
+      "path": ".godot/imported/market.svg-531fe774f5e7570bd056ac80debc09f6.ctex",
+      "source": "ui/market.svg"
+    },
+    {
+      "bytes": 692,
+      "path": ".godot/imported/archer.svg-932ddc209c23f5424146aceda6624e2d.ctex",
+      "source": "ui/archer.svg"
+    },
+    {
+      "bytes": 678,
+      "path": ".godot/imported/barracks.svg-b12e0a81431406022ac986c984e17385.ctex",
+      "source": "ui/barracks.svg"
+    },
+    {
+      "bytes": 558,
+      "path": ".godot/imported/spearman.svg-acf83e594146aa927b71bb1c0a92ecd1.ctex",
+      "source": "ui/spearman.svg"
+    },
+    {
+      "bytes": 520,
+      "path": ".godot/imported/house.svg-fc88c34cb5c025ca22be1b2995a90365.ctex",
+      "source": "ui/house.svg"
+    },
+    {
+      "bytes": 480,
+      "path": ".godot/imported/siege_workshop.svg-a6f10d62af3511e4e07e76aee2503a5b.ctex",
+      "source": "ui/siege_workshop.svg"
+    }
+  ],
+  "largest_entries": [
+    {
+      "bytes": 4766204,
+      "md5": "8014f4dace676a62ed71b3dd76119dae",
+      "offset": 67407584,
+      "path": "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin"
+    },
+    {
+      "bytes": 3839924,
+      "md5": "1154ad6a83952dc50e14d27e236caa86",
+      "offset": 86254176,
+      "path": "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin"
+    },
+    {
+      "bytes": 3768092,
+      "md5": "6d2fef7d56387ea281ceaf6d3238e048",
+      "offset": 92711776,
+      "path": "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin"
+    },
+    {
+      "bytes": 3459427,
+      "md5": "0a1350644116c58a19908b22f569bf8e",
+      "offset": 81294096,
+      "path": "art/native-r82-architecture/clay_roof_tiles_02_diff_2k.jpg.bin"
+    },
+    {
+      "bytes": 3034644,
+      "md5": "81a7282eec920b55d045f5200a5a2bb5",
+      "offset": 75700240,
+      "path": "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin"
+    },
+    {
+      "bytes": 2788295,
+      "md5": "e03c3884e3a1f13dc838a4eee9af4dab",
+      "offset": 96479872,
+      "path": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin"
+    },
+    {
+      "bytes": 2628644,
+      "md5": "d3a847bba3ab74dc2959222f9ecdaee9",
+      "offset": 62754656,
+      "path": "art/native-r82-environment/leafy_grass_nor_gl_derived_1k.png.bin"
+    },
+    {
+      "bytes": 2132786,
+      "md5": "b1d5acc68f01e4dc8fed8fda893e2e3d",
+      "offset": 99268176,
+      "path": "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin"
+    },
+    {
+      "bytes": 1996574,
+      "md5": "7887ad3a0b97d2c485f2428de82f322a",
+      "offset": 65385936,
+      "path": "art/native-r82-environment/grass_path_2_nor_gl_derived_1k.png.bin"
+    },
+    {
+      "bytes": 1901798,
+      "md5": "002f1329806f933cf95960d59d4f2016",
+      "offset": 30818608,
+      "path": "art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn"
+    },
+    {
+      "bytes": 1838933,
+      "md5": "2bd2c8593d8cbaea04878203be4bc7ad",
+      "offset": 73291552,
+      "path": "art/native-r80-paid-halls/roof_slates_02_diff_2k.jpg.bin"
+    },
+    {
+      "bytes": 1711038,
+      "md5": "151160646e19d9587a6268d50e59bcdf",
+      "offset": 91000736,
+      "path": "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin"
+    },
+    {
+      "bytes": 1665006,
+      "md5": "fea762388ec3e7a12ad9a7dba39b7079",
+      "offset": 8868480,
+      "path": "art/frontier_donor/vinish-farmer-work-native.scn"
+    },
+    {
+      "bytes": 1500627,
+      "md5": "4f7c7ba17d4458ee51a6f53c8a64df3e",
+      "offset": 84753536,
+      "path": "art/native-r82-architecture/medieval_blocks_03_nor_gl_r82_1k.jpg.bin"
+    },
+    {
+      "bytes": 1368146,
+      "md5": "82d378efde5f7a84348546cc447dcee0",
+      "offset": 18696528,
+      "path": ".godot/imported/valley-title-artwork.webp-ec847877dce1661c5af6576e0d9a5b2c.ctex"
+    },
+    {
+      "bytes": 1081941,
+      "md5": "ed5883f195715ff0f1e92e052d1f6bd6",
+      "offset": 42202960,
+      "path": "art/strongholds/forecourt/wall_diff_512.res"
+    },
+    {
+      "bytes": 1046047,
+      "md5": "0face74350d1bc3c05bdcf4ec5ed3fd5",
+      "offset": 40145440,
+      "path": "art/strongholds/forecourt/court_nor_gl_512.res"
+    },
+    {
+      "bytes": 1026366,
+      "md5": "6b168c161278d9c99d5e80db49b4122c",
+      "offset": 26455024,
+      "path": "art/settlement/r090-cc0-forge-calibrated.res"
+    },
+    {
+      "bytes": 1021304,
+      "md5": "d156f9ff5fdc31b76b05f02016d6fce0",
+      "offset": 79416176,
+      "path": "art/native-r80-paid-halls/roof_slates_02_nor_gl_r66_1k.jpg.bin"
+    },
+    {
+      "bytes": 1011459,
+      "md5": "0cf43da14228357edc19669bf97b6c25",
+      "offset": 41191488,
+      "path": "art/strongholds/forecourt/wall_arm_512.res"
+    },
+    {
+      "bytes": 1007102,
+      "md5": "8a6e4eb556a1693db709bc3fac7b3cda",
+      "offset": 43284912,
+      "path": "art/strongholds/forecourt/wall_nor_gl_512.res"
+    },
+    {
+      "bytes": 991636,
+      "md5": "0d8299ccbf3b2d73f5f29e0dc35cb41c",
+      "offset": 39153792,
+      "path": "art/strongholds/forecourt/court_diff_512.res"
+    },
+    {
+      "bytes": 944622,
+      "md5": "24b6ebd0a260e1b0de4136e91fcad2b2",
+      "offset": 22654048,
+      "path": ".godot/imported/cottage.glb-beb3b312a91eb07bc353f45dd765ab38.scn"
+    },
+    {
+      "bytes": 911787,
+      "md5": "a6955464629b92f08a47183e5cfea1d7",
+      "offset": 72379760,
+      "path": "art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin"
+    },
+    {
+      "bytes": 901123,
+      "md5": "3abf936c9a458467ed0ff75f4ba30e06",
+      "offset": 90094112,
+      "path": "art/native-r82-architecture/clay_roof_tiles_02_nor_gl_r82_cw90_1k.jpg.bin"
+    },
+    {
+      "bytes": 745602,
+      "md5": "aca45fa3cf3f2ab55dd07e28cb49f3af",
+      "offset": 38408176,
+      "path": "art/strongholds/forecourt/court_arm_512.res"
+    },
+    {
+      "bytes": 736230,
+      "md5": "cd9bf8d0db9b8f5c65f158ece025cb5b",
+      "offset": 28010480,
+      "path": ".godot/imported/realm-furrows-normal.jpg-e162da2c58bc6b5d45c8b347b016d4d9.ctex"
+    },
+    {
+      "bytes": 709240,
+      "md5": "52e7fb8ecf5e6407ee08d3636d17d1f0",
+      "offset": 1387856,
+      "path": ".godot/imported/meadow_photo.jpg-af7d4784e42656080691fb736e109be5.ctex"
+    },
+    {
+      "bytes": 681275,
+      "md5": "619de8f907a39a3c4b3caab48a4993a9",
+      "offset": 78734896,
+      "path": "art/native-r80-paid-halls/roof_slates_02_arm_r66_1k.jpg.bin"
+    },
+    {
+      "bytes": 614554,
+      "md5": "53e88ef25d1413ef06c49b9270b3d9af",
+      "offset": 17795792,
+      "path": ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_normal.png-0b9a9f68a1dbf3585c263df97769d06b.ctex"
+    },
+    {
+      "bytes": 613792,
+      "md5": "c9071dbd6ff0ab743d3f2cfedf57e2fd",
+      "offset": 30204528,
+      "path": ".godot/imported/realm-lookout_teamroof_normal.jpg-3a2a13942e8878c97c948cf15bc5adaf.ctex"
+    },
+    {
+      "bytes": 612602,
+      "md5": "df0ab6fcf2c4add060c5728b6f9afdc7",
+      "offset": 25842112,
+      "path": ".godot/imported/guarded-half-timbered-house-mobile_tiles_normal.jpg-3dcac69fd09cc9a83a338e6012259021.ctex"
+    },
+    {
+      "bytes": 612602,
+      "md5": "df0ab6fcf2c4add060c5728b6f9afdc7",
+      "offset": 35057984,
+      "path": ".godot/imported/siege-workshop_tiles_normal.jpg-3c55b379fb1b2fcd8f6eabcd270c2325.ctex"
+    },
+    {
+      "bytes": 608124,
+      "md5": "7607e1cc7d99a6f396cc0f9192bdc7f8",
+      "offset": 45210352,
+      "path": ".godot/imported/castle-keep-lod_slate_normal.jpg-0375a061ed7691b626fa808841c95204.ctex"
+    },
+    {
+      "bytes": 608124,
+      "md5": "7607e1cc7d99a6f396cc0f9192bdc7f8",
+      "offset": 49066224,
+      "path": ".godot/imported/stone-keep-compound_slate_normal.jpg-e960bd93f81bdf26ac4caf6806db51dd.ctex"
+    }
+  ],
+  "new_raw_asset_count": 19,
+  "pack_bytes": 101688060,
+  "pack_sha256": "a93723fc9b58881a209b0071e0e08d1a12671f88de279374bcc89293c79b5e40",
+  "packed_entry_count": 1983,
+  "potential_exact_in_pack_duplicate_bytes": 12419178,
+  "raw_art_bytes": 38401515,
+  "raw_art_files": [
+    {
+      "bytes": 2788295,
+      "path": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/grass_path_2_diff_2k.jpg"
+      ],
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+    },
+    {
+      "bytes": 4766204,
+      "path": "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/leafy_grass_diff_2k.jpg"
+      ],
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+    },
+    {
+      "bytes": 1711038,
+      "path": "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/modular_fort_01_wall_arm_derived_1k.png"
+      ],
+      "sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe"
+    },
+    {
+      "bytes": 3768092,
+      "path": "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/modular_fort_01_wall_diff_2k.jpg"
+      ],
+      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041"
+    },
+    {
+      "bytes": 2132786,
+      "path": "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/modular_fort_01_wall_nor_gl_derived_1k.png"
+      ],
+      "sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2"
+    },
+    {
+      "bytes": 569729,
+      "path": "art/native-r80-paid-halls/medieval_wood_arm_r66_1k.jpg.bin",
+      "same_bytes_stage_asset_paths": [],
+      "sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095"
+    },
+    {
+      "bytes": 3034644,
+      "path": "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin",
+      "same_bytes_stage_asset_paths": [],
+      "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413"
+    },
+    {
+      "bytes": 911787,
+      "path": "art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin",
+      "same_bytes_stage_asset_paths": [],
+      "sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99"
+    },
+    {
+      "bytes": 681275,
+      "path": "art/native-r80-paid-halls/roof_slates_02_arm_r66_1k.jpg.bin",
+      "same_bytes_stage_asset_paths": [],
+      "sha256": "057f0be2136690ea9cc141829a56f144021f004337662bd877a636e1434d0568"
+    },
+    {
+      "bytes": 1838933,
+      "path": "art/native-r80-paid-halls/roof_slates_02_diff_2k.jpg.bin",
+      "same_bytes_stage_asset_paths": [],
+      "sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4"
+    },
+    {
+      "bytes": 1021304,
+      "path": "art/native-r80-paid-halls/roof_slates_02_nor_gl_r66_1k.jpg.bin",
+      "same_bytes_stage_asset_paths": [],
+      "sha256": "aa776f439d73918958eb7e33700fb8423232d56272edfe14508b97ceb3a23b5b"
+    },
+    {
+      "bytes": 444109,
+      "path": "art/native-r82-architecture/clay_roof_tiles_02_arm_r82_cw90_1k.jpg.bin",
+      "same_bytes_stage_asset_paths": [],
+      "sha256": "731d534a5d1a92c2f8b63c7a3726f042c5c401e118cf92d85b23a4958a0b74a5"
+    },
+    {
+      "bytes": 3459427,
+      "path": "art/native-r82-architecture/clay_roof_tiles_02_diff_2k.jpg.bin",
+      "same_bytes_stage_asset_paths": [],
+      "sha256": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731"
+    },
+    {
+      "bytes": 901123,
+      "path": "art/native-r82-architecture/clay_roof_tiles_02_nor_gl_r82_cw90_1k.jpg.bin",
+      "same_bytes_stage_asset_paths": [],
+      "sha256": "c1a0398d0b93eb7e5572ca154d867924d1f5da044467e307d72b796cf2a0dbd7"
+    },
+    {
+      "bytes": 407000,
+      "path": "art/native-r82-architecture/medieval_blocks_03_arm_r82_1k.jpg.bin",
+      "same_bytes_stage_asset_paths": [],
+      "sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a"
+    },
+    {
+      "bytes": 3839924,
+      "path": "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin",
+      "same_bytes_stage_asset_paths": [],
+      "sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902"
+    },
+    {
+      "bytes": 1500627,
+      "path": "art/native-r82-architecture/medieval_blocks_03_nor_gl_r82_1k.jpg.bin",
+      "same_bytes_stage_asset_paths": [],
+      "sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5"
+    },
+    {
+      "bytes": 1996574,
+      "path": "art/native-r82-environment/grass_path_2_nor_gl_derived_1k.png.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/grass_path_2_nor_gl_derived_1k.png"
+      ],
+      "sha256": "a1225243fbb67d244bf36ab8493c7a961dfbe9f7461f5c3bdd8abf0685d86b12"
+    },
+    {
+      "bytes": 2628644,
+      "path": "art/native-r82-environment/leafy_grass_nor_gl_derived_1k.png.bin",
+      "same_bytes_stage_asset_paths": [
+        "assets/hd-material-r54/leafy_grass_nor_gl_derived_1k.png"
+      ],
+      "sha256": "c8591f9b01112d33c9227d62ec2a9d0cfccdb08bc7e24c204031d9456c14e957"
+    }
+  ],
+  "schema": "vc-r84-actual-r83-pack-bandwidth-audit/1",
+  "stage_receipt_sha256": "fe6a264f80d7a52c4b66824a1114d52f87783306199d1394d2d40818454be742"
+}

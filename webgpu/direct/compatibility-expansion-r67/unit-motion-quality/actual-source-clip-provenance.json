@@ -1,0 +1,154 @@
+{
+  "scope": "exact original GLB animation JSON metadata only, no playback/game runtime or motion quality claim",
+  "sources": {
+    "art/frontier_units/spearman.glb": {
+      "sha256": "b8c3771d00fe23903a1626f3b6f07ccc32157425c8a00b4f6eceb59a0e4bddc1",
+      "bytes": 998968,
+      "licensed_animation_metadata": {
+        "attack": {
+          "seconds": 1,
+          "channels": 75,
+          "rotation_channels": 25
+        },
+        "death": {
+          "seconds": 1.5,
+          "channels": 75,
+          "rotation_channels": 25
+        },
+        "hit": {
+          "seconds": 0.4166666666666667,
+          "channels": 75,
+          "rotation_channels": 25
+        },
+        "idle": {
+          "seconds": 2.4166666666666665,
+          "channels": 75,
+          "rotation_channels": 25
+        },
+        "walk": {
+          "seconds": 0.8333333333333334,
+          "channels": 75,
+          "rotation_channels": 25
+        }
+      }
+    },
+    "art/frontier_units/archer.glb": {
+      "sha256": "802a9be2b7b21b78ca4374602aa2e4be3a4128361fd58271853f3652002e5d7d",
+      "bytes": 1167568,
+      "licensed_animation_metadata": {
+        "attack": {
+          "seconds": 1,
+          "channels": 72,
+          "rotation_channels": 24
+        },
+        "death": {
+          "seconds": 1.5,
+          "channels": 72,
+          "rotation_channels": 24
+        },
+        "hit": {
+          "seconds": 0.4166666666666667,
+          "channels": 72,
+          "rotation_channels": 24
+        },
+        "idle": {
+          "seconds": 2.4166666666666665,
+          "channels": 72,
+          "rotation_channels": 24
+        },
+        "walk": {
+          "seconds": 0.8333333333333334,
+          "channels": 72,
+          "rotation_channels": 24
+        }
+      }
+    },
+    "art/frontier_units/spearman-role-art.glb": {
+      "sha256": "3fcaa584746aab8b6819324c23cd0cf63d6e4f85dd03a3d32f3d3b6492ae59ef",
+      "bytes": 998968,
+      "licensed_animation_metadata": {
+        "attack": {
+          "seconds": 1,
+          "channels": 75,
+          "rotation_channels": 25
+        },
+        "death": {
+          "seconds": 1.5,
+          "channels": 75,
+          "rotation_channels": 25
+        },
+        "hit": {
+          "seconds": 0.4166666666666667,
+          "channels": 75,
+          "rotation_channels": 25
+        },
+        "idle": {
+          "seconds": 2.4166666666666665,
+          "channels": 75,
+          "rotation_channels": 25
+        },
+        "walk": {
+          "seconds": 0.8333333333333334,
+          "channels": 75,
+          "rotation_channels": 25
+        }
+      }
+    },
+    "art/frontier_units/archer-role-art.glb": {
+      "sha256": "07762832df37b57452e878fb9759849ef2806943e82a9e9d59e034b9035bb66e",
+      "bytes": 1167568,
+      "licensed_animation_metadata": {
+        "attack": {
+          "seconds": 1,
+          "channels": 72,
+          "rotation_channels": 24
+        },
+        "death": {
+          "seconds": 1.5,
+          "channels": 72,
+          "rotation_channels": 24
+        },
+        "hit": {
+          "seconds": 0.4166666666666667,
+          "channels": 72,
+          "rotation_channels": 24
+        },
+        "idle": {
+          "seconds": 2.4166666666666665,
+          "channels": 72,
+          "rotation_channels": 24
+        },
+        "walk": {
+          "seconds": 0.8333333333333334,
+          "channels": 72,
+          "rotation_channels": 24
+        }
+      }
+    },
+    "art/frontier_units/licenses/quaternius-ual2.txt": {
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+      "bytes": 332
+    },
+    "art/frontier_units/licenses/quaternius-ual.txt": {
+      "sha256": "6d01f55c6e4c49a2c9963e147e561945ae2c83958c8ca667d90a6bffdbfac061",
+      "bytes": 332
+    },
+    "art/frontier_units/licenses/quaternius-outfits.txt": {
+      "sha256": "2202cc2f608c4210790b112e5f121bc2e7f8dced7b5b1c7f4be6203461bdebbb",
+      "bytes": 728
+    },
+    "art/frontier_units/licenses/quaternius-base.txt": {
+      "sha256": "0f4beaf0fe360a7732e58bbe3dbf60a2422367fbea60cb9ea4add968f383268e",
+      "bytes": 806
+    },
+    "art/frontier_units/licenses/kaykit-animations.txt": {
+      "sha256": "373b159044d1a886ed15f57ca5a7673ba14e2623c460283452705f2056912ed9",
+      "bytes": 1548
+    },
+    "art/frontier_donor/ASSET-CREDITS.txt": {
+      "sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+      "bytes": 7377
+    }
+  },
+  "original_licenses": "Quaternius and KayKit CC0, existing donor credits preserved; no external model downloaded"
+}

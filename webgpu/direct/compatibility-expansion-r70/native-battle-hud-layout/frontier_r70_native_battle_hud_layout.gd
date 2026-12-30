@@ -1,0 +1,343 @@
+extends RefCounted
+## R70 exact 4P native presentation layout, no gameplay data or command logic.
+## Retain all actual controls, their signal connections, visibility/disabled
+## state, pending cancel, art/price nodes and native world exclusion discovery.
+const SafeConsole=preload("res://frontier_v9_pocket_tactical_console.gd")
+const GAP:=7.
+var root:Control
+var header:PanelContainer
+var ledger:HBoxContainer
+var status_dock:PanelContainer
+var nav:PanelContainer
+var home:Button
+var menu:Button
+var pause:Button
+var map:Control
+var expand:Button
+var commands:PanelContainer
+var feedback:PanelContainer
+var view
+var busy:=false
+var safe_dirty:=true
+var cached_safe:=Rect2()
+var cached_size:=Vector2.ZERO
+var touch_min:=0.
+var cached_css_scale:=1.
+
+func _panel(fill:Color,edge:Color,margins:Vector4)->StyleBoxFlat:
+	var skin:=StyleBoxFlat.new()
+	skin.bg_color=fill
+	skin.border_color=edge
+	skin.set_border_width_all(1)
+	skin.set_corner_radius_all(3)
+	skin.content_margin_left=margins.x
+	skin.content_margin_top=margins.y
+	skin.content_margin_right=margins.z
+	skin.content_margin_bottom=margins.w
+	skin.shadow_size=2
+	skin.shadow_color=Color("#050e0b80")
+	skin.shadow_offset=Vector2(0.,1.)
+	return skin
+
+func active(v)->bool:
+	return is_instance_valid(root) and root.is_inside_tree() and is_instance_valid(commands) and v.r102_command==commands and v.map_panel==map and is_instance_valid(v.pause_ui) and v.pause_ui.open_button==pause and v._lab_scope() and not v.title_active
+
+func mount(v)->bool:
+	# All actual hierarchy checks precede any mutation; no guessed alternate
+	# controls or generic replacement. Unknown route keeps original layout.
+	if not v._console_active() or not v.compact_grid_retract_enabled() or not v.r102_command_row is VBoxContainer:return false
+	if not is_instance_valid(v.r102_command) or not is_instance_valid(v.r102_feedback) or not is_instance_valid(v.map_panel) or not is_instance_valid(v.map_expand_button) or not is_instance_valid(v.pause_ui):return false
+	var parent:=v.r102_command.get_parent() as Control
+	if parent==null:return false
+	var h:=parent.get_node_or_null("TeamHeader") as PanelContainer
+	var d:=parent.get_node_or_null("RealmNavigationDock") as PanelContainer
+	if h==null or d==null:return false
+	var l:=h.find_child("RealmResourceLedger",true,false) as HBoxContainer
+	var c:=h.find_child("RealmMatchStatusColumn",true,false) as VBoxContainer
+	var hb:=d.find_child("TeamHome",true,false) as Button
+	var mb:=d.find_child("RealmMatchMenu",true,false) as Button
+	var pb:=v.pause_ui.open_button as Button
+	if l==null or c==null or hb==null or mb==null or pb==null or c.get_parent()!=l or v.resource_values.size()!=3:return false
+	if not is_instance_valid(v.realm_hud_title) or not is_instance_valid(v.score_value):return false
+	var tiles:Array=[]
+	for k in 3:
+		var tile:=l.get_node_or_null("ResourceLedger%d"%k) as PanelContainer
+		if tile==null or tile.get_child_count()!=1:return false
+		var pair:=tile.get_child(0) as VBoxContainer
+		var value:=tile.find_child("ResourceAmount",true,false) as Label
+		var legend:=tile.find_child("ResourceName",true,false) as Label
+		var icon:=tile.find_child("ResourceSymbol",true,false) as TextureRect
+		if pair==null or value==null or legend==null or icon==null:return false
+		var heading:=legend.get_parent() as HBoxContainer
+		if heading==null or heading.get_parent()!=pair or icon.get_parent()!=heading or value.get_parent()!=pair or value!=v.resource_values[k]:return false
+		tiles.append([tile,pair,heading,value,legend,icon])
+	root=parent
+	view=v
+	header=h
+	ledger=l
+	nav=d
+	home=hb
+	menu=mb
+	pause=pb
+	map=v.map_panel
+	expand=v.map_expand_button
+	commands=v.r102_command
+	feedback=v.r102_feedback
+	# Genuine bank labels move into one compact resource rail. No duplicate
+	# labels or values; base refresh still writes the same native labels.
+	for row:Array in tiles:
+		var tile:PanelContainer=row[0]
+		var pair:VBoxContainer=row[1]
+		var heading:HBoxContainer=row[2]
+		var value:Label=row[3]
+		var legend:Label=row[4]
+		var icon:TextureRect=row[5]
+		value.reparent(heading,false)
+		heading.move_child(value,heading.get_child_count()-1)
+		heading.add_theme_constant_override("separation",4)
+		legend.add_theme_font_size_override("font_size",15)
+		icon.custom_minimum_size=Vector2(18.,18.)
+		tile.custom_minimum_size=Vector2.ZERO
+		pair.custom_minimum_size=Vector2.ZERO
+		tile.add_theme_stylebox_override("panel",_panel(Color.TRANSPARENT,Color("#a68d5b40"),Vector4(5.,0.,5.,0.)))
+	ledger.add_theme_constant_override("separation",4)
+	header.add_theme_stylebox_override("panel",_panel(Color("#13231eea"),Color("#b3a06c"),Vector4(5.,1.,5.,1.)))
+	# Actual match/age/score/pop labels and hidden status remain intact.
+	status_dock=PanelContainer.new()
+	status_dock.name="R70ActualMatchStatusDock"
+	status_dock.mouse_filter=Control.MOUSE_FILTER_STOP
+	status_dock.add_theme_stylebox_override("panel",_panel(Color("#13231eea"),Color("#b3a06c"),Vector4(7.,2.,7.,2.)))
+	root.add_child(status_dock)
+	root.move_child(status_dock,header.get_index()+1) # behind actual pause/map modals
+	c.reparent(status_dock,false)
+	c.custom_minimum_size.x=0.
+	c.add_theme_constant_override("separation",0)
+	v.realm_hud_title.add_theme_font_size_override("font_size",17)
+	v.score_value.add_theme_font_size_override("font_size",16)
+	nav.add_theme_stylebox_override("panel",_panel(Color("#13231eea"),Color("#b3a06c"),Vector4(3.,2.,3.,2.)))
+	commands.add_theme_stylebox_override("panel",_panel(Color("#13231ee6"),Color("#9e8d60"),Vector4(4.,3.,4.,3.)))
+	feedback.add_theme_stylebox_override("panel",_panel(Color("#13231ee6"),Color("#9e8d60"),Vector4(6.,3.,6.,3.)))
+	# Preserve all actual command cell art/minimums and original hint/status.
+	if is_instance_valid(v.hint_label):v.hint_label.add_theme_font_size_override("font_size",16)
+	# Positions only. Real pause remains a child of its pause owner; modal
+	# visibility and native bridge exclusion discovery continue unchanged.
+	for node:Control in [header,status_dock,nav,pause,map,expand,commands,feedback]:
+		node.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		node.grow_horizontal=Control.GROW_DIRECTION_END
+		node.grow_vertical=Control.GROW_DIRECTION_END
+	# Signal updates deferred so actual native minimum changes get a reflow.
+	root.resized.connect(_invalidate,CONNECT_DEFERRED)
+	for node:Control in [header,status_dock,nav,pause,expand]:
+		node.minimum_size_changed.connect(_request_reflow,CONNECT_DEFERRED)
+	_request_reflow()
+	reflow(v)
+	return true
+
+func _invalidate():
+	safe_dirty=true
+	_request_reflow()
+
+func _request_reflow():
+	if is_instance_valid(root) and active(view):reflow(view)
+
+func _safe(v)->Rect2:
+	if not safe_dirty and root.size==cached_size:return cached_safe
+	cached_size=root.size
+	var safe:Rect2=SafeConsole.safe_area(v)
+	var logical_scale:Vector2=v.get_viewport().get_stretch_transform().get_scale().abs()
+	cached_css_scale=maxf(.1,minf(logical_scale.x,logical_scale.y))
+	# On Web read actual CSS safe-area only on viewport changes, not on every
+	# game tick. Probe removed immediately; no storage, input or match changes.
+	if OS.has_feature("web"):
+		var raw=JavaScriptBridge.eval("""(()=>{const c=document.getElementById('canvas');if(!c)return '';const r=c.getBoundingClientRect();if(!r.width||!r.height)return '';const d=document.createElement('div');d.style.cssText='position:fixed;pointer-events:none;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.appendChild(d);const s=getComputedStyle(d);const q=[r.width,r.height,parseFloat(s.paddingTop)||0,parseFloat(s.paddingRight)||0,parseFloat(s.paddingBottom)||0,parseFloat(s.paddingLeft)||0];d.remove();return JSON.stringify(q)})()""",true)
+		if raw is String:
+			var values=JSON.parse_string(raw)
+			if values is Array and values.size()==6 and float(values[0])>0. and float(values[1])>0.:
+				var rx:=root.size.x/float(values[0])
+				var ry:=root.size.y/float(values[1])
+				cached_css_scale=1./maxf(rx,ry)
+				var l:=float(values[5])*rx
+				var t:=float(values[2])*ry
+				var r:=float(values[3])*rx
+				var b:=float(values[4])*ry
+				var css:=Rect2(l,t,maxf(0.,root.size.x-l-r),maxf(0.,root.size.y-t-b))
+				if css.has_area() and safe.intersects(css):safe=safe.intersection(css)
+	cached_safe=safe.grow(-6.) if safe.size.x>20. and safe.size.y>20. else safe
+	safe_dirty=false
+	return cached_safe
+
+func _button_touch(b:Button,side:float):
+	b.custom_minimum_size=Vector2(side,side)
+	b.add_theme_font_size_override("font_size",20)
+	for state:String in ["normal","hover","pressed","disabled"]:
+		var s:StyleBox=b.get_theme_stylebox(state).duplicate()
+		s.content_margin_left=6.
+		s.content_margin_right=6.
+		s.content_margin_top=4.
+		s.content_margin_bottom=4.
+		b.add_theme_stylebox_override(state,s)
+
+func _place(c:Control,r:Rect2):
+	# All panels are actual viewport-root children, except the real pause
+	# open button; keep that control attached to its real pause parent.
+	var p:=c.get_parent() as Control
+	var local:=r.position if p==null else p.get_global_transform().affine_inverse()*r.position
+	if not c.position.is_equal_approx(local):c.position=local
+	if not c.size.is_equal_approx(r.size):c.size=r.size
+
+func _minimum(c:Control)->Vector2:
+	var m:=c.get_combined_minimum_size()
+	return Vector2(ceilf(m.x),ceilf(m.y))
+
+func _top_layout(safe:Rect2)->float:
+	var hm:=_minimum(header)
+	var sm:=_minimum(status_dock)
+	var nm:=_minimum(nav)
+	var pm:=_minimum(pause)
+	var right_w:=nm.x+GAP+pm.x
+	var right_h:=maxf(nm.y,pm.y)
+	var left_w:=hm.x
+	var left_h:=hm.y
+	var y:=safe.position.y
+	var right_x:=safe.end.x-right_w
+	# Preserve all status info. If the actual touch-target minimums don't fit
+	# one row, use a second/third header row instead of overlapping controls.
+	var same_right:=left_w+GAP+right_w<=safe.size.x
+	var ry:=y if same_right else y+left_h+GAP
+	_place(header,Rect2(Vector2(safe.position.x,y),hm))
+	_place(nav,Rect2(Vector2(right_x,ry),nm))
+	_place(pause,Rect2(Vector2(safe.end.x-pm.x,ry),pm))
+	var status_x:=safe.position.x+left_w+GAP
+	if same_right and status_x+sm.x+GAP<=right_x:
+		_place(status_dock,Rect2(Vector2(status_x,y),sm))
+		return y+maxf(maxf(left_h,right_h),sm.y)
+	if not same_right and safe.position.x+sm.x+GAP<=right_x:
+		_place(status_dock,Rect2(Vector2(safe.position.x,ry),sm))
+		return ry+maxf(right_h,sm.y)
+	var sy:=maxf(y+left_h,ry+right_h)+GAP
+	_place(status_dock,Rect2(Vector2(safe.position.x,sy),sm))
+	return sy+sm.y
+
+func _grid_minimum(grid:GridContainer)->Vector2:
+	var cells:Array[Vector2]=[]
+	for c:Node in grid.get_children():
+		if c is Control and c.visible:cells.append(c.get_combined_minimum_size())
+	if cells.is_empty():return Vector2.ZERO
+	var cols:=mini(maxi(1,grid.columns),cells.size())
+	var rows:=ceili(float(cells.size())/float(cols))
+	var widths:PackedFloat32Array=PackedFloat32Array()
+	var heights:PackedFloat32Array=PackedFloat32Array()
+	widths.resize(cols)
+	heights.resize(rows)
+	for j in cells.size():
+		var col:=j%cols
+		var row:=floori(float(j)/float(cols))
+		widths[col]=maxf(widths[col],cells[j].x)
+		heights[row]=maxf(heights[row],cells[j].y)
+	var x:=float(cols-1)*grid.get_theme_constant("h_separation")
+	var y:=float(rows-1)*grid.get_theme_constant("v_separation")
+	for a:float in widths:x+=a
+	for b:float in heights:y+=b
+	return Vector2(x,y)
+
+# Calculate visible native VBox min without waiting for its deferred container
+# layout after grid column changes. All values from the real visible controls.
+func _deck_min(v,narrowest:bool)->Vector2:
+	var row:BoxContainer=v.r102_command_row
+	var skin:StyleBox=commands.get_theme_stylebox("panel")
+	var width:=0.
+	var height:=0.
+	var count:=0
+	for n:Node in row.get_children():
+		if not n is Control or not n.visible:continue
+		var m:Vector2=n.get_combined_minimum_size()
+		if n==v.compact_action_grid:
+			if narrowest:
+				m=Vector2.ZERO
+				for c:Node in n.get_children():
+					if c is Control and c.visible:m.x=maxf(m.x,c.get_combined_minimum_size().x)
+			else:m=_grid_minimum(n)
+		width=maxf(width,m.x)
+		height+=m.y
+		count+=1
+	height+=float(maxi(count-1,0))*row.get_theme_constant("separation")
+	return (Vector2(width,height)+skin.get_minimum_size()).ceil()
+
+func _footer_plan(safe:Rect2,side:bool,map_size:Vector2,expand_size:Vector2,fs:Vector2,ds:Vector2)->Dictionary:
+	var dock_w:=map_size.x+GAP+expand_size.x
+	var dock_h:=maxf(map_size.y,expand_size.y)
+	var bottom:=safe.end.y
+	var deck_r:=Rect2(Vector2(safe.end.x-ds.x,bottom-ds.y),ds)
+	var my:=bottom-dock_h if side else deck_r.position.y-GAP-dock_h
+	var mx:=safe.position.x
+	var fx:=mx+dock_w+GAP
+	var fy:=bottom-fs.y if side else my+dock_h-fs.y
+	if side and fx+fs.x+GAP>deck_r.position.x:
+		fx=safe.end.x-fs.x
+		fy=deck_r.position.y-GAP-fs.y
+	elif not side and fx+fs.x>safe.end.x:
+		fx=safe.position.x
+		fy=my-GAP-fs.y
+	var map_r:=Rect2(Vector2(mx,my+dock_h-map_size.y),map_size)
+	var expand_r:=Rect2(Vector2(mx+map_size.x+GAP,my+dock_h-expand_size.y),expand_size)
+	var feedback_r:=Rect2(Vector2(fx,fy),fs)
+	return {"deck":deck_r,"map":map_r,"expand":expand_r,"feedback":feedback_r,"clear_y":minf(minf(my,fy),deck_r.position.y),"width_ok":ds.x<=safe.size.x and fs.x<=safe.size.x}
+
+func reflow(v):
+	if busy or not active(v):return
+	busy=true
+	var safe:=_safe(v)
+	if not safe.has_area():
+		busy=false
+		return
+	var target:=ceilf(maxf(54.,44./cached_css_scale))
+	if not is_equal_approx(touch_min,target):
+		touch_min=target
+		for b:Button in [home,menu,pause,expand]:_button_touch(b,target)
+	var top_bottom:=_top_layout(safe)
+	var map_w:=minf(maxf(150.,90./cached_css_scale),minf(238.,safe.size.x*.31))
+	# Preserve physical minimap map aspect: base margins are (9,24) and
+	# (9,9); width-18 equals height-33. Existing live mapping is unchanged.
+	map_w=maxf(map_w,136.)
+	var map_size:=Vector2(ceilf(map_w),ceilf(map_w+15.))
+	var expand_size:=_minimum(expand)
+	var map_dock_width:=map_size.x+GAP+expand_size.x
+	var fmin:=_minimum(feedback)
+	var fs:=Vector2(maxf(225.,fmin.x),fmin.y)
+	var reserved:=safe.size.x-map_dock_width-GAP
+	var side:=reserved>=maxf(_deck_min(v,true).x,fs.x)
+	var deck_space:=reserved if side else safe.size.x
+	var pad:Vector2=commands.get_theme_stylebox("panel").get_minimum_size()
+	v.compact_grid_fit_columns(maxf(1.,deck_space-pad.x))
+	var ds:=_deck_min(v,false)
+	# Actual min cannot be clipped or hidden. If a newly shown command row
+	# grows beyond reserved width, use full-width deck and move map above it.
+	if side and ds.x>deck_space:
+		side=false
+		v.compact_grid_fit_columns(maxf(1.,safe.size.x-pad.x))
+		ds=_deck_min(v,false)
+	var plan:=_footer_plan(safe,side,map_size,expand_size,fs,ds)
+	# Short landscape with a large active command grid may benefit more from
+	# the full-width grid than reserving the atlas column. Compare exact
+	# visible minimums and use whichever actually leaves more open height.
+	if side and float(plan.clear_y)<top_bottom+GAP:
+		v.compact_grid_fit_columns(maxf(1.,safe.size.x-pad.x))
+		var wide_ds:=_deck_min(v,false)
+		var wide_plan:=_footer_plan(safe,false,map_size,expand_size,fs,wide_ds)
+		if float(wide_plan.clear_y)>float(plan.clear_y):
+			side=false
+			plan=wide_plan
+		else:
+			v.compact_grid_fit_columns(maxf(1.,reserved-pad.x))
+	# Bottom-left atlas dock, actual expand button remains outside its map.
+	if map.custom_minimum_size!=map_size:map.custom_minimum_size=map_size
+	_place(map,plan.map)
+	_place(expand,plan.expand)
+	_place(commands,plan.deck)
+	_place(feedback,plan.feedback)
+	# Expose diagnostic only; keep all real commands visible. This flag is
+	# never used to grant a different model/authority or disable gestures.
+	root.set_meta("r70_hud_safe_rect",safe)
+	root.set_meta("r70_hud_geometry_hold",not plan.width_ok or float(plan.clear_y)<top_bottom+GAP)
+	root.set_meta("r70_hud_layout","bottom_corner_side" if side else "bottom_corner_above_command")
+	busy=false

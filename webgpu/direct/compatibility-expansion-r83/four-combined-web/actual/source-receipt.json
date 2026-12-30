@@ -1,0 +1,36 @@
+{
+  "actual_export": false,
+  "actual_gpu": false,
+  "actual_native_run": false,
+  "base_receipt_sha256": "4592662d6ceb5c4854770387912a211b542c6fb3a9af8200313baf8771b3bad8",
+  "changes": {
+    "frontier_r51_spacing_view.gd": "e8dd0f17ea82e813be95c92d3b8a9d945630410ea3bdbfe6fd120f3a44ab625a",
+    "frontier_r83_startup_pulse_clock.gd": "be387dc8e3c7b2eaaa956de52bb94eb8a4ba4ecafc0daccbb92be5f055b74d80",
+    "frontier_r83_startup_transition_bridge.gd": "eec6993789558849a6d9efbc9cbb9a5af7abb80f201efcaf13a3ec4f49bfaef4"
+  },
+  "full": [
+    2592,
+    "0f587727dc23f8e499c2de52744177c70e8fe90d1f3d68c9605d9274f6b62cc0"
+  ],
+  "imports": [
+    514,
+    "d131dd6b652cbaaa48583f62c89c85ca175f774af4dd35f1eb758411b6e9d782"
+  ],
+  "project": "/workspace/scratch/539b1a9434de/vc-r83-four-watchdog-product-source/project",
+  "proof_export_excluded": false,
+  "proof_only": false,
+  "schema": "vc-r83-native-watchdog-pulse-source-target/1",
+  "source": [
+    2002,
+    "f4b96c77a8e32eebe0a772e3858e7339aeee1b7c86d4d0c5483b342093313fe2"
+  ],
+  "web_source_files": {
+    "boot.template.mjs": "5eb56e93251b82c015bc9df83712a1831df505e2586e769a6a16a45a0c0cbfd1",
+    "compatibility-expansion-r47-water-source-terrain.mjs": "19d0a3ddb84562986d70f123f36150662139750cfe95c4391455b88382f8b798",
+    "current-terrain-pbr.mjs": "2e4362c528ca67ba9eb3e1380ead2fc0c4638da0f04731a43e8a1523c4fbfebe",
+    "r58-four-hd-integrate.mjs": "8d34e569d5674683bbc61dc277ff0fca002b52bae58a41b081612d3d41fc1768",
+    "r58-four-hd-scene.mjs": "7e214c8d17a7904fc4ae4a74957c7cba98b9969d8b53fd33569d1dfcf9f65218",
+    "r58-four-hd-terrain.mjs": "b5f04b7950927557cf526b807244322e5e7c2f9f9c6744409efa2c3883cafb2b",
+    "r83-startup-admission.mjs": "926bc86366a4335261fa6961b9d4f4a53b2313d3cf111551e9ce1476c308be54"
+  }
+}

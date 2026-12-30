@@ -1,0 +1,161 @@
+{
+  "schema": "vc-r80-native-duel-web-smoke-visual-first/2",
+  "pass": false,
+  "native_worker_selected": false,
+  "native_deck_opened": false,
+  "native_paid_house": false,
+  "paid_house_completed": false,
+  "touch_gameplay_verified": false,
+  "visual_capture": true,
+  "physical_phone_performance": false,
+  "public": false,
+  "stage_sha256": "b14780c645603efad09f0b7956edcff74a139238b78b7b2ff3359afcfff89206",
+  "attempts": [
+    {
+      "action": "new_duel",
+      "point": [
+        421.638698630137,
+        239.05555555555554
+      ]
+    },
+    {
+      "action": "select_worker",
+      "point": [
+        323.6489333061323,
+        195.72098795572916
+      ]
+    }
+  ],
+  "failed_requests": [],
+  "page_errors": [],
+  "console_errors": [],
+  "nonlocal_requests": [],
+  "actual_game_screenshot": {
+    "path": "actual-r80-native-duel-opening.png",
+    "sha256": "86590dc0953597c5ec7d8911a8d9549d5b1bd581e2050214e6f8b33e0208cb79",
+    "bytes": 377510,
+    "size": [
+      844,
+      390
+    ],
+    "scope": "actual native opening, two exact 2048 ground bindings; not paid house or gameplay proof",
+    "before_sequence": 2,
+    "after_sequence": 5,
+    "before_tick": 1,
+    "after_tick": 17
+  },
+  "failure": "TimeoutError('Page.wait_for_function: Timeout 15000ms exceeded.')",
+  "gameplay_status": "HOLD / gameplay unverified; visual evidence independent",
+  "elapsed_seconds": 57.927,
+  "raw_receipt_sha256": "281c03738fe8a98fd0b1b7aac6a5c49d9e46b0126c02b87decb095d27875f7ec",
+  "native_final": {
+    "tick": 82,
+    "sequence": 18,
+    "picked": [],
+    "native_deck": {
+      "actual_columns": 2,
+      "actual_grid_visible": false,
+      "actual_target_row_visible": false,
+      "build_tab": {
+        "callback_count": 1,
+        "caption": "\u5efa\u9020",
+        "clip": [
+          1030,
+          455,
+          76,
+          76
+        ],
+        "disabled": false,
+        "exists": true,
+        "name": "BuildCategory",
+        "visible_in_tree": false
+      },
+      "category": "build",
+      "current_worker": -1,
+      "deck_close": {
+        "callback_count": 1,
+        "caption": "\u6307\u4ee4 -",
+        "clip": [
+          1030,
+          455,
+          118,
+          76
+        ],
+        "disabled": false,
+        "exists": true,
+        "name": "CompactGridClose",
+        "visible_in_tree": false
+      },
+      "deck_open": {
+        "callback_count": 1,
+        "caption": "\u6307\u4ee4 +",
+        "clip": [
+          1030,
+          455,
+          118,
+          76
+        ],
+        "disabled": false,
+        "exists": true,
+        "name": "CompactGridReopen",
+        "visible_in_tree": true
+      },
+      "house": {
+        "exists": false
+      },
+      "want_open": false
+    },
+    "buttons": [
+      {
+        "action": "deck_open",
+        "clip": [
+          1030,
+          455,
+          118,
+          76
+        ],
+        "name": "CompactGridReopen",
+        "rect": [
+          1030,
+          455,
+          118,
+          76
+        ]
+      },
+      {
+        "action": "civic_toggle",
+        "clip": [
+          752,
+          10,
+          228,
+          80
+        ],
+        "name": "GrandContextToggle",
+        "rect": [
+          752,
+          10,
+          228,
+          80
+        ]
+      }
+    ],
+    "input_allowed": true,
+    "material_bindings": {
+      "actual_ground_bound": true,
+      "actual_raster_verified": false,
+      "ground_error": "",
+      "ground_sizes": [
+        2048,
+        2048
+      ],
+      "ground_source_shas": [
+        "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+        "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+      ],
+      "house_errors": {},
+      "paid_houses": [],
+      "schema": "vc-r67-duel-native-material-binding/1"
+    }
+  },
+  "scope": "actual private Web native opening and genuine screenshot qualified; physical worker tap sent, selection empty, no paid house or Web gameplay claim; previous R80 native synthetic proof did pass"
+}

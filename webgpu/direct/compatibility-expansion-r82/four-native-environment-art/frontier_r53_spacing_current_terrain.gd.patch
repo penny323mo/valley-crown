@@ -1,0 +1,11 @@
+--- a/frontier_r53_spacing_current_terrain.gd
++++ b/frontier_r53_spacing_current_terrain.gd
+@@ -4,7 +4,7 @@
+ ## Only current visible human cells in exact actual camera-ground crop.
+ const SCHEMA:="vc-current-terrain-art/1"
+ const MAX_SIDE:=112
+-const SOURCE_SHA:="3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978"
++const SOURCE_SHA:="f46867a2b765e0797defb9d6b32b86b5c29fa54d23f112a39b4b71c742f3de8b"
+ # Explicit exact typed source dimensions; the 6P layout is hexagonal,
+ # not a square approximation. Existing 4P private profile stays unchanged.
+ static func exact_map_scope(v,count:int)->bool:

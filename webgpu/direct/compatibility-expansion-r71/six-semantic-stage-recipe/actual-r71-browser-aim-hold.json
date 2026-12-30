@@ -1,0 +1,257 @@
+{
+  "schema": "vc-r71-six-native-first-semantic-ground-architecture-local-browser-smoke/1",
+  "scope": "one exact private R71 new semantic native pack, direct trusted-preview-open combined stage; physical touch selection and raw native ground action, exact ACK and same selected actor native movement; neither whole game nor phone performance",
+  "runner_sha256": "7bb27117bd4ced6db46f15f7c0016be0ce15ce01687593951fc62eb891d8f911",
+  "stage": {
+    "stage_receipt_sha256": "4994122bcfdd375c4a2e8dde2f2f94f8c01c84566dc11605b7952d9059b295d1",
+    "manifest_sha256": "cea1ad8f1787980a23cfff010d3219ced8dcc7b38275429658a3ec7209fcf52b",
+    "pack": {
+      "bytes": 58390960,
+      "path": "frontier-six-r71-semantic-19bd461f2c720e77b9e8fce182fbee30ad96b0ed1acaf8a0d26a318e77c9c4ad.pck",
+      "sha256": "19bd461f2c720e77b9e8fce182fbee30ad96b0ed1acaf8a0d26a318e77c9c4ad"
+    },
+    "profile": "vc-r46-parallel-fronts-six/1",
+    "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+    "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+    "save_mode": "fresh_only_codec_unqualified",
+    "target_native_proof_sha256": "a84db562105bf4392c88a97a72754c187ca51d4dd966246847de326b3e8f4a52",
+    "export_receipt_sha256": "b60be560a9152660a05b678e762ad3b8174a841f3c2754d09b741c29b4b05abf",
+    "packed_resource_proof_sha256": "995f8852cce6b29fd1a8140f9663f8fab90686b8fa998346ca70995c97640c0d",
+    "prior_stage_receipt_sha256": "d5b80159fa7dedd3695d83e621e65ec49d7f8b614522e85aca85e9dd9b7c5ab3",
+    "compose_sha256": "97f45ca46e52add799ea493dc1f288976d2ee9f5bf881d8d35a9e8e422064d0f",
+    "route": "frontier-six-r71-semantic-native-first-pilot.html",
+    "art_additions": 11,
+    "ore_donor_sha256": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74",
+    "helm_donor_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+    "source_credits_verified": true,
+    "full_additions": 9,
+    "exact_hd_originals": 7,
+    "new_visual_asset_transfer_bytes": 0,
+    "stage_manifest_sha256": "358546e91faf999ba80ed3aad2283f94f99016e10078cbd2493f0d73dd765fea",
+    "architecture_preset": "balanced",
+    "semanticInputProfile": "vc-r71-six-semantic-input/1",
+    "post_export_native_proof_sha256": "166599faaeb0098dae64655626db4749d67a2f0b71fd2f53c6fa8ea59c87b645"
+  },
+  "native_pass": true,
+  "pass": false,
+  "opening_seconds": 20.255160519009223,
+  "elapsed_seconds": 123.816,
+  "pack_single_request_exact": true,
+  "preview_touch": {
+    "id": "vc-r46-parallel-preview",
+    "point": [
+      584,
+      508
+    ],
+    "rect": {
+      "x": 526.171875,
+      "y": 486,
+      "width": 115.65625,
+      "height": 44
+    }
+  },
+  "selection_attempted": null,
+  "selection_pass": null,
+  "ground_attempted": null,
+  "ground_ack_pass": null,
+  "actual_movement_pass": null,
+  "capture_count": 0,
+  "failure": "ValueError('no safe physical aim for select')",
+  "aim_select_last": {
+    "candidate": null,
+    "reason": "no unambiguous coarse visible aim",
+    "count": 0,
+    "stamp": {
+      "session": 1,
+      "sequence": 96,
+      "tick": 126
+    }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "nonlocal_requests": [],
+  "raw_receipt_sha256": "8961313ddde607063660e7dd1a6d002ec39f9394c1b37ff14e1add01a1f0f097",
+  "raw_receipt_bytes": 804019,
+  "actual_final_interaction": {
+    "enabled": true,
+    "available": true,
+    "ready": true,
+    "armedEpoch": 1,
+    "previewOpenIntent": {
+      "epoch": 1,
+      "session": 1,
+      "requestedAt": 33880.20000000298,
+      "trustedPreviewOpen": true,
+      "armedCurrentFrame": true,
+      "suspended": false
+    },
+    "pending": null,
+    "reason": "armed by trusted preview open on exact current frame",
+    "sent": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "blocked": 0,
+    "unknown": 0,
+    "lastRequest": null,
+    "lastReply": null,
+    "lastSemanticViolation": null,
+    "pointerTrace": [],
+    "motionTiming": [],
+    "cameraTiming": [],
+    "cameraTimingScope": "exact matching committed frame while canvas visible, not compositor scanout or hardware latency",
+    "cueActive": false,
+    "gestureTimingLimits": {
+      "maxAgeMs": 700,
+      "maxGestureMs": 2500,
+      "ackMs": 2000
+    },
+    "nativeDrawLease": false,
+    "fullGameControls": false
+  },
+  "actual_final_rendered_count": 20,
+  "actual_final_missing_count": 0,
+  "actual_final_visible_workers": [
+    {
+      "id": "actor:1",
+      "world": [
+        -18.7000007629395,
+        0,
+        -88.3345947265625
+      ],
+      "visible": true,
+      "actual_pose": true,
+      "clip": "gather_food"
+    },
+    {
+      "id": "actor:2",
+      "world": [
+        -19.5500011444092,
+        0,
+        -88.3345947265625
+      ],
+      "visible": true,
+      "actual_pose": true,
+      "clip": "carry_walk"
+    },
+    {
+      "id": "actor:3",
+      "world": [
+        -11.9000005722046,
+        0,
+        -82.4456176757812
+      ],
+      "visible": true,
+      "actual_pose": true,
+      "clip": "gather_wood"
+    },
+    {
+      "id": "actor:4",
+      "world": [
+        -12.3250007629395,
+        0,
+        -81.7095031738281
+      ],
+      "visible": true,
+      "actual_pose": true,
+      "clip": "carry_walk"
+    },
+    {
+      "id": "actor:5",
+      "world": [
+        -17.4250011444092,
+        0,
+        -78.7650146484375
+      ],
+      "visible": true,
+      "actual_pose": true,
+      "clip": "gather_wood"
+    },
+    {
+      "id": "actor:6",
+      "world": [
+        -9.35000038146973,
+        0,
+        -82.4456176757812
+      ],
+      "visible": true,
+      "actual_pose": true,
+      "clip": "Idle"
+    },
+    {
+      "id": "actor:7",
+      "world": [
+        0.850000023841858,
+        0,
+        -91.2790832519531
+      ],
+      "visible": true,
+      "actual_pose": true,
+      "clip": "gather_wood"
+    }
+  ],
+  "actual_optional_priority_at_last_poll": {
+    "limit": 3,
+    "active": 1,
+    "queued": 0,
+    "requests": 922,
+    "deduplicated": 914,
+    "started": 8,
+    "ready": 7,
+    "failed": 0,
+    "peakActive": 3,
+    "rows": [
+      {
+        "key": "settlement:town_center",
+        "state": "ready",
+        "elapsedMs": 20626.39999999851,
+        "error": null
+      },
+      {
+        "key": "actor:worker:0",
+        "state": "ready",
+        "elapsedMs": 24703,
+        "error": null
+      },
+      {
+        "key": "actor:spear:0",
+        "state": "ready",
+        "elapsedMs": 12304.09999999404,
+        "error": null
+      },
+      {
+        "key": "actor:bow:0",
+        "state": "ready",
+        "elapsedMs": 4819,
+        "error": null
+      },
+      {
+        "key": "stock:0",
+        "state": "ready",
+        "elapsedMs": 10720.19999999553,
+        "error": null
+      },
+      {
+        "key": "stock:1",
+        "state": "ready",
+        "elapsedMs": 11276.89999999851,
+        "error": null
+      },
+      {
+        "key": "stock:2",
+        "state": "ready",
+        "elapsedMs": 12727.79999999702,
+        "error": null
+      },
+      {
+        "key": "settlement:warden-hall-r53",
+        "state": "loading",
+        "elapsedMs": null,
+        "error": null
+      }
+    ]
+  },
+  "actual_new_architecture_render_verified": false,
+  "actual_screenshot": false,
+  "interpretation": "One exact new R71 semantic pack opened; real baseline 20/20, ready auto-arm and semantic interface available, optional detailed hall prioritized over old court. Conservative tester found no isolated visible idle target satisfying its stricter heuristic before sending any actor/ground touch (despite current visible actor6 Idle). Thus native Web semantic operation not exercised; not evidence of actual rejected R71 command. No new screenshot, no repeat."
+}

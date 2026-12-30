@@ -1,0 +1,25 @@
+{
+  "schema": "vc-r85-native-stone-helm-hooks/1",
+  "base_reference": {
+    "sha256": "15330c9ee6626dd5b865b3ff057a3b8a1c8eb1438b2eab06b16ec24504bb5a90",
+    "bytes": 20142
+  },
+  "hooks": [
+    {
+      "anchor": "var r83_worker_detail=R83WorkerDetail.new()",
+      "after": "\nconst R85StoneHelm=preload(\"res://frontier_r85_native_stone_helm.gd\")\nvar r85_stone_helm=R85StoneHelm.new()"
+    },
+    {
+      "anchor": "\t\tresult[\"native_worker_detail\"]=r83_worker_detail.receipt(self)",
+      "after": "\n\t\tresult[\"native_stone_helm\"]=r85_stone_helm.receipt(self)"
+    },
+    {
+      "anchor": "\tr83_worker_detail.tick(self)",
+      "after": "\n\tr85_stone_helm.tick(self)"
+    },
+    {
+      "anchor": "\tr83_worker_detail.reset()",
+      "before": "\tr85_stone_helm.reset()\n"
+    }
+  ]
+}

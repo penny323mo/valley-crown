@@ -1,0 +1,244 @@
+{
+  "schema": "vc-qualified-pages-release-planning-source-evidence/1",
+  "scope": "local read-only receipts and metadata, no remote check or deployment in this task",
+  "head": "a79d8071c94f3a86d81c31f603666fc5cafd7a24",
+  "live_r15": {
+    "receipt_sha256": "d584975103066d4f25461af00eebbefded7784caee9bbab046dba80d4d0b020c",
+    "last_small_http_readback": "2026-12-30T04:00:36Z",
+    "cache_max_age_seconds": 600,
+    "host": "https://penny323mo.github.io/valley-crown/",
+    "entry": "https://penny323mo.github.io/valley-crown/play/compatibility-expansion-r15.html",
+    "source_commit": "3b8d98276d704d066c95d6f74ebb57ef59945d1b",
+    "rows": 1094,
+    "sum_row_bytes": 168151599,
+    "unique_digest_count": 1015,
+    "unique_digest_bytes": 162750767,
+    "actual_public": true,
+    "current_pages_build_type_verified": false
+  },
+  "historical_r15_pages_workflow": {
+    "path": ".github/workflows/pages-r15-playable-20261229.yml",
+    "sha256": "579d04effaeae0bb3d4aae941554696ceda29612896df35ccc605ef8f77dc45b",
+    "actual_observed_source": "historical one-shot workflow containing configure-pages, upload-pages-artifact, deploy-pages; not a current Pages settings readback"
+  },
+  "r69_private_held_witness": {
+    "receipt_sha256": "1ec5b170c1d0480d7c4bc3259d462801663764fac8f97e9f97af50bcf9721280",
+    "entry": "frontier-four-r69-startup-lease-private.html",
+    "pack_sha256": "228312c098d7d6790a1114984f2a11d4ba7efa214f856f09ec4727fce10b935e",
+    "rows": 1045,
+    "sum_row_bytes": 202626037,
+    "unique_digest_count": 970,
+    "unique_digest_bytes": 197345062,
+    "actual_gpu_proof_pending": true,
+    "actual_browser": false,
+    "public": false
+  },
+  "row_math": {
+    "common_unique_digest_count": 781,
+    "common_unique_digest_bytes": 100099687,
+    "union_unique_digest_count": 1204,
+    "union_unique_digest_bytes": 259996142,
+    "unoptimized_naive_two_tree_sum": 370777636,
+    "new_unique_digest_bytes_vs_r15": 97245375,
+    "old_path_preserving_theoretical_lower_before_wrapper": 265396974,
+    "mapped_to_play_identical_rows": 851,
+    "mapped_to_play_identical_bytes": 67332523,
+    "mapped_to_play_new_rows": 185,
+    "mapped_to_play_conflicts": [
+      {
+        "old_path": "play/runtime/actual-topology.mjs",
+        "old": {
+          "bytes": 6301,
+          "sha256": "6f1795f981d4b130f51a9c8605facb99c050403f7646ca92fc5f8d1ce626543a"
+        },
+        "r69": {
+          "bytes": 6411,
+          "sha256": "4fe600fe96e1d718a4111ce3c358ea9ce8f91ee7b16af346599ade850188a9c5"
+        }
+      },
+      {
+        "old_path": "play/runtime/compatibility-castle-contact-host-r6.mjs",
+        "old": {
+          "bytes": 3993,
+          "sha256": "2a23681625d71b8aa80793b0b2f9fd349b93d71ae729ef254f16236110640d09"
+        },
+        "r69": {
+          "bytes": 4081,
+          "sha256": "ba9aa4b4a64003fdefd700362b1c4456192dbcb3539d38640c565bc06eae31e0"
+        }
+      },
+      {
+        "old_path": "play/runtime/compatibility-native-map-topology-r6.mjs",
+        "old": {
+          "bytes": 8451,
+          "sha256": "5e6c8deb5f4baf804f0a2a14697af22b879aa1e594c7a2355db8d10865fe5044"
+        },
+        "r69": {
+          "bytes": 8562,
+          "sha256": "4ecf8dbee2872653b6171c32308c781086fc64c9ca8d116bd14ec37c22dada25"
+        }
+      },
+      {
+        "old_path": "play/runtime/compatibility-r12-stage-parallel.mjs",
+        "old": {
+          "bytes": 8540,
+          "sha256": "262b629e480b775f6b462fcdde7f14cba0dd16f3928545dfa877d2ba03c7b7ce"
+        },
+        "r69": {
+          "bytes": 8628,
+          "sha256": "8973bf00603e60f0b8409fd285833e75d38571d3ffdd13023d1a2f6df3865583"
+        }
+      },
+      {
+        "old_path": "play/runtime/compatibility-r12-storehouse-parallel.mjs",
+        "old": {
+          "bytes": 20195,
+          "sha256": "a8a6811c21600a2bb84eff51206197025feec4cb39a28a120d7946985d217699"
+        },
+        "r69": {
+          "bytes": 20295,
+          "sha256": "601e9296af1063c4710e8d6f4109576c543526078d35612af63d99db01e09aff"
+        }
+      },
+      {
+        "old_path": "play/runtime/complete-barracks-loader.mjs",
+        "old": {
+          "bytes": 15349,
+          "sha256": "ee6da4dd8244b49b3160b8bb01bf682fb1f1ab80e0c38ff2f438aef41ba60142"
+        },
+        "r69": {
+          "bytes": 15460,
+          "sha256": "8adc02baec4a1d44e7e4edfa517891ae836bc105bfc64556dfd94e3c75e51fa6"
+        }
+      },
+      {
+        "old_path": "play/runtime/current-terrain-pbr.mjs",
+        "old": {
+          "bytes": 9177,
+          "sha256": "d48022967af5e353b9a0de3d191229e51cd223f2fb19c3b91cd8f2eb444696a7"
+        },
+        "r69": {
+          "bytes": 9288,
+          "sha256": "396a9ee82d83d88b45f8d871671596d28c4e4dff69ed1fc54a42c2a5ad17690e"
+        }
+      },
+      {
+        "old_path": "play/runtime/current-warden-market-authority.mjs",
+        "old": {
+          "bytes": 2759,
+          "sha256": "cac6d3830f06113edeb2723a91e974a84c9997f3726c4bff59addce5a7a4ae6d"
+        },
+        "r69": {
+          "bytes": 2869,
+          "sha256": "19b085258f98bcbc49a11ed3c3f036dc829926dc6e01a24fca92642f4038b834"
+        }
+      },
+      {
+        "old_path": "play/runtime/native-construction-source-art-contract.mjs",
+        "old": {
+          "bytes": 8984,
+          "sha256": "59b95d0293ea729baef87bd08e23f4f674a5f9fdb67cfd592e0eee7378e1975a"
+        },
+        "r69": {
+          "bytes": 9094,
+          "sha256": "50093a049d550bf32c7ad63c2f34082097c7b4225cc425c33079482dc64fa4d1"
+        }
+      }
+    ],
+    "not_actual_deploy_size_or_usage": true
+  },
+  "workflows_at_readback": {
+    "counts": {
+      "push_path_filter": 840,
+      "no_push": 3
+    },
+    "total": 843,
+    "glob_workflows": [
+      {
+        "workflow": "bench-frontier-msaa.yml",
+        "paths": [
+          ".github/workflows/bench-frontier-msaa.yml",
+          "tools/frontier-msaa/**"
+        ]
+      },
+      {
+        "workflow": "rebuild-frontier-team-web.yml",
+        "paths": [
+          ".github/workflows/rebuild-frontier-team-web.yml",
+          "rebuild/frontier_team*",
+          "rebuild/frontier_settlement.gd",
+          "rebuild/frontier_stable_facade.gd",
+          "rebuild/frontier_map_layout.gd",
+          "rebuild/web_qa/*team*",
+          "rebuild/web_qa/export-and-replay.sh",
+          "rebuild/tools/subset_frontier_fonts.py"
+        ]
+      },
+      {
+        "workflow": "rebuild-frontier-web.yml",
+        "paths": [
+          ".github/workflows/rebuild-frontier-web.yml",
+          "rebuild/**"
+        ]
+      },
+      {
+        "workflow": "rebuild-opening-evidence.yml",
+        "paths": [
+          "rebuild/**",
+          "game/art/action_characters/**",
+          ".github/workflows/rebuild-opening-evidence.yml"
+        ]
+      },
+      {
+        "workflow": "source-checks.yml",
+        "paths": [
+          "game/**",
+          ".github/workflows/source-checks.yml"
+        ]
+      }
+    ],
+    "path_pattern_count": 866,
+    "new_release_namespace_proposed": "webgpu/direct/pages-qualified-release/<release-id>/**",
+    "must_reaudit_approved_exact_paths_before_push": true
+  },
+  "cache_strategy": {
+    "prior_live_readback_summary_sha256": "ce4c60c18f715e4b17dabbb7ccc0883a8c005c88af5d7ca2817ab0d82ba2f525",
+    "existing_launcher_path": "webgpu/direct/pages-fresh-entry/fresh_entry.py",
+    "existing_launcher_sha256": "eca8beb6f14beddd78c4d35920d9a56d0dd16c4d9d5d44537e0a4dc237948dac",
+    "existing_stage_helper_path": "webgpu/direct/pages-fresh-entry/stage_latest.py",
+    "existing_stage_helper_sha256": "8e71c499e14c52faa936600301ad1da5ba7dd966f5b2d8a1f25a9e03f6ef9c6e",
+    "existing_helper_single_4p_only": true,
+    "existing_pointer_entry_sha_runtime_verification": false
+  },
+  "quota": {
+    "user_reported_vercel_fdt_percent": 75,
+    "user_reported_vercel_fdt_cap_gb": 100,
+    "user_reported_vercel_deploy_storage_percent": 75,
+    "user_reported_vercel_deploy_storage_cap_gb": 10,
+    "actual_per_project_vercel_usage_verified": false,
+    "github_pages_actual_usage_verified": false,
+    "release_plan_vercel_usage": false
+  },
+  "r72_two_actual_unqualified_export": {
+    "export_receipt_sha256": "21e2cba8020e0c50bd8159d5c4a2878e9860078c0f4dea5509d6eaa0c7ca7a4d",
+    "stage_receipt_sha256": "ccead2184cf4ef39eefe05d8e0fbca674ab20a0b1d20d448983f20905b63d903",
+    "manifest_sha256": "923242ec676a7092f575c15e153beddf8b1738620790035e073c61bfdf355387",
+    "pack": {
+      "bytes": 78012592,
+      "path": "frontier-duel-r72-native-0ae93c8ac2d73dea12bac9a7986593f371673dd1e1150ffe167c1e11b593f864.pck",
+      "sha256": "0ae93c8ac2d73dea12bac9a7986593f371673dd1e1150ffe167c1e11b593f864"
+    },
+    "rows": 11,
+    "sum_row_bytes": 116088407,
+    "unique_digest_count": 11,
+    "unique_digest_bytes": 116088407,
+    "common_digest_count_vs_r15_r69": 7,
+    "common_digest_bytes_vs_r15_r69": 38065793,
+    "independent_new_unique_bytes_vs_r15_r69": 78022614,
+    "union_unique_digest_bytes_r15_r69_r72": 338018756,
+    "naive_separate_three_tree_bytes": 486866043,
+    "actual_export": true,
+    "actual_browser": false,
+    "public": false
+  }
+}

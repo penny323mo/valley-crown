@@ -1,0 +1,44 @@
+--- a/frontier_r51_spacing_view.gd
++++ b/frontier_r51_spacing_view.gd
+@@ -16,6 +16,8 @@
+ var r70_native_hd=R70NativeHD.new()
+ const R78DetailedKeep=preload("res://frontier_r78_native_detailed_keep.gd")
+ var r78_detailed_keep=R78DetailedKeep.new()
++const R82Environment=preload("res://frontier_r82_native_environment.gd")
++var r82_environment=R82Environment.new()
+ var product_landscape
+ var r53_landscape_attempted:=false
+ var title_new:Button
+@@ -147,6 +149,7 @@
+ 		result["native_hd"]=r70_native_hd_receipt()
+ 		result["native_hud"]=r70_native_hud_receipt()
+ 		result["native_detailed_keep"]=r78_detailed_keep_receipt()
++		result["native_environment"]=r82_native_environment_receipt()
+ 	JavaScriptBridge.eval("window.ValleyCrownSpacingReadback="+JSON.stringify(result),true)
+ 
+ func set_match_paused(paused:bool,background:bool=false):
+@@ -198,13 +201,16 @@
+ 	terrain_art=R53RegionalTerrain.new()
+ 	world.add_child(terrain_art.build(sim.map,CELL,sight_texture,true,true,true,true,true,false,true,true))
+ 	r70_native_hd.bind_ground(self)
++	r82_environment.bind_ground(self)
+ 
+ func refresh(delta:float):
+ 	super.refresh(delta)
+ 	if not r70_native_hd.keep_attempted and SpacingScope.active_view(self):r70_native_hd.bind_own_keep(self)
+ 	if not r78_detailed_keep.attempted and SpacingScope.active_view(self):r78_detailed_keep.bind(self)
++	r82_environment.refresh(self)
+ 
+ func r78_detailed_keep_receipt()->Dictionary:return r78_detailed_keep.receipt(self)
++func r82_native_environment_receipt()->Dictionary:return r82_environment.receipt(self)
+ 
+ func r70_native_hd_receipt()->Dictionary:
+ 	var r:Dictionary=r70_native_hd.receipt(self)
+@@ -233,6 +239,7 @@
+ func _r53_release_landscape():
+ 	if is_instance_valid(product_landscape):product_landscape.restore()
+ 	product_landscape=null;r53_landscape_attempted=false
++	r82_environment.reset()
+ 	r78_detailed_keep.reset()
+ 	r70_native_hd.reset()
+ 

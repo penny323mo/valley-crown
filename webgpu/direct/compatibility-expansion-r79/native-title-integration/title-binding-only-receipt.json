@@ -1,0 +1,54 @@
+{
+  "schema": "vc-r79-title-binding-only-independent-receipt/1",
+  "frozen_integrated_source_receipt_sha256": "81b152971a005f651171f4504bc4d0905501ad6b314087a0f76e93b9081f6984",
+  "actual_probe_sha256": "004b591f20c235c7a8d87bb2e8ef128411f4285fb8876689ba1e8c4a3eac2da3",
+  "actual_log_sha256": "d30a0b8cf5a2b0e780e9f019e339fd0f7e3a295a3fddbb4659eec9a7cd1708ac",
+  "actual_process_exit": 0,
+  "actual": {
+    "actual_authored_mesh_nodes": 8,
+    "actual_authored_triangles": 15600,
+    "actual_browser": false,
+    "actual_build_label": "\u958b\u767c\u8a66\u73a9",
+    "actual_gpu": false,
+    "actual_native_game": false,
+    "actual_new_button_name": "NewSpacingFour",
+    "actual_new_button_text": "\u958b\u59cb\u6230\u5c40",
+    "actual_pixels": false,
+    "actual_structural_material_binding": [
+      {
+        "actual_ao_same_arm": true,
+        "actual_arm_pixels": [
+          1024.0,
+          1024.0
+        ],
+        "actual_color_pixels": [
+          2048.0,
+          2048.0
+        ],
+        "actual_normal_pixels": [
+          1024.0,
+          1024.0
+        ],
+        "actual_override": true,
+        "node": "body_stone",
+        "source_material": "stone_l1"
+      }
+    ],
+    "actual_title_artwork_readback": {
+      "actual_match": false,
+      "approved_keyart_fallback": false,
+      "authored_tevy_model": true,
+      "title_only_hd_stone_bound": true
+    },
+    "actual_title_helper_mount": true,
+    "actual_title_logo_texture": true,
+    "pass": true,
+    "schema": "vc-r79-native-title-binding-only/1"
+  },
+  "candidate_source_unchanged": true,
+  "not_game_runtime": true,
+  "no_browser": true,
+  "no_gpu_or_pixels": true,
+  "no_export": true,
+  "no_deployment": true
+}

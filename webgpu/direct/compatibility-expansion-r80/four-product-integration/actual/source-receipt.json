@@ -1,0 +1,29 @@
+{
+  "actual_native": false,
+  "base_unchanged": true,
+  "browser": false,
+  "candidate_full": [
+    2517,
+    "a06ca6f3c2981839ed81a5cf305d6cf5e06ee1ab084ce10165b84bfc39e74a46"
+  ],
+  "candidate_imports": [
+    494,
+    "d24dbf253eb7cd03b30e20b7c7116d425acf8fda3cf25370cd4c900b06f27505"
+  ],
+  "candidate_source": [
+    1949,
+    "e13275cb4e14765d44850182c0d0d120e9380e7a3c0ded972362c1706553d241"
+  ],
+  "delta": {
+    "frontier_r78_native_detailed_keep.gd": {
+      "after": "ea45ce0bbca9d1697f9486ba2c71a5ad743446bdddf221d591951fb0b05b4523",
+      "before": "d3a73cf90ef62b5dcec0bebab7250151d51fa8d25658c3b289448e9e9deaf0d2"
+    }
+  },
+  "export": false,
+  "failed_r78_actual_receipt_sha256": "88894fab990cb254e047d3a8c05313822a85ec3def9d8010bfcaab0caafe4338",
+  "failed_r78_raw_sha256": "2e1b19cdf091a2c6da43073a668e108805cf436a815cc48b4ddfeaee357bf443",
+  "original_combined_source_receipt_sha256": "97bc608c3d43d26893297b44c46c3ef3323642303236041e21e312130bb3151b",
+  "schema": "vc-r80-four-combined-product-source-typed-repair/1",
+  "source_correction": "explicit bool for receipt current on line158; same runtime logic"
+}

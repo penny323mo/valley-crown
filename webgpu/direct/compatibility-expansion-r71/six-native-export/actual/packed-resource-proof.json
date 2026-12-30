@@ -1,0 +1,104 @@
+{
+  "base": 112,
+  "compiled_scripts": {
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "bytes": 489,
+      "remap": "frontier_r46_parallel_fronts_ai.gdc",
+      "sha256": "84ba17bd5ba091075de6e3c9fa97350a1e8f4fea81421d5120b696b0a77ce7ee"
+    },
+    "frontier_r46_parallel_fronts_pause.gd": {
+      "bytes": 2301,
+      "remap": "frontier_r46_parallel_fronts_pause.gdc",
+      "sha256": "d5dea9666ea5b0c7c7177b995b3d7375d5e186f9ef6d96904ebd018f346bad63"
+    },
+    "frontier_r46_parallel_fronts_private.gd": {
+      "bytes": 1144,
+      "remap": "frontier_r46_parallel_fronts_private.gdc",
+      "sha256": "24732885f9ed7ef6587e49b896c6b7e622383b93933ee0144869c4fbe00aa38b"
+    },
+    "frontier_r46_parallel_fronts_scope.gd": {
+      "bytes": 1862,
+      "remap": "frontier_r46_parallel_fronts_scope.gdc",
+      "sha256": "d8587159575ff4e4ba548652153e9683aed225f2cb20bbcefd9d77fcd7daa31b"
+    },
+    "frontier_r46_parallel_fronts_slot_fence.gd": {
+      "bytes": 1009,
+      "remap": "frontier_r46_parallel_fronts_slot_fence.gdc",
+      "sha256": "66b58a845d9047617b428bca6939165a2ada2460c80df15b153d214ee8158dd0"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "bytes": 8140,
+      "remap": "frontier_r46_parallel_fronts_view.gdc",
+      "sha256": "c11bd42ea9a11872e7b8c74e2493c20763d0f11d23775a47859013870c1178dd"
+    },
+    "frontier_r46_parallel_render_bridge.gd": {
+      "bytes": 3790,
+      "remap": "frontier_r46_parallel_render_bridge.gdc",
+      "sha256": "957be2b9afe202a126aa38132f0b2757bd0bb50b51af69e7c2007d174a3873ff"
+    },
+    "frontier_r46_parallel_settlement_authority.gd": {
+      "bytes": 3010,
+      "remap": "frontier_r46_parallel_settlement_authority.gdc",
+      "sha256": "09017dee5acf88b81aa3aceccaafe1e482b818e00e4fe03a83ee55b5f61bd071"
+    },
+    "frontier_r46_parallel_stock_authority.gd": {
+      "bytes": 1990,
+      "remap": "frontier_r46_parallel_stock_authority.gdc",
+      "sha256": "44143203632089bc3ad4a2331afca18353e246e5d1f92f75bad4487893ebe332"
+    },
+    "frontier_r71_six_semantic_render_bridge.gd": {
+      "bytes": 11085,
+      "remap": "frontier_r71_six_semantic_render_bridge.gdc",
+      "sha256": "1260c3be1057bef493bda3d826eb96de7236185fb6ee642725fa1e465bb8074d"
+    },
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": {
+      "bytes": 7802,
+      "remap": "frontier_v45_civic_parallel_fronts_geometry_candidate.gdc",
+      "sha256": "709d0058ed11efe0706665c46e8105f84f3836b4c4e767185e000515bfcb264b"
+    },
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": {
+      "bytes": 7119,
+      "remap": "frontier_v45_civic_parallel_fronts_match_candidate.gdc",
+      "sha256": "21c54e89b29298d998da9bb36fc2a9ded8191369d04473cbd7dd0cbfc8131ea7"
+    }
+  },
+  "directory_offset": 58222752,
+  "engine": [
+    4,
+    6,
+    3
+  ],
+  "entry_count": 1858,
+  "flags": 2,
+  "generated_html": {
+    "executable": "frontier-parallel-r71-semantic",
+    "fileSizes": {
+      "frontier-parallel-r71-semantic.pck": 58390960,
+      "frontier-parallel-r71-semantic.wasm": 37700666
+    },
+    "mainPack": "frontier-parallel-r71-semantic.pck",
+    "sha256": "2bb469ea73eee642883ed6dc97a50b940450d3df5b6a171b9a080594f23fecd9",
+    "threads": false
+  },
+  "geometry_manifest": {
+    "bytes": 84787,
+    "path": "res://candidate-layout.json",
+    "sha256": "f409c27601949bf32303b4f949947f8433d7c911fa90f45a8225add3743b3557"
+  },
+  "main_scene": "res://frontier_r46_parallel_fronts_view.tscn",
+  "new_compiled_semantic_bridge": true,
+  "no_housing_override_or_proof_script": true,
+  "no_proof_scripts": true,
+  "old_compiled_derived_view_rejected": true,
+  "pack_format": 3,
+  "pack_sha256": "19bd461f2c720e77b9e8fce182fbee30ad96b0ed1acaf8a0d26a318e77c9c4ad",
+  "packed_scene": {
+    "bytes": 717,
+    "path": ".godot/exported/133200997/export-0de862f8063d83513ef3b67f919bf3b5-frontier_r46_parallel_fronts_view.scn",
+    "sha256": "d609a0d5e7227d877ad4f616c6b0da4e950027e4bcf92e2adc86d9c797fd6af7"
+  },
+  "project_binary_sha256": "95f5b900c306f3ed3dd0fb9fb8e9d05c8e8de3443e1788b2c04fd4bf3073a7c4",
+  "renderer": "gl_compatibility",
+  "schema": "vc-r71-packed-semantic-resource-proof/1",
+  "semanticInputProfile": "vc-r71-six-semantic-input/1"
+}

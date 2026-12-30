@@ -1,0 +1,92 @@
+{
+  "added": {
+    "frontier-six-r82-depth-native-first-pilot.html": {
+      "bytes": 6304,
+      "sha256": "1254dfbf3af79d61de191562c849d75be035750f52d8049a9f81e6dfc7fe43d3"
+    },
+    "runtime/boot_verified_parallel_r82_depth.mjs": {
+      "bytes": 3355,
+      "sha256": "47e0b315c0b4e920660b62d0ed3f1907db958cfde8a04e9be54648e434bdf869"
+    },
+    "runtime/compatibility-parallel-host-r82-depth.mjs": {
+      "bytes": 18315,
+      "sha256": "8468aa87a8b217e4459dd4e1b5dd1244981af6ee81e674128f3a6488d353b1d3"
+    },
+    "runtime/compatibility-parallel-interaction-r82-semantic-context.mjs": {
+      "bytes": 23532,
+      "sha256": "5239aee3086752d9329f80f823373e2cf9b5ee44122831fe75b33277e803ad9c"
+    },
+    "runtime/compatibility-parallel-scene-r82-depth.mjs": {
+      "bytes": 44849,
+      "sha256": "79bd4d1c38aaecf826d94479dfd92b89c900513723e2aa0c24067a66194631fc"
+    },
+    "runtime/parallel-current-classifier-aim-r82.mjs": {
+      "bytes": 5145,
+      "sha256": "b055575344878c09384443a847b8f982c05dd3d425e8da17fc454431ff2c63f5"
+    },
+    "runtime/parallel-current-meadow-tufts-r82.mjs": {
+      "bytes": 10877,
+      "sha256": "ac26ab5db2f6fe640227853b17e95766336e4757c075b96ba0ab683e10b70bdf"
+    },
+    "runtime/parallel-landscape-r82-depth.mjs": {
+      "bytes": 4740,
+      "sha256": "0da48ed9422c09f529f63e72a8ed5812951333f581c74c137ef49e6540de8fdc"
+    },
+    "runtime/visible-art-priority-r82.mjs": {
+      "bytes": 2962,
+      "sha256": "fe83f0ef7e82e685cd2362156b9eaf2a34ead91a4188cd019c31b160f1e4e0ad"
+    }
+  },
+  "browser": false,
+  "deployment": false,
+  "environment_actual_browser_binding_unverified": true,
+  "evidence": {
+    "export-receipt.json": {
+      "bytes": 6386,
+      "sha256": "eff9beb2807c3a54be64d4c78296665adae11b394fb238b24111db8a7a5e0d9c"
+    },
+    "native-proof.json": {
+      "bytes": 3224,
+      "sha256": "706f85fb85af1a16df1f53c5a1594c10cf17511d7fcf7b71d01b8b3944a499c5"
+    },
+    "packed-resource-proof.json": {
+      "bytes": 4279,
+      "sha256": "fab2895e1821542097e87ea475cf2f2cc2150e09e24173d7d4b5f59cc24587eb"
+    },
+    "post-export-proof.json": {
+      "bytes": 3731,
+      "sha256": "66ce6f83adb5d7471407e917c6f2a5c849d9de4ecd1f3e4a95372e3780c99720"
+    },
+    "source-audit.json": {
+      "bytes": 2336,
+      "sha256": "3397ed136926ca006f032b7ba7a7578daa22b1949325d0b62d6631adb814743a"
+    }
+  },
+  "excluded_prior_root_route_and_stage_receipt": [
+    "frontier-six-r78-environment-native-first-pilot.html",
+    "parallel-environment-native-first-stage-receipt-r78.json"
+  ],
+  "inherited_files": 1539,
+  "inherited_hardlink_verified": true,
+  "native_authority_unchanged": true,
+  "native_manifest_sha256": "31a126eb7da10bf81287b3cecede5d7c3d6f430fc83aa5495382fa06c7c7469f",
+  "native_pack": {
+    "bytes": 58401364,
+    "path": "frontier-six-r75-semantic-context-2afcbb620ca628bd7c73783c1cdd545fa11bf5463a2ac036588ac20260aa1cce.pck",
+    "sha256": "2afcbb620ca628bd7c73783c1cdd545fa11bf5463a2ac036588ac20260aa1cce"
+  },
+  "native_pack_hardlinked": true,
+  "native_proof_sha256": "706f85fb85af1a16df1f53c5a1594c10cf17511d7fcf7b71d01b8b3944a499c5",
+  "new_native_export": false,
+  "new_visual_asset_transfer_bytes": 0,
+  "post_export_native_proof_sha256": "66ce6f83adb5d7471407e917c6f2a5c849d9de4ecd1f3e4a95372e3780c99720",
+  "prior_r78_stage_sha256": "1fa652b015ee146f5ded8c3dccb892292a238e20cd62dc064be87d523071892a",
+  "private": true,
+  "public": false,
+  "push": false,
+  "route": "frontier-six-r82-depth-native-first-pilot.html",
+  "schema": "vc-r82-private-six-landscape-depth-stage/1",
+  "semanticInputProfile": "vc-r73-six-semantic-context/1",
+  "source_only_syntax_checked": true,
+  "stage_manifest_sha256": "9f3b8b9b0d175eb7d8f46a0f5f68aced9a2acb95f0f14cb71160f0974c8147cb"
+}

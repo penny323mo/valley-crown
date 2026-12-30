@@ -1,0 +1,35 @@
+--- boot.r83
++++ boot.r84
+@@ -3,6 +3,7 @@
+  * Native canvas retained; no legacy host, old PCK, persistent save or draw lease.
+  */
+ import {installSpacingThreeHost,isAdmittedSpacingFrame,isSpacingRendererHostAdmitted,HOST,WIRE,BASE,MODEL,GEOMETRY,QUALIFIED_PACK_SHA256,QUALIFIED_ROUTE_PROOF_SHA256,QUALIFIED_RENDER_SOURCE_SHA256} from './r83-startup-admission.mjs';
++import {installSharedPckAssets,releaseSharedPckAssets} from './shared-pck-runtime-registry-r84.mjs';
+ const MANIFEST_SHA='',MANIFEST_BYTES=0;
+ const ADMISSION_SHA='',PACK_SHA='',NATIVE_PROOF='',RENDER_SOURCE='';
+ const STEM='frontier-r83-startup-lease';
+@@ -50,7 +51,7 @@
+    onHold:why=>closeOverlay(why,String(why).startsWith('R53 user returned'))});
+   if(state!=='overlay-visible'||!client.isFresh()||!isAdmittedSpacingFrame(client.snapshot)){next.dispose();closeOverlay('source lost during actual renderer admission');return;}
+   overlay=next;
+- }catch(error){closeOverlay(String(error));console.error(error);}
++ }catch(error){closeOverlay(String(error));console.error(error);}finally{releaseSharedPckAssets();}
+ }
+ async function boot(){
+  const status=document.getElementById('status'),bar=document.getElementById('status-progress'),note=document.getElementById('status-notice');
+@@ -73,6 +74,15 @@
+   ck(typeof Engine==='function'&&typeof Engine.load==='function','actual exported Engine available');
+   const missing=Engine.getMissingFeatures({threads:false});ck(!missing.length,'Godot native requirements: '+missing.join(', '));
+   let pack=await exactFetch(m.pack.path,m.pack);
++  // Manifest is already exact SHA-pinned, and pack is already fully SHA-
++  // verified. Index generated from actual new PCK physical directory.
++  // Retain only the three common diffuse assets (11.3MB in R83); the
++  // optional balanced normal/ARM bytes remain exact HTTP if desired.
++  ck(m.sharedNativeImageIndex?.pack_sha256===m.pack.sha256,'exact shared image index pack');
++  const shared=installSharedPckAssets({pack,index:m.sharedNativeImageIndex,verifiedPackSha256:m.pack.sha256,assetRoot:local('assets/assembled-catalog.json').href.replace(/assembled-catalog\.json$/,''),retainModes:['full']});
++  bounded(events,{kind:'r84-exact-shared-image-cache',...shared,actualHttpAvoidanceNotYetMeasured:true});
++  window.addEventListener('pagehide',releaseSharedPckAssets,{once:true});
++
+   // Verify a clone of actual retained WASM response used by Engine.init.
+   const wasmResponse=await Engine.load(m.stem,m.wasm.bytes);
+   let wasm=await wasmResponse.clone().arrayBuffer();

@@ -1,0 +1,877 @@
+{
+  "scope": "offline static exact V45 6P layout, no native runtime or legal placement claim",
+  "geometry_sha": "f409c27601949bf32303b4f949947f8433d7c911fa90f45a8225add3743b3557",
+  "helper_sha": "76b197bf51a9270c003e8c9383bf8c93518735f5b7b1f5d3662147ed658275e4",
+  "role_source_sha": "8bd88d3eb0caa08e61f2496b4a466c6afde976a081ea87e3abec8e37a4c1d742",
+  "geometry_source_sha": "6c2a275dc31bc134e3f5302d21468b56d285dbeb2a63adfb5175e5bfeb3fa80a",
+  "model_source_sha": "18572f4dcf3b3efe8863e7cc7222e4db952cada2aaaa33f2f63d8da494bd138e",
+  "planned_roles": [
+    {
+      "kind": "farm",
+      "center": [
+        -12,
+        -19
+      ],
+      "mask_cells": 31,
+      "entry_radial": 26,
+      "score_target": [
+        -12,
+        -19
+      ]
+    },
+    {
+      "kind": "farm",
+      "center": [
+        -10,
+        20
+      ],
+      "mask_cells": 31,
+      "entry_radial": 20,
+      "score_target": [
+        -10,
+        20
+      ]
+    },
+    {
+      "kind": "housing",
+      "center": [
+        0,
+        -20
+      ],
+      "mask_cells": 13,
+      "entry_radial": 20,
+      "score_target": [
+        1,
+        -20
+      ]
+    },
+    {
+      "kind": "stable",
+      "center": [
+        -21,
+        -13
+      ],
+      "mask_cells": 31,
+      "entry_radial": 29,
+      "score_target": [
+        -19,
+        -18
+      ]
+    },
+    {
+      "kind": "barracks",
+      "center": [
+        -15,
+        15
+      ],
+      "mask_cells": 19,
+      "entry_radial": 15,
+      "score_target": [
+        -21,
+        15
+      ]
+    },
+    {
+      "kind": "market",
+      "center": [
+        6,
+        20
+      ],
+      "mask_cells": 19,
+      "entry_radial": 31,
+      "score_target": [
+        6,
+        20
+      ]
+    },
+    {
+      "kind": "housing",
+      "center": [
+        11,
+        -18
+      ],
+      "mask_cells": 13,
+      "entry_radial": 18,
+      "score_target": [
+        11,
+        -17
+      ]
+    },
+    {
+      "kind": "housing",
+      "center": [
+        12,
+        14
+      ],
+      "mask_cells": 13,
+      "entry_radial": 31,
+      "score_target": [
+        12,
+        14
+      ]
+    },
+    {
+      "kind": "housing",
+      "center": [
+        19,
+        -19
+      ],
+      "mask_cells": 13,
+      "entry_radial": 24,
+      "score_target": [
+        19,
+        -19
+      ]
+    },
+    {
+      "kind": "housing",
+      "center": [
+        22,
+        -8
+      ],
+      "mask_cells": 13,
+      "entry_radial": 27,
+      "score_target": [
+        22,
+        -8
+      ]
+    },
+    {
+      "kind": "woodlot",
+      "center": [
+        22,
+        2
+      ],
+      "mask_cells": 31,
+      "entry_radial": 29,
+      "score_target": [
+        22,
+        2
+      ]
+    }
+  ],
+  "existing_six_pads_unchanged_cells": 366,
+  "extra_conservative_halo_cells": 449,
+  "per_seat_extra_footprint_cells": 227,
+  "remaining_connected_home_cells": 2472,
+  "world_remaining_connected_cells": 76827,
+  "exact_routes_retained": true,
+  "cells_per_role": {
+    "housing": 13,
+    "barracks": 19,
+    "farm": 31,
+    "stable": 31,
+    "market": 19,
+    "woodlot": 31
+  },
+  "per_seat": [
+    {
+      "seat": 0,
+      "team": 0,
+      "keep": [
+        50,
+        -115
+      ],
+      "entry": [
+        45,
+        -115
+      ],
+      "home_connected_before": 2699,
+      "home_connected_after": 2472,
+      "extra_footprint_cells": 227,
+      "supply_before": [
+        15,
+        3,
+        15,
+        18,
+        13,
+        29,
+        36,
+        33,
+        33,
+        36
+      ],
+      "supply_after": [
+        15,
+        3,
+        15,
+        18,
+        13,
+        29,
+        36,
+        33,
+        34,
+        36
+      ],
+      "placements": [
+        {
+          "kind": "farm",
+          "center": [
+            38,
+            -134
+          ]
+        },
+        {
+          "kind": "farm",
+          "center": [
+            40,
+            -95
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            50,
+            -135
+          ]
+        },
+        {
+          "kind": "stable",
+          "center": [
+            29,
+            -128
+          ]
+        },
+        {
+          "kind": "barracks",
+          "center": [
+            35,
+            -100
+          ]
+        },
+        {
+          "kind": "market",
+          "center": [
+            56,
+            -95
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            61,
+            -133
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            62,
+            -101
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            69,
+            -134
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            72,
+            -123
+          ]
+        },
+        {
+          "kind": "woodlot",
+          "center": [
+            72,
+            -113
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 1,
+      "team": 0,
+      "keep": [
+        50,
+        -25
+      ],
+      "entry": [
+        45,
+        -25
+      ],
+      "home_connected_before": 2699,
+      "home_connected_after": 2472,
+      "extra_footprint_cells": 227,
+      "supply_before": [
+        15,
+        3,
+        15,
+        18,
+        13,
+        29,
+        36,
+        33,
+        33,
+        36
+      ],
+      "supply_after": [
+        15,
+        3,
+        15,
+        18,
+        13,
+        29,
+        36,
+        33,
+        34,
+        36
+      ],
+      "placements": [
+        {
+          "kind": "farm",
+          "center": [
+            38,
+            -44
+          ]
+        },
+        {
+          "kind": "farm",
+          "center": [
+            40,
+            -5
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            50,
+            -45
+          ]
+        },
+        {
+          "kind": "stable",
+          "center": [
+            29,
+            -38
+          ]
+        },
+        {
+          "kind": "barracks",
+          "center": [
+            35,
+            -10
+          ]
+        },
+        {
+          "kind": "market",
+          "center": [
+            56,
+            -5
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            61,
+            -43
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            62,
+            -11
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            69,
+            -44
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            72,
+            -33
+          ]
+        },
+        {
+          "kind": "woodlot",
+          "center": [
+            72,
+            -23
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 2,
+      "team": 0,
+      "keep": [
+        50,
+        65
+      ],
+      "entry": [
+        45,
+        65
+      ],
+      "home_connected_before": 2699,
+      "home_connected_after": 2472,
+      "extra_footprint_cells": 227,
+      "supply_before": [
+        15,
+        3,
+        15,
+        18,
+        13,
+        29,
+        36,
+        33,
+        33,
+        36
+      ],
+      "supply_after": [
+        15,
+        3,
+        15,
+        18,
+        13,
+        29,
+        36,
+        33,
+        34,
+        36
+      ],
+      "placements": [
+        {
+          "kind": "farm",
+          "center": [
+            38,
+            46
+          ]
+        },
+        {
+          "kind": "farm",
+          "center": [
+            40,
+            85
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            50,
+            45
+          ]
+        },
+        {
+          "kind": "stable",
+          "center": [
+            29,
+            52
+          ]
+        },
+        {
+          "kind": "barracks",
+          "center": [
+            35,
+            80
+          ]
+        },
+        {
+          "kind": "market",
+          "center": [
+            56,
+            85
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            61,
+            47
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            62,
+            79
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            69,
+            46
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            72,
+            57
+          ]
+        },
+        {
+          "kind": "woodlot",
+          "center": [
+            72,
+            67
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 3,
+      "team": 1,
+      "keep": [
+        -50,
+        -65
+      ],
+      "entry": [
+        -45,
+        -70
+      ],
+      "home_connected_before": 2699,
+      "home_connected_after": 2472,
+      "extra_footprint_cells": 227,
+      "supply_before": [
+        15,
+        3,
+        15,
+        18,
+        13,
+        29,
+        36,
+        33,
+        33,
+        36
+      ],
+      "supply_after": [
+        15,
+        3,
+        15,
+        18,
+        13,
+        29,
+        36,
+        33,
+        34,
+        36
+      ],
+      "placements": [
+        {
+          "kind": "farm",
+          "center": [
+            -38,
+            -96
+          ]
+        },
+        {
+          "kind": "farm",
+          "center": [
+            -40,
+            -55
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -50,
+            -85
+          ]
+        },
+        {
+          "kind": "stable",
+          "center": [
+            -29,
+            -99
+          ]
+        },
+        {
+          "kind": "barracks",
+          "center": [
+            -35,
+            -65
+          ]
+        },
+        {
+          "kind": "market",
+          "center": [
+            -56,
+            -39
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -61,
+            -72
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -62,
+            -39
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -69,
+            -65
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -72,
+            -51
+          ]
+        },
+        {
+          "kind": "woodlot",
+          "center": [
+            -72,
+            -41
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 4,
+      "team": 1,
+      "keep": [
+        -50,
+        25
+      ],
+      "entry": [
+        -45,
+        20
+      ],
+      "home_connected_before": 2699,
+      "home_connected_after": 2472,
+      "extra_footprint_cells": 227,
+      "supply_before": [
+        15,
+        3,
+        15,
+        18,
+        13,
+        29,
+        36,
+        33,
+        33,
+        36
+      ],
+      "supply_after": [
+        15,
+        3,
+        15,
+        18,
+        13,
+        29,
+        36,
+        33,
+        34,
+        36
+      ],
+      "placements": [
+        {
+          "kind": "farm",
+          "center": [
+            -38,
+            -6
+          ]
+        },
+        {
+          "kind": "farm",
+          "center": [
+            -40,
+            35
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -50,
+            5
+          ]
+        },
+        {
+          "kind": "stable",
+          "center": [
+            -29,
+            -9
+          ]
+        },
+        {
+          "kind": "barracks",
+          "center": [
+            -35,
+            25
+          ]
+        },
+        {
+          "kind": "market",
+          "center": [
+            -56,
+            51
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -61,
+            18
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -62,
+            51
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -69,
+            25
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -72,
+            39
+          ]
+        },
+        {
+          "kind": "woodlot",
+          "center": [
+            -72,
+            49
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 5,
+      "team": 1,
+      "keep": [
+        -50,
+        115
+      ],
+      "entry": [
+        -45,
+        110
+      ],
+      "home_connected_before": 2699,
+      "home_connected_after": 2472,
+      "extra_footprint_cells": 227,
+      "supply_before": [
+        15,
+        3,
+        15,
+        18,
+        13,
+        29,
+        36,
+        33,
+        33,
+        36
+      ],
+      "supply_after": [
+        15,
+        3,
+        15,
+        18,
+        13,
+        29,
+        36,
+        33,
+        34,
+        36
+      ],
+      "placements": [
+        {
+          "kind": "farm",
+          "center": [
+            -38,
+            84
+          ]
+        },
+        {
+          "kind": "farm",
+          "center": [
+            -40,
+            125
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -50,
+            95
+          ]
+        },
+        {
+          "kind": "stable",
+          "center": [
+            -29,
+            81
+          ]
+        },
+        {
+          "kind": "barracks",
+          "center": [
+            -35,
+            115
+          ]
+        },
+        {
+          "kind": "market",
+          "center": [
+            -56,
+            141
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -61,
+            108
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -62,
+            141
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -69,
+            115
+          ]
+        },
+        {
+          "kind": "housing",
+          "center": [
+            -72,
+            129
+          ]
+        },
+        {
+          "kind": "woodlot",
+          "center": [
+            -72,
+            139
+          ]
+        }
+      ]
+    }
+  ]
+}

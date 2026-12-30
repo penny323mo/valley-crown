@@ -1,0 +1,82 @@
+{
+  "base_R74_actual_native_receipt_sha256": "c3fa4bebc34d69da861fa87f480e51f86d5d086d27443452b70e43dee08f94ae",
+  "browser": false,
+  "competitive_ai_source_pin": "3d78571c9c5abb6a445948742b7d07a81f48641a5d4392139d6b8742597b7bab",
+  "competitive_growth_helper_pin": "f694b61a24aabec4e84e35872698baf8857c42c56828079484612bc2a834d6c7",
+  "deployment": false,
+  "existing_charter_minimum_time_factor": 0.65,
+  "export": false,
+  "fixture_treasury_funded": true,
+  "native_runtime_tested": false,
+  "new_save_schema_activated": false,
+  "output_pins": {
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "7544981dbd067a9b39ee2c18a3f76d7a82ff0f2c074abc20c189e369d92c6754",
+    "frontier_r51_spacing_ai.gd": "85d2ded37a4bc3b85e5020dde1234f34f342439d56aa1fe9792d9a8b64767996",
+    "frontier_r51_spacing_view.gd": "389f19edbd37edfbb6c07f237c29856d4332aee56535b8e42ca85c0bd0f8d65c",
+    "frontier_r76_research_ai_policy.gd": "5f1ddde6aaf54e71d824ceeb46834fcf59f1a248ab7f21e06f03db9db2717cc6",
+    "proof_r76_paid_military_research.gd": "ceb672e2c5c11b357a3ae99bedc08648b7f0e0e2b5085d3540d4440254e65f3a"
+  },
+  "patches": {
+    "frontier_r50_timber_reserved_contacts_candidate.gd.patch": "ebc5d968e90409e3d3972c26efffad5d3ca06b7b8596a7e1b1b9405dd1148d20",
+    "frontier_r51_spacing_ai.patch": "3934b252ea7ff8d3ed5edb479d5d89dc6f631439183dfd719f490ff47bd7940b",
+    "frontier_r51_spacing_view.gd.patch": "22d25f619678b07302751e0f6aac837bd9a47b8ac3ae389a228a96da01bd39d0"
+  },
+  "push": false,
+  "r74_source_pins": {
+    "frontier_compact_doctrine_match.gd": "c5094af754cad2750a7e82a1e73e6e2d60563eb129347968a2bbc6bfb66b3419",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "283786c20696e735df6ca15d0574ba99d0855b2d484f7294677b269e2f16b848",
+    "frontier_r51_spacing_ai.gd": "9e8e15dc0b29b371f2f4fd8a8374b0c76f59fc12e5177706c7aed927b423059b",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r51_spacing_slot_fence.gd": "c691c70c32615fd6fb8a9aa07e6879df1aa0681934edc768e4b872fe4d0de1c1",
+    "frontier_r51_spacing_view.gd": "865d475fc655a16c2d5fd7d3fd4ef3f40583349dcac7da457a981f56e6112e99",
+    "frontier_r69_startup_transition_bridge.gd": "c28534d93e986983eede28d317f0eda19a7d4ccfa01bdeaaca2646f5d3299d92",
+    "frontier_team_match.gd": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+    "frontier_team_view.gd": "e85ca39cdc6df323a5f4a3184d7b2bac2fa8c144a3963d49fa8a28b201220046"
+  },
+  "real_paid_model_actions": true,
+  "research": [
+    {
+      "ageII": {
+        "cost": [
+          40,
+          25,
+          12
+        ],
+        "new_training_time_factor": 0.85,
+        "ticks": 200
+      },
+      "ageIII": {
+        "cost": [
+          65,
+          45,
+          30
+        ],
+        "new_training_time_factor": 0.72,
+        "ticks": 320
+      },
+      "branch": "infantry"
+    },
+    {
+      "ageII": {
+        "cost": [
+          45,
+          20,
+          15
+        ],
+        "new_training_time_factor": 0.8,
+        "ticks": 220
+      },
+      "ageIII": {
+        "cost": [
+          70,
+          35,
+          35
+        ],
+        "new_training_time_factor": 0.68,
+        "ticks": 340
+      },
+      "branch": "cavalry"
+    }
+  ],
+  "schema": "vc-r76-paid-military-research-source-only/1"
+}

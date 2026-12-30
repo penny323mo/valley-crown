@@ -1,0 +1,13 @@
+--- a/frontier_r70_native_four_hd.gd
++++ b/frontier_r70_native_four_hd.gd
+@@ -5,8 +5,8 @@
+ const StoneForecourt=preload("res://frontier_realm_stone_forecourt.gd")
+ const FOLDER="res://art/native-r70-hd/"
+ const TERRAIN="res://frontier_v15_civic_crossroads_product_terrain.gd"
+-const BASE_SHADER="bc5ba52e0414ef0aec780670fbf87161fb2057ec30ccfd6e2858d539019b23bc"
+-const FORECOURT_SHADER="3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978"
++const BASE_SHADER="bdefff19e0cd13a37c08684ec86989f4775ba687546687d00112ba44fe9086fd"
++const FORECOURT_SHADER="f46867a2b765e0797defb9d6b32b86b5c29fa54d23f112a39b4b71c742f3de8b"
+ const OLD_MEADOW="res://art/civic/meadow_photo.jpg"
+ const OLD_TRACK="res://art/civic/track_photo.jpg"
+ const PINS:Dictionary={"meadow_diff":{"file":"leafy_grass_diff_2k.jpg.bin","bytes":4766204,"sha":"8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113","size":2048,"png":false},"earth_diff":{"file":"grass_path_2_diff_2k.jpg.bin","bytes":2788295,"sha":"e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79","size":2048,"png":false},"fort_wall_diff":{"file":"modular_fort_01_wall_diff_2k.jpg.bin","bytes":3768092,"sha":"de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041","size":2048,"png":false},"fort_wall_normal":{"file":"modular_fort_01_wall_nor_gl_derived_1k.png.bin","bytes":2132786,"sha":"080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2","size":1024,"png":true},"fort_wall_arm":{"file":"modular_fort_01_wall_arm_derived_1k.png.bin","bytes":1711038,"sha":"b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe","size":1024,"png":true}}

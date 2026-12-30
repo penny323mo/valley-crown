@@ -1,0 +1,94 @@
+{
+  "actual_import": false,
+  "asset_payload_root": "/workspace/scratch/539b1a9434de/vc-r82-native-environment-assets/art/native-r82-environment",
+  "asset_pins": {
+    "POLYHAVEN-DERIVED-SOURCE-MANIFEST.json": {
+      "bytes": 15115,
+      "sha256": "5316db5698127896b72240f0705269b80ef534e1e53d68b6c2a30c414a1d3261"
+    },
+    "POLYHAVEN-OFFICIAL-SOURCE-MANIFEST.json": {
+      "bytes": 4793,
+      "sha256": "bb53ff9502bb889c844cd9e26f97142f7cea2dcd40e086827f1abb019f18c04f"
+    },
+    "grass_path_2_nor_gl_derived_1k.png.bin": {
+      "bytes": 1996574,
+      "sha256": "a1225243fbb67d244bf36ab8493c7a961dfbe9f7461f5c3bdd8abf0685d86b12"
+    },
+    "leafy_grass_nor_gl_derived_1k.png.bin": {
+      "bytes": 2628644,
+      "sha256": "c8591f9b01112d33c9227d62ec2a9d0cfccdb08bc7e24c204031d9456c14e957"
+    },
+    "norway-spruce-CC0.json": {
+      "bytes": 2240,
+      "sha256": "e1b34c502cc0f25d5ed60839cefb2388c840354966427b6ed797eeba1c532f71"
+    },
+    "norway-spruce-CONVERSION-RECEIPT.json": {
+      "bytes": 4358,
+      "sha256": "f60d0fe38a1deefca2450089fc7f20adf5bcbde92f5448d993a5bbeee98f0f2a"
+    },
+    "scots-pine-CC0.json": {
+      "bytes": 2236,
+      "sha256": "f76e674aacc590ad80c7cb8d48ffedd5ab209b041cb6cae4d6d4749470483bee"
+    },
+    "scots-pine-CONVERSION-RECEIPT.json": {
+      "bytes": 5060,
+      "sha256": "ffceefa8d3d80e9d7cf7a090b3219479873ef48f3f62d756ad2871531fac642e"
+    },
+    "tevy-norway-spruce-lod2-standard.glb": {
+      "bytes": 845552,
+      "sha256": "a1ebc556823c7d52eecd11db06a80ea74e4b06a1a358706d86f7f1308ad7d2d2"
+    },
+    "tevy-scots-pine-lod2-standard.glb": {
+      "bytes": 498812,
+      "sha256": "6b77a6175c5d469226a679773d3ec016631f3dc646dc05a225c809a81c04a9ac"
+    }
+  },
+  "base_pins": {
+    "frontier_r51_spacing_view.gd": "f9eb2bdc3e10f68b3d9b336f2335cca207d11d09a739a0d2cedafdca59cf216e",
+    "frontier_r53_spacing_current_terrain.gd": "f6efa600f7d705d2b1ffa58376b82bd59afb56c7eea0f5c06e64f01577c4dea9",
+    "frontier_r70_native_four_hd.gd": "982088d05a5aeb90441e037b89f47f4d6a70a70a2bda9978133a1fdf10f4f088",
+    "frontier_recovery_pine_grove.gd": "85841f922dcc255a94271775fc3967802dd1d078bdddfd6b3ae2398872922b2e",
+    "frontier_team_view.gd": "e85ca39cdc6df323a5f4a3184d7b2bac2fa8c144a3963d49fa8a28b201220046",
+    "frontier_v14_civic_product_district_ground.gdshader": "47832c2b3042b082d7373b5c9da715f3aa8761ecfb5ff6c8fc61d2f6ab5a268d",
+    "frontier_v14_civic_product_ground.gdshader": "bc5ba52e0414ef0aec780670fbf87161fb2057ec30ccfd6e2858d539019b23bc",
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+    "frontier_v22_current_terrain_authority.gd": "fef61365bb50fe1948a26be03ebc90f1a0c10611e23a104e5eca4e287ba25c29"
+  },
+  "browser": false,
+  "deploy": false,
+  "explicit_export_include": "art/native-r82-environment/*.bin,art/native-r82-environment/*.json",
+  "export": false,
+  "gameplay_changes": false,
+  "native_runtime": false,
+  "new_native_import_required": true,
+  "output_pins": {
+    "frontier_r51_spacing_view.gd": "563d893ff10dcc85a3ce7fee4246903d2d1bb308d3255085d24a19d472ee5de7",
+    "frontier_r53_spacing_current_terrain.gd": "4043a8b4fe7691d29dbed76fe3350f2251e1d2d2eadadf1522f8e33a7d9e9f50",
+    "frontier_r70_native_four_hd.gd": "325cf32db2d75b9dc3e95562bcfc4d27de0c015b91784b4a598dbce55dcaa4c1",
+    "frontier_r82_native_environment.gd": "1c7ff7bc4a2f971a7bc8cf2fcfd8ae4b50717ba3d6a3cd9852a867e6ea0e37c9",
+    "frontier_v14_civic_product_district_ground.gdshader": "052d9342ea6b5de3bf041a731263f9c9db0d3fcad02a21078dfa495d095ac563",
+    "frontier_v14_civic_product_ground.gdshader": "bdefff19e0cd13a37c08684ec86989f4775ba687546687d00112ba44fe9086fd",
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "f46867a2b765e0797defb9d6b32b86b5c29fa54d23f112a39b4b71c742f3de8b",
+    "frontier_v22_current_terrain_authority.gd": "2311fd8ee4201df2bbda99bdf7a074aaa7b712492234c6ac30b36c130e069194",
+    "proof_r82_native_environment.gd": "d4da391b873531bdef0df20efd70d5a5d7ba3f9d21dcbaa0f538283741a1e1f6"
+  },
+  "parent_r81_source_receipt_sha256": "1623d131bf6c07938a5afebfcfbacc9bd32c462e7f361796f932411061d32700",
+  "push": false,
+  "schema": "vc-r82-native-four-environment-source-only/1",
+  "shader_default_false_other_routes": true,
+  "source_assets_true_authored": {
+    "max_current_camera_groves": 6,
+    "normal_maps_derived_pixels": [
+      1024,
+      1024
+    ],
+    "norway_spruce_triangles": 2520,
+    "original_diffuse_pixels": [
+      2048,
+      2048
+    ],
+    "per_native_grove_triangles": 6404,
+    "scots_pine_triangles": 1942,
+    "tree_instances": 3
+  }
+}

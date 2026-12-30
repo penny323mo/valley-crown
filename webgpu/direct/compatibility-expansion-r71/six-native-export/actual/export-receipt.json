@@ -1,0 +1,108 @@
+{
+  "actual_export": true,
+  "added_uid_pins": {
+    "frontier_r46_parallel_fronts_ai.gd.uid": "c0778655bd4825851fcfabd5cf1dba0ee3966a0118854751bffff1fc4451908e",
+    "frontier_r46_parallel_fronts_pause.gd.uid": "e0612797dbe68c6a4806ebd2b22a346a8f9a074a921a5b5fca815e3c57c1ff09",
+    "frontier_r46_parallel_fronts_private.gd.uid": "80e35cda1fb9fa8c92e18aa221cc8dcdbdab907c9676c42bde142b90daf842b5",
+    "frontier_r46_parallel_fronts_scope.gd.uid": "816dd62c8c38a42797a70248e051307f96dd5c4329913763f3b4b7536e2053d9",
+    "frontier_r46_parallel_fronts_slot_fence.gd.uid": "637514c5c89b77190bd4c9cc47c57505367995bec28d6b518a777bc61b44f164",
+    "frontier_r46_parallel_fronts_view.gd.uid": "9318333db7cb7940773adcd9b1b94edc64ccdd2dd1851dbeb3393dc65dbb6168",
+    "frontier_r46_parallel_render_bridge.gd.uid": "a3585610f02eef9f87bbd62efa3427077dbd349ddd95b477ce96dd32835b5877",
+    "frontier_r46_parallel_settlement_authority.gd.uid": "4bd788dd5ffc721b2f56ab71b684c0c8b84034a977bbf730926f5579f7749e73",
+    "frontier_r46_parallel_stock_authority.gd.uid": "7d956081af9eecc163d3b15cf7759d626b9a3279c53b37d0ce988fabc6ae03b5",
+    "frontier_r71_six_semantic_render_bridge.gd.uid": "d19d5e844be71f9f5f4b2aa62b66c118ef3fb80b454481b12a6abdce380fcf39",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd.uid": "14d45b191121c48c65ed10c72c8eca4580e0dd85fc37a725b271627f037b746a",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd.uid": "f2b623835d0590d0ed8ad3cafcf69a00449c69d6735a42f21fe1c5614e507cf8"
+  },
+  "browser": false,
+  "content_dir": "content-19bd461f2c720e77b9e8fce182fbee30ad96b0ed1acaf8a0d26a318e77c9c4ad",
+  "deploy": false,
+  "export_log_sha256": "4a1e46a35ef081a5d78f24a10a3366058aa894f61bd87bc9616785cf2c23068f",
+  "export_runs": 1,
+  "frozen_ancestors_unchanged": true,
+  "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+  "imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "main_scene": "res://frontier_r46_parallel_fronts_view.tscn",
+  "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+  "no_fixture_in_product_pack": true,
+  "outputs": {
+    "frontier-parallel-r71-semantic.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-parallel-r71-semantic.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-parallel-r71-semantic.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-parallel-r71-semantic.html": {
+      "bytes": 5627,
+      "sha256": "2bb469ea73eee642883ed6dc97a50b940450d3df5b6a171b9a080594f23fecd9"
+    },
+    "frontier-parallel-r71-semantic.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-parallel-r71-semantic.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-parallel-r71-semantic.pck": {
+      "bytes": 58390960,
+      "sha256": "19bd461f2c720e77b9e8fce182fbee30ad96b0ed1acaf8a0d26a318e77c9c4ad"
+    },
+    "frontier-parallel-r71-semantic.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-parallel-r71-semantic.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "pack_sha256": "19bd461f2c720e77b9e8fce182fbee30ad96b0ed1acaf8a0d26a318e77c9c4ad",
+  "packed_resource_proof_sha256": "995f8852cce6b29fd1a8140f9663f8fab90686b8fa998346ca70995c97640c0d",
+  "post_export_native_qualification_required": true,
+  "prior_native_proof_sha256": "c34df2b4d426beef6891296dcde611f25e5336ab09fefd0768b8d29797328f5a",
+  "private": true,
+  "profile": "vc-r46-parallel-fronts-six/1",
+  "public": false,
+  "push": false,
+  "save_mode": "fresh_only_codec_unqualified",
+  "schema": "vc-r71-private-parallel-native-export/1",
+  "semanticInputProfile": "vc-r71-six-semantic-input/1",
+  "source": [
+    1851,
+    "75ec060d1a885c6d7e65de242cce47f89a647ff6c938b46f1f4f797249d02875"
+  ],
+  "source_after_export": [
+    1863,
+    "59e0ff2b40a9fa6a471b3d968ee34e38ca5cde6e85b7bb5519c81cc4ec567e1d"
+  ],
+  "source_audit_sha256": "59da022bee501fb9ddd652efba7e5faab4927aaf0efdb5b0b066907d90726cc0",
+  "source_sha256": {
+    "frontier_r46_parallel_fronts_ai.gd": "b38621824b443088bfee2f6dfca6ff3af0f4668840e7f6ba935f775c5525aee7",
+    "frontier_r46_parallel_fronts_pause.gd": "b21dc52280575a3a598dd3dc3855aa072d8abb9a9f7e39cf65bb8e754db1733a",
+    "frontier_r46_parallel_fronts_private.gd": "863f4bf68457012371e11bdae9156d36991ad8234584c3724b506a2fa4e93fa8",
+    "frontier_r46_parallel_fronts_scope.gd": "059df562465bda0eb664e5c8244c18c8eccc4f0b569eec52c62ca87874504709",
+    "frontier_r46_parallel_fronts_slot_fence.gd": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+    "frontier_r46_parallel_fronts_view.gd": "e8af262462514749bb546c2737093e9facd53ea32d2bb1b660dccd228ba84b7e",
+    "frontier_r46_parallel_render_bridge.gd": "bf949724fc90a54c31ee1338eb683cc4ca77c9f46c87d4087a28efa41da6f0c2",
+    "frontier_r46_parallel_settlement_authority.gd": "b4a1e2e9bae0f6df0c41c4eb4612f2d488bd88cd294b625e78cda38b6811017a",
+    "frontier_r46_parallel_stock_authority.gd": "1f31fc981aedf10083bc1610de5b70f8849219a9a0cae74b561577fc7a720b94",
+    "frontier_r71_six_semantic_render_bridge.gd": "702fc2f53d8834bb75275c4e3c2e35e9170cff648d8e6af8acd70f6d57f32f59",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "6c2a275dc31bc134e3f5302d21468b56d285dbeb2a63adfb5175e5bfeb3fa80a",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "18572f4dcf3b3efe8863e7cc7222e4db952cada2aaaa33f2f63d8da494bd138e"
+  },
+  "stem": "frontier-parallel-r71-semantic",
+  "target_native_proof_sha256": "a84db562105bf4392c88a97a72754c187ca51d4dd966246847de326b3e8f4a52",
+  "template_sha": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9",
+  "tool_sha": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "wall_seconds": 14.567
+}

@@ -1,0 +1,28 @@
+{
+  "scope": "actual isolated reached paid tier I; fixture bank funded; later crop unlock hold; keep runtime error; no overall pass",
+  "native_exit": 1,
+  "raw_log_sha256": "5b42452dcacbaaf30e6926b6cbe3c22ace5f9f289b8386a0cbea723c62fad001",
+  "inputs": "74ad50c4d8fc3618140883bdf18a6c8dbe8d878912ae909e9a7b1c31638c81be  /workspace/scratch/539b1a9434de/vc-r80-four-combined-product-source/source-receipt.json\nceb672e2c5c11b357a3ae99bedc08648b7f0e0e2b5085d3540d4440254e65f3a  /workspace/scratch/539b1a9434de/vc-r80-actual-paid-tech-proof/project/proof_r76_paid_military_research.gd\n",
+  "proof": {
+    "failures": [
+      "actual harvested and deposited crop unlock"
+    ],
+    "fixture_bank": true,
+    "pass": false,
+    "scope": "native paid AgeII/III and facility research; fixture-funded treasury, no browser/phone/save claim"
+  },
+  "preceding_fixture_checks_without_recorded_failure": [
+    "paid and completed barracks",
+    "paid age II fixed tick",
+    "actual native research button exact per-cost and duplicate/cross-owner rejected",
+    "no bonus before timer",
+    "new spear training shorter after tier I only while existing paid queue unchanged",
+    "paid finished farm and gather command"
+  ],
+  "not_reached": [
+    "actual crop delivery threshold and Age III unlock",
+    "tier II research",
+    "cavalry research or host loss cancellation"
+  ],
+  "actual_keep_error": "Invalid access to property or key civic_ready on frontier_r51_spacing_view.gd:78"
+}

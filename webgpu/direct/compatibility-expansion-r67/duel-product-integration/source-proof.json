@@ -1,0 +1,228 @@
+{
+  "schema": "vc-r67-duel-native-product-source-only/1",
+  "actual_r48_prior_export_receipt_sha256": "f973c6d9042bbe769112b825fefd8ef8fb0cff55f710da083179900613be3f70",
+  "actual_r48_prior_pack_sha256": "7ff3dd7c7700c6b46437df9caa151c28500b78f11cf2275f8e502278a2eb4c93",
+  "actual_r48_prior_native_qualification_sha256": "37eec4bab552564f43f44510fbbde716607c5fc03a07c752e96b7fb00c0382fa",
+  "r38_base_source_pin": [
+    1833,
+    "93c9ab6f83ffc72e0b1b4b442c69249102da6aff1a85a5213764396dbb6182dd"
+  ],
+  "r38_base_import_pin": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "r62_dependencies": {
+    "frontier_v15_civic_crossroads_product_terrain.gd": {
+      "bytes": 7700,
+      "sha256": "4c9fec03390e15736adb4b60ed403641303ef9da4a38361a94fc952c937f47e1"
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "bytes": 37174,
+      "sha256": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978"
+    },
+    "frontier_v14_civic_product_district_ground.gdshader": {
+      "bytes": 35919,
+      "sha256": "47832c2b3042b082d7373b5c9da715f3aa8761ecfb5ff6c8fc61d2f6ab5a268d"
+    },
+    "frontier_realm_construction_art.gd": {
+      "bytes": 4998,
+      "sha256": "7c54a14742f68a024bba09bbe9e9b70a012ac38f5759779d05a16fc8cfdf5e54"
+    },
+    "frontier_realm_construction_soil.gdshader": {
+      "bytes": 848,
+      "sha256": "fb969da48d633b18d818f06f377b114d363ca98c2d6a3a72c2bfebfa498632eb"
+    },
+    "frontier_recovery_real_keep.gd": {
+      "bytes": 5762,
+      "sha256": "195d1962d54961a3f83c66ea019eb3563f0fc35f0d1aee7c70ed47d584227763"
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "bytes": 83916,
+      "sha256": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b"
+    }
+  },
+  "r62_original_view_sha256": "f7c2f01ee8df1465e0c29ca847452a57ae65ecc589706dace81f1364c60ce58c",
+  "source_overlay_rows": {
+    "frontier_r62_duel_art_bridge.gd": {
+      "bytes": 12821,
+      "sha256": "2ea8417a5aff49bdac36b174a3eeab68ac2f28d7c96e008b063d59c4c207dfcb"
+    },
+    "frontier_r62_duel_art_scope.gd": {
+      "bytes": 2091,
+      "sha256": "1453a10075d9995df3777854bc7178b5f264f7dbf389b28e6f2c95db32d2f011"
+    },
+    "frontier_r62_duel_art_view.tscn": {
+      "bytes": 189,
+      "sha256": "d4235f0e093c14c5c237fccb515b251703930a3daf68edbc5e18831134e1b9ca"
+    },
+    "frontier_r62_duel_current_terrain.gd": {
+      "bytes": 10982,
+      "sha256": "319ad06a7ed01794f7ea22e01d9b2dc95ac20510aa1db546444f11a4c8017c51"
+    },
+    "frontier_r62_duel_district_contact.gd": {
+      "bytes": 15986,
+      "sha256": "3c223174415d3216f0c66d8bf89ddc91ad78ef6c2d9f9eba0b37a9571c0f60ff"
+    },
+    "frontier_r62_duel_gate_forecourt.gd": {
+      "bytes": 9314,
+      "sha256": "c0fe658e3b0dc735d8b7fc9693af31f9f09ef0a060dde31cdaa94641a402087b"
+    },
+    "frontier_r47_duel_private.gd": {
+      "bytes": 971,
+      "sha256": "b50d78aec12b71aa3f823d58334c081e9c8e208e8e333b441b3db44a3a6e7832"
+    },
+    "frontier_r47_duel_pause.gd": {
+      "bytes": 2580,
+      "sha256": "c4ffd99efe8eb8a7b5051b5f78c2d0105942ad8504cb6be839a895fc231de134"
+    },
+    "frontier_r47_duel_scope.gd": {
+      "bytes": 2080,
+      "sha256": "100b689f450a654fd08cce41af0745872f9dd9bd219edba816910107fe90813d"
+    },
+    "frontier_r47_duel_slot_fence.gd": {
+      "bytes": 1307,
+      "sha256": "fa4ce3473936af6cab89fc11e780b6f950584c1c29b2b1053e3769c8e2ff2ec8"
+    },
+    "frontier_r62_duel_art_view.gd": {
+      "bytes": 10743,
+      "sha256": "a71834713f4a3ea47b46b6f0134411622f8391c051de8e7e0ffe4511c89bd950"
+    },
+    "frontier_r67_duel_product_materials.gd": {
+      "bytes": 12552,
+      "sha256": "2424a21c6d00bd21d41ca61f3ac718faa3ebf9ed512dc5ae3a0b296c15d24e7f"
+    },
+    "proof_r67_duel_native_product.gd": {
+      "bytes": 8618,
+      "sha256": "4519597402ef189a9011647288f490ba353d0541c395756de3cea5a515bc53c9"
+    },
+    "art/duel-r67-hd/leafy_grass_diff_2k.jpg": {
+      "bytes": 4766204,
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+    },
+    "art/duel-r67-hd/grass_path_2_diff_2k.jpg": {
+      "bytes": 2788295,
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+    },
+    "art/duel-r67-hd/modular_fort_01_wall_diff_2k.jpg": {
+      "bytes": 3768092,
+      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041"
+    },
+    "art/duel-r67-hd/modular_fort_01_wall_nor_gl_derived_1k.png": {
+      "bytes": 2132786,
+      "sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2"
+    },
+    "art/duel-r67-hd/modular_fort_01_wall_arm_derived_1k.png": {
+      "bytes": 1711038,
+      "sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe"
+    },
+    "art/duel-r67-hd/medieval_wood_diff_2k.jpg": {
+      "bytes": 3034644,
+      "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413"
+    },
+    "art/duel-r67-hd/medieval_wood_nor_gl_r66_1k.jpg": {
+      "bytes": 911787,
+      "sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99"
+    },
+    "art/duel-r67-hd/medieval_wood_arm_r66_1k.jpg": {
+      "bytes": 569729,
+      "sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095"
+    }
+  },
+  "asset_pins": {
+    "meadow_diff": {
+      "source": "/tmp/vc-r54-prep/hd-assets/official-2k/leafy_grass_diff_2k.jpg",
+      "local": "leafy_grass_diff_2k.jpg",
+      "bytes": 4766204,
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "width": 2048,
+      "height": 2048,
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/leafy_grass",
+      "derived": false
+    },
+    "earth_diff": {
+      "source": "/tmp/vc-r54-prep/hd-assets/official-2k/grass_path_2_diff_2k.jpg",
+      "local": "grass_path_2_diff_2k.jpg",
+      "bytes": 2788295,
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "width": 2048,
+      "height": 2048,
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/grass_path_2",
+      "derived": false
+    },
+    "fort_wall_diff": {
+      "source": "/tmp/vc-r54-prep/hd-assets/official-2k/modular_fort_01_wall_diff_2k.jpg",
+      "local": "modular_fort_01_wall_diff_2k.jpg",
+      "bytes": 3768092,
+      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "width": 2048,
+      "height": 2048,
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/modular_fort_01",
+      "derived": false
+    },
+    "fort_wall_normal": {
+      "source": "/tmp/vc-r54-prep/hd-assets/derived-1k/modular_fort_01_wall_nor_gl_derived_1k.png",
+      "local": "modular_fort_01_wall_nor_gl_derived_1k.png",
+      "bytes": 2132786,
+      "sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+      "width": 1024,
+      "height": 1024,
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/modular_fort_01",
+      "derived": true
+    },
+    "fort_wall_arm": {
+      "source": "/tmp/vc-r54-prep/hd-assets/derived-1k/modular_fort_01_wall_arm_derived_1k.png",
+      "local": "modular_fort_01_wall_arm_derived_1k.png",
+      "bytes": 1711038,
+      "sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+      "width": 1024,
+      "height": 1024,
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/modular_fort_01",
+      "derived": true
+    },
+    "wood_diff": {
+      "source": "/tmp/vc-r66-prep/architecture-materials/official-2k/medieval_wood_diff_2k.jpg",
+      "local": "medieval_wood_diff_2k.jpg",
+      "bytes": 3034644,
+      "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "width": 2048,
+      "height": 2048,
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/medieval_wood",
+      "derived": false
+    },
+    "wood_normal": {
+      "source": "/tmp/vc-r66-prep/architecture-materials/derived-1k/medieval_wood_nor_gl_r66_1k.jpg",
+      "local": "medieval_wood_nor_gl_r66_1k.jpg",
+      "bytes": 911787,
+      "sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+      "width": 1024,
+      "height": 1024,
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/medieval_wood",
+      "derived": true
+    },
+    "wood_arm": {
+      "source": "/tmp/vc-r66-prep/architecture-materials/derived-1k/medieval_wood_arm_r66_1k.jpg",
+      "local": "medieval_wood_arm_r66_1k.jpg",
+      "bytes": 569729,
+      "sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+      "width": 1024,
+      "height": 1024,
+      "license": "CC0 1.0",
+      "source_page": "https://polyhaven.com/a/medieval_wood",
+      "derived": true
+    }
+  },
+  "asset_total_bytes": 19682575,
+  "exact_native_count": 2,
+  "native_map_width": 197,
+  "native_map_radius": 98,
+  "actual_native_verified": false,
+  "actual_raster_verified": false,
+  "public": false
+}

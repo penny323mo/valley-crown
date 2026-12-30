@@ -1,0 +1,86 @@
+--- a/frontier_r62_duel_art_view.gd
++++ b/frontier_r62_duel_art_view.gd
+@@ -146,6 +146,42 @@
+ 		var r:Rect2=_web72_clip(c)
+ 		if r.size.x>0. and r.size.y>0.:out.append(_web72_rect(r))
+ 	return out
++# R80: real selection owns the native construction tray. The inherited
++# pocket console deliberately opened only building selection; this duel
++# route explicitly opens on a fresh single owned current-visible worker.
++# Do not change direct ground commands, gesture arbitration or payment.
++func r80_context_worker()->int:
++	if not DuelScope.active_view(self) or match_paused or orientation_suspended or debrief!=null or match_menu_open() or expanded_map_open() or sim.winner>=0 or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_facility>=0:return -1
++	var ids:Array=picked_units()
++	if ids.size()!=1:return -1
++	var id:int=ids[0]
++	var a:Dictionary=sim._actor(seat,id,true)
++	if a.is_empty() or not units.has(id) or not is_instance_valid(units[id]) or not units[id].visible or not visible_now(a.pos) or not sim._visible(seat,a.pos):return -1
++	return id
++
++func compact_grid_after_selection():
++	super.compact_grid_after_selection()
++	if r80_context_worker()<0 or not compact_grid_retract_enabled():return
++	deck_category="build"
++	compact_grid_want_open=true
++	# Only presentation intent on this explicit freshly selected worker.
++	# Existing GrandControls.refresh still owns actual visibility/enabled
++	# tests, affordability, build action, cancel and exact resource debit.
++	if grand_controls!=null:grand_controls.fold_open=true
++
++func compact_grid_present():
++	super.compact_grid_present()
++	if not DuelScope.active_view(self) or not is_instance_valid(compact_grid_reopen):return
++	# Manual close remains possible and is not undone on refresh. The
++	# existing reopen button always identifies the active command context.
++	compact_grid_reopen.text=("建造 +" if deck_category=="build" else ("軍事 +" if deck_category=="train" else "資源 +")) if r80_context_worker()>=0 else "指令 +"
++	compact_grid_reopen.tooltip_text="開啟目前選取單位的原生指令"
++
++func _web80_deck_state(b)->Dictionary:
++	if not is_instance_valid(b) or not b is Button:return {"exists":false}
++	var r:Rect2=_web72_clip(b)
++	return {"exists":true,"name":String(b.name),"caption":b.text,"visible_in_tree":b.is_visible_in_tree(),"disabled":b.disabled,"clip":_web72_rect(r),"callback_count":b.pressed.get_connections().size()}
++
+ func _publish_web_readback():
+ 	if not OS.has_feature("web"):return
+ 	var vp:Rect2=get_viewport().get_visible_rect()
+@@ -154,7 +190,7 @@
+ 	if title_active:_web72_button(title_new,"new_duel",rows)
+ 	var input_ready:bool=active and not match_paused and not orientation_suspended and debrief==null and not match_menu_open() and not expanded_map_open() and sim.winner<0
+ 	web72_publish_seq+=1
+-	var result:Dictionary={"schema":"vc-r72-duel-native-web-readback/1","private":true,"public":false,"native_canvas_only":true,"renderer_created":false,"native_draw_lease":false,"save_mode":"fresh_only_codec_unqualified","profile":DuelScope.PROFILE,"geometry":DuelScope.GEOMETRY_ID,"model":DuelScope.MODEL_ID,"viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":rows,"active":active,"model_bound":active,"sequence":web72_publish_seq,"input_allowed":input_ready}
++	var result:Dictionary={"schema":"vc-r80-duel-native-web-readback/1","private":true,"public":false,"native_canvas_only":true,"renderer_created":false,"native_draw_lease":false,"save_mode":"fresh_only_codec_unqualified","profile":DuelScope.PROFILE,"geometry":DuelScope.GEOMETRY_ID,"model":DuelScope.MODEL_ID,"viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":rows,"active":active,"model_bound":active,"sequence":web72_publish_seq,"input_allowed":input_ready}
+ 	if active:
+ 		var actors:Array=[]
+ 		var exclusions:Array=_web72_exclusions() if input_ready else []
+@@ -167,11 +203,19 @@
+ 			if not vp.has_point(at) or exclusions.any(func(r):return Rect2(r[0],r[1],r[2],r[3]).has_point(at)):continue
+ 			if preview_worker_tap_direct_id(at)!=id or not preview_worker_tap_clear_ground(at):continue
+ 			actors.append({"id":id,"point":[at.x,at.y],"kind":"worker","cargo":a.cargo,"mode":a.mode})
++		var actual_house:Button
++		if grand_controls!=null:
++			var i:int=grand_controls.actions.find("grand_house")
++			if i>=0 and i<grand_controls.buttons.size():actual_house=grand_controls.buttons[i]
+ 		if input_ready:
++			_web72_button(compact_grid_reopen,"deck_open",rows)
++			_web72_button(compact_grid_close,"deck_close",rows)
+ 			_web72_button(deck_build_tab,"build_tab",rows)
+-			if grand_controls!=null:
+-				var i:int=grand_controls.actions.find("grand_house")
+-				if i>=0 and i<grand_controls.buttons.size():_web72_button(grand_controls.buttons[i],"grand_house",rows)
++			_web72_button(deck_train_tab,"train_tab",rows)
++			_web72_button(deck_economy_tab,"economy_tab",rows)
++			_web72_button(actual_house,"grand_house",rows)
++			if grand_controls!=null:_web72_button(grand_controls.economy_toggle,"civic_toggle",rows)
++		result["native_deck"]={"category":String(deck_category),"want_open":compact_grid_want_open,"actual_grid_visible":is_instance_valid(compact_action_grid) and compact_action_grid.is_visible_in_tree(),"actual_target_row_visible":is_instance_valid(compact_grid_target_row) and compact_grid_target_row.is_visible_in_tree(),"current_worker":r80_context_worker(),"actual_columns":compact_action_grid.columns if is_instance_valid(compact_action_grid) else 0,"deck_open":_web80_deck_state(compact_grid_reopen),"deck_close":_web80_deck_state(compact_grid_close),"build_tab":_web80_deck_state(deck_build_tab),"house":_web80_deck_state(actual_house)}
+ 		var sites:Array=[]
+ 		for id:int in sim.sites.size():
+ 			var s:Dictionary=sim.sites[id]
+@@ -183,7 +227,7 @@
+ 		var cz:Vector2=camera.unproject_position(center+Vector3.BACK*CELL)-cp
+ 		var ground:Dictionary={"origin_cell":[center.x/CELL,center.z/CELL],"origin_point":[cp.x,cp.y],"x_axis":[cx.x,cx.y],"z_axis":[cz.x,cz.y]}
+ 		result.merge({"tick":sim.ticks,"seats":sim.players.size(),"width":sim.map.width,"radius":sim.map.radius,"hex":sim.map.hex,"keep_nodes":keep_views.size(),"fog_size":sight_now.size(),"ground":ground,"current_b64":Marshalls.raw_to_base64(sight_now),"world_input_exclusions":exclusions,"own_current_worker_points":actors,"picked":picked_units(),"pending":pending,"bank":sim.bank(seat),"sites":sites,"paid_event":web72_paid_event,"material_bindings":duel_product_materials.receipt(self),"mount":last_start},true)
+-	JavaScriptBridge.eval("window.ValleyCrownR72NativeReadback="+JSON.stringify(result),true)
++	JavaScriptBridge.eval("window.ValleyCrownR80NativeReadback="+JSON.stringify(result),true)
+ 
+ func set_match_paused(paused:bool,background:bool=false):
+ 	super.set_match_paused(paused,background)

@@ -1,0 +1,115 @@
+--- a/frontier_r51_spacing_view.gd
++++ b/frontier_r51_spacing_view.gd
+@@ -14,6 +14,8 @@
+ var r70_battle_hud
+ const R70NativeHD=preload("res://frontier_r70_native_four_hd.gd")
+ var r70_native_hd=R70NativeHD.new()
++const R78DetailedKeep=preload("res://frontier_r78_native_detailed_keep.gd")
++var r78_detailed_keep=R78DetailedKeep.new()
+ var product_landscape
+ var r53_landscape_attempted:=false
+ var title_new:Button
+@@ -144,6 +146,7 @@
+ 	if active:
+ 		result["native_hd"]=r70_native_hd_receipt()
+ 		result["native_hud"]=r70_native_hud_receipt()
++		result["native_detailed_keep"]=r78_detailed_keep_receipt()
+ 	JavaScriptBridge.eval("window.ValleyCrownSpacingReadback="+JSON.stringify(result),true)
+ 
+ func set_match_paused(paused:bool,background:bool=false):
+@@ -151,6 +154,8 @@
+ 	if paused and match_paused and spacing_render_bridge!=null:spacing_render_bridge._restore("native_pause_or_background")
+ 	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="交通改良｜本次不儲存"
+ func command(action:String):
++	if action=="r76_military_research":
++		r76_issue_research();return
+ 	if action=="rematch":
+ 		if _lab_scope() and sim.winner>=0:_show_lab_menu()
+ 		return
+@@ -197,8 +202,16 @@
+ func refresh(delta:float):
+ 	super.refresh(delta)
+ 	if not r70_native_hd.keep_attempted and SpacingScope.active_view(self):r70_native_hd.bind_own_keep(self)
++	if not r78_detailed_keep.attempted and SpacingScope.active_view(self):r78_detailed_keep.bind(self)
+ 
+-func r70_native_hd_receipt()->Dictionary:return r70_native_hd.receipt(self)
++func r78_detailed_keep_receipt()->Dictionary:return r78_detailed_keep.receipt(self)
++
++func r70_native_hd_receipt()->Dictionary:
++	var r:Dictionary=r70_native_hd.receipt(self)
++	if r78_detailed_keep_receipt().actual_visible_detail:
++		r["old_query_structural_slots_not_rendered"]=r.get("actual_own_warden_structural_slots",[])
++		r["actual_own_warden_structural_slots"]=[]
++	return r
+ 
+ func r70_native_hud_receipt()->Dictionary:
+ 	if r70_battle_hud==null or not r70_battle_hud.active(self):
+@@ -220,6 +233,7 @@
+ func _r53_release_landscape():
+ 	if is_instance_valid(product_landscape):product_landscape.restore()
+ 	product_landscape=null;r53_landscape_attempted=false
++	r78_detailed_keep.reset()
+ 	r70_native_hd.reset()
+ 
+ func r53_refresh_actual_landscape()->bool:
+@@ -255,3 +269,60 @@
+ 		r70_battle_hud.reflow(self)
+ 	else:
+ 		super._r102_reflow()
++
++
++# Native contextual research tile: only actual selected production hall.
++# Every new context/tier gets a new real Button identity; a stale token
++# cannot pay for another hall or research stage after selection changes.
++var r76_research_button:Button
++var r76_research_button_key:=""
++func r76_offer()->Dictionary:
++	if not SpacingScope.active_view(self) or match_paused or orientation_suspended or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_facility<0 or deck_category!="train":return {}
++	var row:Dictionary=sim.r76_research_offer(seat,selected_facility)
++	if row.is_empty():return {}
++	var site:Dictionary=sim.sites[selected_facility]
++	if not visible_now(site.pos):return {}
++	return row
++func refresh_deck():
++	super.refresh_deck()
++	r76_refresh_research_tile()
++func r76_refresh_research_tile():
++	var row:=r76_offer()
++	if row.is_empty() or not is_instance_valid(compact_action_grid):
++		if is_instance_valid(r76_research_button):r76_research_button.hide()
++		return
++	var key:String="%d/%s/%d"%[row.facility,row.branch,row.level]
++	if not is_instance_valid(r76_research_button) or r76_research_button.get_parent()!=compact_action_grid or r76_research_button_key!=key:
++		if is_instance_valid(r76_research_button):
++			r76_research_button.hide();r76_research_button.queue_free()
++		var icon:String="res://ui/spearman.svg" if row.branch=="infantry" else "res://ui/cavalry.svg"
++		r76_research_button=order_button("兵種研究","r76_military_research",icon)
++		r76_research_button.name="R76MilitaryResearch"
++		r76_research_button.custom_minimum_size=Vector2(150,116)
++		compact_grid_add(r76_research_button,compact_action_grid)
++		r76_research_button.add_theme_font_size_override("font_size",17)
++		r76_research_button_key=key
++	var title:String="步兵操練" if row.branch=="infantry" else "騎兵操練"
++	var job:Dictionary=row.pending
++	r76_research_button.show()
++	if row.complete:
++		r76_research_button.text=title+" II\n研發完成"
++		r76_research_button.tooltip_text="本兵種已完成兩級研究；只加快新訓練，不修改既有隊列。"
++	elif not job.is_empty():
++		var left:int=ceili(float(maxi(0,int(job.ready_tick)-sim.ticks))*sim.DT)
++		r76_research_button.text=title+("\n研究中 %d秒"%left if job.branch==row.branch else "\n另一兵種研究中")
++		r76_research_button.tooltip_text="每人同時最多一項軍事研究；原生計時，原有訓練隊列不變。"
++	elif not row.age_ok:
++		r76_research_button.text=title+(" I" if row.next==1 else " II")+"\n需時代"+("II" if row.required_age==2 else "III")
++		r76_research_button.tooltip_text="先完成真正時代升級。"
++	else:
++		r76_research_button.text=title+(" I" if row.next==1 else " II")+"\n%d糧 %d木 %d鐵\n新訓練 -%d%%"%[row.cost[0],row.cost[1],row.cost[2],roundi((1.-float(row.factor))*100.)]
++		r76_research_button.tooltip_text="%d秒研究；該兵種新訓練時間×%.2f；與全局軍事章程疊加時最低原時間65%%。"%[roundi(float(row.ticks)*sim.DT),row.factor]
++	r76_research_button.disabled=not row.get("available",false)
++
++func r76_issue_research():
++	var row:=r76_offer()
++	if row.is_empty() or not is_instance_valid(r76_research_button) or not r76_research_button.is_visible_in_tree() or r76_research_button.disabled or not row.get("available",false):return
++	if not sim.r76_begin_research(seat,row.facility):status="研究條件已改變，未付款。";return
++	status="已付款開始%s級研究。"%("一" if row.next==1 else "二")
++	refresh(0.0)

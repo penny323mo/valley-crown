@@ -1,0 +1,46 @@
+{
+  "browser": false,
+  "candidate_source_manifest": [
+    1887,
+    "3d3ab79b43458ee809909d4097aa2a389ee00402baadfca1b9d00a9342be7900"
+  ],
+  "exact_dependency_pins": {
+    "frontier_r49_timber_native_traffic_candidate.gd": "5aacb7eb49b4c88c3bd7bebbbb5756077e69ecdf18eda968d533d50c706faa50",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "283786c20696e735df6ca15d0574ba99d0855b2d484f7294677b269e2f16b848",
+    "frontier_r51_spacing_ai.gd": "9e8e15dc0b29b371f2f4fd8a8374b0c76f59fc12e5177706c7aed927b423059b",
+    "frontier_r51_spacing_entry.gd": "f713cdfe1f0db853ccba971193aa0200b737160285e5f7b6015325a05b0dfcd1",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r51_spacing_slot_fence.gd": "c691c70c32615fd6fb8a9aa07e6879df1aa0681934edc768e4b872fe4d0de1c1",
+    "frontier_r51_spacing_view.gd": "8613635a6a60b1170d3cbe4a8ed8da930db29cd396600756fc1435ce14922604",
+    "frontier_r66_tactical_regroup.gd": "ff3be3ec35e76ccbca178839535fe6537101b781ea851b43f1b7b4abd425fde7",
+    "frontier_v17_civic_crossroads_timber_match_checkpoint.gd": "27767d3ef2d08cad297ef043ce502269a68fd6f694ccea203ec4c15cb01fd8b5",
+    "frontier_v19_civic_crossroads_timber_secure_composition_session.gd": "54cf1b7f9cd5e7de05bafdbb1c396f96dd027f15e3a3b11638a4c62c2bcfffb5"
+  },
+  "export": false,
+  "fog_resume": false,
+  "full_core_model_restore": false,
+  "full_inherited_ai_restore": false,
+  "native_runtime_tested": false,
+  "prior_six_player_proofs_not_current_four_player": {
+    "/tmp/vc-r47-parallel-save-proof/run.log": {
+      "result": "R47_PARALLEL_SAVE_CANDIDATE_PROOF {\"capture_error\":\"\",\"captured_sha256\":\"58d1e7248ce630b704066b7a921b4fd3ed6f2512576fa908e13191925e43c4de\",\"checks\":18,\"decode_error\":\"\",\"failures\":[],\"pass\":true,\"scope\":\"R47 in-memory parallel candidate native capture+decode, no slot IO, no UI restore or export\",\"source_bundle_sha256\":\"f9c4ccabcd20c5571d875214eed13d8da89b03e0d1bc7abab790aee4e62b8392\",\"tick\":3,\"transport_bytes\":41985,\"view_bytes\":1638134}",
+      "sha256": "c971cbe40123dd91bfa598318c3089bcc0b2d2eed2712fe220a87cc2ab759396"
+    },
+    "/tmp/vc-r48-native-restore-proof/run.log": {
+      "result": "R48_PARALLEL_RESTORE_MOUNT_PROOF {\"captured_sha256\":\"a1c5e5b6b350d7bf5fe27aa3994572bf3e7ca09d8a5cccde69cb6bb73fda7bee\",\"checks\":13,\"failures\":[],\"pass\":true,\"scope\":\"R48 native exact title-only rebind, no storage/browser/route activation\",\"stored_sha256\":\"aa518a5db847f907eec8cdab552346e63fc481b5a1f4a94c14c0c62158962ed2\",\"tick\":2}",
+      "sha256": "8eab144c33b22f2b2de108f1ec4a0f949d04b3c906e6da58c6d633d5b6e5a741"
+    },
+    "/tmp/vc-r49-save-midgame-native/run.log": {
+      "result": "R49_PARALLEL_SAVE_MIDGAME_PROOF {\"capture_error\":\"\",\"capture_sha256\":\"d2ff92e4f64e6909d4afcd50685ed0fa3a79feb4568a9922e4fe6eb0fd5e1e8a\",\"capture_tick\":152,\"checks\":21,\"decode_error\":\"\",\"exploration\":{\"capture_cells\":10649,\"current_cells\":10243,\"start_cells\":9837},\"failures\":[],\"house\":{\"builder\":1,\"cell\":[25,-111],\"completed_tick\":152,\"opening_tick\":1,\"paid_bank_after\":[115,65,24],\"paid_bank_before\":[115,110,24],\"site\":5},\"neutral_center\":\"not qualified: no neutral attack/capture order issued\",\"next_tick\":153,\"pass\":true,\"progress\":{\"bank\":[104,98,48],\"cargo\":[[7,3,2,8,\"deliver\",55,-120]],\"deposited_now\":[24,48,24],\"deposited_start\":[0,0,0],\"elapsed_ticks\":151,\"neutral_center_owner\":-1,\"queue_tick\":152,\"stock_now\":[[0,0,314],[1,1,108],[2,2,104],[3,2,104],[4,1,124],[5,0,322],[6,1,140],[7,1,140],[8,1,140],[9,1,140]],\"stock_start\":[[0,0,330],[1,1,140],[2,2,120],[3,2,120],[4,1,140],[5,0,330],[6,1,140],[7,1,140],[8,1,140],[9,1,140]]},\"scope\":\"R49 exact R46 native six-player midgame and R47 pure memory codec; no slot IO, restore UI or web\",\"source_bundle_sha256\":\"f9c4ccabcd20c5571d875214eed13d8da89b03e0d1bc7abab790aee4e62b8392\",\"transport_bytes\":42709,\"view_bytes\":1631189,\"worker_queue\":{\"accepted\":true,\"after\":[104,98,48],\"before\":[139,113,48],\"ready_tick\":272}}",
+      "sha256": "23fbece009805c9b9f260f26fe4b9cf80e8646c9930eadab453578a1a8a7ff45"
+    }
+  },
+  "public": false,
+  "save_button": false,
+  "schema": "vc-r67-four-policy-source-only/1",
+  "slot_io": false,
+  "source_outputs": {
+    "frontier_r67_four_policy_checkpoint.gd": "900fa042fa45d4b21f47f60e2126233665fa3a07b24eb7187050bedea3a7ca89",
+    "proof_r67_four_policy_checkpoint.gd": "39cc11e9115e2e1c29bd0258aaf85fc08c7efe6976e3763dd7c985880d66cb2e"
+  }
+}

@@ -1,0 +1,11 @@
+--- a/frontier_r46_parallel_fronts_view.gd
++++ b/frontier_r46_parallel_fronts_view.gd
+@@ -6,7 +6,7 @@
+ const ParallelScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+ const ParallelSlotFence=preload("res://frontier_r46_parallel_fronts_slot_fence.gd")
+ const ParallelPause=preload("res://frontier_r46_parallel_fronts_pause.gd")
+-const ParallelBridge=preload("res://frontier_r71_six_semantic_render_bridge.gd")
++const ParallelBridge=preload("res://frontier_r73_six_semantic_context_bridge.gd")
+ var title_new:Button
+ var session_seed:=6
+ var six_render_bridge

@@ -1,0 +1,97 @@
+{
+  "schema": "vc-r82-six-native-first-semantic-context-ground-independent-environment-local-browser-smoke/1",
+  "scope": "one exact private R82 current landscape depth with immutable qualified R75 native pack, physical same-worker selection/ground and independent actual environment screenshot; physical touch selection and raw native ground action, exact ACK and same selected actor native movement; neither whole game nor phone performance",
+  "pass": false,
+  "native_pass": true,
+  "visual_pass": false,
+  "localized_pass": false,
+  "whole_scope_qualified": false,
+  "environment_capture_qualified": true,
+  "actual_environment_screenshot": {
+    "path": "actual-r82-current-environment.png",
+    "bytes": 814588,
+    "sha256": "c56fc5609bf806ab07ec982b4c806894d07200ce634eeebac576ed28e3c322d6",
+    "size": [
+      1168,
+      540
+    ]
+  },
+  "actual_environment_binding": {
+    "scope": "actual current rendered environment binding in both exact frame readbacks; same camera and count/clearance; not claimed pixel-identical layout or phone hardware",
+    "before_stamp": {
+      "session": 1,
+      "sequence": 75,
+      "tick": 98
+    },
+    "after_stamp": {
+      "session": 1,
+      "sequence": 83,
+      "tick": 109
+    },
+    "actual_same_camera": true,
+    "actual_instance_receipt": {
+      "actualTufts": 209,
+      "actualForestEdgeTufts": 58,
+      "actualRoadVergeTufts": 30,
+      "actualTriangles": 5016,
+      "sharedOriginalDiffuseSHA": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "minCurrentHexClearanceM": 0.11892252435016365,
+      "maximumActualHeightM": 0.38071353300388755
+    },
+    "exact_same_render_stamp": false
+  },
+  "actual_screenshot_scope": "actual current environment art captured before gameplay; separate physical gameplay evidence only",
+  "localized_actual_environment_comparison": {
+    "eligible": true,
+    "scope": "actual unscaled same native woodland pose/mask and camera viewport crops; tree source may differ, native time and fog not claimed identical",
+    "stock": "stock:1",
+    "old_tree_source": "f65b34263e22597f496a7af23771e496835c5a6d00e80ae66b35ce1a8f9a2290",
+    "new_tree_source": "67cca69dc00f907cf54f9866d60b4aec68b58fc5f0fc52837ba4e2ca71285ea0",
+    "before": {
+      "path": "actual-r58-woodland-pasture-before.png",
+      "sha256": "9190a803311044fb614cf244b7432bda735f750b155c5f0ffeab8da910324321",
+      "source_sha256": "5daa2a19b2ae2c3c53cd4f1e6056c54e11a0a6b67e43dca3be006906d2d66f37",
+      "crop_box": [
+        353,
+        225,
+        775,
+        431
+      ],
+      "original_raster": [
+        1168,
+        540
+      ]
+    },
+    "after": {
+      "path": "actual-r82-woodland-pasture-after.png",
+      "sha256": "b23e6700cc113be40f5366e3c94d675bb0b1c2f1ce819179e10b190cfb1025b7",
+      "source_sha256": "c56fc5609bf806ab07ec982b4c806894d07200ce634eeebac576ed28e3c322d6",
+      "crop_box": [
+        353,
+        225,
+        775,
+        431
+      ],
+      "original_raster": [
+        1168,
+        540
+      ]
+    }
+  },
+  "aim_select_last": {
+    "candidate": null,
+    "reason": "actual current interaction not ready"
+  },
+  "gameplay_hold": "ValueError('no safe physical aim for select')",
+  "page_errors": [],
+  "console_errors": [],
+  "failed_requests": [],
+  "capture_count": 1,
+  "opening_seconds": 19.03436634798709,
+  "pack_single_request_exact": true,
+  "pack_single_request_final": true,
+  "native_fallback_after_close": true,
+  "local_smoke_completed": false,
+  "elapsed_seconds": 149.761,
+  "raw_receipt_sha256": "3f2e252975a229427e850f79996113c4e5d7f12e0034d69c29a1c267da047f11"
+}

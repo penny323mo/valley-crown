@@ -1,0 +1,1405 @@
+{
+  "actual_gpu": false,
+  "browser": false,
+  "export_receipt_sha256": "edee976b1360612834f5ebedfce2056494ab12a0c2b33e0f378597a0e491d744",
+  "full_tree": [
+    2426,
+    "269f03720604f6dbc2b88b71042d119f1f8035a54732f29cea8c5c45963a197e"
+  ],
+  "imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "pack_sha256": "228312c098d7d6790a1114984f2a11d4ba7efa214f856f09ec4727fce10b935e",
+  "packed_import_count": 229,
+  "packed_imports": {
+    ".godot/imported/archer-role-art.glb-44fb53841e3bc1c72edfd546afaf6bbd.scn": "595177093eff0fdf968d608548766507db7473f27ef1c943e59de169c056eaa7",
+    ".godot/imported/archer-role-art_archer_atlas.png-ae6d77889e8d5ffdcdbfd0aedf52eecf.ctex": "ea6230e13d8d2169fbe6633d80caef374cd64d23d029189734008c45105a8372",
+    ".godot/imported/archer.glb-47460940c57d1d062d8630a351a4fec9.scn": "443fc711aaabe7884c78938568966f036d6b74f138fa262ae1c9900f8d28495f",
+    ".godot/imported/archer.png-398adba6df39acfec278e6bf12dc20cd.ctex": "da21cb7c47ce00fd218bb71ea47ae358d4482547e8df7ab576b81d78162d4e20",
+    ".godot/imported/archer.svg-932ddc209c23f5424146aceda6624e2d.ctex": "28cfa24848f2f6e160b156a830cb62ee19971d71b1fb7616c603bdba03bdaaea",
+    ".godot/imported/archer_archer_atlas.png-b45b4dc25831ba36d13ee03c2379c826.ctex": "064519e3064d486e63d031a0e023b5617e3f3bef4efabca9ab4ac14a4c10929f",
+    ".godot/imported/armour.png-089f4df263f3d8dfd6a277bf925ec25f.ctex": "c3e25dbab9cd6adb6bfdd9d107975cfb11f529fef8288fa6507bc739bb58b90c",
+    ".godot/imported/armour.png-dfccefbb6efee9b32dec3985a5ef0314.ctex": "83a83fba1c5bce74fdf8dd2208a868efd586a1ad656d1fe4c959ff0eee94fd64",
+    ".godot/imported/authentic-berry-shrub.glb-e653600b7f1ef4ece9ae45f5def2b5e1.scn": "d1fd261412ccd85998faf2dbb7d7a743951432ef2ca8fb9a4a1a01fe91f985cd",
+    ".godot/imported/authentic-berry-shrub_branch-01.png-da405440408a9df054af92388b013095.ctex": "999ead8c10c7f44dcca1f9c9654015d2f04bd83b36ef28cc62c5000f97ba06ce",
+    ".godot/imported/authentic-berry-shrub_branch-02.png-0a665ec9c7bd92eda335627da253d637.ctex": "70f2dabbc1bdeaf92f82585dd219eae51d140dafefe8ae7f7b325cf95b4b02f8",
+    ".godot/imported/barracks.glb-5a34e937a1ec2030e20702147b896df0.scn": "138272c7f1e9fae25b55fef8b9afc9777ec616ff6fde8616fb77e05ed4fd2d94",
+    ".godot/imported/barracks.png-72ce5477335ee3eda213fc409fbd8723.ctex": "07f17e8342ea61016535062b49f6964dc81cc4324557c6ce0a01dfc58cddc117",
+    ".godot/imported/barracks.svg-b12e0a81431406022ac986c984e17385.ctex": "a175fdefffb99929def2e9a1ce231cc567648606b191cbb47bd0cb793194d974",
+    ".godot/imported/barracks_ashlar.jpg-6a45475fed48008b8a7de9f6a57fed79.ctex": "1a97b1775805e696955d7ebfdcb6db04401acfb6a8fbd3db65e8d5e970baddf7",
+    ".godot/imported/barracks_boards.jpg-46c2482c6448722d1aee77a5f6c64d6b.ctex": "a8d876d8ab24510478a1a856e808f484981dabc75f52ec779ff57ad5bd57c491",
+    ".godot/imported/barracks_boards_normal.jpg-60245a7917fd67f7248d9a2a9039f3b9.ctex": "ee8045bd1789674c5551dea94669056d645867fb56b00b6c3dfbe0b839031d0b",
+    ".godot/imported/barracks_masonry.jpg-1887e01668dafb5e78bf6b16363ba410.ctex": "135517b680072528f20d5ec7e8970028779269626eb2619e76b63fb45b7489e7",
+    ".godot/imported/barracks_tiles.jpg-9348a3af3b19d20485f232f042984c5f.ctex": "dad64426ac86cdd19c8456e154c1a96f6fa71d4cb0d409d12df87fd4fd2ed2c6",
+    ".godot/imported/barracks_tiles_normal.jpg-e3f292c00c838e3bfcece7279bde771c.ctex": "43e11244d84a5e5727efab9b07b335ca3061aa478d06086ce9dd8dd2e5183e65",
+    ".godot/imported/castle-keep-lod.glb-84e9ff826a7749439bfe5d850bdafda8.scn": "b7923125218ccecdc274d7c7ad9a8059a2c6f4977bd480410ca3a985613915db",
+    ".godot/imported/castle-keep-lod_ashlar.jpg-b09a8d35b2869583d87cd44ec8ce5ec4.ctex": "dc1887bfa3daae8b1abc3df04442d418899e5b2214e8c9a7afe8d5f9a83fa33f",
+    ".godot/imported/castle-keep-lod_boards.jpg-0bb46d77bfc2dbc388125ead01d71dc2.ctex": "2a51a6ea3bf16d0fc5c3670c5e8752ddf672e178c58005ba9a32c8c3d096879f",
+    ".godot/imported/castle-keep-lod_boards_normal.jpg-775232a3b74269f51de033736a2baf69.ctex": "61c98973b7dcf5da7317b3a9daf12380ecf9c64c78e9beb67d38af7b5afd9ccd",
+    ".godot/imported/castle-keep-lod_masonry.jpg-f61a72640c197959dbf7a869b99640c7.ctex": "9afc508fe5ae41a298dd11336cec5c0c8f29636115086af01d7e280fb9268a5e",
+    ".godot/imported/castle-keep-lod_slate.jpg-b82cd26ed6b829409968e5b12842eb52.ctex": "b9deab9b2397ef8eec33a628b90524f85fa049000400af5ad9eaeaa080954732",
+    ".godot/imported/castle-keep-lod_slate_normal.jpg-0375a061ed7691b626fa808841c95204.ctex": "baf45cecfe0d7128e6b6490adeb471bc243f131b7574c70d1a172cdfb9ebd25f",
+    ".godot/imported/cavalry.png-bfd154e20f4c7552e3e68b116d63abbf.ctex": "25077169bf2a9d3dc579d4ff2ed5a1cc8c6a7b938457f51677c6a080b669f8b8",
+    ".godot/imported/cavalry.svg-ab7a17ee86c4129e5ab9fd8e2dbe4f9e.ctex": "d76c33bb8cc0a2a243f31ba5278985297a097e16c805e32f6b1c4aee12c965aa",
+    ".godot/imported/civic_earth.png-17ab49f8655f3de65f0e615269f9d592.ctex": "af665e3c47434a62c4af92739b73c0e29c9dfedc25df7312bd83443a24228812",
+    ".godot/imported/civic_grass.png-6b09a25d50a045dc70964bdabb5dade3.ctex": "fc35ce855dd06aa1a81ea23978210e4ce7436c059b2226ce39e35b130d58f94f",
+    ".godot/imported/command-folio-atlas.png-bdcbede15654b2530024a994dfd3935a.ctex": "5fd7062d20ea988042e20880652c8de2ef1f02e2cca05794f42de4420119270a",
+    ".godot/imported/cottage.glb-beb3b312a91eb07bc353f45dd765ab38.scn": "4961adf579ac985205f58600c4223b08b341cbd07b14b55bebc780b8481397bb",
+    ".godot/imported/cottage_diffuse.png-b0d6f63837e8280df06273b603004c6e.ctex": "dcdaf41578bbe96372fed12cd9c1ed86916fc6558e68a1af5b8a9097b36612d1",
+    ".godot/imported/cottage_normal.png-73a8b8a1fb78d0988d0b127063600fa1.ctex": "2e451e8d7a68087d485eac9985d7ee4bedff84dc60f48cda75b8a2a5e9266997",
+    ".godot/imported/cottage_orm.png-076424dc1560125fffa49dd4dee15de2.ctex": "a6d30e3558ba6275aac22691932a2c0bf727d63e2f8437dde4136b1bf322a11b",
+    ".godot/imported/covered-ram-game.glb-2b3f293cdd6bfd45b417ed6e698b9c04.scn": "86442084612c2f98376a06ea845056807c0d07e6886ac5c7361b904b690b3e74",
+    ".godot/imported/covered-ram-game_hide.jpg-8a8f08015063645240925b3ab32eb0c1.ctex": "4ed539597f4292b93b67c7dc4d6f509e34a9d2f9702411b4b9894e123422c0a4",
+    ".godot/imported/covered-ram-game_oak.jpg-e40993af83a58799bdb50b9a4dc43919.ctex": "cb622fd7d95547a2bcebcad8470a21956b57233cd16319e14292c04d32786722",
+    ".godot/imported/covered-ram-game_oak_normal.jpg-c3966dce79ad814a8765aac5b129552f.ctex": "b9d4103feb246469973e4c6a47457e6329dde5912eef676ba1a5397614962bea",
+    ".godot/imported/covered-ram-game_oakd.jpg-f051f3211b4474776e9b54d9b09588ef.ctex": "a2a9183c871f36b49e07298bc04bcaee2b633e14d094372888dd79074fe5a41a",
+    ".godot/imported/covered-ram-game_oakd_normal.jpg-74c2806ed54ce2665a6cd31de9f8a742.ctex": "3dd3c0dbac90f51ae30219855317a23321e44016fbfb69e5bfab271e18933033",
+    ".godot/imported/desert-fortress-lod.glb-255dd23ad3b6236eb8c5cea18759a35e.scn": "79429fbb4642673c9146e75d7e5ba3b46f254d770cce117bc8af70e5399bbeaa",
+    ".godot/imported/desert-fortress-lod_ashlar.jpg-470f4d99d7bcd9615dc5771004108d60.ctex": "dc1887bfa3daae8b1abc3df04442d418899e5b2214e8c9a7afe8d5f9a83fa33f",
+    ".godot/imported/desert-fortress-lod_boards.jpg-25b5c6baddb7469309810b6152be5538.ctex": "2a51a6ea3bf16d0fc5c3670c5e8752ddf672e178c58005ba9a32c8c3d096879f",
+    ".godot/imported/desert-fortress-lod_boards_normal.jpg-024f348a6d76f8fdcbc05e9d3e7473f9.ctex": "61c98973b7dcf5da7317b3a9daf12380ecf9c64c78e9beb67d38af7b5afd9ccd",
+    ".godot/imported/desert-fortress-lod_sandstone.jpg-08f473e62017912757053c198e97d2e2.ctex": "a027209effa6bc369d703f06084779a09ee526053e9cab97b506eabc5e8186f0",
+    ".godot/imported/farm.png-9c2c8e0bfe901d9a0ba95531093574c5.ctex": "c34c34290739bc728d59beef9440b2d7fac286eca572d24a0aad6b38426dd372",
+    ".godot/imported/farm.svg-157c09e85ca0421d3ab50e325a4517c2.ctex": "34add4e83eecd0c44109781475549912f563335dd4c27b3edecf6705f4da7017",
+    ".godot/imported/field_display_hk.otf-c0690d634c430b326b69f2110a6abbe0.fontdata": "0c47339e4013ca4fb7311af491ba531d424a6e7f46424b5cb007703ad45ca302",
+    ".godot/imported/field_hk.otf-c1cdb90ef26f4bdfd42dab9c62afbda9.fontdata": "21e050f8919834bc1c961c560a8f3e7657cc2e77b708edf93df3844852d6b544",
+    ".godot/imported/forest.jpg-0fc20a14a6370d104c1f8aea8cd43069.ctex": "e115bfe60e7d2ac842aeb389a8a17f0281c6602bb234a8bde87e015efee4a9d5",
+    ".godot/imported/fort.gltf-10b00b4f73055382be6b469ca63b1565.scn": "4bb64f2c5c2973733e3d0ab814ca52bf68b8980c39eb15b23dca0d46b00235a0",
+    ".godot/imported/fort_curtain.gltf-1e09bb48b6fc0b45091111b92ae75af8.scn": "a64b4f6180101e79cee2b7e05ca957ea579230e4ae1e2612f1642c12f5f6b568",
+    ".godot/imported/fort_curtain_bastion.gltf-7eb37632ec59a2fd1e1979b50b2c66ff.scn": "e4ad0c45df47c30210e31673c6b45a873bbed92c79548a2647a0b47991ef3db1",
+    ".godot/imported/forward_depot.svg-b7b9d1c85856e7945e15547399668184.ctex": "ea1434b3ec10fa413079cc80d29a45a38fcb71dfdbe11d85f46f8a7dd3fed0c1",
+    ".godot/imported/guarded-half-timbered-house-mobile.glb-26f7baff1941af9d018f3bf4920840a8.scn": "465f262ce6cfc8cff0b2820ec0139fbe6bf5a9135e04c5f51bd7574d063136dd",
+    ".godot/imported/guarded-half-timbered-house-mobile_ashlar.jpg-35a55b6b57612137a277f44abc1735f1.ctex": "e4de0377a15bc29e633a8932d498b902a7e929dfb4f5370e3326b786a1c33824",
+    ".godot/imported/guarded-half-timbered-house-mobile_boards.jpg-6ad3293459b949f5eaeee91bdab3b474.ctex": "f1a5eb4c104f41e918c77021227966e90098ec71a6488cfcef9839afc72bad24",
+    ".godot/imported/guarded-half-timbered-house-mobile_boards_normal.jpg-7ebe8a07e0a12d1c9e0bebee21740bb8.ctex": "597360c06ba9fb4db3cfc4e4c401ee4357a5e8aa3e80cb4445834ae212ddcbd9",
+    ".godot/imported/guarded-half-timbered-house-mobile_leaded.jpg-7f9381812e9a959cbe630137f36aa669.ctex": "783f548f326b37488c4406b41d24dfed576e84c9f9936cd9707e6eaab8019d53",
+    ".godot/imported/guarded-half-timbered-house-mobile_masonry.jpg-6393708c8e07a3a64f7c70807e073d9e.ctex": "ee064bb81fdf3ee026f09c68d688e76b571fd0cce8f48304c344a2917b63d241",
+    ".godot/imported/guarded-half-timbered-house-mobile_oak.jpg-a0ff171bfadfd07d61309cbbe0b6a530.ctex": "c4a3d3254d4fb8fc16eb9b485513479d986a29f274275df8a2b3ee272433c50e",
+    ".godot/imported/guarded-half-timbered-house-mobile_oak_normal.jpg-39f65eaddac14d0732f0aba628b1dd1d.ctex": "50ad3cc72825e6c0d959ab555d084f6059e824e1f2940eff12c0199b3326ad01",
+    ".godot/imported/guarded-half-timbered-house-mobile_plaster.jpg-ed14ceef1b59e8a1f05f5898a56a1e62.ctex": "9c83fc64ddf373354205a5e6605345abbbfa53393482a0ff0dea99a95f55ad94",
+    ".godot/imported/guarded-half-timbered-house-mobile_plaster_normal.jpg-9215bc05585ea1495f0ed1645143d1cc.ctex": "3e733ffb024962decd7849363ac0fe97de6920dc7c101752ff2c7f0776275a51",
+    ".godot/imported/guarded-half-timbered-house-mobile_tiles.jpg-f5fb26786ede0b7df7bf11340500d068.ctex": "a94646391dde2918575f38195e9841ded28cebb5e679f5e92937ff062c870d12",
+    ".godot/imported/guarded-half-timbered-house-mobile_tiles_normal.jpg-3dcac69fd09cc9a83a338e6012259021.ctex": "c3ac10b7928375865821ee75e6f5d1a328ad22ad76dffb99d870180d9dbe9713",
+    ".godot/imported/house.png-7923156ce13f614c0dd1313991d8b6a8.ctex": "c02b8d2d6a96f4258fa0100003d3d0f6224ae624c25e707b722fcb9f6ef05348",
+    ".godot/imported/house.svg-fc88c34cb5c025ca22be1b2995a90365.ctex": "e2e1d1bf4bf0f61eb3359cb03c067b16ce7e402b07c38f70c6768692519c7130",
+    ".godot/imported/man-at-arms.glb-049aa2eb5a5d1412eb5face30847ff8c.scn": "569fe9e588ece6252e06252d18ff77522dc8241ce6c758a2d939dd00f077db8d",
+    ".godot/imported/man-at-arms_base.png-96560d0c899f363a9c50d4cbb9879cdd.ctex": "e5a0c5219ffb1bd2047799e5e6df255b62aced6ab8ac2e69f935e0f4b5f6a5c3",
+    ".godot/imported/man-at-arms_metal-rough.png-b6a0befa84b68acecc6bc3ba6e67819c.ctex": "31100ddc471d114ab1cca958251434a976a982e862b2bcec9858975520828310",
+    ".godot/imported/man-at-arms_normal.png-9f6512aa6fad07e9ecb8e2208672bfc1.ctex": "8a6ee73643c653b3ac7b8241f35c304754cb744313a06d119f14c770e823ad4f",
+    ".godot/imported/market.png-8a214fc45cbbbc17e48dfb74d2b91673.ctex": "2b9a748b2786e6511bda67c4a8c6e45ba054dd0b69d4cba9439bd14bfbd2dcf5",
+    ".godot/imported/market.svg-531fe774f5e7570bd056ac80debc09f6.ctex": "3983f5dbb8c32a972cb64ca0b25936d57f22fe6bbffc823ee56a6d64239be362",
+    ".godot/imported/meadow_photo.jpg-af7d4784e42656080691fb736e109be5.ctex": "22a88a81519472df7b2c301c943347a3f7bb131a806f21851801c52dfa51d1f1",
+    ".godot/imported/modular_fort_01_plaster_arm_1k.jpg-595f514c182bbfcbb80cbd4829825700.ctex": "62e72b377b25c013cee6058104fd584314fa02865c0bdb62ff9063c6b0eba707",
+    ".godot/imported/modular_fort_01_plaster_diff_1k.jpg-f4bfe8432b6c46a4b684639baf670628.ctex": "8157b8cabcac223be89fdabf3eed2965b6391c16c4cf6df91f21a71c3f7a0ede",
+    ".godot/imported/modular_fort_01_plaster_nor_gl_1k.jpg-888ebfb2636f66a62c1bbaf1dbcda75b.ctex": "72f967238bcf274e7768cb6329b3bb93a5fa79eda2723cc11213fd429cd07bb6",
+    ".godot/imported/modular_fort_01_trim_arm_1k.jpg-5b8a115908213ecc5da1321bcc497713.ctex": "29d41777931a21e52045fc00dd1720b128a0403d898715f9846529ce7e507630",
+    ".godot/imported/modular_fort_01_trim_diff_1k.jpg-681dbfc5c0f4901ee3604693bca9d2cd.ctex": "247becc83c1cf6684fe6c428563a454e3567ffaa2e310a345be7e85dc370638c",
+    ".godot/imported/modular_fort_01_trim_nor_gl_1k.jpg-18c054c88df6e85337d4e4cd5fad90bb.ctex": "fe03068230e23e1f8664926229039fd075de296562c1163d1bfff407eb67e3cc",
+    ".godot/imported/modular_fort_01_wall_arm_1k.jpg-2645d755957d12b5025625852c37af76.ctex": "4b446185ac477375051f06bd2e406edb81c6e427740cd32009659f358d7359b5",
+    ".godot/imported/modular_fort_01_wall_diff_1k.jpg-6514be516c70432fb000b96e6b026be9.ctex": "cf42fd4254e4d8fdc8267a3da87cdd016cc12bcea614a3c672e92f9a27dffdcc",
+    ".godot/imported/modular_fort_01_wall_nor_gl_1k.jpg-6a7902e6f17ac0c8d28d528feb47225a.ctex": "c2bdc799558a287acb44f33534e42fea31d938676976eb90cba2621ba9644e68",
+    ".godot/imported/photo-ore-cluster.glb-733976632c326df52771f9f3041b22ea.scn": "adcdb47277308f4f0aa8d431b5db647aaf8d4672d154967bfbeface488e254c5",
+    ".godot/imported/photo-ore-cluster_boulder_01_arm_1k.jpg-9c3fd15cf54866543707ce9340c67de3.ctex": "8a81a379fa0707ac703ccf3a5fdc53b557d0b26c9a58249e8ff5c6437af7e847",
+    ".godot/imported/photo-ore-cluster_boulder_01_diff_1k.jpg-ddd93aea34937304b501c58c439c7f37.ctex": "c61c268ff9a3c4c920c21b3c61154b2843b76f6b108bfb030d4cb1c8027748a9",
+    ".godot/imported/photo-ore-cluster_boulder_01_nor_gl_1k.jpg-40433ab9324edb47a368b586345f7bea.ctex": "a237e507d75c347de2058942849f5ef1eca6d619a0d486900e608926dfb3f9c4",
+    ".godot/imported/pine_atlas.png-9735b5ceb84851ec5bdf0e617329a434.ctex": "f96fc1c0a9e8e99c9f61327494944a38caddb5590ba1b48f80ac6476311b2d88",
+    ".godot/imported/pine_bark.jpg-8fc6d178ab2593be815f9228b0338e39.ctex": "2fa8e0db1c65cd9491b4381f5d9b265a2918422b56c784ecc923f9df0b2bd39b",
+    ".godot/imported/r132b-stable-roof-diff-128.png-8395478df6f47ab6b2b25efe513848f9.ctex": "f9a1ad19bc846c70e3540d4b4833df1f87c3c2da648d18b3e33c1ae6b2d5f7b5",
+    ".godot/imported/r132b-stable-roof-nor-128.png-b68a52feb67498400380f5ce4609b5c6.ctex": "f5cadb56b2e24b5c177231ce92c1924647dc1c1e8eed5cb135ea9c5022e11d87",
+    ".godot/imported/r133-authentic-shield.glb-32dfaf450aa6906d6ccf6cacd7bdd36d.scn": "daba1230d4df87d098464fed12c4965d78e7d1389adb28942c411cd9d551fcb7",
+    ".godot/imported/r133-authentic-shield_sh_c.jpg-3e6bcb925c11c974d4532515d89ab1ec.ctex": "369d1a83e0091ec9e454a47dc7a68b613f30f88b404952936201ea784945589a",
+    ".godot/imported/r133-authentic-shield_woodh.jpg-01f38765866b9a4fb38b2d0d2977e3d2.ctex": "d21cf0faccbdd052ef8b2276f1f1969c42d9edf98bd9a69ab6c1247368c9a61a",
+    ".godot/imported/r133-authentic-shield_woodh_normal.jpg-4abd940064aca6051641ac86880bbe08.ctex": "f3126734863ae6fc876e6230344482a19dc5d26a8b4a8698b86c422b186c21af",
+    ".godot/imported/r133-neutral-wool-riders.png-5583d18b618d98da6258437a3a07ddeb.ctex": "bff94eacbcbdf4f325b18ccee22b1abd0cb0a00e888b74cfdcf8b5fdfa726905",
+    ".godot/imported/r133-neutral-wool-wardens.png-cc0798958a1d3d59a084851c6b05fc53.ctex": "15aafc16deaa8c0524e71d6b222cfc3b2d73ea3e440ff69941d916ac997f4d84",
+    ".godot/imported/r133-shield-riders.png-5fea8c61c44b3ddca59c44a98e647afc.ctex": "f579b2d372fa87d6fd03e41e3cea3e8f164df1c02a7bc8efd0b097231007e87a",
+    ".godot/imported/r133-shield-wardens.png-09ba1cfe154aa91d8c0ffa35b346cded.ctex": "ceb6959d4481ad338ba84956dcc433ef3d90b058133fe646e1c1708589199196",
+    ".godot/imported/r133c-weathered-reed.png-1a8f3a1ff47d998ff6abefb361e886b4.ctex": "66840f49e9a407af6c29638a9fadaa4305e222250aa9a2ce1abd0c250074bc9d",
+    ".godot/imported/realm-drilled-wheat.glb-3e41b0dcbb1cd2fd2b8742eba3f408a6.scn": "689dda2126901181eddc27d4d8eafc3a8844f07e5a62a07aa43e356f2c43532f",
+    ".godot/imported/realm-drilled-wheat_wheat_color_1024_256.png-fe192516fb7893c7240b7090d2c5d2a6.ctex": "25006feca670c1201dce9f6f64ea8c08db1aa23182d91f7477be03aa657a3c5f",
+    ".godot/imported/realm-drilled-wheat_wheat_normal_128.png-843b035d5bf7e15ca6b314595086c6c8.ctex": "1fa22467bded6565a918386a0ec200bf7bdbb7c43545944703789bb20526d584",
+    ".godot/imported/realm-furrows-diffuse.jpg-9ab1c0fa189c7e3273d8774b0bf15e5b.ctex": "9a4042f87402b58602f3c42f5118ff065a2e9c7c6d74a2ede7c143f1ab5e6f46",
+    ".godot/imported/realm-furrows-normal.jpg-e162da2c58bc6b5d45c8b347b016d4d9.ctex": "7aec8b37fcb150b0f479a712324eb5944a495f67da71f833ceedaec7306133e1",
+    ".godot/imported/realm-lookout.glb-284a4075250fe657a8323d6d3c63cd57.scn": "add1ad134eed46672ac68601f87fd6fed75a51233b2bfc53fac5856877f8298c",
+    ".godot/imported/realm-lookout_boards.jpg-4d93747fd66567afca8ab47f6a67aa7b.ctex": "f8a0639ee62b44e5cd06430c534f4323548aa7cd3b2e57d070239487de4fc784",
+    ".godot/imported/realm-lookout_boards_normal.jpg-535e892486c39e26dcb760501db87bb1.ctex": "903fbae2e04e285fd7c78ffb7e7e6e52f02fade64a7b1723c82192a45f34d24f",
+    ".godot/imported/realm-lookout_dirt.jpg-8d6919b26f72b2618cca5c6dba205d48.ctex": "7b0f42c4db6e390caff9c26492324a5e94faf019ff63fe0229522aed056e0366",
+    ".godot/imported/realm-lookout_dirt_normal.jpg-c55524afe6ac78138d4514864856a409.ctex": "f4013ac2abc965b757a5e61d1f6411e9d6426ef17e7265ce26582ee58897bf5c",
+    ".godot/imported/realm-lookout_masonry.jpg-2595deb219b0714336e6c4aa46458863.ctex": "44094d05c6c67814f265e6915935d201bfeeb806e117a69f60dea9e0ed6cd899",
+    ".godot/imported/realm-lookout_oak.jpg-d75cf517d4836ac43fc5c3db75ecaad2.ctex": "f46d6142324a728658bad9f37ca4284cfe6017db6c6efb2762b716742f362c07",
+    ".godot/imported/realm-lookout_oak_normal.jpg-f87767f8c75d618280af3e6a0ec1cc66.ctex": "3b89ad8809fbb1c6d52dcef7fc05dd484ab0373c31f20be3e4fd1920eaf147e2",
+    ".godot/imported/realm-lookout_teamroof.jpg-5e69acca62bb98e3f9f6b68f0cc3c9b9.ctex": "cf220698f1ae134894b656ba5729cb7a9f0db5d6284be9faee595be94042eb39",
+    ".godot/imported/realm-lookout_teamroof_normal.jpg-3a2a13942e8878c97c948cf15bc5adaf.ctex": "64568e13b5859452a47a7687cfc292000d2722465ac1da73f9d1c7dc08731414",
+    ".godot/imported/rider-cottage.glb-02729346c5dc175d021a206e0b8ff37f.scn": "ef1447d74f0ee2ffa90ec9c5146a00293378e00b6cd5f6137c4aa08a8303227a",
+    ".godot/imported/rider-cottage_ashlar.jpg-ec9040781b83372f11766e0122c3d226.ctex": "1a97b1775805e696955d7ebfdcb6db04401acfb6a8fbd3db65e8d5e970baddf7",
+    ".godot/imported/rider-cottage_boards.jpg-e8b077b8f9e1d19994f44e23dc3a9018.ctex": "a8d876d8ab24510478a1a856e808f484981dabc75f52ec779ff57ad5bd57c491",
+    ".godot/imported/rider-cottage_boards_normal.jpg-632966217211ac7f3bcbe70457ef76d2.ctex": "ee8045bd1789674c5551dea94669056d645867fb56b00b6c3dfbe0b839031d0b",
+    ".godot/imported/rider-cottage_leaded.jpg-aa1fb5bd0373ca7db029b69616ad881d.ctex": "bd9482749c4b231f6a689f79542cfd91435e630889ec2a5946e0d59a075625b7",
+    ".godot/imported/rider-cottage_masonry.jpg-ea7b0e4fb8331e912e1567471a89dbd2.ctex": "135517b680072528f20d5ec7e8970028779269626eb2619e76b63fb45b7489e7",
+    ".godot/imported/rider-cottage_oak.jpg-d8c1e5174e4c00d824c154b9143eac8a.ctex": "37f70df0a15374ddd86b42477345afa8fdd9bfcbf4d8ac456ee4a1e95c29a43d",
+    ".godot/imported/rider-cottage_oak_normal.jpg-e16ba47ecff974ef43576fddaca070ba.ctex": "d45ba0fabfec2a3f9bff816c2ebc91296308fe16972cb576ed53f61021fe0d49",
+    ".godot/imported/rider-cottage_plaster.jpg-111fe3497fce89b95dc356137bc33c9f.ctex": "16e1856c7065507042f9d928a73eb228625f7e05b11eba4c33a2be9215d7f79d",
+    ".godot/imported/rider-cottage_plaster_normal.jpg-3071093f7702915209553eb766e414e9.ctex": "e4ec210b129c022d2fc7d303526df2cdbe2b562b429dac5510688a8b3c6b58c0",
+    ".godot/imported/rider-cottage_thatch.jpg-2dc64f278282e6cb8c4901d307dabc7c.ctex": "12f716751f834bdf48bd63e9909fdf6826a4db59531d5d145c9fa3f47d664b9a",
+    ".godot/imported/rider-cottage_thatch_normal.jpg-9e5e33e0e3570335dd4ed5c53c97fe89.ctex": "7e7cca309fb9f6fe5a1edb17e8b61739e2a1d0d89d8b812ae3441ce66ca806ec",
+    ".godot/imported/riders-cloth-albedo.png-a834236dd449ae9d2b519d86ecc7ae64.ctex": "8a6275ea37b7bfaa32428b71973fd356ceb6e2d0f7ce4820c914808bbd740590",
+    ".godot/imported/royal_body_hk_fallback.otf-848baf00e2a11f75305b3a784fc1e33d.fontdata": "399eb5c0e47e9d96ac88c5e76cec92de2054c495486f9fadd02a4a52a0a7a36b",
+    ".godot/imported/royal_display_hk_fallback.otf-5461b0cfd94c83cb27d5bf75f4391bf1.fontdata": "a7c10971423264629bb435aa1a653f79ae94195df48257d6ff9084496e32e357",
+    ".godot/imported/siege-workshop.glb-ceb2d1a267290e10bcc4c5b7457fbd09.scn": "abf4551a6c1f23e2800f200d8e9ad142f0655f3607482d70ad9f5bece76e0de4",
+    ".godot/imported/siege-workshop_ashlar.jpg-78d59e325eaa3f52ac48adee83b7bb17.ctex": "e4de0377a15bc29e633a8932d498b902a7e929dfb4f5370e3326b786a1c33824",
+    ".godot/imported/siege-workshop_boards.jpg-38291f0ed8344e6ad85a31f55b2babe0.ctex": "f1a5eb4c104f41e918c77021227966e90098ec71a6488cfcef9839afc72bad24",
+    ".godot/imported/siege-workshop_boards_normal.jpg-c906a8c70cdaf58a81d9351d00c6ea3c.ctex": "597360c06ba9fb4db3cfc4e4c401ee4357a5e8aa3e80cb4445834ae212ddcbd9",
+    ".godot/imported/siege-workshop_leaded.jpg-5382bc2eb765bae50e07329f1e1c0b5f.ctex": "783f548f326b37488c4406b41d24dfed576e84c9f9936cd9707e6eaab8019d53",
+    ".godot/imported/siege-workshop_masonry.jpg-e43149762b75609b66f84ddc35fb0e79.ctex": "ee064bb81fdf3ee026f09c68d688e76b571fd0cce8f48304c344a2917b63d241",
+    ".godot/imported/siege-workshop_oak.jpg-1fab5a60d660a3eb88e0864d9e5f5651.ctex": "c4a3d3254d4fb8fc16eb9b485513479d986a29f274275df8a2b3ee272433c50e",
+    ".godot/imported/siege-workshop_oak_normal.jpg-2af328a539455edc65430fd7ecdedb70.ctex": "50ad3cc72825e6c0d959ab555d084f6059e824e1f2940eff12c0199b3326ad01",
+    ".godot/imported/siege-workshop_tiles.jpg-cdd72f92849cee65e0c8d2903bfea631.ctex": "a94646391dde2918575f38195e9841ded28cebb5e679f5e92937ff062c870d12",
+    ".godot/imported/siege-workshop_tiles_normal.jpg-3c55b379fb1b2fcd8f6eabcd270c2325.ctex": "c3ac10b7928375865821ee75e6f5d1a328ad22ad76dffb99d870180d9dbe9713",
+    ".godot/imported/siege_crew.png-c364d53839c7ba65457eda520ddb3b34.ctex": "bad81e1c07bf34f81cab6982787c11a409358ac53b70e08412f4a7eedbc477ef",
+    ".godot/imported/siege_crew.svg-e1a38c356e9560183b91b7a4b0ce6303.ctex": "19ae157364424a9fb35df08e8b4aa3aa328ae90e2a5e60eb39fbf1ca08bc373e",
+    ".godot/imported/siege_workshop.png-824e31d2c4a4d37ff554bd153ac1e99f.ctex": "e4665a3fc6d2b0e95e5f81801843ef7a6f9429c0a412124bf316191aa8fc2085",
+    ".godot/imported/siege_workshop.svg-a6f10d62af3511e4e07e76aee2503a5b.ctex": "6d92fc24a2ec1cc5c2acefac1be5aeed37e9b125ba7981aa13c81743e9fcdd64",
+    ".godot/imported/spearman-role-art.glb-c892f0ea3e918870b222a4336f54d992.scn": "e23ac022e48c8cca22a069c30417122b6068658de1691666d3be280274625622",
+    ".godot/imported/spearman-role-art_spearman_atlas.png-242271c0d78309af2fa720345fb56a49.ctex": "9fac3dd452d34bf79f040749f13192c4844001d93fca1d6d0b34d37d9ae9ffc5",
+    ".godot/imported/spearman.glb-6d8fc654d0604964fd63a219c57e5ca5.scn": "fe3ef5f6bebd1109651a90fc0e3a2b64ec7760b7169c52103c679c62752fafc8",
+    ".godot/imported/spearman.png-e56d4dac8e3856449e7aaaeb0666ac50.ctex": "fb091709ba1286d7c6967ac65373becc5b0c3e10d9c277149cde2c151385cef4",
+    ".godot/imported/spearman.svg-acf83e594146aa927b71bb1c0a92ecd1.ctex": "a1cda41117dc928d8c63ff0b77df0a7f6b79861b438b05591f267dbbe1c4be30",
+    ".godot/imported/spearman_spearman_atlas.png-97d470087cc0bf69a3e73b40fcdbc74c.ctex": "d3bc9ea26549692d58f9b7f4ba32e95bd4552318a5b58f75abff5eface0f0200",
+    ".godot/imported/stable.glb-12d127896af236fac7563b8d5b669809.scn": "76e30e8c8ba0f27919a20667cec78100863b3698906159445cb942f11b4d6fa7",
+    ".godot/imported/stable.png-f58811b7bb31828981ad30a4178c4999.ctex": "a4ead68aadb55765be90a7f182c5047070e43abd189201c38f2cb423d0a8a812",
+    ".godot/imported/stable.svg-28210c4eff8a67c2156a79e99cad298b.ctex": "5c8bc294c33eca8e1a08ae3efe76fc4b67d31986eac703bef48c8c674241a961",
+    ".godot/imported/stable_boards.jpg-685c6a475c08ad118135b3349cd4d479.ctex": "a8d876d8ab24510478a1a856e808f484981dabc75f52ec779ff57ad5bd57c491",
+    ".godot/imported/stable_boards_normal.jpg-e1320f7b87ff0b8ad441d8ea892d3dc3.ctex": "ee8045bd1789674c5551dea94669056d645867fb56b00b6c3dfbe0b839031d0b",
+    ".godot/imported/stable_hay.jpg-5b388c6f9862d1bb337f2262681fbfaf.ctex": "6d177123c94fe295129680626bdb896bb1e955ddda1ab8a35137d7abf72557cc",
+    ".godot/imported/stable_hay_normal.jpg-d87b2571670ed9f99e85e4d8b764f0d8.ctex": "50d2dc5a680a447cd18684be33b89d99bda23805735902c588eb254df9d9a8e9",
+    ".godot/imported/stable_oak.jpg-30e0ef8d75da37e0bdc5a4b41135513a.ctex": "37f70df0a15374ddd86b42477345afa8fdd9bfcbf4d8ac456ee4a1e95c29a43d",
+    ".godot/imported/stable_oak_normal.jpg-9a757d7c8ee8d17001f9b5d7be4cd48c.ctex": "d45ba0fabfec2a3f9bff816c2ebc91296308fe16972cb576ed53f61021fe0d49",
+    ".godot/imported/stable_tiles.jpg-a078b2884d8e7903c0641520c1cba8be.ctex": "dad64426ac86cdd19c8456e154c1a96f6fa71d4cb0d409d12df87fd4fd2ed2c6",
+    ".godot/imported/stable_tiles_normal.jpg-f1670b74e228c56c17e605f3e261c390.ctex": "43e11244d84a5e5727efab9b07b335ca3061aa478d06086ce9dd8dd2e5183e65",
+    ".godot/imported/stone-keep-compound.glb-c3d1bfa1f6552fd9e95f957aae086c24.scn": "ae91dc323943fbf25a5de3e652f11c5f3cdedcc4ebf930b43c436f9bfc13da10",
+    ".godot/imported/stone-keep-compound_ashlar.jpg-7cc0f8c5bd17abe0240d27d9f7721c4b.ctex": "dc1887bfa3daae8b1abc3df04442d418899e5b2214e8c9a7afe8d5f9a83fa33f",
+    ".godot/imported/stone-keep-compound_boards.jpg-6aeca7ba178888ecfdbb0659544645ae.ctex": "2a51a6ea3bf16d0fc5c3670c5e8752ddf672e178c58005ba9a32c8c3d096879f",
+    ".godot/imported/stone-keep-compound_boards_normal.jpg-27ede5f94bfb36d896ba72ec94c966ce.ctex": "61c98973b7dcf5da7317b3a9daf12380ecf9c64c78e9beb67d38af7b5afd9ccd",
+    ".godot/imported/stone-keep-compound_earth.jpg-1af5cdb02907f339d3afed3cbeef48f0.ctex": "352ddcb5baefca2af7205cfd9f327e33b0ba7e9fc3092e008d9c6b3727db622f",
+    ".godot/imported/stone-keep-compound_earth_14.jpg-42ee7ad7dfd59b090a9d1fbe1fe7d297.ctex": "352ddcb5baefca2af7205cfd9f327e33b0ba7e9fc3092e008d9c6b3727db622f",
+    ".godot/imported/stone-keep-compound_earth_normal.jpg-3f0b94b167b168fb028aeaaafa2e7430.ctex": "acce95fb538e31ca3e96510651dcdc724f31f84c68d83e13f261137dfe118ce6",
+    ".godot/imported/stone-keep-compound_earth_normal_15.jpg-466709de536ea108d22ebc477a8a045c.ctex": "acce95fb538e31ca3e96510651dcdc724f31f84c68d83e13f261137dfe118ce6",
+    ".godot/imported/stone-keep-compound_grass.jpg-461218c3a7e8d97c4c28f3c53e34f8c4.ctex": "de5fd258aaf26dc859cf2cbfdc7300684c0916564e0fcf8e20f055ab94870ff1",
+    ".godot/imported/stone-keep-compound_grass_18.jpg-760745fd7f995437a1ba0e8c2cfc3431.ctex": "de5fd258aaf26dc859cf2cbfdc7300684c0916564e0fcf8e20f055ab94870ff1",
+    ".godot/imported/stone-keep-compound_grass_normal.jpg-5f8c46dac46952cb6cd0ca95e8950a40.ctex": "e5794db919a6dcddabe7d6b304b7fd9fa2a7cf656ff804f3489ba357ddaa97df",
+    ".godot/imported/stone-keep-compound_grass_normal_19.jpg-4e7fdb914c6570caa372108ed6122022.ctex": "e5794db919a6dcddabe7d6b304b7fd9fa2a7cf656ff804f3489ba357ddaa97df",
+    ".godot/imported/stone-keep-compound_masonry.jpg-a8b2c59740101e59d0da9fd800ac7bff.ctex": "9afc508fe5ae41a298dd11336cec5c0c8f29636115086af01d7e280fb9268a5e",
+    ".godot/imported/stone-keep-compound_planks.jpg-4619a34bdb79909dffbc75f4af49c18e.ctex": "5c27294ef0c12bfb87f13e55e97e4ca56b04339fe64f315310fe0103e25f92f1",
+    ".godot/imported/stone-keep-compound_planks_normal.jpg-06639e03196638499e76f305ccb43ded.ctex": "f8da36505efba6cc708068c177480786381bb7978af58858c8aa3777f1875f14",
+    ".godot/imported/stone-keep-compound_slate.jpg-73114d5af5411c45eb9417b8200b53a8.ctex": "b9deab9b2397ef8eec33a628b90524f85fa049000400af5ad9eaeaa080954732",
+    ".godot/imported/stone-keep-compound_slate_20.jpg-7a4e415a7299e15597d6efb7a77ff449.ctex": "7d724b9bec77ee3ea8c70137371214f8bd78e44bdb9677c5e71eae580328a57a",
+    ".godot/imported/stone-keep-compound_slate_normal.jpg-e960bd93f81bdf26ac4caf6806db51dd.ctex": "baf45cecfe0d7128e6b6490adeb471bc243f131b7574c70d1a172cdfb9ebd25f",
+    ".godot/imported/stone-keep-compound_slate_normal_21.jpg-5d8903fbb4a669f5079354ff00a68a00.ctex": "f136b088c1ab80dbb560b3717a5ee8da091ca031cbc3a5d9000dcc8d76de0a9a",
+    ".godot/imported/stone-keep-compound_tstone.jpg-58bd641bac069be698b9a8b222140da9.ctex": "827d994114be3f7c52809fb628f92466e099908c0af372f723d7f76dd0ccb59d",
+    ".godot/imported/stone-keep-compound_tstone_16.jpg-fe655a5aee4ebf72aa0651e09f15cc2e.ctex": "827d994114be3f7c52809fb628f92466e099908c0af372f723d7f76dd0ccb59d",
+    ".godot/imported/stone-keep-compound_tstone_normal.jpg-e1bf058404982c1a1d8d198216421f29.ctex": "73bb7d386deef17c2d4593c48b0e8e9fa4cf1f803687fd1d141adff5973ae4dc",
+    ".godot/imported/stone-keep-compound_tstone_normal_17.jpg-a8bf15e142c0d99e944701b9f764a10d.ctex": "73bb7d386deef17c2d4593c48b0e8e9fa4cf1f803687fd1d141adff5973ae4dc",
+    ".godot/imported/stone-keep-ensemble.glb-792bccd7039ed87b4988b253008d0551.scn": "9c19ab09dd3d0ae160d45bdc76a6e66728617cb6fb2292cf2d233171e775f56e",
+    ".godot/imported/stone-keep-ensemble_ashlar.jpg-53a97b08ea70ffe7bd26a96fcee2bbc7.ctex": "dc1887bfa3daae8b1abc3df04442d418899e5b2214e8c9a7afe8d5f9a83fa33f",
+    ".godot/imported/stone-keep-ensemble_boards.jpg-c22147058f1e71a814fe4097d3b068e5.ctex": "2a51a6ea3bf16d0fc5c3670c5e8752ddf672e178c58005ba9a32c8c3d096879f",
+    ".godot/imported/stone-keep-ensemble_boards_normal.jpg-cacaee1604c7adc7ca62ac29a8a0975d.ctex": "61c98973b7dcf5da7317b3a9daf12380ecf9c64c78e9beb67d38af7b5afd9ccd",
+    ".godot/imported/stone-keep-ensemble_earth.jpg-1b88f5234cbdde10620b1ab2c5c8211b.ctex": "352ddcb5baefca2af7205cfd9f327e33b0ba7e9fc3092e008d9c6b3727db622f",
+    ".godot/imported/stone-keep-ensemble_earth_14.jpg-055a8155e65e855c35f7496426d8f053.ctex": "352ddcb5baefca2af7205cfd9f327e33b0ba7e9fc3092e008d9c6b3727db622f",
+    ".godot/imported/stone-keep-ensemble_earth_normal.jpg-d78fce18a0b166de550286724482343c.ctex": "acce95fb538e31ca3e96510651dcdc724f31f84c68d83e13f261137dfe118ce6",
+    ".godot/imported/stone-keep-ensemble_earth_normal_15.jpg-035e182f0fa8d22a2fb25827f6cb23b0.ctex": "acce95fb538e31ca3e96510651dcdc724f31f84c68d83e13f261137dfe118ce6",
+    ".godot/imported/stone-keep-ensemble_grass.jpg-55c891d664541b10410b27dd7d993443.ctex": "de5fd258aaf26dc859cf2cbfdc7300684c0916564e0fcf8e20f055ab94870ff1",
+    ".godot/imported/stone-keep-ensemble_grass_18.jpg-8317fea6681201af568c09acc7514e08.ctex": "de5fd258aaf26dc859cf2cbfdc7300684c0916564e0fcf8e20f055ab94870ff1",
+    ".godot/imported/stone-keep-ensemble_grass_normal.jpg-9366eb917c86b37dfd7cb3d35b38c157.ctex": "e5794db919a6dcddabe7d6b304b7fd9fa2a7cf656ff804f3489ba357ddaa97df",
+    ".godot/imported/stone-keep-ensemble_grass_normal_19.jpg-b8cfdacaafeb82cce0a31ae6c251807f.ctex": "e5794db919a6dcddabe7d6b304b7fd9fa2a7cf656ff804f3489ba357ddaa97df",
+    ".godot/imported/stone-keep-ensemble_masonry.jpg-5835529cd8580df8c65f5745381fa55b.ctex": "9afc508fe5ae41a298dd11336cec5c0c8f29636115086af01d7e280fb9268a5e",
+    ".godot/imported/stone-keep-ensemble_planks.jpg-b39e175ed5fae0b991bc3dcec5798d85.ctex": "5c27294ef0c12bfb87f13e55e97e4ca56b04339fe64f315310fe0103e25f92f1",
+    ".godot/imported/stone-keep-ensemble_planks_normal.jpg-41fe9e1fb2ab11323b3ba7e52a2d3787.ctex": "f8da36505efba6cc708068c177480786381bb7978af58858c8aa3777f1875f14",
+    ".godot/imported/stone-keep-ensemble_slate.jpg-f296e2aaf07647b32f5594182c7d83cf.ctex": "b9deab9b2397ef8eec33a628b90524f85fa049000400af5ad9eaeaa080954732",
+    ".godot/imported/stone-keep-ensemble_slate_20.jpg-68ed2903638e6afbc3516d48e06a5c97.ctex": "7d724b9bec77ee3ea8c70137371214f8bd78e44bdb9677c5e71eae580328a57a",
+    ".godot/imported/stone-keep-ensemble_slate_normal.jpg-d97de46dcd50f1624ff86620020d35ab.ctex": "baf45cecfe0d7128e6b6490adeb471bc243f131b7574c70d1a172cdfb9ebd25f",
+    ".godot/imported/stone-keep-ensemble_slate_normal_21.jpg-03b0d6290e0e74fdd41e6ac74454fc3c.ctex": "f136b088c1ab80dbb560b3717a5ee8da091ca031cbc3a5d9000dcc8d76de0a9a",
+    ".godot/imported/stone-keep-ensemble_tstone.jpg-92cd49ef093604e6e69e5aa00bc09eec.ctex": "827d994114be3f7c52809fb628f92466e099908c0af372f723d7f76dd0ccb59d",
+    ".godot/imported/stone-keep-ensemble_tstone_16.jpg-52c8c71c849d8be3b5e1f11eebccad04.ctex": "827d994114be3f7c52809fb628f92466e099908c0af372f723d7f76dd0ccb59d",
+    ".godot/imported/stone-keep-ensemble_tstone_normal.jpg-3be9fd2b315e0124b910637920c83c6b.ctex": "73bb7d386deef17c2d4593c48b0e8e9fa4cf1f803687fd1d141adff5973ae4dc",
+    ".godot/imported/stone-keep-ensemble_tstone_normal_17.jpg-ad089e3beaefabc7b8926e1ed4845466.ctex": "73bb7d386deef17c2d4593c48b0e8e9fa4cf1f803687fd1d141adff5973ae4dc",
+    ".godot/imported/storehouse.glb-73e4583f8a5866193a2664366a98b2c1.scn": "75edeaea8ed732c750a5ff9ce0f369b36bf8b019bb1d5fd78e91ae451af018fd",
+    ".godot/imported/storehouse.svg-e88841faf8143a0fdab7c8117867e0d3.ctex": "ddd7aab1e7391ab078bbc4f49ca851f85d05451eea2f621fbc3f2f7e9b0bba5d",
+    ".godot/imported/storehouse_ashlar.jpg-1f23205f88d2d018e10282052b9a5203.ctex": "1a97b1775805e696955d7ebfdcb6db04401acfb6a8fbd3db65e8d5e970baddf7",
+    ".godot/imported/storehouse_boards.jpg-4721a7396c2eb263288c506f756d1194.ctex": "a8d876d8ab24510478a1a856e808f484981dabc75f52ec779ff57ad5bd57c491",
+    ".godot/imported/storehouse_boards_normal.jpg-b094879eac0eab9e7280b57ba2f67236.ctex": "ee8045bd1789674c5551dea94669056d645867fb56b00b6c3dfbe0b839031d0b",
+    ".godot/imported/storehouse_oak.jpg-e8d597c4aeed935e771ca7d4289e7c30.ctex": "37f70df0a15374ddd86b42477345afa8fdd9bfcbf4d8ac456ee4a1e95c29a43d",
+    ".godot/imported/storehouse_oak_normal.jpg-959b5e3c7d9990b23ea0c3607078fc99.ctex": "d45ba0fabfec2a3f9bff816c2ebc91296308fe16972cb576ed53f61021fe0d49",
+    ".godot/imported/storehouse_tiles.jpg-fb63fd6c4f4f23a6a031551790b2e649.ctex": "dad64426ac86cdd19c8456e154c1a96f6fa71d4cb0d409d12df87fd4fd2ed2c6",
+    ".godot/imported/storehouse_tiles_normal.jpg-bf67136f1fcc92402b07c6e7cc2d7f3b.ctex": "43e11244d84a5e5727efab9b07b335ca3061aa478d06086ce9dd8dd2e5183e65",
+    ".godot/imported/track_photo.jpg-d4445af2a0fe5c9c48ebce71c48b9fe1.ctex": "0c3fceb745b201335e0dc217f3ffd4e33505dafc1d5c02879e9031c238340c9f",
+    ".godot/imported/villager.glb-ab52785762fe3ecdd7b0b80c0a08fcdd.scn": "bcd725a7f45df09c2593595a86ca610b56872a5777ec1316473cba7aa1f6dae8",
+    ".godot/imported/villager.png-1f9be043cd877d169a16019a0086f58d.ctex": "82339b1f365aed1df208781316e1d6f8c37d315fa093f912214d65890524498f",
+    ".godot/imported/villager_villager_atlas.png-98a6d76486f267f02e8509fc4ba6386a.ctex": "d3bc9ea26549692d58f9b7f4ba32e95bd4552318a5b58f75abff5eface0f0200",
+    ".godot/imported/warden-atlas.png-aae4449dfd05bd9bd3f07cd257879fed.ctex": "c56f59b2db00234e33759c7e1c618c62a6db16115e1620075ba1fc35d338634e",
+    ".godot/imported/wardens-cloth-albedo.png-20ba5823514bbd09fcfe40079f5ae687.ctex": "e6ee94ebe9f1827f295532d377e74e5e3bba75c70645238f2fb6a4b90ae698b7",
+    ".godot/imported/watchtower.png-4ad2840c1e24faf8f0da8e5f86b0ed15.ctex": "51cda40b9ceeaa942b3ea2c589899f3ed8de071e9fdd7a797d16d9d8f0bd2f82",
+    ".godot/imported/watchtower.svg-9eff8c55622cd01e3cef4caac58ff079.ctex": "e722748bbf73a1d4b9798698d7fb99d7dab886bf57f2bf9a0b0f049fef704de9",
+    ".godot/imported/woodlot.png-b498b3e86752478e57f36527870ebfc5.ctex": "3088932aa070685328edb005deaaf66c48f2a2a8b71defd1e036cb6537dbe286",
+    ".godot/imported/woodlot.svg-304856acb6a1d6ec79d5b3a0ac5d9e4e.ctex": "4d9b32b81bc1e8a5dc2d11c0ba3dc5b00b078e962d481a2a2fe6025cd336cc90"
+  },
+  "packed_metadata": {
+    ".godot/global_script_class_cache.cfg": "f61aa7ad3097022d6a9d110ca3f73fa7bb348ec2cf9a6e7c9523574dc75f5a16",
+    ".godot/uid_cache.bin": "ed2f3e295912923f42926f0b984b6f16ac42059c2687edb039059a6b0de1de9c"
+  },
+  "pass": true,
+  "proof_fixture_sha256": "eca0380dcd153dab47f690a35f1e79a36cd5e97f36bd59654d58b7b96dea06a6",
+  "public": false,
+  "runtime_remaps": {
+    ".godot/imported/archer-role-art.glb-44fb53841e3bc1c72edfd546afaf6bbd.scn": {
+      "import_path": "art/frontier_units/archer-role-art.glb.import",
+      "packed_remap_sha256": "ebd669208cc9d4c883a2c86b651d5451eac8a29fedc53c30f1200bf33e465d87",
+      "source": "art/frontier_units/archer-role-art.glb"
+    },
+    ".godot/imported/archer-role-art_archer_atlas.png-ae6d77889e8d5ffdcdbfd0aedf52eecf.ctex": {
+      "import_path": "art/frontier_units/archer-role-art_archer_atlas.png.import",
+      "packed_remap_sha256": "9a2f90a39ce339ba0eeff93bf924c0ce04e495ca7d6e0187e3797de781be032b",
+      "source": "art/frontier_units/archer-role-art_archer_atlas.png"
+    },
+    ".godot/imported/archer.glb-47460940c57d1d062d8630a351a4fec9.scn": {
+      "import_path": "art/frontier_units/archer.glb.import",
+      "packed_remap_sha256": "e4d726497660d2e337f33b3e2442b7607c9c59ac0f59be5e8da1fe258c7647d8",
+      "source": "art/frontier_units/archer.glb"
+    },
+    ".godot/imported/archer.png-398adba6df39acfec278e6bf12dc20cd.ctex": {
+      "import_path": "ui/portraits/archer.png.import",
+      "packed_remap_sha256": "a5dfa6c45209894da30fcf5e0a247f348a7bca095972db83b9fad002e1869781",
+      "source": "ui/portraits/archer.png"
+    },
+    ".godot/imported/archer.svg-932ddc209c23f5424146aceda6624e2d.ctex": {
+      "import_path": "ui/archer.svg.import",
+      "packed_remap_sha256": "5c5400cdae66d44f0af16f8338e27d59e35b34f75ee7100901b477addc012aa8",
+      "source": "ui/archer.svg"
+    },
+    ".godot/imported/archer_archer_atlas.png-b45b4dc25831ba36d13ee03c2379c826.ctex": {
+      "import_path": "art/frontier_units/archer_archer_atlas.png.import",
+      "packed_remap_sha256": "850c49320036474e6f0a5a7580467e304cdbafd8436aa783ea556a7fbc7bf680",
+      "source": "art/frontier_units/archer_archer_atlas.png"
+    },
+    ".godot/imported/armour.png-089f4df263f3d8dfd6a277bf925ec25f.ctex": {
+      "import_path": "ui/portraits/armour.png.import",
+      "packed_remap_sha256": "09a62fee0e67231613aa571138c0408f7afcd318bc09bc23b175e07ebed6083a",
+      "source": "ui/portraits/armour.png"
+    },
+    ".godot/imported/armour.png-dfccefbb6efee9b32dec3985a5ef0314.ctex": {
+      "import_path": "ui/armour.png.import",
+      "packed_remap_sha256": "48302798f9bf1967afbcc09c1b8a4ee4edc4c22f46748bb010def02e7be191d6",
+      "source": "ui/armour.png"
+    },
+    ".godot/imported/authentic-berry-shrub.glb-e653600b7f1ef4ece9ae45f5def2b5e1.scn": {
+      "import_path": "art/landscape/authentic-berry-shrub.glb.import",
+      "packed_remap_sha256": "8f5d3f4ea30d1d9f0ee7103b671a05ee0e250138abc3c1b3699be18deac4cb69",
+      "source": "art/landscape/authentic-berry-shrub.glb"
+    },
+    ".godot/imported/authentic-berry-shrub_branch-01.png-da405440408a9df054af92388b013095.ctex": {
+      "import_path": "art/landscape/authentic-berry-shrub_branch-01.png.import",
+      "packed_remap_sha256": "d5ff497619f84430f49233666aa68d99470a3fe4c05610adffb32c3ddeeeae98",
+      "source": "art/landscape/authentic-berry-shrub_branch-01.png"
+    },
+    ".godot/imported/authentic-berry-shrub_branch-02.png-0a665ec9c7bd92eda335627da253d637.ctex": {
+      "import_path": "art/landscape/authentic-berry-shrub_branch-02.png.import",
+      "packed_remap_sha256": "2251bf8b648c16ad14d8747317bb03c754e98aae0386fc5b4fc616018e5640ee",
+      "source": "art/landscape/authentic-berry-shrub_branch-02.png"
+    },
+    ".godot/imported/barracks.glb-5a34e937a1ec2030e20702147b896df0.scn": {
+      "import_path": "art/settlement/barracks.glb.import",
+      "packed_remap_sha256": "7bebf9763611810e19fb6bed7e4c596cd4fcb11573fac726997c060ae0d744bd",
+      "source": "art/settlement/barracks.glb"
+    },
+    ".godot/imported/barracks.png-72ce5477335ee3eda213fc409fbd8723.ctex": {
+      "import_path": "ui/portraits/barracks.png.import",
+      "packed_remap_sha256": "4c7ae2388405499fb8ecab9587ea3a6adfd7461b6723454b1b620fb520e94a8d",
+      "source": "ui/portraits/barracks.png"
+    },
+    ".godot/imported/barracks.svg-b12e0a81431406022ac986c984e17385.ctex": {
+      "import_path": "ui/barracks.svg.import",
+      "packed_remap_sha256": "e742a8bdbc2d12e3fe8fd48d7a3e50a0e3468ea5f7e200fc5cbda1242bb49524",
+      "source": "ui/barracks.svg"
+    },
+    ".godot/imported/barracks_ashlar.jpg-6a45475fed48008b8a7de9f6a57fed79.ctex": {
+      "import_path": "art/settlement/barracks_ashlar.jpg.import",
+      "packed_remap_sha256": "378ab40fb6702ed3f61a6e55b8f7d36aaede52931bb9a1ae2226a0e4badd4c68",
+      "source": "art/settlement/barracks_ashlar.jpg"
+    },
+    ".godot/imported/barracks_boards.jpg-46c2482c6448722d1aee77a5f6c64d6b.ctex": {
+      "import_path": "art/settlement/barracks_boards.jpg.import",
+      "packed_remap_sha256": "ea90730713cf0339fb483336cec13749e5c0c9d42522ccdf87211f323c11b168",
+      "source": "art/settlement/barracks_boards.jpg"
+    },
+    ".godot/imported/barracks_boards_normal.jpg-60245a7917fd67f7248d9a2a9039f3b9.ctex": {
+      "import_path": "art/settlement/barracks_boards_normal.jpg.import",
+      "packed_remap_sha256": "076d4134782753b3c8b48c7ee934842a4e28df6298c786d781c85a4a468706b2",
+      "source": "art/settlement/barracks_boards_normal.jpg"
+    },
+    ".godot/imported/barracks_masonry.jpg-1887e01668dafb5e78bf6b16363ba410.ctex": {
+      "import_path": "art/settlement/barracks_masonry.jpg.import",
+      "packed_remap_sha256": "857bacce2c85c03044f206f7e75b705a32ea99045ada912d24cad5574c277e59",
+      "source": "art/settlement/barracks_masonry.jpg"
+    },
+    ".godot/imported/barracks_tiles.jpg-9348a3af3b19d20485f232f042984c5f.ctex": {
+      "import_path": "art/settlement/barracks_tiles.jpg.import",
+      "packed_remap_sha256": "b216c775684352805bbe9550ca13f55a32632067842aa6ce1d0930253da201f2",
+      "source": "art/settlement/barracks_tiles.jpg"
+    },
+    ".godot/imported/barracks_tiles_normal.jpg-e3f292c00c838e3bfcece7279bde771c.ctex": {
+      "import_path": "art/settlement/barracks_tiles_normal.jpg.import",
+      "packed_remap_sha256": "56e8e12a4c5c2c53fcc7770ed78ca25b86e732ff7b7c4a20198a6c1f119ad286",
+      "source": "art/settlement/barracks_tiles_normal.jpg"
+    },
+    ".godot/imported/castle-keep-lod.glb-84e9ff826a7749439bfe5d850bdafda8.scn": {
+      "import_path": "art/strongholds/castle-keep-lod.glb.import",
+      "packed_remap_sha256": "9b3b15a135dfc38e5521ffc8072f08ad1d2c3600007bbb58bbcea9cbfc12837a",
+      "source": "art/strongholds/castle-keep-lod.glb"
+    },
+    ".godot/imported/castle-keep-lod_ashlar.jpg-b09a8d35b2869583d87cd44ec8ce5ec4.ctex": {
+      "import_path": "art/strongholds/castle-keep-lod_ashlar.jpg.import",
+      "packed_remap_sha256": "530a6bd6e36ef9f9297bd56669545c59e5e053fc2f5620b2fed915ab3f1c6fc0",
+      "source": "art/strongholds/castle-keep-lod_ashlar.jpg"
+    },
+    ".godot/imported/castle-keep-lod_boards.jpg-0bb46d77bfc2dbc388125ead01d71dc2.ctex": {
+      "import_path": "art/strongholds/castle-keep-lod_boards.jpg.import",
+      "packed_remap_sha256": "9120d776f1f6ae529b7dd1ff83c83ea7166f01c0dad6bda2cfb1e32d0e74a194",
+      "source": "art/strongholds/castle-keep-lod_boards.jpg"
+    },
+    ".godot/imported/castle-keep-lod_boards_normal.jpg-775232a3b74269f51de033736a2baf69.ctex": {
+      "import_path": "art/strongholds/castle-keep-lod_boards_normal.jpg.import",
+      "packed_remap_sha256": "e735b419cb3aadf6719e65db9464ffeea16e6a89510047f0063e7b18e5af23b8",
+      "source": "art/strongholds/castle-keep-lod_boards_normal.jpg"
+    },
+    ".godot/imported/castle-keep-lod_masonry.jpg-f61a72640c197959dbf7a869b99640c7.ctex": {
+      "import_path": "art/strongholds/castle-keep-lod_masonry.jpg.import",
+      "packed_remap_sha256": "d59b033f32fbfbb41043745b615f3cca4f70f1b50db684421495c3adf0869b0b",
+      "source": "art/strongholds/castle-keep-lod_masonry.jpg"
+    },
+    ".godot/imported/castle-keep-lod_slate.jpg-b82cd26ed6b829409968e5b12842eb52.ctex": {
+      "import_path": "art/strongholds/castle-keep-lod_slate.jpg.import",
+      "packed_remap_sha256": "7876f4a9350d9979c68bc437de79d2ff08a34b63b5a6146ff999dcae3dcda1c3",
+      "source": "art/strongholds/castle-keep-lod_slate.jpg"
+    },
+    ".godot/imported/castle-keep-lod_slate_normal.jpg-0375a061ed7691b626fa808841c95204.ctex": {
+      "import_path": "art/strongholds/castle-keep-lod_slate_normal.jpg.import",
+      "packed_remap_sha256": "120ae533bf6622682daf3ef4fb4d5481e638aae03985372135d4a9521ea0391c",
+      "source": "art/strongholds/castle-keep-lod_slate_normal.jpg"
+    },
+    ".godot/imported/cavalry.png-bfd154e20f4c7552e3e68b116d63abbf.ctex": {
+      "import_path": "ui/portraits/cavalry.png.import",
+      "packed_remap_sha256": "eaa65f4e3b9266ea41f994ece1090482c1a9c75e60ac70d884f6813e618771bf",
+      "source": "ui/portraits/cavalry.png"
+    },
+    ".godot/imported/cavalry.svg-ab7a17ee86c4129e5ab9fd8e2dbe4f9e.ctex": {
+      "import_path": "ui/cavalry.svg.import",
+      "packed_remap_sha256": "aaf79c6a2554da1b6a3a94be4b2a885cf3bad36c034dd57863509e08267e750c",
+      "source": "ui/cavalry.svg"
+    },
+    ".godot/imported/civic_earth.png-17ab49f8655f3de65f0e615269f9d592.ctex": {
+      "import_path": "art/civic/civic_earth.png.import",
+      "packed_remap_sha256": "5adb27659a24735d16042fb963bdc4db1511270dfead253decc8abb2ba3de2a1",
+      "source": "art/civic/civic_earth.png"
+    },
+    ".godot/imported/civic_grass.png-6b09a25d50a045dc70964bdabb5dade3.ctex": {
+      "import_path": "art/civic/civic_grass.png.import",
+      "packed_remap_sha256": "e4e68d33b375b9043f74f4956d4c9c43a010f03498578ebcfcacb892f55e513a",
+      "source": "art/civic/civic_grass.png"
+    },
+    ".godot/imported/command-folio-atlas.png-bdcbede15654b2530024a994dfd3935a.ctex": {
+      "import_path": "ui/folios/command-folio-atlas.png.import",
+      "packed_remap_sha256": "6d009f6cf80f7bc1b5fb40714869e8b3aa3eb70854988cd6b7024141648e0235",
+      "source": "ui/folios/command-folio-atlas.png"
+    },
+    ".godot/imported/cottage.glb-beb3b312a91eb07bc353f45dd765ab38.scn": {
+      "import_path": "art/settlement/cottage.glb.import",
+      "packed_remap_sha256": "253e1fbea166f85460c850f04c1d40f7fa9a4ea98c81a7a9becce939fa8f0f6b",
+      "source": "art/settlement/cottage.glb"
+    },
+    ".godot/imported/cottage_diffuse.png-b0d6f63837e8280df06273b603004c6e.ctex": {
+      "import_path": "art/settlement/cottage_diffuse.png.import",
+      "packed_remap_sha256": "97319ab9028ed25fd0bf1442af1344261d39c853e2aa0ec235f1e7111cc0afe6",
+      "source": "art/settlement/cottage_diffuse.png"
+    },
+    ".godot/imported/cottage_normal.png-73a8b8a1fb78d0988d0b127063600fa1.ctex": {
+      "import_path": "art/settlement/cottage_normal.png.import",
+      "packed_remap_sha256": "5d057c9e52a18468104871dabe122e76a3bff86ac2c55800b9816fa289ef4549",
+      "source": "art/settlement/cottage_normal.png"
+    },
+    ".godot/imported/cottage_orm.png-076424dc1560125fffa49dd4dee15de2.ctex": {
+      "import_path": "art/settlement/cottage_orm.png.import",
+      "packed_remap_sha256": "84126d6db2548b94edc5409f0013ee6496a4b05e5ce73554c19ceaab40927026",
+      "source": "art/settlement/cottage_orm.png"
+    },
+    ".godot/imported/covered-ram-game.glb-2b3f293cdd6bfd45b417ed6e698b9c04.scn": {
+      "import_path": "art/frontier_donor/covered-ram-game.glb.import",
+      "packed_remap_sha256": "9cc04aeec6b1265d4dda7efdeaf463180905a8ed8436b86ad417843affffb59a",
+      "source": "art/frontier_donor/covered-ram-game.glb"
+    },
+    ".godot/imported/covered-ram-game_hide.jpg-8a8f08015063645240925b3ab32eb0c1.ctex": {
+      "import_path": "art/frontier_donor/covered-ram-game_hide.jpg.import",
+      "packed_remap_sha256": "85bc103e2b92324b3d4e44214bff801efbdd2691083e6f70ef4e342548cb5a56",
+      "source": "art/frontier_donor/covered-ram-game_hide.jpg"
+    },
+    ".godot/imported/covered-ram-game_oak.jpg-e40993af83a58799bdb50b9a4dc43919.ctex": {
+      "import_path": "art/frontier_donor/covered-ram-game_oak.jpg.import",
+      "packed_remap_sha256": "1f1e68a9b5c1be4e425928e78d5673c1f2382e8f329d889cbb0eca853e1c4318",
+      "source": "art/frontier_donor/covered-ram-game_oak.jpg"
+    },
+    ".godot/imported/covered-ram-game_oak_normal.jpg-c3966dce79ad814a8765aac5b129552f.ctex": {
+      "import_path": "art/frontier_donor/covered-ram-game_oak_normal.jpg.import",
+      "packed_remap_sha256": "1826b596beeae3e2fa9f467b7e650285614b20841d847a89e7da8348d6b22d5f",
+      "source": "art/frontier_donor/covered-ram-game_oak_normal.jpg"
+    },
+    ".godot/imported/covered-ram-game_oakd.jpg-f051f3211b4474776e9b54d9b09588ef.ctex": {
+      "import_path": "art/frontier_donor/covered-ram-game_oakd.jpg.import",
+      "packed_remap_sha256": "9be24e4d8dd1f4a7bc54a8feb26ccbbae4b842efb00e86e58d0e354beb9d3f8d",
+      "source": "art/frontier_donor/covered-ram-game_oakd.jpg"
+    },
+    ".godot/imported/covered-ram-game_oakd_normal.jpg-74c2806ed54ce2665a6cd31de9f8a742.ctex": {
+      "import_path": "art/frontier_donor/covered-ram-game_oakd_normal.jpg.import",
+      "packed_remap_sha256": "2d69328097d3583b1b864c07f714a0989da345a17a0041bcb2c8f31248ae60d5",
+      "source": "art/frontier_donor/covered-ram-game_oakd_normal.jpg"
+    },
+    ".godot/imported/desert-fortress-lod.glb-255dd23ad3b6236eb8c5cea18759a35e.scn": {
+      "import_path": "art/strongholds/desert-fortress-lod.glb.import",
+      "packed_remap_sha256": "ebc3c9fd04407989c255ec88a888419396f5ff7f6409d9360ebefa6b1edb8b33",
+      "source": "art/strongholds/desert-fortress-lod.glb"
+    },
+    ".godot/imported/desert-fortress-lod_ashlar.jpg-470f4d99d7bcd9615dc5771004108d60.ctex": {
+      "import_path": "art/strongholds/desert-fortress-lod_ashlar.jpg.import",
+      "packed_remap_sha256": "ab22b59c83ca313f2811c0852e2d8dac573c7dbf551933ee6850598c65322394",
+      "source": "art/strongholds/desert-fortress-lod_ashlar.jpg"
+    },
+    ".godot/imported/desert-fortress-lod_boards.jpg-25b5c6baddb7469309810b6152be5538.ctex": {
+      "import_path": "art/strongholds/desert-fortress-lod_boards.jpg.import",
+      "packed_remap_sha256": "3cd1f52ef7f64468bcffbf09add5ce9dfb677c027023c1702cd4f6aa182382d3",
+      "source": "art/strongholds/desert-fortress-lod_boards.jpg"
+    },
+    ".godot/imported/desert-fortress-lod_boards_normal.jpg-024f348a6d76f8fdcbc05e9d3e7473f9.ctex": {
+      "import_path": "art/strongholds/desert-fortress-lod_boards_normal.jpg.import",
+      "packed_remap_sha256": "738e07e634e2d97026bc922c9802b7927bac2831250759dac2147f3c6a673894",
+      "source": "art/strongholds/desert-fortress-lod_boards_normal.jpg"
+    },
+    ".godot/imported/desert-fortress-lod_sandstone.jpg-08f473e62017912757053c198e97d2e2.ctex": {
+      "import_path": "art/strongholds/desert-fortress-lod_sandstone.jpg.import",
+      "packed_remap_sha256": "336cecb2756b6ae2b9221faac8962c29c43b734e7e3bb36c57b59f31d4d14e63",
+      "source": "art/strongholds/desert-fortress-lod_sandstone.jpg"
+    },
+    ".godot/imported/farm.png-9c2c8e0bfe901d9a0ba95531093574c5.ctex": {
+      "import_path": "ui/portraits/farm.png.import",
+      "packed_remap_sha256": "857b247fe7e09c50bbe02b7a3d64978812330b8bd65c507a3ad86af1750b4865",
+      "source": "ui/portraits/farm.png"
+    },
+    ".godot/imported/farm.svg-157c09e85ca0421d3ab50e325a4517c2.ctex": {
+      "import_path": "ui/farm.svg.import",
+      "packed_remap_sha256": "c8d8681849de0a523376c152d1b95846d7e7cd019a0a6c301185ab330b433f90",
+      "source": "ui/farm.svg"
+    },
+    ".godot/imported/field_display_hk.otf-c0690d634c430b326b69f2110a6abbe0.fontdata": {
+      "import_path": "ui/fonts/field_display_hk.otf.import",
+      "packed_remap_sha256": "7fbc888945f2c222bcb724c63ad104e27a7b45ac38bda23ec796628ba6213f1d",
+      "source": "ui/fonts/field_display_hk.otf"
+    },
+    ".godot/imported/field_hk.otf-c1cdb90ef26f4bdfd42dab9c62afbda9.fontdata": {
+      "import_path": "ui/fonts/field_hk.otf.import",
+      "packed_remap_sha256": "10c9c7ae9e7d3529177f3cdc93061ad9266c515dd23fc9416ada1296fb91148e",
+      "source": "ui/fonts/field_hk.otf"
+    },
+    ".godot/imported/forest.jpg-0fc20a14a6370d104c1f8aea8cd43069.ctex": {
+      "import_path": "art/landscape/forest.jpg.import",
+      "packed_remap_sha256": "92d3be9f344a7a6753fa7314e2cee891221b36787c0a8b9c1c5d46ccaef01ae8",
+      "source": "art/landscape/forest.jpg"
+    },
+    ".godot/imported/fort.gltf-10b00b4f73055382be6b469ca63b1565.scn": {
+      "import_path": "art/fort/fort.gltf.import",
+      "packed_remap_sha256": "a4619e32e4c43e415ce15d7068ff912f686c32bb79394b28cd0c578cca514fce",
+      "source": "art/fort/fort.gltf"
+    },
+    ".godot/imported/fort_curtain.gltf-1e09bb48b6fc0b45091111b92ae75af8.scn": {
+      "import_path": "art/fort/fort_curtain.gltf.import",
+      "packed_remap_sha256": "c7c18161793eae0fd5235a80d7f5b60bd7bf61559209a2598c83e7b3fc06a48b",
+      "source": "art/fort/fort_curtain.gltf"
+    },
+    ".godot/imported/fort_curtain_bastion.gltf-7eb37632ec59a2fd1e1979b50b2c66ff.scn": {
+      "import_path": "art/fort/fort_curtain_bastion.gltf.import",
+      "packed_remap_sha256": "bb9dde8b5c6ad9395a4c157c60218d33e006a3418b9ce4ca652507c60e597f82",
+      "source": "art/fort/fort_curtain_bastion.gltf"
+    },
+    ".godot/imported/forward_depot.svg-b7b9d1c85856e7945e15547399668184.ctex": {
+      "import_path": "ui/forward_depot.svg.import",
+      "packed_remap_sha256": "56057facd956fbdc7b6ef2a1eba8738aae3515cf08c72fb7ee172a524af70ec5",
+      "source": "ui/forward_depot.svg"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile.glb-26f7baff1941af9d018f3bf4920840a8.scn": {
+      "import_path": "art/settlement/guarded-half-timbered-house-mobile.glb.import",
+      "packed_remap_sha256": "c5c8af595c6d7f84c5cf111ea04e338f71faad127a30f889d4188acb5f4643b7",
+      "source": "art/settlement/guarded-half-timbered-house-mobile.glb"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_ashlar.jpg-35a55b6b57612137a277f44abc1735f1.ctex": {
+      "import_path": "art/settlement/guarded-half-timbered-house-mobile_ashlar.jpg.import",
+      "packed_remap_sha256": "7c5cfcf4217d04181b689ce411093fe4e107aa785842c32d770ee33420a9c107",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_ashlar.jpg"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_boards.jpg-6ad3293459b949f5eaeee91bdab3b474.ctex": {
+      "import_path": "art/settlement/guarded-half-timbered-house-mobile_boards.jpg.import",
+      "packed_remap_sha256": "23aca04b0b23659574d7a6fc6c1b7f2dcda942402904b268c3c1daece85f3aeb",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_boards.jpg"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_boards_normal.jpg-7ebe8a07e0a12d1c9e0bebee21740bb8.ctex": {
+      "import_path": "art/settlement/guarded-half-timbered-house-mobile_boards_normal.jpg.import",
+      "packed_remap_sha256": "10f28470ec3addeb1b1b0d1271fd554b79e105196a742aae4cf88ddd24c873f7",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_boards_normal.jpg"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_leaded.jpg-7f9381812e9a959cbe630137f36aa669.ctex": {
+      "import_path": "art/settlement/guarded-half-timbered-house-mobile_leaded.jpg.import",
+      "packed_remap_sha256": "622df02d01c22ef0cb3af435d89f9a702e5ee0770f702c16bd866d19d177ef83",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_leaded.jpg"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_masonry.jpg-6393708c8e07a3a64f7c70807e073d9e.ctex": {
+      "import_path": "art/settlement/guarded-half-timbered-house-mobile_masonry.jpg.import",
+      "packed_remap_sha256": "fbc47c02a18045623adc0a5e2b89ff265975a06a64f599d991a918fab54255b8",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_masonry.jpg"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_oak.jpg-a0ff171bfadfd07d61309cbbe0b6a530.ctex": {
+      "import_path": "art/settlement/guarded-half-timbered-house-mobile_oak.jpg.import",
+      "packed_remap_sha256": "3b22dccb379c58588640b675636089f0820f5b73550977ba4fcf6eb004fed5ea",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_oak.jpg"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_oak_normal.jpg-39f65eaddac14d0732f0aba628b1dd1d.ctex": {
+      "import_path": "art/settlement/guarded-half-timbered-house-mobile_oak_normal.jpg.import",
+      "packed_remap_sha256": "0d4c8ce4cce61f27a11a5105d1d1ade5c04d9f84a856557bb20b2d6b13168f23",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_oak_normal.jpg"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_plaster.jpg-ed14ceef1b59e8a1f05f5898a56a1e62.ctex": {
+      "import_path": "art/settlement/guarded-half-timbered-house-mobile_plaster.jpg.import",
+      "packed_remap_sha256": "14d1a5d55ad3941a39aa3ae393f1ef77a63bf02a4864c078dea00aede3cf05e0",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_plaster.jpg"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_plaster_normal.jpg-9215bc05585ea1495f0ed1645143d1cc.ctex": {
+      "import_path": "art/settlement/guarded-half-timbered-house-mobile_plaster_normal.jpg.import",
+      "packed_remap_sha256": "4c4c20fc08199d030d6d31f75ec117aa3e5896d3d77e183ddd0eeb30bcb4be92",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_plaster_normal.jpg"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_tiles.jpg-f5fb26786ede0b7df7bf11340500d068.ctex": {
+      "import_path": "art/settlement/guarded-half-timbered-house-mobile_tiles.jpg.import",
+      "packed_remap_sha256": "5e94585f1d005d3bd1a06b3849446f26c5063112db616b7863499f5a64b2c225",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_tiles.jpg"
+    },
+    ".godot/imported/guarded-half-timbered-house-mobile_tiles_normal.jpg-3dcac69fd09cc9a83a338e6012259021.ctex": {
+      "import_path": "art/settlement/guarded-half-timbered-house-mobile_tiles_normal.jpg.import",
+      "packed_remap_sha256": "2d5e43b3ffc3457c019a6e69a804daa05f5ce9f3eea526279ef8501e717428ae",
+      "source": "art/settlement/guarded-half-timbered-house-mobile_tiles_normal.jpg"
+    },
+    ".godot/imported/house.png-7923156ce13f614c0dd1313991d8b6a8.ctex": {
+      "import_path": "ui/portraits/house.png.import",
+      "packed_remap_sha256": "51c73671b6d52cd44c3f38c1387650347808c89bd08f11e9fa0523d77be51a1b",
+      "source": "ui/portraits/house.png"
+    },
+    ".godot/imported/house.svg-fc88c34cb5c025ca22be1b2995a90365.ctex": {
+      "import_path": "ui/house.svg.import",
+      "packed_remap_sha256": "986cd5e5b5162ad294869b16e6abec132025acfc60d1e335c34195316085b5b8",
+      "source": "ui/house.svg"
+    },
+    ".godot/imported/man-at-arms.glb-049aa2eb5a5d1412eb5face30847ff8c.scn": {
+      "import_path": "art/frontier_donor/man-at-arms.glb.import",
+      "packed_remap_sha256": "7ad2d6b3944bdd81508ed82fbfd977e7a51493c21ba3403bd0c4605e6d54f97e",
+      "source": "art/frontier_donor/man-at-arms.glb"
+    },
+    ".godot/imported/man-at-arms_base.png-96560d0c899f363a9c50d4cbb9879cdd.ctex": {
+      "import_path": "art/frontier_donor/man-at-arms_base.png.import",
+      "packed_remap_sha256": "89b38a0eab30954dae65fc6623fd71728faadcdb1e68d6c2e94901969c7e03a5",
+      "source": "art/frontier_donor/man-at-arms_base.png"
+    },
+    ".godot/imported/man-at-arms_metal-rough.png-b6a0befa84b68acecc6bc3ba6e67819c.ctex": {
+      "import_path": "art/frontier_donor/man-at-arms_metal-rough.png.import",
+      "packed_remap_sha256": "2a561b7b6580caf920b7c7fa07d1e414fdce83cc8a218a01fbd7cad23153af97",
+      "source": "art/frontier_donor/man-at-arms_metal-rough.png"
+    },
+    ".godot/imported/man-at-arms_normal.png-9f6512aa6fad07e9ecb8e2208672bfc1.ctex": {
+      "import_path": "art/frontier_donor/man-at-arms_normal.png.import",
+      "packed_remap_sha256": "3f2821b7e89e4253ddb059d25cca95f9a5ab284abf1ec205507ed234430175f8",
+      "source": "art/frontier_donor/man-at-arms_normal.png"
+    },
+    ".godot/imported/market.png-8a214fc45cbbbc17e48dfb74d2b91673.ctex": {
+      "import_path": "ui/portraits/market.png.import",
+      "packed_remap_sha256": "73e4272a5db0b98c5e4b094a7a38f506ed1908b6d73160d305ad629f2d614cb5",
+      "source": "ui/portraits/market.png"
+    },
+    ".godot/imported/market.svg-531fe774f5e7570bd056ac80debc09f6.ctex": {
+      "import_path": "ui/market.svg.import",
+      "packed_remap_sha256": "8e16a5e50488723dd3c9062ea0989803104b3660c367a7dde72ea084b4eedd28",
+      "source": "ui/market.svg"
+    },
+    ".godot/imported/meadow_photo.jpg-af7d4784e42656080691fb736e109be5.ctex": {
+      "import_path": "art/civic/meadow_photo.jpg.import",
+      "packed_remap_sha256": "ec51942342fa1738748c65bb4280a51217477722809f631fa0977df3f8f61844",
+      "source": "art/civic/meadow_photo.jpg"
+    },
+    ".godot/imported/modular_fort_01_plaster_arm_1k.jpg-595f514c182bbfcbb80cbd4829825700.ctex": {
+      "import_path": "art/fort/textures/modular_fort_01_plaster_arm_1k.jpg.import",
+      "packed_remap_sha256": "6e58c024cfacd4058bd8db08516e74b86fbf558dcbcd0014b9e91d757e50879e",
+      "source": "art/fort/textures/modular_fort_01_plaster_arm_1k.jpg"
+    },
+    ".godot/imported/modular_fort_01_plaster_diff_1k.jpg-f4bfe8432b6c46a4b684639baf670628.ctex": {
+      "import_path": "art/fort/textures/modular_fort_01_plaster_diff_1k.jpg.import",
+      "packed_remap_sha256": "1e74c0079b624b68892e8e1c498dc4d3c865f00c864656ab74113a6ce84fee32",
+      "source": "art/fort/textures/modular_fort_01_plaster_diff_1k.jpg"
+    },
+    ".godot/imported/modular_fort_01_plaster_nor_gl_1k.jpg-888ebfb2636f66a62c1bbaf1dbcda75b.ctex": {
+      "import_path": "art/fort/textures/modular_fort_01_plaster_nor_gl_1k.jpg.import",
+      "packed_remap_sha256": "ae0967d5a0ff24a2b46a078938b62e1c4e20dbdf60209e872aed67492d172adb",
+      "source": "art/fort/textures/modular_fort_01_plaster_nor_gl_1k.jpg"
+    },
+    ".godot/imported/modular_fort_01_trim_arm_1k.jpg-5b8a115908213ecc5da1321bcc497713.ctex": {
+      "import_path": "art/fort/textures/modular_fort_01_trim_arm_1k.jpg.import",
+      "packed_remap_sha256": "8d503fe93af14f10e8d92785d184ec6b9904041cf46d2a29c389d803310d72cd",
+      "source": "art/fort/textures/modular_fort_01_trim_arm_1k.jpg"
+    },
+    ".godot/imported/modular_fort_01_trim_diff_1k.jpg-681dbfc5c0f4901ee3604693bca9d2cd.ctex": {
+      "import_path": "art/fort/textures/modular_fort_01_trim_diff_1k.jpg.import",
+      "packed_remap_sha256": "2db2d4d957091fac38b03ad4e5ead323b58fa9c92936483f6f0bef991ba2ea97",
+      "source": "art/fort/textures/modular_fort_01_trim_diff_1k.jpg"
+    },
+    ".godot/imported/modular_fort_01_trim_nor_gl_1k.jpg-18c054c88df6e85337d4e4cd5fad90bb.ctex": {
+      "import_path": "art/fort/textures/modular_fort_01_trim_nor_gl_1k.jpg.import",
+      "packed_remap_sha256": "9562931faab73ba283720a91c06abdb54955e5b0169be962aac6faea2c73b7d0",
+      "source": "art/fort/textures/modular_fort_01_trim_nor_gl_1k.jpg"
+    },
+    ".godot/imported/modular_fort_01_wall_arm_1k.jpg-2645d755957d12b5025625852c37af76.ctex": {
+      "import_path": "art/fort/textures/modular_fort_01_wall_arm_1k.jpg.import",
+      "packed_remap_sha256": "b36e6a0948650bee86f5e48c83e1978b5686af3eb7547dde330233e778d5b981",
+      "source": "art/fort/textures/modular_fort_01_wall_arm_1k.jpg"
+    },
+    ".godot/imported/modular_fort_01_wall_diff_1k.jpg-6514be516c70432fb000b96e6b026be9.ctex": {
+      "import_path": "art/fort/textures/modular_fort_01_wall_diff_1k.jpg.import",
+      "packed_remap_sha256": "3bea55acba9ac86259f3739690a5dcfb40983218f26349ce1eec278670986c5e",
+      "source": "art/fort/textures/modular_fort_01_wall_diff_1k.jpg"
+    },
+    ".godot/imported/modular_fort_01_wall_nor_gl_1k.jpg-6a7902e6f17ac0c8d28d528feb47225a.ctex": {
+      "import_path": "art/fort/textures/modular_fort_01_wall_nor_gl_1k.jpg.import",
+      "packed_remap_sha256": "2590b0d5cbcded50202ddf081125d3bc03fcc489e399af65d8aff450e02b6189",
+      "source": "art/fort/textures/modular_fort_01_wall_nor_gl_1k.jpg"
+    },
+    ".godot/imported/photo-ore-cluster.glb-733976632c326df52771f9f3041b22ea.scn": {
+      "import_path": "art/landscape/photo-ore-cluster.glb.import",
+      "packed_remap_sha256": "7cf5b28f15c0da91b81e112664e102811babc702d3c06274da639bd51a7d4655",
+      "source": "art/landscape/photo-ore-cluster.glb"
+    },
+    ".godot/imported/photo-ore-cluster_boulder_01_arm_1k.jpg-9c3fd15cf54866543707ce9340c67de3.ctex": {
+      "import_path": "art/landscape/photo-ore-cluster_boulder_01_arm_1k.jpg.import",
+      "packed_remap_sha256": "13ad3f55f3bda002485d693b2b3e8195d510161833533497e6e6aa341ccaf9d9",
+      "source": "art/landscape/photo-ore-cluster_boulder_01_arm_1k.jpg"
+    },
+    ".godot/imported/photo-ore-cluster_boulder_01_diff_1k.jpg-ddd93aea34937304b501c58c439c7f37.ctex": {
+      "import_path": "art/landscape/photo-ore-cluster_boulder_01_diff_1k.jpg.import",
+      "packed_remap_sha256": "71cbc917745c75a9ad5ad9fb7e922a217895b881f47aa9a59aa30fdb80389117",
+      "source": "art/landscape/photo-ore-cluster_boulder_01_diff_1k.jpg"
+    },
+    ".godot/imported/photo-ore-cluster_boulder_01_nor_gl_1k.jpg-40433ab9324edb47a368b586345f7bea.ctex": {
+      "import_path": "art/landscape/photo-ore-cluster_boulder_01_nor_gl_1k.jpg.import",
+      "packed_remap_sha256": "1c03c93547a4c116609f0f44a3a5816d33c84d8b3266e353fbd4e24d410f2232",
+      "source": "art/landscape/photo-ore-cluster_boulder_01_nor_gl_1k.jpg"
+    },
+    ".godot/imported/pine_atlas.png-9735b5ceb84851ec5bdf0e617329a434.ctex": {
+      "import_path": "art/landscape/pine_atlas.png.import",
+      "packed_remap_sha256": "bcde1a6b26c524e9a90bfddd315f648d0ca79688e6977048ea874792b24e836a",
+      "source": "art/landscape/pine_atlas.png"
+    },
+    ".godot/imported/pine_bark.jpg-8fc6d178ab2593be815f9228b0338e39.ctex": {
+      "import_path": "art/landscape/pine_bark.jpg.import",
+      "packed_remap_sha256": "df2d68e45fe30b4f705bd0222f6ce4e6342a869d317d8bcc5c29788309147443",
+      "source": "art/landscape/pine_bark.jpg"
+    },
+    ".godot/imported/r132b-stable-roof-diff-128.png-8395478df6f47ab6b2b25efe513848f9.ctex": {
+      "import_path": "art/settlement/r132b-stable-roof-diff-128.png.import",
+      "packed_remap_sha256": "e1f808ee85411d6f11f3b486eeeec26cd4f949ad5c18594d6ef0e9e2a2f106e9",
+      "source": "art/settlement/r132b-stable-roof-diff-128.png"
+    },
+    ".godot/imported/r132b-stable-roof-nor-128.png-b68a52feb67498400380f5ce4609b5c6.ctex": {
+      "import_path": "art/settlement/r132b-stable-roof-nor-128.png.import",
+      "packed_remap_sha256": "613c522a59e9fb8755fdce3dc875f335c0fdd782fee47b83b01faf03d1ca0522",
+      "source": "art/settlement/r132b-stable-roof-nor-128.png"
+    },
+    ".godot/imported/r133-authentic-shield.glb-32dfaf450aa6906d6ccf6cacd7bdd36d.scn": {
+      "import_path": "art/frontier_donor/r133-authentic-shield.glb.import",
+      "packed_remap_sha256": "694bd345b1bcf3ac77989efc30159d1b0544f388edc8816d3c9e324acd0d59da",
+      "source": "art/frontier_donor/r133-authentic-shield.glb"
+    },
+    ".godot/imported/r133-authentic-shield_sh_c.jpg-3e6bcb925c11c974d4532515d89ab1ec.ctex": {
+      "import_path": "art/frontier_donor/r133-authentic-shield_sh_c.jpg.import",
+      "packed_remap_sha256": "2b7546554f215ee10c02fcffd11c95fb880e96247a90bde9b92c898eab25c78e",
+      "source": "art/frontier_donor/r133-authentic-shield_sh_c.jpg"
+    },
+    ".godot/imported/r133-authentic-shield_woodh.jpg-01f38765866b9a4fb38b2d0d2977e3d2.ctex": {
+      "import_path": "art/frontier_donor/r133-authentic-shield_woodh.jpg.import",
+      "packed_remap_sha256": "9b5820e11caa2398283f35eb763afdb17ae1a661f0557bde35c5bef80ffcb65a",
+      "source": "art/frontier_donor/r133-authentic-shield_woodh.jpg"
+    },
+    ".godot/imported/r133-authentic-shield_woodh_normal.jpg-4abd940064aca6051641ac86880bbe08.ctex": {
+      "import_path": "art/frontier_donor/r133-authentic-shield_woodh_normal.jpg.import",
+      "packed_remap_sha256": "c45fd92ef1834d4bc30bd4dd0debad3c8b781ef981843b5d93e3f92f05b83d28",
+      "source": "art/frontier_donor/r133-authentic-shield_woodh_normal.jpg"
+    },
+    ".godot/imported/r133-neutral-wool-riders.png-5583d18b618d98da6258437a3a07ddeb.ctex": {
+      "import_path": "art/frontier_donor/r133-neutral-wool-riders.png.import",
+      "packed_remap_sha256": "259c40e992d974da5f51eccea03eacc8fa9e87423bc2c0c5221dbda94444e366",
+      "source": "art/frontier_donor/r133-neutral-wool-riders.png"
+    },
+    ".godot/imported/r133-neutral-wool-wardens.png-cc0798958a1d3d59a084851c6b05fc53.ctex": {
+      "import_path": "art/frontier_donor/r133-neutral-wool-wardens.png.import",
+      "packed_remap_sha256": "a9c98db1b0aa78dd9fa5ae7aa72ec2228c69bf742275ad8e5d58ff0411d6e131",
+      "source": "art/frontier_donor/r133-neutral-wool-wardens.png"
+    },
+    ".godot/imported/r133-shield-riders.png-5fea8c61c44b3ddca59c44a98e647afc.ctex": {
+      "import_path": "art/frontier_donor/r133-shield-riders.png.import",
+      "packed_remap_sha256": "871a145bf440d85e8bca5a32bfb028645d0d26f79bbe75023e02f1ed93215fee",
+      "source": "art/frontier_donor/r133-shield-riders.png"
+    },
+    ".godot/imported/r133-shield-wardens.png-09ba1cfe154aa91d8c0ffa35b346cded.ctex": {
+      "import_path": "art/frontier_donor/r133-shield-wardens.png.import",
+      "packed_remap_sha256": "9125c1eb543ec48db7e09b41f77d1b83b500a08698e73345a4a8d3e9e06a0e8c",
+      "source": "art/frontier_donor/r133-shield-wardens.png"
+    },
+    ".godot/imported/r133c-weathered-reed.png-1a8f3a1ff47d998ff6abefb361e886b4.ctex": {
+      "import_path": "art/frontier_donor/r133c-weathered-reed.png.import",
+      "packed_remap_sha256": "d465e9a3949c813a45de85b2709d229955861854b4983a1b05a609bc5c3d5d1d",
+      "source": "art/frontier_donor/r133c-weathered-reed.png"
+    },
+    ".godot/imported/realm-drilled-wheat.glb-3e41b0dcbb1cd2fd2b8742eba3f408a6.scn": {
+      "import_path": "art/settlement/realm-drilled-wheat.glb.import",
+      "packed_remap_sha256": "7a08d5051dcf014ffe8a4525ad8e99c7c4f5c05df37264fd81302038f361f191",
+      "source": "art/settlement/realm-drilled-wheat.glb"
+    },
+    ".godot/imported/realm-drilled-wheat_wheat_color_1024_256.png-fe192516fb7893c7240b7090d2c5d2a6.ctex": {
+      "import_path": "art/settlement/realm-drilled-wheat_wheat_color_1024_256.png.import",
+      "packed_remap_sha256": "cc634b7e09458ddbb83bb88e307a9151369f2e319fc4add8e9910623d09cce44",
+      "source": "art/settlement/realm-drilled-wheat_wheat_color_1024_256.png"
+    },
+    ".godot/imported/realm-drilled-wheat_wheat_normal_128.png-843b035d5bf7e15ca6b314595086c6c8.ctex": {
+      "import_path": "art/settlement/realm-drilled-wheat_wheat_normal_128.png.import",
+      "packed_remap_sha256": "6356df1828004cb50f0fc383db579b06abb2a308b220aab5c8a377ec1ed224ab",
+      "source": "art/settlement/realm-drilled-wheat_wheat_normal_128.png"
+    },
+    ".godot/imported/realm-furrows-diffuse.jpg-9ab1c0fa189c7e3273d8774b0bf15e5b.ctex": {
+      "import_path": "art/settlement/realm-furrows-diffuse.jpg.import",
+      "packed_remap_sha256": "6a9cce350ab64732b1b81f183cf3d543b31d5b6b8b2c3a63ab1f2b964d077b69",
+      "source": "art/settlement/realm-furrows-diffuse.jpg"
+    },
+    ".godot/imported/realm-furrows-normal.jpg-e162da2c58bc6b5d45c8b347b016d4d9.ctex": {
+      "import_path": "art/settlement/realm-furrows-normal.jpg.import",
+      "packed_remap_sha256": "a65502249cb1314fcc553584983419d2a5c4dff6934d7dd9928df71fe2ec6311",
+      "source": "art/settlement/realm-furrows-normal.jpg"
+    },
+    ".godot/imported/realm-lookout.glb-284a4075250fe657a8323d6d3c63cd57.scn": {
+      "import_path": "art/settlement/realm-lookout.glb.import",
+      "packed_remap_sha256": "12ede61c1d9774e531f78861d8884539eb4a7df64320735fc2085f52027169bd",
+      "source": "art/settlement/realm-lookout.glb"
+    },
+    ".godot/imported/realm-lookout_boards.jpg-4d93747fd66567afca8ab47f6a67aa7b.ctex": {
+      "import_path": "art/settlement/realm-lookout_boards.jpg.import",
+      "packed_remap_sha256": "54f19bfc77ae900a805755cb59109d9e0f830be918fcbd9238e902960f53692c",
+      "source": "art/settlement/realm-lookout_boards.jpg"
+    },
+    ".godot/imported/realm-lookout_boards_normal.jpg-535e892486c39e26dcb760501db87bb1.ctex": {
+      "import_path": "art/settlement/realm-lookout_boards_normal.jpg.import",
+      "packed_remap_sha256": "1c9b20e825ea632b360a82112bd644a04f0d4bb50f499a5b7e2dd51215a5f0ca",
+      "source": "art/settlement/realm-lookout_boards_normal.jpg"
+    },
+    ".godot/imported/realm-lookout_dirt.jpg-8d6919b26f72b2618cca5c6dba205d48.ctex": {
+      "import_path": "art/settlement/realm-lookout_dirt.jpg.import",
+      "packed_remap_sha256": "4037b314e9c97e597dd8c46c980bcebd6b3a1dad370557a5a7b005b5615c7b94",
+      "source": "art/settlement/realm-lookout_dirt.jpg"
+    },
+    ".godot/imported/realm-lookout_dirt_normal.jpg-c55524afe6ac78138d4514864856a409.ctex": {
+      "import_path": "art/settlement/realm-lookout_dirt_normal.jpg.import",
+      "packed_remap_sha256": "2a38eb6970c11430525a0d6dea2f01fa6440a563c884457a66bef2eac515bca5",
+      "source": "art/settlement/realm-lookout_dirt_normal.jpg"
+    },
+    ".godot/imported/realm-lookout_masonry.jpg-2595deb219b0714336e6c4aa46458863.ctex": {
+      "import_path": "art/settlement/realm-lookout_masonry.jpg.import",
+      "packed_remap_sha256": "248264f85099e7f44961d7c3f2a8c60b8a219b40d2f58c1747b1e0e86abe48d2",
+      "source": "art/settlement/realm-lookout_masonry.jpg"
+    },
+    ".godot/imported/realm-lookout_oak.jpg-d75cf517d4836ac43fc5c3db75ecaad2.ctex": {
+      "import_path": "art/settlement/realm-lookout_oak.jpg.import",
+      "packed_remap_sha256": "dc5d9c33a91e94f53d9ad1f210b33537e3f50f6199da4a58c033a0d4df981def",
+      "source": "art/settlement/realm-lookout_oak.jpg"
+    },
+    ".godot/imported/realm-lookout_oak_normal.jpg-f87767f8c75d618280af3e6a0ec1cc66.ctex": {
+      "import_path": "art/settlement/realm-lookout_oak_normal.jpg.import",
+      "packed_remap_sha256": "2b7131f84f92358e3fe11abbdd338d61bf25a32d51475d3769801a470ba91350",
+      "source": "art/settlement/realm-lookout_oak_normal.jpg"
+    },
+    ".godot/imported/realm-lookout_teamroof.jpg-5e69acca62bb98e3f9f6b68f0cc3c9b9.ctex": {
+      "import_path": "art/settlement/realm-lookout_teamroof.jpg.import",
+      "packed_remap_sha256": "4f32d6c857608acfe46cc128877f4bd33b87256075c80e5a33f440f49cc4b869",
+      "source": "art/settlement/realm-lookout_teamroof.jpg"
+    },
+    ".godot/imported/realm-lookout_teamroof_normal.jpg-3a2a13942e8878c97c948cf15bc5adaf.ctex": {
+      "import_path": "art/settlement/realm-lookout_teamroof_normal.jpg.import",
+      "packed_remap_sha256": "ba1d8b90784e46f7092f4749d0a0267c55f93213b5e0bb543a13038d1437c6ed",
+      "source": "art/settlement/realm-lookout_teamroof_normal.jpg"
+    },
+    ".godot/imported/rider-cottage.glb-02729346c5dc175d021a206e0b8ff37f.scn": {
+      "import_path": "art/settlement/rider-cottage.glb.import",
+      "packed_remap_sha256": "a4da8f3a75fcfd95a07e3c31b44f4e9b95fc9b88105c8b0c5e21b0b769c4a8e9",
+      "source": "art/settlement/rider-cottage.glb"
+    },
+    ".godot/imported/rider-cottage_ashlar.jpg-ec9040781b83372f11766e0122c3d226.ctex": {
+      "import_path": "art/settlement/rider-cottage_ashlar.jpg.import",
+      "packed_remap_sha256": "e9772196ac8da3c15318fafa4cb401c033a9febf6911393beb86144bce1f4458",
+      "source": "art/settlement/rider-cottage_ashlar.jpg"
+    },
+    ".godot/imported/rider-cottage_boards.jpg-e8b077b8f9e1d19994f44e23dc3a9018.ctex": {
+      "import_path": "art/settlement/rider-cottage_boards.jpg.import",
+      "packed_remap_sha256": "8cdb649c3861f5ec1381255bfdf7a3f507570bb48d84c6e9c8e104e4bac7b407",
+      "source": "art/settlement/rider-cottage_boards.jpg"
+    },
+    ".godot/imported/rider-cottage_boards_normal.jpg-632966217211ac7f3bcbe70457ef76d2.ctex": {
+      "import_path": "art/settlement/rider-cottage_boards_normal.jpg.import",
+      "packed_remap_sha256": "74adb8b4c2c3d2ad517fba7714a46b18c752eba5d3b0aa58e6028a4a28b5689c",
+      "source": "art/settlement/rider-cottage_boards_normal.jpg"
+    },
+    ".godot/imported/rider-cottage_leaded.jpg-aa1fb5bd0373ca7db029b69616ad881d.ctex": {
+      "import_path": "art/settlement/rider-cottage_leaded.jpg.import",
+      "packed_remap_sha256": "99e335a0214239f88ea459906b282a56c534f0574c9daeb16c0c6599ae2c4a52",
+      "source": "art/settlement/rider-cottage_leaded.jpg"
+    },
+    ".godot/imported/rider-cottage_masonry.jpg-ea7b0e4fb8331e912e1567471a89dbd2.ctex": {
+      "import_path": "art/settlement/rider-cottage_masonry.jpg.import",
+      "packed_remap_sha256": "702742a1d98bed2d77fde3dce8e6b3c9d429e01032b93f0898d937368e2c5284",
+      "source": "art/settlement/rider-cottage_masonry.jpg"
+    },
+    ".godot/imported/rider-cottage_oak.jpg-d8c1e5174e4c00d824c154b9143eac8a.ctex": {
+      "import_path": "art/settlement/rider-cottage_oak.jpg.import",
+      "packed_remap_sha256": "0d022f94f9f308ce7c3b69a7bd83a4828f238cf8a0daf600bde6005fb3404a07",
+      "source": "art/settlement/rider-cottage_oak.jpg"
+    },
+    ".godot/imported/rider-cottage_oak_normal.jpg-e16ba47ecff974ef43576fddaca070ba.ctex": {
+      "import_path": "art/settlement/rider-cottage_oak_normal.jpg.import",
+      "packed_remap_sha256": "bc0ce333c7633928d0f99c5bb72f98915d07d2623a1f34a8b13a3eab42e89dd9",
+      "source": "art/settlement/rider-cottage_oak_normal.jpg"
+    },
+    ".godot/imported/rider-cottage_plaster.jpg-111fe3497fce89b95dc356137bc33c9f.ctex": {
+      "import_path": "art/settlement/rider-cottage_plaster.jpg.import",
+      "packed_remap_sha256": "0373f963ca9d73b966bc9acdcddab7f68b92e1e9162e2e0caef0e939fc82960e",
+      "source": "art/settlement/rider-cottage_plaster.jpg"
+    },
+    ".godot/imported/rider-cottage_plaster_normal.jpg-3071093f7702915209553eb766e414e9.ctex": {
+      "import_path": "art/settlement/rider-cottage_plaster_normal.jpg.import",
+      "packed_remap_sha256": "d03320c9062ca17238175d95339def5fd9849e764ea4f16e2992daca7e54a60d",
+      "source": "art/settlement/rider-cottage_plaster_normal.jpg"
+    },
+    ".godot/imported/rider-cottage_thatch.jpg-2dc64f278282e6cb8c4901d307dabc7c.ctex": {
+      "import_path": "art/settlement/rider-cottage_thatch.jpg.import",
+      "packed_remap_sha256": "473c99e4c2395f9257b406f18cb2560363bd6fa94bbae6726a5fd3b71393646d",
+      "source": "art/settlement/rider-cottage_thatch.jpg"
+    },
+    ".godot/imported/rider-cottage_thatch_normal.jpg-9e5e33e0e3570335dd4ed5c53c97fe89.ctex": {
+      "import_path": "art/settlement/rider-cottage_thatch_normal.jpg.import",
+      "packed_remap_sha256": "b4398d0cf1777032d473bf51bcd1bde629f17466b6593dc49ca4bd86aed4cee1",
+      "source": "art/settlement/rider-cottage_thatch_normal.jpg"
+    },
+    ".godot/imported/riders-cloth-albedo.png-a834236dd449ae9d2b519d86ecc7ae64.ctex": {
+      "import_path": "art/frontier_donor/riders-cloth-albedo.png.import",
+      "packed_remap_sha256": "37c7a6958d5f7925ab30a2b7fad23df3e81b30d7bc49c465ee90dbafa9727592",
+      "source": "art/frontier_donor/riders-cloth-albedo.png"
+    },
+    ".godot/imported/royal_body_hk_fallback.otf-848baf00e2a11f75305b3a784fc1e33d.fontdata": {
+      "import_path": "ui/fonts/royal_body_hk_fallback.otf.import",
+      "packed_remap_sha256": "2fad9bf694cfbb3e8608f27ca1a254978455c290b19ee0e3a6d5c2657677b459",
+      "source": "ui/fonts/royal_body_hk_fallback.otf"
+    },
+    ".godot/imported/royal_display_hk_fallback.otf-5461b0cfd94c83cb27d5bf75f4391bf1.fontdata": {
+      "import_path": "ui/fonts/royal_display_hk_fallback.otf.import",
+      "packed_remap_sha256": "d251735fa61557c8b5c7d7490ca33b6701fe68db1ce8156187f284755225c7fc",
+      "source": "ui/fonts/royal_display_hk_fallback.otf"
+    },
+    ".godot/imported/siege-workshop.glb-ceb2d1a267290e10bcc4c5b7457fbd09.scn": {
+      "import_path": "art/settlement/siege-workshop.glb.import",
+      "packed_remap_sha256": "ac4c11cbab0ee5d3787afebbe9806688f27f5d2371e81a9edf54386010aa5902",
+      "source": "art/settlement/siege-workshop.glb"
+    },
+    ".godot/imported/siege-workshop_ashlar.jpg-78d59e325eaa3f52ac48adee83b7bb17.ctex": {
+      "import_path": "art/settlement/siege-workshop_ashlar.jpg.import",
+      "packed_remap_sha256": "95c5e6951d66b4817f0de9f1b3312a0a674b9521fc0da3f7538bbf58b97bb4f6",
+      "source": "art/settlement/siege-workshop_ashlar.jpg"
+    },
+    ".godot/imported/siege-workshop_boards.jpg-38291f0ed8344e6ad85a31f55b2babe0.ctex": {
+      "import_path": "art/settlement/siege-workshop_boards.jpg.import",
+      "packed_remap_sha256": "3a576b0c79321edd8e461f90ad465c39e3135b226007679f35997e86cfed1f70",
+      "source": "art/settlement/siege-workshop_boards.jpg"
+    },
+    ".godot/imported/siege-workshop_boards_normal.jpg-c906a8c70cdaf58a81d9351d00c6ea3c.ctex": {
+      "import_path": "art/settlement/siege-workshop_boards_normal.jpg.import",
+      "packed_remap_sha256": "8eeba2ed978eaa196d874cf9910a887cfa784370c834345c4175394265b8866b",
+      "source": "art/settlement/siege-workshop_boards_normal.jpg"
+    },
+    ".godot/imported/siege-workshop_leaded.jpg-5382bc2eb765bae50e07329f1e1c0b5f.ctex": {
+      "import_path": "art/settlement/siege-workshop_leaded.jpg.import",
+      "packed_remap_sha256": "cfc52e35f037a6879d50255c532dcb4bddf00a5cd59412f2e8742c51a698525b",
+      "source": "art/settlement/siege-workshop_leaded.jpg"
+    },
+    ".godot/imported/siege-workshop_masonry.jpg-e43149762b75609b66f84ddc35fb0e79.ctex": {
+      "import_path": "art/settlement/siege-workshop_masonry.jpg.import",
+      "packed_remap_sha256": "4f5eeeaeba44fc52dcbda7072ccc262b128f50ed4293a421d68a7fe900262d7e",
+      "source": "art/settlement/siege-workshop_masonry.jpg"
+    },
+    ".godot/imported/siege-workshop_oak.jpg-1fab5a60d660a3eb88e0864d9e5f5651.ctex": {
+      "import_path": "art/settlement/siege-workshop_oak.jpg.import",
+      "packed_remap_sha256": "3ef46897af07caced79205f7e75e7a64b58ac2ba31dd00b8d35e9d7ed3dac0e0",
+      "source": "art/settlement/siege-workshop_oak.jpg"
+    },
+    ".godot/imported/siege-workshop_oak_normal.jpg-2af328a539455edc65430fd7ecdedb70.ctex": {
+      "import_path": "art/settlement/siege-workshop_oak_normal.jpg.import",
+      "packed_remap_sha256": "597476d04311cb3b585e9b87962e1b55fb4d477ba41ae25a4269cf96246bb7d6",
+      "source": "art/settlement/siege-workshop_oak_normal.jpg"
+    },
+    ".godot/imported/siege-workshop_tiles.jpg-cdd72f92849cee65e0c8d2903bfea631.ctex": {
+      "import_path": "art/settlement/siege-workshop_tiles.jpg.import",
+      "packed_remap_sha256": "e263e5a2be1308edc7049b6e4f264945cb0f4a29f973e38b8aa93a4a4564cb66",
+      "source": "art/settlement/siege-workshop_tiles.jpg"
+    },
+    ".godot/imported/siege-workshop_tiles_normal.jpg-3c55b379fb1b2fcd8f6eabcd270c2325.ctex": {
+      "import_path": "art/settlement/siege-workshop_tiles_normal.jpg.import",
+      "packed_remap_sha256": "d2e7dd27bdf4709d327f725968777950ebea008b9c8db740ba77ee5efc5cc707",
+      "source": "art/settlement/siege-workshop_tiles_normal.jpg"
+    },
+    ".godot/imported/siege_crew.png-c364d53839c7ba65457eda520ddb3b34.ctex": {
+      "import_path": "ui/portraits/siege_crew.png.import",
+      "packed_remap_sha256": "7b13d15a3dcecb7cd57028fc9556a9834e45094741749ff6285032e46e6a8a4e",
+      "source": "ui/portraits/siege_crew.png"
+    },
+    ".godot/imported/siege_crew.svg-e1a38c356e9560183b91b7a4b0ce6303.ctex": {
+      "import_path": "ui/siege_crew.svg.import",
+      "packed_remap_sha256": "6a0967c83a49c88c25444226402b2f957639e7465df05f0e72f76cc3589ad598",
+      "source": "ui/siege_crew.svg"
+    },
+    ".godot/imported/siege_workshop.png-824e31d2c4a4d37ff554bd153ac1e99f.ctex": {
+      "import_path": "ui/portraits/siege_workshop.png.import",
+      "packed_remap_sha256": "1720e76ef74298bfab6b6bf6b97f6667b7dd580ef1b133f7adda41e77a6e2afc",
+      "source": "ui/portraits/siege_workshop.png"
+    },
+    ".godot/imported/siege_workshop.svg-a6f10d62af3511e4e07e76aee2503a5b.ctex": {
+      "import_path": "ui/siege_workshop.svg.import",
+      "packed_remap_sha256": "2766a87a07a3a409a47f4c5222f2d151b22d08aa1399c592408ce28214635787",
+      "source": "ui/siege_workshop.svg"
+    },
+    ".godot/imported/spearman-role-art.glb-c892f0ea3e918870b222a4336f54d992.scn": {
+      "import_path": "art/frontier_units/spearman-role-art.glb.import",
+      "packed_remap_sha256": "afb610042615a0b19349d21984ff691d9fca91e77b8f63ff4399c75905ab13d4",
+      "source": "art/frontier_units/spearman-role-art.glb"
+    },
+    ".godot/imported/spearman-role-art_spearman_atlas.png-242271c0d78309af2fa720345fb56a49.ctex": {
+      "import_path": "art/frontier_units/spearman-role-art_spearman_atlas.png.import",
+      "packed_remap_sha256": "680600546d3c1dcade0f4db8421169c718f886e02e0e98eb5a7bb4db9a503455",
+      "source": "art/frontier_units/spearman-role-art_spearman_atlas.png"
+    },
+    ".godot/imported/spearman.glb-6d8fc654d0604964fd63a219c57e5ca5.scn": {
+      "import_path": "art/frontier_units/spearman.glb.import",
+      "packed_remap_sha256": "8b1590ea47875a8fb66319eaddfcee7afbca04cbdbdaebed58f74960c7862491",
+      "source": "art/frontier_units/spearman.glb"
+    },
+    ".godot/imported/spearman.png-e56d4dac8e3856449e7aaaeb0666ac50.ctex": {
+      "import_path": "ui/portraits/spearman.png.import",
+      "packed_remap_sha256": "b999f5e2ace0db3d6b51218acd4c95751138d7203cc963e5613a517b655bc501",
+      "source": "ui/portraits/spearman.png"
+    },
+    ".godot/imported/spearman.svg-acf83e594146aa927b71bb1c0a92ecd1.ctex": {
+      "import_path": "ui/spearman.svg.import",
+      "packed_remap_sha256": "a9b6bb3ed8f7a19362c7aa6b353c1adf6e16b0ccb20d5c8d863c1445531fa8c8",
+      "source": "ui/spearman.svg"
+    },
+    ".godot/imported/spearman_spearman_atlas.png-97d470087cc0bf69a3e73b40fcdbc74c.ctex": {
+      "import_path": "art/frontier_units/spearman_spearman_atlas.png.import",
+      "packed_remap_sha256": "0008c1e4aa88172cb9f7d89a25c13af436a769b9f55c3d730d2c4beffe3d5b57",
+      "source": "art/frontier_units/spearman_spearman_atlas.png"
+    },
+    ".godot/imported/stable.glb-12d127896af236fac7563b8d5b669809.scn": {
+      "import_path": "art/settlement/stable.glb.import",
+      "packed_remap_sha256": "11763a57ee8f5f2246331f834b55e25d8397cc07e2bcdaf5bec0c97fb73fa5fc",
+      "source": "art/settlement/stable.glb"
+    },
+    ".godot/imported/stable.png-f58811b7bb31828981ad30a4178c4999.ctex": {
+      "import_path": "ui/portraits/stable.png.import",
+      "packed_remap_sha256": "5276ebc8ba833d32bd788a70528671e6ea3564a51b99ae88a64e98d711f7cca3",
+      "source": "ui/portraits/stable.png"
+    },
+    ".godot/imported/stable.svg-28210c4eff8a67c2156a79e99cad298b.ctex": {
+      "import_path": "ui/stable.svg.import",
+      "packed_remap_sha256": "d12966851051a254c25d61682f232c430b0ef8fb5c1fda697aca238401cff256",
+      "source": "ui/stable.svg"
+    },
+    ".godot/imported/stable_boards.jpg-685c6a475c08ad118135b3349cd4d479.ctex": {
+      "import_path": "art/settlement/stable_boards.jpg.import",
+      "packed_remap_sha256": "514d89d51b135ba9ba722dcea0898c6341e0bced69d639d20f5bcdc1b9c046e9",
+      "source": "art/settlement/stable_boards.jpg"
+    },
+    ".godot/imported/stable_boards_normal.jpg-e1320f7b87ff0b8ad441d8ea892d3dc3.ctex": {
+      "import_path": "art/settlement/stable_boards_normal.jpg.import",
+      "packed_remap_sha256": "f6619e0009644a519f5911c4459c33feb75fb510fd40be7f51a572aa7774bcca",
+      "source": "art/settlement/stable_boards_normal.jpg"
+    },
+    ".godot/imported/stable_hay.jpg-5b388c6f9862d1bb337f2262681fbfaf.ctex": {
+      "import_path": "art/settlement/stable_hay.jpg.import",
+      "packed_remap_sha256": "c2e0300df2abfebed9c82aea9d333d27aabf735de5463bbdbbb90ba1fe8a33ff",
+      "source": "art/settlement/stable_hay.jpg"
+    },
+    ".godot/imported/stable_hay_normal.jpg-d87b2571670ed9f99e85e4d8b764f0d8.ctex": {
+      "import_path": "art/settlement/stable_hay_normal.jpg.import",
+      "packed_remap_sha256": "d1106669fd6367b58b31d7164c19854c4138c377204c008d5c56f7fe1a769227",
+      "source": "art/settlement/stable_hay_normal.jpg"
+    },
+    ".godot/imported/stable_oak.jpg-30e0ef8d75da37e0bdc5a4b41135513a.ctex": {
+      "import_path": "art/settlement/stable_oak.jpg.import",
+      "packed_remap_sha256": "497152faee020378e096abd8b63e0e0f125c68e31028f0f2ccb78f0cc43bdab4",
+      "source": "art/settlement/stable_oak.jpg"
+    },
+    ".godot/imported/stable_oak_normal.jpg-9a757d7c8ee8d17001f9b5d7be4cd48c.ctex": {
+      "import_path": "art/settlement/stable_oak_normal.jpg.import",
+      "packed_remap_sha256": "17d8229e45920bb9a8eecd25ec8d7b630a5b103926702184eb2726842b4f79e5",
+      "source": "art/settlement/stable_oak_normal.jpg"
+    },
+    ".godot/imported/stable_tiles.jpg-a078b2884d8e7903c0641520c1cba8be.ctex": {
+      "import_path": "art/settlement/stable_tiles.jpg.import",
+      "packed_remap_sha256": "691c9a519e3e500c1d3907be76dddfbb67355f7f562722d9af146aeab0177e1c",
+      "source": "art/settlement/stable_tiles.jpg"
+    },
+    ".godot/imported/stable_tiles_normal.jpg-f1670b74e228c56c17e605f3e261c390.ctex": {
+      "import_path": "art/settlement/stable_tiles_normal.jpg.import",
+      "packed_remap_sha256": "2eb57da7fcd985452106617b8dfd4200a69706da70730db2204b51bdc4ff4d1d",
+      "source": "art/settlement/stable_tiles_normal.jpg"
+    },
+    ".godot/imported/stone-keep-compound.glb-c3d1bfa1f6552fd9e95f957aae086c24.scn": {
+      "import_path": "art/strongholds/stone-keep-compound.glb.import",
+      "packed_remap_sha256": "5ebc370a9c66c475b8bd4d89e8774df6f38d30a2f31bba26d955e211d9f09d5d",
+      "source": "art/strongholds/stone-keep-compound.glb"
+    },
+    ".godot/imported/stone-keep-compound_ashlar.jpg-7cc0f8c5bd17abe0240d27d9f7721c4b.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_ashlar.jpg.import",
+      "packed_remap_sha256": "063397bad3c202358893ea3df62e07af646234967ba980896485af7dd0639e92",
+      "source": "art/strongholds/stone-keep-compound_ashlar.jpg"
+    },
+    ".godot/imported/stone-keep-compound_boards.jpg-6aeca7ba178888ecfdbb0659544645ae.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_boards.jpg.import",
+      "packed_remap_sha256": "2171640cc6e8cc473395dcbdcceafbe17dbb6405d2d5c10db06c8b420f6631f6",
+      "source": "art/strongholds/stone-keep-compound_boards.jpg"
+    },
+    ".godot/imported/stone-keep-compound_boards_normal.jpg-27ede5f94bfb36d896ba72ec94c966ce.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_boards_normal.jpg.import",
+      "packed_remap_sha256": "8ac4a2ceef3a41fe12e346e3a591ee0a7a268daec6c0aa5c0cc68667829c8340",
+      "source": "art/strongholds/stone-keep-compound_boards_normal.jpg"
+    },
+    ".godot/imported/stone-keep-compound_earth.jpg-1af5cdb02907f339d3afed3cbeef48f0.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_earth.jpg.import",
+      "packed_remap_sha256": "4e2e7ec038ff6c2537e12545d4ca05e6ad3dcb1fd74e2da7709c6401524a8c32",
+      "source": "art/strongholds/stone-keep-compound_earth.jpg"
+    },
+    ".godot/imported/stone-keep-compound_earth_14.jpg-42ee7ad7dfd59b090a9d1fbe1fe7d297.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_earth_14.jpg.import",
+      "packed_remap_sha256": "5908e0a4f5594924f817e79390979193c6dc3eb8faee5848b3c40ad9405b13ea",
+      "source": "art/strongholds/stone-keep-compound_earth_14.jpg"
+    },
+    ".godot/imported/stone-keep-compound_earth_normal.jpg-3f0b94b167b168fb028aeaaafa2e7430.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_earth_normal.jpg.import",
+      "packed_remap_sha256": "0f7a70f5ab1c84a7c17d1a045f4d9b658d5cb50343cc86230bcb6583a19cb420",
+      "source": "art/strongholds/stone-keep-compound_earth_normal.jpg"
+    },
+    ".godot/imported/stone-keep-compound_earth_normal_15.jpg-466709de536ea108d22ebc477a8a045c.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_earth_normal_15.jpg.import",
+      "packed_remap_sha256": "56b6fdfefa513903466422f60fb0f1c49ef57c8612e3940375dc614f4b749db2",
+      "source": "art/strongholds/stone-keep-compound_earth_normal_15.jpg"
+    },
+    ".godot/imported/stone-keep-compound_grass.jpg-461218c3a7e8d97c4c28f3c53e34f8c4.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_grass.jpg.import",
+      "packed_remap_sha256": "a94c5194d9751086923af20ba07a37f10e365897b0c58635ac5e72fbf324d45f",
+      "source": "art/strongholds/stone-keep-compound_grass.jpg"
+    },
+    ".godot/imported/stone-keep-compound_grass_18.jpg-760745fd7f995437a1ba0e8c2cfc3431.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_grass_18.jpg.import",
+      "packed_remap_sha256": "89f63eda1460035753da5e990510c7ec49e9d073ee24e1bc51b5242b5289c016",
+      "source": "art/strongholds/stone-keep-compound_grass_18.jpg"
+    },
+    ".godot/imported/stone-keep-compound_grass_normal.jpg-5f8c46dac46952cb6cd0ca95e8950a40.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_grass_normal.jpg.import",
+      "packed_remap_sha256": "85a6247d139674dff7270d99369711e420f49068bd38a90d19bda2cd9e7612a0",
+      "source": "art/strongholds/stone-keep-compound_grass_normal.jpg"
+    },
+    ".godot/imported/stone-keep-compound_grass_normal_19.jpg-4e7fdb914c6570caa372108ed6122022.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_grass_normal_19.jpg.import",
+      "packed_remap_sha256": "813e885aafefaeffc22141ef692652a05fe56bd17aeca3ae507b70f268632307",
+      "source": "art/strongholds/stone-keep-compound_grass_normal_19.jpg"
+    },
+    ".godot/imported/stone-keep-compound_masonry.jpg-a8b2c59740101e59d0da9fd800ac7bff.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_masonry.jpg.import",
+      "packed_remap_sha256": "c6be36b4d016543a568a3e3e1f962edaa5bf618fdf7ee1d839b4dc819bb3a02b",
+      "source": "art/strongholds/stone-keep-compound_masonry.jpg"
+    },
+    ".godot/imported/stone-keep-compound_planks.jpg-4619a34bdb79909dffbc75f4af49c18e.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_planks.jpg.import",
+      "packed_remap_sha256": "0aa2e2f78134e39dc23d973583595a83bc151434b18367a02601094cc128f3b1",
+      "source": "art/strongholds/stone-keep-compound_planks.jpg"
+    },
+    ".godot/imported/stone-keep-compound_planks_normal.jpg-06639e03196638499e76f305ccb43ded.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_planks_normal.jpg.import",
+      "packed_remap_sha256": "7d8658e2c9a1dd355d7805ef2be38f7df56dad314c389e867bc2cebd36ce69df",
+      "source": "art/strongholds/stone-keep-compound_planks_normal.jpg"
+    },
+    ".godot/imported/stone-keep-compound_slate.jpg-73114d5af5411c45eb9417b8200b53a8.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_slate.jpg.import",
+      "packed_remap_sha256": "48d5ea08424d95520b5493ec144e08ec3391f7d189b1ad638a1322568ef20a1d",
+      "source": "art/strongholds/stone-keep-compound_slate.jpg"
+    },
+    ".godot/imported/stone-keep-compound_slate_20.jpg-7a4e415a7299e15597d6efb7a77ff449.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_slate_20.jpg.import",
+      "packed_remap_sha256": "e50404def070cebb43897a0e502001e5d116aaeaa681e75b8b67ff120fbe1877",
+      "source": "art/strongholds/stone-keep-compound_slate_20.jpg"
+    },
+    ".godot/imported/stone-keep-compound_slate_normal.jpg-e960bd93f81bdf26ac4caf6806db51dd.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_slate_normal.jpg.import",
+      "packed_remap_sha256": "364180fdcc46dd353f32e18c4dae1223287d7180c72727fb500d17147e6e0ff1",
+      "source": "art/strongholds/stone-keep-compound_slate_normal.jpg"
+    },
+    ".godot/imported/stone-keep-compound_slate_normal_21.jpg-5d8903fbb4a669f5079354ff00a68a00.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_slate_normal_21.jpg.import",
+      "packed_remap_sha256": "c0e567f2dc1c3d1e00fca1511aaadb4497a34fa60ef11dd31ac25a0dae2a9f67",
+      "source": "art/strongholds/stone-keep-compound_slate_normal_21.jpg"
+    },
+    ".godot/imported/stone-keep-compound_tstone.jpg-58bd641bac069be698b9a8b222140da9.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_tstone.jpg.import",
+      "packed_remap_sha256": "b03fb4ed9c0312dd253475b88322800517c39d1d36ac2a95f124af81e10888af",
+      "source": "art/strongholds/stone-keep-compound_tstone.jpg"
+    },
+    ".godot/imported/stone-keep-compound_tstone_16.jpg-fe655a5aee4ebf72aa0651e09f15cc2e.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_tstone_16.jpg.import",
+      "packed_remap_sha256": "e9c78410b240d54f082c7f8bb46fff8670af0ed30855e056a3b20e71d50a36f7",
+      "source": "art/strongholds/stone-keep-compound_tstone_16.jpg"
+    },
+    ".godot/imported/stone-keep-compound_tstone_normal.jpg-e1bf058404982c1a1d8d198216421f29.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_tstone_normal.jpg.import",
+      "packed_remap_sha256": "430493b862d2008d665da81ed1514b82f04b9bdd76a913c22e99d18f43081a90",
+      "source": "art/strongholds/stone-keep-compound_tstone_normal.jpg"
+    },
+    ".godot/imported/stone-keep-compound_tstone_normal_17.jpg-a8bf15e142c0d99e944701b9f764a10d.ctex": {
+      "import_path": "art/strongholds/stone-keep-compound_tstone_normal_17.jpg.import",
+      "packed_remap_sha256": "7cb79abbd32c5f8ac87bf96c78b24592fba26e58939baee0eb645030778d9ef6",
+      "source": "art/strongholds/stone-keep-compound_tstone_normal_17.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble.glb-792bccd7039ed87b4988b253008d0551.scn": {
+      "import_path": "art/strongholds/stone-keep-ensemble.glb.import",
+      "packed_remap_sha256": "a66d8df103813667c7d74e1eda9c49a0dbf0bcfef5cb57fb2c6a5fbb9246c099",
+      "source": "art/strongholds/stone-keep-ensemble.glb"
+    },
+    ".godot/imported/stone-keep-ensemble_ashlar.jpg-53a97b08ea70ffe7bd26a96fcee2bbc7.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_ashlar.jpg.import",
+      "packed_remap_sha256": "25b162457eb1025204e1d3e4af93336a3a611ae63395b61428df4f7e30a8b57e",
+      "source": "art/strongholds/stone-keep-ensemble_ashlar.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_boards.jpg-c22147058f1e71a814fe4097d3b068e5.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_boards.jpg.import",
+      "packed_remap_sha256": "35a9e5a689fd5a3f976503aa26d2a15c473b0963cd3f06ad3264b270da56c271",
+      "source": "art/strongholds/stone-keep-ensemble_boards.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_boards_normal.jpg-cacaee1604c7adc7ca62ac29a8a0975d.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_boards_normal.jpg.import",
+      "packed_remap_sha256": "9ee110ebece3374dd3f955679559a3bf910e0b38edf37e502690e58d6373de7d",
+      "source": "art/strongholds/stone-keep-ensemble_boards_normal.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_earth.jpg-1b88f5234cbdde10620b1ab2c5c8211b.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_earth.jpg.import",
+      "packed_remap_sha256": "e5be26f5c45340b26931026a78df1f0c5a1eb419058a7adc4c9502d892ec4f0f",
+      "source": "art/strongholds/stone-keep-ensemble_earth.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_earth_14.jpg-055a8155e65e855c35f7496426d8f053.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_earth_14.jpg.import",
+      "packed_remap_sha256": "1711f2cb3c8bbadc0adb3ff4b4ed47c568cd44cc9ad9c229f9d01da1a94ba5d8",
+      "source": "art/strongholds/stone-keep-ensemble_earth_14.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_earth_normal.jpg-d78fce18a0b166de550286724482343c.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_earth_normal.jpg.import",
+      "packed_remap_sha256": "0abac14f43420f7e5abc91f9b01c1e0ee9447468eafa20afaf244aee37c5c122",
+      "source": "art/strongholds/stone-keep-ensemble_earth_normal.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_earth_normal_15.jpg-035e182f0fa8d22a2fb25827f6cb23b0.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_earth_normal_15.jpg.import",
+      "packed_remap_sha256": "2d9106f8076bfcd9198e5a8b6f978137241a5dcaf293abdf584c50116bd59fd0",
+      "source": "art/strongholds/stone-keep-ensemble_earth_normal_15.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_grass.jpg-55c891d664541b10410b27dd7d993443.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_grass.jpg.import",
+      "packed_remap_sha256": "f3af57753d76b8f413dca6d9668c91f7746fc843671cd7da44427bf0400d5633",
+      "source": "art/strongholds/stone-keep-ensemble_grass.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_grass_18.jpg-8317fea6681201af568c09acc7514e08.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_grass_18.jpg.import",
+      "packed_remap_sha256": "db60cddbca4d224eecbce7e06968986d18fcb47984c6cf5d4a9dcccec6c0afd4",
+      "source": "art/strongholds/stone-keep-ensemble_grass_18.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_grass_normal.jpg-9366eb917c86b37dfd7cb3d35b38c157.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_grass_normal.jpg.import",
+      "packed_remap_sha256": "d993d595c4e5477ac367ffaafe8603aaf42494bfd019542346ac2816ad3b12f4",
+      "source": "art/strongholds/stone-keep-ensemble_grass_normal.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_grass_normal_19.jpg-b8cfdacaafeb82cce0a31ae6c251807f.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_grass_normal_19.jpg.import",
+      "packed_remap_sha256": "f676066302755e95babad7fb49a4da3b962b9a5ea4c2033ca977367f3e671c3d",
+      "source": "art/strongholds/stone-keep-ensemble_grass_normal_19.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_masonry.jpg-5835529cd8580df8c65f5745381fa55b.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_masonry.jpg.import",
+      "packed_remap_sha256": "9957480f8653ffa354bc9367395bd5fe86bc7b803ed1157e7f0e018b0e780340",
+      "source": "art/strongholds/stone-keep-ensemble_masonry.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_planks.jpg-b39e175ed5fae0b991bc3dcec5798d85.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_planks.jpg.import",
+      "packed_remap_sha256": "3a3a25025e4dcea4d3bfffa3ae70de95d573b60b1611cb51a72ee5b390b4ae52",
+      "source": "art/strongholds/stone-keep-ensemble_planks.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_planks_normal.jpg-41fe9e1fb2ab11323b3ba7e52a2d3787.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_planks_normal.jpg.import",
+      "packed_remap_sha256": "a5b899abf2dafb3bf540a598170bcfec40a7c94e851d38ee615f78377d9060d8",
+      "source": "art/strongholds/stone-keep-ensemble_planks_normal.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_slate.jpg-f296e2aaf07647b32f5594182c7d83cf.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_slate.jpg.import",
+      "packed_remap_sha256": "28389ed7b3807059b14faf2b70afd628808734a875a48293a128bd41a5688a4d",
+      "source": "art/strongholds/stone-keep-ensemble_slate.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_slate_20.jpg-68ed2903638e6afbc3516d48e06a5c97.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_slate_20.jpg.import",
+      "packed_remap_sha256": "01e43e754264b265b2f1065b2ae62a37541d64c2d81f126cd076fddff6bae1fc",
+      "source": "art/strongholds/stone-keep-ensemble_slate_20.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_slate_normal.jpg-d97de46dcd50f1624ff86620020d35ab.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_slate_normal.jpg.import",
+      "packed_remap_sha256": "56347451c7453ca622e14af7e57c6ea51e82b165837aaecd187ece0167858355",
+      "source": "art/strongholds/stone-keep-ensemble_slate_normal.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_slate_normal_21.jpg-03b0d6290e0e74fdd41e6ac74454fc3c.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_slate_normal_21.jpg.import",
+      "packed_remap_sha256": "5fbff39c5045b7efde909455736015d1f2ea064f5acc2595078573f338f2da04",
+      "source": "art/strongholds/stone-keep-ensemble_slate_normal_21.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_tstone.jpg-92cd49ef093604e6e69e5aa00bc09eec.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_tstone.jpg.import",
+      "packed_remap_sha256": "480b49a21df2ad90467d0b1ace406eec71b80fb6fa73185199edb357ef225c02",
+      "source": "art/strongholds/stone-keep-ensemble_tstone.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_tstone_16.jpg-52c8c71c849d8be3b5e1f11eebccad04.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_tstone_16.jpg.import",
+      "packed_remap_sha256": "2456c4cb53da05885b99304e49c5bebde2280e819b8ece2f027f91b913f2e6a5",
+      "source": "art/strongholds/stone-keep-ensemble_tstone_16.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_tstone_normal.jpg-3be9fd2b315e0124b910637920c83c6b.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_tstone_normal.jpg.import",
+      "packed_remap_sha256": "395e30fb48995e198ac764c1a75c118e2d01fd97c3b24dcb8a6bbf8f57807d4d",
+      "source": "art/strongholds/stone-keep-ensemble_tstone_normal.jpg"
+    },
+    ".godot/imported/stone-keep-ensemble_tstone_normal_17.jpg-ad089e3beaefabc7b8926e1ed4845466.ctex": {
+      "import_path": "art/strongholds/stone-keep-ensemble_tstone_normal_17.jpg.import",
+      "packed_remap_sha256": "d6d9c02d5b48a5dd1d9aaf3e3fac1b0eefe2695990324c75e6c890b27baee632",
+      "source": "art/strongholds/stone-keep-ensemble_tstone_normal_17.jpg"
+    },
+    ".godot/imported/storehouse.glb-73e4583f8a5866193a2664366a98b2c1.scn": {
+      "import_path": "art/settlement/storehouse.glb.import",
+      "packed_remap_sha256": "433d46b223e1a8aa66617ad7ed238915ed0954e805c81a65095689fe43097ce1",
+      "source": "art/settlement/storehouse.glb"
+    },
+    ".godot/imported/storehouse.svg-e88841faf8143a0fdab7c8117867e0d3.ctex": {
+      "import_path": "ui/storehouse.svg.import",
+      "packed_remap_sha256": "8c8e8a8c1f38e1d02a493dd5c0f86912b8852970a09e58fe453d7738ef9ad2ef",
+      "source": "ui/storehouse.svg"
+    },
+    ".godot/imported/storehouse_ashlar.jpg-1f23205f88d2d018e10282052b9a5203.ctex": {
+      "import_path": "art/settlement/storehouse_ashlar.jpg.import",
+      "packed_remap_sha256": "0e6b14116d453b4254238134d15530c89f7f7f3a474a77112d533885862338a8",
+      "source": "art/settlement/storehouse_ashlar.jpg"
+    },
+    ".godot/imported/storehouse_boards.jpg-4721a7396c2eb263288c506f756d1194.ctex": {
+      "import_path": "art/settlement/storehouse_boards.jpg.import",
+      "packed_remap_sha256": "fd86fd06e87c70c030342b25ff0aadaa7e0ab3f2e27975b9128953bbc5f997c4",
+      "source": "art/settlement/storehouse_boards.jpg"
+    },
+    ".godot/imported/storehouse_boards_normal.jpg-b094879eac0eab9e7280b57ba2f67236.ctex": {
+      "import_path": "art/settlement/storehouse_boards_normal.jpg.import",
+      "packed_remap_sha256": "a3bc810bfa4b8cf8826e587329ae636cd18a1f2f0af6ab24be08ec0c5cbfa6c6",
+      "source": "art/settlement/storehouse_boards_normal.jpg"
+    },
+    ".godot/imported/storehouse_oak.jpg-e8d597c4aeed935e771ca7d4289e7c30.ctex": {
+      "import_path": "art/settlement/storehouse_oak.jpg.import",
+      "packed_remap_sha256": "64ca12f429998073017875972ab88a0981fac373d7fc23a9be568054a5733dcd",
+      "source": "art/settlement/storehouse_oak.jpg"
+    },
+    ".godot/imported/storehouse_oak_normal.jpg-959b5e3c7d9990b23ea0c3607078fc99.ctex": {
+      "import_path": "art/settlement/storehouse_oak_normal.jpg.import",
+      "packed_remap_sha256": "368a8fbbb7f067983b0ee4b0cef39514cc18af63238b3c58351e8cd53590c66b",
+      "source": "art/settlement/storehouse_oak_normal.jpg"
+    },
+    ".godot/imported/storehouse_tiles.jpg-fb63fd6c4f4f23a6a031551790b2e649.ctex": {
+      "import_path": "art/settlement/storehouse_tiles.jpg.import",
+      "packed_remap_sha256": "efedc6d9052a06f6b8d1ba4daa54e902f89f5c49ee8cf1cbb2b01d5f8d2ad2c0",
+      "source": "art/settlement/storehouse_tiles.jpg"
+    },
+    ".godot/imported/storehouse_tiles_normal.jpg-bf67136f1fcc92402b07c6e7cc2d7f3b.ctex": {
+      "import_path": "art/settlement/storehouse_tiles_normal.jpg.import",
+      "packed_remap_sha256": "c849e4e24979a837d3a4e294601ed19d1a8124c3c9e364671365011deddadbbb",
+      "source": "art/settlement/storehouse_tiles_normal.jpg"
+    },
+    ".godot/imported/track_photo.jpg-d4445af2a0fe5c9c48ebce71c48b9fe1.ctex": {
+      "import_path": "art/civic/track_photo.jpg.import",
+      "packed_remap_sha256": "c6d9113c761261d8e6d38bb322f510ddad91a12441d96482303ec555e22cf7f7",
+      "source": "art/civic/track_photo.jpg"
+    },
+    ".godot/imported/villager.glb-ab52785762fe3ecdd7b0b80c0a08fcdd.scn": {
+      "import_path": "art/frontier_units/villager.glb.import",
+      "packed_remap_sha256": "2becb2800824afa48f237ca8bd51651ba7bc748534caa03c5ad9a9bbcc67ac00",
+      "source": "art/frontier_units/villager.glb"
+    },
+    ".godot/imported/villager.png-1f9be043cd877d169a16019a0086f58d.ctex": {
+      "import_path": "ui/portraits/villager.png.import",
+      "packed_remap_sha256": "38b5b17dda98563c5a41b8656d013ff1ea2b87b0ce51eb508b02a854920cdb8d",
+      "source": "ui/portraits/villager.png"
+    },
+    ".godot/imported/villager_villager_atlas.png-98a6d76486f267f02e8509fc4ba6386a.ctex": {
+      "import_path": "art/frontier_units/villager_villager_atlas.png.import",
+      "packed_remap_sha256": "ef0504c7585d0173a98cda440cce90625e8b7e1193d14dde0ddb58a485d64d68",
+      "source": "art/frontier_units/villager_villager_atlas.png"
+    },
+    ".godot/imported/warden-atlas.png-aae4449dfd05bd9bd3f07cd257879fed.ctex": {
+      "import_path": "art/frontier_donor/warden-atlas.png.import",
+      "packed_remap_sha256": "a2a238fdff77228bb62a2425a388bf4f8b3cc948ee5719653fa04181f90c3fa2",
+      "source": "art/frontier_donor/warden-atlas.png"
+    },
+    ".godot/imported/wardens-cloth-albedo.png-20ba5823514bbd09fcfe40079f5ae687.ctex": {
+      "import_path": "art/frontier_donor/wardens-cloth-albedo.png.import",
+      "packed_remap_sha256": "e76fcd6f20b39a18da223d3ed643c7babd877c9150304d43403bc06d3ca52638",
+      "source": "art/frontier_donor/wardens-cloth-albedo.png"
+    },
+    ".godot/imported/watchtower.png-4ad2840c1e24faf8f0da8e5f86b0ed15.ctex": {
+      "import_path": "ui/portraits/watchtower.png.import",
+      "packed_remap_sha256": "49d4346dc13f1ef13cf12201f1602da01fa802d6fece0b0199623838d434912a",
+      "source": "ui/portraits/watchtower.png"
+    },
+    ".godot/imported/watchtower.svg-9eff8c55622cd01e3cef4caac58ff079.ctex": {
+      "import_path": "ui/watchtower.svg.import",
+      "packed_remap_sha256": "652bc7485a64d30efdd8bd5042dd35d379ad705b340e57dae5db92a3efc3120f",
+      "source": "ui/watchtower.svg"
+    },
+    ".godot/imported/woodlot.png-b498b3e86752478e57f36527870ebfc5.ctex": {
+      "import_path": "ui/portraits/woodlot.png.import",
+      "packed_remap_sha256": "bd8bb8ec67b5f4bbd7e1dcda83fff5b829d7101746f87ff1fbf168c13f309fea",
+      "source": "ui/portraits/woodlot.png"
+    },
+    ".godot/imported/woodlot.svg-304856acb6a1d6ec79d5b3a0ac5d9e4e.ctex": {
+      "import_path": "ui/woodlot.svg.import",
+      "packed_remap_sha256": "18f95b34c82686b2c1f572961b8807929ae7ef7afcd08cc226385c70e458434d",
+      "source": "ui/woodlot.svg"
+    }
+  },
+  "schema": "vc-r69-post-export-startup-byte-audit/1",
+  "source": [
+    1896,
+    "4ea2f66894a32c67b967e4aadecf1191918d1eb7601d3a283e7bf954756401e0"
+  ]
+}

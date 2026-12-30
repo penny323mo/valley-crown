@@ -1,0 +1,82 @@
+{
+  "actual_export": false,
+  "browser": false,
+  "deploy": false,
+  "engine_sha": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+  "imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "main_scene": "res://frontier_r46_parallel_fronts_view.tscn",
+  "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+  "no_fixture_in_product_source": true,
+  "original_r46_and_r71_proof_unchanged": true,
+  "pck_inspect_sha": "e1fa3b477a5a02feb3c51fe19c25daf863b1ccec2c4037ac4f7f7149e1290d3e",
+  "prior_actual_native_proof_sha256": "a84db562105bf4392c88a97a72754c187ca51d4dd966246847de326b3e8f4a52",
+  "prior_r46_actual_native_sha256": "c34df2b4d426beef6891296dcde611f25e5336ab09fefd0768b8d29797328f5a",
+  "private": true,
+  "production_script_pins": {
+    "frontier_r46_parallel_fronts_view.gd": "e8af262462514749bb546c2737093e9facd53ea32d2bb1b660dccd228ba84b7e",
+    "frontier_r71_six_semantic_render_bridge.gd": "702fc2f53d8834bb75275c4e3c2e35e9170cff648d8e6af8acd70f6d57f32f59"
+  },
+  "profile": "vc-r46-parallel-fronts-six/1",
+  "public": false,
+  "push": false,
+  "removed_only_from_independent_product_copy": [
+    "proof-r35.gd",
+    "proof-r35.gd.uid",
+    "proof_parallel_native.gd",
+    "proof_parallel_route_native.gd",
+    "proof_r71_six_semantic_input.gd",
+    "r39_six_bridge_proof.gd",
+    "r39_six_bridge_proof.gd.uid"
+  ],
+  "save_mode": "fresh_only_codec_unqualified",
+  "schema": "vc-r71-six-native-export-source-audit/1",
+  "semanticInputProfile": "vc-r71-six-semantic-input/1",
+  "source": [
+    1851,
+    "75ec060d1a885c6d7e65de242cce47f89a647ff6c938b46f1f4f797249d02875"
+  ],
+  "source_delta_from_actual_r71_proof": {
+    "export_presets.cfg": {
+      "after": "963681aa75ab8f5ef7207b48d96ab88a84d07492cf1435a50dcc623aa640adb1",
+      "before": "89d211e102cbc2d5173cc96cc3b7656f7b450240ac7411d2247fd0d67633cb26"
+    },
+    "project.godot": {
+      "after": "c67934cf7ead0df2f7169606b2f32498817d62150d49ce244801e615bbeac18c",
+      "before": "6886bb9d3549bb35b5dfd72630a34c993daff4bbb1cd857989b6b95d5e8db0bb"
+    },
+    "proof-r35.gd": {
+      "after": null,
+      "before": "a947c1835d9477e1fdfc6c4214785a2b09b2db67d434208f16f7a9f80a7ae191"
+    },
+    "proof-r35.gd.uid": {
+      "after": null,
+      "before": "ff7fc9978e2a3fd5ec95c06da576cd7c05ef7a06b495132f9cebf505876e892c"
+    },
+    "proof_parallel_native.gd": {
+      "after": null,
+      "before": "508349504b29d525a290c30b59ee8f7fe38cc1350bae48fe0827c307257cfc47"
+    },
+    "proof_parallel_route_native.gd": {
+      "after": null,
+      "before": "6d540fab37029436388238c2731b7d4aa083b348cd62a308010fb1f16b546917"
+    },
+    "proof_r71_six_semantic_input.gd": {
+      "after": null,
+      "before": "b1c4e41f7c1ea7327784f2128f18c7e15f1a9aca7f2819bd00ace022e82446ff"
+    },
+    "r39_six_bridge_proof.gd": {
+      "after": null,
+      "before": "4d6b45790aec9c6ce29e71bef86599093c45f511388d19e2cd082b1e6aa50d02"
+    },
+    "r39_six_bridge_proof.gd.uid": {
+      "after": null,
+      "before": "0c29b225dad18c4a24287befe9ada4f1402eea7da11a448e7e36786316884f37"
+    }
+  },
+  "stem": "frontier-parallel-r71-semantic",
+  "template_sha": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9"
+}

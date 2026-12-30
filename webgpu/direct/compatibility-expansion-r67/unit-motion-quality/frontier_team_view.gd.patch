@@ -1,0 +1,27 @@
+--- a/frontier_team_view.gd
++++ b/frontier_team_view.gd
+@@ -1,6 +1,7 @@
+ extends Node3D
+ ## Dedicated local research scene. No save, networking, or Realm/menu integration.
+ const MatchModel=preload("res://frontier_team_match.gd")
++const R67InfantryMotion=preload("res://frontier_r67_committed_infantry_motion.gd")
+ const MirrorLayout=preload("res://frontier_map_layout.gd")
+ const Valley=preload("res://frontier_realm_valley_layout.gd")
+ const MIRROR_UI_READY:=true # private gate; dedicated save slot and full raw verification pending
+@@ -4351,6 +4352,7 @@
+ 	if title_active:return
+ 	refresh_sight()
+ 	refresh_order_feedback(delta)
++	var r67_motion=R67InfantryMotion.prepare(self)
+ 	var lazy_actors:=realm_actor_lifecycle_enabled()
+ 	# Before materialization or animation, use the exact existing visibility
+ 	# rule. Evaluate sight/ownership first, so no hidden HP/pose drives a new
+@@ -4394,7 +4396,7 @@
+ 		if a.kind=="worker":
+ 			Units.update_labor(view,{"building_at_site":a.mode in ["build","repair"] and a.cargo==0 and a.pos==a.goal,"repair_at_site":a.mode=="repair" and a.cargo==0 and a.pos==a.goal,"carry":a.cargo,"phase":a.phase,"load":a.work,"kind":sim.stock[a.job].kind if a.mode=="gather" and a.job>=0 else 0},view.position)
+ 		else:
+-			present_troop(view,a,delta)
++			if r67_motion==null or not r67_motion.present(self,view,a,delta):present_troop(view,a,delta)
+ 	for k in sim.players.size():
+ 		var hold:Dictionary=sim.players[k]
+ 		if sim.allied(seat,k) or visible_now(hold.keep):seen_keeps[k]=hold.hp>0.0

@@ -1,0 +1,59 @@
+--- a/frontier_r82_native_environment.gd
++++ b/frontier_r82_native_environment.gd
+@@ -4,6 +4,12 @@
+ const Scope=preload("res://frontier_r51_spacing_scope.gd")
+ const Field=preload("res://frontier_satellite_field_art.gd")
+ const ROOT="res://art/native-r82-environment/"
++# R85 quality gate: the first actual R83 native browser raster showed
++# visibly sparse/speckled Tevy canopy. Retain the prior authentic native
++# photo-grove geometry until a distinct matched real pixel pass qualifies
++# authored replacement. Keep genuine normal maps and fog unchanged.
++const NATIVE_AUTHORED_FOREST_ADMITTED=false
++const FOREST_QUALITY_HOLD="r83_actual_native_raster_sparse_alpha_canopy"
+ const GROUND_SHAS=["bdefff19e0cd13a37c08684ec86989f4775ba687546687d00112ba44fe9086fd","052d9342ea6b5de3bf041a731263f9c9db0d3fcad02a21078dfa495d095ac563","f46867a2b765e0797defb9d6b32b86b5c29fa54d23f112a39b4b71c742f3de8b"]
+ const NORMALS={"r82_leaf_normal":{"file":"leafy_grass_nor_gl_derived_1k.png.bin","bytes":2628644,"sha":"c8591f9b01112d33c9227d62ec2a9d0cfccdb08bc7e24c204031d9456c14e957"},"r82_track_normal":{"file":"grass_path_2_nor_gl_derived_1k.png.bin","bytes":1996574,"sha":"a1225243fbb67d244bf36ab8493c7a961dfbe9f7461f5c3bdd8abf0685d86b12"}}
+ const TREES={"pine":{"file":"tevy-scots-pine-lod2-standard.glb","triangles":1942,"meshes":3,"sha":"6b77a6175c5d469226a679773d3ec016631f3dc646dc05a225c809a81c04a9ac"},"spruce":{"file":"tevy-norway-spruce-lod2-standard.glb","triangles":2520,"meshes":2,"sha":"a1ebc556823c7d52eecd11db06a80ea74e4b06a1a358706d86f7f1308ad7d2d2"}}
+@@ -162,6 +168,16 @@
+ func refresh(v):
+ 	if not Scope.active_view(v) or v.sim.get_instance_id()!=model_id or checked_tick==v.sim.ticks:return
+ 	checked_tick=v.sim.ticks
++	if not NATIVE_AUTHORED_FOREST_ADMITTED:
++		# Defensive same-session restore; new scene naturally retains the
++		# original native parent-managed full-current photo fallback.
++		for id:int in installed.keys():
++			var row:Dictionary=installed[id]
++			if is_instance_valid(row.piece):
++				row.piece.set_meta("belt_photo_mesh",row.prior_photo)
++				if row.piece.mesh==row.mesh:row.piece.mesh=row.prior_photo
++		installed.clear()
++		return
+ 	# Retire off-camera or no-longer-current presentations to their exact
+ 	# old native photo metadata; native fog fallback already restored by
+ 	# parent refresh. Cache healthy authored meshes, not hidden world state.
+@@ -199,6 +215,20 @@
+ 		# At most one new installed mesh per actual native tick; bounded work.
+ 		break
+ 
++func _actual_prior_photo_groves(v)->Array:
++	var result:Array=[]
++	if not Scope.active_view(v):return result
++	for id:int in v.resource_views:
++		if installed.has(id):continue
++		var pile:Dictionary=v.sim.stock[id]
++		if pile.kind!=1 or pile.source>=0 or pile.left<=0 or pile.owner<0 or id not in v.sim.players[pile.owner].stocks or Field.is_field(v,id):continue
++		if not _in_camera(v,pile) or not v.sim.map.stock_mask.has(pile.pos) or not v.sim.map.stock_mask[pile.pos].all(func(c):return _current(v,c)):continue
++		for piece:Node in v.resource_views[id]:
++			if not piece is MeshInstance3D or not piece.is_visible_in_tree() or not piece.has_meta("belt_photo_mesh") or not piece.has_meta("belt_original_mesh"):continue
++			if piece.mesh!=piece.get_meta("belt_photo_mesh") or piece.material_override!=null:continue
++			result.append({"id":id,"actual_existing_native_photo_mesh":true})
++	return result
++
+ func receipt(v)->Dictionary:
+ 	var active:bool=Scope.active_view(v) and v.sim.get_instance_id()==model_id
+ 	var current_ground:bool=active and material!=null and material.shader!=null and material.shader.code.sha256_text() in GROUND_SHAS and material.get_shader_parameter("r82_native_detail")==true and material.get_shader_parameter("sight_cells")==v.sight_texture
+@@ -211,4 +241,4 @@
+ 			var r:Dictionary=installed[id];var pile:Dictionary=v.sim.stock[id]
+ 			if is_instance_valid(r.piece) and r.piece.is_visible_in_tree() and r.piece.mesh==r.mesh and pile.left>0 and _within_stock(v,pile,r.mesh):
+ 				rows.append({"id":id,"triangles":6404,"surface_count":5,"trees":3})
+-	return {"schema":"vc-r82-native-environment/1","actual_normal_maps_bound":current_ground,"normal_source_pixels":[1024,1024] if current_ground else [],"normal_source_sha256":[NORMALS.r82_leaf_normal.sha,NORMALS.r82_track_normal.sha] if current_ground else [],"actual_current_groves":rows,"actual_active_grove_count":rows.size(),"max_current_installed_groves":6,"ground_error":ground_error,"forest_error":forest_error,"actual_raster_verified":false,"phone_verified":false}
++	return {"schema":"vc-r82-native-environment/1","actual_normal_maps_bound":current_ground,"normal_source_pixels":[1024,1024] if current_ground else [],"normal_source_sha256":[NORMALS.r82_leaf_normal.sha,NORMALS.r82_track_normal.sha] if current_ground else [],"actual_current_groves":rows,"actual_active_grove_count":rows.size(),"native_authored_forest_admitted":NATIVE_AUTHORED_FOREST_ADMITTED,"forest_quality_hold":FOREST_QUALITY_HOLD if not NATIVE_AUTHORED_FOREST_ADMITTED else "", "actual_prior_native_photo_groves":_actual_prior_photo_groves(v) if active else [],"max_current_installed_groves":6,"ground_error":ground_error,"forest_error":forest_error,"actual_raster_verified":false,"phone_verified":false}

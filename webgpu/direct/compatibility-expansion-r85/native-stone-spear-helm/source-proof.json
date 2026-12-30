@@ -1,0 +1,69 @@
+{
+  "schema": "vc-r85-original-native-stone-helm-source/1",
+  "donor_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+  "native_spear_sha256": "10dcae42c6db954836e04a70c06eaee579ff099d918fb42ed0cfa629f2eeb293",
+  "source_original_head_triangles": 1840,
+  "old_helmet_triangles": 316,
+  "new_actor_delta": 1524,
+  "vertex_count": 5520,
+  "head_origin": [
+    -3.071280850948805e-16,
+    1.5998001098632812,
+    -0.01740005798637867
+  ],
+  "head_basis": [
+    [
+      1.0,
+      1.7386700142363017e-15,
+      1.8626458597736928e-08
+    ],
+    [
+      5.395231483795726e-10,
+      0.9995803236961365,
+      -0.028966397047042847
+    ],
+    [
+      -1.8618617758647815e-08,
+      0.028966307640075684,
+      0.9995803833007812
+    ]
+  ],
+  "source_bounds": [
+    [
+      -0.2085142880678177,
+      1.657607078552246,
+      -0.21288812160491943
+    ],
+    [
+      0.2085142880678177,
+      1.825771450996399,
+      0.2291622757911682
+    ]
+  ],
+  "fitted_head_local_bounds": [
+    [
+      -0.19183315336704224,
+      0.14015843578338627,
+      -0.1834570198506117
+    ],
+    [
+      0.19183315336704285,
+      0.2948696822738648,
+      0.22322936065495014
+    ]
+  ],
+  "upper_native_scalp_vertices": 130,
+  "min_upper_scalp_ray_clearance": 0.07254114668167899,
+  "geometry": {
+    "file": "stone-kettle-helm.bin",
+    "bytes": 198736,
+    "sha256": "53d98f63d3b8f711d8c90d34e973ff237f77ec3788a90b6c96c4aba2639ef521"
+  },
+  "original_material": "Mobile single PBR atlas",
+  "source_constant_uv": [
+    0.5078125,
+    0.2578125
+  ],
+  "rights": "Vinish.Dev Man-at-Arms CC BY4.0 existing source / old native Quaternius KayKit CC0 source",
+  "actual_runtime": false
+}

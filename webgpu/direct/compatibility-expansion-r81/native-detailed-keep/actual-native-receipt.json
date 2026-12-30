@@ -1,0 +1,81 @@
+{
+  "actual": {
+    "actual_raster_verified": false,
+    "binding": {
+      "actual_mesh_roles": {
+        "dark_l1": 1260,
+        "dressed_l1": 6702,
+        "iron_l1": 84,
+        "lead_l1": 94,
+        "stone_l1": 7232,
+        "wood_l1": 228
+      },
+      "actual_native_local_bounds": [
+        -1.83013010025024,
+        0.0,
+        -1.22880256175995,
+        3.66026020050049,
+        3.14644479751587,
+        2.75643658638
+      ],
+      "actual_raster_verified": false,
+      "actual_visible_detail": true,
+      "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+      "binding_error": "",
+      "native_2k_structural_slots": [
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+          "normal_pixels": 1024,
+          "role": "stone_l1"
+        }
+      ],
+      "old_query_triangles": 8570,
+      "original_visible_query_body_retained": true,
+      "own_seat": 0,
+      "phone_verified": false,
+      "schema": "vc-r78-native-detailed-keep-bindings/1",
+      "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "source_triangles": 15600,
+      "uniform_fit_scale": 0.112970984769351
+    },
+    "browser": false,
+    "failures": [],
+    "native_footprint_cells": 81,
+    "native_keep_nodes": 4,
+    "native_query_after": 0,
+    "native_query_before": 0,
+    "pass": true,
+    "physical_phone": false,
+    "public": false,
+    "schema": "vc-r81-native-detailed-keep-proof/1",
+    "source_fixture_only": true
+  },
+  "actual_native_run": true,
+  "actual_raster": false,
+  "base_unchanged": true,
+  "browser": false,
+  "deploy": false,
+  "errors": [],
+  "exit": 0,
+  "export": false,
+  "imports_unchanged": true,
+  "pass": true,
+  "phone": false,
+  "product_imports": [
+    494,
+    "d24dbf253eb7cd03b30e20b7c7116d425acf8fda3cf25370cd4c900b06f27505"
+  ],
+  "product_source": [
+    1949,
+    "54082f667331ae4b2c260f42b855953c6e8abf164e056abc0bcc856bbbc77d38"
+  ],
+  "push": false,
+  "raw_bytes": 1291,
+  "raw_sha256": "4c86dbfb1ba68aacad5cd9aafab415589501e0ffe71ad24400033ae4126f2830",
+  "schema": "vc-r81-actual-native-detailed-keep-proof/1",
+  "source_before_sha256": "0a0f5ccd674192a6ad4f64190041f43ec283f536bd496df3ac88daaa534a6b7d",
+  "source_unchanged": true,
+  "wall_seconds": 22.338
+}

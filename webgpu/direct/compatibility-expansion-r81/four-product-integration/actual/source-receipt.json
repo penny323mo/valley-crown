@@ -1,0 +1,35 @@
+{
+  "actual_inherited_query": "R51 -> base Precinct.ray_hit and stronghold_at",
+  "actual_native": false,
+  "actual_old_source_geometry": {
+    "source_sha256": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+    "surfaces": 23,
+    "triangles": 8570
+  },
+  "base_unchanged": true,
+  "browser": false,
+  "candidate_full": [
+    2517,
+    "c30aa1b1ef2c1d78ed6cecc6782a18cd509b8daee34a1d7785629fb823d6014a"
+  ],
+  "candidate_imports": [
+    494,
+    "d24dbf253eb7cd03b30e20b7c7116d425acf8fda3cf25370cd4c900b06f27505"
+  ],
+  "candidate_source": [
+    1949,
+    "54082f667331ae4b2c260f42b855953c6e8abf164e056abc0bcc856bbbc77d38"
+  ],
+  "delta": {
+    "frontier_r78_native_detailed_keep.gd": {
+      "after": "24118de9a8fc10e6f7cc6bfb28bfd9390f12a00e414fd95e744ee90dd384d248",
+      "before": "ea45ce0bbca9d1697f9486ba2c71a5ad743446bdddf221d591951fb0b05b4523"
+    }
+  },
+  "export": false,
+  "fixture_sha256": "de199dd2017ba83c6c71a9ec66e8e557776cb584aff42b1c58c856aa7165842b",
+  "prior_r80_actual_fixture_error_raw_sha256": "1d6cfceca08f88b956eab2466a4acfe808f89bb7bfa0037822762ca8a16d619f",
+  "prior_source_receipt_sha256": "74ad50c4d8fc3618140883bdf18a6c8dbe8d878912ae909e9a7b1c31638c81be",
+  "schema": "vc-r81-four-combined-product-source-route-aware/1",
+  "scope": "source-only corrected inherited route; tech still R80 source, needs root independent tech fix/qualification before product release"
+}

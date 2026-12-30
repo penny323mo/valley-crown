@@ -1,0 +1,27 @@
+{
+  "schema": "vc-r82-native-architecture-hooks/1",
+  "base_reference": {
+    "sha256": "f9eb2bdc3e10f68b3d9b336f2335cca207d11d09a739a0d2cedafdca59cf216e",
+    "bytes": 19265
+  },
+  "use_instead_of_r80_helper": true,
+  "instructions": "Add only to latest exact merged native 4P view, preserving terrain/forest and live intent. If R80 hooks already compose, replace them rather than running two helpers. Reset before detailed donor removal.",
+  "hooks": [
+    {
+      "anchor": "var r70_native_hd=R70NativeHD.new()",
+      "after": "\nconst R82NativeArchitecture=preload(\"res://frontier_r82_native_architecture.gd\")\nvar r82_native_architecture=R82NativeArchitecture.new()"
+    },
+    {
+      "anchor": "\tif active:\n\t\tresult[\"native_hd\"]=r70_native_hd_receipt()",
+      "after": "\n\t\tresult[\"native_architecture_hd\"]=r82_native_architecture.receipt(self)"
+    },
+    {
+      "anchor": "\tif not r78_detailed_keep.attempted and SpacingScope.active_view(self):r78_detailed_keep.bind(self)",
+      "after": "\n\tr82_native_architecture.tick(self)"
+    },
+    {
+      "anchor": "\tr78_detailed_keep.reset()",
+      "before": "\tr82_native_architecture.reset()\n"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "actual_export": false,
+  "browser": false,
+  "deploy": false,
+  "engine_sha": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "failed_r73_receipt_sha256": "6510bae6296bca72638b80672a6818a00017c1fea08e8c4501c0f8218257f079",
+  "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+  "imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "main_scene": "res://frontier_r46_parallel_fronts_view.tscn",
+  "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+  "no_fixture_in_product_source": true,
+  "no_retired_r71_bridge": true,
+  "original_r71_r75_unchanged": true,
+  "pck_inspect_sha": "e1fa3b477a5a02feb3c51fe19c25daf863b1ccec2c4037ac4f7f7149e1290d3e",
+  "prior_actual_native_proof_sha256": "706f85fb85af1a16df1f53c5a1594c10cf17511d7fcf7b71d01b8b3944a499c5",
+  "prior_r71_actual_native_sha256": "a84db562105bf4392c88a97a72754c187ca51d4dd966246847de326b3e8f4a52",
+  "prior_r71_pack_sha256": "19bd461f2c720e77b9e8fce182fbee30ad96b0ed1acaf8a0d26a318e77c9c4ad",
+  "private": true,
+  "production_script_pins": {
+    "frontier_r46_parallel_fronts_view.gd": "0ca7db7ed950a4672f54d2bb8b3903e33388f4c62bcd02d633218741d3f8433d",
+    "frontier_r75_six_semantic_context_bridge.gd": "be296e721623ff9121f2f37c0be4fe42f36e4a0d8731f66b863aec9ee0a0ca4d"
+  },
+  "profile": "vc-r46-parallel-fronts-six/1",
+  "public": false,
+  "push": false,
+  "removed_only_from_independent_product_copy": [
+    "frontier_r71_six_semantic_render_bridge.gd",
+    "proof_r75_six_semantic_context.gd"
+  ],
+  "save_mode": "fresh_only_codec_unqualified",
+  "schema": "vc-r75-six-native-export-source-audit/1",
+  "semanticInputProfile": "vc-r73-six-semantic-context/1",
+  "source": [
+    1851,
+    "58b1b2a762417067391b7e1a79dd20d5759f5607b87d25423780b55c5767ffa7"
+  ],
+  "source_delta_from_actual_r75_proof": {
+    "frontier_r71_six_semantic_render_bridge.gd": {
+      "after": null,
+      "before": "702fc2f53d8834bb75275c4e3c2e35e9170cff648d8e6af8acd70f6d57f32f59"
+    },
+    "proof_r75_six_semantic_context.gd": {
+      "after": null,
+      "before": "e4eb6d0dbfa4846fe73b3c6729a2b519dc72f8767a7e23e4362b5e752d9531a0"
+    }
+  },
+  "stem": "frontier-parallel-r75-semantic-context",
+  "template_sha": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9"
+}

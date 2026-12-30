@@ -1,0 +1,176 @@
+{
+  "schema": "vc-r72-native-duel-web-smoke-visual-first/2",
+  "pass": false,
+  "native_paid_house": false,
+  "paid_house_completed": false,
+  "touch_gameplay_verified": false,
+  "visual_capture": true,
+  "physical_phone_performance": false,
+  "public": false,
+  "stage_sha256": "ccead2184cf4ef39eefe05d8e0fbca674ab20a0b1d20d448983f20905b63d903",
+  "attempts": [
+    {
+      "action": "new_duel",
+      "point": [
+        421.638698630137,
+        239.05555555555554
+      ]
+    },
+    {
+      "action": "select_worker",
+      "point": [
+        300.95255195931225,
+        179.68068101670988
+      ]
+    }
+  ],
+  "failed_requests": [],
+  "page_errors": [],
+  "console_errors": [],
+  "nonlocal_requests": [],
+  "actual_game_screenshot": {
+    "path": "actual-r72-native-duel-opening.png",
+    "sha256": "07e7bfdcde5de4c13caef6ec1b0b407902dd7a6578e7a759bd210c90cf9a4a5c",
+    "bytes": 377343,
+    "size": [
+      844,
+      390
+    ],
+    "scope": "actual native opening, two exact 2048 ground bindings; not paid house or gameplay proof",
+    "before_sequence": 3,
+    "after_sequence": 8,
+    "before_tick": 6,
+    "after_tick": 32
+  },
+  "failure": "ValueError('one actual native build_tab button')",
+  "gameplay_status": "HOLD / gameplay unverified; visual evidence independent",
+  "elapsed_seconds": 48.31,
+  "raw_receipt_sha256": "067fa3eed19829d18b51784e0a5405f54bb48bb57645ae7e6555eb52b6b37148",
+  "known_current_native": [
+    {
+      "active": true,
+      "buttons": [],
+      "input_allowed": true,
+      "material_bindings": {
+        "actual_ground_bound": true,
+        "actual_raster_verified": false,
+        "ground_error": "",
+        "ground_sizes": [
+          2048,
+          2048
+        ],
+        "ground_source_shas": [
+          "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+          "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+        ],
+        "house_errors": {},
+        "paid_houses": [],
+        "schema": "vc-r67-duel-native-material-binding/1"
+      },
+      "mount": {
+        "bound_controller": true,
+        "controller": true,
+        "duel_art_mounted": true,
+        "entry": true,
+        "error": "",
+        "grand_controls": true,
+        "no_legacy_save_button": true,
+        "pause_mount": true,
+        "precinct": true,
+        "rebuild": true,
+        "storehouse": true,
+        "view_scope": true
+      },
+      "pending": "",
+      "picked": [],
+      "seats": 2,
+      "sequence": 3,
+      "tick": 6,
+      "width": 197
+    },
+    {
+      "active": true,
+      "buttons": [],
+      "input_allowed": true,
+      "material_bindings": {
+        "actual_ground_bound": true,
+        "actual_raster_verified": false,
+        "ground_error": "",
+        "ground_sizes": [
+          2048,
+          2048
+        ],
+        "ground_source_shas": [
+          "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+          "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+        ],
+        "house_errors": {},
+        "paid_houses": [],
+        "schema": "vc-r67-duel-native-material-binding/1"
+      },
+      "mount": {
+        "bound_controller": true,
+        "controller": true,
+        "duel_art_mounted": true,
+        "entry": true,
+        "error": "",
+        "grand_controls": true,
+        "no_legacy_save_button": true,
+        "pause_mount": true,
+        "precinct": true,
+        "rebuild": true,
+        "storehouse": true,
+        "view_scope": true
+      },
+      "pending": "",
+      "picked": [],
+      "seats": 2,
+      "sequence": 8,
+      "tick": 32,
+      "width": 197
+    },
+    {
+      "active": true,
+      "buttons": [],
+      "input_allowed": true,
+      "material_bindings": {
+        "actual_ground_bound": true,
+        "actual_raster_verified": false,
+        "ground_error": "",
+        "ground_sizes": [
+          2048,
+          2048
+        ],
+        "ground_source_shas": [
+          "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+          "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+        ],
+        "house_errors": {},
+        "paid_houses": [],
+        "schema": "vc-r67-duel-native-material-binding/1"
+      },
+      "mount": {
+        "bound_controller": true,
+        "controller": true,
+        "duel_art_mounted": true,
+        "entry": true,
+        "error": "",
+        "grand_controls": true,
+        "no_legacy_save_button": true,
+        "pause_mount": true,
+        "precinct": true,
+        "rebuild": true,
+        "storehouse": true,
+        "view_scope": true
+      },
+      "pending": "",
+      "picked": [
+        1
+      ],
+      "seats": 2,
+      "sequence": 11,
+      "tick": 47,
+      "width": 197
+    }
+  ]
+}

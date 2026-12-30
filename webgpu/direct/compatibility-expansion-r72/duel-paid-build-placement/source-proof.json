@@ -1,0 +1,32 @@
+{
+  "schema": "vc-r72-duel-house-placement-source-only/1",
+  "r67_stage_sha256": "dcceabd909bff4b69a41c5fc6bcc5737837de98edecea29d149310b511bc7cda",
+  "r67_actual_log_sha256": "9ddbe7440b722dec22a1bb613165583cf67096e82624f06ffb34044e67a9c37f",
+  "past_actual_failure": "native paid open-ground house",
+  "actual_failed_plot_and_cause_recorded": false,
+  "source_gap": "R67 fixture used _free plus current sight, ignored actual living actors/live flag stock/route/payment conditions; exact failing gate unknown",
+  "unchanged_authoritative_model": {
+    "frontier_v17_civic_crossroads_timber_match.gd": "0067e929f598c4965dbc77e09d9e6863789622821b675683e93a796165016691",
+    "frontier_compact_satellite_match.gd": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+    "frontier_team_match.gd": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f",
+    "frontier_team_view.gd": "3723c14bb6423e8b6d372ef840f8cbeddbacd7ba0347e15a71e22b3c74789ea3"
+  },
+  "new_source_rows": {
+    "frontier_r62_duel_art_view.gd": {
+      "bytes": 12004,
+      "sha256": "2058953f0ad5581498ee443e5756a2f3665ad834b27ee007d25bf134a2ca2f07"
+    },
+    "frontier_r72_duel_house_placement.gd": {
+      "bytes": 5114,
+      "sha256": "77276a6f950be0d67601111e4bf95f38255efbb498339861bf690ab979fd39ac"
+    },
+    "proof_r72_duel_native_house_placement.gd": {
+      "bytes": 11708,
+      "sha256": "3b7db756ee4972c00d95fa87b27a754e798d4ca7764feecc14c1877bbaf7a0bd"
+    }
+  },
+  "native_runtime_verified": false,
+  "actual_placement_fix_verified": false,
+  "actual_screenshot": false,
+  "public": false
+}

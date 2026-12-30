@@ -1,0 +1,94 @@
+{
+  "actual_r70_binding": false,
+  "actual_r70_native_runtime": false,
+  "actual_r70_pixels": false,
+  "all_imports_unchanged": true,
+  "base_actual_r69_native_state_proof_sha256": "159a6ac1f196dfe093602a6a8fa2c4a6cf05e6522f79cf4d749acc5ddb9b0b56",
+  "base_full": [
+    2420,
+    "8c894d78cf2e46cbaed995c4695b54fbbac89c5a8005f212b8d96abe2d2a7909"
+  ],
+  "base_imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "base_proof_scope": "native state machine only; not current R70 runtime or pixels",
+  "base_r69_source_receipt_sha256": "04febb209b5fb4d53d8190454dbaa9c5a32a61a6f8d81608ca88cdce312c2bde",
+  "base_source": [
+    1890,
+    "68569e863d2dc021728dcccf55ecc8c04024ad94e28cb560cb45080da056ee5f"
+  ],
+  "browser": false,
+  "exact_additive_delta": {
+    "art/native-r70-hd/SOURCE-CREDITS.json": {
+      "new": "9ef426a8817fcd53980d5a03050fa433b03b3b3d57352e3a449466a57593f08a",
+      "old": null
+    },
+    "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin": {
+      "new": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "old": null
+    },
+    "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin": {
+      "new": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "old": null
+    },
+    "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin": {
+      "new": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+      "old": null
+    },
+    "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin": {
+      "new": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "old": null
+    },
+    "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin": {
+      "new": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+      "old": null
+    },
+    "export_presets.cfg": {
+      "new": "4be49cb764c6e79ccda1d0ec9ff180ef3d69ecd9ebdc6bca9799dc2b0b65f97d",
+      "old": "c4d53a65b57f02d628efbf67194be2b4b835628cd74428bca4e17ce1362152c9"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "new": "68ad4c4895bb94aec5e629ec7e843d59db9af512dc2e47c40a73eb34baaffcc6",
+      "old": "f86a64c9cb86789aadb0662ee55f6bd3acd2b117645370e398c667e2afb874e9"
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "new": "982088d05a5aeb90441e037b89f47f4d6a70a70a2bda9978133a1fdf10f4f088",
+      "old": null
+    }
+  },
+  "export": false,
+  "full_files_sha256": "d2782e783df50fdd225d00ba7527f8aa29aff889fcd52ddda74bd569b904db84",
+  "full_tree": [
+    2427,
+    "e8fa56a70afcbb97f4ac1f5e862053000c94651abd06e5ad50098e918758ffdb"
+  ],
+  "ground_source_original_diffuse_pixels": [
+    2048,
+    2048
+  ],
+  "import_files_sha256": "4e8c49b905e52677da0b58bf550b3182b013c4d2b07824eb0dbb94d5ab4adbd3",
+  "imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "independent_no_hardlinks": true,
+  "old_source_unchanged": true,
+  "project": "/workspace/scratch/539b1a9434de/vc-r70-four-native-hd-source/project",
+  "proof_fixture_excluded": true,
+  "public": false,
+  "r69_bridge_timer_watchdog_unchanged": true,
+  "raw_asset_count": 5,
+  "raw_unique_bytes": 15166415,
+  "schema": "vc-r70-four-native-hd-on-r69-source-only/1",
+  "source": [
+    1897,
+    "4fda0c066a76c7d625c251eca34844ae110ac74d60c25352da5e2fc879f16fa3"
+  ],
+  "source_files_sha256": "62dd4d67c0d679bbc84cf07319a1aecb8c20652e1e2c82080c353d9ee5427f83",
+  "stone_diffuse_pixels": 2048,
+  "stone_normal_arm_pixels": [
+    1024,
+    1024
+  ]
+}

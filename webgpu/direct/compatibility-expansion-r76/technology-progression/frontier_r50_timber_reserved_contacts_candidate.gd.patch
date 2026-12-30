@@ -1,0 +1,102 @@
+--- a/frontier_r50_timber_reserved_contacts_candidate.gd
++++ b/frontier_r50_timber_reserved_contacts_candidate.gd
+@@ -11,16 +11,97 @@
+ var throughput_counts:Dictionary={}
+ var throughput_hold_samples:Array=[]
+ 
++# R76 independent paid military production research. Existing AgeIII
++# market charter remains a distinct global policy; no shared/base save ABI.
++const R76_RESEARCH={
++	"infantry":{"facility":"barracks","kinds":["spear","bow","armour"],"costs":[[40,25,12],[65,45,30]],"ticks":[200,320],"factors":[1.0,.85,.72]},
++	"cavalry":{"facility":"stable","kinds":["horse"],"costs":[[45,20,15],[70,35,35]],"ticks":[220,340],"factors":[1.0,.80,.68]}
++}
++var r76_research_tiers:Dictionary={}
++var r76_research_jobs:Dictionary={}
++
++func _r76_reset_research():
++	r76_research_tiers.clear();r76_research_jobs.clear()
++
++func r76_research_scope()->bool:
++	return throughput_scope() and get_script().resource_path=="res://frontier_r50_timber_reserved_contacts_candidate.gd" and players.size()==4
++
++func r76_research_branch(site_id:int)->String:
++	if site_id<0 or site_id>=sites.size():return ""
++	for branch:String in R76_RESEARCH:
++		if sites[site_id].kind==R76_RESEARCH[branch].facility:return branch
++	return ""
++
++func r76_research_level(seat:int,branch:String)->int:
++	if not r76_research_scope() or not R76_RESEARCH.has(branch):return 0
++	return int(r76_research_tiers.get(seat,{}).get(branch,0))
++
++func r76_research_offer(seat:int,facility:int)->Dictionary:
++	if not r76_research_scope() or not _can_order(seat):return {}
++	var branch:=r76_research_branch(facility)
++	if branch.is_empty():return {}
++	var s:Dictionary=sites[facility]
++	if s.owner!=seat or not s.done or s.hp<=0.0 or not _live_hall_site(s) or not _visible(seat,s.pos):return {}
++	var level:=r76_research_level(seat,branch);var spec:Dictionary=R76_RESEARCH[branch]
++	var pending:Dictionary=r76_research_jobs.get(seat,{})
++	if level>=2:return {"branch":branch,"level":level,"facility":facility,"complete":true,"available":false,"pending":pending.duplicate(true)}
++	var next:=level+1;var fee:Array=spec.costs[level].duplicate()
++	var age_ok:bool=players[seat].age>=next+1
++	var affordable:bool=range(3).all(func(i):return players[seat].bank[i]>=fee[i])
++	return {"branch":branch,"level":level,"next":next,"facility":facility,"complete":false,"cost":fee,"ticks":spec.ticks[level],"factor":spec.factors[next],"required_age":next+1,"age_ok":age_ok,"affordable":affordable,"pending":pending.duplicate(true),"available":age_ok and affordable and pending.is_empty()}
++
++func r76_begin_research(seat:int,facility:int)->bool:
++	var row:=r76_research_offer(seat,facility)
++	if row.is_empty() or not row.get("available",false):return false
++	if not _pay(seat,row.cost):return false
++	# One paid independent project per player, associated with actual
++	# completed building. Existing production queues and rally stay intact.
++	r76_research_jobs[seat]={"branch":row.branch,"tier":row.next,"facility":facility,"ready_tick":ticks+int(row.ticks)}
++	return true
++
++func _r76_research_tick():
++	if not r76_research_scope():return
++	for seat:int in r76_research_jobs.keys():
++		var job:Dictionary=r76_research_jobs[seat]
++		var f:int=job.facility
++		# Lost building/eliminated owner: pending project canceled, no refund,
++		# no completion or reset of already learned branch tiers.
++		if not _live(seat) or f<0 or f>=sites.size() or sites[f].owner!=seat or not sites[f].done or not _live_hall_site(sites[f]) or sites[f].hp<=0.0 or r76_research_branch(f)!=job.branch:
++			r76_research_jobs.erase(seat);continue
++		if ticks<int(job.ready_tick):continue
++		var learned:Dictionary=r76_research_tiers.get(seat,{})
++		learned[job.branch]=job.tier;r76_research_tiers[seat]=learned
++		r76_research_jobs.erase(seat)
++
++func _guild_tick():
++	super._guild_tick()
++	_r76_research_tick()
++
++func training_seconds(seat:int,kind:String)->float:
++	var normal:float=super.training_seconds(seat,kind)
++	if not r76_research_scope() or not _live(seat) or normal<=0.0:return normal
++	for branch:String in R76_RESEARCH:
++		var spec:Dictionary=R76_RESEARCH[branch]
++		if kind not in spec.kinds:continue
++		var level:=r76_research_level(seat,branch)
++		if level==0:return normal
++		# Future queue entries only: no shortening of already paid queue
++		# rows. Existing global military charter can stack, bounded to 65%
++		# original training time so the combined economy stays reasonable.
++		var floor_time:float=ceilf(float(unit_spec(kind).time)*.65/DT-0.000001)*DT
++		return maxf(floor_time,snappedf(normal*float(spec.factors[level]),DT))
++	return normal
++
+ func _reset_throughput():
+ 	throughput_plans.clear();throughput_counts.clear();throughput_hold_samples.clear()
+ 
+ func setup(count:int,profile:String="classic",map_profile:String="compact",resource_profile:String="classic",landscape_profile:String="plain",requested_settlement:String="classic",map_pattern:int=0,requested_development:String="standard",requested_layout_identity:String=Layout.LEGACY_LAYOUT)->bool:
+ 	# The ordinary old API remains dormant, including R49 traffic policy.
+-	throughput_requested=false;_reset_throughput()
++	throughput_requested=false;_reset_throughput();_r76_reset_research()
+ 	return super.setup(count,profile,map_profile,resource_profile,landscape_profile,requested_settlement,map_pattern,requested_development,requested_layout_identity)
+ 
+ func setup_candidate()->bool:
+-	throughput_requested=false;_reset_throughput()
++	throughput_requested=false;_reset_throughput();_r76_reset_research()
+ 	if not super.setup_candidate():return false
+ 	throughput_requested=true
+ 	# Native roster already allocated ALL seats and opening workers. Plan

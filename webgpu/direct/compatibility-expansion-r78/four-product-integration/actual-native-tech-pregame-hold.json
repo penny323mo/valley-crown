@@ -1,0 +1,15 @@
+{
+  "scope": "R78 exact combined source, isolated real headless startup fail; no paid research runtime outcome",
+  "proof": {
+    "failures": [
+      "actual four-player R50 native scene starts"
+    ],
+    "fixture_bank": true,
+    "pass": false,
+    "scope": "native paid AgeII/III and facility research; fixture-funded treasury, no browser/phone/save claim"
+  },
+  "native_exit": 1,
+  "raw_log_sha256": "770b1cdcba1a83d6f321059b3fb545271772942598b07a75755365833bce1f1e",
+  "inputs": "97bc608c3d43d26893297b44c46c3ef3323642303236041e21e312130bb3151b  /workspace/scratch/539b1a9434de/vc-r78-four-combined-product-source/source-receipt.json\nceb672e2c5c11b357a3ae99bedc08648b7f0e0e2b5085d3540d4440254e65f3a  /workspace/scratch/539b1a9434de/vc-r78-actual-paid-tech-proof/project/proof_r76_paid_military_research.gd\n",
+  "first_exact_error": "Cannot infer the type of \"current\" variable because the value doesn't have a set type (frontier_r78_native_detailed_keep.gd:158)"
+}

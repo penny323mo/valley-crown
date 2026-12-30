@@ -1,0 +1,15 @@
+{
+  "scope": "fixture-only new controlled crop plan could not finish paid farm after prior queue settled, no production diagnosis",
+  "proof": {
+    "failures": [
+      "actual paid finished farm for AgeIII"
+    ],
+    "fixture_bank": true,
+    "paid_existing_queue_settle_ticks": 110,
+    "pass": false,
+    "scope": "native paid AgeII/III and facility research; fixture-funded treasury, no browser/phone/save claim"
+  },
+  "raw_log_sha256": "a8e7f08a767f36788ca49ab16e4a45d73efafe34677abcee752500ac1de75c52",
+  "native_exit": 1,
+  "inputs": "1623d131bf6c07938a5afebfcfbacc9bd32c462e7f361796f932411061d32700  /workspace/scratch/539b1a9434de/vc-r81-four-combined-product-source/source-receipt.json\nbb8353dbe75bd3fa9b2a578647551d7e14c439560907196f86fd0005ecac4ebb  /workspace/scratch/539b1a9434de/vc-r81-actual-paid-tech-proof/project/proof_r76_paid_military_research.gd\n"
+}

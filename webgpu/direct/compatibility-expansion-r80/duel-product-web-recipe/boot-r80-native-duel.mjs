@@ -1,0 +1,34 @@
+/** Fresh isolated exact Godot native 2P boot. No Three, 4P/6P host, save or commands. */
+const MANIFEST_SHA='__MANIFEST_SHA__',MANIFEST_BYTES=__MANIFEST_BYTES__;
+const STEM='frontier-duel-r80-native',HEX=/^[a-f0-9]{64}$/;
+function hold(ok,msg){if(!ok)throw Error('R80 native duel HOLD: '+msg)}
+function local(name){
+ const here=new URL('../',import.meta.url),u=new URL(name,here);
+ hold(u.origin===location.origin&&!u.search&&!u.hash&&u.pathname===here.pathname+name,'exact same-origin resource');
+ return u;
+}
+async function digest(b){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')}
+async function verified(name,row){
+ hold(HEX.test(row.sha256)&&Number.isSafeInteger(row.bytes)&&row.bytes>0,'exact byte pin');
+ const u=local(name),r=await fetch(u,{cache:'no-store',credentials:'same-origin',redirect:'error'});
+ hold(r.ok&&r.url===u.href,'HTTP identity '+name);
+ const b=await r.arrayBuffer();
+ hold(b.byteLength===row.bytes&&await digest(b)===row.sha256,'exact digest '+name);
+ return b;
+}
+export async function bootVerifiedDuel(engine,progress={}){
+ hold(globalThis.isSecureContext&&crypto?.subtle&&!navigator.serviceWorker?.controller,'fresh secure native context');
+ const raw=await verified('duel-r80-manifest.json',{sha256:MANIFEST_SHA,bytes:MANIFEST_BYTES});
+ const m=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
+ hold(m.schema==='vc-r80-native-duel-web-manifest/1'&&m.private===true&&!m.public&&m.nativeOnly===true&&m.profile==='vc-r62-crossroads-duel-native-art/1'&&m.geometry==='v15_civic_crossroads_2p_geometry_v1'&&m.model==='v17_civic_crossroads_timber_model_2p_v1'&&m.mapWidth===197&&m.mapRadius===98&&m.mapHex===false&&m.saveMode==='fresh_only_codec_unqualified'&&m.quality==='native-2k-diffuse-1k-material-data'&&m.mainScene==='res://frontier_r62_duel_art_view.tscn'&&m.nativeReadbackSchema==='vc-r80-duel-native-web-readback/1'&&m.actualNativeProofSha256==='4d4f538d4ab188f57a9d541fee58ff9280bd57163d741bb220d93948a4a6460a'&&m.webSourceReceiptSha256==='bc0881ff5e99f8ca8fd2a772d96a2285bc0d2d1af44e6597dbad34c427d2b042','exact private native route');
+ hold(m.pack.path===STEM+'-'+m.pack.sha256+'.pck'&&m.wasm.path===STEM+'.wasm'&&m.engineJS.path===STEM+'.js','exact pack/native engine paths');
+ hold(!window.ValleyCrownRenderBridge&&!window.ValleyCrownSpacingRenderBridge,'no alternate host');
+ let buf=await verified(m.pack.path,m.pack);
+ const wasmResponse=await Engine.load(STEM,m.wasm.bytes);
+ let wasm=await wasmResponse.clone().arrayBuffer();
+ hold(wasm.byteLength===m.wasm.bytes&&await digest(wasm)===m.wasm.sha256,'retained actual WASM digest');wasm=null;
+ await engine.init(STEM);
+ await engine.preloadFile(buf,m.pack.path);buf=null;
+ await engine.start({...progress,args:['--main-pack',m.pack.path],mainPack:m.pack.path,persistentPaths:[]});
+ Object.defineProperty(window,'ValleyCrownR80BootProof',{value:Object.freeze({packSha256:m.pack.sha256,manifestSha256:MANIFEST_SHA,nativeOnly:true,public:false,rendererCreated:false,saveTransport:false,nativeReadbackSchema:m.nativeReadbackSchema}),writable:false,configurable:false});
+}

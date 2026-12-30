@@ -1,0 +1,22 @@
+[
+  [
+    "var r70_native_hd=R70NativeHD.new()",
+    "var r70_native_hd=R70NativeHD.new()\nconst R78DetailedKeep=preload(\"res://frontier_r78_native_detailed_keep.gd\")\nvar r78_detailed_keep=R78DetailedKeep.new()"
+  ],
+  [
+    "result[\"native_hud\"]=r70_native_hud_receipt()",
+    "result[\"native_hud\"]=r70_native_hud_receipt()\n\t\tresult[\"native_detailed_keep\"]=r78_detailed_keep_receipt()"
+  ],
+  [
+    "if not r70_native_hd.keep_attempted and SpacingScope.active_view(self):r70_native_hd.bind_own_keep(self)",
+    "if not r70_native_hd.keep_attempted and SpacingScope.active_view(self):r70_native_hd.bind_own_keep(self)\n\tif not r78_detailed_keep.attempted and SpacingScope.active_view(self):r78_detailed_keep.bind(self)"
+  ],
+  [
+    "func r70_native_hd_receipt()->Dictionary:return r70_native_hd.receipt(self)",
+    "func r78_detailed_keep_receipt()->Dictionary:return r78_detailed_keep.receipt(self)\n\nfunc r70_native_hd_receipt()->Dictionary:\n\tvar r:Dictionary=r70_native_hd.receipt(self)\n\tif r78_detailed_keep_receipt().actual_visible_detail:\n\t\tr[\"old_query_structural_slots_not_rendered\"]=r.get(\"actual_own_warden_structural_slots\",[])\n\t\tr[\"actual_own_warden_structural_slots\"]=[]\n\treturn r"
+  ],
+  [
+    "r70_native_hd.reset()",
+    "r78_detailed_keep.reset()\n\tr70_native_hd.reset()"
+  ]
+]

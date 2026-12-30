@@ -1,0 +1,135 @@
+{
+  "actual_visual_binding_unverified": true,
+  "added": {
+    "assets/architecture-r67/SOURCE-CREDITS.json": {
+      "bytes": 3203,
+      "sha256": "c4741fb1278068fd38f67670ff4c41e8c8066ad0c8f779438c4b97fe964d6820"
+    },
+    "assets/architecture-r67/medieval_wall_01_arm_r67_1k.jpg": {
+      "bytes": 461385,
+      "sha256": "dd649022d017316a0371f5d2aabce8587a7b2150d5906556fa4155b76cf5835f"
+    },
+    "assets/architecture-r67/medieval_wall_01_diff_2k.jpg": {
+      "bytes": 2195783,
+      "sha256": "e30ada0ac9d631178a5bd4350c2b7fe06bf78b25fb2e72fd99f507b8c8dbd9a6"
+    },
+    "assets/architecture-r67/medieval_wall_01_nor_gl_r67_1k.jpg": {
+      "bytes": 1003015,
+      "sha256": "d65dd747d48e3bf26ea34f50c15e0f8afdb48ed2e184187d6e5774cfcc83a63c"
+    },
+    "frontier-six-r68-combined-native-first-pilot.html": {
+      "bytes": 6193,
+      "sha256": "64f96b954fb7a798be235e59e824430cd065e8cb3a9945749293a8f685fa47a1"
+    },
+    "runtime/architecture-pbr-r67-paid-plaster.mjs": {
+      "bytes": 11797,
+      "sha256": "59bd1533162004b0f6920965efe9548a9098bf6b880e52dc985185e635f13f06"
+    },
+    "runtime/architecture-plaster-pins-r67.mjs": {
+      "bytes": 3995,
+      "sha256": "e04a3ac0c30afea53090c0ab47c9fb193dc4661389390b80b012bd8b00905a40"
+    },
+    "runtime/boot_verified_parallel_r68_native_first.mjs": {
+      "bytes": 3285,
+      "sha256": "5858d987530463399b5bc0f9dee67f55e8ffd799ca2efaa64a4f66c7fc4ac4a0"
+    },
+    "runtime/compatibility-parallel-host-r68-native-first.mjs": {
+      "bytes": 18145,
+      "sha256": "045d027d0347a8fe8a28d446a378cbcf864ff3b817abb2e98313bd8985148a05"
+    },
+    "runtime/compatibility-parallel-interaction-r68-native-first.mjs": {
+      "bytes": 22086,
+      "sha256": "7935ddaab0959df4f39058b23a53b8d2e4d4212ad9d5139516012395dc296cb9"
+    },
+    "runtime/compatibility-parallel-scene-r67-paid-plaster.mjs": {
+      "bytes": 42938,
+      "sha256": "9250329f95baac2567836616aa963534004bb886852ab6d1542fe1b49356b0f2"
+    }
+  },
+  "architecture_full_profile_installed": false,
+  "architecture_preset": "balanced",
+  "browser": false,
+  "deployment": false,
+  "export": false,
+  "house_source_ledger_sha256": "1937b97365eae95754b8926b45e2969ee66f7ff88032c922001ddc3c60f8b83d",
+  "inherited_architecture_transfer_bytes": 8057672,
+  "inherited_files": 1681,
+  "inherited_hardlink_verified": true,
+  "input_source_ledger_sha256": "1663ae49e3888964d2c300310d1d070690edcc9fc5f78e5386db1aa5ce1e450e",
+  "native_authority_unchanged": true,
+  "native_fallback_retained": true,
+  "native_manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "native_pack": {
+    "bytes": 58390640,
+    "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+    "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+  },
+  "native_pack_hardlinked": true,
+  "new_plaster_transfer_bytes": 3660183,
+  "plaster_source_ledger_sha256": "d856b6ed8ad203d4a1a386a449e01efc922baa02a4e3f3691e40b7ce8c593a1a",
+  "prior_stage_sha256": "92c8bbf13785f6837de83ceb080c5bf2817ac2bbb5fad37fcd988b88b232c499",
+  "private": true,
+  "public": false,
+  "push": false,
+  "relative_local_import_edges": {
+    "frontier-six-r68-combined-native-first-pilot.html": [
+      "./runtime/boot_verified_parallel_r68_native_first.mjs"
+    ],
+    "runtime/architecture-pbr-r67-paid-plaster.mjs": [
+      "./architecture-pins-r66.mjs",
+      "./architecture-plaster-pins-r67.mjs"
+    ],
+    "runtime/architecture-plaster-pins-r67.mjs": [],
+    "runtime/boot_verified_parallel_r68_native_first.mjs": [
+      "./compatibility-parallel-host-r68-native-first.mjs",
+      "./parallel-pack-admission-r46.mjs"
+    ],
+    "runtime/compatibility-parallel-host-r68-native-first.mjs": [
+      "./compatibility-parallel-authority-r46.mjs",
+      "./compatibility-parallel-context-r53.mjs",
+      "./compatibility-parallel-interaction-r68-native-first.mjs",
+      "./compatibility-parallel-mobile-hud-r55.mjs",
+      "./compatibility-parallel-scene-r67-paid-plaster.mjs",
+      "./compatibility-six-gesture-feedback-r44.mjs",
+      "./parallel-pack-admission-r46.mjs"
+    ],
+    "runtime/compatibility-parallel-interaction-r68-native-first.mjs": [
+      "./actual-topology.mjs",
+      "./compatibility-parallel-authority-r46.mjs",
+      "./compatibility-parallel-command-hud-r48.mjs",
+      "./compatibility-parallel-context-r53.mjs",
+      "./compatibility-six-gesture-feedback-r44.mjs"
+    ],
+    "runtime/compatibility-parallel-scene-r67-paid-plaster.mjs": [
+      "./architecture-pbr-r67-paid-plaster.mjs",
+      "./compatibility-parallel-authority-r46.mjs",
+      "./compatibility-parallel-contact-r55.mjs",
+      "./compatibility-parallel-keep-masonry-r48.mjs",
+      "./compatibility-parallel-mature-house-r55.mjs",
+      "./compatibility-parallel-ore-outcrop-r47-art.mjs",
+      "./compatibility-parallel-stock-fit-r47-art.mjs",
+      "./compatibility-parallel-stone-helm-r47-art.mjs",
+      "./compatibility-parallel-warden-hall-r53.mjs",
+      "./compatibility-parallel-woodland-corrected-r56.mjs",
+      "./compatibility-parallel-worker-linen-r55.mjs",
+      "./compatibility-six-art-r41.mjs",
+      "./compatibility-six-keep-court-r45.mjs",
+      "./compatibility-six-keep-finish-r43.mjs",
+      "./compatibility-six-work-pump-r40.mjs",
+      "./hd-material-sources-r54.mjs",
+      "./parallel-ground-r57-photo.mjs",
+      "./parallel-hardware-lighting-r54.mjs",
+      "./parallel-landscape-r66.mjs",
+      "./parallel-progressive-r63.mjs",
+      "./parallel-road-photo-r57.mjs",
+      "./tevy-catalog-loader.mjs",
+      "./verified-decoder-byte-pool.mjs"
+    ]
+  },
+  "route": "frontier-six-r68-combined-native-first-pilot.html",
+  "schema": "vc-r68-private-six-combined-native-first-stage/1",
+  "source_compositions_byte_exact": true,
+  "source_only_syntax_checked": true,
+  "stage_manifest_sha256": "b64762494b6205295117d3a615deeec9b5000e7183ac7bbd67a6aee960874385",
+  "trusted_preview_open_direct_input": true
+}

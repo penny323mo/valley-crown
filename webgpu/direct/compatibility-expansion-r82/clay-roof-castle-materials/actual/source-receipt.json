@@ -1,0 +1,63 @@
+{
+  "actual_game_runtime": false,
+  "actual_new_payload_bytes": 18609882,
+  "added": {
+    "art/native-r80-paid-halls/SOURCE-CREDITS.md": "399255a56502ff1b6a89a62874dc0514d18b6743cc1b0c81ceae607cd1a436b8",
+    "art/native-r80-paid-halls/SOURCE-MAPS.json": "b217af0adfa6373845a964f720220b94cbd6c7af9608af970b4d65a72cce273f",
+    "art/native-r80-paid-halls/medieval_wood_arm_r66_1k.jpg.bin": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+    "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+    "art/native-r80-paid-halls/roof_slates_02_arm_r66_1k.jpg.bin": "057f0be2136690ea9cc141829a56f144021f004337662bd877a636e1434d0568",
+    "art/native-r80-paid-halls/roof_slates_02_diff_2k.jpg.bin": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+    "art/native-r80-paid-halls/roof_slates_02_nor_gl_r66_1k.jpg.bin": "aa776f439d73918958eb7e33700fb8423232d56272edfe14508b97ceb3a23b5b",
+    "art/native-r82-architecture/SOURCE-CREDITS.md": "921fc34babeacefa2748bbd7ccd89b94288db98db7dee7d457718ac0c4620636",
+    "art/native-r82-architecture/SOURCE-MAPS.json": "5c10332cc094fede836823826c2b2428cee856f6a0dfa0ab458d30078150a5ee",
+    "art/native-r82-architecture/clay_roof_tiles_02_arm_r82_cw90_1k.jpg.bin": "731d534a5d1a92c2f8b63c7a3726f042c5c401e118cf92d85b23a4958a0b74a5",
+    "art/native-r82-architecture/clay_roof_tiles_02_diff_2k.jpg.bin": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731",
+    "art/native-r82-architecture/clay_roof_tiles_02_nor_gl_r82_cw90_1k.jpg.bin": "c1a0398d0b93eb7e5572ca154d867924d1f5da044467e307d72b796cf2a0dbd7",
+    "art/native-r82-architecture/medieval_blocks_03_arm_r82_1k.jpg.bin": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+    "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+    "art/native-r82-architecture/medieval_blocks_03_nor_gl_r82_1k.jpg.bin": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+    "frontier_r82_native_architecture.gd": "55a1589f3b3dee21c9d0cf78109f37f975f1fc5d3209de247b11693b0edd7468"
+  },
+  "architecture_proof_sha256": "8950ffee6464af3ba9dac567a76e77aab36ab586402b13e0b76efeadb8de7f92",
+  "base_receipts": {
+    "full-files.json": "dd62c714c289aa08e64a32abb35bdf8256449e6073ea3331d2ba130f8595d984",
+    "import-files.json": "db0d25b4a677052ecb6fe446124690d1ab1fa2a92d638dc8f6b9ba492ca9c1d6",
+    "source-files.json": "06b3658713c0d8e1252ec15408fd62d8e65e9fc0fc4715b08d7ef87f1a8b0551",
+    "source-receipt.json": "1623d131bf6c07938a5afebfcfbacc9bd32c462e7f361796f932411061d32700"
+  },
+  "base_unchanged": true,
+  "browser": false,
+  "changed": {
+    "export_presets.cfg": {
+      "after": "e98237fa19da6593feb6cc91b6c480abb381bf47bb7a267fc9be229be182f7cc",
+      "before": "7749e82f0033058dea6c0ba047ee62bc192ec78d4fcc603df1725d07edbdd90e"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "2d389aa5778398d9e652fe200accf6053edf05a905b239a9d39abc10ea1341c6",
+      "before": "f9eb2bdc3e10f68b3d9b336f2335cca207d11d09a739a0d2cedafdca59cf216e"
+    }
+  },
+  "deploy": false,
+  "export": false,
+  "inventory": {
+    "full-files.json": {
+      "rows": 2534,
+      "sha256": "9805180dcdabf08f529b9598df61c38735317fa29f6dfbf6972e3d26a98d2c5a"
+    },
+    "import-files.json": {
+      "rows": 494,
+      "sha256": "db0d25b4a677052ecb6fe446124690d1ab1fa2a92d638dc8f6b9ba492ca9c1d6"
+    },
+    "source-files.json": {
+      "rows": 1966,
+      "sha256": "d397be6803cfadaa20e368f2cb9af51973c36d717f06c0fcd80d8755700d5352"
+    }
+  },
+  "native_import_pending_for_new_script": true,
+  "new_distinct_from_r80_bytes": 10552210,
+  "physical_independent_copy": true,
+  "recipe_sha256": "d87827ab277401412035ee017f49fc89359414821ec25be228df989a158d9c78",
+  "schema": "vc-r82-native-architecture-materialized-source/1"
+}

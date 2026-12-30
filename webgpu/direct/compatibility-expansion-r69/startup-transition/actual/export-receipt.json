@@ -1,0 +1,221 @@
+{
+  "actual_export": true,
+  "actual_gpu_browser_pending": true,
+  "actual_native_startup_state_proof_sha256": "159a6ac1f196dfe093602a6a8fa2c4a6cf05e6522f79cf4d749acc5ddb9b0b56",
+  "browser": false,
+  "config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "frontier-r69-startup-lease",
+    "experimentalVK": false,
+    "fileSizes": {
+      "frontier-r69-startup-lease.pck": 58402504,
+      "frontier-r69-startup-lease.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "export_log_sha256": "1e7ad37d49d700bff1c589e15e833116888d1ba2bd49952f1d99e4b3116529ce",
+  "files": {
+    "frontier-r69-startup-lease.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r69-startup-lease.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r69-startup-lease.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r69-startup-lease.html": {
+      "bytes": 5599,
+      "sha256": "f991bb18a84a75b71944ad1fa42b4179d5629d91e144bae3b1efc5b55cd6617c"
+    },
+    "frontier-r69-startup-lease.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r69-startup-lease.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-r69-startup-lease.pck": {
+      "bytes": 58402504,
+      "sha256": "228312c098d7d6790a1114984f2a11d4ba7efa214f856f09ec4727fce10b935e"
+    },
+    "frontier-r69-startup-lease.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r69-startup-lease.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "pack_sha256": "228312c098d7d6790a1114984f2a11d4ba7efa214f856f09ec4727fce10b935e",
+  "packed_resource_proof": {
+    "base": 112,
+    "compiled_scripts": {
+      "frontier_compact_fortified_match.gd": {
+        "bytes": 2410,
+        "remap": "frontier_compact_fortified_match.gdc",
+        "sha256": "03df3429d1081231c5c54073877eb9570555f0a40bef1650571add3d81f89ce0"
+      },
+      "frontier_r49_timber_native_traffic_candidate.gd": {
+        "bytes": 8504,
+        "remap": "frontier_r49_timber_native_traffic_candidate.gdc",
+        "sha256": "4d0c1a049fb8a780760528c5712205f99204fa48726fd484ce3cdc3c671cb27f"
+      },
+      "frontier_r50_timber_reserved_contacts_candidate.gd": {
+        "bytes": 5850,
+        "remap": "frontier_r50_timber_reserved_contacts_candidate.gdc",
+        "sha256": "bcb088cbd5bc306ba091fdee18d67840b02367a5408c0b97b879e8487301a59f"
+      },
+      "frontier_r51_spacing_ai.gd": {
+        "bytes": 1578,
+        "remap": "frontier_r51_spacing_ai.gdc",
+        "sha256": "ebfbd284232493a37f79271abc5dc1556a34ae177ee48d766d9800a69e8d9c69"
+      },
+      "frontier_r51_spacing_entry.gd": {
+        "bytes": 1006,
+        "remap": "frontier_r51_spacing_entry.gdc",
+        "sha256": "21a7dafe2a4fc5cdd4a5a8c3f167267e32a47387e8349addd659ac26ab43fa3a"
+      },
+      "frontier_r51_spacing_pause.gd": {
+        "bytes": 2300,
+        "remap": "frontier_r51_spacing_pause.gdc",
+        "sha256": "5dba0fe684dd6ccaf58e995ab03000dad5ef962cda53096da8feedd2de2dd0fa"
+      },
+      "frontier_r51_spacing_render_bridge.gd": {
+        "bytes": 6159,
+        "remap": "frontier_r51_spacing_render_bridge.gdc",
+        "sha256": "048f69127a9352904d9cb3679673f10c8429002ea6958b3dd36cfbf0cbbd087a"
+      },
+      "frontier_r51_spacing_scope.gd": {
+        "bytes": 2205,
+        "remap": "frontier_r51_spacing_scope.gdc",
+        "sha256": "0cb6a66932bee7b87ddc3910cf52e9e8592d848ed6eb8864efec602e6b328c2f"
+      },
+      "frontier_r51_spacing_slot_fence.gd": {
+        "bytes": 1011,
+        "remap": "frontier_r51_spacing_slot_fence.gdc",
+        "sha256": "6a36945f176721dc68b090ae351bdf876ba9a4cf1ea806d3fd310f84ca157e9a"
+      },
+      "frontier_r51_spacing_view.gd": {
+        "bytes": 9221,
+        "remap": "frontier_r51_spacing_view.gdc",
+        "sha256": "7fd8f93612e3ed089e827abeca13305b806528956a960d67691596248ba96c28"
+      },
+      "frontier_r53_spacing_artist_bridge.gd": {
+        "bytes": 10023,
+        "remap": "frontier_r53_spacing_artist_bridge.gdc",
+        "sha256": "c762111efd6d1df47ad69860a659f62fa006e46d2fb9d3910d27ff87b73eead3"
+      },
+      "frontier_r53_spacing_current_terrain.gd": {
+        "bytes": 8075,
+        "remap": "frontier_r53_spacing_current_terrain.gdc",
+        "sha256": "bab654fc5a5d0ade6997c2d59cd550dd1c07e3d38494ea4b8d0c84961487206c"
+      },
+      "frontier_r53_spacing_district_contact.gd": {
+        "bytes": 13521,
+        "remap": "frontier_r53_spacing_district_contact.gdc",
+        "sha256": "d5d883f95603fcf8b1ac82add680366ce00325d85502419ac2a2f9a617d6ebdc"
+      },
+      "frontier_r53_spacing_gate_forecourt.gd": {
+        "bytes": 7212,
+        "remap": "frontier_r53_spacing_gate_forecourt.gdc",
+        "sha256": "95322565cc4b16bbed2ce3ececa1d5dbf28582a4fded14de50e97864c2408a73"
+      },
+      "frontier_r61_native_presentation_bridge.gd": {
+        "bytes": 7086,
+        "remap": "frontier_r61_native_presentation_bridge.gdc",
+        "sha256": "046c33089ebacf6c832a0076380f74a133298bb49f2991d06e198413bbffd014"
+      },
+      "frontier_r66_command_art_hud.gd": {
+        "bytes": 11888,
+        "remap": "frontier_r66_command_art_hud.gdc",
+        "sha256": "5b2267b81968ab3cfd056054976cf673d5fe267993bfba7001d87a61f21afcf1"
+      },
+      "frontier_r66_spacing_squad_formation.gd": {
+        "bytes": 6686,
+        "remap": "frontier_r66_spacing_squad_formation.gdc",
+        "sha256": "1352f289263c4507d67d9b769553719c29abd77f793072e6a812f8ccc8bc34f0"
+      },
+      "frontier_r66_tactical_regroup.gd": {
+        "bytes": 7073,
+        "remap": "frontier_r66_tactical_regroup.gdc",
+        "sha256": "fc0b46ed831960f8f4d6929cf5ebba03fbacd240aae7e22bd15fe5f14469cc4d"
+      },
+      "frontier_r67_committed_infantry_motion.gd": {
+        "bytes": 5107,
+        "remap": "frontier_r67_committed_infantry_motion.gdc",
+        "sha256": "f8c0d5f63ae8220cf7d2301c6d7c4b3b110195ddd79d11306fb22b8e9e40468b"
+      },
+      "frontier_r67_native_immersive_title.gd": {
+        "bytes": 14239,
+        "remap": "frontier_r67_native_immersive_title.gdc",
+        "sha256": "4dcddad98c2a6e60ec50c15f37890dc1b0d71ccde2e71885ba6855f29bf4d13c"
+      },
+      "frontier_r69_startup_transition_bridge.gd": {
+        "bytes": 8155,
+        "remap": "frontier_r69_startup_transition_bridge.gdc",
+        "sha256": "6483f8948f912cbec6af71965d99cb749df1679b98afc062f24baee84f203a5f"
+      },
+      "frontier_team_match.gd": {
+        "bytes": 59329,
+        "remap": "frontier_team_match.gdc",
+        "sha256": "0b2a3e7fb65b83ff58aebc453a49e5850504605d45f13d1aa37ee8861f0ed441"
+      },
+      "frontier_team_view.gd": {
+        "bytes": 182984,
+        "remap": "frontier_team_view.gdc",
+        "sha256": "34d580bb7b70949f3eca25202db349d76b5ff63b8b0140f283b788ba5ce7262c"
+      },
+      "frontier_v15_civic_crossroads_geometry.gd": {
+        "bytes": 15589,
+        "remap": "frontier_v15_civic_crossroads_geometry.gdc",
+        "sha256": "59872fe45db42ecb497e561ddafe3188ccbd2b339a32ee48936ed771a7b731c3"
+      },
+      "frontier_v17_civic_crossroads_timber_match.gd": {
+        "bytes": 10641,
+        "remap": "frontier_v17_civic_crossroads_timber_match.gdc",
+        "sha256": "43533b3e120b41665af61ea8176679de5fea9cc0ca6c1c36554c7a521df059f3"
+      }
+    },
+    "directory_offset": 58233088,
+    "engine": [
+      4,
+      6,
+      3
+    ],
+    "entry_count": 1875,
+    "flags": 2,
+    "main_scene": "res://frontier_r51_spacing_view.tscn",
+    "no_failed_r48_or_added_proof_scripts": true,
+    "pack_format": 3,
+    "packed_scene": {
+      "bytes": 708,
+      "path": ".godot/exported/133200997/export-cc9d3fc1ee9f9521efc14da295c9b64b-frontier_r51_spacing_view.scn",
+      "sha256": "b42aa2c1d624b30b94a26ba5e95c63e91b12fc2c28c336f02c290c8a90bf4ab0"
+    },
+    "project_binary_sha256": "89a74969fbe3acf5779b0c9a22296e5c4e297f658c00dbfcc460099a85cfcdf4",
+    "renderer": "gl_compatibility",
+    "schema": "vc-r52-packed-native-spacing-resource-proof/1"
+  },
+  "post_export_route_proof_pending": true,
+  "public": false,
+  "schema": "vc-r69-actual-startup-lease-export/1",
+  "source": [
+    1896,
+    "4ea2f66894a32c67b967e4aadecf1191918d1eb7601d3a283e7bf954756401e0"
+  ]
+}

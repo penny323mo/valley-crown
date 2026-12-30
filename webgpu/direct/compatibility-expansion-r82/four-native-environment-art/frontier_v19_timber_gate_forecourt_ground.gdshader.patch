@@ -1,0 +1,88 @@
+--- a/frontier_v19_timber_gate_forecourt_ground.gdshader
++++ b/frontier_v19_timber_gate_forecourt_ground.gdshader
+@@ -17,6 +17,10 @@
+ uniform sampler2D cloud_bank_shape : filter_linear, repeat_disable;
+ uniform bool realm_meadow_photo = false;
+ uniform bool realm_landcover = false;
++// R82 exact 4P native optional material; default false for all other routes.
++uniform bool r82_native_detail = false;
++uniform sampler2D r82_leaf_normal : hint_normal, filter_linear_mipmap, repeat_enable;
++uniform sampler2D r82_track_normal : hint_normal, filter_linear_mipmap, repeat_enable;
+ // Private immutable road-art-only atlas, never used by sight or models.
+ uniform bool realm_mature_roads = false;
+ // Exact typed ordinary V5/private V6, current visible mature road only.
+@@ -201,7 +205,7 @@
+  // Existing inner broader legacy support remains; this factor reaches
+  // EXACT zero at a known/unknown shared face, and full at a one-cell
+  // scout center (.5), thus no new fog information or hidden illumination.
+- return smoothstep(0.,.42,d);
++ return smoothstep(0.,r82_native_detail?.48:.42,d);
+ }
+ float inside_fog_fade(vec2 p,float legal_sight,float atmosphere_strength,vec3 cloud) {
+ 	if (!fog_enabled || staff_overview || decor) {
+@@ -234,6 +238,9 @@
+ 	// fully supported known interior exactly as it was.
+ 	// Keep legal cell centers usable even at narrow one-cell scout tips.
+ 	float legacy=mix(original,max(original*0.65,min(original,smoothstep(0.48,0.91,support))),civic_soft_fog?1.0:atmosphere_strength);
++	// Only already-disclosed pixels can be darkened, never brighten or
++	// expand nearest-cell authority. Keep full interior/scout center.
++	if(r82_native_detail) legacy*=mix(.86,1.,smoothstep(.20,.93,legacy));
+ 	if (!realm_cloud_shroud || atmosphere_strength<=0.0 || legacy>=.995) return legacy;
+ 	// Only the already-authorized inward feather changes. Current and
+ 	// remembered interiors retain exact old values; never reveal unknown
+@@ -407,6 +414,14 @@
+ 		// Real photo values cover the broad patch with organic nonuniform
+ 		// grain; preserve worn roads and buildable turf, no painted blockers.
+ 		cover*=1.+band*.82+patch*.93;
++		if(r82_native_detail && !staff_overview){
++			// Stronger actual 2K photo response, still muted broad pasture.
++			// Real source luminance only, no invented height or resource marks.
++			float real_grain=clamp((lum-.519)*2.25,-.19,.19);
++			float real_broad=clamp((broad_lum-.519)*1.8,-.19,.19);
++			cover*=1.+real_grain*.65+real_broad*.48;
++			cover=mix(cover,cover*vec3(.94,1.035,.97),damp*.55);
++		}
+ 		cover+=vec3(-.012,.012,-.008)*clamp((photo.g-photo.r)*7.,-1.,1.);
+ 		field=mix(field,cover,.85);
+ 	}
+@@ -433,6 +448,7 @@
+   float mid_photo=clamp((lum-.519)*2.20,-.17,.17);
+   float broad_photo=clamp((broad_lum-.519)*1.85,-.17,.17);
+   leaf*=1.+low_photo*.64+mid_photo*.43+broad_photo*.43+(coarse-.5)*.12;
++  if(r82_native_detail) leaf*=1.+mid_photo*.52+low_photo*.34+broad_photo*.26;
+   // Natural weathered dry soil only in correlated public-field patches.
+   // Existing real track photograph, not a new road or path marker;
+   // rare organic patches remain explicitly walkable/buildable.
+@@ -662,6 +678,32 @@
+ 					tone=settled_ground(p,tone,grain,mid);
+ 				}
+ 			}
++			// Current-visible exact material detail only. One normal sample
++			// per pixel (grass or real reserved road), no height displacement.
++			// Previous paid court, water, fog and legal masks remain authoritative.
++			if(r82_native_detail && realm_meadow_photo && civic_landscape && !decor && !staff_overview && sight>=.75){
++				vec2 c=local_grid(p);
++				if(max(abs(c.x),abs(c.y))<=atlas_radius){
++					vec2 uv=(p/cell_size+atlas_radius+.5)/(2.*atlas_radius+1.);
++					float legal=texelFetch(civic_legal,ivec2(c+atlas_radius),0).r;
++					float smooth_normal=1.-smoothstep(.13,.48,grain);
++					float intact_turf=step(.25,legal);
++					if(realm_paid_workcourt && texelFetch(paid_court_authority,ivec2(c+atlas_radius),0).r>.5) intact_turf=0.;
++					if(texelFetch(timber_gate_authority,ivec2(c+atlas_radius),0).r>.5) intact_turf=0.;
++					vec3 source_n=vec3(0.,0.,1.);
++					if(legal>.75 && realm_mature_roads && texture(mature_road_atlas,uv).r>.30){
++						vec2 rp=vec2(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y);
++						vec2 ndx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y)*.27;
++						vec2 ndy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y)*.27;
++						source_n=textureGrad(r82_track_normal,rp*.27+vec2(.29,.71),ndx,ndy).rgb*2.-1.;
++						source_n.xy=vec2(.9063*source_n.x+.4226*source_n.y,-.4226*source_n.x+.9063*source_n.y);
++					}else{
++						source_n=textureGrad(r82_leaf_normal,p*.32,surface_dx*.32,surface_dy*.32).rgb*2.-1.;
++					}
++					vec3 world_n=normalize(vec3(source_n.x*.30,max(source_n.z,.22),source_n.y*.30));
++					NORMAL=normalize(mix(NORMAL,normalize((VIEW_MATRIX*vec4(world_n,0.)).xyz),smooth_normal*.62*intact_turf));
++				}
++			}
+ 			if(realm_highlands && !decor)tone=highland_ground(p,tone,surface_dx,surface_dy);
+ 			if(realm_paid_workcourt && !district_landscape && !decor && realm_town_court && realm_meadow_photo){
+ 				vec4 court=paid_workcourt(p,tone,surface_dx,surface_dy,sight);

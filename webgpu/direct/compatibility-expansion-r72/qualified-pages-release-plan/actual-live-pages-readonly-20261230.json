@@ -1,0 +1,55 @@
+{
+  "scope": "read-only actual public checks 2026-12-30T10:40Z; current settings endpoint unauthenticated404, no inference of current settings",
+  "root": {
+    "url": "https://penny323mo.github.io/valley-crown/",
+    "http": 200,
+    "bytes": 4798,
+    "sha256": "ea1297dfc93ebe6b40f0869de2aab0b543b30def168bef8e35778435c5e779e0",
+    "observed_build": "R15",
+    "last_modified": "2026-12-29T00:04:46Z",
+    "cache_control": "max-age=600"
+  },
+  "latest_public_deployment": {
+    "id": 8917663960,
+    "sha": "f56f9957a1115554fb419dca67f3b98cc1219569",
+    "ref": "main",
+    "created_at": "2026-12-29T00:03:36Z",
+    "updated_at": "2026-12-29T00:04:54Z",
+    "environment": "github-pages",
+    "statuses_url": "https://api.github.com/repos/penny323mo/valley-crown/deployments/8917663960/statuses"
+  },
+  "latest_status": {
+    "id": 26063048255,
+    "state": "success",
+    "created_at": "2026-12-29T00:04:54Z",
+    "updated_at": "2026-12-29T00:04:54Z",
+    "log_url": "https://github.com/penny323mo/valley-crown/actions/runs/52413589062/job/162131399469",
+    "environment_url": "https://penny323mo.github.io/valley-crown/"
+  },
+  "workflow_run": {
+    "id": 52413589062,
+    "name": "Publish Valley Crown R15 playable alpha once",
+    "path": ".github/workflows/pages-r15-playable-20261229.yml",
+    "head_sha": "f56f9957a1115554fb419dca67f3b98cc1219569",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "html_url": "https://github.com/penny323mo/valley-crown/actions/runs/52413589062",
+    "updated_at": "2026-12-29T00:04:54Z"
+  },
+  "current_pages_settings_verified": false,
+  "quota_verified": false,
+  "deployment_action": false,
+  "vercel_readonly_team_check": {
+    "team_slug": "penny323s-projects",
+    "repo_id": "1448921570",
+    "repo_name_search": "valley-crown",
+    "repo_url": "https://github.com/penny323mo/valley-crown",
+    "matching_project_count_by_each_filter": 0,
+    "previous_main_push_sha": "a79d8071c94f3a86d81c31f603666fc5cafd7a24",
+    "matching_deployments_for_sha": 0,
+    "actual_quota_metric_verified": false,
+    "scope": "read-only connector exact filters on named team; no claim about other teams, no current Fast Data Transfer/Storage usage from these tools"
+  }
+}

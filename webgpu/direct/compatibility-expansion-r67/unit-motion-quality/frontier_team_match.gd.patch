@@ -1,0 +1,29 @@
+--- a/frontier_team_match.gd
++++ b/frontier_team_match.gd
+@@ -6,6 +6,8 @@
+ signal forward_depot_delivered(owner:int,worker:int,flag:int,kind:int,amount:int)
+ # Presentation-only event, never stored in actors/saves, no target identity.
+ signal mounted_visual_action_committed(actor_id:int,source_tick:int)
++# R67 presentation-only signal, actual post-damage only; never serialized.
++signal infantry_visual_action_committed(actor_id:int,source_tick:int,action:String)
+ ## Native team simulation prototype, intentionally not connected to the live
+ ## two-player Realm. Commands are seat-authorized; this is not a network server.
+ const Layout=preload("res://frontier_map_layout.gd")
+@@ -1733,6 +1735,9 @@
+ 	a.cool=spec.get("cooldown",1.0)
+ 	# Same existing committed native game action; no visual event during approach.
+ 	# No listener/default cost or model/save field, and no target/path/amount.
++	if float(target.data.hp)<actual_prior_target_hp and infantry_visual_action_committed.has_connections():
++		if a.kind in ["spear","bow"]:infantry_visual_action_committed.emit(int(a.id),ticks,"attack")
++		if order.kind=="unit" and target.data.hp>0. and target.data.kind in ["spear","bow"]:infantry_visual_action_committed.emit(int(order.id),ticks,"hit")
+ 	if a.kind=="horse" and float(target.data.hp)<actual_prior_target_hp and mounted_visual_action_committed.has_connections():
+ 		mounted_visual_action_committed.emit(int(a.id),ticks)
+ 	if target.data.hp>0.0:return
+@@ -1763,6 +1768,7 @@
+ 		var dealt:float=minf(target.hp,hit)
+ 		target.hp=maxf(0.0,target.hp-hit)
+ 		s.watch_ready=ticks+WATCHTOWER_INTERVAL
++		if dealt>0. and target.hp>0. and target.kind in ["spear","bow"] and infantry_visual_action_committed.has_connections():infantry_visual_action_committed.emit(int(target.id),ticks,"hit")
+ 		watchtower_fired.emit(s.owner,i,target.id,dealt)
+ 
+ func claim(seat:int,id:int)->bool:

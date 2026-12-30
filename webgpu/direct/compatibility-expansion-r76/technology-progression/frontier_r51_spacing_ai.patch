@@ -1,0 +1,30 @@
+--- a/frontier_r51_spacing_ai.gd
++++ b/frontier_r51_spacing_ai.gd
+@@ -35,6 +35,7 @@
+ ## Paid population growth is deliberately subordinate to every inherited
+ ## purchase, defense, charter, recovery and secure siege decision.
+ const CompetitiveGrowth=preload("res://frontier_r76_competitive_growth.gd")
++const R76ResearchPolicy=preload("res://frontier_r76_research_ai_policy.gd")
+ var competitive_growth=CompetitiveGrowth.new()
+ func _economy(seat:int,p:Dictionary)->void:
+ 	var g=match_state
+@@ -59,4 +60,19 @@
+ 		var a:Dictionary=g.people[id]
+ 		if worker_before.has(id) and worker_before[id]==[a.mode,a.job,a.phase,a.goal,a.cargo,a.work]:
+ 			unchanged.append(id)
++	# Record actual current worker commands immediately before this lower
++	# priority growth step, not its diagnostic tape (never decision input).
++	var before_growth:Dictionary={}
++	for id:int in p.worker_ids:
++		var a:Dictionary=g.people[id]
++		before_growth[id]=[a.mode,a.job,a.phase,a.goal,a.cargo,a.work,a.cursor,a.pace]
++	var old_ready:int=p.worker_ready
++	var old_sites:int=g.sites.size()
+ 	competitive_growth.tick(g,seat,p,ordinary.field,surplus_reserve,unchanged,Callable(self,"_op_record"))
++	# Only the last unused economy decision may consider research. No
++	# same-step spending or competing hire/build/resume/idle reassignment.
++	if before!=g.bank(seat) or old_ready!=p.worker_ready or old_sites!=g.sites.size():return
++	for id:int in p.worker_ids:
++		var a:Dictionary=g.people[id]
++		if before_growth.get(id)!=[a.mode,a.job,a.phase,a.goal,a.cargo,a.work,a.cursor,a.pace]:return
++	R76ResearchPolicy.consider(self,seat,p,before,surplus_reserve)

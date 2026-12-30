@@ -1,0 +1,35 @@
+{
+  "scope": "real native screenshot crops only; same viewport box and apparent camera composition but native time/entity poses may differ; subjective sparse foliage visual regression, no whole scene quality claim",
+  "captures": [
+    {
+      "path": "actual-r81-before-native-forest-crop.png",
+      "source_sha256": "133afeba99c21e64a68b647a3047696dae44dc78e35dbdcdb29578c2a5732574",
+      "crop_sha256": "90440ea01a2ec08bfcd8522eda4c19260d6875d2274f6e02349fc0998019cd3a",
+      "box": [
+        260,
+        208,
+        695,
+        401
+      ],
+      "raster": [
+        960,
+        540
+      ]
+    },
+    {
+      "path": "actual-r83-after-native-forest-crop.png",
+      "source_sha256": "2df7b2c3ec2225fdcfcc5307f5e690c98da4ae5b9147e4c16f8b8ccfc726f2fe",
+      "crop_sha256": "6ffba21660a69a927563623b0e11676d4d534ea21c035cd64949c0989d08a81a",
+      "box": [
+        260,
+        208,
+        695,
+        401
+      ],
+      "raster": [
+        960,
+        540
+      ]
+    }
+  ]
+}

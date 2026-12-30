@@ -1,0 +1,92 @@
+# R82 observational diagnostic. Preserve the exact R81 candidate loop,
+# commands and tick count; distinguish no candidate, refusal, paid hold.
+func _bump_build(d:Dictionary,key:String):
+	d[key]=int(d.get(key,0))+1
+func _build_actor_state(g,id:int)->Dictionary:
+	var row:=_actor_sample(g,id)
+	if not g.people.has(id):return row
+	var a:Dictionary=g.people[id]
+	var traffic:Dictionary=g.traffic_states.get(id,{})
+	row["traffic"]={"mode":traffic.get("mode",""),"wait":traffic.get("wait",0),"attempts":traffic.get("attempts",0),"hold":traffic.get("hold",false)}
+	if a.cursor<a.path.size():
+		var next:Vector2i=a.path[a.cursor]
+		var owned:int=g._owned_traffic_cells(a).get(next,-1)
+		row["next"]=_cell(next)
+		row["next_terrain_free"]=g._free(next)
+		row["next_owned_blocker"]=owned
+		if owned>=0:row["blocking_actor"]=_actor_sample(g,owned)
+	return row
+func _build_site_state(g,index:int,original_builder:int)->Dictionary:
+	var site:Dictionary=g.sites[index]
+	var row:Dictionary={"tick":g.ticks,"id":index,"pos":_cell(site.pos),"exit":_cell(site.exit),"remaining":site.remaining,"done":site.done,"hp":site.get("hp",0.0),"builder":site.builder,"original_actor":_build_actor_state(g,original_builder)}
+	if site.builder>=0 and site.builder!=original_builder:row["current_actor"]=_build_actor_state(g,site.builder)
+	return row
+func build_paid(g,kind:String)->int:
+	var entry:Vector2i=g.players[0].entry
+	var candidates:Array=g.map.area(entry,22)
+	candidates.sort_custom(func(a,b):return g.map.distance(a-entry)<g.map.distance(b-entry))
+	var counts:Dictionary={}
+	var trials:Array=[]
+	var history:Array=[]
+	var diag:Dictionary={"tick":g.ticks,"entry":_cell(entry),"start_age":g.players[0].age,"economy_profile":g.economy_profile,"bank":g.bank(0),"cost":g._building_spec(kind).get("cost",[]),"farm_count":g.farm_count(0),"can_order":g._can_order(0),"candidate_radius":22,"minimum_distance":8,"candidates":candidates.size(),"counts":counts,"attempts":trials,"paid_site_samples":history,"initial_workers":g.players[0].worker_ids.map(func(id):return _actor_sample(g,id)),"traffic_counts_before":g.traffic_counts.duplicate()}
+	evidence["build_diagnostic_"+kind]=diag
+	var checks:=0
+	for site:Vector2i in candidates:
+		_bump_build(counts,"visited")
+		if g.map.distance(site-entry)<8:
+			_bump_build(counts,"excluded_near_entry");continue
+		var footprint:Array=g.site_footprint(kind,site)
+		if not footprint.all(func(c):return g._visible(0,c) and g._free(c) and not g.map.artery_cells.has(c)):
+			if footprint.any(func(c):return not g._visible(0,c)):_bump_build(counts,"footprint_fog")
+			elif footprint.any(func(c):return not g._free(c)):_bump_build(counts,"footprint_terrain_or_structure")
+			else:_bump_build(counts,"footprint_artery")
+			continue
+		if g.people.values().any(func(a):return a.hp>0. and a.pos in footprint):
+			_bump_build(counts,"footprint_live_actor");continue
+		_bump_build(counts,"fixture_footprint_pass")
+		var attempted:=false
+		for id:int in g.players[0].worker_ids:
+			var a:Dictionary=g.people[id]
+			if a.hp<=0. or a.mode=="build" or a.cargo>0:
+				if a.hp<=0.:_bump_build(counts,"worker_dead")
+				elif a.mode=="build":_bump_build(counts,"worker_building")
+				else:_bump_build(counts,"worker_loaded")
+				continue
+			if kind=="barracks" and not g.preview_open_barracks(0,id,site):
+				_bump_build(counts,"barracks_preview_refused");continue
+			checks+=1
+			attempted=true
+			var before:Array=g.bank(0)
+			var contacts:Array=g.site_contact(kind,site)
+			var visible_free_contacts:Array=contacts.filter(func(c):return g._visible(0,c) and g._free(c))
+			var attempt:Dictionary={"site":_cell(site),"worker":_build_actor_state(g,id),"bank_before":before,"sites_before":g.sites.size(),"visible_free_contacts":visible_free_contacts.map(func(c):return _cell(c)),"flag_stock_in_footprint":footprint.any(func(c):return g.live_flag_stock_at(c)),"own_drive_clear":g._clears_home_drive(g.players[0],footprint),"required_farm_contacts":g.farm_capacity(),"footprint_cells":footprint.size()}
+			trials.append(attempt)
+			if g.build_open(0,id,kind,site):
+				var index:int=g.sites.size()-1
+				attempt["accepted"]=true
+				attempt["bank_after"]=g.bank(0)
+				attempt["sites_after"]=g.sites.size()
+				history.append(_build_site_state(g,index,id))
+				check(cost_delta(before,g.bank(0))==g._building_spec(kind).cost,"actual paid "+kind+" construction")
+				for tick:int in 400:
+					if g.sites[index].done:
+						history.append(_build_site_state(g,index,id))
+						diag["outcome"]="paid_completed"
+						diag["traffic_counts_after"]=g.traffic_counts.duplicate()
+						return index
+					g.advance_ticks(1)
+					if tick%25==24:history.append(_build_site_state(g,index,id))
+				diag["outcome"]="paid_unfinished_400_ticks"
+				diag["final_site"]=_build_site_state(g,index,id)
+				diag["traffic_counts_after"]=g.traffic_counts.duplicate()
+				return -1
+			attempt["accepted"]=false
+			attempt["bank_after"]=g.bank(0)
+			attempt["sites_after"]=g.sites.size()
+			check(g.bank(0)==before,"refused construction not charged")
+			break
+		if not attempted:_bump_build(counts,"no_eligible_attempt_for_site")
+		if checks>=24:break
+	diag["outcome"]="native_refused_all_attempts" if checks>0 else "no_fixture_attempt"
+	diag["traffic_counts_after"]=g.traffic_counts.duplicate()
+	return -1

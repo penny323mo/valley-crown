@@ -1,0 +1,530 @@
+{
+  "actual_prior_r55_receipt_sha256": "827a3da2ac1c465df3cc1588c497306ed295fb5783883293c1e374ac4d2d5b19",
+  "added": {
+    "frontier-six-r57-parallel-corrected-visual-pilot.html": {
+      "bytes": 6197,
+      "sha256": "84e017c5a9adce12e242af55d35def13fc5066bdc6a36ed9dc2a83b70ec5baf9"
+    },
+    "runtime/boot_verified_parallel_r57_corrected_visual.mjs": {
+      "bytes": 3289,
+      "sha256": "ae1764a68837dbffd098202604474973ef91cae750043d02350036ab1f8ee571"
+    },
+    "runtime/compatibility-parallel-host-r57-corrected-visual.mjs": {
+      "bytes": 17683,
+      "sha256": "b29270b4b5ff47eed6cbf6adf3c4bab50b950be393d1723f06f19a9ef02d4774"
+    },
+    "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs": {
+      "bytes": 41271,
+      "sha256": "ea2e8bf727cbce9ca2033625a8c3c0c3861e3a3e763cd9d04891791ba86796eb"
+    },
+    "runtime/compatibility-parallel-woodland-corrected-r56.mjs": {
+      "bytes": 14707,
+      "sha256": "4b979cac2875516e0bc9a212297e3f44072da0b23097694c94accd72c325bdc4"
+    },
+    "runtime/leaf-correction-pins-r56.mjs": {
+      "bytes": 4869,
+      "sha256": "598b5ac55e1685230fd82e313efbe0ec065949b00f606c8f581fb73601535416"
+    },
+    "runtime/parallel-ground-r57-photo.mjs": {
+      "bytes": 11642,
+      "sha256": "5bff9e8d235c52495ef298e9a9c68fcefebb9bde7bc48c033f929bedd1e608f7"
+    },
+    "runtime/parallel-road-photo-r57.mjs": {
+      "bytes": 5655,
+      "sha256": "9dac325f73c647ffa579116c8323bd898c7159bcce69c859234a3ec68f68bfbf"
+    },
+    "runtime/parallel-woodland-leaf-grade-r56.mjs": {
+      "bytes": 4496,
+      "sha256": "e85b48ecc941d37034954c4634f5e1eae6b481e9973d67a04ac10474f514d22d"
+    }
+  },
+  "all_new_module_syntax_passed": true,
+  "base_manifest_sha256": "93bf3b58d5bb594ec6b3f5a7f44014028d86b7d586adcab6f93087154f24cb5e",
+  "browser": false,
+  "cache": "Not composed: cache candidate independent to avoid confounding actual art admission. All prior routes untouched.",
+  "fallback_policy": {
+    "road": "exact full HD photo source and actual constructed nodes required, otherwise explicit inherited R53 meadow-pigment material, no claim corrected visual; GPU compilation untested",
+    "woodland": "strict per-live-row geometry/source-map/leaf correction witness, otherwise original verified green stock; visual improvement unverified"
+  },
+  "inherited_file_count": 1650,
+  "inherited_hardlink_verified": true,
+  "inherited_r54_hd_assets": [
+    {
+      "bytes": 3768092,
+      "color": true,
+      "creator": "Rico Cilliers",
+      "derived": false,
+      "encoding": "image/jpeg",
+      "file": "hd-material-r54/modular_fort_01_wall_diff_2k.jpg",
+      "height": 2048,
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "officialSha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "official_asset": "https://polyhaven.com/a/modular_fort_01",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_diff_2k.jpg",
+      "role": "fort_wall_diff",
+      "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "source_asset": "modular_fort_01",
+      "width": 2048
+    },
+    {
+      "bytes": 4606374,
+      "color": false,
+      "creator": "Rico Cilliers",
+      "derived": false,
+      "encoding": "image/jpeg",
+      "file": "hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+      "height": 2048,
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "officialSha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+      "official_asset": "https://polyhaven.com/a/modular_fort_01",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_nor_gl_2k.jpg",
+      "role": "fort_wall_normal",
+      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "source_asset": "modular_fort_01",
+      "width": 2048
+    },
+    {
+      "bytes": 3485850,
+      "color": false,
+      "creator": "Rico Cilliers",
+      "derived": false,
+      "encoding": "image/jpeg",
+      "file": "hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+      "height": 2048,
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "officialSha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+      "official_asset": "https://polyhaven.com/a/modular_fort_01",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/modular_fort_01/modular_fort_01_wall_arm_2k.jpg",
+      "role": "fort_wall_arm",
+      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "source_asset": "modular_fort_01",
+      "width": 2048
+    },
+    {
+      "bytes": 4766204,
+      "color": true,
+      "creator": "Charlotte Baglioni",
+      "derived": false,
+      "encoding": "image/jpeg",
+      "file": "hd-material-r54/leafy_grass_diff_2k.jpg",
+      "height": 2048,
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "officialSha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "official_asset": "https://polyhaven.com/a/leafy_grass",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg",
+      "role": "meadow_diff",
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "source_asset": "leafy_grass",
+      "width": 2048
+    },
+    {
+      "bytes": 2788295,
+      "color": true,
+      "creator": "Rob Tuytel",
+      "derived": false,
+      "encoding": "image/jpeg",
+      "file": "hd-material-r54/grass_path_2_diff_2k.jpg",
+      "height": 2048,
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "officialSha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "official_asset": "https://polyhaven.com/a/grass_path_2",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_diff_2k.jpg",
+      "role": "earth_diff",
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "source_asset": "grass_path_2",
+      "width": 2048
+    },
+    {
+      "bytes": 6047262,
+      "color": false,
+      "creator": "Charlotte Baglioni",
+      "derived": false,
+      "encoding": "image/jpeg",
+      "file": "hd-material-r54/leafy_grass_nor_gl_2k.jpg",
+      "height": 2048,
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "officialSha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "official_asset": "https://polyhaven.com/a/leafy_grass",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_nor_gl_2k.jpg",
+      "role": "meadow_normal",
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "source_asset": "leafy_grass",
+      "width": 2048
+    },
+    {
+      "bytes": 2506245,
+      "color": false,
+      "creator": "Rob Tuytel",
+      "derived": false,
+      "encoding": "image/jpeg",
+      "file": "hd-material-r54/grass_path_2_nor_gl_2k.jpg",
+      "height": 2048,
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/license",
+      "officialSha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "official_asset": "https://polyhaven.com/a/grass_path_2",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grass_path_2/grass_path_2_nor_gl_2k.jpg",
+      "role": "earth_normal",
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "sourceDimensions": [
+        2048,
+        2048
+      ],
+      "source_asset": "grass_path_2",
+      "width": 2048
+    }
+  ],
+  "inherited_r54_hd_source_manifest_sha256": "5316db5698127896b72240f0705269b80ef534e1e53d68b6c2a30c414a1d3261",
+  "inherited_r54_hd_transfer_bytes": 27968322,
+  "inherited_r55_visual_asset_transfer_bytes": 10546422,
+  "inherited_r55_visual_assets": [
+    {
+      "bytes": 2957222,
+      "derived": true,
+      "destination": "assets/character-r55/rough_linen_neutral_diff_r55_2k.png",
+      "dimensions": [
+        2048,
+        2052
+      ],
+      "role": "diffuse",
+      "sha256": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682"
+    },
+    {
+      "bytes": 3849356,
+      "derived": false,
+      "destination": "assets/character-r55/rough_linen_nor_gl_2k.jpg",
+      "dimensions": [
+        2048,
+        2052
+      ],
+      "role": "normal",
+      "sha256": "c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6"
+    },
+    {
+      "bytes": 1901988,
+      "destination": "assets/woodland-hd-r55/scots-pine-lod1.glb",
+      "embedded_material_dimensions_verified_offline": true,
+      "sha256": "9b6b04bd8c42f94abb5f6553106642eec808439ae2309846583b915c9b1c8d90",
+      "source_manifest": "source-manifest.json",
+      "source_model": "pine-mature"
+    },
+    {
+      "bytes": 1837856,
+      "destination": "assets/woodland-hd-r55/norway-spruce-lod1.glb",
+      "embedded_material_dimensions_verified_offline": true,
+      "sha256": "1a99b9b1d8c5307337c204e4db26cecaf6493e4c2e11f51f6254d822dd1e6d07",
+      "source_manifest": "source-manifest.json",
+      "source_model": "spruce-mature"
+    }
+  ],
+  "lanes": [
+    "R56 authentic woodland leaf material/alpha correction",
+    "R57 exact original 2K grass path photo current-road blend"
+  ],
+  "native_identity_unchanged": true,
+  "native_manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+  "native_pack": {
+    "bytes": 58390640,
+    "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+    "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+  },
+  "new_native_export": false,
+  "new_visual_asset_transfer_bytes": 0,
+  "premise": "Exact private source and byte stage only; no actual browser/gameplay/new screenshot/mobile performance/native export/deployment/public change. Preserve R55 worker linen/HUD, R54 HD assets, original native authority. R56 woodland and R57 path visual improvements require real runtime witness.",
+  "prior_r55_localized_pass": true,
+  "prior_r55_whole_scope_qualified": false,
+  "prior_stage_sha256": "37b7e5171f283ee1f4c57187070e1c2fb79d6728e6d6cb4d911eeee3c9125fc4",
+  "private": true,
+  "public": false,
+  "relative_local_import_edges": [
+    [
+      "frontier-six-r57-parallel-corrected-visual-pilot.html",
+      "runtime/boot_verified_parallel_r57_corrected_visual.mjs"
+    ],
+    [
+      "runtime/boot_verified_parallel_r57_corrected_visual.mjs",
+      "runtime/compatibility-parallel-host-r57-corrected-visual.mjs"
+    ],
+    [
+      "runtime/boot_verified_parallel_r57_corrected_visual.mjs",
+      "runtime/parallel-pack-admission-r46.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-authority-r46.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-context-r53.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-interaction-r53.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-mobile-hud-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r57-corrected-visual.mjs",
+      "runtime/compatibility-six-gesture-feedback-r44.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-host-r57-corrected-visual.mjs",
+      "runtime/parallel-pack-admission-r46.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-authority-r46.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-contact-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-keep-masonry-r48.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-mature-house-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-ore-outcrop-r47-art.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-stock-fit-r47-art.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-stone-helm-r47-art.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-warden-hall-r53.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-woodland-corrected-r56.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-parallel-worker-linen-r55.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-six-art-r41.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-six-keep-court-r45.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-six-keep-finish-r43.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/compatibility-six-work-pump-r40.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/hd-material-sources-r54.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/parallel-ground-r57-photo.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/parallel-hardware-lighting-r54.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/parallel-road-photo-r57.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/tevy-catalog-loader.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-scene-r57-corrected-visual.mjs",
+      "runtime/verified-decoder-byte-pool.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-woodland-corrected-r56.mjs",
+      "runtime/parallel-woodland-leaf-grade-r56.mjs"
+    ],
+    [
+      "runtime/compatibility-parallel-woodland-corrected-r56.mjs",
+      "runtime/woodland-pins-r55.mjs"
+    ],
+    [
+      "runtime/parallel-ground-r57-photo.mjs",
+      "runtime/actual-topology.mjs"
+    ],
+    [
+      "runtime/parallel-ground-r57-photo.mjs",
+      "runtime/compatibility-parallel-authority-r46.mjs"
+    ],
+    [
+      "runtime/parallel-road-photo-r57.mjs",
+      "runtime/actual-topology.mjs"
+    ],
+    [
+      "runtime/parallel-road-photo-r57.mjs",
+      "runtime/hd-material-sources-r54.mjs"
+    ],
+    [
+      "runtime/parallel-woodland-leaf-grade-r56.mjs",
+      "runtime/leaf-correction-pins-r56.mjs"
+    ]
+  ],
+  "route": "frontier-six-r57-parallel-corrected-visual-pilot.html",
+  "schema": "vc-r57-private-parallel-corrected-visual-stage/1",
+  "source_ledger": {
+    "road": {
+      "checksum_manifest_sha256": "5c5e1264be3ba02ac7cc0de47760e14934dc17a4bc02b018d772a6dca34077f9",
+      "pins": {
+        "README.md": {
+          "bytes": 4284,
+          "sha256": "b78fb186ed1dbeafea945383f0d140114e7453426f8536567f59a32f894feeae"
+        },
+        "actual-source-audit.json": {
+          "bytes": 1305,
+          "sha256": "435688d924ea80e3ded302496a32a5314f496f1ecd535300784173ce6fbccd77"
+        },
+        "apply.py": {
+          "bytes": 4133,
+          "sha256": "0448571bcf2effe13ffd8d642a554dcddc2043e33be1f809a6780bd063d059c9"
+        },
+        "detached-scene-r57-road.mjs": {
+          "bytes": 40782,
+          "sha256": "3b30003241e30fd7418a0981dcbced13a8b505ebfd6b74b949ca596b5447fdd7"
+        },
+        "fixture-result.json": {
+          "bytes": 1703,
+          "sha256": "1e2023246ca1893eef4805b541077e0b36badf6b1db4c2d4d8e1f6db81b215fb"
+        },
+        "fixture.mjs": {
+          "bytes": 7868,
+          "sha256": "0acb4e7ea1c52bbbc3c24915bb64d17bd46ab0aefd41bedaff1e6c2a5e0c4bfb"
+        },
+        "parallel-ground-r57-photo.mjs": {
+          "bytes": 11642,
+          "sha256": "5bff9e8d235c52495ef298e9a9c68fcefebb9bde7bc48c033f929bedd1e608f7"
+        },
+        "parallel-road-photo-r57.mjs": {
+          "bytes": 5655,
+          "sha256": "9dac325f73c647ffa579116c8323bd898c7159bcce69c859234a3ec68f68bfbf"
+        }
+      }
+    },
+    "woodland": {
+      "checksum_manifest_sha256": "15961dedca6e4b381b411aa911ada9033ac3656795a0a501e98fda3c3979cddb",
+      "pins": {
+        "README.md": {
+          "bytes": 4566,
+          "sha256": "91e0487aedec6a8f9d5082401944c4b026835d543cfd177be38d57c1416b3309"
+        },
+        "analyze.cjs": {
+          "bytes": 3188,
+          "sha256": "f2f59b01c8d4430567bf540249edf5efc36e56e4d99d5652e9a390b5214cd68b"
+        },
+        "analyze_old.py": {
+          "bytes": 1270,
+          "sha256": "c7ed1e1063fa8a978e9af8ab67784c94b0e5012b9c53faa90c45b5b55111576c"
+        },
+        "apply.py": {
+          "bytes": 5673,
+          "sha256": "ae050b652dbd1161813775221e081dc9782b789c08b5c1348363c929d5a04c6b"
+        },
+        "compatibility-parallel-woodland-corrected-r56.mjs": {
+          "bytes": 14707,
+          "sha256": "4b979cac2875516e0bc9a212297e3f44072da0b23097694c94accd72c325bdc4"
+        },
+        "detached-scene-r56-corrected.mjs": {
+          "bytes": 40635,
+          "sha256": "05c22ed2881ae44aae911597a47c590bcfab0ed3b423770229648e9c71489057"
+        },
+        "detached-scene-r56-green-fallback.mjs": {
+          "bytes": 40240,
+          "sha256": "322d72733e3c6c67fd7923ae5a69dae0187d130ad1b495ca99b4c43c82b90705"
+        },
+        "fixture-result.json": {
+          "bytes": 2352,
+          "sha256": "4fbc79e3b1437c6d6073c493cc32faea9bb07b8e2b893e227c6d7df14cfd0154"
+        },
+        "fixture.mjs": {
+          "bytes": 3278,
+          "sha256": "0176bc9681258d9237e57e1d11813fd2504c138c92b03da640e8d872a620892e"
+        },
+        "leaf-correction-pins-r56.mjs": {
+          "bytes": 4869,
+          "sha256": "598b5ac55e1685230fd82e313efbe0ec065949b00f606c8f581fb73601535416"
+        },
+        "old-stock-analysis.json": {
+          "bytes": 2424,
+          "sha256": "0f27c95b168204f03e94ef95124ee37e087796d8c8ac7f93ca1c79b2925f420c"
+        },
+        "parallel-woodland-leaf-grade-r56.mjs": {
+          "bytes": 4496,
+          "sha256": "e85b48ecc941d37034954c4634f5e1eae6b481e9973d67a04ac10474f514d22d"
+        },
+        "source-albedo-analysis.json": {
+          "bytes": 22504,
+          "sha256": "db5457552848ae9259550ab3148cf62f238786ea02ee5ee751dc7d30ad90b4a3"
+        },
+        "vertex-analysis.json": {
+          "bytes": 3539,
+          "sha256": "9901e0ac1995791607b380a23310cb75c440322f64b6d4852dc47a193510954d"
+        },
+        "vertex-analysis.mjs": {
+          "bytes": 2377,
+          "sha256": "c960173e8998b2a026ce4e43f4eae5174323230bae5e30d83695ece707323d8c"
+        },
+        "visual-regression-evidence.json": {
+          "bytes": 1918,
+          "sha256": "99348323fe434e3e3a1a137ceabcb7d21df13e13a8afb537455427e62ebb960d"
+        }
+      }
+    }
+  },
+  "source_transforms_match_frozen_standalone": true
+}

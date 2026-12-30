@@ -1,0 +1,133 @@
+{
+  "actual": {
+    "attack": {
+      "actual_ordered": [
+        55
+      ],
+      "actual_orders": [
+        {
+          "actor_id": 55,
+          "mode": "attack",
+          "target_id": 56,
+          "target_kind": "unit"
+        }
+      ],
+      "actual_selected": [
+        55
+      ],
+      "cell": [
+        47.0,
+        -129.0
+      ],
+      "material": null,
+      "schema": "vc-r73-six-semantic-context/1",
+      "source_sequence": 12,
+      "source_tick": 0,
+      "target_id": 56,
+      "type": "attack_actor"
+    },
+    "box": {
+      "actual_ordered": [],
+      "actual_orders": [],
+      "actual_selected": [
+        1
+      ],
+      "cell": null,
+      "material": null,
+      "schema": "vc-r73-six-semantic-context/1",
+      "source_sequence": 4,
+      "source_tick": 0,
+      "target_id": null,
+      "type": "box_select"
+    },
+    "browser": false,
+    "failures": [],
+    "gather": {
+      "actual_ordered": [
+        1
+      ],
+      "actual_orders": [
+        {
+          "actor_id": 1,
+          "material": 1,
+          "mode": "gather",
+          "target_id": 1,
+          "target_kind": "stock"
+        }
+      ],
+      "actual_selected": [
+        1
+      ],
+      "cell": [
+        39.0,
+        -112.0
+      ],
+      "material": 1,
+      "schema": "vc-r73-six-semantic-context/1",
+      "source_sequence": 7,
+      "source_tick": 0,
+      "target_id": 1,
+      "type": "gather_stock"
+    },
+    "multi_box": {
+      "actual_ordered": [],
+      "actual_orders": [],
+      "actual_selected": [
+        1,
+        2,
+        4,
+        6
+      ],
+      "cell": null,
+      "material": null,
+      "schema": "vc-r73-six-semantic-context/1",
+      "source_sequence": 1,
+      "source_tick": 0,
+      "target_id": null,
+      "type": "box_select"
+    },
+    "native_target_hp_unchanged_before_tick": true,
+    "pass": true,
+    "physical_touch": false,
+    "public": false,
+    "scope": "real native R73 callback fixture only; enemy/own military spawned for controlled attack; no actual browser/phone gesture, no arrival/damage claim"
+  },
+  "actual_native_run": true,
+  "actual_packed_runtime": false,
+  "ancestors_unchanged": true,
+  "browser": false,
+  "deployment": false,
+  "engine_sha": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "errors": [],
+  "exit": 0,
+  "export_receipt_sha256": "eff9beb2807c3a54be64d4c78296665adae11b394fb238b24111db8a7a5e0d9c",
+  "fixture_sha256": "e4eb6d0dbfa4846fe73b3c6729a2b519dc72f8767a7e23e4362b5e752d9531a0",
+  "imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "native_log_bytes": 1415,
+  "native_log_sha256": "c23ec4f3a279aebd77523001d8b3387be4d9e4ce6da0af4a9fe6072c9b642b5f",
+  "pack_and_outputs_unchanged": true,
+  "pack_sha256": "2afcbb620ca628bd7c73783c1cdd545fa11bf5463a2ac036588ac20260aa1cce",
+  "pass": true,
+  "physical_touch": false,
+  "prior_native_proof_sha256": "706f85fb85af1a16df1f53c5a1594c10cf17511d7fcf7b71d01b8b3944a499c5",
+  "proof_source": [
+    1864,
+    "7a58713c05494c4c68e00463f8155e68c0ba44c764126d81a3a2bcd8a4aa1edf"
+  ],
+  "public": false,
+  "push": false,
+  "schema": "vc-r75-six-post-export-native-qualification/1",
+  "scope": "native source replay bound to actual packed identity; exact multi-box, raw gather order and fixture-spawned unit attack order, not physical touch/arrival/damage",
+  "semanticInputProfile": "vc-r73-six-semantic-context/1",
+  "source": [
+    1863,
+    "ca5d04e0f0ff11c5a0795b35d163115fc97d62f1ca89c0441e28754bd969f200"
+  ],
+  "source_audit_sha256": "3397ed136926ca006f032b7ba7a7578daa22b1949325d0b62d6631adb814743a",
+  "source_replay_bound_to_exact_actual_pack_and_export": true,
+  "source_unchanged": true,
+  "wall_seconds": 21.536
+}

@@ -1,0 +1,142 @@
+{
+  "actual": {
+    "actual_native_scene": true,
+    "closed": {
+      "callback_count": 1,
+      "caption": "\u5efa\u9020 +",
+      "clip": [
+        1030.0,
+        455.0,
+        118.0,
+        76.0
+      ],
+      "disabled": false,
+      "exists": true,
+      "name": "CompactGridReopen",
+      "visible_in_tree": true
+    },
+    "complete": {
+      "cap": 15,
+      "material": {
+        "actual_ground_bound": true,
+        "actual_raster_verified": false,
+        "ground_error": "",
+        "ground_sizes": [
+          2048,
+          2048
+        ],
+        "ground_source_shas": [
+          "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+          "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+        ],
+        "house_errors": {},
+        "paid_houses": [
+          {
+            "actual_footprint_cells": 9,
+            "actual_query_body_swapped": true,
+            "actual_source": "res://art/settlement/guarded-half-timbered-house-mobile.glb",
+            "native_geometry_triangles": 1779,
+            "roles": [
+              {
+                "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+                "arm_size": 1024,
+                "diff_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+                "diff_size": 2048,
+                "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+                "normal_size": 1024,
+                "role": "Timber"
+              },
+              {
+                "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+                "arm_size": 1024,
+                "diff_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+                "diff_size": 2048,
+                "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+                "normal_size": 1024,
+                "role": "Stone"
+              },
+              {
+                "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+                "arm_size": 1024,
+                "diff_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+                "diff_size": 2048,
+                "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+                "normal_size": 1024,
+                "role": "Door_Wood"
+              }
+            ],
+            "site": 1
+          }
+        ],
+        "schema": "vc-r67-duel-native-material-binding/1"
+      },
+      "tick": 134
+    },
+    "failures": [],
+    "paid": {
+      "bank_after": [
+        115,
+        65,
+        24
+      ],
+      "bank_before": [
+        115,
+        110,
+        24
+      ],
+      "cell": [
+        53,
+        -6
+      ],
+      "site": 1
+    },
+    "pass": true,
+    "physical_browser_input": false,
+    "schema": "vc-r80-duel-native-touch-context-proof/1",
+    "selected": {
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "deck": "build",
+      "house": {
+        "callback_count": 1,
+        "caption": "\u6c11\u5c45 45\u6728\n+3\u6751 +6\u5175",
+        "clip": [
+          879.0,
+          381.0,
+          132.0,
+          150.0
+        ],
+        "disabled": false,
+        "exists": true,
+        "name": "GrandAction0",
+        "visible_in_tree": true
+      },
+      "point": [
+        583.999938964844,
+        322.820861816406
+      ],
+      "worker": 1
+    },
+    "synthetic_native_input": true
+  },
+  "actual_log_sha256": "dadb1d221b477b6d54439fa27a4a4bf10930c931e0568364dafbdc377c067c2f",
+  "actual_view_sha256": "3fa8a3094441990b2ec89788f92dd00430332b8d4920fb31450e1599406ddc5f",
+  "browser": false,
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "exit": 0,
+  "export": false,
+  "fixture_check_exit": 0,
+  "fixture_check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "fixture_sha256": "5b9427ce491a15d131fec05803f990c2687f3237aefcdc8e1af4546ef15ca68f",
+  "native_actual_attempts": 1,
+  "native_runtime_pass": true,
+  "physical_browser_input": false,
+  "push": false,
+  "schema": "vc-r80-duel-native-context-actual-run/1",
+  "source_recipe_sha256": "4db78f43c7f9ae1ee66b7504bd4ad4c01e3df36fc18eb5770d50af5d5d673971",
+  "view_check_exit": 0,
+  "view_check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "Actual native 1v1 scene and fair opening map/resources. Paid open-ground house did not complete; no paid building art binding or actual rendered screenshot. No automatic retry.",
+  "pass": false,
+  "native_opening_observed": true,
+  "actual": {
+    "actual_native_only": true,
+    "failures": [
+      "native paid open-ground house"
+    ],
+    "layout_resource_totals": [
+      [
+        660,
+        840,
+        240
+      ],
+      [
+        660,
+        840,
+        240
+      ]
+    ],
+    "opening": {
+      "actual_map_width": 197,
+      "current": 2674,
+      "keep_rows": 1,
+      "road": 263,
+      "source_shader_sha": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+      "stock_rows": 10
+    },
+    "pass": false,
+    "public": false,
+    "renderer_qualified": false,
+    "schema": "vc-r67-duel-native-product-proof/1"
+  },
+  "exit_code": 1,
+  "native_log_sha256": "9ddbe7440b722dec22a1bb613165583cf67096e82624f06ffb34044e67a9c37f",
+  "native_log_bytes": 545,
+  "actual_browser": false,
+  "actual_screenshot": false
+}

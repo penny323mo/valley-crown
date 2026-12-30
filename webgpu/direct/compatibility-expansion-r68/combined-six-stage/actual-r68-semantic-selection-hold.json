@@ -1,0 +1,522 @@
+{
+  "schema": "vc-r68-six-native-first-context-ground-architecture-local-browser-smoke/1",
+  "scope": "one exact private R68 direct trusted-preview-open combined stage; physical touch selection and raw native ground action, exact ACK and same selected actor native movement; neither whole game nor phone performance",
+  "runner_sha256": "4ecb4ffa8205dfc5518f9c8d1bb385c645a676cf61abb518cae61f8066bd3bf3",
+  "stage": {
+    "stage_receipt_sha256": "d5b80159fa7dedd3695d83e621e65ec49d7f8b614522e85aca85e9dd9b7c5ab3",
+    "manifest_sha256": "2deb0e705d2fb0c1222621d683560e9f340ea63135234fbbd28b53bd3381f1a3",
+    "pack": {
+      "bytes": 58390640,
+      "path": "frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+      "sha256": "76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b"
+    },
+    "profile": "vc-r46-parallel-fronts-six/1",
+    "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+    "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+    "save_mode": "fresh_only_codec_unqualified",
+    "target_native_proof_sha256": "c34df2b4d426beef6891296dcde611f25e5336ab09fefd0768b8d29797328f5a",
+    "export_receipt_sha256": "58793548fb4569f61f2cf41948a10a93186a16c3a80148f057a53b3232fd1f59",
+    "packed_resource_proof_sha256": "1f1ea0aece2d0766b180bbce0c0aa8a7ccf2ca863ea5f331af09e952a91cba7e",
+    "prior_stage_receipt_sha256": "92c8bbf13785f6837de83ceb080c5bf2817ac2bbb5fad37fcd988b88b232c499",
+    "compose_sha256": "97f45ca46e52add799ea493dc1f288976d2ee9f5bf881d8d35a9e8e422064d0f",
+    "route": "frontier-six-r68-combined-native-first-pilot.html",
+    "art_additions": 11,
+    "ore_donor_sha256": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74",
+    "helm_donor_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+    "source_credits_verified": true,
+    "full_additions": 9,
+    "exact_hd_originals": 7,
+    "new_visual_asset_transfer_bytes": 3660183,
+    "stage_manifest_sha256": "b64762494b6205295117d3a615deeec9b5000e7183ac7bbd67a6aee960874385",
+    "architecture_preset": "balanced"
+  },
+  "native_pass": true,
+  "pass": false,
+  "opening_seconds": 20.80203317899577,
+  "elapsed_seconds": 108.285,
+  "pack_single_request_exact": true,
+  "pack_requests": [
+    {
+      "url": "http://127.0.0.1:37577/frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+      "method": "GET",
+      "resource_type": "fetch"
+    }
+  ],
+  "pack_responses": [
+    {
+      "url": "http://127.0.0.1:37577/frontier-six-r46-parallel-76e859804318be7ca2d238333530ef6ed36901759fd87147e75d6c2ac5bbc35b.pck",
+      "status": 200,
+      "content_length": "58390640"
+    }
+  ],
+  "preview_touch": {
+    "id": "vc-r46-parallel-preview",
+    "point": [
+      584,
+      508
+    ],
+    "rect": {
+      "x": 526.171875,
+      "y": 486,
+      "width": 115.65625,
+      "height": 44
+    }
+  },
+  "selection_attempted": true,
+  "selection_pass": null,
+  "selection_aim": {
+    "session": 1,
+    "sequence": 75,
+    "tick": 99,
+    "sourceAgeMs": 1648.6999999955297,
+    "camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.500000059604645,
+          0.70710676908493,
+          -0.500000059604645
+        ],
+        [
+          -0.499999970197678,
+          0.70710688829422,
+          0.499999970197678
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        -10.625,
+        0,
+        -84.6539840698242
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 31,
+      "position": [
+        -36.7879486083984,
+        37,
+        -58.4910354614258
+      ]
+    },
+    "selection": {
+      "selected": 0,
+      "visibleCount": 0,
+      "unrepresented": 0,
+      "groups": [],
+      "facility": null,
+      "selectionKey": "[[],null]"
+    },
+    "actorId": 6,
+    "point": [
+      754,
+      221
+    ],
+    "logical": [
+      754,
+      221
+    ],
+    "world": [
+      -1.27500009536743,
+      0,
+      -80.2372512817383
+    ],
+    "clip": "carry_walk",
+    "otherActorMargin": 152.00155536100215,
+    "staticCenterMargin": 118.26004116829529,
+    "score": 59.130020584147644
+  },
+  "ground_attempted": null,
+  "ground_ack_pass": null,
+  "actual_movement_pass": null,
+  "capture_count": 0,
+  "failure": "ValueError('native ACK or intent identity held: selection')",
+  "console_errors": [],
+  "page_errors": [],
+  "failed_requests": [],
+  "nonlocal_requests": [],
+  "raw_receipt_sha256": "120462156718a6d9f7e711765227cdb0d55104c2401b3114ed5587d9e9aaddab",
+  "raw_receipt_bytes": 1178500,
+  "last_poll": {
+    "elapsed_seconds": 100.275,
+    "native_tick": 97,
+    "native_active": true,
+    "profile": "vc-r46-parallel-fronts-six/1",
+    "geometry": "v45_civic_parallel_fronts_6p_native_geometry_candidate_v1",
+    "model": "v45_civic_parallel_fronts_6p_native_model_candidate_v1",
+    "session": 1,
+    "sequence": 74,
+    "tick": 97,
+    "renderer_sequence": 74,
+    "renderer_tick": 97,
+    "actual_frame": true,
+    "preview_open": true,
+    "phase": "rendered",
+    "packet_fault": null,
+    "preview_fault": null,
+    "rows": {
+      "actors": 27,
+      "sites": 2,
+      "stocks": 30,
+      "keeps": 3,
+      "flags": 2
+    },
+    "rendered_count": 20,
+    "missing_count": 0,
+    "hall_ids": [],
+    "hd_ground": true,
+    "framebuffer": [
+      1168,
+      540
+    ],
+    "linen_ids": [
+      "actor:1",
+      "actor:2",
+      "actor:3",
+      "actor:4",
+      "actor:5",
+      "actor:6",
+      "actor:7"
+    ],
+    "woodland_ids": [],
+    "static_shadow_ids": [
+      "stock:0",
+      "stock:1",
+      "stock:2",
+      "stock:3",
+      "stock:4",
+      "stock:5",
+      "stock:6",
+      "stock:7",
+      "stock:8",
+      "stock:9"
+    ],
+    "hud_mounted": true,
+    "pending_pool": {
+      "limit": 3,
+      "active": 1,
+      "queued": 0,
+      "requests": 921,
+      "deduplicated": 913,
+      "started": 8,
+      "ready": 7,
+      "failed": 0,
+      "peakActive": 3,
+      "rows": [
+        {
+          "key": "settlement:town_center",
+          "state": "ready",
+          "elapsedMs": 22350.39999999851,
+          "error": null
+        },
+        {
+          "key": "actor:worker:0",
+          "state": "ready",
+          "elapsedMs": 28468.69999999553,
+          "error": null
+        },
+        {
+          "key": "actor:spear:0",
+          "state": "ready",
+          "elapsedMs": 11516.39999999851,
+          "error": null
+        },
+        {
+          "key": "actor:bow:0",
+          "state": "ready",
+          "elapsedMs": 5013.5,
+          "error": null
+        },
+        {
+          "key": "stock:0",
+          "state": "ready",
+          "elapsedMs": 10625.5,
+          "error": null
+        },
+        {
+          "key": "stock:1",
+          "state": "ready",
+          "elapsedMs": 12738.20000000298,
+          "error": null
+        },
+        {
+          "key": "stock:2",
+          "state": "ready",
+          "elapsedMs": 12649.20000000298,
+          "error": null
+        },
+        {
+          "key": "settlement:keep-court-r48",
+          "state": "loading",
+          "elapsedMs": null,
+          "error": null
+        }
+      ]
+    }
+  },
+  "actual_trusted_preview_open_intent": {
+    "epoch": 1,
+    "session": 1,
+    "requestedAt": 32888.19999999553,
+    "trustedPreviewOpen": true,
+    "armedCurrentFrame": true,
+    "suspended": false
+  },
+  "actual_native_routed_input": {
+    "session": 1,
+    "id": 1,
+    "epoch": 1,
+    "sentAt": 98055.5,
+    "sequence": 77,
+    "tick": 101,
+    "expected": {
+      "kind": "select",
+      "actors": [],
+      "actor": 6
+    },
+    "camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.500000059604645,
+          0.70710676908493,
+          -0.500000059604645
+        ],
+        [
+          -0.499999970197678,
+          0.70710688829422,
+          0.499999970197678
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        -10.625,
+        0,
+        -84.6539840698242
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 31,
+      "position": [
+        -36.7879486083984,
+        37,
+        -58.4910354614258
+      ]
+    },
+    "projection": {
+      "session": 1,
+      "sequence": 77,
+      "tick": 101
+    },
+    "packetReceivedAt": 97899.5,
+    "packetAgeMs": 156,
+    "drawBeganAt": 97972,
+    "drawCommittedAt": 97982.60000000149,
+    "type": "world_tap_px",
+    "token": null,
+    "at": [
+      754,
+      221
+    ],
+    "a": null,
+    "b": null,
+    "pan": null,
+    "zoom": null
+  },
+  "actual_native_ack": {
+    "request_id": 1,
+    "accepted": true,
+    "session": 1,
+    "sequence": 78,
+    "tick": 103,
+    "reason": "routed_native_input",
+    "selected": [],
+    "camera": {
+      "basis": [
+        [
+          0.707106828689575,
+          0,
+          0.707106828689575
+        ],
+        [
+          0.500000059604645,
+          0.70710676908493,
+          -0.500000059604645
+        ],
+        [
+          -0.499999970197678,
+          0.70710688829422,
+          0.499999970197678
+        ]
+      ],
+      "far": 360,
+      "focus": [
+        -10.625,
+        0,
+        -84.6539840698242
+      ],
+      "keep_aspect": 1,
+      "logical_rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "near": 0.0500000007450581,
+      "orthographic_size": 31,
+      "position": [
+        -36.7879486083984,
+        37,
+        -58.4910354614258
+      ]
+    },
+    "expected": {
+      "kind": "select",
+      "actors": [],
+      "actor": 6
+    },
+    "observedOwnSelection": false
+  },
+  "actual_pointer_trace": [
+    {
+      "event": "pointerdown",
+      "pointerId": 4,
+      "at": 98038.19999999553,
+      "eventTimestampMs": 97524.5,
+      "eventDispatchLagMs": 513.6999999955297,
+      "client": [
+        754,
+        221
+      ],
+      "gestureSerial": 1,
+      "gestureStartedAt": 98039.10000000149,
+      "gestureAgeMs": 0,
+      "epoch": 1,
+      "enabled": true,
+      "pending": false,
+      "predicate": "exact-current",
+      "native": {
+        "session": 1,
+        "sequence": 77,
+        "tick": 101
+      },
+      "projection": {
+        "session": 1,
+        "sequence": 77,
+        "tick": 101
+      },
+      "hostCached": {
+        "session": 1,
+        "sequence": 75,
+        "tick": 99
+      },
+      "hostCachedFrame": true,
+      "packetReceivedAt": 97899.5,
+      "packetAgeMs": 138.69999999552965,
+      "drawBeganAt": 97972,
+      "drawCommittedAt": 97982.60000000149,
+      "projectionFrame": true,
+      "projectionInvalidated": null,
+      "cameraMatches": true,
+      "inputAllowed": true,
+      "nativePaused": false,
+      "nativePending": false,
+      "nativeRally": false,
+      "canvasVisible": true
+    },
+    {
+      "event": "pointerup",
+      "pointerId": 4,
+      "at": 98049.69999999553,
+      "eventTimestampMs": 97524.79999999702,
+      "eventDispatchLagMs": 524.8999999985099,
+      "client": [
+        754,
+        221
+      ],
+      "gestureSerial": 1,
+      "gestureStartedAt": 98039.10000000149,
+      "gestureAgeMs": 10.599999994039536,
+      "epoch": 1,
+      "enabled": true,
+      "pending": false,
+      "predicate": "exact-current",
+      "native": {
+        "session": 1,
+        "sequence": 77,
+        "tick": 101
+      },
+      "projection": {
+        "session": 1,
+        "sequence": 77,
+        "tick": 101
+      },
+      "hostCached": {
+        "session": 1,
+        "sequence": 75,
+        "tick": 99
+      },
+      "hostCachedFrame": true,
+      "packetReceivedAt": 97899.5,
+      "packetAgeMs": 150.19999999552965,
+      "drawBeganAt": 97972,
+      "drawCommittedAt": 97982.60000000149,
+      "projectionFrame": true,
+      "projectionInvalidated": null,
+      "cameraMatches": true,
+      "inputAllowed": true,
+      "nativePaused": false,
+      "nativePending": false,
+      "nativeRally": false,
+      "canvasVisible": true
+    }
+  ],
+  "actual_trusted_events": [
+    {
+      "id": "canvas",
+      "trusted": true,
+      "type": "touch",
+      "x": 584,
+      "y": 331,
+      "at": 6589
+    },
+    {
+      "id": "vc-r46-parallel-preview",
+      "trusted": true,
+      "type": "touch",
+      "x": 584,
+      "y": 508,
+      "at": 32326.69999999553
+    },
+    {
+      "id": "vc-r46-parallel-render",
+      "trusted": true,
+      "type": "touch",
+      "x": 754,
+      "y": 221,
+      "at": 98037.79999999702
+    }
+  ],
+  "actual_new_architecture_render_verified": false,
+  "actual_screenshot": false,
+  "interpretation": "Native and baseline render started. R68 removed the unbound toggle race; one trusted actual pointer down/up hit Three, exact current seq77 tick101 fresh <=156ms, actual native accepted request1 at seq78 tick103, but native selection remained [] rather than expected own actor6. Semantic selection HOLD, no actual ground gesture or movement, no new screenshot. New semantic native authority must validate actor ID/current pose/owned visibility rather than rediscover an unmatched raw pixel."
+}

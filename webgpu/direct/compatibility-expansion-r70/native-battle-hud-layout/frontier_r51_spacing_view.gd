@@ -1,0 +1,236 @@
+extends "res://frontier_v15_civic_crossroads_product_preview_view.gd"
+## Standalone native 4P spacing private scene, fresh-only.
+## Existing authoritative battlefield, camera, touch, selection, paid
+## command buttons, fog, simulation and AI; no old PCK default changes.
+const SpacingEntry=preload("res://frontier_r51_spacing_entry.gd")
+const SpacingScope=preload("res://frontier_r51_spacing_scope.gd")
+const SpacingSlotFence=preload("res://frontier_r51_spacing_slot_fence.gd")
+const SpacingPause=preload("res://frontier_r51_spacing_pause.gd")
+const SpacingBridge=preload("res://frontier_r69_startup_transition_bridge.gd")
+const R53Forecourt=preload("res://frontier_r53_spacing_gate_forecourt.gd")
+const R53RegionalTerrain=preload("res://frontier_v15_civic_crossroads_product_terrain.gd")
+const R67Title=preload("res://frontier_r67_native_immersive_title.gd")
+const R70BattleHUD=preload("res://frontier_r70_native_battle_hud_layout.gd")
+var r70_battle_hud
+const R70NativeHD=preload("res://frontier_r70_native_four_hd.gd")
+var r70_native_hd=R70NativeHD.new()
+var product_landscape
+var r53_landscape_attempted:=false
+var title_new:Button
+var session_seed:=1
+var spacing_render_bridge
+var web_readback_timer:Timer
+var last_start:Dictionary={}
+var save_busy:bool=false
+var pocket_busy:bool:
+	get:return false
+
+func _ready():
+	realm_save_flow=SpacingSlotFence.new()
+	super._ready()
+	# No old JS API, no private storage access. Host mount has exact explicit
+	# profile AND geometry gates; absent host leaves native canvas visible.
+	if OS.has_feature("web"):
+		web_readback_timer=Timer.new()
+		web_readback_timer.process_mode=Node.PROCESS_MODE_ALWAYS
+		web_readback_timer.wait_time=.5
+		web_readback_timer.timeout.connect(_publish_web_readback)
+		add_child(web_readback_timer)
+		web_readback_timer.start()
+
+func _lab_scope()->bool:
+	return lab_ready and lab_wide and lab_count==4 and SpacingScope.model(sim) and realm_difficulty=="normal"
+
+func exact_open_pad_fallback_active()->bool:return _lab_scope() and not staff_overview
+func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
+
+func _show_lab_menu():
+	if spacing_render_bridge!=null:spacing_render_bridge._restore("native_title_requested")
+	_r53_release_landscape()
+	set_process(false)
+	lab_ready=false;title_active=true;lab_count=0;lab_wide=false;lab_new_pending=false;transition_pending=false
+	if sim!=null and sim.watchtower_fired.is_connected(on_tower_fired):sim.watchtower_fired.disconnect(on_tower_fired)
+	if is_instance_valid(world):
+		remove_child(world);world.queue_free()
+	for level in get_children():
+		if level is CanvasLayer:
+			remove_child(level);level.queue_free()
+	world=null;pause_ui=null;debrief=null;bots=null;title_screen=null
+	lab_menu=CanvasLayer.new();lab_menu.name="SpacingPrivateTitle";add_child(lab_menu)
+	# One actual native title only: licensed castle presentation, real New.
+	var title_art=R67Title.new()
+	var controls:Dictionary=title_art.mount(lab_menu,self,locale)
+	title_new=controls.new_button
+	lab_status=controls.status
+	title_new.pressed.connect(request_lab_new.bind(4,true))
+
+func start_lab(count:int,wide:bool)->bool:
+	if count!=4 or not wide or not title_active or transition_pending:return false
+	var r:=SpacingEntry.start(SpacingScope.PRESET,count,session_seed)
+	last_start={"entry":r.get("ok",false),"error":r.get("error",""),"controller":SpacingScope.controller(r.get("model"),r.get("bot")),"precinct":Precinct.ready(),"grand_controls":GrandControls.assets_ready(),"storehouse":StorehouseArt.prepare()}
+	if not last_start.entry or not last_start.controller or not last_start.precinct or not last_start.grand_controls or not last_start.storehouse:
+		if is_instance_valid(lab_status):lab_status.text="四人地圖未能建立｜未修改存檔"
+		return false
+	set_process(false)
+	if sim!=null and sim.watchtower_fired.is_connected(on_tower_fired):sim.watchtower_fired.disconnect(on_tower_fired)
+	sim=r.model;session_seed=r.seed;lab_count=4;lab_wide=true;lab_ready=true;lab_error="";realm_difficulty="normal"
+	# Build real view with old controller selection and old save UI disabled.
+	enable_bots=false
+	var ok:=rebuild_map_view("grand_estates_realm","stronghold")
+	last_start["rebuild"]=ok
+	if not ok:
+		_show_lab_menu();lab_status.text="未能重建四人戰場";return false
+	bots=r.bot;enable_bots=true
+	last_start["pause_mount"]=_mount_spacing_pause()
+	last_start["bound_controller"]=SpacingScope.controller(sim,bots)
+	last_start["view_scope"]=SpacingScope.active_view(self)
+	last_start["no_legacy_save_button"]=is_instance_valid(pause_ui) and not is_instance_valid(pause_ui.save_button)
+	if not last_start.pause_mount or not last_start.bound_controller or not last_start.view_scope or not last_start.no_legacy_save_button:
+		_show_lab_menu();lab_status.text="未能建立獨立四人控制器";return false
+	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="交通改良｜本次不儲存"
+	# Install only after native scene + real pause controls are bound. Unknown
+	# hierarchy retains the old native layout; no actual order is replaced.
+	r70_battle_hud=R70BattleHUD.new()
+	if not r70_battle_hud.mount(self):r70_battle_hud=null
+	set_process(true)
+	return true
+
+# Preserve existing real pause-button geometry; mount actual no-save
+# lifecycle with visible confirmation. No hidden or fabricated commands.
+func _mount_spacing_pause()->bool:
+	if not is_instance_valid(pause_ui):return false
+	var old=pause_ui
+	var parent:=old.get_parent() as Control
+	if parent==null:return false
+	var anchors:Array=[old.open_button.anchor_left,old.open_button.anchor_top,old.open_button.anchor_right,old.open_button.anchor_bottom]
+	var offsets:Array=[old.open_button.offset_left,old.open_button.offset_top,old.open_button.offset_right,old.open_button.offset_bottom]
+	parent.remove_child(old);old.queue_free()
+	pause_ui=SpacingPause.new()
+	pause_ui.mount_fresh(parent,locale,map_panel.back(false),realm_high_quality)
+	pause_ui.open_button.anchor_left=anchors[0];pause_ui.open_button.anchor_top=anchors[1];pause_ui.open_button.anchor_right=anchors[2];pause_ui.open_button.anchor_bottom=anchors[3]
+	pause_ui.open_button.offset_left=offsets[0];pause_ui.open_button.offset_top=offsets[1];pause_ui.open_button.offset_right=offsets[2];pause_ui.open_button.offset_bottom=offsets[3]
+	pause_ui.toggle_requested.connect(toggle_match_pause)
+	pause_ui.quality_requested.connect(toggle_realm_render_quality)
+	pause_ui.return_requested.connect(_request_spacing_title)
+	pause_ui.confirm_requested.connect(_confirm_spacing_title)
+	pause_ui.set_paused(match_paused,false)
+	return not is_instance_valid(pause_ui.save_button) and is_instance_valid(pause_ui.find_child("ReturnPocketTitle",true,false))
+
+func _request_spacing_title():
+	if SpacingScope.active_view(self) and match_paused and pause_ui is SpacingPause:
+		pause_ui.ask("title","返回主選單？此戰局未提供儲存，進度將不保留。")
+func _confirm_spacing_title(action:String):
+	if action=="title" and SpacingScope.active_view(self) and match_paused and pause_ui is SpacingPause:
+		_finish_spacing_title.call_deferred(sim.get_instance_id())
+func _finish_spacing_title(model_id:int):
+	if SpacingScope.active_view(self) and match_paused and sim.get_instance_id()==model_id:
+		_show_lab_menu()
+
+func _publish_web_readback():
+	if spacing_render_bridge==null:
+		var candidate=SpacingBridge.new(self)
+		if candidate.mount_web():spacing_render_bridge=candidate
+		else:candidate.dispose()
+	var vp:=get_viewport().get_visible_rect()
+	var buttons:Array=[]
+	if title_active and is_instance_valid(title_new) and title_new.is_inside_tree() and title_new.is_visible_in_tree():
+		var rect:=title_new.get_global_rect()
+		var clip:=rect.intersection(vp)
+		if clip.size.x>0. and clip.size.y>0.:
+			buttons.append({"name":String(title_new.name),"enabled":not title_new.disabled,"rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"clip":[clip.position.x,clip.position.y,clip.size.x,clip.size.y]})
+	var active:=SpacingScope.active_view(self)
+	var result:Dictionary={"schema":"vc-r51-spacing-four-readback/1","viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":buttons,"active":active,"paused":match_paused if active else false,"tick":sim.ticks if active else -1,"seats":sim.players.size() if active else 0,"keep_nodes":keep_views.size() if active else 0,"fog_size":sight_now.size() if active else 0,"model_bound":active,"mount":last_start,"save_mode":"fresh_only_codec_unqualified"}
+	JavaScriptBridge.eval("window.ValleyCrownSpacingReadback="+JSON.stringify(result),true)
+
+func set_match_paused(paused:bool,background:bool=false):
+	super.set_match_paused(paused,background)
+	if paused and match_paused and spacing_render_bridge!=null:spacing_render_bridge._restore("native_pause_or_background")
+	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="交通改良｜本次不儲存"
+func command(action:String):
+	if action=="rematch":
+		if _lab_scope() and sim.winner>=0:_show_lab_menu()
+		return
+	if action in ["two","four","six","grand_toggle","grand_forestry_toggle"]:return
+	super.command(action)
+func return_to_launch_title():
+	if _lab_scope() and sim.winner>=0:_show_lab_menu()
+# Block all inherited view save/restore entry points, even direct invocation.
+func restore_lab_text(_text:String)->bool:return false
+func restore_lab_witness(_w,_count:int,_sha:String)->bool:return false
+func capture_realm_session()->Dictionary:return {"ok":false,"error":"spacing_codec_not_qualified"}
+func _capture_realm_session_for_save(_tx)->Dictionary:return {"ok":false,"error":"spacing_codec_not_qualified"}
+func restore_realm_session(_text:String)->bool:return false
+func _apply_realm_session(_r:Dictionary)->bool:return false
+func title_save_descriptor(_kind:String)->Dictionary:return {}
+func title_mirror_save_descriptor()->Dictionary:return {}
+func title_valley_save_descriptor(_count:int)->Dictionary:return {}
+func combat_title_payload()->String:return ""
+func load_depot_saved_slot()->bool:return false
+func request_realm_save_slot():return
+func finish_realm_save_slot():return
+func queue_realm_saved_slot(_resume_process:bool,_variant:bool=false,_combat:bool=false,_highlands:bool=false,_depot:bool=false,_recovery:bool=false):return
+# No native renderer-disable/recovery lease. Existing native view survives.
+func external_viewport_recovery_active()->bool:return false
+func external_viewport_resume_ready()->bool:return false
+func external_viewport_recovery_snapshot()->Dictionary:return {}
+func external_viewport_resume_from_bridge()->bool:return false
+func _exit_tree():
+	_r53_release_landscape()
+	if spacing_render_bridge!=null:
+		spacing_render_bridge.dispose();spacing_render_bridge=null
+	super._exit_tree()
+
+
+# R53 region art port: exact R50 model and existing real RegionalTerrain,
+# not old landscape/SaveScope or new simulation. R51 plain map only.
+func draw_ground(town_court:bool=false):
+	if not SpacingScope.model(sim) or staff_overview:
+		super.draw_ground(town_court);return
+	terrain_art=R53RegionalTerrain.new()
+	world.add_child(terrain_art.build(sim.map,CELL,sight_texture,true,true,true,true,true,false,true,true))
+	r70_native_hd.bind_ground(self)
+
+func refresh(delta:float):
+	super.refresh(delta)
+	if not r70_native_hd.keep_attempted and SpacingScope.active_view(self):r70_native_hd.bind_own_keep(self)
+
+func r70_native_hd_receipt()->Dictionary:return r70_native_hd.receipt(self)
+
+func _r53_release_landscape():
+	if is_instance_valid(product_landscape):product_landscape.restore()
+	product_landscape=null;r53_landscape_attempted=false
+	r70_native_hd.reset()
+
+func r53_refresh_actual_landscape()->bool:
+	if not SpacingScope.active_view(self) or terrain_art==null or not terrain_art.paid_court_enabled:return false
+	if not is_instance_valid(product_landscape):
+		if r53_landscape_attempted:return false
+		r53_landscape_attempted=true
+		var candidate=R53Forecourt.new()
+		if not candidate.mount(self):return false
+		product_landscape=candidate
+	if product_landscape.refresh(self):return true
+	product_landscape.restore();product_landscape=null
+	return false
+
+# Actual R50-only military squad dispatch: takes effect after existing point()
+# contextual attack/gather/build/selection branches have already declined.
+# Mixed workers, unknown exploration, single units, gestures and all other
+# route identities continue through the existing native implementation.
+const R66SquadFormation=preload("res://frontier_r66_spacing_squad_formation.gd")
+func group_move(cell:Vector2i)->bool:
+	if not SpacingScope.active_view(self) or not pending.is_empty() or rally_mode or match_paused or selected_group.size()<2:
+		return super.group_move(cell)
+	var result:=R66SquadFormation.issue(sim,seat,picked_units(),cell,visible_now)
+	if result.is_empty():return super.group_move(cell)
+	if result.ordered.is_empty():
+		status="未能完整排列部隊；保留原有指令。請選另一片空地。"
+		return false
+	return true
+
+
+func _r102_reflow():
+	if r70_battle_hud!=null and r70_battle_hud.active(self):
+		r70_battle_hud.reflow(self)
+	else:
+		super._r102_reflow()

@@ -1,0 +1,174 @@
+{
+  "schema": "vc-r72-actual-native-duel-placement-receipt/1",
+  "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+  "actual_runtime_runs": 1,
+  "actual_native_model_build_calls": 1,
+  "exit_code": 0,
+  "raw_log_sha256": "75c76426538cc7d779e4bbf5b83ed74f65733c4c35ace2e7c39203658dd5d0a4",
+  "source_stage_receipt_sha256": "abba7d6389fb591c7f48fdafb01ac5592857561007437b9016f6d0a74c81b0a3",
+  "unchanged_authoritative_model": {
+    "frontier_v17_civic_crossroads_timber_match.gd": "0067e929f598c4965dbc77e09d9e6863789622821b675683e93a796165016691",
+    "frontier_compact_satellite_match.gd": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+    "frontier_team_match.gd": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f",
+    "frontier_team_view.gd": "3723c14bb6423e8b6d372ef840f8cbeddbacd7ba0347e15a71e22b3c74789ea3"
+  },
+  "pass": true,
+  "actual_native_proof": {
+    "actual_native_only": true,
+    "approved_plot": {
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "cargo": 0,
+      "cell": [
+        53,
+        -6
+      ],
+      "id": 1,
+      "inspection": {
+        "full_native_route_inspection": true,
+        "ok": true,
+        "reason": "admitted"
+      },
+      "worker_mode": "gather"
+    },
+    "candidate_inspection": {
+      "full_read_only_checks": 1,
+      "local_denials": {
+        "own_unit_on_foundation": 7,
+        "reserved_road": 29,
+        "visible_obstruction": 17
+      },
+      "route_denials": {}
+    },
+    "failures": [],
+    "layout_resource_totals": [
+      [
+        660,
+        840,
+        240
+      ],
+      [
+        660,
+        840,
+        240
+      ]
+    ],
+    "legacy_candidate_reproduced": {
+      "cell": [
+        53,
+        5
+      ],
+      "id": 1,
+      "inspection": {
+        "full_native_route_inspection": false,
+        "ok": false,
+        "reason": "own_unit_on_foundation"
+      }
+    },
+    "native_materials": {
+      "actual_ground_bound": true,
+      "actual_raster_verified": false,
+      "ground_error": "",
+      "ground_sizes": [
+        2048,
+        2048
+      ],
+      "ground_source_shas": [
+        "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+        "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+      ],
+      "house_errors": {},
+      "paid_houses": [
+        {
+          "actual_footprint_cells": 9,
+          "actual_query_body_swapped": true,
+          "actual_source": "res://art/settlement/guarded-half-timbered-house-mobile.glb",
+          "native_geometry_triangles": 1779,
+          "roles": [
+            {
+              "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+              "arm_size": 1024,
+              "diff_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "diff_size": 2048,
+              "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "normal_size": 1024,
+              "role": "Timber"
+            },
+            {
+              "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+              "arm_size": 1024,
+              "diff_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+              "diff_size": 2048,
+              "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+              "normal_size": 1024,
+              "role": "Stone"
+            },
+            {
+              "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+              "arm_size": 1024,
+              "diff_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+              "diff_size": 2048,
+              "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+              "normal_size": 1024,
+              "role": "Door_Wood"
+            }
+          ],
+          "site": 1
+        }
+      ],
+      "schema": "vc-r67-duel-native-material-binding/1"
+    },
+    "opening": {
+      "actual_map_width": 197,
+      "current": 2674,
+      "keep_rows": 1,
+      "road": 263,
+      "source_shader_sha": "3b35391a99f7dc22684781a4557d7e7a6890c1ad4d02b29abdbcdb4d03cc3978",
+      "stock_rows": 10
+    },
+    "paid_house": {
+      "actual_direct_model_action": true,
+      "complete": true,
+      "footprint": 9,
+      "hud_input_tested": false,
+      "native_stage_phases": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "site": 1,
+      "wood_debit": 45
+    },
+    "pass": true,
+    "public": false,
+    "renderer_qualified": false,
+    "schema": "vc-r72-duel-native-house-placement-proof/1"
+  },
+  "checked_immediate_post_payment_bank": [
+    115,
+    65,
+    24
+  ],
+  "post_payment_bank_proven_via_exact_equality_assertion": true,
+  "historical_r67_original_failure_exact_gate_proven": false,
+  "fresh_session_reproduced_fixture_gate": {
+    "cell": [
+      53,
+      5
+    ],
+    "id": 1,
+    "inspection": {
+      "full_native_route_inspection": false,
+      "ok": false,
+      "reason": "own_unit_on_foundation"
+    }
+  },
+  "actual_screenshot": false,
+  "actual_raster_verified": false,
+  "physical_phone_performance_verified": false,
+  "public": false
+}

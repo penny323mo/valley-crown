@@ -1,0 +1,119 @@
+{
+  "schema": "vc-r70-native-battle-hud-layout-source/1",
+  "inputs": {
+    "frontier_r51_spacing_view.gd": {
+      "sha256": "68ad4c4895bb94aec5e629ec7e843d59db9af512dc2e47c40a73eb34baaffcc6",
+      "bytes": 12648
+    },
+    "frontier_team_view.gd": {
+      "sha256": "e85ca39cdc6df323a5f4a3184d7b2bac2fa8c144a3963d49fa8a28b201220046",
+      "bytes": 292352
+    },
+    "frontier_v7_field_command_hud.gd": {
+      "sha256": "7d2e7d49c45d223f4cc7276103a005bf6d3005a5dc1eea2d6af232e61b4b0ae6",
+      "bytes": 4503
+    },
+    "frontier_r66_command_art_hud.gd": {
+      "sha256": "e0d31730837711884fb4962136428478ced781f88d54ce89c66d33e72be407d2",
+      "bytes": 13350
+    },
+    "frontier_team_minimap.gd": {
+      "sha256": "dc1017fb1fb1a8ab89d6123a6c584a863ee062e7a1a6c62ff88817a1707ed255",
+      "bytes": 10382
+    },
+    "frontier_r61_native_presentation_bridge.gd": {
+      "sha256": "0f1ff13a8f2423399fe09383b9ab42f4ed09145fc4909fcd851796cfd4dbf4fa",
+      "bytes": 9339
+    },
+    "frontier_r69_startup_transition_bridge.gd": {
+      "sha256": "c28534d93e986983eede28d317f0eda19a7d4ccfa01bdeaaca2646f5d3299d92",
+      "bytes": 12839
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "sha256": "982088d05a5aeb90441e037b89f47f4d6a70a70a2bda9978133a1fdf10f4f088",
+      "bytes": 11178
+    },
+    "frontier_v21_crossroads_webgpu_bridge.gd": {
+      "sha256": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b",
+      "bytes": 83916
+    },
+    "frontier_v9_pocket_tactical_console.gd": {
+      "sha256": "65888008ab420dfde83608e6c3ec7c257372942b8ffda0c06156ba1ea5492484",
+      "bytes": 7955
+    },
+    "frontier_r67_native_immersive_title.gd": {
+      "sha256": "73e8a194b7da9541a6ecebe3420fb85fc5e7dc9111ce62dd2ca3c8fa8cd88e23",
+      "bytes": 14985
+    },
+    "frontier_r51_spacing_pause.gd": {
+      "sha256": "b2d4b8e5ccd6d7c8ae47798e7b84a361f272ce0bb4ee3bbc1bb7f802e6f22b18",
+      "bytes": 2574
+    }
+  },
+  "outputs": {
+    "frontier_r51_spacing_view.gd": {
+      "sha256": "3bda76250089461bb8142fb35df99781b41945836fa1f96dc97ab22325c03123",
+      "bytes": 13124
+    },
+    "frontier_r70_native_battle_hud_layout.gd": {
+      "sha256": "5500c27743358bf5bd6de42e934792b316744eeb3962a5673b1d6ac495d8ca6b",
+      "bytes": 15789
+    }
+  },
+  "native_title_identical": true,
+  "all_existing_native_command_and_lease_methods_identical": true,
+  "actual_resources_reparent_existing_labels": true,
+  "actual_pause_map_command_signals_unchanged": true,
+  "browser": false,
+  "native_game_runtime": false,
+  "export": false,
+  "push": false,
+  "deployment": false,
+  "combined": {
+    "base_source": [
+      1897,
+      "4fda0c066a76c7d625c251eca34844ae110ac74d60c25352da5e2fc879f16fa3"
+    ],
+    "combined_source": [
+      1898,
+      "6814ab6ec36b2a4d9ed8237773d8628b2ea1e36d0eaedd6a00d9e6b14dc1afab"
+    ],
+    "base_imports": [
+      458,
+      "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+    ],
+    "combined_imports": [
+      458,
+      "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+    ],
+    "source_differences": {
+      "frontier_r51_spacing_view.gd": {
+        "before": "68ad4c4895bb94aec5e629ec7e843d59db9af512dc2e47c40a73eb34baaffcc6",
+        "after": "3bda76250089461bb8142fb35df99781b41945836fa1f96dc97ab22325c03123"
+      },
+      "frontier_r70_native_battle_hud_layout.gd": {
+        "before": null,
+        "after": "5500c27743358bf5bd6de42e934792b316744eeb3962a5673b1d6ac495d8ca6b"
+      }
+    },
+    "entire_file_delta": {
+      "frontier_r51_spacing_view.gd": {
+        "before": "68ad4c4895bb94aec5e629ec7e843d59db9af512dc2e47c40a73eb34baaffcc6",
+        "after": "3bda76250089461bb8142fb35df99781b41945836fa1f96dc97ab22325c03123"
+      },
+      "frontier_r70_native_battle_hud_layout.gd": {
+        "before": null,
+        "after": "5500c27743358bf5bd6de42e934792b316744eeb3962a5673b1d6ac495d8ca6b"
+      }
+    },
+    "independent_no_hardlinks": true,
+    "all_native_hd_lease_model_title_imports_unchanged": true
+  },
+  "check_only": {
+    "actual_process_exit": 0,
+    "engine_version": "Godot 4.6.3.stable.official.7d41c59c4",
+    "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+    "not_runtime": true
+  }
+}

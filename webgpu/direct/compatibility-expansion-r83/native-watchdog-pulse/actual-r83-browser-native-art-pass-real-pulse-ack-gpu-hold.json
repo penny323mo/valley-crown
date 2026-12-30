@@ -1,0 +1,508 @@
+{
+  "schema": "vc-r83-actual-native-product-browser-proof/1",
+  "pack_sha256": "a93723fc9b58881a209b0071e0e08d1a12671f88de279374bcc89293c79b5e40",
+  "actual_browser_run": true,
+  "phone_performance_verified": false,
+  "public": false,
+  "deployment": false,
+  "native_pass": true,
+  "native_hd_pass": true,
+  "native_hud_pass": true,
+  "native_env_pass": true,
+  "native_arch_opening_pass": true,
+  "lease_pass": false,
+  "renewal_pass": false,
+  "trusted_input_pass": false,
+  "restoration_pass": false,
+  "pass": false,
+  "screenshots": [
+    {
+      "path": "actual-r76-native-title.png",
+      "sha256": "87e3e726fa54238d703520eff1da478b50984e378f38b6cf09e53eb1d4658c0d",
+      "bytes": 734319,
+      "actual_browser_pixels": true,
+      "qualified": true,
+      "before_state": "native-ready",
+      "after_state": "native-ready"
+    },
+    {
+      "path": "actual-native-product-before.png",
+      "sha256": "2df7b2c3ec2225fdcfcc5307f5e690c98da4ae5b9147e4c16f8b8ccfc726f2fe",
+      "bytes": 677740,
+      "actual_browser_pixels": true,
+      "qualified": true,
+      "before_state": "native-ready",
+      "after_state": "native-ready",
+      "native_hd_binding_verified": true,
+      "native_hud_geometry_verified": true,
+      "native_environment_binding_verified": true,
+      "native_architecture_opening_binding_verified": true
+    }
+  ],
+  "page_errors": [],
+  "failure": "ValueError('actual renderer HOLD: Error: R65 GPU fault/deadline')",
+  "trusted_start": [
+    {
+      "type": "pointerdown",
+      "trusted": true,
+      "pointerType": "touch",
+      "x": 223.97439575195312,
+      "y": 374.9632568359375,
+      "target": "canvas",
+      "life": null,
+      "three": false
+    },
+    {
+      "type": "pointerup",
+      "trusted": true,
+      "pointerType": "touch",
+      "x": 223.97439575195312,
+      "y": 374.9632568359375,
+      "target": "canvas",
+      "life": null,
+      "three": false
+    }
+  ],
+  "native_identity": [
+    1,
+    "-9223371868445079741"
+  ],
+  "native_opening_tick": 4,
+  "actual_native_hd": {
+    "actual_own_warden_structural_slots": [],
+    "actual_raster_verified": false,
+    "ground_error": "",
+    "ground_source_pixels": [
+      2048,
+      2048
+    ],
+    "ground_source_sha256": [
+      "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+    ],
+    "keep_error": "",
+    "native_ground_actual_bound": true,
+    "old_query_structural_slots_not_rendered": [
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+        "role": "Stone",
+        "slot": 0
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+        "role": "Castle_Stone",
+        "slot": 8
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+        "role": "Castle_Stone",
+        "slot": 12
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+        "role": "Castle_Stone",
+        "slot": 15
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+        "role": "Castle_Stone",
+        "slot": 18
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+        "role": "Castle_Stone",
+        "slot": 21
+      }
+    ],
+    "phone_verified": false,
+    "schema": "vc-r70-native-four-hd-bindings/1"
+  },
+  "actual_native_detailed_keep": {
+    "actual_mesh_roles": {
+      "dark_l1": 1260,
+      "dressed_l1": 6702,
+      "iron_l1": 84,
+      "lead_l1": 94,
+      "stone_l1": 7232,
+      "wood_l1": 228
+    },
+    "actual_native_local_bounds": [
+      -1.83013010025024,
+      0,
+      -1.22880256175995,
+      3.66026020050049,
+      3.14644479751587,
+      2.75643658638
+    ],
+    "actual_raster_verified": false,
+    "actual_visible_detail": true,
+    "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+    "binding_error": "",
+    "native_2k_structural_slots": [
+      {
+        "arm_pixels": 1024,
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+        "normal_pixels": 1024,
+        "role": "stone_l1"
+      }
+    ],
+    "old_query_triangles": 8570,
+    "original_visible_query_body_retained": true,
+    "own_seat": 0,
+    "phone_verified": false,
+    "schema": "vc-r78-native-detailed-keep-bindings/1",
+    "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+    "source_triangles": 15600,
+    "uniform_fit_scale": 0.112970984769351
+  },
+  "actual_native_hud": {
+    "actual_controls": {
+      "commands": {
+        "name": "CommandDeck",
+        "rect": [
+          820,
+          444,
+          126,
+          82
+        ],
+        "visible": true
+      },
+      "expand": {
+        "enabled": true,
+        "name": "ExpandTacticalMap",
+        "rect": [
+          171,
+          472,
+          54,
+          54
+        ],
+        "visible": true
+      },
+      "feedback": {
+        "name": "FieldFeedbackTray",
+        "rect": [
+          232,
+          471,
+          227,
+          55
+        ],
+        "visible": true
+      },
+      "header": {
+        "name": "TeamHeader",
+        "rect": [
+          14,
+          14,
+          354,
+          47
+        ],
+        "visible": true
+      },
+      "home": {
+        "enabled": true,
+        "name": "TeamHome",
+        "rect": [
+          752,
+          16,
+          72,
+          54
+        ],
+        "visible": true
+      },
+      "ledger": {
+        "name": "RealmResourceLedger",
+        "rect": [
+          19,
+          15,
+          344,
+          45
+        ],
+        "visible": true
+      },
+      "menu": {
+        "enabled": true,
+        "name": "RealmMatchMenu",
+        "rect": [
+          828,
+          16,
+          54,
+          54
+        ],
+        "visible": true
+      },
+      "minimap": {
+        "name": "TacticalMap",
+        "rect": [
+          14,
+          361,
+          150,
+          165
+        ],
+        "visible": true
+      },
+      "navigation": {
+        "name": "RealmNavigationDock",
+        "rect": [
+          749,
+          14,
+          136,
+          58
+        ],
+        "visible": true
+      },
+      "pause": {
+        "enabled": true,
+        "name": "PauseMatch",
+        "rect": [
+          892,
+          14,
+          54,
+          54
+        ],
+        "visible": true
+      },
+      "status": {
+        "name": "R70ActualMatchStatusDock",
+        "rect": [
+          375,
+          14,
+          85,
+          53
+        ],
+        "visible": true
+      }
+    },
+    "actual_css_scale": 1,
+    "actual_css_scale_measured": true,
+    "actual_geometry_hold": false,
+    "actual_layout": "bottom_corner_side",
+    "actual_layout_scale": 1,
+    "actual_layout_scale_source": "actual_web_canvas_css",
+    "actual_mounted": true,
+    "actual_native_command_identity_retained": true,
+    "actual_safe_rect": [
+      14,
+      14,
+      932,
+      512
+    ],
+    "actual_touch_min_logical": 54,
+    "actual_touch_reference_hold": false,
+    "actual_web_css_viewport": [
+      960,
+      540
+    ],
+    "schema": "vc-r72-native-hud-geometry/1"
+  },
+  "actual_native_environment": {
+    "actual_active_grove_count": 5,
+    "actual_current_groves": [
+      {
+        "id": 1,
+        "surface_count": 5,
+        "trees": 3,
+        "triangles": 6404
+      },
+      {
+        "id": 4,
+        "surface_count": 5,
+        "trees": 3,
+        "triangles": 6404
+      },
+      {
+        "id": 6,
+        "surface_count": 5,
+        "trees": 3,
+        "triangles": 6404
+      },
+      {
+        "id": 7,
+        "surface_count": 5,
+        "trees": 3,
+        "triangles": 6404
+      },
+      {
+        "id": 8,
+        "surface_count": 5,
+        "trees": 3,
+        "triangles": 6404
+      }
+    ],
+    "actual_normal_maps_bound": true,
+    "actual_raster_verified": false,
+    "forest_error": "",
+    "ground_error": "",
+    "max_current_installed_groves": 6,
+    "normal_source_pixels": [
+      1024,
+      1024
+    ],
+    "normal_source_sha256": [
+      "c8591f9b01112d33c9227d62ec2a9d0cfccdb08bc7e24c204031d9456c14e957",
+      "a1225243fbb67d244bf36ab8493c7a961dfbe9f7461f5c3bdd8abf0685d86b12"
+    ],
+    "phone_verified": false,
+    "schema": "vc-r82-native-environment/1"
+  },
+  "actual_native_architecture": {
+    "actual_raster_verified": false,
+    "current_onscreen_castle_roles": [
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+        "node": "body_dressed",
+        "normal_pixels": 1024,
+        "normal_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+        "old_diffuse_pixels": 256,
+        "role": "dressed_l1",
+        "slot": 0,
+        "source_diffuse_cw90": false,
+        "triangles": 6702,
+        "uv_scale": [
+          1,
+          1
+        ]
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+        "node": "body_wood",
+        "normal_pixels": 1024,
+        "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+        "old_diffuse_pixels": 128,
+        "role": "wood_l1",
+        "slot": 0,
+        "source_diffuse_cw90": false,
+        "triangles": 48,
+        "uv_scale": [
+          1,
+          1
+        ]
+      },
+      {
+        "arm_pixels": 1024,
+        "arm_sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+        "diffuse_pixels": 2048,
+        "diffuse_sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+        "node": "portcullis_wood",
+        "normal_pixels": 1024,
+        "normal_sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+        "old_diffuse_pixels": 128,
+        "role": "wood_l1",
+        "slot": 0,
+        "source_diffuse_cw90": false,
+        "triangles": 180,
+        "uv_scale": [
+          1,
+          1
+        ]
+      }
+    ],
+    "current_onscreen_errors": [],
+    "current_onscreen_paid_halls": [],
+    "loaded_exact_maps": [
+      "dressed_diff",
+      "dressed_normal",
+      "dressed_arm",
+      "timber_diff",
+      "timber_normal",
+      "timber_arm"
+    ],
+    "phone_verified": false,
+    "schema": "vc-r82-native-architecture-material/1",
+    "source_errors": {}
+  },
+  "actual_startup_gate_replies": [
+    {
+      "schema": "vc-r83-four-watchdog-pulse-transition/1",
+      "session": 1,
+      "request_id": 1,
+      "accepted": true,
+      "reason": "explicit_actual_native_process_pulse_scene_frozen",
+      "startup_eligibility": {
+        "explicit_opt_in": true,
+        "lease_scope": true,
+        "native_3d_enabled": true,
+        "native_can_process": true,
+        "native_input_allowed": true,
+        "native_lease": true,
+        "native_process_not_disabled": true,
+        "native_scene_valid": true,
+        "native_scope": true,
+        "native_transition": true,
+        "native_viewport_valid": true,
+        "no_debrief": true,
+        "no_expanded_map": true,
+        "no_external_count_restore": true,
+        "no_lobby": true,
+        "no_match_menu": true,
+        "no_winner": true,
+        "not_match_paused": true,
+        "not_orientation_suspended": true,
+        "same_model": true,
+        "same_session": true,
+        "seat_live": true,
+        "watchdog_always": true,
+        "watchdog_post_intent_native_process_pulse": true,
+        "watchdog_root": true,
+        "watchdog_running": true,
+        "watchdog_valid": true
+      },
+      "startup_watchdog_ack": {
+        "accepted_pulse": 197,
+        "actual_process_callback": true,
+        "clock_monotonic_ms": 180502,
+        "request_pulse": 196
+      },
+      "tick": 246,
+      "sequence": 168,
+      "selected": [],
+      "bank": [
+        171,
+        182,
+        56
+      ]
+    }
+  ],
+  "exact_pack_transfer": true,
+  "elapsed_seconds": 206.61,
+  "raw_receipt_sha256": "3fcb24f1dc165d43c4fb29463b3f8874cc2af7f4357aabf2b49022511873198b",
+  "actual_request_count": 340,
+  "actual_response_count": 340,
+  "scope": "actual native fallback title/battle and HD/HUD/terrain/architecture opening verified; real native async gate fixed and accepted, distinct actual GPU fault/deadline before active lease; sparse native raster foliage regression, no full-game or phone claim"
+}

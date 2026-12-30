@@ -1,0 +1,480 @@
+{
+  "actual_corrected_hud_source_receipt_sha256": "4000540debba902cdc3607efceba12801e27c0c051ed67a081a4646316ffc9ab",
+  "actual_export": true,
+  "actual_gpu_browser_pending": true,
+  "actual_native_hd_hud_proof": {
+    "actual": {
+      "actual_browser_overlay": false,
+      "actual_expiry_reason": "startup_transition_expired",
+      "actual_gpu": false,
+      "actual_native_hd": {
+        "actual_own_warden_structural_slots": [
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Stone",
+            "slot": 0
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 8
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 12
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 15
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 18
+          },
+          {
+            "arm_pixels": 1024,
+            "arm_sha256": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+            "diffuse_pixels": 2048,
+            "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+            "normal_pixels": 1024,
+            "normal_sha256": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+            "role": "Castle_Stone",
+            "slot": 21
+          }
+        ],
+        "actual_raster_verified": false,
+        "ground_error": "",
+        "ground_source_pixels": [
+          2048,
+          2048
+        ],
+        "ground_source_sha256": [
+          "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+          "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+        ],
+        "keep_error": "",
+        "native_ground_actual_bound": true,
+        "phone_verified": false,
+        "schema": "vc-r70-native-four-hd-bindings/1"
+      },
+      "actual_native_hud": {
+        "actual_controls": {
+          "commands": {
+            "name": "CommandDeck",
+            "rect": [
+              820.0,
+              864.0,
+              126.0,
+              82.0
+            ],
+            "visible": true
+          },
+          "expand": {
+            "enabled": true,
+            "name": "ExpandTacticalMap",
+            "rect": [
+              171.0,
+              892.0,
+              54.0,
+              54.0
+            ],
+            "visible": true
+          },
+          "feedback": {
+            "name": "FieldFeedbackTray",
+            "rect": [
+              232.0,
+              891.0,
+              227.0,
+              55.0
+            ],
+            "visible": true
+          },
+          "header": {
+            "name": "TeamHeader",
+            "rect": [
+              14.0,
+              14.0,
+              354.0,
+              47.0
+            ],
+            "visible": true
+          },
+          "home": {
+            "enabled": true,
+            "name": "TeamHome",
+            "rect": [
+              752.0,
+              16.0,
+              72.0,
+              54.0
+            ],
+            "visible": true
+          },
+          "ledger": {
+            "name": "RealmResourceLedger",
+            "rect": [
+              19.0,
+              15.0,
+              344.0,
+              45.0
+            ],
+            "visible": true
+          },
+          "menu": {
+            "enabled": true,
+            "name": "RealmMatchMenu",
+            "rect": [
+              828.0,
+              16.0,
+              54.0,
+              54.0
+            ],
+            "visible": true
+          },
+          "minimap": {
+            "name": "TacticalMap",
+            "rect": [
+              14.0,
+              781.0,
+              150.0,
+              165.0
+            ],
+            "visible": true
+          },
+          "navigation": {
+            "name": "RealmNavigationDock",
+            "rect": [
+              749.0,
+              14.0,
+              136.0,
+              58.0
+            ],
+            "visible": true
+          },
+          "pause": {
+            "enabled": true,
+            "name": "PauseMatch",
+            "rect": [
+              892.0,
+              14.0,
+              54.0,
+              54.0
+            ],
+            "visible": true
+          },
+          "status": {
+            "name": "R70ActualMatchStatusDock",
+            "rect": [
+              375.0,
+              14.0,
+              85.0,
+              53.0
+            ],
+            "visible": true
+          }
+        },
+        "actual_css_scale": null,
+        "actual_css_scale_measured": false,
+        "actual_geometry_hold": false,
+        "actual_layout": "bottom_corner_side",
+        "actual_layout_scale": 1.0,
+        "actual_layout_scale_source": "native_logical_reference_headless",
+        "actual_mounted": true,
+        "actual_native_command_identity_retained": true,
+        "actual_safe_rect": [
+          14.0,
+          14.0,
+          932.0,
+          932.0
+        ],
+        "actual_touch_min_logical": 54.0,
+        "actual_touch_reference_hold": false,
+        "actual_web_css_viewport": [],
+        "schema": "vc-r72-native-hud-geometry/1"
+      },
+      "actual_pixels": false,
+      "deployment": false,
+      "export": false,
+      "failures": [],
+      "frozen_digest": "b98d47d782a3c87e15ade40fa2af1933ba0832a75613e5015e06f4ebf7efc09b",
+      "frozen_sequence": 2,
+      "frozen_tick": 1,
+      "headless": true,
+      "heartbeat_sequence": 3,
+      "last_tick": 7,
+      "pass": true,
+      "schema": "vc-r74-native-product-hd-hud-startup-proof/1",
+      "screenshot": false,
+      "synthetic_host_attestation_for_native_state_only": true
+    },
+    "actual_gpu": false,
+    "actual_native_run": true,
+    "browser": false,
+    "process_exit": 0,
+    "proof_target_receipt_sha256": "7ceebeb6bb3046df1ed487cee23b0d92f76ddedd521cd387155f307f471a0abb",
+    "raw_native_log_sha256": "59be7f70cdd26ae0ad20eb473caf0ba19deda09e02cde1dff8209c8b6605cf09"
+  },
+  "browser": false,
+  "config": {
+    "args": [],
+    "canvasResizePolicy": 2,
+    "emscriptenPoolSize": 8,
+    "ensureCrossOriginIsolationHeaders": true,
+    "executable": "frontier-r74-native-product-lease",
+    "experimentalVK": false,
+    "fileSizes": {
+      "frontier-r74-native-product-lease.pck": 73600616,
+      "frontier-r74-native-product-lease.wasm": 37700666
+    },
+    "focusCanvas": true,
+    "gdextensionLibs": [],
+    "godotPoolSize": 4
+  },
+  "export_log_sha256": "3183fb9f7c51e02a914ed41c7f1e7068c0ea25935d8c51611112fb75ecee49f8",
+  "files": {
+    "frontier-r74-native-product-lease.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r74-native-product-lease.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r74-native-product-lease.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r74-native-product-lease.html": {
+      "bytes": 5648,
+      "sha256": "3b3bb690707ef6d600ee2eb3131896d7b5b8333fc9ee4f2904c30696be311eb9"
+    },
+    "frontier-r74-native-product-lease.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r74-native-product-lease.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-r74-native-product-lease.pck": {
+      "bytes": 73600616,
+      "sha256": "9f3acf515f29f47120d92aad797c30cbbe8813f717d44c38228b6f44e048f390"
+    },
+    "frontier-r74-native-product-lease.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r74-native-product-lease.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "imports": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "pack_sha256": "9f3acf515f29f47120d92aad797c30cbbe8813f717d44c38228b6f44e048f390",
+  "packed_resource_proof": {
+    "actual_raw_hd_files": {
+      "art/native-r70-hd/SOURCE-CREDITS.json": "9ef426a8817fcd53980d5a03050fa433b03b3b3d57352e3a449466a57593f08a",
+      "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+      "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+      "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2"
+    },
+    "base": 112,
+    "compiled_scripts": {
+      "frontier_compact_fortified_match.gd": {
+        "bytes": 2410,
+        "remap": "frontier_compact_fortified_match.gdc",
+        "sha256": "03df3429d1081231c5c54073877eb9570555f0a40bef1650571add3d81f89ce0"
+      },
+      "frontier_r49_timber_native_traffic_candidate.gd": {
+        "bytes": 8504,
+        "remap": "frontier_r49_timber_native_traffic_candidate.gdc",
+        "sha256": "4d0c1a049fb8a780760528c5712205f99204fa48726fd484ce3cdc3c671cb27f"
+      },
+      "frontier_r50_timber_reserved_contacts_candidate.gd": {
+        "bytes": 5850,
+        "remap": "frontier_r50_timber_reserved_contacts_candidate.gdc",
+        "sha256": "bcb088cbd5bc306ba091fdee18d67840b02367a5408c0b97b879e8487301a59f"
+      },
+      "frontier_r51_spacing_ai.gd": {
+        "bytes": 1578,
+        "remap": "frontier_r51_spacing_ai.gdc",
+        "sha256": "ebfbd284232493a37f79271abc5dc1556a34ae177ee48d766d9800a69e8d9c69"
+      },
+      "frontier_r51_spacing_entry.gd": {
+        "bytes": 1006,
+        "remap": "frontier_r51_spacing_entry.gdc",
+        "sha256": "21a7dafe2a4fc5cdd4a5a8c3f167267e32a47387e8349addd659ac26ab43fa3a"
+      },
+      "frontier_r51_spacing_pause.gd": {
+        "bytes": 2300,
+        "remap": "frontier_r51_spacing_pause.gdc",
+        "sha256": "5dba0fe684dd6ccaf58e995ab03000dad5ef962cda53096da8feedd2de2dd0fa"
+      },
+      "frontier_r51_spacing_render_bridge.gd": {
+        "bytes": 6159,
+        "remap": "frontier_r51_spacing_render_bridge.gdc",
+        "sha256": "048f69127a9352904d9cb3679673f10c8429002ea6958b3dd36cfbf0cbbd087a"
+      },
+      "frontier_r51_spacing_scope.gd": {
+        "bytes": 2205,
+        "remap": "frontier_r51_spacing_scope.gdc",
+        "sha256": "0cb6a66932bee7b87ddc3910cf52e9e8592d848ed6eb8864efec602e6b328c2f"
+      },
+      "frontier_r51_spacing_slot_fence.gd": {
+        "bytes": 1011,
+        "remap": "frontier_r51_spacing_slot_fence.gdc",
+        "sha256": "6a36945f176721dc68b090ae351bdf876ba9a4cf1ea806d3fd310f84ca157e9a"
+      },
+      "frontier_r51_spacing_view.gd": {
+        "bytes": 11109,
+        "remap": "frontier_r51_spacing_view.gdc",
+        "sha256": "239f0e1c67a3e318cca5cf1210deb36764bcbd26e06f6fed8ddf5c567704f2b7"
+      },
+      "frontier_r53_spacing_artist_bridge.gd": {
+        "bytes": 10023,
+        "remap": "frontier_r53_spacing_artist_bridge.gdc",
+        "sha256": "c762111efd6d1df47ad69860a659f62fa006e46d2fb9d3910d27ff87b73eead3"
+      },
+      "frontier_r53_spacing_current_terrain.gd": {
+        "bytes": 8075,
+        "remap": "frontier_r53_spacing_current_terrain.gdc",
+        "sha256": "bab654fc5a5d0ade6997c2d59cd550dd1c07e3d38494ea4b8d0c84961487206c"
+      },
+      "frontier_r53_spacing_district_contact.gd": {
+        "bytes": 13521,
+        "remap": "frontier_r53_spacing_district_contact.gdc",
+        "sha256": "d5d883f95603fcf8b1ac82add680366ce00325d85502419ac2a2f9a617d6ebdc"
+      },
+      "frontier_r53_spacing_gate_forecourt.gd": {
+        "bytes": 7212,
+        "remap": "frontier_r53_spacing_gate_forecourt.gdc",
+        "sha256": "95322565cc4b16bbed2ce3ececa1d5dbf28582a4fded14de50e97864c2408a73"
+      },
+      "frontier_r61_native_presentation_bridge.gd": {
+        "bytes": 7086,
+        "remap": "frontier_r61_native_presentation_bridge.gdc",
+        "sha256": "046c33089ebacf6c832a0076380f74a133298bb49f2991d06e198413bbffd014"
+      },
+      "frontier_r66_command_art_hud.gd": {
+        "bytes": 11888,
+        "remap": "frontier_r66_command_art_hud.gdc",
+        "sha256": "5b2267b81968ab3cfd056054976cf673d5fe267993bfba7001d87a61f21afcf1"
+      },
+      "frontier_r66_spacing_squad_formation.gd": {
+        "bytes": 6686,
+        "remap": "frontier_r66_spacing_squad_formation.gdc",
+        "sha256": "1352f289263c4507d67d9b769553719c29abd77f793072e6a812f8ccc8bc34f0"
+      },
+      "frontier_r66_tactical_regroup.gd": {
+        "bytes": 7073,
+        "remap": "frontier_r66_tactical_regroup.gdc",
+        "sha256": "fc0b46ed831960f8f4d6929cf5ebba03fbacd240aae7e22bd15fe5f14469cc4d"
+      },
+      "frontier_r67_committed_infantry_motion.gd": {
+        "bytes": 5107,
+        "remap": "frontier_r67_committed_infantry_motion.gdc",
+        "sha256": "f8c0d5f63ae8220cf7d2301c6d7c4b3b110195ddd79d11306fb22b8e9e40468b"
+      },
+      "frontier_r67_native_immersive_title.gd": {
+        "bytes": 14239,
+        "remap": "frontier_r67_native_immersive_title.gdc",
+        "sha256": "4dcddad98c2a6e60ec50c15f37890dc1b0d71ccde2e71885ba6855f29bf4d13c"
+      },
+      "frontier_r69_startup_transition_bridge.gd": {
+        "bytes": 8155,
+        "remap": "frontier_r69_startup_transition_bridge.gdc",
+        "sha256": "6483f8948f912cbec6af71965d99cb749df1679b98afc062f24baee84f203a5f"
+      },
+      "frontier_r70_native_battle_hud_layout.gd": {
+        "bytes": 15746,
+        "remap": "frontier_r70_native_battle_hud_layout.gdc",
+        "sha256": "4c563c85cc1afbe98dcc91226c41967dcbe66a7ad6e585e53e4187803cdcf69f"
+      },
+      "frontier_r70_native_four_hd.gd": {
+        "bytes": 8010,
+        "remap": "frontier_r70_native_four_hd.gdc",
+        "sha256": "40cc7881b782a1b7bfaa85c352fa2ec9bb118b8a7cf105a2f4a1d38b75d8edfc"
+      },
+      "frontier_team_match.gd": {
+        "bytes": 59329,
+        "remap": "frontier_team_match.gdc",
+        "sha256": "0b2a3e7fb65b83ff58aebc453a49e5850504605d45f13d1aa37ee8861f0ed441"
+      },
+      "frontier_team_view.gd": {
+        "bytes": 182984,
+        "remap": "frontier_team_view.gdc",
+        "sha256": "34d580bb7b70949f3eca25202db349d76b5ff63b8b0140f283b788ba5ce7262c"
+      },
+      "frontier_v15_civic_crossroads_geometry.gd": {
+        "bytes": 15589,
+        "remap": "frontier_v15_civic_crossroads_geometry.gdc",
+        "sha256": "59872fe45db42ecb497e561ddafe3188ccbd2b339a32ee48936ed771a7b731c3"
+      },
+      "frontier_v17_civic_crossroads_timber_match.gd": {
+        "bytes": 10641,
+        "remap": "frontier_v17_civic_crossroads_timber_match.gdc",
+        "sha256": "43533b3e120b41665af61ea8176679de5fea9cc0ca6c1c36554c7a521df059f3"
+      }
+    },
+    "directory_offset": 73430320,
+    "engine": [
+      4,
+      6,
+      3
+    ],
+    "entry_count": 1885,
+    "flags": 2,
+    "main_scene": "res://frontier_r51_spacing_view.tscn",
+    "no_failed_r48_or_added_proof_scripts": true,
+    "pack_format": 3,
+    "packed_scene": {
+      "bytes": 708,
+      "path": ".godot/exported/133200997/export-cc9d3fc1ee9f9521efc14da295c9b64b-frontier_r51_spacing_view.scn",
+      "sha256": "b42aa2c1d624b30b94a26ba5e95c63e91b12fc2c28c336f02c290c8a90bf4ab0"
+    },
+    "project_binary_sha256": "89a74969fbe3acf5779b0c9a22296e5c4e297f658c00dbfcc460099a85cfcdf4",
+    "renderer": "gl_compatibility",
+    "schema": "vc-r52-packed-native-spacing-resource-proof/1"
+  },
+  "post_export_route_proof_pending": true,
+  "public": false,
+  "schema": "vc-r74-actual-native-product-export/1",
+  "source": [
+    1906,
+    "f8aefcb6a85f617eee7da801574b767f4b60dd9f632cc56cd5fa9da8c32aff43"
+  ]
+}

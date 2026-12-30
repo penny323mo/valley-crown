@@ -1,0 +1,50 @@
+{
+  "schema": "vc-r79-title-overlay-on-exact-r77-source/1",
+  "r76_refinement_receipt_sha256": "5a7086de090aee5a24c77ce78928002582ff218462df8aa04b7e8371988fde2e",
+  "base_exact_source": [
+    1899,
+    "b849e420ae8fbe8340284f1e59d1d607fa19ee261cb7681650b2f03584fb339c"
+  ],
+  "candidate_exact_source": [
+    1904,
+    "a81a137bdbb6f37ec22c13c6068ab8951f307111a87c133004fe050c3bb97ba9"
+  ],
+  "old_imports_unchanged": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "full_delta": {
+    "art/native-r76-title/ASSET-CONVERSION-RECEIPT.json": {
+      "before": null,
+      "after": "56a3aad3f896ca8e8fd33ee4d94846f2fcde66c03e38deba19341e25f0e837e3"
+    },
+    "art/native-r76-title/TEVY-CASTLE-CC0.json": {
+      "before": null,
+      "after": "6ac4720ecec1f559d5fa2850605c149bf2d9d2855688a19d79453c2876a88cdc"
+    },
+    "art/native-r76-title/royal-emblem.png": {
+      "before": null,
+      "after": "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964"
+    },
+    "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": {
+      "before": null,
+      "after": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42"
+    },
+    "art/native-r76-title/valley-title-artwork.webp": {
+      "before": null,
+      "after": "5749d0bb507dba4dabae093115ba412deca5db65339a1c26618ed02c4d96a4f5"
+    },
+    "frontier_r67_native_immersive_title.gd": {
+      "before": "73e8a194b7da9541a6ecebe3420fb85fc5e7dc9111ce62dd2ca3c8fa8cd88e23",
+      "after": "078267ec0dd8010863b4c6f8c4bbe68705e10e22549a3515321018f20d7d9f84"
+    }
+  },
+  "base_unchanged": true,
+  "independent_no_hardlinks": true,
+  "actual_new_asset_import": false,
+  "actual_native_title_runtime": false,
+  "game_export": false,
+  "deploy": false,
+  "ci": false,
+  "push": false
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "vc-r80-paid-hall-composable-hooks/1",
+  "base_reference": {
+    "sha256": "f9eb2bdc3e10f68b3d9b336f2335cca207d11d09a739a0d2cedafdca59cf216e",
+    "bytes": 19265
+  },
+  "instructions": "Apply additive hooks to latest merged R51 exact scope; do not overwrite R78/R79 keep/title or live intent code. Anchor uniqueness check; if absent review current equivalent.",
+  "hooks": [
+    {
+      "anchor": "var r70_native_hd=R70NativeHD.new()",
+      "after": "\nconst R80PaidHallHD=preload(\"res://frontier_r80_native_paid_hall_hd.gd\")\nvar r80_paid_hall_hd=R80PaidHallHD.new()"
+    },
+    {
+      "anchor": "\tif active:\n\t\tresult[\"native_hd\"]=r70_native_hd_receipt()",
+      "after": "\n\t\tresult[\"native_paid_hall_hd\"]=r80_paid_hall_hd.receipt(self)"
+    },
+    {
+      "anchor": "func refresh(delta:float):\n\tsuper.refresh(delta)",
+      "after": "\n\tr80_paid_hall_hd.tick(self)"
+    },
+    {
+      "anchor": "\tr70_native_hd.reset()",
+      "before": "\tr80_paid_hall_hd.reset()\n"
+    }
+  ]
+}

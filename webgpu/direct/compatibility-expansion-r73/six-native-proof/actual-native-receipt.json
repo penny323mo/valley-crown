@@ -1,0 +1,41 @@
+{
+  "actual": {},
+  "actual_native_run": true,
+  "browser": false,
+  "candidate_imports": [
+    458,
+    "87def4e2a3ed90ef48d2fadfd4b3df58627513842f8fecd497e7bab346b9ff4d"
+  ],
+  "candidate_imports_unchanged": true,
+  "candidate_source": [
+    1853,
+    "f5d3ceeabb4aaec758ceeb139290eccc85bafcdb8f9d80da7a134b661aba8386"
+  ],
+  "deploy": false,
+  "errors": [
+    "SCRIPT ERROR: Parse Error: Could not preload resource script \"res://frontier_r73_six_semantic_context_bridge.gd\".",
+    "SCRIPT ERROR: Parse Error: Could not resolve script \"res://frontier_r73_six_semantic_context_bridge.gd\".",
+    "ERROR: Failed to load script \"res://frontier_r46_parallel_fronts_view.gd\" with error \"Parse error\".",
+    "SCRIPT ERROR: Parse Error: Could not resolve script \"res://frontier_r73_six_semantic_context_bridge.gd\".",
+    "SCRIPT ERROR: Parse Error: Could not resolve script \"res://frontier_r73_six_semantic_context_bridge.gd\".",
+    "SCRIPT ERROR: Parse Error: Could not resolve script \"res://frontier_r73_six_semantic_context_bridge.gd\".",
+    "SCRIPT ERROR: Parse Error: Could not resolve script \"res://frontier_r73_six_semantic_context_bridge.gd\".",
+    "SCRIPT ERROR: Parse Error: Cannot infer the type of \"at\" variable because the value doesn't have a set type.",
+    "ERROR: Failed to load script \"res://proof_r73_six_semantic_context.gd\" with error \"Parse error\"."
+  ],
+  "exit": 1,
+  "export": false,
+  "log_bytes": 1652,
+  "log_sha256": "fd973c56576d26a4b4899c0b3cc833ec9cf412e2215a7624b69b8df88285299d",
+  "parent_all_unchanged": true,
+  "pass": false,
+  "physical_touch": false,
+  "prior_actual_native_proof_sha256": "a84db562105bf4392c88a97a72754c187ca51d4dd966246847de326b3e8f4a52",
+  "push": false,
+  "schema": "vc-r73-six-actual-native-semantic-context-proof/1",
+  "scope": "fixture-only, box selection and accepted native raw gather and unit attack order. Own/enemy military spawned via native fixture; no arrival, delivery, damage, browser, phone or physical touch claim",
+  "semantic_profile": "vc-r73-six-semantic-context/1",
+  "source_before_sha256": "30fe6bbb42c83f59138548018665ff865ce0a91f334d84b8ac76298ceeb34096",
+  "source_post_delta": {},
+  "wall_seconds": 1.163
+}

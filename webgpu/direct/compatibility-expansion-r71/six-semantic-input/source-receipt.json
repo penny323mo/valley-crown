@@ -1,0 +1,30 @@
+{
+  "browser": false,
+  "deployment": false,
+  "export": false,
+  "inputs": {
+    "frontier_r46_parallel_fronts_scope.gd": "059df562465bda0eb664e5c8244c18c8eccc4f0b569eec52c62ca87874504709",
+    "frontier_r46_parallel_fronts_view.gd": "454573c1fbed1d1eba1640ca97fc716541c8e74e01cccc1ee5a5266ce7c20a07",
+    "frontier_r46_parallel_render_bridge.gd": "bf949724fc90a54c31ee1338eb683cc4ca77c9f46c87d4087a28efa41da6f0c2",
+    "frontier_team_match.gd": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f",
+    "frontier_team_view.gd": "3723c14bb6423e8b6d372ef840f8cbeddbacd7ba0347e15a71e22b3c74789ea3",
+    "frontier_v21_crossroads_webgpu_bridge.gd": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "6c2a275dc31bc134e3f5302d21468b56d285dbeb2a63adfb5175e5bfeb3fa80a",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "18572f4dcf3b3efe8863e7cc7222e4db952cada2aaaa33f2f63d8da494bd138e"
+  },
+  "model_rules_edit": false,
+  "native_host_opt_in": true,
+  "native_runtime_tested": false,
+  "new_pack_required": true,
+  "outputs": {
+    "frontier_r46_parallel_fronts_view.gd": "e8af262462514749bb546c2737093e9facd53ea32d2bb1b660dccd228ba84b7e",
+    "frontier_r71_six_semantic_render_bridge.gd": "702fc2f53d8834bb75275c4e3c2e35e9170cff648d8e6af8acd70f6d57f32f59",
+    "proof_r71_six_semantic_input.gd": "a1a3e326fcd7dbd9d17d63e121072601b6449e45525841d5d600ee3b307ffd17"
+  },
+  "push": false,
+  "r68_actual_failure_receipt_sha256": "120462156718a6d9f7e711765227cdb0d55104c2401b3114ed5587d9e9aaddab",
+  "schema": "vc-r71-six-semantic-native-source/1",
+  "semantic_schema": "vc-r71-six-semantic-input/1",
+  "source_base": "actual R46 native route, original 6P geometry/model/AI/slot/raw bridge unchanged",
+  "storage": false
+}

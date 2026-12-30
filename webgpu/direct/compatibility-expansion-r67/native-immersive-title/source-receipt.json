@@ -1,0 +1,69 @@
+{
+  "schema": "vc-r67-native-immersive-title-source/1",
+  "inputs": {
+    "frontier_r51_spacing_view.gd": {
+      "sha256": "8613635a6a60b1170d3cbe4a8ed8da930db29cd396600756fc1435ce14922604",
+      "bytes": 13102
+    },
+    "frontier_r61_native_presentation_bridge.gd": {
+      "sha256": "0f1ff13a8f2423399fe09383b9ab42f4ed09145fc4909fcd851796cfd4dbf4fa",
+      "bytes": 9339
+    },
+    "frontier_v9_pocket_tactical_console.gd": {
+      "sha256": "65888008ab420dfde83608e6c3ec7c257372942b8ffda0c06156ba1ea5492484",
+      "bytes": 7955
+    },
+    "frontier_v9_roster_preview_view.gd": {
+      "sha256": "d42dc0c4fac532244a1ff89a91c0f5a8142511d6bec5f5b432a180257edffdc2",
+      "bytes": 6888
+    },
+    "frontier_locale.gd": {
+      "sha256": "db085e3b9f7667c7b7c2db5e1d2715cc6f327feb63eb7ba62f66898bb7c35c78",
+      "bytes": 1085
+    },
+    "art/strongholds/stone-keep-compound.glb": {
+      "sha256": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+      "bytes": 1446116
+    },
+    "art/civic/meadow_photo.jpg": {
+      "sha256": "2b33eb01f400b4db7018ebcab0f3dd71e33e442d40dccf3f36479fe4d63a65a2",
+      "bytes": 176486
+    },
+    "art/strongholds/stone-keep-ensemble-credits.txt": {
+      "sha256": "328bf369c648afc3621a9994bc0117798e1f1cc89c027c6ab54508e77da31db4",
+      "bytes": 2949
+    },
+    "art/civic/MEADOW-PHOTO-PROVENANCE.json": {
+      "sha256": "9f5150840a7ef544c197f0125aa890f68169461eecac4981e3382472fd0dfde3",
+      "bytes": 1382
+    }
+  },
+  "outputs": {
+    "frontier_r51_spacing_view.gd": {
+      "sha256": "edde9268d8bf680b12237dd08e00fc3a5f7f1eca490a4fe66ff79b5637d551ac",
+      "bytes": 12078
+    },
+    "frontier_r67_native_immersive_title.gd": {
+      "sha256": "73e8a194b7da9541a6ecebe3420fb85fc5e7dc9111ce62dd2ca3c8fa8cd88e23",
+      "bytes": 14985
+    }
+  },
+  "start_callback_unchanged": true,
+  "view_after_start_lab_identical": true,
+  "native_lease_model_unchanged": true,
+  "artwork_only_static_viewport": true,
+  "browser": false,
+  "export": false,
+  "push": false,
+  "deployment": false,
+  "title_visual_runtime_proof": false,
+  "native_check_only": {
+    "actual_process_exit": 0,
+    "engine": "Godot 4.6.3.stable.official.7d41c59c4",
+    "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+    "isolated_exact_source_import_delta_only_expected_two_files": true,
+    "script": "res://frontier_r51_spacing_view.gd",
+    "native_runtime": false
+  }
+}

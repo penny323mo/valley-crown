@@ -1,0 +1,812 @@
+{
+  "schema": "vc-r79-title-overlay-on-exact-r77-source/1",
+  "r76_refinement_receipt_sha256": "5a7086de090aee5a24c77ce78928002582ff218462df8aa04b7e8371988fde2e",
+  "base_exact_source": [
+    1899,
+    "b849e420ae8fbe8340284f1e59d1d607fa19ee261cb7681650b2f03584fb339c"
+  ],
+  "candidate_exact_source": [
+    1904,
+    "a81a137bdbb6f37ec22c13c6068ab8951f307111a87c133004fe050c3bb97ba9"
+  ],
+  "old_imports_unchanged": [
+    458,
+    "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+  ],
+  "full_delta": {
+    "art/native-r76-title/ASSET-CONVERSION-RECEIPT.json": {
+      "before": null,
+      "after": "56a3aad3f896ca8e8fd33ee4d94846f2fcde66c03e38deba19341e25f0e837e3"
+    },
+    "art/native-r76-title/TEVY-CASTLE-CC0.json": {
+      "before": null,
+      "after": "6ac4720ecec1f559d5fa2850605c149bf2d9d2855688a19d79453c2876a88cdc"
+    },
+    "art/native-r76-title/royal-emblem.png": {
+      "before": null,
+      "after": "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964"
+    },
+    "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": {
+      "before": null,
+      "after": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42"
+    },
+    "art/native-r76-title/valley-title-artwork.webp": {
+      "before": null,
+      "after": "5749d0bb507dba4dabae093115ba412deca5db65339a1c26618ed02c4d96a4f5"
+    },
+    "frontier_r67_native_immersive_title.gd": {
+      "before": "73e8a194b7da9541a6ecebe3420fb85fc5e7dc9111ce62dd2ca3c8fa8cd88e23",
+      "after": "078267ec0dd8010863b4c6f8c4bbe68705e10e22549a3515321018f20d7d9f84"
+    }
+  },
+  "base_unchanged": true,
+  "independent_no_hardlinks": true,
+  "actual_new_asset_import": true,
+  "actual_native_title_runtime": false,
+  "game_export": false,
+  "deploy": false,
+  "ci": false,
+  "push": false,
+  "fully_imported": {
+    "base_source": [
+      1899,
+      "b849e420ae8fbe8340284f1e59d1d607fa19ee261cb7681650b2f03584fb339c"
+    ],
+    "fully_imported_source": [
+      1946,
+      "ce9f7fad7fd6afd83ef20df934acdf6b2493657704addd8ae22c6bf586bba3cd"
+    ],
+    "base_imports": [
+      458,
+      "3f93fd7437faccd718552562e68e058e779ee66929c2ca3e01fbbb8b2f11222e"
+    ],
+    "fully_imported_imports": [
+      494,
+      "d24dbf253eb7cd03b30e20b7c7116d425acf8fda3cf25370cd4c900b06f27505"
+    ],
+    "new_import_count": 36,
+    "old_imports_unchanged": true,
+    "only_preexisting_source_content_change": "frontier_r67_native_immersive_title.gd",
+    "new_title_asset_source_files": 38,
+    "generated_gd_uid_sidecars": [
+      "frontier_r66_command_art_hud.gd.uid",
+      "frontier_r66_spacing_squad_formation.gd.uid",
+      "frontier_r66_tactical_regroup.gd.uid",
+      "frontier_r67_committed_infantry_motion.gd.uid",
+      "frontier_r67_native_immersive_title.gd.uid",
+      "frontier_r69_startup_transition_bridge.gd.uid",
+      "frontier_r70_native_battle_hud_layout.gd.uid",
+      "frontier_r70_native_four_hd.gd.uid",
+      "frontier_r77_startup_transition_bridge.gd.uid"
+    ],
+    "all_source_delta": {
+      "art/native-r76-title/ASSET-CONVERSION-RECEIPT.json": {
+        "before": null,
+        "after": "56a3aad3f896ca8e8fd33ee4d94846f2fcde66c03e38deba19341e25f0e837e3"
+      },
+      "art/native-r76-title/TEVY-CASTLE-CC0.json": {
+        "before": null,
+        "after": "6ac4720ecec1f559d5fa2850605c149bf2d9d2855688a19d79453c2876a88cdc"
+      },
+      "art/native-r76-title/royal-emblem.png": {
+        "before": null,
+        "after": "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964"
+      },
+      "art/native-r76-title/royal-emblem.png.import": {
+        "before": null,
+        "after": "df8d93603b1ac171cae724c9e50085de6595160df6d748c64f1c6747db0e15a8"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": {
+        "before": null,
+        "after": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard.glb.import": {
+        "before": null,
+        "after": "9bd25701201a5024bf064c74131e397ce4530c63e911d15dd1a231fb812bfa90"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_color.png": {
+        "before": null,
+        "after": "17cdf1c4e941da68c66766819b5eb3c9bb69962d879ed56bc516b38d9852876b"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_color.png.import": {
+        "before": null,
+        "after": "10065fc8a07163c640f19ff20be3ff31388f5797cbb20c9ad435a47d2c64353c"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_normal.png": {
+        "before": null,
+        "after": "23547d131c0b0128c53c3adef4437fe45b9106626a5af15fb7f0406ed84246d4"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_normal.png.import": {
+        "before": null,
+        "after": "6d2b4a546409f1fa7cb29ddef709c5cb0fe9f1009531b76d3060506f6f180bd6"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_orm.png": {
+        "before": null,
+        "after": "593ae886c27addd9c4e2ce7a17d680d6a2db8bd16f35651d68eee409fc4d5ee4"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_orm.png.import": {
+        "before": null,
+        "after": "b21d4a044b917b901794d1ba75aa78380a7a8a94c427e631defbd21939e7be66"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_color.png": {
+        "before": null,
+        "after": "a385cc680076462af322a7b8bf8ed7299ea0317d80a3e97b656bb7365a59d759"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_color.png.import": {
+        "before": null,
+        "after": "534f6ffc98df9007a8539ccc4c7e7f533d6833e6d8fe8ef5b1c0b0650619b196"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_normal.png": {
+        "before": null,
+        "after": "d191557b9198a16344f30d322046531496c8b57be74dccc2730849f51a54664e"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_normal.png.import": {
+        "before": null,
+        "after": "7de4e635a7367bfe3b31a53873791b68a028dbaea1520212e7fbc91ec3e41773"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_orm.png": {
+        "before": null,
+        "after": "c8e6daa64c8937b6dc7659beaa5c0e13716a52d18653e307fd8977a724167a90"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_orm.png.import": {
+        "before": null,
+        "after": "6af7d55ae7905698f3229131eec1d2f48947f62a7c9d420f2ad2ca42fd54478f"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_color.png": {
+        "before": null,
+        "after": "2495934cf5982ad1b6e658452dc84811c396e57c5b3b7f4c31d811218ea7a552"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_color.png.import": {
+        "before": null,
+        "after": "c07cf8b8efb5731c3690878db42ac51b29c934f0cb8db64569a78f1a03d3184e"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_normal.png": {
+        "before": null,
+        "after": "0b26c88ac84b64dff3be7f624d4bdba66c84b5cce899d09aef56fdc1844ee939"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_normal.png.import": {
+        "before": null,
+        "after": "ccde07100713060f062ce283ce2ba5fdfc1d11330d57ccf11e8d9e5201b9e651"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_orm.png": {
+        "before": null,
+        "after": "fd1d027f70a34442802c2e34979c0d85435101fc6e32a1a1231458dbd83b487a"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_orm.png.import": {
+        "before": null,
+        "after": "0e042c9550f1405faf76a5a5d098f1999c797a78cce020097355fc07a5a57ec6"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_color.png": {
+        "before": null,
+        "after": "d0e3946c48889981e1d0f85443f5db8f07ad1844eff5d4aefd20e4e2b99ef026"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_color.png.import": {
+        "before": null,
+        "after": "7be5b37323b92d5e076b27e2f647966dbc04755da15a00578765f0e7d0c0c00d"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_normal.png": {
+        "before": null,
+        "after": "2cf72824c0946f1abed4ae9184c9ad1fee8b83d32c28a2a57e146cc5616ce3d3"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_normal.png.import": {
+        "before": null,
+        "after": "08333e6831181bd94d146e9dc2729c0c9a8208158ef81d1e0a091e1b86da370e"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_orm.png": {
+        "before": null,
+        "after": "5700b13b486be83c796f938ae261e526cd20c4feeaecd3ed2752823da3559f96"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_orm.png.import": {
+        "before": null,
+        "after": "382c286e2c4549c51514b723266100f0bab88469cc3be1f1fcfd143963f79526"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_color.png": {
+        "before": null,
+        "after": "d707b79710961dc557dcb57479c5423cd413b58780fb94ae149fee56841242b0"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_color.png.import": {
+        "before": null,
+        "after": "350edcb418d287fc169f0d069b276698bdfcd9a5a37e8e94fa2aecdebad1188e"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_normal.png": {
+        "before": null,
+        "after": "fed6e8a4758a4d5fc6100c9188d1a053326257bf56329dc8b0a6ea820a647bb2"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_normal.png.import": {
+        "before": null,
+        "after": "7784d9c40c6fb29d4e74ba8938c3ac405e6e819506aa2ed4329aa478ca8f16b5"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_orm.png": {
+        "before": null,
+        "after": "182937128b2d3062c336c6444416e110f89cb370ff61b10ec5651efe2142a300"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_orm.png.import": {
+        "before": null,
+        "after": "c179b41fe50eef0b5ca3813f1e12cc7253ff64c83ef1314f30fe05e4d29a379c"
+      },
+      "art/native-r76-title/valley-title-artwork.webp": {
+        "before": null,
+        "after": "5749d0bb507dba4dabae093115ba412deca5db65339a1c26618ed02c4d96a4f5"
+      },
+      "art/native-r76-title/valley-title-artwork.webp.import": {
+        "before": null,
+        "after": "c583c4c87dd8df7dcaf681796322885ee64f3fcb6897d62886ee17823225e5b6"
+      },
+      "frontier_r66_command_art_hud.gd.uid": {
+        "before": null,
+        "after": "f718b7dcda4673edaa95c3557c78e050f73c69a2c9ea522855867c9e76901ffa"
+      },
+      "frontier_r66_spacing_squad_formation.gd.uid": {
+        "before": null,
+        "after": "f802d6e6eedd22bf38af8769d1dc8c65229b2792edd94a46764496ab68825c5a"
+      },
+      "frontier_r66_tactical_regroup.gd.uid": {
+        "before": null,
+        "after": "071a17c5769baa6c917e203c29e10d2d66748ae935a6397fd978c1474a567f54"
+      },
+      "frontier_r67_committed_infantry_motion.gd.uid": {
+        "before": null,
+        "after": "4a83e7f6cd19ac8f6711661eb4bf44eed5f366c0f126d19566f18ee1496797a9"
+      },
+      "frontier_r67_native_immersive_title.gd": {
+        "before": "73e8a194b7da9541a6ecebe3420fb85fc5e7dc9111ce62dd2ca3c8fa8cd88e23",
+        "after": "078267ec0dd8010863b4c6f8c4bbe68705e10e22549a3515321018f20d7d9f84"
+      },
+      "frontier_r67_native_immersive_title.gd.uid": {
+        "before": null,
+        "after": "e8c535228be676d68372e6e6bb3cbaf9ffd4fab73132c6f56f267136b3017eac"
+      },
+      "frontier_r69_startup_transition_bridge.gd.uid": {
+        "before": null,
+        "after": "a7d1e661c670c2dfe00e69645105a21d903398275d784ec7b91ef0bf72204e86"
+      },
+      "frontier_r70_native_battle_hud_layout.gd.uid": {
+        "before": null,
+        "after": "3a9c8f54070c1d55fa6ba9d7d887c137d53f2c9f80b15ba0f4fbd13872854b16"
+      },
+      "frontier_r70_native_four_hd.gd.uid": {
+        "before": null,
+        "after": "6f27a226dcbba7e009e593ce326364a91803973843c5bc1e2e09c7bd7c0f8dc1"
+      },
+      "frontier_r77_startup_transition_bridge.gd.uid": {
+        "before": null,
+        "after": "01317b6121d61db44b509d6e00c9b1dbde894842a5516c684cde03e3cb79d7e3"
+      }
+    },
+    "new_import_files": {
+      ".godot/imported/royal-emblem.png-597a32dd473d5c9dda85c777e4607c95.ctex": "bae167a2debc67694f480362e4a257e332fd303daff2fe584b7fc33ba4147db3",
+      ".godot/imported/royal-emblem.png-597a32dd473d5c9dda85c777e4607c95.md5": "8831ece2fb9c9e3da86caf0b09a396c9df3d4677c2fa2abcad22b909acd8dbb6",
+      ".godot/imported/tevy-castle-keep-lod1-standard.glb-8443dbc6ab78a33c3fb3f0f47560f1e0.md5": "3d24e86302885eafc9ad24821a317be5bfcff0870fefd7520688b3dcf3eae653",
+      ".godot/imported/tevy-castle-keep-lod1-standard.glb-8443dbc6ab78a33c3fb3f0f47560f1e0.scn": "cab304079bc9c2727a58250541651c4da03a59f27b38f0069b39c94aa0d81ffc",
+      ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_color.png-bd2fc93668facf9743f3115bf3b06178.ctex": "b17573a7d79ca49b52b12441be7ddd9cee44ab58835379b12b852e0eff03e5c1",
+      ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_color.png-bd2fc93668facf9743f3115bf3b06178.md5": "2b247f4202187321cbbac99a96e5f47604a27bdffb85e74a949a8341dfbe6af0",
+      ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_normal.png-ed6bf71c2219e5a5a9b5c994610fca18.ctex": "8254544461e03388ea8fc4fd9ffd68d2ca6c62b72fa0d7f08a6091f84807ea78",
+      ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_normal.png-ed6bf71c2219e5a5a9b5c994610fca18.md5": "bc08d7f450af874b6ba36f61a1bf5c5bf99ff038854ea97636f69de5521a51d9",
+      ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_orm.png-55e8cbcc486f48c9094ff2816c478acf.ctex": "d66c5e312fc9ce820dce37fdd73416fa3cb7eb069cf4bd37a5be512b45c0224c",
+      ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_orm.png-55e8cbcc486f48c9094ff2816c478acf.md5": "cac2a646e5a678aeb2df5a606f573e20d5129321924eaa24b281f3b764bbb5ab",
+      ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_color.png-0a03be7797238955be00a68b8d7dccbe.ctex": "4847648d070f8a22479af216b855c2af09789ecaea35ac23ebe2c5b6063da5fb",
+      ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_color.png-0a03be7797238955be00a68b8d7dccbe.md5": "a8040b94f6ff3e76cb77c212b0d1396306c517c4c8b46e4165d289c0b2a16894",
+      ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_normal.png-013b374aec2ed964ae96a904767040f6.ctex": "0578c88101dc451f468b81f10ea17b774772d60520a0fe229bca81b15b83b819",
+      ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_normal.png-013b374aec2ed964ae96a904767040f6.md5": "5ccb14f7f4999a4158a41cf6d2e7a5ccd2108f737b2bfcb0a5e4ea1cc2607493",
+      ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_orm.png-8bb37533d4169f85c57bea1e3620ecf1.ctex": "429f43605a6f0ecb9af8ba628521f694cf27ce771adcc1096166c90800b1e25c",
+      ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_orm.png-8bb37533d4169f85c57bea1e3620ecf1.md5": "c131cb9f312ceab157d695a0b283e7639645d8da188c62cc61b8ee67396cca39",
+      ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_color.png-f7e657c78b0c8c28ef6f3668fb08d688.ctex": "bb1c8763dacbe04b49cb99297bceab558bc1632cfc5bd322fb6967b0fba47d74",
+      ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_color.png-f7e657c78b0c8c28ef6f3668fb08d688.md5": "816e2a046690868f28b77e0a4644c8cb2c6f121c3d4350c385369cdde86df3a5",
+      ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_normal.png-c4e91107fae762e27cd0f02239810789.ctex": "2ae9eec58d6ec30f1581bec7fed12b01edb38f2ecd0b72c0eeda029892f4f989",
+      ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_normal.png-c4e91107fae762e27cd0f02239810789.md5": "d09eefb80070c9bc67ad545648350c3c3c3d3a91164c7a4c663bc20e30a6e35a",
+      ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_orm.png-66c6e267ef53039a95fc8beb15aa6014.ctex": "6be1d35087e907e0dba0f8b303507f89fb3a2370860cec0633ddb79a6fd0f7b9",
+      ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_orm.png-66c6e267ef53039a95fc8beb15aa6014.md5": "69b07e0ae1c26cd566047cdb1a9fc94dc9df6fdde9d3ec2d1dd965d100d02c80",
+      ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_color.png-d6fd0f0ee1b5fa2a8b2936803d7c299d.ctex": "e803fb7d2afa26f16137fc6b4faa1c3ac941f31dfd95aa2a564a175cf8acc53e",
+      ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_color.png-d6fd0f0ee1b5fa2a8b2936803d7c299d.md5": "d5cde68571d266e8c848a75d87193c1007360421007836161f2ca78e49f526a6",
+      ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_normal.png-0b9a9f68a1dbf3585c263df97769d06b.ctex": "c9124ea198fdcfd667988840312ba850bb412d470d276f6b937593913f62b379",
+      ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_normal.png-0b9a9f68a1dbf3585c263df97769d06b.md5": "1b9d74175a0b8dbd0024922e93831c08da86397e4553fe9eb39aad2adbbd719f",
+      ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_orm.png-8a66eb9afc50167c381a0cd83f05cef9.ctex": "336581a433e3909fe9249961c8734d6fadf67fd2ccd1c466bba9ce815cf9ef8a",
+      ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_orm.png-8a66eb9afc50167c381a0cd83f05cef9.md5": "bba88c4aaf9b0f9c7c4da4bf9d610614259792bf6560dc72b64064b02b75eb99",
+      ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_color.png-1eeb61d7ca173f1d1ebcd8e19fcf29fb.ctex": "b58ee3c4061716298324d1b141b561ce2c307222df9cfa4c31578885f704b21f",
+      ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_color.png-1eeb61d7ca173f1d1ebcd8e19fcf29fb.md5": "5b3760a02409755b9474f89eedbc5a4619348a008cc3230beb01cf173d482422",
+      ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_normal.png-daaf98ecd060e98370419a660571dcdf.ctex": "3d5e9ca70a49158daf322dc287e3a38f27c53f2430b015222b97d6a5541c3504",
+      ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_normal.png-daaf98ecd060e98370419a660571dcdf.md5": "d16acbe3e1fc2798b4ddf9742fd1aefb23872af32df4eec8eebb2fed4375edab",
+      ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_orm.png-5c3e8273de095823f0579a5b775ae5f4.ctex": "fa305f4012831ecc7ad908811f9360e808bb33be432209a5cd4534a1e8db5f74",
+      ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_orm.png-5c3e8273de095823f0579a5b775ae5f4.md5": "9cb84bde5a7d363f93d31e66d3baaa19b17a4e6110dc06590836647cd36ac5ce",
+      ".godot/imported/valley-title-artwork.webp-ec847877dce1661c5af6576e0d9a5b2c.ctex": "afb5fe30de30be5384558049b17d64ebaa601220f488b5004af06f4a588c8148",
+      ".godot/imported/valley-title-artwork.webp-ec847877dce1661c5af6576e0d9a5b2c.md5": "a9429730f07161d9ec95d9eb7221776b8424653ccc523a9afd8e318c286e7a9f"
+    },
+    "full_tree_delta": {
+      ".godot/editor/filesystem_cache10": {
+        "before": "bf41acb2998bf7899f8901e26675dbcc6977f56dd928b30c361a3c1883ae14fa",
+        "after": "5fa695de626250227e69d097911c7ca06ae124b8c4dd7f3163ccee5e81a8a950"
+      },
+      ".godot/editor/frontier_r51_spacing_view.tscn-folding-cc9d3fc1ee9f9521efc14da295c9b64b.cfg": {
+        "before": null,
+        "after": "a112256de28c3465f34895758614dd0b65abc6ee63adbd3dac7a419c14056a06"
+      },
+      ".godot/editor/project_metadata.cfg": {
+        "before": "d6548faaa0d167f6ad02c4708caf78bfdbddedcd78829161992ff8034f1edbe7",
+        "after": "340efe6dc41bac884107e5f41f204d5adb2fdcc499695db63f77e3c65b3a5062"
+      },
+      ".godot/editor/tevy-castle-keep-lod1-standard.glb-8443dbc6ab78a33c3fb3f0f47560f1e0.scn-folding-073ef0ebbd5e11178339ea897a512f6f.cfg": {
+        "before": null,
+        "after": "fa44dfbae9b3b64980c44d9922acdad9b34ea46c85cce8a917708577229c27f6"
+      },
+      ".godot/imported/royal-emblem.png-597a32dd473d5c9dda85c777e4607c95.ctex": {
+        "before": null,
+        "after": "bae167a2debc67694f480362e4a257e332fd303daff2fe584b7fc33ba4147db3"
+      },
+      ".godot/imported/royal-emblem.png-597a32dd473d5c9dda85c777e4607c95.md5": {
+        "before": null,
+        "after": "8831ece2fb9c9e3da86caf0b09a396c9df3d4677c2fa2abcad22b909acd8dbb6"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard.glb-8443dbc6ab78a33c3fb3f0f47560f1e0.md5": {
+        "before": null,
+        "after": "3d24e86302885eafc9ad24821a317be5bfcff0870fefd7520688b3dcf3eae653"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard.glb-8443dbc6ab78a33c3fb3f0f47560f1e0.scn": {
+        "before": null,
+        "after": "cab304079bc9c2727a58250541651c4da03a59f27b38f0069b39c94aa0d81ffc"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_color.png-bd2fc93668facf9743f3115bf3b06178.ctex": {
+        "before": null,
+        "after": "b17573a7d79ca49b52b12441be7ddd9cee44ab58835379b12b852e0eff03e5c1"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_color.png-bd2fc93668facf9743f3115bf3b06178.md5": {
+        "before": null,
+        "after": "2b247f4202187321cbbac99a96e5f47604a27bdffb85e74a949a8341dfbe6af0"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_normal.png-ed6bf71c2219e5a5a9b5c994610fca18.ctex": {
+        "before": null,
+        "after": "8254544461e03388ea8fc4fd9ffd68d2ca6c62b72fa0d7f08a6091f84807ea78"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_normal.png-ed6bf71c2219e5a5a9b5c994610fca18.md5": {
+        "before": null,
+        "after": "bc08d7f450af874b6ba36f61a1bf5c5bf99ff038854ea97636f69de5521a51d9"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_orm.png-55e8cbcc486f48c9094ff2816c478acf.ctex": {
+        "before": null,
+        "after": "d66c5e312fc9ce820dce37fdd73416fa3cb7eb069cf4bd37a5be512b45c0224c"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_dressed_l1_orm.png-55e8cbcc486f48c9094ff2816c478acf.md5": {
+        "before": null,
+        "after": "cac2a646e5a678aeb2df5a606f573e20d5129321924eaa24b281f3b764bbb5ab"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_color.png-0a03be7797238955be00a68b8d7dccbe.ctex": {
+        "before": null,
+        "after": "4847648d070f8a22479af216b855c2af09789ecaea35ac23ebe2c5b6063da5fb"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_color.png-0a03be7797238955be00a68b8d7dccbe.md5": {
+        "before": null,
+        "after": "a8040b94f6ff3e76cb77c212b0d1396306c517c4c8b46e4165d289c0b2a16894"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_normal.png-013b374aec2ed964ae96a904767040f6.ctex": {
+        "before": null,
+        "after": "0578c88101dc451f468b81f10ea17b774772d60520a0fe229bca81b15b83b819"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_normal.png-013b374aec2ed964ae96a904767040f6.md5": {
+        "before": null,
+        "after": "5ccb14f7f4999a4158a41cf6d2e7a5ccd2108f737b2bfcb0a5e4ea1cc2607493"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_orm.png-8bb37533d4169f85c57bea1e3620ecf1.ctex": {
+        "before": null,
+        "after": "429f43605a6f0ecb9af8ba628521f694cf27ce771adcc1096166c90800b1e25c"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_orm.png-8bb37533d4169f85c57bea1e3620ecf1.md5": {
+        "before": null,
+        "after": "c131cb9f312ceab157d695a0b283e7639645d8da188c62cc61b8ee67396cca39"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_color.png-f7e657c78b0c8c28ef6f3668fb08d688.ctex": {
+        "before": null,
+        "after": "bb1c8763dacbe04b49cb99297bceab558bc1632cfc5bd322fb6967b0fba47d74"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_color.png-f7e657c78b0c8c28ef6f3668fb08d688.md5": {
+        "before": null,
+        "after": "816e2a046690868f28b77e0a4644c8cb2c6f121c3d4350c385369cdde86df3a5"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_normal.png-c4e91107fae762e27cd0f02239810789.ctex": {
+        "before": null,
+        "after": "2ae9eec58d6ec30f1581bec7fed12b01edb38f2ecd0b72c0eeda029892f4f989"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_normal.png-c4e91107fae762e27cd0f02239810789.md5": {
+        "before": null,
+        "after": "d09eefb80070c9bc67ad545648350c3c3c3d3a91164c7a4c663bc20e30a6e35a"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_orm.png-66c6e267ef53039a95fc8beb15aa6014.ctex": {
+        "before": null,
+        "after": "6be1d35087e907e0dba0f8b303507f89fb3a2370860cec0633ddb79a6fd0f7b9"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_lead_l1_orm.png-66c6e267ef53039a95fc8beb15aa6014.md5": {
+        "before": null,
+        "after": "69b07e0ae1c26cd566047cdb1a9fc94dc9df6fdde9d3ec2d1dd965d100d02c80"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_color.png-d6fd0f0ee1b5fa2a8b2936803d7c299d.ctex": {
+        "before": null,
+        "after": "e803fb7d2afa26f16137fc6b4faa1c3ac941f31dfd95aa2a564a175cf8acc53e"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_color.png-d6fd0f0ee1b5fa2a8b2936803d7c299d.md5": {
+        "before": null,
+        "after": "d5cde68571d266e8c848a75d87193c1007360421007836161f2ca78e49f526a6"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_normal.png-0b9a9f68a1dbf3585c263df97769d06b.ctex": {
+        "before": null,
+        "after": "c9124ea198fdcfd667988840312ba850bb412d470d276f6b937593913f62b379"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_normal.png-0b9a9f68a1dbf3585c263df97769d06b.md5": {
+        "before": null,
+        "after": "1b9d74175a0b8dbd0024922e93831c08da86397e4553fe9eb39aad2adbbd719f"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_orm.png-8a66eb9afc50167c381a0cd83f05cef9.ctex": {
+        "before": null,
+        "after": "336581a433e3909fe9249961c8734d6fadf67fd2ccd1c466bba9ce815cf9ef8a"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_stone_l1_orm.png-8a66eb9afc50167c381a0cd83f05cef9.md5": {
+        "before": null,
+        "after": "bba88c4aaf9b0f9c7c4da4bf9d610614259792bf6560dc72b64064b02b75eb99"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_color.png-1eeb61d7ca173f1d1ebcd8e19fcf29fb.ctex": {
+        "before": null,
+        "after": "b58ee3c4061716298324d1b141b561ce2c307222df9cfa4c31578885f704b21f"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_color.png-1eeb61d7ca173f1d1ebcd8e19fcf29fb.md5": {
+        "before": null,
+        "after": "5b3760a02409755b9474f89eedbc5a4619348a008cc3230beb01cf173d482422"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_normal.png-daaf98ecd060e98370419a660571dcdf.ctex": {
+        "before": null,
+        "after": "3d5e9ca70a49158daf322dc287e3a38f27c53f2430b015222b97d6a5541c3504"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_normal.png-daaf98ecd060e98370419a660571dcdf.md5": {
+        "before": null,
+        "after": "d16acbe3e1fc2798b4ddf9742fd1aefb23872af32df4eec8eebb2fed4375edab"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_orm.png-5c3e8273de095823f0579a5b775ae5f4.ctex": {
+        "before": null,
+        "after": "fa305f4012831ecc7ad908811f9360e808bb33be432209a5cd4534a1e8db5f74"
+      },
+      ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_orm.png-5c3e8273de095823f0579a5b775ae5f4.md5": {
+        "before": null,
+        "after": "9cb84bde5a7d363f93d31e66d3baaa19b17a4e6110dc06590836647cd36ac5ce"
+      },
+      ".godot/imported/valley-title-artwork.webp-ec847877dce1661c5af6576e0d9a5b2c.ctex": {
+        "before": null,
+        "after": "afb5fe30de30be5384558049b17d64ebaa601220f488b5004af06f4a588c8148"
+      },
+      ".godot/imported/valley-title-artwork.webp-ec847877dce1661c5af6576e0d9a5b2c.md5": {
+        "before": null,
+        "after": "a9429730f07161d9ec95d9eb7221776b8424653ccc523a9afd8e318c286e7a9f"
+      },
+      ".godot/uid_cache.bin": {
+        "before": "fe89efd3bb44b552bc6965482e2277f8aaa28623653ef4cd59ff7123cfe82c1b",
+        "after": "e77d8120eda3183d9ea82a86a6677bf9de8a8a307878cda2172ecd7add775dea"
+      },
+      "art/native-r76-title/ASSET-CONVERSION-RECEIPT.json": {
+        "before": null,
+        "after": "56a3aad3f896ca8e8fd33ee4d94846f2fcde66c03e38deba19341e25f0e837e3"
+      },
+      "art/native-r76-title/TEVY-CASTLE-CC0.json": {
+        "before": null,
+        "after": "6ac4720ecec1f559d5fa2850605c149bf2d9d2855688a19d79453c2876a88cdc"
+      },
+      "art/native-r76-title/royal-emblem.png": {
+        "before": null,
+        "after": "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964"
+      },
+      "art/native-r76-title/royal-emblem.png.import": {
+        "before": null,
+        "after": "df8d93603b1ac171cae724c9e50085de6595160df6d748c64f1c6747db0e15a8"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": {
+        "before": null,
+        "after": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard.glb.import": {
+        "before": null,
+        "after": "9bd25701201a5024bf064c74131e397ce4530c63e911d15dd1a231fb812bfa90"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_color.png": {
+        "before": null,
+        "after": "17cdf1c4e941da68c66766819b5eb3c9bb69962d879ed56bc516b38d9852876b"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_color.png.import": {
+        "before": null,
+        "after": "10065fc8a07163c640f19ff20be3ff31388f5797cbb20c9ad435a47d2c64353c"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_normal.png": {
+        "before": null,
+        "after": "23547d131c0b0128c53c3adef4437fe45b9106626a5af15fb7f0406ed84246d4"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_normal.png.import": {
+        "before": null,
+        "after": "6d2b4a546409f1fa7cb29ddef709c5cb0fe9f1009531b76d3060506f6f180bd6"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_orm.png": {
+        "before": null,
+        "after": "593ae886c27addd9c4e2ce7a17d680d6a2db8bd16f35651d68eee409fc4d5ee4"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_dressed_l1_orm.png.import": {
+        "before": null,
+        "after": "b21d4a044b917b901794d1ba75aa78380a7a8a94c427e631defbd21939e7be66"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_color.png": {
+        "before": null,
+        "after": "a385cc680076462af322a7b8bf8ed7299ea0317d80a3e97b656bb7365a59d759"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_color.png.import": {
+        "before": null,
+        "after": "534f6ffc98df9007a8539ccc4c7e7f533d6833e6d8fe8ef5b1c0b0650619b196"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_normal.png": {
+        "before": null,
+        "after": "d191557b9198a16344f30d322046531496c8b57be74dccc2730849f51a54664e"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_normal.png.import": {
+        "before": null,
+        "after": "7de4e635a7367bfe3b31a53873791b68a028dbaea1520212e7fbc91ec3e41773"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_orm.png": {
+        "before": null,
+        "after": "c8e6daa64c8937b6dc7659beaa5c0e13716a52d18653e307fd8977a724167a90"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_iron_l1_orm.png.import": {
+        "before": null,
+        "after": "6af7d55ae7905698f3229131eec1d2f48947f62a7c9d420f2ad2ca42fd54478f"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_color.png": {
+        "before": null,
+        "after": "2495934cf5982ad1b6e658452dc84811c396e57c5b3b7f4c31d811218ea7a552"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_color.png.import": {
+        "before": null,
+        "after": "c07cf8b8efb5731c3690878db42ac51b29c934f0cb8db64569a78f1a03d3184e"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_normal.png": {
+        "before": null,
+        "after": "0b26c88ac84b64dff3be7f624d4bdba66c84b5cce899d09aef56fdc1844ee939"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_normal.png.import": {
+        "before": null,
+        "after": "ccde07100713060f062ce283ce2ba5fdfc1d11330d57ccf11e8d9e5201b9e651"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_orm.png": {
+        "before": null,
+        "after": "fd1d027f70a34442802c2e34979c0d85435101fc6e32a1a1231458dbd83b487a"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_orm.png.import": {
+        "before": null,
+        "after": "0e042c9550f1405faf76a5a5d098f1999c797a78cce020097355fc07a5a57ec6"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_color.png": {
+        "before": null,
+        "after": "d0e3946c48889981e1d0f85443f5db8f07ad1844eff5d4aefd20e4e2b99ef026"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_color.png.import": {
+        "before": null,
+        "after": "7be5b37323b92d5e076b27e2f647966dbc04755da15a00578765f0e7d0c0c00d"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_normal.png": {
+        "before": null,
+        "after": "2cf72824c0946f1abed4ae9184c9ad1fee8b83d32c28a2a57e146cc5616ce3d3"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_normal.png.import": {
+        "before": null,
+        "after": "08333e6831181bd94d146e9dc2729c0c9a8208158ef81d1e0a091e1b86da370e"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_orm.png": {
+        "before": null,
+        "after": "5700b13b486be83c796f938ae261e526cd20c4feeaecd3ed2752823da3559f96"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_stone_l1_orm.png.import": {
+        "before": null,
+        "after": "382c286e2c4549c51514b723266100f0bab88469cc3be1f1fcfd143963f79526"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_color.png": {
+        "before": null,
+        "after": "d707b79710961dc557dcb57479c5423cd413b58780fb94ae149fee56841242b0"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_color.png.import": {
+        "before": null,
+        "after": "350edcb418d287fc169f0d069b276698bdfcd9a5a37e8e94fa2aecdebad1188e"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_normal.png": {
+        "before": null,
+        "after": "fed6e8a4758a4d5fc6100c9188d1a053326257bf56329dc8b0a6ea820a647bb2"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_normal.png.import": {
+        "before": null,
+        "after": "7784d9c40c6fb29d4e74ba8938c3ac405e6e819506aa2ed4329aa478ca8f16b5"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_orm.png": {
+        "before": null,
+        "after": "182937128b2d3062c336c6444416e110f89cb370ff61b10ec5651efe2142a300"
+      },
+      "art/native-r76-title/tevy-castle-keep-lod1-standard_wood_l1_orm.png.import": {
+        "before": null,
+        "after": "c179b41fe50eef0b5ca3813f1e12cc7253ff64c83ef1314f30fe05e4d29a379c"
+      },
+      "art/native-r76-title/valley-title-artwork.webp": {
+        "before": null,
+        "after": "5749d0bb507dba4dabae093115ba412deca5db65339a1c26618ed02c4d96a4f5"
+      },
+      "art/native-r76-title/valley-title-artwork.webp.import": {
+        "before": null,
+        "after": "c583c4c87dd8df7dcaf681796322885ee64f3fcb6897d62886ee17823225e5b6"
+      },
+      "frontier_r66_command_art_hud.gd.uid": {
+        "before": null,
+        "after": "f718b7dcda4673edaa95c3557c78e050f73c69a2c9ea522855867c9e76901ffa"
+      },
+      "frontier_r66_spacing_squad_formation.gd.uid": {
+        "before": null,
+        "after": "f802d6e6eedd22bf38af8769d1dc8c65229b2792edd94a46764496ab68825c5a"
+      },
+      "frontier_r66_tactical_regroup.gd.uid": {
+        "before": null,
+        "after": "071a17c5769baa6c917e203c29e10d2d66748ae935a6397fd978c1474a567f54"
+      },
+      "frontier_r67_committed_infantry_motion.gd.uid": {
+        "before": null,
+        "after": "4a83e7f6cd19ac8f6711661eb4bf44eed5f366c0f126d19566f18ee1496797a9"
+      },
+      "frontier_r67_native_immersive_title.gd": {
+        "before": "73e8a194b7da9541a6ecebe3420fb85fc5e7dc9111ce62dd2ca3c8fa8cd88e23",
+        "after": "078267ec0dd8010863b4c6f8c4bbe68705e10e22549a3515321018f20d7d9f84"
+      },
+      "frontier_r67_native_immersive_title.gd.uid": {
+        "before": null,
+        "after": "e8c535228be676d68372e6e6bb3cbaf9ffd4fab73132c6f56f267136b3017eac"
+      },
+      "frontier_r69_startup_transition_bridge.gd.uid": {
+        "before": null,
+        "after": "a7d1e661c670c2dfe00e69645105a21d903398275d784ec7b91ef0bf72204e86"
+      },
+      "frontier_r70_native_battle_hud_layout.gd.uid": {
+        "before": null,
+        "after": "3a9c8f54070c1d55fa6ba9d7d887c137d53f2c9f80b15ba0f4fbd13872854b16"
+      },
+      "frontier_r70_native_four_hd.gd.uid": {
+        "before": null,
+        "after": "6f27a226dcbba7e009e593ce326364a91803973843c5bc1e2e09c7bd7c0f8dc1"
+      },
+      "frontier_r77_startup_transition_bridge.gd.uid": {
+        "before": null,
+        "after": "01317b6121d61db44b509d6e00c9b1dbde894842a5516c684cde03e3cb79d7e3"
+      }
+    },
+    "full_tree_sha": [
+      2514,
+      "0fc6e9f4f635961d5f808c224095f042fa1157e93fc8ae169d5f06a68c8f3327"
+    ],
+    "editor_import_log_sha256": "aed70834e3b703947c13cc28bba57a77b030782d7f6efcc1801dcd060132a3a9",
+    "editor_exit": 0,
+    "existing_r3_frozen_uid_duplicate_warnings": true
+  },
+  "actual_import_binding": {
+    "proof_log_sha256": "e29044fc20e88905e2310a74d724d0c3d97674724eb9817471585b1438ee2819",
+    "isolated_import_log_sha256": "40d2f5a488a7fc6098dc6cd85b12ea42d497254199cfc210e4effa0124312605",
+    "actual_process_exit": 0,
+    "actual": {
+      "actual_bounds_match_source": true,
+      "actual_bounds_max": [
+        16.2000007629395,
+        27.8007621765137,
+        12.3001270294189
+      ],
+      "actual_bounds_min": [
+        -16.2000007629395,
+        -0.0510320663452148,
+        -12.0993824005127
+      ],
+      "actual_gpu": false,
+      "actual_keyart_dimensions": [
+        1599.0,
+        900.0
+      ],
+      "actual_logo_dimensions": [
+        180.0,
+        180.0
+      ],
+      "actual_material_names": [
+        "dark_l1",
+        "dressed_l1",
+        "iron_l1",
+        "lead_l1",
+        "stone_l1",
+        "wood_l1"
+      ],
+      "actual_material_slots": [
+        {
+          "material": "dark_l1",
+          "node": "body_dark",
+          "slot": 0,
+          "texture_pixels": [
+            0.0,
+            0.0
+          ],
+          "triangles": 1260
+        },
+        {
+          "material": "dressed_l1",
+          "node": "body_dressed",
+          "slot": 0,
+          "texture_pixels": [
+            256.0,
+            256.0
+          ],
+          "triangles": 6702
+        },
+        {
+          "material": "iron_l1",
+          "node": "body_iron",
+          "slot": 0,
+          "texture_pixels": [
+            64.0,
+            64.0
+          ],
+          "triangles": 24
+        },
+        {
+          "material": "lead_l1",
+          "node": "body_lead",
+          "slot": 0,
+          "texture_pixels": [
+            128.0,
+            128.0
+          ],
+          "triangles": 94
+        },
+        {
+          "material": "stone_l1",
+          "node": "body_stone",
+          "slot": 0,
+          "texture_pixels": [
+            512.0,
+            512.0
+          ],
+          "triangles": 7232
+        },
+        {
+          "material": "wood_l1",
+          "node": "body_wood",
+          "slot": 0,
+          "texture_pixels": [
+            128.0,
+            128.0
+          ],
+          "triangles": 48
+        },
+        {
+          "material": "iron_l1",
+          "node": "portcullis_iron",
+          "slot": 0,
+          "texture_pixels": [
+            64.0,
+            64.0
+          ],
+          "triangles": 60
+        },
+        {
+          "material": "wood_l1",
+          "node": "portcullis_wood",
+          "slot": 0,
+          "texture_pixels": [
+            128.0,
+            128.0
+          ],
+          "triangles": 180
+        }
+      ],
+      "actual_mesh_nodes": 8,
+      "actual_pixels": false,
+      "actual_structural_stone_l1": true,
+      "actual_triangles": 15600,
+      "gameplay": false,
+      "native_engine": "4.6.3-stable (official)",
+      "pass": true,
+      "schema": "vc-r79-title-asset-import-binding/1",
+      "source_asset": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb"
+    }
+  },
+  "check_only": {
+    "actual_process_exit": 0,
+    "engine_sha256": "f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3",
+    "log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+    "not_game_runtime": true
+  }
+}
