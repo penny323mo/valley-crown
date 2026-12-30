@@ -1,0 +1,26 @@
+{
+  "scope": "detached JS/Python gate tests; actual archived R43 negative and R40 pose readback, positive synthetic R44 fixtures only, no screenshot or browser",
+  "checks": {
+    "current": true,
+    "expired": true,
+    "twoTickLag": true,
+    "threeTickLag": true,
+    "leaseMismatch": true,
+    "notVisible": true,
+    "hold": true,
+    "crossReadNativeSequenceMismatch": true,
+    "evidenceTickMismatch": true,
+    "clockInvalid": true,
+    "actual_evaluated_JS_syntax": true,
+    "hypothetical_art_bracket_exact": true,
+    "changed_camera_rejected": true,
+    "absent_R44_marker_rejected": true,
+    "changed_raster_inside_capture_rejected": true,
+    "archive_R40_camera_and_pose_exact_if_hypothetical_R44_match": true,
+    "archived_R43_missing_ack_rejected": true,
+    "hypothetical_exact_selection_gate": true,
+    "untrusted_selection_rejected": true
+  },
+  "pass_count": 19,
+  "pass": true
+}

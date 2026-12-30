@@ -1,0 +1,143 @@
+{
+  "schema": "r44-native-ground-preview-qualified-source/1",
+  "scope": "isolated copied exact 6P native source, one case/housing, real native paid reservation only, view callback mirrors model visibility; compiled patched 4P and inherited 6P bridge preloads but did not dispatch actual bridge, no actual browser/UI/iPhone/PCK export",
+  "engine": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+  "command": "XDG_CACHE_HOME=/tmp/vc-r44-map-preview-runtime/cache XDG_CONFIG_HOME=/tmp/vc-r44-map-preview-runtime/config XDG_DATA_HOME=/tmp/vc-r44-map-preview-runtime/data timeout 180s godot --headless --path /tmp/vc-r44-map-preview-runtime/project --script res://r44_ground_preview_qualification.gd -- --count=6 --kind=housing",
+  "source_pins": {
+    "frontier_team_match.gd": "805bd2aeb7d4c8fb9006958a02633180d51d436ea380552487103ea89ea7ac5f",
+    "frontier_compact_satellite_match.gd": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+    "frontier_compact_storehouse_match.gd": "a76c9cedde3eca5092a9a1ffbab246436b6e0814d025b0e981ec5d3dcefa4a90",
+    "frontier_v17_civic_crossroads_timber_match.gd": "0067e929f598c4965dbc77e09d9e6863789622821b675683e93a796165016691",
+    "frontier_v35_civic_crossroads_food_access_match.gd": "7151c1aa9cb56ab54aac88f18f0d98133063ee06ce3459913ceb6ca644845e09",
+    "frontier_v21_crossroads_webgpu_bridge.gd": "e3809ffee7fd16e862079ab29cf2b66c1c74ce1fb8f3cc39524895178dbb6213",
+    "frontier_r39_six_render_bridge.gd": "55f17801928bf59f90c64f608647385baf2814e2d79afdbd9c3a56854b6cd9b7",
+    "frontier_team_view.gd": "3723c14bb6423e8b6d372ef840f8cbeddbacd7ba0347e15a71e22b3c74789ea3",
+    "frontier_r44_current_ground_preview.gd": "15424ff4fff75cda14dbb8dfc5dd0658a17205b2609a18f84e4751c79ada6bed",
+    "r44_ground_preview_qualification.gd": "222872924e7744b4065104890cdd004e3251225e7c4addb7cbe6f0feac3cb3cc"
+  },
+  "wall_ms": 16391,
+  "exit_code": 0,
+  "native_log_sha256": "1877cd682aa27421466be3915758dc355090e31a4b4361f9f83acf533219175f",
+  "native_log_bytes": 1178,
+  "native_output_line": "R44_GROUND_PREVIEW_NATIVE {\"bank_after\":[115,65,24],\"bank_before\":[115,110,24],\"cell\":[106,21],\"count\":6,\"elapsed_ms\":201,\"failures\":[],\"kind\":\"housing\",\"model_read_only\":true,\"paid\":true,\"partial\":{\"advisory\":true,\"model_mutated\":false,\"payment\":false,\"reason\":\"not_current\",\"schema\":\"vc-current-ground-preview/1\",\"state\":\"unknown\"},\"preview\":{\"advisory\":true,\"cell\":[106,21],\"footprint\":[[107,19],[105,20],[106,20],[107,20],[108,20],[105,21],[106,21],[107,21],[104,22],[105,22],[106,22],[107,22],[105,23]],\"model_mutated\":false,\"payment\":false,\"reason\":\"clear_current_sample\",\"schema\":\"vc-current-ground-preview/1\",\"state\":\"allowed\",\"worker\":1},\"radial_steps\":42,\"reserved\":{\"advisory\":true,\"model_mutated\":false,\"payment\":false,\"reason\":\"reserved_pad_route\",\"schema\":\"vc-current-ground-preview/1\",\"state\":\"unsupported\"},\"scope\":\"isolated copied native model; view callback mirrors model visibility, not actual rendered browser; one paid reservation only\",\"unsupported\":{\"advisory\":true,\"model_mutated\":false,\"payment\":false,\"reason\":\"scope\",\"schema\":\"vc-current-ground-preview/1\",\"state\":\"unsupported\"}}",
+  "native_result": {
+    "bank_after": [
+      115,
+      65,
+      24
+    ],
+    "bank_before": [
+      115,
+      110,
+      24
+    ],
+    "cell": [
+      106,
+      21
+    ],
+    "count": 6,
+    "elapsed_ms": 201,
+    "failures": [],
+    "kind": "housing",
+    "model_read_only": true,
+    "paid": true,
+    "partial": {
+      "advisory": true,
+      "model_mutated": false,
+      "payment": false,
+      "reason": "not_current",
+      "schema": "vc-current-ground-preview/1",
+      "state": "unknown"
+    },
+    "preview": {
+      "advisory": true,
+      "cell": [
+        106,
+        21
+      ],
+      "footprint": [
+        [
+          107,
+          19
+        ],
+        [
+          105,
+          20
+        ],
+        [
+          106,
+          20
+        ],
+        [
+          107,
+          20
+        ],
+        [
+          108,
+          20
+        ],
+        [
+          105,
+          21
+        ],
+        [
+          106,
+          21
+        ],
+        [
+          107,
+          21
+        ],
+        [
+          104,
+          22
+        ],
+        [
+          105,
+          22
+        ],
+        [
+          106,
+          22
+        ],
+        [
+          107,
+          22
+        ],
+        [
+          105,
+          23
+        ]
+      ],
+      "model_mutated": false,
+      "payment": false,
+      "reason": "clear_current_sample",
+      "schema": "vc-current-ground-preview/1",
+      "state": "allowed",
+      "worker": 1
+    },
+    "radial_steps": 42,
+    "reserved": {
+      "advisory": true,
+      "model_mutated": false,
+      "payment": false,
+      "reason": "reserved_pad_route",
+      "schema": "vc-current-ground-preview/1",
+      "state": "unsupported"
+    },
+    "scope": "isolated copied native model; view callback mirrors model visibility, not actual rendered browser; one paid reservation only",
+    "unsupported": {
+      "advisory": true,
+      "model_mutated": false,
+      "payment": false,
+      "reason": "scope",
+      "schema": "vc-current-ground-preview/1",
+      "state": "unsupported"
+    }
+  },
+  "asserted_paid_exact_footprint": true,
+  "asserted_paid_exact_cost": true,
+  "actual_headless_qualification": true,
+  "package_exported": false,
+  "browser_run": false
+}

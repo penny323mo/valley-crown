@@ -1,0 +1,192 @@
+{
+  "schema": "vc-receipt-clock-join/1",
+  "source_receipt_sha256": "280c650de6db674e4df11b54d3c92b4258baa6a618f2762904f37c88f05105ea",
+  "source_schema": "vc-r44-native-six-three-browser-preview/1",
+  "exact_native_ack": true,
+  "exact_visible_frame_gate": true,
+  "actual_touch_sent": true,
+  "cdp_call_elapsed_ms_separate_clock": 5289.815085998271,
+  "caveats": [
+    "Browser clocks only; CDP call elapsed uses separate Python monotonic clock and must not be subtracted.",
+    "Host return to draw start includes uninstrumented work; not established GPU or main-thread queue time.",
+    "Draw commit is logical projection, not physical display, GPU completion, or phone latency.",
+    "Long-task overlaps are correlation, not attribution; bounded observer buffer may omit earlier tasks.",
+    "Gesture release zoom only, never evidence of pan/live motion."
+  ],
+  "pointer_events": [
+    {
+      "event": "pointerdown",
+      "pointer_id": 5,
+      "predicate": "exact-current",
+      "native": {
+        "session": 1,
+        "sequence": 119,
+        "tick": 157
+      },
+      "event_ms": 113224.70000000298,
+      "handler_ms": 114089.20000000298,
+      "event_to_handler_ms": 864.5,
+      "reported_lag_consistent": true,
+      "overlapping_long_tasks": [
+        {
+          "start_ms": 113214.70000000298,
+          "duration_ms": 873,
+          "end_ms": 114087.70000000298,
+          "covers_window": false
+        },
+        {
+          "start_ms": 114088.5,
+          "duration_ms": 376,
+          "end_ms": 114464.5,
+          "covers_window": false
+        }
+      ]
+    },
+    {
+      "event": "pointerdown",
+      "pointer_id": 6,
+      "predicate": "exact-current",
+      "native": {
+        "session": 1,
+        "sequence": 119,
+        "tick": 157
+      },
+      "event_ms": 113224.70000000298,
+      "handler_ms": 114090.5,
+      "event_to_handler_ms": 865.8,
+      "reported_lag_consistent": true,
+      "overlapping_long_tasks": [
+        {
+          "start_ms": 113214.70000000298,
+          "duration_ms": 873,
+          "end_ms": 114087.70000000298,
+          "covers_window": false
+        },
+        {
+          "start_ms": 114088.5,
+          "duration_ms": 376,
+          "end_ms": 114464.5,
+          "covers_window": false
+        }
+      ]
+    },
+    {
+      "event": "pointerup",
+      "pointer_id": 6,
+      "predicate": "exact-current",
+      "native": {
+        "session": 1,
+        "sequence": 119,
+        "tick": 157
+      },
+      "event_ms": 113465.39999999851,
+      "handler_ms": 114096.20000000298,
+      "event_to_handler_ms": 630.8,
+      "reported_lag_consistent": true,
+      "overlapping_long_tasks": [
+        {
+          "start_ms": 113214.70000000298,
+          "duration_ms": 873,
+          "end_ms": 114087.70000000298,
+          "covers_window": false
+        },
+        {
+          "start_ms": 114088.5,
+          "duration_ms": 376,
+          "end_ms": 114464.5,
+          "covers_window": false
+        }
+      ]
+    },
+    {
+      "event": "pointerup",
+      "pointer_id": 5,
+      "predicate": "exact-current",
+      "native": {
+        "session": 1,
+        "sequence": 119,
+        "tick": 157
+      },
+      "event_ms": 113465.39999999851,
+      "handler_ms": 114096.89999999851,
+      "event_to_handler_ms": 631.5,
+      "reported_lag_consistent": true,
+      "overlapping_long_tasks": [
+        {
+          "start_ms": 113214.70000000298,
+          "duration_ms": 873,
+          "end_ms": 114087.70000000298,
+          "covers_window": false
+        },
+        {
+          "start_ms": 114088.5,
+          "duration_ms": 376,
+          "end_ms": 114464.5,
+          "covers_window": false
+        }
+      ]
+    }
+  ],
+  "source_stamp": {
+    "session": 1,
+    "sequence": 119,
+    "tick": 157
+  },
+  "ack_stamp": {
+    "session": 1,
+    "sequence": 120,
+    "tick": 158
+  },
+  "source_frame": {
+    "received_ms": 113515.39999999851,
+    "host_return_ms": 113515.70000000298,
+    "draw_start_ms": 114050.89999999851,
+    "draw_commit_ms": 114086.20000000298,
+    "packet_to_host_return_ms": 0.3,
+    "host_return_to_draw_ms": 535.2,
+    "draw_to_logical_commit_ms": 35.3,
+    "packet_to_commit_ms": 570.8,
+    "pre_draw_long_tasks": [
+      {
+        "start_ms": 113214.70000000298,
+        "duration_ms": 873,
+        "end_ms": 114087.70000000298,
+        "covers_window": true
+      }
+    ]
+  },
+  "release_ack": {
+    "release_ms": 114096.89999999851,
+    "send_ms": 114097.60000000149,
+    "validated_ack_packet_ms": 114422.39999999851,
+    "release_to_send_ms": 0.7,
+    "send_to_ack_packet_ms": 324.8,
+    "release_to_ack_packet_ms": 325.5,
+    "event_timestamp_to_ack_packet_ms": 957.0
+  },
+  "matching_frame": {
+    "kind": "instrumented logical commit, not physical display",
+    "stamp": {
+      "session": 1,
+      "sequence": 120,
+      "tick": 158
+    },
+    "ack_timer_ms": 114422.70000000298,
+    "draw_commit_ms": 114463.80000000447,
+    "observed_ms": 114464,
+    "release_to_commit_ms": 366.9,
+    "release_to_observation_ms": 367.1,
+    "ack_timer_to_commit_ms": 41.1,
+    "validated_packet_to_timer_ms": 0.3,
+    "event_release_to_commit_ms": 998.4,
+    "between_ack_and_commit_long_tasks": [
+      {
+        "start_ms": 114088.5,
+        "duration_ms": 376,
+        "end_ms": 114464.5,
+        "covers_window": true
+      }
+    ]
+  },
+  "status": "exact_frame_timer"
+}

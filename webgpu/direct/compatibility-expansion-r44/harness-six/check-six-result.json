@@ -1,0 +1,75 @@
+{
+  "scope": "detached only: exact R43 genuine source/partial screenshot/receipts; R44 marker and timing fixture only; no R44 browser or screenshot",
+  "source_contract": {
+    "sha256": "8dea85a015a2d60c05709357174504b59c858fb79fa4050301771591a77b9f2f",
+    "bytes": 1209296,
+    "sourceMeshContract": {
+      "body_dressed": {
+        "material": "dressed_l1",
+        "retainedThreeMaps": [
+          "map",
+          "normalMap",
+          "roughnessMap",
+          "metalnessMap"
+        ],
+        "sourceColorAttribute": 14,
+        "sourceOcclusionTexture": false
+      },
+      "body_lead": {
+        "material": "lead_l1",
+        "retainedThreeMaps": [
+          "map",
+          "normalMap",
+          "roughnessMap",
+          "metalnessMap"
+        ],
+        "sourceColorAttribute": 22,
+        "sourceOcclusionTexture": false
+      },
+      "body_stone": {
+        "material": "stone_l1",
+        "retainedThreeMaps": [
+          "map",
+          "normalMap",
+          "roughnessMap",
+          "metalnessMap"
+        ],
+        "sourceColorAttribute": 26,
+        "sourceOcclusionTexture": false
+      }
+    },
+    "ambientOcclusionScope": "source COLOR_0 is present; runtime marker separately asserts multiplicative AO preservation; no occlusionTexture in the exact three source materials"
+  },
+  "checks": {
+    "pinned_source_exact_four_maps_and_color_no_ao_texture": true,
+    "actual_r43_original_partial_corrected_keep_source_qualified": true,
+    "actual_r43_no_r44_resource_pigment": true,
+    "detached_all_three_resource_types_both_brackets": true,
+    "actual_r43_partial_png_exact_comparable_detached_r44": true,
+    "new_resource_after_capture_only_rejected": true,
+    "invented_ao_texture_rejected": true,
+    "lost_pbr_rejected": true,
+    "lost_ao_color_rejected": true,
+    "wrong_current_guard_rejected": true,
+    "added_triangles_rejected": true,
+    "bad_total_vertex_count_rejected": true,
+    "fake_admitted_stock_rejected": true,
+    "wrong_stock_source_rejected": true,
+    "same_camera_required": true,
+    "matching_visible_iron_masks_required": true,
+    "r43_actual_ack_only_not_r44_frame_timing": true,
+    "actual_r42_expiry_still_rejected": true,
+    "fixture_exact_native_visible_commit_timing": true,
+    "no_in_gesture_screenshot_claim_from_timing": true,
+    "wrong_ack_id_rejected": true,
+    "wrong_camera_rejected": true,
+    "old_frame_sequence_rejected": true,
+    "false_duration_rejected": true,
+    "before_ack_commit_rejected": true,
+    "wrong_release_rejected": true,
+    "ack_only_status_rejected": true,
+    "hidden_current_frame_rejected": true
+  },
+  "pass_count": 28,
+  "pass": true
+}

@@ -1,0 +1,29 @@
+{
+  "scope": "actual saved 6P authority packet, real host/interaction/work pump, scene projection helper verbatim; detached fake DOM, draw and callbacks only; no real GPU/native/browser claim",
+  "checks": {
+    "new_packet_invalidates_before_draw": true,
+    "projection_after_exact_pump_commit": true,
+    "toggle_enabled_without_RAF_or_debug": true,
+    "actual_opening_actor_eligible": true,
+    "draw_commit_to_trusted_pointer_without_raf_or_full_reader": true,
+    "new_packet_clears_ready_projection_before_microtask": true,
+    "exact_new_packet_recommit": true,
+    "fresh_new_draw_routes_without_raf_or_full_reader": true,
+    "draw_commit_does_not_reset_native_packet_age": true,
+    "source_event_timestamp_latency_measured_not_used_as_gate": true,
+    "bounded_first_last_move_timing": true,
+    "host_longtask_timing_witness": true,
+    "host_sync_timing_stamp": true,
+    "all_original_timing_limits": true,
+    "explicit_debug_only_full_receipt_read": true,
+    "trace_named_uncommitted": true,
+    "trace_named_stale_packet": true,
+    "trace_real_commit_and_native_stamp": true,
+    "last_request_exact_projection_and_camera": true,
+    "old_event_timestamp_never_extends_gesture_lifetime": true,
+    "draw_fault_closes_projection": true,
+    "draw_fault_no_forward": true
+  },
+  "passCount": 22,
+  "pass": true
+}

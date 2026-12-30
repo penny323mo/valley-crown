@@ -1,0 +1,26 @@
+{
+  "pass": true,
+  "checks": 10,
+  "cases": [
+    "unknown/noncurrent exact unmodified incoming tone",
+    "unreserved exact unmodified incoming tone",
+    "empty support exact unmodified incoming tone",
+    "native wheel channels—not invented axis—darken existing road",
+    "rain changes native wheel material only",
+    "native verge fades at low bed cover",
+    "actual vendored Three TSL node construction",
+    "180 exact native coverage and blend alpha identities",
+    "180 representative detached source photo colors finite and bounded",
+    "source color samples show increased crown/actual wheel value contrast"
+  ],
+  "sample_count": 36,
+  "metrics": {
+    "r37_crown_luma": 0.19765328908870852,
+    "r44_crown_luma": 0.25389251028410875,
+    "r37_wheel_luma": 0.1224212278865532,
+    "r44_wheel_luma": 0.12117103260119655,
+    "r37_crown_minus_wheel": 0.07523206120215532,
+    "r44_crown_minus_wheel": 0.1327214776829122
+  },
+  "scope": "detached scalar tests on exact licensed track-photo samples and actual vendored TSL graph creation; no shader compile, browser scene, screenshot or phone proof"
+}

@@ -1,0 +1,19 @@
+# R44 exact native rally targeting
+
+## User-visible change
+In R43 the normal single-finger tap path can enter the recent-worker fallback; `captureActorIntent` checks battle and no pending construction but does **not** exclude native rally mode. A finger near a moving own actor can therefore be redirected to the model anchor before the native world tap. Native `frontier_team_view.gd` (R32 pack source lines 3701–3712) processes an armed rally **before** contextual actor selection. That means the redirect is inappropriate in this mode. This is a source-confirmed risk, not a reproduced R43 live failure.
+
+R44 explicitly recognizes actual native rally mode at either touch edge. It disables all recent-worker/hostile/ground/direct-iron coordinate corrections in that mode, and routes a single trusted raw world tap at the user's original release point only when selected facility, session, camera, native current mode and rendered evidence are consistent. Normal one-finger box selection, ordinary taps, two-finger camera controls, native rally arm/cancel/clear buttons, and all native authority remain unchanged. If selection/mode/camera changes before release or the finger ends over a native/HTML control, do not silently repurpose it as a different command. No auto input or retry.
+
+A neutral dashed flag reticle on currently visible terrain accompanies the actual armed press, with a compact state cue inside the existing inert native status rail (not a new interactive card). No green passability promise: native `set_rally` must decide `_free` and deployment-route connectivity. In fog the target reticle is hidden; raw native tap retains the existing native guard. The actual confirmation is a short-lived status readback only; no persistent fabricated rally flag or queue count. The current 4P PCK wire exposes `hud.rally` and status but **does not export the stored rally coordinate**. Do not claim exact final map cell or actual troop arrival from the ACK alone.
+
+## Integration
+Use `apply.py` with the R44 root additive builder (`transform_console` and `overlay(src)`). The overlay checks exact base console and touch-intent source pins. No package edits directly; the candidate scratch console is generated syntax proof and must not be staged as a duplicate. Native bridge, native PCK, scene, lifecycle, saves, economic/AI rules unchanged.
+
+One relevant future real smoke:
+1. Exact current active 4P Timber battle; build and select an owned completed barracks/stable by actual input. Locate the actual existing native rally arm control/label, activate with real trusted user touch, verify `hud.rally=true` and exact native selected facility.
+2. `[data-r44-rally="true"][data-r44-state="armed"]` denotes admitted exact shown/live mode (may be hidden during hold/transition). Use one real ground touch. Keep one exact down/up pair; no scripted command injection or retry. One event `r44-native-rally-target`: `request_id`, session, facility, source_sequence, displayed_sequence, tick, raw `at`, `coordinate_corrected:false`, `native_world_tap_only:true`, optional preview cell (presentation estimate only).
+3. `r44-native-rally-target-receipt` must match the request and session, newer sequence, same selected current facility and native status `已設集合點，新兵會自動行過去。` with `hud.rally=false` and `accepted=true` (routed transport alone is not success). If native says `集合點要揀可見、行得到嘅空地。`, report rejection. A later newly trained actual actor reaching the intended cell requires separate evidence (not this lane).
+4. A real screenshot of the targeting flag or confirmation during this smoke is legitimate. Detached fixture is not such evidence.
+
+Detached checks: node syntax for both module and transformed console, plus `node fixture.mjs /tmp/vc-r43-qualified/package` 39/39 deterministic boundary/receipt/source checks. Fixture uses synthetic snapshot values (not an actual gameplay model); no browser/Godot run, no source push or deployment/CI.

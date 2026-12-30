@@ -1,0 +1,88 @@
+{
+  "schema": "vc-r44-six-resource-ground-detached/1",
+  "profile": "r44-native-stock-mask-biome-pigment",
+  "scope": "actual historical R39 opening native packet + actual R42 after-frame admitted stock receipts; detached typed ground computation, CPU fixture proxy contact boxes only, no live R44 rendering or decoded stock GLB",
+  "checks": {
+    "exact_previous_actual_admitted_stocks_and_current_native_masks": true,
+    "only_current_known_meadow_and_own_or_unoccupied_feather": true,
+    "wrong_source_unadmitted_or_missing_native_masks_fail_closed": true,
+    "noncurrent_mask_closes_stock_and_noncurrent_feather_never_dressed": true,
+    "resource_grade_deterministic_and_order_independent": true,
+    "composed_contact_resource_buffer_restores_and_does_not_compound": true,
+    "geometry_fog_and_draw_topology_unchanged": true
+  },
+  "passes": 7,
+  "packetSHA": "9f59e47da49fe636f460ee922427a606f72e733ae857e64df3a2c9de74a5b875",
+  "actualR42ReceiptSHA": "56cacdadbdd703b8e52666b4b4965290e0f6cf194573b822d5362613efa5139e",
+  "ground": {
+    "profile": "r44-native-stock-mask-biome-pigment",
+    "actualAdmittedStockIds": [
+      "stock:0",
+      "stock:1",
+      "stock:2",
+      "stock:3",
+      "stock:4",
+      "stock:5",
+      "stock:6",
+      "stock:7",
+      "stock:8",
+      "stock:9"
+    ],
+    "actualDressedVertices": 1990,
+    "actualUniqueVerticesByStockType": {
+      "stock:0": 230,
+      "stock:1": 1410,
+      "stock:2": 350
+    },
+    "actualCandidateVerticesByType": {
+      "stock:0": 230,
+      "stock:1": 1410,
+      "stock:2": 350
+    },
+    "actualLocalEvaluations": 7546,
+    "onlyCurrentKnownMeadow": true,
+    "onlyNativeCurrentStockMaskAndOneCellFeather": true,
+    "otherNativeOccupancyExcluded": true,
+    "terrainTypeUnchanged": true,
+    "sourceGeometryUnchanged": true,
+    "addedTriangles": 0,
+    "addedDrawCalls": 0,
+    "addedSamplers": 0
+  },
+  "contactResource": {
+    "profile": "r44-native-stock-mask-biome-pigment",
+    "actualAdmittedStockIds": [
+      "stock:0",
+      "stock:1",
+      "stock:2",
+      "stock:3",
+      "stock:4",
+      "stock:5",
+      "stock:6",
+      "stock:7",
+      "stock:8",
+      "stock:9"
+    ],
+    "actualDressedVertices": 1990,
+    "actualUniqueVerticesByStockType": {
+      "stock:0": 230,
+      "stock:1": 1410,
+      "stock:2": 350
+    },
+    "actualCandidateVerticesByType": {
+      "stock:0": 230,
+      "stock:1": 1410,
+      "stock:2": 350
+    },
+    "actualLocalEvaluations": 7546,
+    "onlyCurrentKnownMeadow": true,
+    "onlyNativeCurrentStockMaskAndOneCellFeather": true,
+    "otherNativeOccupancyExcluded": true,
+    "terrainTypeUnchanged": true,
+    "sourceGeometryUnchanged": true,
+    "addedTriangles": 0,
+    "addedDrawCalls": 0,
+    "addedSamplers": 0
+  },
+  "pass": true
+}

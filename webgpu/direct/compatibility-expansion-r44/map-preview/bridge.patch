@@ -1,0 +1,75 @@
+--- a/frontier_v21_crossroads_webgpu_bridge.gd
++++ b/frontier_v21_crossroads_webgpu_bridge.gd
+@@ -11,6 +11,9 @@
+ const AshSettlementArt=preload("res://frontier_v25_current_ash_settlement_authority.gd")
+ const OutpostStockPresentation=preload("res://frontier_v26_current_outpost_stock_presentation.gd")
+ const NativeDrawBudget=preload("res://frontier_v24_external_battle_draw_budget.gd")
++const GroundPreviewV1=preload("res://frontier_r44_current_ground_preview.gd")
++const GROUND_PREVIEW_PROFILE:="r44-current-ground-preview-v1"
++const GROUND_PREVIEW_MIN_MS:=1250
+ const HOST="ValleyCrownRenderBridge"
+ const PRODUCT="res://frontier_v15_civic_crossroads_product_landscape_view.gd"
+ const MAX_REQUEST=4096
+@@ -31,6 +34,9 @@
+ var draw_budget_last:Dictionary={}
+ var qa_r222_draw_budget:=false
+ var qa_r229_barracks_preview:=false
++# Separate explicit native read-only scope; default off.
++var qa_r44_ground_preview:=false
++var ground_preview_last_ms:=-100000
+ var qa_construction_source_art_v2:=false
+ var qa_construction_count_two_paid_v3:=false
+ var qa_construction_count_six_paid_v3:=false
+@@ -98,6 +104,7 @@
+ 	var id:int=g.sim.get_instance_id()
+ 	if id!=last_model_id:
+ 		last_model_id=id;epoch+=1;last_request_id=0;seq=0
++		ground_preview_last_ms=-100000
+ 		_invalidate_art_cache();_invalidate_core_fog_cache()
+ 		art_gate_cache_blocked=false
+ 	return epoch
+@@ -939,6 +946,36 @@
+ 	g.get_viewport().push_input(e,true)
+ func _reply(ok:bool,reason:String,id:int=0)->Dictionary:
+ 	return {"schema":PROTOCOL,"session":session(),"request_id":id,"accepted":ok,"reason":reason,"snapshot":snapshot(true)}
++# Current-sample advisory, not paid acceptance; no model fields change.
++func _ground_preview_current_reply(g,q:Dictionary,sid:int,request_id:int)->Dictionary:
++	var enabled:bool=(qa_native and qa_r44_ground_preview) or (host!=null and str(host.ground_preview_profile)==GROUND_PREVIEW_PROFILE)
++	if not enabled:return _reply(false,"unknown_action",request_id)
++	var kind:String=String(q.get("kind",""))
++	var sampled:=seq
++	var result:Dictionary
++	# No speculative geometry and no evaluating stale/cancelled input context.
++	if kind not in ["housing","barracks"] or not GroundPreviewV1.supported(g.sim) or not g.placement_ui_active() or str(g.pending)!=kind or g.rally_mode or g.construction_retreat_actor>=0:
++		result=GroundPreviewV1._result("unsupported","interaction_scope")
++	elif not _integer(q.get("view_sequence")) or int(q.view_sequence)!=sampled:
++		result=GroundPreviewV1._result("unknown","stale_sample")
++	elif not _xy(q.get("at")):
++		result=GroundPreviewV1._result("unsupported","point_scope")
++	elif not _world_point(g,Vector2(q.at[0],q.at[1])):
++		result=GroundPreviewV1._result("unsupported","point_scope")
++	elif g.picked_units().size()!=1:
++		result=GroundPreviewV1._result("unsupported","actor_scope")
++	elif Time.get_ticks_msec()-ground_preview_last_ms<GROUND_PREVIEW_MIN_MS:
++		result=GroundPreviewV1._result("unknown","rate_limited")
++	else:
++		var cell:Vector2i=g.cell_at(g.ground_on_screen(Vector2(q.at[0],q.at[1])))
++		result=GroundPreviewV1.capture(g.sim,g.seat,int(g.picked_units()[0]),kind,cell,func(c):return _visible(g,c))
++		# At least one interval after query completion; never trigger retries.
++		ground_preview_last_ms=Time.get_ticks_msec()
++	var reply:=_reply(true,"read_only_current_ground_preview",request_id)
++	result.merge({"session":sid,"kind":kind,"sample_sequence":sampled,"tick":int(g.sim.ticks)})
++	reply["placement_preview_current_v1"]=result
++	return reply
++
+ func dispatch(raw:String)->Dictionary:
+ 	# No gameplay authority or hidden/current model packet before actual controller handoff.
+ 	if draw_budget.provisional_model_id!=0:return {"schema":PROTOCOL,"session":0,"request_id":0,"accepted":false,"reason":"native_camera_preload_pending","snapshot":{"schema":PROTOCOL,"session":0,"sequence":0,"active":false}}
+@@ -956,6 +993,7 @@
+ 	last_request_id=request_id
+ 	var g=v()
+ 	var t:String=String(q.get("type",""))
++	if t=="placement_preview_current_v1":return _ground_preview_current_reply(g,q,sid,request_id)
+ 	if t=="placement_preview":
+ 		if not ((qa_native and qa_r229_barracks_preview) or (host!=null and str(host.placement_preview_profile)=="r229-current-barracks-preview-v1")):return _reply(false,"unknown_action",request_id)
+ 		if Versions.version(g.bots)!=Versions.TIMBER or g.sim.players.size()!=4 or g.sim.map.hex or str(g.pending)!="barracks" or not g.placement_ui_active() or not _xy(q.get("at")):return _reply(false,"preview_scope",request_id)

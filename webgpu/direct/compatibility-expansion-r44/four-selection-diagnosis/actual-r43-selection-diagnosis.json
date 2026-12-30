@@ -1,0 +1,169 @@
+{
+  "schema": "vc-r44-actual-r43-four-selection-diagnosis/1",
+  "source_receipt_sha256": "d5df8799e3219086d542a8d438b69dfa41a8905300d2e4f0b25c77236e35bf5b",
+  "source_receipt_bytes": 271882,
+  "failure": "RuntimeError('No exact native selection response; single actual touch, no retry')",
+  "worker_aim": {
+    "id": 3,
+    "point": [
+      450.2295358583222,
+      300.93174497203546
+    ],
+    "world": [
+      53.5500030517578,
+      0,
+      3.40000009536743
+    ],
+    "mode": "gather",
+    "priorObservedDifferent": null,
+    "stock": {
+      "cell": [
+        58,
+        -9
+      ],
+      "id": 2,
+      "kind": 2,
+      "left": 120,
+      "owner": 0,
+      "world": [
+        49.3000030517578,
+        0,
+        -7.65000009536743
+      ],
+      "distance": 11.839130213628046
+    },
+    "score": -118.39130213628046,
+    "session": 1,
+    "tick": 8,
+    "sequence": 190,
+    "priorRequest": 2
+  },
+  "trusted_pointer_down_up": [
+    {
+      "event": "down",
+      "trusted": true,
+      "type": "touch",
+      "target": "battlefield",
+      "point": [
+        450.2295227050781,
+        300.9317321777344
+      ],
+      "actor": null,
+      "at": 75937.30000000447
+    },
+    {
+      "event": "up",
+      "trusted": true,
+      "type": "touch",
+      "target": "battlefield",
+      "point": [
+        450.2295227050781,
+        300.9317321777344
+      ],
+      "actor": null,
+      "at": 75941.5
+    }
+  ],
+  "pointer_duration_ms": 4.2,
+  "last_admitted_visible_scene_submit": {
+    "wall_ms": 74696.70000000298,
+    "stage": "scene-sync-return",
+    "frame": 31,
+    "session": 1,
+    "tick": 6,
+    "sequence": 188,
+    "detail": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+    "value": null
+  },
+  "native_before_down": {
+    "wall_ms": 75926,
+    "stage": "native-snapshot-return",
+    "frame": null,
+    "session": 1,
+    "tick": 12,
+    "sequence": 196,
+    "detail": null,
+    "value": null
+  },
+  "native_before_up": {
+    "wall_ms": 75926,
+    "stage": "native-snapshot-return",
+    "frame": null,
+    "session": 1,
+    "tick": 12,
+    "sequence": 196,
+    "detail": null,
+    "value": null
+  },
+  "visible_scene_submit_age_at_down_ms": 1240.6,
+  "visible_to_native_sequence_lag_at_down": 8,
+  "visible_to_native_tick_lag_at_down": 6,
+  "preceding_gpu_poll_results": [
+    {
+      "wall_ms": 75065.39999999851,
+      "stage": "gpu-poll-result",
+      "frame": 32,
+      "session": 1,
+      "tick": 8,
+      "sequence": 190,
+      "detail": "pending",
+      "value": 4
+    },
+    {
+      "wall_ms": 75397.10000000149,
+      "stage": "gpu-poll-result",
+      "frame": 33,
+      "session": 1,
+      "tick": 9,
+      "sequence": 192,
+      "detail": "pending",
+      "value": 4
+    },
+    {
+      "wall_ms": 75695.30000000447,
+      "stage": "gpu-poll-result",
+      "frame": 34,
+      "session": 1,
+      "tick": 10,
+      "sequence": 194,
+      "detail": "pending",
+      "value": 4
+    },
+    {
+      "wall_ms": 75936,
+      "stage": "gpu-poll-result",
+      "frame": 35,
+      "session": 1,
+      "tick": 12,
+      "sequence": 196,
+      "detail": "pending",
+      "value": 4
+    }
+  ],
+  "next_admitted_visible_scene_submit": {
+    "wall_ms": 76898.20000000298,
+    "stage": "scene-sync-return",
+    "frame": 38,
+    "session": 1,
+    "tick": 16,
+    "sequence": 202,
+    "detail": "PRIVATE_PLAYABLE_RENDERER_RESEARCH",
+    "value": null
+  },
+  "up_to_next_scene_submit_ms": 956.7,
+  "native_session_battle_unpaused_at_later_observation": true,
+  "later_native_worker": {
+    "id": 3,
+    "world": [
+      53.5500030517578,
+      0,
+      0
+    ],
+    "tick": 48,
+    "sequence": 250
+  },
+  "native_selection_requests": 0,
+  "exact_ui_denial": null,
+  "passive_pointer_anchors_not_retained_in_receipt": true,
+  "scope": "Actual frame trace scene submission and event observations; GPU display/completion, exact branch and edge positions are absent, no causal claim or hardware inference."
+}

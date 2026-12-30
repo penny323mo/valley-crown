@@ -1,0 +1,32 @@
+{
+  "schema": "r44-ground-preview-detached-source-check/1",
+  "pass": true,
+  "count": 24,
+  "checks": {
+    "all exact source pins": true,
+    "only generated bridge candidate and module": true,
+    "deterministic exact staged patch": true,
+    "legacy readback branch unchanged": true,
+    "default-off and distinct host profile": true,
+    "native main authority prefix intact": true,
+    "only typed 2/4 square and 6 axial IDs": true,
+    "housing cap exact paid source": true,
+    "no invented Age gate for house or barracks": true,
+    "exact reserved pad neutral vs alternate paid path": true,
+    "full visibility checks precede occupancy": true,
+    "visibility uses view + native intersection": true,
+    "current explicit source footprints": true,
+    "satellite typed cargo guard parity": true,
+    "typed hypothetical global route dispatch": true,
+    "separate cargo delivery and site path checks": true,
+    "public road, flag collar, own home drive parity": true,
+    "visible occupancy parity": true,
+    "no paid / mutating methods": true,
+    "no model field assignments": true,
+    "readback transport uses exact sequence and request gate": true,
+    "rate limit from completion, explicit world and singleton": true,
+    "unknown and unsupported no footprint": true,
+    "no hidden diagnostic actor/flag/route detail": true
+  },
+  "scope": "source structure/provenance only; no GDScript parse, native execution, PCK export or browser"
+}

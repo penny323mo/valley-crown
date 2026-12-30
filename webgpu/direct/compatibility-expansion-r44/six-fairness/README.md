@@ -1,0 +1,34 @@
+# R44 candidate: six-player parallel fronts (source only)
+
+Penny's map request is about actual space, resource placement, and comparable pressure, not just a prettier minimap. The existing typed V35 6P ring has six identical private estates, but its wing's nearest rival keep exterior is 85 steps and its support seat's nearest rival is 170. A new map identity can correct this without changing the old map or silently remapping old saves.
+
+## Candidate result (measured on independent Python integer grid, not Godot)
+
+| Metric | R43 actual native V35 baseline | R44 candidate calculation |
+|---|---:|---:|
+| Nearest opposing keep exterior | 85 / 170 steps | **90 for all six** (76.50 m) |
+| Worst/best nearest rival pressure ratio | 2.00 | **1.00** |
+| Reachable home land per seat | 3,065 cells | **3,065** (100%) |
+| Static housing candidate centers | 1,902 | 1,969 geometry-only upper; **1,852 conservative lower before live legality** |
+| Three width-three routes per seat | Verified actual | verified candidate: 46/65/70 steps |
+| Home stocks per seat | 660F/840W/240I | 660F/840W/240I |
+| Home stock contact paths | F 15/29, W 3/13/33/33/36/36, I 15/18 | **identical in every row** |
+| Interior walkable | 78,781/84,169 (93.60%) | 82,549/84,169 (98.08%) |
+
+Each exact nearest-rival measurement is an ordinary static six-neighbor BFS from the entry to any free exterior cell of an enemy's actual candidate 60-cell keep mask. No Euclidean distance or center proxy is used. All six sources visit the entire 82,549-cell candidate free world. There are three mirrored paired rows, not a ring; each seat's closest rival is its directly opposed lane. All eighteen exact route width masks are free and the three same-seat routes have no shared width cells beyond the 4-cell entry opening. The overall routes/stock design is mirrored across the team axis. Earliest team access to each of seven neutral flags in fixed order is ([45,45], [65,65], [45,45], [65,65], [65,65], [45,45], [70,70]); center stock 50F/50W/20I and six outer 230F/260W/85I each. Outer iron's 65-unit seam sits on the mirror-fixed axis, paired side stocks have 10 each. The candidate does not equalize every cross-lane travel path or claim equal PvP win chances.
+
+The static housing candidate calculation uses the native geometric SAT unit-cell mask (13 cells housing, 19 barracks), excludes existing physical blockers, district exterior, flag collars, actual road width masks, old suggested pad centers, and canonical own muster drive. 1,852 is the 1,969 geometry count minus at most 9 actors × 13 centers, a conservative allowance, **not** a proof of visibility, worker/path/cost, age/cap, native route survival or completed houses. No claim about simultaneous placement. Old district baseline is actual copied-source Godot R43, not the deployed browser. Current plain candidate omits V35 ring ridges; the higher walkability is deliberate geometric headroom, not final terrain quality. Before release, add visually coherent, symmetric off-home terrain/ridge/water shapes as appropriate, then rerun all exact gates; do not block the 3 real roads or narrow home land.
+
+## Implementation and reproducibility
+
+- plan_parallel.py: deterministic independent integer-grid planner. Uses source-equivalent V35 60-cell keep gate shape, ten home stock masks and amounts, source-equivalent home superellipse, and SAT mask calculation. New explicit identity, fixed radius 168, 337×337 axial storage, three team seats at q=50 with r = row×90−25, mirrored team via involution (q,r) → (−q,q+r). Every home/stock fits exactly, overlapping or disconnected masks rejected. The planner constructs three separate wide routes per seat, paired neutral masks avoiding districts and routes, exact budgets, and audit gates. Source hashes recorded in source-pins.sha256. No external library or runtime dependency.
+- candidate-layout.json: generated data includes candidate identity, full canonical home cells, ten exact stock positions/radii, keep mask, six seat records, three full routes per seat, neutral flag sites/stock masks and role footprints.
+- frontier_v44_civic_parallel_fronts_geometry_candidate.gd: **standalone uncompiled** typed source adapter extending frontier_map_layout.gd. Accepts only this explicit identity/count/profile and exact SHA-pinned manifest. Validates mask overlaps, world boundaries, home/flag isolation, adjacency/width of routes, and home reach. Old mirror/valley/team symmetry checks deliberately false so historical codec cannot accept it. It provides no match/codec/bridge/render/menu binding and no fake suggested pads. This is candidate integration source, not an actual Godot qualification.
+- audit-result.json: actual independent Python result only. Reproduce with python plan_parallel.py in this directory. Running the planner rewrites both generated JSON files deterministically; compare sha256sum -c SHA256SUMS. To qualify the GDScript in a later isolated Godot project, copy the adapter and candidate-layout.json alongside the pinned frontier_map_layout.gd dependency (source only), parse/setup using 6, stronghold, belt, plain, pattern0 and exact new layout identity, with separate cache/config/data roots. No native run this cycle (R43 frozen browser smoke was running).
+
+## Hard gates before any match/export
+
+1. Native/source proof must instantiate adapter correctly, compare exact per-seat masks/pressure/home/resources/road measurements. Validate territory, visibility and route safety against actual model; preserve the current V35 PCK and default route.
+2. Build separate typed native model and codec identity, explicit roster planner (seven workers plus two troops), real projected unit positions, suggested pads and rally/worker routing. Reflected seats must use seat_local() for both axial basis offsets in native muster drive/tests rather than assuming ring seat_turns() is a full reflection. Never accept old save coordinates or inherit ring-specific label/neutral-pocket/AI role logic. Neutral stocks use the explicit neutral_stock_rows physical layout, not ring _mirrored_neutral_stock_cell or V35 satellite orbital placement.
+3. Preserve home minimum 2,759 (=ceil(90%×3,065)) and housing candidate target 1,712 (=ceil(90%×1,902)), exact route width, no overlaps and <=1.10 nearest rival max/min after actual terrain, neutral stock allocation, and opening roster. Verify exact resource contacts within one step across all seats; team mirrored earliest flag access. Actual native paid construction and completed remote house, AI/economy/fog/pressure test must be separately verified. Later actual full battlefield screenshot/mobile UI and save compatibility essential.
+4. Do not claim this candidate is playable/in the deployed game. No browser, Godot execution, PCK/export, source checkout modification, GitHub push, deployment, Vercel or CI performed in this lane.
