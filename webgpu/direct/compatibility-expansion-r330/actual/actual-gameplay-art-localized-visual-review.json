@@ -1,0 +1,122 @@
+{
+  "actual_3_workers_2k_partial_cloth_native_mesh_bracket": true,
+  "actual_finished_capture_art_native_bracket_ticks": [
+    204,
+    218
+  ],
+  "actual_foundation_capture_art_native_bracket_ticks": [
+    79,
+    104
+  ],
+  "actual_later_art_command_deck_obscures_tree_and_house": true,
+  "actual_native_later_art_all_bracket_qualified": true,
+  "actual_native_true_beech_leaf_diffuse_2k_bark_not_2k": true,
+  "actual_raw_receipt_sha256": "49d28f20158e4fbaa06db097164301bd0d5709ebce08a0cc8db23f0ccceb8050",
+  "actual_real_tree_visible_progress_screenshot": true,
+  "actual_same_full_3d_camera_pose_not_measured": true,
+  "actual_same_run_different_ticks": true,
+  "actual_semantic_completion_receipt_sha256": "2d38d02907a86f45b4f26bdfcf695fd58805fc5fc09b71637333e9e2bb3b23eb",
+  "manual_visual_review": "Exact same opening vs gameplay-phase pixels, tree now actual beech with finer shape, still jagged leaf edges; ground still soft, dark diagonal fog boundary visible and 2K source does not guarantee screen quality. House shows actual 0% dirt foundation then 19% and actual completed timber roof/body, with HUD capacity village12→15, army14→20. One command drawer glyph 收□ persists; HUD idle 待0 fixed. Not AoE4 quality, no iPhone proof.",
+  "opening_fallback_pre_tick": 3,
+  "opening_true_woodland_not_admitted": true,
+  "rows": [
+    {
+      "original_pixels_exact": true,
+      "path": "actual-r330-tree-admission-before-legacy-original-pixels.png",
+      "sha256": "9a8fffff2583026827e5aa438a482eb256a9d0c0c4a3a8b3befe3521ce3d7ef4",
+      "source_sha256": "8911503be727e9c93da4531a09fde92500547275976859771d3d4f3fef4fb0d6",
+      "xyxy": [
+        675,
+        470,
+        825,
+        620
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "path": "actual-r330-tree-admission-after-true-source-original-pixels.png",
+      "sha256": "3eb4936137923a2b65a4d4f40d24e0961725b007fc2706a5a45ba552f4859327",
+      "source_sha256": "a9d3c57be3f7ddb0d10188e1a17853e8b27dbba1e1bb33daa5f2a1d8a774bf25",
+      "xyxy": [
+        675,
+        470,
+        825,
+        620
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "path": "actual-r330-castle-admission-before-legacy-original-pixels.png",
+      "sha256": "d28eee8f7c23995d9a4ec93b9c753bef79465fdb9874503c7223ec0c28bdf3c5",
+      "source_sha256": "8911503be727e9c93da4531a09fde92500547275976859771d3d4f3fef4fb0d6",
+      "xyxy": [
+        755,
+        265,
+        1045,
+        465
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "path": "actual-r330-castle-admission-after-true-source-original-pixels.png",
+      "sha256": "f6737b0bf74faac4d0e2dcdc846b01543aefb1a8f0966a905e544960a0e0417b",
+      "source_sha256": "bc6cb5a65e7b97c1c05787fbd9d5cc666f3bc604c65c05188c849107cd774b31",
+      "xyxy": [
+        755,
+        265,
+        1045,
+        465
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "path": "actual-r330-house-build-before-paid-foundation-original-pixels.png",
+      "sha256": "9ea7e5353cc8f3b165c0ebbdc33720538b3aad01b6cf890f5a3d99ee71ea2aab",
+      "source_sha256": "bc6cb5a65e7b97c1c05787fbd9d5cc666f3bc604c65c05188c849107cd774b31",
+      "xyxy": [
+        880,
+        475,
+        1090,
+        645
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "path": "actual-r330-house-build-after-native-done-original-pixels.png",
+      "sha256": "f37bb0a03b263dfaa4b69c6ec7f0ddda38b19e8cbed6d5b59b431c083d86fc9c",
+      "source_sha256": "fdbc75e24a1bf485f384feb2f45d8b8472560e4c52b6ccd8df0d326a5665ab66",
+      "xyxy": [
+        880,
+        475,
+        1090,
+        645
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "path": "actual-r330-housing-progress-card-before-zero-original-pixels.png",
+      "sha256": "e59028b585aa81d1d5c694c5cf774ad914f4cec3483e375cf553b9ed4b71c48d",
+      "source_sha256": "bc6cb5a65e7b97c1c05787fbd9d5cc666f3bc604c65c05188c849107cd774b31",
+      "xyxy": [
+        350,
+        535,
+        655,
+        705
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "path": "actual-r330-housing-progress-card-after-19percent-original-pixels.png",
+      "sha256": "00b31cde70708a86f092bc7920688f3735260199ab837c4a8273a1062a62e932",
+      "source_sha256": "a9d3c57be3f7ddb0d10188e1a17853e8b27dbba1e1bb33daa5f2a1d8a774bf25",
+      "xyxy": [
+        350,
+        535,
+        655,
+        705
+      ]
+    }
+  ],
+  "same_exact_native_ground_projection": true,
+  "schema": "vc-r330-actual-visible-same-projection-gameplay-and-art-crop-review/1"
+}

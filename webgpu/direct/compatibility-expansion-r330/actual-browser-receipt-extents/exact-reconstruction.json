@@ -1,0 +1,43 @@
+{
+  "source": "receipt.json",
+  "bytes": 2195961,
+  "sha256": "49d28f20158e4fbaa06db097164301bd0d5709ebce08a0cc8db23f0ccceb8050",
+  "parts": [
+    {
+      "path": "receipt.part-01.txt",
+      "offset": 0,
+      "bytes": 400000,
+      "sha256": "8c1cd77066a98b45a7166372853a3dc20bdc95927afbcc31502bc5062ca294c6"
+    },
+    {
+      "path": "receipt.part-02.txt",
+      "offset": 400000,
+      "bytes": 400000,
+      "sha256": "742f2e956da087321963584a20aec50f1729fbacdb2e1d6302fa672606c7413a"
+    },
+    {
+      "path": "receipt.part-03.txt",
+      "offset": 800000,
+      "bytes": 400000,
+      "sha256": "115b5c627c369236119c3db2f9c79a1dc1191b7cfb0a9c755159053534530c4b"
+    },
+    {
+      "path": "receipt.part-04.txt",
+      "offset": 1200000,
+      "bytes": 400000,
+      "sha256": "c1ba8f11853f4cb41b7642b6dcb5ec990e69393a647a688b8f8773d1bec9046c"
+    },
+    {
+      "path": "receipt.part-05.txt",
+      "offset": 1600000,
+      "bytes": 400000,
+      "sha256": "f36dd0d5a1708d471abf2af18afb7240ea6173e674ec79f46f8080eb9dafa70e"
+    },
+    {
+      "path": "receipt.part-06.txt",
+      "offset": 2000000,
+      "bytes": 195961,
+      "sha256": "0f943ed26c9ce0b1b985c29c74aedf48555c7647d8ddf1a9c515770ce1d91e11"
+    }
+  ]
+}

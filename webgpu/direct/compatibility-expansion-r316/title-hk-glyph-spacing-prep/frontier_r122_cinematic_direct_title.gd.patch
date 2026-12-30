@@ -1,0 +1,53 @@
+--- a/frontier_r122_cinematic_direct_title.gd
++++ b/frontier_r122_cinematic_direct_title.gd
+@@ -37,7 +37,30 @@
+ 	set_meta("r76_title_artwork",{"authored_tevy_model":false,"title_only_hd_stone_bound":false,"approved_keyart_fallback":fallback_art_live,"actual_match":false})
+ 	set_meta("r122_title_artwork",{"source_artwork":"existing_approved_decorative_keyart","source_pixels":[1599,900] if fallback_art_live else [],"source_archive_sha256":KEY_ART_SHA,"source_crest_archive_sha256":CREST_SHA,"decorative_not_actual_battle":true,"extra_native_title_3d_viewports":0,"actual_gameplay_authority":false})
+ 
++# Title-local fallback pair uses exact original Noto HK glyph outlines.
++# Never mutate owner_view's shared locale or cached primary Font resources.
++func _r316_title_locale():
++	var primary_body:Font=locale.body
++	var primary_display:Font=locale.display
++	var extra_body:Font=load("res://ui/fonts/r316_title_body_hk_fallback.otf") as Font
++	var extra_display:Font=load("res://ui/fonts/r316_title_display_hk_fallback.otf") as Font
++	if extra_body==null or extra_display==null:
++		set_meta("r316_title_locale",{"actual_title_local_only":false,"actual_font_fallback_missing":true})
++		return
++	var body:Font=primary_body.duplicate() as Font
++	var display:Font=primary_display.duplicate() as Font
++	var body_fallbacks:Array[Font]=[];body_fallbacks.assign(body.fallbacks);body_fallbacks.append(extra_body);body.fallbacks=body_fallbacks
++	var display_fallbacks:Array[Font]=[];display_fallbacks.assign(display.fallbacks);display_fallbacks.append(extra_display);display.fallbacks=display_fallbacks
++	var title_locale=preload("res://frontier_locale.gd").new()
++	title_locale.body=body;title_locale.display=display;locale=title_locale
++	var missing:Array[String]=[]
++	for codepoint:String in "…三並任份何光共刪功器均增展影核模無私紀編腦衡角距身輸錄離非首":
++		var cp:int=codepoint.unicode_at(0)
++		if not body.has_char(cp) or not display.has_char(cp):missing.append(codepoint)
++	set_meta("r316_title_locale",{"actual_title_local_only":true,"actual_missing_hk_glyphs":missing,"actual_primary_font_retained":primary_body!=body and primary_display!=display,"actual_owner_locale_unchanged":owner_view.locale!=locale})
++
+ func _make_controls():
++	_r316_title_locale()
+ 	super._make_controls()
+ 	title_en.text="VALLEY & CROWN"
+ 	mode_name.text="木材前線  ·  2 對 2"
+@@ -114,7 +137,8 @@
+ 	var action_total:float=action_h if side else action_h*2.+gap
+ 	var small:float=clampf(h*.029,13.,20.)
+ 	var hero_h:float=maxf(58.,minf(h*.19,104.))
+-	var status_h:float=maxf(22.,small*1.5)
++	_font(lab_status,small*.8)
++	var status_h:float=maxf(26.,lab_status.get_combined_minimum_size().y+4.)
+ 	var avail:float=h-hero_h-action_total-status_h-gap*5.
+ 	if avail<=0.:return false
+ 	var spec:=r158_modes.r306_layout_spec(deck_w,avail,touch,gap)
+@@ -155,7 +179,8 @@
+ 	_font(build_mark,small*.62);build_mark.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+ 	_place(build_mark,safe.end.x-minf(w*.35,230.),safe.position.y,minf(w*.35,230.),small)
+ 	_font(art_mark,small*.62);art_mark.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+-	_place(art_mark,deck_x,deck_y-small,deck_w,small)
++	var art_h:float=maxf(small,art_mark.get_combined_minimum_size().y+2.)
++	_place(art_mark,deck_x,deck_y-art_h-gap*.65,deck_w,art_h)
+ 	if portrait:
+ 		shade_texture.height=512;shade_texture.fill_from=Vector2(.5,1.);shade_texture.fill_to=Vector2(.5,0.)
+ 	else:

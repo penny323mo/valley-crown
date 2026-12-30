@@ -1,0 +1,125 @@
+{
+  "cache_preserved": [
+    "deployment_reachable",
+    "deployment_dirty"
+  ],
+  "exact_48_declared_fields": {
+    "frontier_compact_doctrine_match.gd": [
+      "doctrine_scope",
+      "_doctrine_initializing"
+    ],
+    "frontier_compact_fortified_match.gd": [
+      "fortified_scope",
+      "_fortified_initializing"
+    ],
+    "frontier_compact_satellite_match.gd": [
+      "satellite_layout_identity",
+      "satellite_ready",
+      "satellite_fields"
+    ],
+    "frontier_compact_storehouse_match.gd": [
+      "storehouse_scope"
+    ],
+    "frontier_team_match.gd": [
+      "map",
+      "players",
+      "people",
+      "stock",
+      "outposts",
+      "sites",
+      "flag_stock_cells",
+      "blockers",
+      "role_masks",
+      "deployment_reachable",
+      "deployment_dirty",
+      "next_id",
+      "ticks",
+      "time",
+      "hold",
+      "winner",
+      "reason",
+      "team_report",
+      "home_survey",
+      "home_sight_indices",
+      "home_food_handoff_seat",
+      "economy_profile",
+      "settlement_profile",
+      "victory_profile",
+      "development_profile",
+      "forward_depots",
+      "_bfs_seen",
+      "_bfs_target",
+      "_bfs_parent",
+      "_bfs_epoch"
+    ],
+    "frontier_v35_civic_crossroads_food_access_match.gd": [
+      "roster_identity",
+      "roster_plan",
+      "roster_failure",
+      "roster_ready",
+      "_roster_boot",
+      "_roster_used",
+      "open_identity",
+      "open_ready",
+      "open_failure"
+    ],
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": [
+      "r218_access_evidence"
+    ]
+  },
+  "exact_native_setup_fields_reconstructed_and_live_compared": [
+    "flag_stock_cells",
+    "role_masks",
+    "team_report",
+    "home_survey",
+    "home_sight_indices",
+    "economy_profile",
+    "settlement_profile",
+    "victory_profile",
+    "development_profile",
+    "forward_depots",
+    "storehouse_scope",
+    "doctrine_scope",
+    "_doctrine_initializing",
+    "fortified_scope",
+    "_fortified_initializing",
+    "satellite_layout_identity",
+    "satellite_ready",
+    "satellite_fields",
+    "roster_identity",
+    "roster_plan",
+    "roster_failure",
+    "roster_ready",
+    "_roster_boot",
+    "_roster_used",
+    "open_identity",
+    "open_ready",
+    "open_failure",
+    "r218_access_evidence"
+  ],
+  "explicit_detached_state_assigned": [
+    "players",
+    "people",
+    "stock",
+    "outposts",
+    "sites",
+    "blockers",
+    "next_id",
+    "ticks",
+    "time",
+    "hold",
+    "winner",
+    "reason"
+  ],
+  "geometry_reconstructed": "map from pristine native R218 constructor; native finite stock release and exact phase1 occupancy match",
+  "handoff_preserved": "home_food_handoff_seat",
+  "schema": "vc-r218-full-session-native-model-inventory/1",
+  "search_scratch_not_persisted": [
+    "_bfs_target",
+    "_bfs_seen",
+    "_bfs_parent",
+    "_bfs_epoch"
+  ],
+  "search_scratch_reason": "actual source uses a fresh epoch each native search, targets and parents freshly set, no authority outside search; cold deterministic proof still required",
+  "source_only_no_actual_restore": true
+}

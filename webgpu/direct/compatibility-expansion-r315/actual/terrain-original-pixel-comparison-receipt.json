@@ -1,0 +1,91 @@
+{
+  "actual_cap_bracket_qualified": false,
+  "actual_current_receipt": "6238ab1cedef58a5af39f66ec7d64b7f4ae5c83a2b69f5d996646dd1de89f85b",
+  "actual_forecourt_bracket_qualified": false,
+  "actual_full_3d_camera_pose_not_observed": true,
+  "actual_hud_geometry_bracket_qualified": true,
+  "actual_hud_portrait_before_or_selected_qualified": true,
+  "actual_masonry_bracket_qualified": true,
+  "actual_prior_r303_receipt": "f695e6144ccaff5b5a41b1f4158cefbe9997996c50e8754b9dee1d9a45ea6eb1",
+  "actual_same_native_ground_projection": true,
+  "actual_separate_runs_not_same_tick": true,
+  "actual_terrain_material_bracket_qualified": true,
+  "actual_woodland_bracket_qualified": true,
+  "actual_woodland_packed_auth_bracket_qualified": true,
+  "manual_visual_review_pending": true,
+  "rows": [
+    {
+      "original_pixels_exact": true,
+      "original_source_sha256": "c6ec29f3b497bcd2b722ca794db32aff510e2777c5d124b7c76b1ce339fef647",
+      "path": "actual-before-r303-castle-coping-arch-original-pixels.png",
+      "sha256": "f3b698fafeb9a8296b7ab88b8ddeb70afd860c80d19482209afbbf1c44cd9f6e",
+      "xyxy": [
+        760,
+        245,
+        1040,
+        480
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "original_source_sha256": "b536bd5e9af9c2bdca5bc36f0d907dc4a645753fd6d52f760597805c671335eb",
+      "path": "actual-after-r312-castle-coping-arch-original-pixels.png",
+      "sha256": "f3b698fafeb9a8296b7ab88b8ddeb70afd860c80d19482209afbbf1c44cd9f6e",
+      "xyxy": [
+        760,
+        245,
+        1040,
+        480
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "original_source_sha256": "c6ec29f3b497bcd2b722ca794db32aff510e2777c5d124b7c76b1ce339fef647",
+      "path": "actual-before-r303-tree-grove-original-pixels.png",
+      "sha256": "e58f3c2c7cad89adb23b3b63b10ad6344664386e658a15009803576b47564e66",
+      "xyxy": [
+        660,
+        440,
+        820,
+        620
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "original_source_sha256": "b536bd5e9af9c2bdca5bc36f0d907dc4a645753fd6d52f760597805c671335eb",
+      "path": "actual-after-r312-tree-grove-original-pixels.png",
+      "sha256": "135881eb4195a14855e26223015aec677752636a8b6d99c690650eb2483ae292",
+      "xyxy": [
+        660,
+        440,
+        820,
+        620
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "original_source_sha256": "c6ec29f3b497bcd2b722ca794db32aff510e2777c5d124b7c76b1ce339fef647",
+      "path": "actual-before-r303-field-hud-original-pixels.png",
+      "sha256": "76a963025d4f8c2a77b884bf9a70525f0036d0156aee985fc808d0ab7aa0c87c",
+      "xyxy": [
+        0,
+        0,
+        1280,
+        125
+      ]
+    },
+    {
+      "original_pixels_exact": true,
+      "original_source_sha256": "b536bd5e9af9c2bdca5bc36f0d907dc4a645753fd6d52f760597805c671335eb",
+      "path": "actual-after-r312-field-hud-original-pixels.png",
+      "sha256": "2dc183fa36cd0eab111502373427daf7f6503287770e23453615d3c96b45564c",
+      "xyxy": [
+        0,
+        0,
+        1280,
+        125
+      ]
+    }
+  ],
+  "schema": "vc-r312-six-genuine-original-pixel-visual-comparison/1"
+}

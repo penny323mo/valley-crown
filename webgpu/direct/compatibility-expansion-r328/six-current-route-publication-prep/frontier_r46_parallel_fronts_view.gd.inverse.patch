@@ -1,0 +1,19 @@
+--- a/rebuild/frontier_r46_parallel_fronts_view.gd
++++ b/rebuild/frontier_r46_parallel_fronts_view.gd
+@@ -124,16 +124,8 @@
+ 
+ func _process(delta:float):
+ 	super._process(delta)
+-	# Publish current native route/aim immediately after inherited native
+-	# simulation and refresh, before the two optional per-frame art stages.
+-	if _r289_current_aim_ready():
+-		var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+-		if is_instance_valid(router):router.r328_publish_current_six(self)
+-	_r328_publish_current_aim()
+ 	r293_woodland.refresh(self)
+ 	r316_worker.tick(self)
+-
+-func _r328_publish_current_aim():
+ 	if not _r289_current_aim_ready():
+ 		if r289_aim_last_model!=0:
+ 			r289_aim_last_model=0;r289_aim_previous.clear()

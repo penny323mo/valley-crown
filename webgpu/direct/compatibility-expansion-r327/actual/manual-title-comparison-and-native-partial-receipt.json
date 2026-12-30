@@ -1,0 +1,242 @@
+{
+  "actual_before_raw_receipt_sha256": "a8cdc5739a144c2e0f2209eb03f2fd580c172a7e783e02738d039117140734de",
+  "actual_native_battle_raster_available": false,
+  "actual_native_last_freshness": {
+    "draw_age_ms": 35.29999999701977,
+    "route_age_ms": 2608.5,
+    "six_age_ms": 446.8999999910593
+  },
+  "actual_native_own_caps_post_only": {
+    "actual_current_parts": [
+      {
+        "actual_shared_2k_masonry": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_source_role": "modular_fort_01_trim_1",
+        "actual_source_surface_triangles": 574,
+        "name": "AuthenticInnerCopingLeft"
+      },
+      {
+        "actual_shared_2k_masonry": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_source_role": "modular_fort_01_trim_1",
+        "actual_source_surface_triangles": 574,
+        "name": "AuthenticInnerCopingRight"
+      },
+      {
+        "actual_shared_2k_masonry": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_source_role": "modular_fort_01_trim_1",
+        "actual_source_surface_triangles": 984,
+        "name": "AuthenticGateArchTrim"
+      }
+    ],
+    "actual_current_safe": true,
+    "actual_exact_source_authenticated": true,
+    "actual_raster_verified": false,
+    "actual_retained_gate_aperture": {
+      "actual_portcullis_aabb": [
+        -1.78006148338318,
+        0.25,
+        10.1300296783447,
+        3.56012296676636,
+        4.65000009536743,
+        0.179943084716797
+      ],
+      "actual_portcullis_triangles": 180,
+      "actual_retained_portcullis_mesh": true
+    },
+    "actual_source_curtain_cap_sha256": "4f371cb63a571edcf1dadd658b91f99ff511e7cd7f23554af387f9166ef133df",
+    "actual_source_deck_support": [
+      {
+        "actual_flat_top_triangles": 8,
+        "actual_source_deck_area": 13.9241759777069,
+        "side": -1,
+        "source_top_y": 11.02
+      },
+      {
+        "actual_flat_top_triangles": 8,
+        "actual_source_deck_area": 13.9241759777069,
+        "side": 1,
+        "source_top_y": 11.02
+      }
+    ],
+    "actual_source_fort_sha256": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e",
+    "actual_total_source_triangles": 2132,
+    "error": "",
+    "original_native_query_unchanged": true,
+    "phone_verified": false,
+    "schema": "vc-r306-authentic-six-keep-coping-arch/1"
+  },
+  "actual_native_worker_binding_post_only": {
+    "actual_current_rows": [
+      {
+        "actual_logical_projected_height": 20.0905609130859,
+        "actual_native_clip": "gather_wood",
+        "actual_native_clip_position": 0.84810003973643,
+        "actual_original_body_triangles": 16816,
+        "actual_same_body_pose_and_selection_node": true,
+        "actual_same_skin_and_animation_object": true,
+        "id": 7,
+        "native_tool_triangles": 264,
+        "old_body_triangles": 5150,
+        "roles": [
+          {
+            "actual_original_2k_color_normal_rough": [
+              2048,
+              2048,
+              2048
+            ],
+            "actual_original_uv_degenerate_normal_gated": 0,
+            "actual_physical_design_uv_scale": 0.4923345149,
+            "role": "Wool_Green",
+            "triangles": 1304
+          },
+          {
+            "actual_original_2k_color_normal_rough": [
+              2048,
+              2048,
+              2048
+            ],
+            "actual_original_uv_degenerate_normal_gated": 228,
+            "actual_physical_design_uv_scale": 0.3895287514,
+            "role": "Wool_Cream",
+            "triangles": 4828
+          }
+        ]
+      },
+      {
+        "actual_logical_projected_height": 20.0905151367188,
+        "actual_native_clip": "carry_walk",
+        "actual_native_clip_position": 0,
+        "actual_original_body_triangles": 16816,
+        "actual_same_body_pose_and_selection_node": true,
+        "actual_same_skin_and_animation_object": true,
+        "id": 1,
+        "native_tool_triangles": 264,
+        "old_body_triangles": 5150,
+        "roles": [
+          {
+            "actual_original_2k_color_normal_rough": [
+              2048,
+              2048,
+              2048
+            ],
+            "actual_original_uv_degenerate_normal_gated": 0,
+            "actual_physical_design_uv_scale": 0.4923345149,
+            "role": "Wool_Green",
+            "triangles": 1304
+          },
+          {
+            "actual_original_2k_color_normal_rough": [
+              2048,
+              2048,
+              2048
+            ],
+            "actual_original_uv_degenerate_normal_gated": 228,
+            "actual_physical_design_uv_scale": 0.3895287514,
+            "role": "Wool_Cream",
+            "triangles": 4828
+          }
+        ]
+      },
+      {
+        "actual_logical_projected_height": 20.0905456542969,
+        "actual_native_clip": "gather_wood",
+        "actual_native_clip_position": 0.667366666666666,
+        "actual_original_body_triangles": 16816,
+        "actual_same_body_pose_and_selection_node": true,
+        "actual_same_skin_and_animation_object": true,
+        "id": 3,
+        "native_tool_triangles": 264,
+        "old_body_triangles": 5150,
+        "roles": [
+          {
+            "actual_original_2k_color_normal_rough": [
+              2048,
+              2048,
+              2048
+            ],
+            "actual_original_uv_degenerate_normal_gated": 0,
+            "actual_physical_design_uv_scale": 0.4923345149,
+            "role": "Wool_Green",
+            "triangles": 1304
+          },
+          {
+            "actual_original_2k_color_normal_rough": [
+              2048,
+              2048,
+              2048
+            ],
+            "actual_original_uv_degenerate_normal_gated": 228,
+            "actual_physical_design_uv_scale": 0.3895287514,
+            "role": "Wool_Cream",
+            "triangles": 4828
+          }
+        ]
+      }
+    ],
+    "actual_phone_verified": false,
+    "actual_raster_verified": false,
+    "actual_source_authenticated": true,
+    "actual_web_packed_files_verified": 25,
+    "bound_cap": 3,
+    "error": "",
+    "full_body_hd_claim": false,
+    "r325_actual_auth_process_jobs": 8,
+    "r325_actual_authenticated_bytes": 2897001,
+    "r325_actual_source_detail_prepared": true,
+    "r325_actual_uploaded_texture_count": 3,
+    "r325_first_successful_native_bind_tick": 20,
+    "r325_stage": "current_worker_art_ready",
+    "ready": true,
+    "schema": "vc-r316-six-original-authored-worker-wool/1",
+    "source_geometry_sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+    "source_native_rig_sha256": "771eaf071bb0f1b24004383fb05d6aef3a82f33ad277dabf1e768b5bfc341798"
+  },
+  "actual_paid_construction_not_attempted": true,
+  "actual_physical_phone_public_verified": false,
+  "actual_raw_receipt_sha256": "e847ae56a6e6eaaade320359d4b9c40f258bff1f9d27997492eca03b30c96b99",
+  "actual_title_native_atlas_geometry_bracket": true,
+  "actual_title_native_font_binding_bracket": true,
+  "manual_actual_current_2_4_mode_team_formation_not_map": true,
+  "manual_actual_current_6_mode_schema_visible_not_battle": true,
+  "manual_actual_current_title_no_visual_clipping_landscape": true,
+  "manual_actual_duplicate_hover_text_removed": true,
+  "manual_actual_title_diagrams_visible": true,
+  "rows": [
+    {
+      "actual_original_pixels": true,
+      "path": "actual-before-r322-native-title-diagrams-original-pixels.png",
+      "sha256": "f88fd44546d6d2321d8d086eb5161cee9f0322ff890531e4e387e3eb84b80b2a",
+      "source_sha256": "4a7cc684557d5e10aef46e97a5d598dd6f7a4ec03de1feec0d2ce42f82a7af1a",
+      "xyxy": [
+        65,
+        265,
+        1210,
+        660
+      ]
+    },
+    {
+      "actual_original_pixels": true,
+      "path": "actual-after-r327-native-title-diagrams-original-pixels.png",
+      "sha256": "8adf4ab1d2ad9dc2fff328964e7cc62733d7ccec25c433c12fa8bce7c09c07eb",
+      "source_sha256": "b5c4b1fa61d3a9b3862581968005456b0c0c9f2d65ee2a735916ea753f745bab",
+      "xyxy": [
+        65,
+        265,
+        1210,
+        660
+      ]
+    }
+  ],
+  "schema": "vc-r327-actual-title-atlas-and-native-partial-review/1"
+}

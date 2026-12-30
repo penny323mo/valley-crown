@@ -1,0 +1,72 @@
+{
+  "actual_godot_parser_or_runtime_checked": false,
+  "actual_source_delta": {
+    "export_presets.cfg": {
+      "new": "8173a0b11ba45590fd6d82861d05bad26c522afd021eb8721e534720bc86b409",
+      "old": "4c883a934370e794db02d7ec75a9a51c1defee737d24e3581488d416db4ffaa1"
+    },
+    "frontier_r122_cinematic_direct_title.gd": {
+      "new": "fed52c1c9c9803839a2858aa65fd11dbbc39a68a2caa5cb34c719ec5599a64d2",
+      "old": "632c1923279a7cfef658700564ecb7cb23999173435f4a0df63b31fc0fcd8433"
+    },
+    "frontier_r158_native_title_modes.gd": {
+      "new": "1fe1694ac733d7d1cf083512fea5f83a521da37c5bba9c6c3792ef991ae8187c",
+      "old": "1392b1e42dd12c9b70d39e3cc01e14e349203848669fd3abb48df790399cd1c2"
+    },
+    "frontier_r306_six_fort_caps.gd": {
+      "new": "69999256aa1d4ea9bd628fa08bc4f8c89a3208560bce2d6e70edd9e399bff631",
+      "old": "0fa89eea34506da28e70223bdcd8eeb05eacf54416446c8d993979de5d37ba25"
+    },
+    "frontier_r316_six_worker_wool.gd": {
+      "new": "fa5f858361be617da13b6516a99c538cb8b3ce486e3be9a2876905f4422d31ba",
+      "old": null
+    },
+    "frontier_r316_six_worker_wool.gd.uid": {
+      "new": "7889e83b533ebaec9ca1ae103fc5d9b50ec2a651616a990abd9f5c28abbbec14",
+      "old": null
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "new": "553e7f430b27bf79ef1085e41789ce9c4552763ea79b79a7b5f7007d7ae3af91",
+      "old": "71355969a565f5e02d4b811f493f4c60593e6984354feccfc71b7921798dca96"
+    },
+    "ui/fonts/R316-TITLE-HK-FONT-CREDITS.md": {
+      "new": "b67670ce31203e3329eb5d0d4a07df4f584d7bb9157735bda1dc8cd90b55c4c7",
+      "old": null
+    },
+    "ui/fonts/r316_title_body_hk_fallback.otf": {
+      "new": "679d239c766f59930d114e96ca3da4594d119abe194c33b44065b8c1fab76050",
+      "old": null
+    },
+    "ui/fonts/r316_title_body_hk_fallback.otf.import": {
+      "new": "9c61820d37fc6d2d602699341549b500d7774a57a7b98135e9d643e971b0aed8",
+      "old": null
+    },
+    "ui/fonts/r316_title_display_hk_fallback.otf": {
+      "new": "a39ac71a44975039853bbcd191d0aa0e3d891660c143af15adfa44814726c1b6",
+      "old": null
+    },
+    "ui/fonts/r316_title_display_hk_fallback.otf.import": {
+      "new": "3800e1bfb39cd7150d0dc97eddb021274701389c7fdf889e308a5290e5e2f2c9",
+      "old": null
+    }
+  },
+  "authority_unchanged": "Exact prior phase4 model/geometry/AI/router/gates/runtime model declarations and 44/48 critical pins unchanged; four reviewed changed presentation scripts only. No model, AI, rule, checkpoint decode, router or slot fence change. R218 raw geometry exact bytes unchanged. R321 export filter kept private six raw geometry.",
+  "old_r308_dormant_receipt_sha256": "29d8b4b94f88db674a8a442314b67e375c851f0e48fee71b7d8ee4d1b8cce308",
+  "restore_requirement": "Fresh prepared inactive view reconstructs derived caches from genuine authority; no serialized gesture, preview/ink, mesh resource, telemetry or model-instance IDs. Original live scene unchanged until future complete reencode/atomic transfer.",
+  "review": {
+    "export_presets.cfg": "Only include-filter addition ui/fonts/R316-TITLE-HK-FONT-CREDITS.md; exact candidate-layout-balanced-r218.json retained, no removals. Dormant scripts not wired into any route. Existing all_resources export would include them if someone later exported before explicit exclusion/review; this candidate must not be exported. No export performed.",
+    "frontier_r122_cinematic_direct_title.gd": "Title-local Font duplicate/fallback only and measured layout; no owner locale mutation or native choice callback alteration.",
+    "frontier_r158_native_title_modes.gd": "Read-only exact six-map digest/identity and integral JSON validation + card layout; new atlas status/counters derived from raw source; never canonical save state.",
+    "frontier_r306_six_fort_caps.gd": "Exact donor cap/gate mesh role and source-auth verification, visual nodes only; unchanged native collision/footprint authority.",
+    "frontier_r316_six_worker_wool.gd": "Native actor read-only selection, current visible model guard; model-local mesh/material replacement with instance-based cache, all visual.",
+    "frontier_r46_parallel_fronts_view.gd": {
+      "R272_release_gate": "Existing methods unchanged; separate future restore route gate for tick>0 still required.",
+      "R312": "Reads actual own paid site after original native handler, no native tick or duplicate dispatch, no simulation mutation; R291 event rows are telemetry not replay history. No save payload increase.",
+      "r316_attempt_kind/r316_attempt_cell": "Preview gesture state only; stable snapshot already requires pending empty and zero active touch, witness additionally checks no preview; fresh staging defaults to empty/zero.",
+      "r316_cache_key/r316_cached_preview": "Derived model instance/tick/kind/cell/selected list; never persist stale instance id or footprint. Clear transient on inactive stage; fresh view empty.",
+      "r316_ink": "Canvas visualization generated from actual map footprint + camera, cache-only Node. Future restore starts absent/hidden, not saved.",
+      "r316_worker": "View-local mesh/material helper; reset per model identity, no writes to native model. Rebuild from actual current actor/sight/zoom, lazily authenticates textures; not serialized."
+    }
+  },
+  "wire_codec_bytes_unchanged": true
+}

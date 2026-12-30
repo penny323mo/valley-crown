@@ -1,0 +1,36 @@
+{
+  "actual_browser_receipt_sha256": "6238ab1cedef58a5af39f66ec7d64b7f4ae5c83a2b69f5d996646dd1de89f85b",
+  "actual_native_placement_rejected_no_bank_change": true,
+  "actual_requested_cell": [
+    47,
+    -119
+  ],
+  "actual_runtime_rejection_reason_text_not_observed": true,
+  "authored_housing_mask_cells": 13,
+  "authored_own_route_radius1_conflict_cells": [
+    [
+      45,
+      -118
+    ],
+    [
+      46,
+      -120
+    ],
+    [
+      46,
+      -119
+    ],
+    [
+      46,
+      -118
+    ],
+    [
+      46,
+      -117
+    ]
+  ],
+  "exact_authored_r218_manifest_sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+  "inference": "Exact authored footprint intersects 5 cells of own reserved route; this is sufficient source-level explanation assuming the same native 13-cell housing mask. No hidden occupancy inferred and no runtime reason claimed.",
+  "schema": "vc-r315-house-rejection-independent-static-route-diagnostic/1",
+  "static_source_guard": "build_open rejects footprint touching artery_cells on stronghold map profile"
+}

@@ -1,0 +1,34 @@
+--- a/frontier_r306_six_fort_caps.gd
++++ b/frontier_r306_six_fort_caps.gd
+@@ -12,10 +12,10 @@
+ const FortBin="res://art/fort/modular_fort_01.bin"
+ const FortBinSHA="de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57"
+ const R317PackedPins:Array[Dictionary]=[
+- {"path":"res://art/fort/fort.gltf.import","sha":"a4619e32e4c43e415ce15d7068ff912f686c32bb79394b28cd0c578cca514fce"},
+- {"path":"res://art/fort/fort_curtain.gltf.import","sha":"c7c18161793eae0fd5235a80d7f5b60bd7bf61559209a2598c83e7b3fc06a48b"},
+- {"path":"res://.godot/imported/fort.gltf-10b00b4f73055382be6b469ca63b1565.scn","sha":"4bb64f2c5c2973733e3d0ab814ca52bf68b8980c39eb15b23dca0d46b00235a0"},
+- {"path":"res://.godot/imported/fort_curtain.gltf-1e09bb48b6fc0b45091111b92ae75af8.scn","sha":"a64b4f6180101e79cee2b7e05ca957ea579230e4ae1e2612f1642c12f5f6b568"},
++	{"path":"res://art/fort/fort.gltf.import","sha":"a4619e32e4c43e415ce15d7068ff912f686c32bb79394b28cd0c578cca514fce"},
++	{"path":"res://art/fort/fort_curtain.gltf.import","sha":"c7c18161793eae0fd5235a80d7f5b60bd7bf61559209a2598c83e7b3fc06a48b"},
++	{"path":"res://.godot/imported/fort.gltf-10b00b4f73055382be6b469ca63b1565.scn","sha":"4bb64f2c5c2973733e3d0ab814ca52bf68b8980c39eb15b23dca0d46b00235a0"},
++	{"path":"res://.godot/imported/fort_curtain.gltf-1e09bb48b6fc0b45091111b92ae75af8.scn","sha":"a64b4f6180101e79cee2b7e05ca957ea579230e4ae1e2612f1642c12f5f6b568"},
+ ]
+ const Curtain=preload("res://frontier_realm_curtain_compound.gd")
+ const Precinct=preload("res://frontier_stronghold_precinct.gd")
+@@ -81,11 +81,11 @@
+ 	return true
+ 
+ func _r317_auth_sources()->bool:
+- if not OS.has_feature("web"):
+-  return FileAccess.get_sha256(Source)==SourceSHA and FileAccess.get_sha256(CapSource)==CapSourceSHA and FileAccess.get_sha256(FortBin)==FortBinSHA
+- for pin:Dictionary in R317PackedPins:
+-  if not FileAccess.file_exists(pin.path) or FileAccess.get_sha256(pin.path)!=pin.sha:return false
+- return true
++	if not OS.has_feature("web"):
++		return FileAccess.get_sha256(Source)==SourceSHA and FileAccess.get_sha256(CapSource)==CapSourceSHA and FileAccess.get_sha256(FortBin)==FortBinSHA
++	for pin:Dictionary in R317PackedPins:
++		if not FileAccess.file_exists(pin.path) or FileAccess.get_sha256(pin.path)!=pin.sha:return false
++	return true
+ 
+ func _extract(source:Node3D,name:String,mesh_name:String,expected:int,vertices:int,expected_position:Vector3,expected_size:Vector3)->Mesh:
+ 	var node:=source.find_child(name,true,false) as MeshInstance3D

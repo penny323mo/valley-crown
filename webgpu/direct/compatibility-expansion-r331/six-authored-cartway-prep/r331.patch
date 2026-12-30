@@ -1,0 +1,164 @@
+--- a/frontier_r142_six_ground.gdshader
++++ b/frontier_r142_six_ground.gdshader
+@@ -17,6 +17,7 @@
+ // Exact R218 private six material parity; no change to legacy R102.
+ // Only current-visible legal terrain may sample finer physical route art.
+ uniform bool r289_six_photo_parity=false;
++uniform bool r331_authored_tracks=false;
+ uniform sampler2D r289_road_coverage : filter_linear, repeat_disable;
+ uniform sampler2D r82_leaf_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+ uniform sampler2D r82_track_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+@@ -357,7 +358,11 @@
+ 	if (max(abs(cell.x),abs(cell.y))>atlas_radius) return original;
+ 	float legal=texture(civic_legal,(cell+atlas_radius+.5)/(2.*atlas_radius+1.)).r;
+ 	vec4 design=texture(civic_atlas,world_uv);
+-	if(r289_six_photo_parity && sight_at(p)>=.75 && !staff_overview)design.rg=texture(r289_road_coverage,world_uv).rg;
++	vec4 r331_route=vec4(0.);
++	if(r289_six_photo_parity && sight_at(p)>=.75 && !staff_overview){
++		r331_route=texture(r289_road_coverage,world_uv);
++		design.rg=r331_route.rg;
++	}
+ 	float meadow=clamp(design.b,0.,1.);
+ 	float fallow=clamp(design.a*(1.-meadow*.7),0.,1.);
+ 	// Long 6-12m authored pasture shapes from original atlas, not noise.
+@@ -588,6 +593,21 @@
+ 			ground=mix(ground,worn*vec3(.68,.67,.58),ruts*.70);
+ 		}
+ 		ground=mix(ground,dust,feeder*.61*(1.-max(bed,ruts))*irregular);
++	} else if(r331_authored_tracks && r289_six_photo_parity && r130_photo_filter){
++		// Exact original 2K meadow/path photos, not a new bitmap or
++		// simulated terrain relief. Regain grassy median INSIDE the
++		// existing legal road bed and expose authored twin cart ruts.
++		float cart=smoothstep(.10,.62,r331_route.b*reserved);
++		float foot=smoothstep(.08,.64,r331_route.a*walkable)*(1.-lane);
++		float bed=smoothstep(.04,.72,main);
++		vec3 verge=mix(field*vec3(.92,.96,.85),dust,.25);
++		vec3 compact=mix(dust,grit*vec3(.67,.64,.58),.55);
++		ground=mix(ground,field,bed*.91);
++		ground=mix(ground,verge,edge*.43*irregular);
++		ground=mix(ground,dust,main*.27*irregular);
++		ground=mix(ground,compact,cart*.91);
++		ground=mix(ground,dust,minor*.30*(1.-lane)*irregular);
++		ground=mix(ground,compact,foot*.70);
+ 	} else {
+ 		ground=mix(ground,dust,edge*.22*irregular);
+ 		ground=mix(ground,dust,lane*(.88-median)*irregular);
+@@ -762,10 +782,21 @@
+ 						// Exact authored static axial road/trail support, not invented
+ 						// mature twin-track data. Same real track normal and fog gate.
+ 						vec4 route=texture(civic_atlas,uv);
+-						if(r289_six_photo_parity)route.rg=texture(r289_road_coverage,uv).rg;
++						vec4 r331_route=vec4(0.);
++						if(r289_six_photo_parity){
++							r331_route=texture(r289_road_coverage,uv);
++							route.rg=r331_route.rg;
++						}
+ 						float main=route.r*step(.75,legal);
+ 						float minor=route.g*step(.25,legal)*(1.-main*.86);
+ 						road_relief=clamp(max(main*.82,minor*.76),0.,1.);
++						if(r331_authored_tracks && r289_six_photo_parity){
++							float cart=smoothstep(.10,.62,r331_route.b*step(.75,legal));
++							float foot=smoothstep(.08,.64,r331_route.a*step(.25,legal))*(1.-smoothstep(.10,.63,main));
++							// Actual matching path normal only on worn tracks;
++							// the central median retains the original grass normal.
++							road_relief=clamp(max(main*.24+cart*.86,minor*.23+foot*.70),0.,1.);
++						}
+ 					}
+ 					bool road_sample=road_relief>.32;
+ 					if(road_sample){
+--- a/frontier_r142_six_ground_atlas.gd
++++ b/frontier_r142_six_ground_atlas.gd
+@@ -13,6 +13,14 @@
+ var r289_road_image:Image
+ var r289_road_atlas:ImageTexture
+ var r289_road_width:=0
++# R331: retain R/G original physical coverage. B is primary paired
++# cart wear, A is minor single footpath, inside the same legal cells.
++var r331_track_valid:=false
++var r331_primary_writes:int=0
++var r331_feeder_writes:int=0
++const R331_HALF_TRACK_GAP:=.62
++const R331_TRACK_CORE:=.16
++const R331_TRACK_FADE:=.44
+ var mask_valid:=false
+ var home_radii:Array=[]
+ var primary_count:int=0
+@@ -115,13 +123,14 @@
+ 
+ func build(map_layout,scale_unit:float)->bool:
+ 	r289_road_image=null;r289_road_atlas=null;r289_road_width=0
++	r331_track_valid=false;r331_primary_writes=0;r331_feeder_writes=0
+ 	# Exact alternate R218 (native or private R272 Web); legacy six remains
+ 	# byte-identical in raster resolution and its original shader profile.
+ 	if map_layout.get_script()==ParallelMap and map_layout.mirror_layout_id==ParallelMap.R218_ID and ParallelMap.r218_variant_requested() and map_layout.width==337 and map_layout.hex:
+ 		r289_road_width=map_layout.width*R289_ROAD_SUBDIVISION
+-		r289_road_image=Image.create(r289_road_width,r289_road_width,false,Image.FORMAT_RG8)
++		r289_road_image=Image.create(r289_road_width,r289_road_width,false,Image.FORMAT_RGBA8)
+ 		if r289_road_image==null:return false
+-		r289_road_image.fill(Color.BLACK)
++		r289_road_image.fill(Color(0.,0.,0.,0.))
+ 	if not super.build(map_layout,scale_unit):
+ 		r289_road_image=null;r289_road_width=0;return false
+ 	if r289_road_image!=null:
+@@ -130,6 +139,8 @@
+ 			# Exact 2K source photography remains available via original
+ 			# coverage if the optional finer atlas allocation fails.
+ 			r289_road_atlas=null;r289_road_width=0
++		else:
++			r331_track_valid=r331_primary_writes>0 and r331_feeder_writes>0
+ 		r289_road_image=null
+ 	return true
+ 
+@@ -153,6 +164,21 @@
+ 			if distance>=half:continue
+ 			var coverage:float=1.-smoothstep(half*.31,half,distance)
+ 			var prior_pixel:Color=r289_road_image.get_pixel(x,y)
+-			if primary:prior_pixel.r=maxf(prior_pixel.r,coverage)
+-			else:prior_pixel.g=maxf(prior_pixel.g,coverage)
++			if primary:
++				prior_pixel.r=maxf(prior_pixel.r,coverage)
++				# Two physical cart tracks .62m either side of the lane
++				# axis, zero central wear. Feather inside old road bed.
++				# Do not create curved rings around segment endcaps.
++				var projected:float=(p-a).dot(segment)/maxf(.0001,segment.length_squared())
++				if projected>=0. and projected<=1.:
++					var rut:float=(1.-smoothstep(R331_TRACK_CORE,R331_TRACK_FADE,absf(distance-R331_HALF_TRACK_GAP)))*coverage
++					if rut>0.:
++						prior_pixel.b=maxf(prior_pixel.b,rut);r331_primary_writes+=1
++			else:
++				prior_pixel.g=maxf(prior_pixel.g,coverage)
++				# Local resource trails remain single grassy footpaths,
++				# not two wide lanes or an additional paved asset.
++				var foot:float=(1.-smoothstep(.13,.53,distance))*coverage
++				if foot>0.:
++					prior_pixel.a=maxf(prior_pixel.a,foot);r331_feeder_writes+=1
+ 			r289_road_image.set_pixel(x,y,prior_pixel)
+--- a/frontier_r142_six_materials.gd
++++ b/frontier_r142_six_materials.gd
+@@ -4,7 +4,7 @@
+ const Scope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+ const Atlas=preload("res://frontier_r142_six_ground_atlas.gd")
+ const Ground=preload("res://frontier_r142_six_ground.gdshader")
+-const SHADER_SHA="8e6f01e6fbfd886de23a90ad63b281a5027c162ee834db02073e5fa9aa75ca4b"
++const SHADER_SHA="0093a5c15acb6f3811a7b4f061fb7d46341f13fa3e64207e582cb5a8f69c96c2"
+ const OLD_TERRAIN="res://frontier_team_terrain.gd"
+ const REGIONAL_TERRAIN="res://frontier_v15_civic_crossroads_product_terrain.gd"
+ const OLD_SHADER_SHAS=["8c5df36d1f88686d5b96d0033d80195f9756d1c7e363120496fe6c97f60710d9","4d39cb111700ebec276c1e2b43507572f0cfe843548fa5410e1ca0ec14d853f9"]
+@@ -66,7 +66,10 @@
+ 	var r289:bool=art.source_layout_id==art.ParallelMap.R218_ID and art.r289_road_atlas!=null and art.r289_road_width==674
+ 	if r289:material.set_shader_parameter("r289_road_coverage",art.r289_road_atlas)
+ 	material.set_shader_parameter("r289_six_photo_parity",r289)
++	var r331:bool=r289 and art.r331_track_valid
++	material.set_shader_parameter("r331_authored_tracks",r331)
+ 	if r289 and material.get_shader_parameter("r289_road_coverage")!=art.r289_road_atlas:reason="exact 674 physical road mask binding mismatch";return false
++	if material.get_shader_parameter("r331_authored_tracks")!=r331:reason="exact authored cartway gate held";return false
+ 	var cg:=load("res://art/civic/civic_grass.png") as Texture2D
+ 	var ce:=load("res://art/civic/civic_earth.png") as Texture2D
+ 	if cg==null or ce==null:reason="original civic auxiliary textures missing";return false
+@@ -87,4 +90,5 @@
+ func receipt(v)->Dictionary:
+ 	var live:bool=Scope.active_view(v) and v.sim.get_instance_id()==model_id and is_instance_valid(land) and land.material_override==current and land.mesh==original_mesh and land.global_transform.is_equal_approx(original_pose) and terrain!=null and actual_index>=0 and terrain.art_materials[actual_index]==current and current.get_shader_parameter("sight_cells")==v.sight_texture and current.get_shader_parameter("sight_soft")==terrain.soft_visibility and current.get_shader_parameter("civic_legal")==atlas.legal_mask and current.get_shader_parameter("civic_atlas")==atlas.atlas and current.get_shader_parameter("r82_leaf_normal")==normals.get("r82_leaf_normal") and current.get_shader_parameter("r82_track_normal")==normals.get("r82_track_normal") and current.get_shader_parameter("meadow_photo")==v.r70_native_hd.textures.get("meadow_diff") and current.get_shader_parameter("track_photo")==v.r70_native_hd.textures.get("earth_diff")
+ 	var r289:bool=live and current.get_shader_parameter("r289_six_photo_parity") and current.get_shader_parameter("r289_road_coverage")==atlas.r289_road_atlas and atlas.r289_road_width==674
+-	return {"r289_actual_photo_parity":r289,"r289_actual_source_manifest_sha256":atlas.source_manifest_sha if live else "","r289_actual_layout_identity":atlas.source_layout_id if live else "","r289_actual_road_mask_dimensions":[674,674] if r289 else [],"r289_actual_diffuse_and_normal_width":[2048,2048] if r289 else [],"r289_world_photo_scales":[.32,.41] if r289 else [],"r289_original_roughness_map_bound":false,"schema":"vc-r142-six-native-2k-ground/1","actual_bound":live,"actual_same_native_mesh_and_transform":live,"actual_native_hex_mask":live,"actual_mask_dimensions":[337,337] if live else [],"actual_primary_routes":atlas.primary_count if live else 0,"actual_native_home_feeders":atlas.feeder_count if live else 0,"actual_diffuse_dimensions":[2048,2048] if live else [],"actual_normal_dimensions":[2048,2048] if live else [],"source_shader_sha256":SHADER_SHA,"source_normal_sha256":[NORMALS.r82_leaf_normal.sha,NORMALS.r82_track_normal.sha] if live else [],"actual_mature_road_claim":false,"actual_height_or_query_changed":false,"actual_raster_verified":false,"reason":reason}
++	var r331:bool=r289 and atlas.r331_track_valid and current.get_shader_parameter("r331_authored_tracks")==true
++	return {"r331_actual_cartway_channels_bound":r331,"r331_actual_cartway_mask_dimensions":[674,674] if r331 else [],"r331_actual_primary_track_writes":atlas.r331_primary_writes if r331 else 0,"r331_actual_feeder_track_writes":atlas.r331_feeder_writes if r331 else 0,"r331_actual_world_track_centres_m":[-.62,.62] if r331 else [],"r331_original_photo_diffuse_normal_reused":r331,"r331_new_roughness_map_claim":false,"r289_actual_photo_parity":r289,"r289_actual_source_manifest_sha256":atlas.source_manifest_sha if live else "","r289_actual_layout_identity":atlas.source_layout_id if live else "","r289_actual_road_mask_dimensions":[674,674] if r289 else [],"r289_actual_diffuse_and_normal_width":[2048,2048] if r289 else [],"r289_world_photo_scales":[.32,.41] if r289 else [],"r289_original_roughness_map_bound":false,"schema":"vc-r142-six-native-2k-ground/1","actual_bound":live,"actual_same_native_mesh_and_transform":live,"actual_native_hex_mask":live,"actual_mask_dimensions":[337,337] if live else [],"actual_primary_routes":atlas.primary_count if live else 0,"actual_native_home_feeders":atlas.feeder_count if live else 0,"actual_diffuse_dimensions":[2048,2048] if live else [],"actual_normal_dimensions":[2048,2048] if live else [],"source_shader_sha256":SHADER_SHA,"source_normal_sha256":[NORMALS.r82_leaf_normal.sha,NORMALS.r82_track_normal.sha] if live else [],"actual_mature_road_claim":false,"actual_height_or_query_changed":false,"actual_raster_verified":false,"reason":reason}

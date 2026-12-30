@@ -1,0 +1,94 @@
+{
+  "actual_r315_receipt_sha256": "6238ab1cedef58a5af39f66ec7d64b7f4ae5c83a2b69f5d996646dd1de89f85b",
+  "actual_runtime_rejection_observed": true,
+  "dynamic_other_denials_not_inferred": true,
+  "native_role_occupancy_sha256": "8bd88d3eb0caa08e61f2496b4a466c6afde976a081ea87e3abec8e37a4c1d742",
+  "r218_sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+  "requested_cell": [
+    47,
+    -119
+  ],
+  "schema": "vc-r316-r315-static-road-collision-audit/1",
+  "source_center_is_road": false,
+  "source_exact_footprint": [
+    [
+      45,
+      -118
+    ],
+    [
+      46,
+      -120
+    ],
+    [
+      46,
+      -119
+    ],
+    [
+      46,
+      -118
+    ],
+    [
+      46,
+      -117
+    ],
+    [
+      47,
+      -120
+    ],
+    [
+      47,
+      -119
+    ],
+    [
+      47,
+      -118
+    ],
+    [
+      48,
+      -121
+    ],
+    [
+      48,
+      -120
+    ],
+    [
+      48,
+      -119
+    ],
+    [
+      48,
+      -118
+    ],
+    [
+      49,
+      -120
+    ]
+  ],
+  "source_home_drive_overlap": [],
+  "source_initial_home_stock_overlap": [],
+  "source_keep_overlap": [],
+  "source_recomputed_sat_mask_matches_authored": true,
+  "source_road_overlap": [
+    [
+      45,
+      -118
+    ],
+    [
+      46,
+      -120
+    ],
+    [
+      46,
+      -119
+    ],
+    [
+      46,
+      -118
+    ],
+    [
+      46,
+      -117
+    ]
+  ],
+  "source_sufficient_rejection": "build_open checks entire footprint against artery_cells before dynamic path or occupancy; 5/13 static overlap"
+}

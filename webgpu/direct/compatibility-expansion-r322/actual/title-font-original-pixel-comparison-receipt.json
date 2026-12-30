@@ -1,0 +1,48 @@
+{
+  "actual_current_receipt_sha256": "a8cdc5739a144c2e0f2209eb03f2fd580c172a7e783e02738d039117140734de",
+  "actual_manual_visual_review": {
+    "actual_prior_tofu_removed": true,
+    "actual_visible_landscape_no_clipped_controls": true,
+    "actual_visible_title_words": [
+      "\u5747\u8861\u9435\u7926\u524d\u7dda",
+      "\u96fb\u8166",
+      "\u56db\u4eba\u5b58\u6a94\u7d00\u9304",
+      "\u975e\u5be6\u969b\u6230\u5834"
+    ],
+    "scope": "actual 1280x720 native title; not all orientations"
+  },
+  "actual_prior_r315_receipt_sha256": "6238ab1cedef58a5af39f66ec7d64b7f4ae5c83a2b69f5d996646dd1de89f85b",
+  "actual_same_backing_and_screen_dimensions": [
+    1280,
+    720
+  ],
+  "actual_separate_layouts_not_exact_glyph_registration": true,
+  "manual_actual_glyph_and_clip_review_pending": false,
+  "rows": [
+    {
+      "actual_image_sha256": "555e684185ca22dff676b0041ed9a4d70b63348adb99cfaf3827e1a9c4b39dba",
+      "actual_original_pixels_exact": true,
+      "path": "actual-prior-r315-title-modes-original-pixels.png",
+      "sha256": "fbb58bc5f378620c003cd6c3a054dcc906057fe4a20e2c35358b693a60b1c677",
+      "xyxy": [
+        65,
+        330,
+        1210,
+        670
+      ]
+    },
+    {
+      "actual_image_sha256": "4a7cc684557d5e10aef46e97a5d598dd6f7a4ec03de1feec0d2ce42f82a7af1a",
+      "actual_original_pixels_exact": true,
+      "path": "actual-current-r322-title-modes-original-pixels.png",
+      "sha256": "687beb1937de61d65d8cca4d3a4d0a925420bd4ba5a81c952cd8915ffecfb5ac",
+      "xyxy": [
+        65,
+        330,
+        1210,
+        670
+      ]
+    }
+  ],
+  "schema": "vc-r322-actual-native-title-font-raster-comparison/1"
+}

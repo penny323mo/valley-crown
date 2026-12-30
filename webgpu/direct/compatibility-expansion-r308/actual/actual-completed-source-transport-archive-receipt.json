@@ -1,0 +1,23 @@
+{
+  "schema": "vc-r308-exact-completed-generated-payload-archive/1",
+  "rows": [
+    {
+      "logical_dir": "vc-r279-next-main/source-batch",
+      "completed_commit": "0ac7a1e019c646ce29aed58bcf872b99fe652675",
+      "archive": "vc-r279-next-main/verified-transport-archives/vc-r279-next-main-source-batch.tar.gz",
+      "archive_sha256": "cda44d5138cc180c7c349c8326fc386d0ad63b154080e1933517426b5d13302c",
+      "exact_files": 314
+    },
+    {
+      "logical_dir": "vc-r279-next-main/tree-groups",
+      "completed_commit": "0ac7a1e019c646ce29aed58bcf872b99fe652675",
+      "archive": "vc-r279-next-main/verified-transport-archives/vc-r279-next-main-tree-groups.tar.gz",
+      "archive_sha256": "567fdbc71cb34cd819e249f1b89c6de4681f6bf36419fc766e9da30e074b4994",
+      "exact_files": 35
+    }
+  ],
+  "free_before": 197341184,
+  "free_after": 224272384,
+  "actual_git_source_remote_untouched": true,
+  "all_payloads_exact_archive_restore_available": true
+}

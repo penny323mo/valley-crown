@@ -1,0 +1,1015 @@
+{
+  "actual_arrival_pass": false,
+  "actual_browser_run": true,
+  "actual_build_mode_finished_observed": false,
+  "actual_cap_bracket_qualified": false,
+  "actual_compact_current_aim_age_limit_ms": 100,
+  "actual_construction_completion_unverified": true,
+  "actual_construction_progress_visual_pending_manual_review": false,
+  "actual_exact_net_45wood_debit_seen": false,
+  "actual_forecourt_bracket_qualified": false,
+  "actual_foundation_visual_pending_manual_review": false,
+  "actual_host_compact_age_diagnostic_only_at_down": true,
+  "actual_house_armed": false,
+  "actual_hud_geometry_bracket_qualified": false,
+  "actual_hud_portrait_before_or_selected_qualified": false,
+  "actual_idle_soldier_selection_pass": false,
+  "actual_masonry_bracket_qualified": false,
+  "actual_move_aim_fresh_at_down": false,
+  "actual_move_pass": false,
+  "actual_native_event_time_dispatch_authoritative": true,
+  "actual_native_move_dispatch_pass": false,
+  "actual_native_route_compact_selected_crosscheck": false,
+  "actual_native_selection_dispatch_pass": false,
+  "actual_paid_house_dispatch_pass": false,
+  "actual_pause_return_pass": false,
+  "actual_route_pass": false,
+  "actual_same_r303_opening_ground_projection": false,
+  "actual_screenshot_pass": false,
+  "actual_selection_aim_fresh_at_down": false,
+  "actual_selection_pass": false,
+  "actual_stale_aim_inconclusive": false,
+  "actual_terrain_bracket_qualified": false,
+  "actual_title_screenshot_pass": false,
+  "actual_woodland_bracket_qualified": false,
+  "actual_woodland_packed_auth_bracket_qualified": false,
+  "actual_worker_selection_pass": false,
+  "blocked_phase": null,
+  "elapsed_seconds": 15.936537511995994,
+  "errors": [],
+  "export_sha256": "06562058102dada1e06600eba5f5f2ae268a78324e8cb457f40b3b4ae583b356",
+  "failure": "RuntimeError('actual single-screen 3 native battlefield cards, safe visible mode/start clips')",
+  "import_sha256": "60b13b6bc0815a9a72f1819e944b3f71a26425b1e5c74c9da006f36a4d9dc6f0",
+  "pack_sha256": "d8f31c683fcf5967134dafebac61e0927d476a91392540c9b3f890b81e3fe019",
+  "pass": false,
+  "phone_verified": false,
+  "private": true,
+  "public": false,
+  "receipts": {
+    "actual_native_hub_default_four": {
+      "active": false,
+      "boot": {
+        "actualPackAdoption": {
+          "actualBytes": 273953756,
+          "actualExternalRefDropped": true,
+          "actualHeapOrRSSMeasured": false,
+          "actualPackPreloadQueueUsed": false,
+          "actualPath": "frontier-r308-native-playable-private-d8f31c683fcf5967134dafebac61e0927d476a91392540c9b3f890b81e3fe019.pck",
+          "actualSameBackingBuffer": true,
+          "actualWasmVerifiedBeforePack": true,
+          "schema": "vc-r179-exclusive-verified-mainpack/1"
+        },
+        "booted": true,
+        "freshness": {
+          "actualAgeAfterCloneMs": null,
+          "actualAgeBeforeCloneMs": null,
+          "actualCloneDurationMs": 0,
+          "actualHostFrameSequence": null,
+          "actualHostFrameSession": null,
+          "actualHostFrameTick": null,
+          "actualHostReceivedAtMs": null,
+          "actualReadCompletedMs": 12179.20000000298,
+          "actualReadStartedMs": 12179.20000000298,
+          "callbackCopySameSnapshot": true,
+          "hostSnapshotAvailable": false,
+          "lastHostHoldReason": "",
+          "sameHostSnapshot": false,
+          "schema": "vc-r110-current-host-readback-age/1",
+          "thresholdMs": 1500
+        },
+        "native": null,
+        "nativeFresh": false,
+        "private": true,
+        "public": false,
+        "reason": "",
+        "renderer": "native_webgl2_only",
+        "schema": "vc-r309-native-only-private-visual-readback/1",
+        "state": "native-ready"
+      },
+      "canvas": {
+        "backing": [
+          1280,
+          720
+        ],
+        "gl": {
+          "buffer": [
+            1280,
+            720
+          ],
+          "maxCombinedTextureImageUnits": 64,
+          "maxTextureImageUnits": 32,
+          "notLost": true
+        },
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "visible": true
+      },
+      "compactAim": null,
+      "compactAimAge": null,
+      "dispatch": null,
+      "draw": {
+        "age": 115.79999999701977,
+        "count": 1440,
+        "method": "drawArrays"
+      },
+      "events": [],
+      "groundCandidates": [],
+      "n": null,
+      "now": 12179.20000000298,
+      "oldDuel": false,
+      "oldFour": true,
+      "oldParallel": false,
+      "r": {
+        "buttons": [
+          {
+            "action": "mode_2",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183794402842",
+            "actual_selected": false,
+            "clip": [
+              55,
+              286.977996826172,
+              279.205322265625,
+              142
+            ],
+            "name": "R158NativeMode2",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_4",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183895066153",
+            "actual_selected": true,
+            "clip": [
+              340.397338867188,
+              286.977996826172,
+              279.205322265625,
+              142
+            ],
+            "name": "R158NativeMode4",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_6",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183995729459",
+            "actual_selected": false,
+            "clip": [
+              625.794677734375,
+              286.977996826172,
+              279.205322265625,
+              142
+            ],
+            "name": "R158NativeMode6",
+            "pressed_connections": 1
+          },
+          {
+            "action": "start_selected",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183173645809",
+            "actual_selected_count": 4,
+            "clip": [
+              55,
+              435.170013427734,
+              552.5,
+              58
+            ],
+            "name": "NewSpacingFour",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 4,
+        "epoch": 0,
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_observed_ms": 7923,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 12058,
+        "scene_instance": "180019528983",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "sequence": 1,
+        "state": "hub",
+        "title_modes": {
+          "actual_default_four": true,
+          "actual_last_request_count": 0,
+          "actual_layout_hold": false,
+          "actual_native_authority_changed": false,
+          "actual_new_match_confirmed": false,
+          "actual_primary_name": "NewSpacingFour",
+          "actual_router_admitted_modes": [
+            2,
+            4,
+            6
+          ],
+          "actual_router_attached": true,
+          "actual_selected_count": 4,
+          "actual_visible_modes": [
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 2,
+              "enabled": true,
+              "rect": [
+                55,
+                286.977996826172,
+                279.205322265625,
+                142
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": true,
+              "count": 4,
+              "enabled": true,
+              "rect": [
+                340.397338867188,
+                286.977996826172,
+                279.205322265625,
+                142
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 6,
+              "enabled": true,
+              "rect": [
+                625.794677734375,
+                286.977996826172,
+                279.205322265625,
+                142
+              ]
+            }
+          ],
+          "public_admission_changed": false,
+          "r306_actual_raster_verified": false,
+          "r306_battlefield_cards": 3,
+          "r306_columns": 3,
+          "r306_compact": false,
+          "r306_static_six_map_authenticated": false,
+          "schema": "vc-r158-native-inline-mode-title/1"
+        },
+        "title_observation": {
+          "actual_current_hub": true,
+          "actual_expected_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_live_safe_geometry": true,
+          "actual_no_input_or_authority_mutation": true,
+          "actual_observed_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_owner_bound": true,
+          "actual_real_button_callbacks": true,
+          "actual_selected_button_consistent": true,
+          "schema": "vc-r222-live-concrete-native-title/1"
+        },
+        "view_script": "res://frontier_r51_spacing_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ]
+      },
+      "routeAge": 121.20000000298023,
+      "sixAge": null,
+      "sw": false,
+      "worker": null
+    },
+    "actual_native_hub_selected_six": {
+      "active": false,
+      "boot": {
+        "actualPackAdoption": {
+          "actualBytes": 273953756,
+          "actualExternalRefDropped": true,
+          "actualHeapOrRSSMeasured": false,
+          "actualPackPreloadQueueUsed": false,
+          "actualPath": "frontier-r308-native-playable-private-d8f31c683fcf5967134dafebac61e0927d476a91392540c9b3f890b81e3fe019.pck",
+          "actualSameBackingBuffer": true,
+          "actualWasmVerifiedBeforePack": true,
+          "schema": "vc-r179-exclusive-verified-mainpack/1"
+        },
+        "booted": true,
+        "freshness": {
+          "actualAgeAfterCloneMs": null,
+          "actualAgeBeforeCloneMs": null,
+          "actualCloneDurationMs": 0,
+          "actualHostFrameSequence": 1,
+          "actualHostFrameSession": 0,
+          "actualHostFrameTick": null,
+          "actualHostReceivedAtMs": null,
+          "actualReadCompletedMs": 12644.40000000596,
+          "actualReadStartedMs": 12644.40000000596,
+          "callbackCopySameSnapshot": true,
+          "hostSnapshotAvailable": true,
+          "lastHostHoldReason": "",
+          "sameHostSnapshot": true,
+          "schema": "vc-r110-current-host-readback-age/1",
+          "thresholdMs": 1500
+        },
+        "native": null,
+        "nativeFresh": false,
+        "private": true,
+        "public": false,
+        "reason": "",
+        "renderer": "native_webgl2_only",
+        "schema": "vc-r309-native-only-private-visual-readback/1",
+        "state": "native-ready"
+      },
+      "canvas": {
+        "backing": [
+          1280,
+          720
+        ],
+        "gl": {
+          "buffer": [
+            1280,
+            720
+          ],
+          "maxCombinedTextureImageUnits": 64,
+          "maxTextureImageUnits": 32,
+          "notLost": true
+        },
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "visible": true
+      },
+      "compactAim": null,
+      "compactAimAge": null,
+      "dispatch": null,
+      "draw": {
+        "age": 72.70000000298023,
+        "count": 2070,
+        "method": "drawArrays"
+      },
+      "events": [
+        {
+          "at": 12489.70000000298,
+          "compactAge": null,
+          "compactEpoch": null,
+          "compactModel": null,
+          "compactPicked": null,
+          "compactRows": null,
+          "compactSequence": null,
+          "compactTick": null,
+          "compactViewport": null,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            1020.52978515625,
+            477.3039855957031
+          ],
+          "pointerType": "touch",
+          "routeAge": 431.70000000298023,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 12497.5,
+          "compactAge": null,
+          "compactEpoch": null,
+          "compactModel": null,
+          "compactPicked": null,
+          "compactRows": null,
+          "compactSequence": null,
+          "compactTick": null,
+          "compactViewport": null,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            1020.52978515625,
+            477.3039855957031
+          ],
+          "pointerType": "touch",
+          "routeAge": 439.5,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "groundCandidates": [],
+      "n": null,
+      "now": 12644.300000011921,
+      "oldDuel": false,
+      "oldFour": true,
+      "oldParallel": false,
+      "r": {
+        "buttons": [
+          {
+            "action": "mode_2",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183794402842",
+            "actual_selected": false,
+            "clip": [
+              55,
+              286.977996826172,
+              279.205322265625,
+              142
+            ],
+            "name": "R158NativeMode2",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_4",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183895066153",
+            "actual_selected": false,
+            "clip": [
+              340.397338867188,
+              286.977996826172,
+              279.205322265625,
+              142
+            ],
+            "name": "R158NativeMode4",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_6",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183995729459",
+            "actual_selected": true,
+            "clip": [
+              625.794677734375,
+              286.977996826172,
+              279.205322265625,
+              142
+            ],
+            "name": "R158NativeMode6",
+            "pressed_connections": 1
+          },
+          {
+            "action": "start_selected",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183173645809",
+            "actual_selected_count": 6,
+            "clip": [
+              55,
+              435.170013427734,
+              552.5,
+              58
+            ],
+            "name": "R158StartNativeMatch6",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 4,
+        "epoch": 0,
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_observed_ms": 8433,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 12564.800000011921,
+        "scene_instance": "180019528983",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "sequence": 2,
+        "state": "hub",
+        "title_modes": {
+          "actual_default_four": false,
+          "actual_last_request_count": 0,
+          "actual_layout_hold": false,
+          "actual_native_authority_changed": false,
+          "actual_new_match_confirmed": false,
+          "actual_primary_name": "R158StartNativeMatch6",
+          "actual_router_admitted_modes": [
+            2,
+            4,
+            6
+          ],
+          "actual_router_attached": true,
+          "actual_selected_count": 6,
+          "actual_visible_modes": [
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 2,
+              "enabled": true,
+              "rect": [
+                55,
+                286.977996826172,
+                279.205322265625,
+                142
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 4,
+              "enabled": true,
+              "rect": [
+                340.397338867188,
+                286.977996826172,
+                279.205322265625,
+                142
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": true,
+              "count": 6,
+              "enabled": true,
+              "rect": [
+                625.794677734375,
+                286.977996826172,
+                279.205322265625,
+                142
+              ]
+            }
+          ],
+          "public_admission_changed": false,
+          "r306_actual_raster_verified": false,
+          "r306_battlefield_cards": 3,
+          "r306_columns": 3,
+          "r306_compact": false,
+          "r306_static_six_map_authenticated": false,
+          "schema": "vc-r158-native-inline-mode-title/1"
+        },
+        "title_observation": {
+          "actual_current_hub": true,
+          "actual_expected_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_live_safe_geometry": true,
+          "actual_no_input_or_authority_mutation": true,
+          "actual_observed_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_owner_bound": true,
+          "actual_real_button_callbacks": true,
+          "actual_selected_button_consistent": true,
+          "schema": "vc-r222-live-concrete-native-title/1"
+        },
+        "view_script": "res://frontier_r51_spacing_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ]
+      },
+      "routeAge": 79.5,
+      "sixAge": null,
+      "sw": false,
+      "worker": null
+    },
+    "choose_six_events": {
+      "active": false,
+      "boot": {
+        "actualPackAdoption": {
+          "actualBytes": 273953756,
+          "actualExternalRefDropped": true,
+          "actualHeapOrRSSMeasured": false,
+          "actualPackPreloadQueueUsed": false,
+          "actualPath": "frontier-r308-native-playable-private-d8f31c683fcf5967134dafebac61e0927d476a91392540c9b3f890b81e3fe019.pck",
+          "actualSameBackingBuffer": true,
+          "actualWasmVerifiedBeforePack": true,
+          "schema": "vc-r179-exclusive-verified-mainpack/1"
+        },
+        "booted": true,
+        "freshness": {
+          "actualAgeAfterCloneMs": null,
+          "actualAgeBeforeCloneMs": null,
+          "actualCloneDurationMs": 0.10000000894069672,
+          "actualHostFrameSequence": 1,
+          "actualHostFrameSession": 0,
+          "actualHostFrameTick": null,
+          "actualHostReceivedAtMs": null,
+          "actualReadCompletedMs": 12562.10000000894,
+          "actualReadStartedMs": 12562,
+          "callbackCopySameSnapshot": true,
+          "hostSnapshotAvailable": true,
+          "lastHostHoldReason": "",
+          "sameHostSnapshot": true,
+          "schema": "vc-r110-current-host-readback-age/1",
+          "thresholdMs": 1500
+        },
+        "native": null,
+        "nativeFresh": false,
+        "private": true,
+        "public": false,
+        "reason": "",
+        "renderer": "native_webgl2_only",
+        "schema": "vc-r309-native-only-private-visual-readback/1",
+        "state": "native-ready"
+      },
+      "canvas": {
+        "backing": [
+          1280,
+          720
+        ],
+        "gl": {
+          "buffer": [
+            1280,
+            720
+          ],
+          "maxCombinedTextureImageUnits": 64,
+          "maxTextureImageUnits": 32,
+          "notLost": true
+        },
+        "rect": [
+          0,
+          0,
+          1280,
+          720
+        ],
+        "visible": true
+      },
+      "compactAim": null,
+      "compactAimAge": null,
+      "dispatch": null,
+      "draw": {
+        "age": 53.5,
+        "count": 1980,
+        "method": "drawArrays"
+      },
+      "events": [
+        {
+          "at": 12489.70000000298,
+          "compactAge": null,
+          "compactEpoch": null,
+          "compactModel": null,
+          "compactPicked": null,
+          "compactRows": null,
+          "compactSequence": null,
+          "compactTick": null,
+          "compactViewport": null,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            1020.52978515625,
+            477.3039855957031
+          ],
+          "pointerType": "touch",
+          "routeAge": 431.70000000298023,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 12497.5,
+          "compactAge": null,
+          "compactEpoch": null,
+          "compactModel": null,
+          "compactPicked": null,
+          "compactRows": null,
+          "compactSequence": null,
+          "compactTick": null,
+          "compactViewport": null,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            1020.52978515625,
+            477.3039855957031
+          ],
+          "pointerType": "touch",
+          "routeAge": 439.5,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "groundCandidates": [],
+      "n": null,
+      "now": 12562,
+      "oldDuel": false,
+      "oldFour": true,
+      "oldParallel": false,
+      "r": {
+        "buttons": [
+          {
+            "action": "mode_2",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183794402842",
+            "actual_selected": false,
+            "clip": [
+              55,
+              286.977996826172,
+              279.205322265625,
+              142
+            ],
+            "name": "R158NativeMode2",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_4",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183895066153",
+            "actual_selected": true,
+            "clip": [
+              340.397338867188,
+              286.977996826172,
+              279.205322265625,
+              142
+            ],
+            "name": "R158NativeMode4",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_6",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183995729459",
+            "actual_selected": false,
+            "clip": [
+              625.794677734375,
+              286.977996826172,
+              279.205322265625,
+              142
+            ],
+            "name": "R158NativeMode6",
+            "pressed_connections": 1
+          },
+          {
+            "action": "start_selected",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183173645809",
+            "actual_selected_count": 4,
+            "clip": [
+              55,
+              435.170013427734,
+              552.5,
+              58
+            ],
+            "name": "NewSpacingFour",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 4,
+        "epoch": 0,
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_observed_ms": 7923,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 12058,
+        "scene_instance": "180019528983",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "sequence": 1,
+        "state": "hub",
+        "title_modes": {
+          "actual_default_four": true,
+          "actual_last_request_count": 0,
+          "actual_layout_hold": false,
+          "actual_native_authority_changed": false,
+          "actual_new_match_confirmed": false,
+          "actual_primary_name": "NewSpacingFour",
+          "actual_router_admitted_modes": [
+            2,
+            4,
+            6
+          ],
+          "actual_router_attached": true,
+          "actual_selected_count": 4,
+          "actual_visible_modes": [
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 2,
+              "enabled": true,
+              "rect": [
+                55,
+                286.977996826172,
+                279.205322265625,
+                142
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": true,
+              "count": 4,
+              "enabled": true,
+              "rect": [
+                340.397338867188,
+                286.977996826172,
+                279.205322265625,
+                142
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 6,
+              "enabled": true,
+              "rect": [
+                625.794677734375,
+                286.977996826172,
+                279.205322265625,
+                142
+              ]
+            }
+          ],
+          "public_admission_changed": false,
+          "r306_actual_raster_verified": false,
+          "r306_battlefield_cards": 3,
+          "r306_columns": 3,
+          "r306_compact": false,
+          "r306_static_six_map_authenticated": false,
+          "schema": "vc-r158-native-inline-mode-title/1"
+        },
+        "title_observation": {
+          "actual_current_hub": true,
+          "actual_expected_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_live_safe_geometry": true,
+          "actual_no_input_or_authority_mutation": true,
+          "actual_observed_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_owner_bound": true,
+          "actual_real_button_callbacks": true,
+          "actual_selected_button_consistent": true,
+          "schema": "vc-r222-live-concrete-native-title/1"
+        },
+        "view_script": "res://frontier_r51_spacing_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ]
+      },
+      "routeAge": 504,
+      "sixAge": null,
+      "sw": false,
+      "worker": null
+    }
+  },
+  "responses": [
+    {
+      "bytes": "2995",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/frontier-four-r309-native-playable-private.html"
+    },
+    {
+      "bytes": "21443",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/frontier-r308-native-playable-private.png"
+    },
+    {
+      "bytes": "8857",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/runtime/native-only-boot.mjs"
+    },
+    {
+      "bytes": "317036",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/frontier-r308-native-playable-private.js"
+    },
+    {
+      "bytes": "3994",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "bytes": "26113",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "6893",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/native-only-manifest.json"
+    },
+    {
+      "bytes": "26113",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "3612",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/runtime/wait-current-four-native-aim-r90.mjs"
+    },
+    {
+      "bytes": "3994",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/runtime/r161-canvas-budget.mjs"
+    },
+    {
+      "bytes": "37700666",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/frontier-r308-native-playable-private.wasm"
+    },
+    {
+      "bytes": "273953756",
+      "status": 200,
+      "url": "http://127.0.0.1:34967/frontier-r308-native-playable-private-d8f31c683fcf5967134dafebac61e0927d476a91392540c9b3f890b81e3fe019.pck"
+    }
+  ],
+  "schema": "vc-r308-six-title-paid-construction-match/1",
+  "source_sha256": "e772351b8367a475f6a51f026535fd391b3b9bfdfa693d1e8c5aab6c708b2857",
+  "stage_sha256": "f303ef0953e750eb417cc246946dea36be3a23e9127845e6920584de8df5d305",
+  "touches": {
+    "choose_six": {
+      "before_route_sequence": 1,
+      "events": [
+        {
+          "at": 12489.70000000298,
+          "compactAge": null,
+          "compactEpoch": null,
+          "compactModel": null,
+          "compactPicked": null,
+          "compactRows": null,
+          "compactSequence": null,
+          "compactTick": null,
+          "compactViewport": null,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            1020.52978515625,
+            477.3039855957031
+          ],
+          "pointerType": "touch",
+          "routeAge": 431.70000000298023,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 12497.5,
+          "compactAge": null,
+          "compactEpoch": null,
+          "compactModel": null,
+          "compactPicked": null,
+          "compactRows": null,
+          "compactSequence": null,
+          "compactTick": null,
+          "compactViewport": null,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            1020.52978515625,
+            477.3039855957031
+          ],
+          "pointerType": "touch",
+          "routeAge": 439.5,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "point": [
+        1020.52978515625,
+        477.30399576822936
+      ],
+      "screenshot_not_input": true
+    }
+  }
+}

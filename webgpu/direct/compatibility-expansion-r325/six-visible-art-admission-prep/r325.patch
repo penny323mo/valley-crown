@@ -1,0 +1,182 @@
+--- a/frontier_r142_six_detailed_keep.gd
++++ b/frontier_r142_six_detailed_keep.gd
+@@ -168,8 +168,12 @@
+ 		r263_rows=staged;r263_committed=true
+ 		return true
+ 	if _r296_dressed_tick(v,frame):return true
+-	if _r296_court_tick(v,frame):return true
+-	return r306_caps.tick(v,self)
++	# Exact cap uses the already bound authentic dressed ashlar and its
++	# own native query/fog/deck/ray guards. Unrelated optional 2K paving
++	# texture jobs must not delay that visible structural art.
++	# One cap job still exclusively owns this lane's process frame.
++	if r306_caps.tick(v,self):r296_frame=frame;return true
++	return _r296_court_tick(v,frame)
+ 
+ # The inherited V15 six route does not mount the optional compound in its
+ # normal profile. Its actually visible Tevy donor dressed_l1 carries the
+--- a/frontier_r316_six_worker_wool.gd
++++ b/frontier_r316_six_worker_wool.gd
+@@ -8,32 +8,40 @@
+ const R316_NATIVE_RIG="res://art/frontier_donor/vinish-farmer-work-native.scn"
+ const R316_NATIVE_RIG_SHA="771eaf071bb0f1b24004383fb05d6aef3a82f33ad277dabf1e768b5bfc341798"
+ const R316_WEB_AUTH:Array[Dictionary]=[
+-	{"path":"res://art/frontier_donor/vinish-farmer-work-native.scn","sha":"771eaf071bb0f1b24004383fb05d6aef3a82f33ad277dabf1e768b5bfc341798"},
+-	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body.glb.import","sha":"70bbbe3592860454a5e433413a5cbc17271787220df485975c11ff9f13b6fa0b"},
+-	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_face_g.jpg.import","sha":"b2bcb16e9ef076ca8db0194b7f5da5496e44468efba5204199ac245a56658bb9"},
+-	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_hair.jpg.import","sha":"f54b1a89c6217fa77227ee1e5ed2095e4d4a450beee9ccd645e64122748c5123"},
+-	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_hair_normal.jpg.import","sha":"8376a6e07448e83b95b77455764aacb79fe3ca9f18195547c8dee644d46225b5"},
+-	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_leather.jpg.import","sha":"24644351989342096a33ff0507fb9aeb043f627fcecc7bbf328bfd6e08386856"},
+-	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_leather_normal.jpg.import","sha":"3f1b343c0e11bd4d9e51c73ae5777bbf861bf6364342fe73ea0be4d9ff06faa3"},
+-	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_woodh.jpg.import","sha":"1a222b324afa6d98fd752ad2478835c11d712054ad0669c7d34fbcce2e9eb9b6"},
+-	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_woodh_normal.jpg.import","sha":"f9312a2bc2bd2da395f2c7bdab7b26933c5e55c77de43a1c28d39211c6b3ccf2"},
+-	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_wool.jpg.import","sha":"58fe7dfaa08212761187eba42205a06c4c9b16ef4cb08aa5076651cdd0f23ef4"},
+-	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_wool_normal.jpg.import","sha":"346f1c63a0ac3b89bfe03d18a8453bb302a57f1e3d62975f9d903aa33ae3cefd"},
+-	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_wrap.jpg.import","sha":"76b53f91e5633727ab54eaa4f187810fe7af91ece52e6b298e663ef4579f21b0"},
+-	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_wrap_normal.jpg.import","sha":"8729f23d0bfa51a690931f1813107ca9126a87e6a7fd3d6dbc511191278d49dd"},
+-	{"path":"res://.godot/imported/vinish-farmer-detail-body.glb-f061b2ca673c83b23f1ee5930a59fc3a.scn","sha":"373f0bfceac8416aa7e76a01804de73aa4514f30370269f310112dcb892bd4ce"},
+-	{"path":"res://.godot/imported/vinish-farmer-detail-body_face_g.jpg-797923d2ae18ed9f67c58dee367dbe5b.ctex","sha":"a5d9709f65729cc10f6beaa8d9b9582864400ee5f7dada9635f0d01990e60bfc"},
+-	{"path":"res://.godot/imported/vinish-farmer-detail-body_hair.jpg-7ff7cd8226df0680664196bef0a24de6.ctex","sha":"5da00c7099c0a8665552faad301b771319e0017b02396de0d1e8089f93f7b9bd"},
+-	{"path":"res://.godot/imported/vinish-farmer-detail-body_hair_normal.jpg-1ee15e788960079640ccefcb1127a92e.ctex","sha":"98f14104cd7c64719ba75ce9eefec7f34ec54f9c4e9b9f709119de176c9745cd"},
+-	{"path":"res://.godot/imported/vinish-farmer-detail-body_leather.jpg-10b349df8c8818e5093d49a42cce76fc.ctex","sha":"fb54907005c6119d72167f684daba7e1ad3febe569e6899342182f20da49f5ad"},
+-	{"path":"res://.godot/imported/vinish-farmer-detail-body_leather_normal.jpg-c8d98a6c47dfad7e623a0fd3e9495649.ctex","sha":"80d56abfec60e618447906382b3b1970049a2ba0a1609ea9795f4d34c432ab98"},
+-	{"path":"res://.godot/imported/vinish-farmer-detail-body_woodh.jpg-0d50f7b86fcbecd242619b5c82d9f256.ctex","sha":"2586f8318e7078fa3d7fdc11c55779d34d2193224fb689d49b06c2d24a9a7540"},
+-	{"path":"res://.godot/imported/vinish-farmer-detail-body_woodh_normal.jpg-5b96aab91870dca11a7e9afb576014b4.ctex","sha":"bb6cf930494ae5c27aa977590916ca2cc31e1dc38e9aab127cca2d053dc24fe3"},
+-	{"path":"res://.godot/imported/vinish-farmer-detail-body_wool.jpg-ec7c9e631de5fa554d9e32bc7933c80e.ctex","sha":"0f16c1a418669e4968492c51768d4657a5cb6e6d3637920de7937f35d6905355"},
+-	{"path":"res://.godot/imported/vinish-farmer-detail-body_wool_normal.jpg-9dc41069ba5f26ef483b31dfbc9d8c10.ctex","sha":"1983d5eb4cd637d533a56aad38af70208afdfad1ce415cb096eee58076394876"},
+-	{"path":"res://.godot/imported/vinish-farmer-detail-body_wrap.jpg-9a53b2f67155b57a045a9debe6dc2928.ctex","sha":"818d35043005ae280c00bf4860e8b127191092421838b551ef1eb0a86e3eb806"},
+-	{"path":"res://.godot/imported/vinish-farmer-detail-body_wrap_normal.jpg-205de5891aa2e67e1186ba1ee734451b.ctex","sha":"9a0bae8c907b0a6f021ad9ba896a50e37c9514e852ebf29d93c074c75b2ef4ba"},
++	{"path":"res://art/frontier_donor/vinish-farmer-work-native.scn","sha":"771eaf071bb0f1b24004383fb05d6aef3a82f33ad277dabf1e768b5bfc341798","bytes":1665006},
++	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body.glb.import","sha":"70bbbe3592860454a5e433413a5cbc17271787220df485975c11ff9f13b6fa0b","bytes":186},
++	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_face_g.jpg.import","sha":"b2bcb16e9ef076ca8db0194b7f5da5496e44468efba5204199ac245a56658bb9","bytes":288},
++	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_hair.jpg.import","sha":"f54b1a89c6217fa77227ee1e5ed2095e4d4a450beee9ccd645e64122748c5123","bytes":286},
++	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_hair_normal.jpg.import","sha":"8376a6e07448e83b95b77455764aacb79fe3ca9f18195547c8dee644d46225b5","bytes":293},
++	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_leather.jpg.import","sha":"24644351989342096a33ff0507fb9aeb043f627fcecc7bbf328bfd6e08386856","bytes":289},
++	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_leather_normal.jpg.import","sha":"3f1b343c0e11bd4d9e51c73ae5777bbf861bf6364342fe73ea0be4d9ff06faa3","bytes":296},
++	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_woodh.jpg.import","sha":"1a222b324afa6d98fd752ad2478835c11d712054ad0669c7d34fbcce2e9eb9b6","bytes":286},
++	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_woodh_normal.jpg.import","sha":"f9312a2bc2bd2da395f2c7bdab7b26933c5e55c77de43a1c28d39211c6b3ccf2","bytes":293},
++	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_wool.jpg.import","sha":"58fe7dfaa08212761187eba42205a06c4c9b16ef4cb08aa5076651cdd0f23ef4","bytes":286},
++	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_wool_normal.jpg.import","sha":"346f1c63a0ac3b89bfe03d18a8453bb302a57f1e3d62975f9d903aa33ae3cefd","bytes":292},
++	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_wrap.jpg.import","sha":"76b53f91e5633727ab54eaa4f187810fe7af91ece52e6b298e663ef4579f21b0","bytes":286},
++	{"path":"res://art/native-r83-workers/vinish-farmer-detail-body_wrap_normal.jpg.import","sha":"8729f23d0bfa51a690931f1813107ca9126a87e6a7fd3d6dbc511191278d49dd","bytes":292},
++	{"path":"res://.godot/imported/vinish-farmer-detail-body.glb-f061b2ca673c83b23f1ee5930a59fc3a.scn","sha":"373f0bfceac8416aa7e76a01804de73aa4514f30370269f310112dcb892bd4ce","bytes":384118},
++	{"path":"res://.godot/imported/vinish-farmer-detail-body_face_g.jpg-797923d2ae18ed9f67c58dee367dbe5b.ctex","sha":"a5d9709f65729cc10f6beaa8d9b9582864400ee5f7dada9635f0d01990e60bfc","bytes":23780},
++	{"path":"res://.godot/imported/vinish-farmer-detail-body_hair.jpg-7ff7cd8226df0680664196bef0a24de6.ctex","sha":"5da00c7099c0a8665552faad301b771319e0017b02396de0d1e8089f93f7b9bd","bytes":23132},
++	{"path":"res://.godot/imported/vinish-farmer-detail-body_hair_normal.jpg-1ee15e788960079640ccefcb1127a92e.ctex","sha":"98f14104cd7c64719ba75ce9eefec7f34ec54f9c4e9b9f709119de176c9745cd","bytes":68962},
++	{"path":"res://.godot/imported/vinish-farmer-detail-body_leather.jpg-10b349df8c8818e5093d49a42cce76fc.ctex","sha":"fb54907005c6119d72167f684daba7e1ad3febe569e6899342182f20da49f5ad","bytes":37090},
++	{"path":"res://.godot/imported/vinish-farmer-detail-body_leather_normal.jpg-c8d98a6c47dfad7e623a0fd3e9495649.ctex","sha":"80d56abfec60e618447906382b3b1970049a2ba0a1609ea9795f4d34c432ab98","bytes":139832},
++	{"path":"res://.godot/imported/vinish-farmer-detail-body_woodh.jpg-0d50f7b86fcbecd242619b5c82d9f256.ctex","sha":"2586f8318e7078fa3d7fdc11c55779d34d2193224fb689d49b06c2d24a9a7540","bytes":76820},
++	{"path":"res://.godot/imported/vinish-farmer-detail-body_woodh_normal.jpg-5b96aab91870dca11a7e9afb576014b4.ctex","sha":"bb6cf930494ae5c27aa977590916ca2cc31e1dc38e9aab127cca2d053dc24fe3","bytes":134032},
++	{"path":"res://.godot/imported/vinish-farmer-detail-body_wool.jpg-ec7c9e631de5fa554d9e32bc7933c80e.ctex","sha":"0f16c1a418669e4968492c51768d4657a5cb6e6d3637920de7937f35d6905355","bytes":57308},
++	{"path":"res://.godot/imported/vinish-farmer-detail-body_wool_normal.jpg-9dc41069ba5f26ef483b31dfbc9d8c10.ctex","sha":"1983d5eb4cd637d533a56aad38af70208afdfad1ce415cb096eee58076394876","bytes":175492},
++	{"path":"res://.godot/imported/vinish-farmer-detail-body_wrap.jpg-9a53b2f67155b57a045a9debe6dc2928.ctex","sha":"818d35043005ae280c00bf4860e8b127191092421838b551ef1eb0a86e3eb806","bytes":39284},
++	{"path":"res://.godot/imported/vinish-farmer-detail-body_wrap_normal.jpg-205de5891aa2e67e1186ba1ee734451b.ctex","sha":"9a0bae8c907b0a6f021ad9ba896a50e37c9514e852ebf29d93c074c75b2ef4ba","bytes":68772},
+ ]
++# Group only inexpensive packed-source hashes. A large file stays an
++# independent job. Exact size+SHA and complete closure unchanged.
++const R325_AUTH_FRAME_FILES:=12
++const R325_AUTH_FRAME_BYTES:=256*1024
++var r325_auth_frames:int=0
++var r325_auth_bytes:int=0
++var r325_first_bound_tick:int=-1
++var r325_stage:="awaiting_current_worker"
+ var r316_auth_index:int=0
+ var r316_auth_native:=false
+ var r316_ready:=false
+@@ -47,6 +55,7 @@
+ 
+ func reset()->void:
+  super.reset()
++ r325_auth_frames=0;r325_auth_bytes=0;r325_first_bound_tick=-1;r325_stage="awaiting_current_worker"
+  r316_auth_index=0;r316_auth_native=false;r316_ready=false;r316_verified.clear();r316_next_tick=0;r316_last_frame=-1;r316_last_scope=false
+ 
+ func _r316_auth_step()->bool:
+@@ -54,10 +63,22 @@
+   r316_auth_native=FileAccess.file_exists(ASSET) and FileAccess.get_sha256(ASSET)==ASSET_SHA and FileAccess.file_exists(R316_NATIVE_RIG) and FileAccess.get_sha256(R316_NATIVE_RIG)==R316_NATIVE_RIG_SHA
+   return r316_auth_native
+  if r316_auth_index>=R316_WEB_AUTH.size():return false
+- var pin:Dictionary=R316_WEB_AUTH[r316_auth_index]
+- if not FileAccess.file_exists(pin.path) or FileAccess.get_sha256(pin.path)!=pin.sha:return false
+- r316_verified[pin.path]=pin.sha;r316_auth_index+=1
+- return true
++ var count:int=0;var bytes:int=0
++ while r316_auth_index<R316_WEB_AUTH.size() and count<R325_AUTH_FRAME_FILES:
++  var pin:Dictionary=R316_WEB_AUTH[r316_auth_index]
++  # An oversized source (native rig/scene) is the sole hash of its
++  # process frame. The 12 remap files can share one tiny <4KiB job.
++  if count>0 and bytes+int(pin.bytes)>R325_AUTH_FRAME_BYTES:break
++  var file:=FileAccess.open(pin.path,FileAccess.READ)
++  if file==null:return false
++  var size:int=file.get_length()
++  file.close()
++  if size!=int(pin.bytes) or FileAccess.get_sha256(pin.path)!=pin.sha:return false
++  r316_verified[pin.path]=pin.sha;r316_auth_index+=1
++  bytes+=size;count+=1
++  if bytes>=R325_AUTH_FRAME_BYTES:break
++ r325_auth_frames+=1;r325_auth_bytes+=bytes
++ return count>0
+ 
+ func _r316_authenticated()->bool:
+  return r316_auth_index==R316_WEB_AUTH.size() and r316_verified.size()==R316_WEB_AUTH.size() if OS.has_feature("web") else r316_auth_native
+@@ -116,7 +137,13 @@
+  for id:int in bound.keys():
+   if _r316_current(v,id,true).is_empty():
+    _restore(bound[id]);bound.erase(id)
+- if not error.is_empty() or v.sim.ticks<26 or v.sim.ticks<r316_next_tick:return
++ if not error.is_empty():r325_stage="held";return
++ # Do not hold real opening art until arbitrary simulation tick 26.
++ # The actual own current actor and rig predicates still gate every
++ # job; no prewarming until this genuine live route exists.
++ if v.sim.ticks<3 or v.sim.ticks<r316_next_tick:return
++ if v.match_paused or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():
++  r325_stage="input_or_modal_held";return
+  var candidates:Array=[]
+  for id:int in v.sim.players[v.seat].worker_ids:
+   var a:=_r316_current(v,id,bound.has(id))
+@@ -126,18 +153,21 @@
+  var ids:Array=chosen.map(func(a):return a.id)
+  for id:int in bound.keys():
+   if id not in ids:_restore(bound[id]);bound.erase(id)
+- if chosen.is_empty():r316_next_tick=v.sim.ticks+13;return
++ if chosen.is_empty():r325_stage="awaiting_current_worker";r316_next_tick=v.sim.ticks+13;return
+  var frame:int=Engine.get_process_frames()
+  if r316_last_frame==frame:return
+  r316_last_frame=frame
+  if not _r316_authenticated():
++  r325_stage="packed_source_auth"
+   if not _r316_auth_step():error="exact original worker native/packed source held"
+   return
+  if donor_mesh==null:
++  r325_stage="original_authored_body"
+   if not _load_donor():error="exact original nine-role source held"
+   return
+  for pin:Dictionary in R193WorkerWool.PINS:
+   if r193_worker_wool.textures.has(pin.key):continue
++  r325_stage="original_2k_"+pin.key
+   if not r193_worker_wool._load(pin):error="exact original 2K wool source held "+pin.key
+   return
+  # Reuse the exact uploaded 2K originals for the synchronous inherited
+@@ -145,12 +175,16 @@
+  cloth_textures["diff"]=r193_worker_wool.textures["color"]
+  cloth_textures["normal"]=r193_worker_wool.textures["normal"]
+  if detail_mesh==null:
++  r325_stage="exact_native_skin_match"
+   if not _prepare_detail(chosen[0].body):error="exact native worker rig/body/pose closure held"
+   return
+  for a:Dictionary in chosen:
+   if bound.has(a.id):continue
++  r325_stage="current_native_worker_binding"
+   if not _r316_apply(a):error="exact native worker wool binding held"
+-  return
++  elif r325_first_bound_tick<0:r325_first_bound_tick=v.sim.ticks
++  return
++ r325_stage="current_worker_art_ready"
+  r316_ready=true;r316_next_tick=v.sim.ticks+13
+ 
+ func receipt(v)->Dictionary:
+@@ -167,4 +201,4 @@
+    if roles.size()!=2:continue
+    var anim:AnimationPlayer=row.anim
+    rows.append({"id":id,"actual_original_body_triangles":16816,"old_body_triangles":5150,"native_tool_triangles":264,"actual_same_skin_and_animation_object":true,"actual_same_body_pose_and_selection_node":true,"actual_native_clip":str(anim.current_animation),"actual_native_clip_position":anim.current_animation_position,"actual_logical_projected_height":current.height,"roles":roles})
+- return {"schema":"vc-r316-six-original-authored-worker-wool/1","actual_current_rows":rows,"source_geometry_sha256":ASSET_SHA,"source_native_rig_sha256":R316_NATIVE_RIG_SHA,"actual_source_authenticated":_r316_authenticated(),"actual_web_packed_files_verified":r316_verified.size(),"bound_cap":R316_CAP,"ready":r316_ready,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false,"error":error}
++ return {"schema":"vc-r316-six-original-authored-worker-wool/1","actual_current_rows":rows,"source_geometry_sha256":ASSET_SHA,"source_native_rig_sha256":R316_NATIVE_RIG_SHA,"actual_source_authenticated":_r316_authenticated(),"r325_stage":r325_stage,"r325_actual_auth_process_jobs":r325_auth_frames,"r325_actual_authenticated_bytes":r325_auth_bytes,"r325_first_successful_native_bind_tick":r325_first_bound_tick,"r325_actual_uploaded_texture_count":r193_worker_wool.textures.size(),"r325_actual_source_detail_prepared":detail_mesh!=null,"actual_web_packed_files_verified":r316_verified.size(),"bound_cap":R316_CAP,"ready":r316_ready,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false,"error":error}

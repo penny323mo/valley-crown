@@ -1,0 +1,306 @@
+--- /dev/null
++++ b/art/native-r82-environment/R332-PINE-ALPHA-MIP-PROVENANCE.json
+@@ -0,0 +1,303 @@
++{
++  "actual_runtime_raster_verified": false,
++  "actual_source_alpha_zero_near_black_fraction": 1.0,
++  "actual_source_alpha_zero_pixels": 968607,
++  "actual_top_alpha_unchanged": true,
++  "actual_top_visible_rgba_unchanged": true,
++  "candidate_top_sha256": "73fb14371cf43e3fe7845f7074582f00d7adadaeb1080c13f7ec2b25e438eac6",
++  "compressed_bytes": 1593316,
++  "compressed_sha256": "a597c33c593fff8aa2233e60ff4ac59909c9e18c34ede9165051eb0c9cfb5b11",
++  "lower_mip_count": 10,
++  "method": "Top visible RGBA and every original alpha byte unchanged. Only alpha0 RGB bleed from nearest real source texel. Premultiplied linear-light box lower mip RGB with independent bounded .5..4 coverage alpha scale at existing cutoff .19 / byte49; source-zero lower alpha never manufactured. No resize of top or new geometry, no AI or fake HD; lower mip reductions only.",
++  "original": {
++    "actual_pixels": [
++      836,
++      1708
++    ],
++    "license": "https://polyhaven.com/license",
++    "original_full_texture": "Poly Haven pine_tree_01 CC0 4096 source crop at native pixels, not rescaled 2K",
++    "path": "art/native-r82-environment/pine_source4k_crop_tinted_rgba.png.bin",
++    "sha256": "2f8455855c0583af659154c0770aa25c124af76aeff97f4d69f90958b0e2a4f4",
++    "source_url": "https://polyhaven.com/a/pine_tree_01"
++  },
++  "per_level_metrics": [
++    {
++      "candidate": {
++        "coverage": 0.3034306612283316,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          95.64942933308714,
++          121.40623405998639,
++          64.8301501390604
++        ]
++      },
++      "candidate_alpha_scale": 1.0,
++      "dimensions": [
++        836,
++        1708
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.3034306612283316,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          95.64942933308714,
++          121.40623405998639,
++          64.8301501390604
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.30343836491377474,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          96.45834987398332,
++          122.28364368208717,
++          65.43314653938829
++        ]
++      },
++      "candidate_alpha_scale": 0.7607850745098038,
++      "dimensions": [
++        418,
++        854
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.3064077854845758,
++        "visible_dark_rgb_fraction": 6.399765951416633e-05,
++        "visible_mean_rgb": [
++          94.90092248054928,
++          120.55223580394774,
++          64.36558205871329
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.30344116625393586,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          97.35018463810931,
++          123.21964549483013,
++          65.89283604135893
++        ]
++      },
++      "candidate_alpha_scale": 0.5396389014134468,
++      "dimensions": [
++        209,
++        427
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.3144672411281557,
++        "visible_dark_rgb_fraction": 0.001354047890535918,
++        "visible_mean_rgb": [
++          92.46778791334094,
++          117.51143814139111,
++          62.72997434435576
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.3097688696280246,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          98.07607111629262,
++          123.9048382395803,
++          66.1729816380064
++        ]
++      },
++      "candidate_alpha_scale": 0.5,
++      "dimensions": [
++        104,
++        213
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.3332881906825569,
++        "visible_dark_rgb_fraction": 0.011919274007855885,
++        "visible_mean_rgb": [
++          87.21292157659488,
++          110.87362860625763,
++          59.19802248408506
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.32583454281567487,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          98.97939866369711,
++          124.71046770601336,
++          66.43596881959911
++        ]
++      },
++      "candidate_alpha_scale": 0.5,
++      "dimensions": [
++        52,
++        106
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.36665457184325106,
++        "visible_dark_rgb_fraction": 0.030183077684314694,
++        "visible_mean_rgb": [
++          78.98614547253835,
++          100.45769421078674,
++          53.646214745175655
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.341799709724238,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          99.29936305732484,
++          125.30785562632697,
++          66.63481953290871
++        ]
++      },
++      "candidate_alpha_scale": 0.5,
++      "dimensions": [
++        26,
++        53
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.41219158200290273,
++        "visible_dark_rgb_fraction": 0.07042253521126761,
++        "visible_mean_rgb": [
++          69.50176056338029,
++          88.44718309859155,
++          47.267605633802816
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.35502958579881655,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          99.18333333333334,
++          124.975,
++          66.575
++        ]
++      },
++      "candidate_alpha_scale": 0.5,
++      "dimensions": [
++        13,
++        26
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.46449704142011833,
++        "visible_dark_rgb_fraction": 0.09554140127388536,
++        "visible_mean_rgb": [
++          60.76433121019108,
++          77.35668789808918,
++          41.318471337579616
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.358974358974359,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          99.92857142857143,
++          125.14285714285714,
++          66.64285714285714
++        ]
++      },
++      "candidate_alpha_scale": 0.5,
++      "dimensions": [
++        6,
++        13
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.5384615384615384,
++        "visible_dark_rgb_fraction": 0.16666666666666666,
++        "visible_mean_rgb": [
++          51.714285714285715,
++          65.64285714285714,
++          35.07142857142857
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.2777777777777778,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          95.0,
++          120.0,
++          67.2
++        ]
++      },
++      "candidate_alpha_scale": 0.5002638339420027,
++      "dimensions": [
++        3,
++        6
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.6111111111111112,
++        "visible_dark_rgb_fraction": 0.36363636363636365,
++        "visible_mean_rgb": [
++          41.81818181818182,
++          53.45454545454545,
++          28.454545454545453
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.3333333333333333,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          106.0,
++          132.0,
++          67.0
++        ]
++      },
++      "candidate_alpha_scale": 0.5799613508284751,
++      "dimensions": [
++        1,
++        3
++      ],
++      "old_naive_box_reference": {
++        "coverage": 1.0,
++        "visible_dark_rgb_fraction": 0.3333333333333333,
++        "visible_mean_rgb": [
++          29.666666666666668,
++          37.333333333333336,
++          19.666666666666668
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.0,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": []
++      },
++      "candidate_alpha_scale": 0.6502366129119818,
++      "dimensions": [
++        1,
++        1
++      ],
++      "old_naive_box_reference": {
++        "coverage": 1.0,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          29.0,
++          37.0,
++          20.0
++        ]
++      }
++    }
++  ],
++  "raw_bytes": 7614332,
++  "raw_sha256": "d4391d3378ed304d600cf6827a074e453cf8533e79755606e77c5f9fa80d84d0",
++  "schema": "vc-r332-native-exact-pine-alpha-aware-derivative/1",
++  "source_file": "r332-pine-4k-crop-alpha-aware-full-mips.bin",
++  "source_top_alpha_coverage_at_existing_49": 0.3034306612283316,
++  "source_top_sha256": "55eec3b6fa24389593f7c59d346d2f650bdba6c8a90deb7e83f70a936596ad1e",
++  "top_alpha_sha256": "fc7e8145ed2e33f2800e3f1ad8a0b7f471f32b2b01e177e06d0f431a49c235ee"
++}

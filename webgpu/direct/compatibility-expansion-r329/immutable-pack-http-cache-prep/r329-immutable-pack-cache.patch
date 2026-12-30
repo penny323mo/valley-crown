@@ -1,0 +1,36 @@
+--- vc-r329-split-private-six-web-prep/native-only-boot.template.mjs
++++ vc-r329-immutable-pack-http-cache-prep/native-only-boot.template.mjs
+@@ -6,6 +6,24 @@
+ const local=n=>{const u=new URL(n,root);if(u.origin!==location.origin||!u.pathname.startsWith(root.pathname)||u.search||u.hash)throw Error('nonlocal asset');return u;};
+ const ck=(ok,m)=>{if(!ok)throw Error('R329 native only HOLD: '+m);};
+ async function bytes(n,p){const u=local(n);const r=await fetch(u,{cache:'no-store',credentials:'same-origin',redirect:'error'});ck(r.ok&&r.url===u.href,'actual HTTP '+n);const b=await r.arrayBuffer();ck(b.byteLength===p.bytes&&await sha(b)===p.sha256,'actual bytes '+n);return b;}
++// Only a content-addressed pack may use the ordinary HTTP cache. Manifest and
++// command/readback/runtime modules stay no-store so latest release is never
++// selected by stale metadata. Every delivered pack is still SHA-256 verified.
++async function immutablePackBytes(p){
++ ck(p&&Number.isSafeInteger(p.bytes)&&p.bytes>0&&/^[0-9a-f]{64}$/.test(p.sha256)&&typeof p.path==='string'&&p.path.endsWith('-'+p.sha256+'.pck'),'content-addressed pack');
++ const u=local(p.path);
++ const attempt=async cache=>{
++  const r=await fetch(u,{cache,credentials:'same-origin',redirect:'error'});
++  ck(r.ok&&r.url===u.href,'actual HTTP '+p.path);
++  const b=await r.arrayBuffer();
++  return b.byteLength===p.bytes&&await sha(b)===p.sha256?b:null;
++ };
++ let b=await attempt('force-cache');
++ // One retry only for byte-integrity failure; HTTP/network failure still HOLD.
++ if(b===null)b=await attempt('reload');
++ ck(b!==null,'actual bytes '+p.path);
++ return b;
++}
+ let budget=null,latest=null,client=null,booted=false,state='native-loading',reason='';
+ const canvas=document.querySelector('#canvas'),status=document.querySelector('#status'),bar=document.querySelector('#status-progress'),note=document.querySelector('#status-notice');
+ const summarize=s=>s?.active?{active:s.active,schema:s.schema,session:s.session,sequence:s.sequence,tick:s.tick,paused:s.paused,input_allowed:s.input_allowed,lineage:s.lineage,spacing_authority:s.spacing_authority,r53_render_authority:s.r53_render_authority,presentation_lease:s.presentation_lease,startup_transition:s.startup_transition,view:s.view,actors:s.actors,sites:s.sites,keeps:s.keeps,stocks:s.stocks,stock_art_current:s.stock_art_current,flags:s.flags,hud:s.hud}:null;
+@@ -37,7 +55,7 @@
+   const cfg=JSON.parse(document.getElementById('r329-native-config').textContent),p=m.pack;
+   ck(cfg.executable===m.stem&&cfg.mainPack===p.path&&cfg.fileSizes[p.path]===p.bytes&&cfg.fileSizes[m.wasm.path]===m.wasm.bytes&&cfg.experimentalVK===false&&!cfg.serviceWorker&&cfg.ensureCrossOriginIsolationHeaders===false&&cfg.persistentPaths.length===0&&cfg.gdextensionLibs.length===0,'fresh generated native config');
+   ck(typeof Engine==='function'&&typeof Engine.load==='function'&&Engine.getMissingFeatures({threads:false}).length===0,'actual native engine requirements');
+-  let pack=await bytes(p.path,p);
++  let pack=await immutablePackBytes(p);
+   const response=await Engine.load(m.stem,m.wasm.bytes);let w=await response.clone().arrayBuffer();ck(w.byteLength===m.wasm.bytes&&await sha(w)===m.wasm.sha256,'actual retained WASM bytes');w=null;
+   const admitted=installSpacingThreeHost(window,{actualSha256:p.sha256,routeProofSha256:m.native_art_proof_sha256,renderSourceSha256:m.passive_host_source_sha256},{nativeReadbackOnly:true,onSnapshot:s=>{latest=s;},onHold:r=>{reason=String(r);}});
+   ck(admitted.ok&&isSpacingRendererHostAdmitted(window)&&window[HOST]?.protocol===WIRE,'exact native packet transport only');client=admitted.client;

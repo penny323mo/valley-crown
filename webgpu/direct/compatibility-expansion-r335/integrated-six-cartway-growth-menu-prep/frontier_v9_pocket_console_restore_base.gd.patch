@@ -1,0 +1,64 @@
+--- a/rebuild/frontier_v9_pocket_console_restore_base.gd
++++ b/rebuild/frontier_v9_pocket_console_restore_base.gd
+@@ -49,6 +49,7 @@
+ 			lab_console_volume_count+=1
+ 	# Same existing authoritative rendering/visibility and conditional mesh
+ 	# switch; no manual visible state or player knowledge mutations.
++	_r334_native_leave_button()
+ 	refresh(0.0)
+ 	return true
+ 
+@@ -153,3 +154,53 @@
+ 	hint_label.text=facility_name(s.kind)+" "+str(percent)+"%\n"+phase+"｜餘"+str(ceili(left))+"秒工程"
+ 	sync_realm_card_hint()
+ 	realm_card_hint.tooltip_text="已付款。"+facility_name(s.kind)+" "+str(percent)+"%。"+phase+"；實際剩餘工程 "+str(ceili(left))+"秒（不含路程）。"
++
++# R334: the inherited generic map-switch overlay has dead commands in
++# all three exact typed product views. Reuse the existing real pause
++# and confirmed return flow; never try to open an unsupported map/save.
++func _r334_exact_native_product_count()->int:
++	if get_script()==null or not is_inside_tree() or get_tree().current_scene!=self or title_active or staff_overview or not _lab_scope() or sim==null or seat!=0:return 0
++	var path:String=get_script().resource_path
++	var count:int=2 if path=="res://frontier_r62_duel_art_view.gd" else (4 if path=="res://frontier_r51_spacing_view.gd" else (6 if path=="res://frontier_r46_parallel_fronts_view.gd" else 0))
++	return count if count>0 and lab_count==count and sim.players.size()==count else 0
++
++func _r334_native_leave_button():
++	if _r334_exact_native_product_count()==0 or not is_instance_valid(match_menu_root):return
++	var b:=match_menu_root.find_child("RealmMatchMenu",true,false) as Button
++	if b==null:return
++	# Same short two-character label, original native button and callback.
++	# The existing R70/R301 phone safe-area geometry remains unchanged.
++	b.text="離開"
++	b.tooltip_text="返回主選單（需確認）"
++
++func open_match_menu():
++	var count:int=_r334_exact_native_product_count()
++	if count==0:super.open_match_menu();return
++	if transition_pending or match_paused or orientation_suspended or expanded_map_open() or match_menu_open() or debrief!=null or sim.winner>=0 or not is_instance_valid(pause_ui):return
++	var method:String="_request_duel_title" if count==2 else ("_request_spacing_title" if count==4 else "_request_parallel_title")
++	if not has_method(method) or not pause_ui.has_method("ask"):return
++	# Actual existing pause lifecycle resets gestures; its existing own
++	# view handler shows the original explicit no-save / saved-record
++	# warning and Cancel/Confirm. No direct route switch or automatic save.
++	toggle_match_pause()
++	if match_paused:call(method)
++
++func command(action:String):
++	# The V9 ancestor's old debrief-title command calls _show_lab_menu
++	# directly, bypassing actual 2/6 router return. Exact product debriefs
++	# must go through the existing per-view return method instead.
++	if action=="debrief_title" and _r334_exact_native_product_count()!=0 and sim.winner>=0 and debrief!=null and not transition_pending:
++		return_to_launch_title()
++		return
++	super.command(action)
++
++func refresh_result():
++	super.refresh_result()
++	if _r334_exact_native_product_count()==0 or sim.winner<0 or debrief==null or not is_instance_valid(debrief.layer):return
++	var again:=debrief.layer.find_child("DebriefRematch",true,false) as Button
++	var title:=debrief.layer.find_child("DebriefTitle",true,false) as Button
++	# The only real shared next-match entry is the main menu. Do not show
++	# a second button which suggests unsupported immediate rematch.
++	if again!=null and title!=null:
++		again.hide()
++		title.text="返回主選單"

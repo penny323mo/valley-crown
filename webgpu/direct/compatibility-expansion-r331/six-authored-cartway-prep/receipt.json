@@ -1,0 +1,149 @@
+{
+  "actual_R218_manifest_sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+  "actual_R303_opening_image_sha256": "c6ec29f3b497bcd2b722ca794db32aff510e2777c5d124b7c76b1ce339fef647",
+  "actual_R327_receipt_sha256": "e847ae56a6e6eaaade320359d4b9c40f258bff1f9d27997492eca03b30c96b99",
+  "actual_base_import_receipt_sha256": "37d0eda661528b52407f02f1f501d13d9b1248d482e4c6c463f20ed2b9313b00",
+  "actual_new_raster_verified": false,
+  "added_source_assets": 0,
+  "candidate_mask_gpu_bytes": 1817104,
+  "forward_inverse_exact": true,
+  "full_count": 3545,
+  "full_ledger_sha256": "7189ca243b426fa90482d7177592fdd658f1fb82ec860f73820c5d99981f0e10",
+  "imports_unchanged": 810,
+  "native_fog_query_height_and_gameplay_geometry_changed": false,
+  "new_roughness_map_claim": false,
+  "old_mask_gpu_bytes": 908552,
+  "patch_sha256": "13ff4e721a012811f4431a333f42cb7ef4276dcdb795bdcf98a4369b00be8ce5",
+  "physical_profile": [
+    {
+      "abs_perpendicular_world_m": 0,
+      "new_cart_wear": 0,
+      "old_primary_bed_coverage": 1
+    },
+    {
+      "abs_perpendicular_world_m": 0.1,
+      "new_cart_wear": 0,
+      "old_primary_bed_coverage": 1
+    },
+    {
+      "abs_perpendicular_world_m": 0.18,
+      "new_cart_wear": 0,
+      "old_primary_bed_coverage": 1
+    },
+    {
+      "abs_perpendicular_world_m": 0.32,
+      "new_cart_wear": 0.5000000000000002,
+      "old_primary_bed_coverage": 1
+    },
+    {
+      "abs_perpendicular_world_m": 0.46,
+      "new_cart_wear": 1,
+      "old_primary_bed_coverage": 1
+    },
+    {
+      "abs_perpendicular_world_m": 0.62,
+      "new_cart_wear": 0.9394346600572305,
+      "old_primary_bed_coverage": 0.9394346600572305
+    },
+    {
+      "abs_perpendicular_world_m": 0.78,
+      "new_cart_wear": 0.778499219199474,
+      "old_primary_bed_coverage": 0.778499219199474
+    },
+    {
+      "abs_perpendicular_world_m": 0.94,
+      "new_cart_wear": 0.22098111684698374,
+      "old_primary_bed_coverage": 0.5614557265075211
+    },
+    {
+      "abs_perpendicular_world_m": 1.06,
+      "new_cart_wear": 0.0,
+      "old_primary_bed_coverage": 0.38852083989355723
+    },
+    {
+      "abs_perpendicular_world_m": 1.5,
+      "new_cart_wear": 0,
+      "old_primary_bed_coverage": 0
+    }
+  ],
+  "schema": "vc-r331-six-authored-cartway-source-only/1",
+  "source_count": 2643,
+  "source_delta": {
+    "frontier_r142_six_ground.gdshader": {
+      "base_sha256": "8e6f01e6fbfd886de23a90ad63b281a5027c162ee834db02073e5fa9aa75ca4b",
+      "candidate_sha256": "0093a5c15acb6f3811a7b4f061fb7d46341f13fa3e64207e582cb5a8f69c96c2"
+    },
+    "frontier_r142_six_ground_atlas.gd": {
+      "base_sha256": "7ca23a3b3aaf825395e32ffe4fbd9fc9161e52f96c1d3d37e09b9702fe7c113c",
+      "candidate_sha256": "010fab467d70a65f4f21fb762ec61b80acd28603cd8af81c95ffce109eba7e29"
+    },
+    "frontier_r142_six_materials.gd": {
+      "base_sha256": "4c1cb7c65ad818245f94210a192d03c093377eb1d2904dd4cd479dd977da9833",
+      "candidate_sha256": "0a3dab843962a18d900733431e4df2de75c375f8120a4b7370e42d0969497fec"
+    }
+  },
+  "source_ledger_sha256": "35cf202e3b42e44fed57e217fd7dd3e7a30cff80f25c510ffceabbcfae43ef80",
+  "source_photography": [
+    {
+      "decoded_pixels": [
+        2048,
+        2048
+      ],
+      "license": "Poly Haven CC0 genuine original",
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "source": "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin"
+    },
+    {
+      "decoded_pixels": [
+        2048,
+        2048
+      ],
+      "license": "Poly Haven CC0 genuine original",
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "source": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin"
+    },
+    {
+      "decoded_pixels": [
+        2048,
+        2048
+      ],
+      "license": "Poly Haven CC0 genuine original",
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "source": "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin"
+    },
+    {
+      "decoded_pixels": [
+        2048,
+        2048
+      ],
+      "license": "Poly Haven CC0 genuine original",
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "source": "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin"
+    }
+  ],
+  "source_routes_reconstructed_offline": {
+    "all_new_cart_pixels_inside_existing_walkable_artery": true,
+    "all_new_foot_pixels_inside_existing_walkable": true,
+    "candidate_rgba_bytes_sha256": "c24e4ba09b076fd728b70869ba2f19617660fdaed3b523da379d38db73243736",
+    "exact_legal_artery_cells": 2845,
+    "feeder_count": 60,
+    "feeder_segments": 1404,
+    "new_masks_never_exceed_original_coverage": true,
+    "not_claimed_exact_Godot_runtime_raster_bytes": true,
+    "offline_pixel_counts": [
+      9522,
+      5400,
+      7143,
+      3678
+    ],
+    "offline_raster_size": [
+      674,
+      674
+    ],
+    "old_RG_exact_same_offline": true,
+    "old_rg_bytes_sha256": "d312f58c94587821b103523ea124e9590f65c62151cb0af76e476b575b3189ab",
+    "primary_count": 18,
+    "primary_smooth_segments": 102
+  },
+  "status": "source_only_no_runtime"
+}

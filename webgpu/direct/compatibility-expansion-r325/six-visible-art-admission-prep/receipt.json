@@ -1,0 +1,414 @@
+{
+  "actual_R322_native_observations": {
+    "actual_current_six_base_after_terrain_hold": {
+      "auth_count": 22,
+      "cap_auth": false,
+      "cap_ready": false,
+      "court_ready": false,
+      "dressed_2k": [
+        2048,
+        2048,
+        2048
+      ],
+      "native_ms": 79865,
+      "tick": 54,
+      "worker_error": "",
+      "worker_ready": false,
+      "worker_rows": []
+    },
+    "actual_six_native_active": {
+      "auth_count": 0,
+      "cap_auth": false,
+      "cap_ready": false,
+      "court_ready": false,
+      "dressed_2k": [],
+      "native_ms": 39226,
+      "tick": 3,
+      "worker_error": "",
+      "worker_ready": false,
+      "worker_rows": []
+    },
+    "actual_six_opening_raster_bracket": {
+      "auth_count": 25,
+      "cap_auth": true,
+      "cap_ready": true,
+      "court_ready": true,
+      "dressed_2k": [
+        2048,
+        2048,
+        2048
+      ],
+      "native_ms": 86486,
+      "tick": 64,
+      "worker_error": "",
+      "worker_ready": false,
+      "worker_rows": []
+    },
+    "last_observation": {
+      "auth_count": 18,
+      "cap_auth": false,
+      "cap_ready": false,
+      "court_ready": false,
+      "dressed_2k": [
+        2048,
+        2048,
+        2048
+      ],
+      "native_ms": 69367,
+      "tick": 48,
+      "worker_error": "",
+      "worker_ready": false,
+      "worker_rows": []
+    },
+    "stable_worker_select_actual_native_dispatch_pair": {
+      "auth_count": 25,
+      "cap_auth": true,
+      "cap_ready": true,
+      "court_ready": true,
+      "dressed_2k": [
+        2048,
+        2048,
+        2048
+      ],
+      "native_ms": 92273,
+      "tick": 79,
+      "worker_error": "",
+      "worker_ready": true,
+      "worker_rows": [
+        {
+          "actual_logical_projected_height": 20.090576171875,
+          "actual_native_clip": "Walk",
+          "actual_native_clip_position": 0.134966666666667,
+          "actual_original_body_triangles": 16816,
+          "actual_same_body_pose_and_selection_node": true,
+          "actual_same_skin_and_animation_object": true,
+          "id": 1,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "roles": [
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 0,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 228,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ]
+        },
+        {
+          "actual_logical_projected_height": 20.0905456542969,
+          "actual_native_clip": "Idle",
+          "actual_native_clip_position": 0,
+          "actual_original_body_triangles": 16816,
+          "actual_same_body_pose_and_selection_node": true,
+          "actual_same_skin_and_animation_object": true,
+          "id": 2,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "roles": [
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 0,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 228,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ]
+        },
+        {
+          "actual_logical_projected_height": 20.090576171875,
+          "actual_native_clip": "Idle",
+          "actual_native_clip_position": 0,
+          "actual_original_body_triangles": 16816,
+          "actual_same_body_pose_and_selection_node": true,
+          "actual_same_skin_and_animation_object": true,
+          "id": 4,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "roles": [
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 0,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 228,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ]
+        }
+      ]
+    },
+    "stable_worker_select_events": {
+      "auth_count": 25,
+      "cap_auth": true,
+      "cap_ready": true,
+      "court_ready": true,
+      "dressed_2k": [
+        2048,
+        2048,
+        2048
+      ],
+      "native_ms": 90878,
+      "tick": 74,
+      "worker_error": "",
+      "worker_ready": true,
+      "worker_rows": [
+        {
+          "actual_logical_projected_height": 20.090576171875,
+          "actual_native_clip": "Walk",
+          "actual_native_clip_position": 0,
+          "actual_original_body_triangles": 16816,
+          "actual_same_body_pose_and_selection_node": true,
+          "actual_same_skin_and_animation_object": true,
+          "id": 1,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "roles": [
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 0,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 228,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ]
+        },
+        {
+          "actual_logical_projected_height": 20.0905456542969,
+          "actual_native_clip": "carry_walk",
+          "actual_native_clip_position": 0,
+          "actual_original_body_triangles": 16816,
+          "actual_same_body_pose_and_selection_node": true,
+          "actual_same_skin_and_animation_object": true,
+          "id": 2,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "roles": [
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 0,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 228,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ]
+        },
+        {
+          "actual_logical_projected_height": 20.0905456542969,
+          "actual_native_clip": "Walk",
+          "actual_native_clip_position": 0,
+          "actual_original_body_triangles": 16816,
+          "actual_same_body_pose_and_selection_node": true,
+          "actual_same_skin_and_animation_object": true,
+          "id": 4,
+          "native_tool_triangles": 264,
+          "old_body_triangles": 5150,
+          "roles": [
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 0,
+              "actual_physical_design_uv_scale": 0.4923345149,
+              "role": "Wool_Green",
+              "triangles": 1304
+            },
+            {
+              "actual_original_2k_color_normal_rough": [
+                2048,
+                2048,
+                2048
+              ],
+              "actual_original_uv_degenerate_normal_gated": 228,
+              "actual_physical_design_uv_scale": 0.3895287514,
+              "role": "Wool_Cream",
+              "triangles": 4828
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "actual_R322_opening_raster_cap_bracket": false,
+  "actual_R322_opening_raster_worker_bracket": false,
+  "actual_R322_selection_failure_separate": "RuntimeError('actual native classifier or selection transition mismatch')",
+  "actual_base_import_sha256": "9a217f9e6301b2b29dda262cfe365d0be2a526b932d2af23693a9a8e29b37a20",
+  "actual_r322_pack_sha256": "69b90c921ca6bf0f53a861e8c7028fe2ac8a483a678522046a92c85b6cd85c1d",
+  "actual_r322_receipt_sha256": "a8cdc5739a144c2e0f2209eb03f2fd580c172a7e783e02738d039117140734de",
+  "candidate_auth_job_plan": [
+    {
+      "bytes": 1665006,
+      "files": [
+        "art/frontier_donor/vinish-farmer-work-native.scn"
+      ]
+    },
+    {
+      "bytes": 3373,
+      "files": [
+        "art/native-r83-workers/vinish-farmer-detail-body.glb.import",
+        "art/native-r83-workers/vinish-farmer-detail-body_face_g.jpg.import",
+        "art/native-r83-workers/vinish-farmer-detail-body_hair.jpg.import",
+        "art/native-r83-workers/vinish-farmer-detail-body_hair_normal.jpg.import",
+        "art/native-r83-workers/vinish-farmer-detail-body_leather.jpg.import",
+        "art/native-r83-workers/vinish-farmer-detail-body_leather_normal.jpg.import",
+        "art/native-r83-workers/vinish-farmer-detail-body_woodh.jpg.import",
+        "art/native-r83-workers/vinish-farmer-detail-body_woodh_normal.jpg.import",
+        "art/native-r83-workers/vinish-farmer-detail-body_wool.jpg.import",
+        "art/native-r83-workers/vinish-farmer-detail-body_wool_normal.jpg.import",
+        "art/native-r83-workers/vinish-farmer-detail-body_wrap.jpg.import",
+        "art/native-r83-workers/vinish-farmer-detail-body_wrap_normal.jpg.import"
+      ]
+    },
+    {
+      "bytes": 384118,
+      "files": [
+        ".godot/imported/vinish-farmer-detail-body.glb-f061b2ca673c83b23f1ee5930a59fc3a.scn"
+      ]
+    },
+    {
+      "bytes": 152964,
+      "files": [
+        ".godot/imported/vinish-farmer-detail-body_face_g.jpg-797923d2ae18ed9f67c58dee367dbe5b.ctex",
+        ".godot/imported/vinish-farmer-detail-body_hair.jpg-7ff7cd8226df0680664196bef0a24de6.ctex",
+        ".godot/imported/vinish-farmer-detail-body_hair_normal.jpg-1ee15e788960079640ccefcb1127a92e.ctex",
+        ".godot/imported/vinish-farmer-detail-body_leather.jpg-10b349df8c8818e5093d49a42cce76fc.ctex"
+      ]
+    },
+    {
+      "bytes": 216652,
+      "files": [
+        ".godot/imported/vinish-farmer-detail-body_leather_normal.jpg-c8d98a6c47dfad7e623a0fd3e9495649.ctex",
+        ".godot/imported/vinish-farmer-detail-body_woodh.jpg-0d50f7b86fcbecd242619b5c82d9f256.ctex"
+      ]
+    },
+    {
+      "bytes": 191340,
+      "files": [
+        ".godot/imported/vinish-farmer-detail-body_woodh_normal.jpg-5b96aab91870dca11a7e9afb576014b4.ctex",
+        ".godot/imported/vinish-farmer-detail-body_wool.jpg-ec7c9e631de5fa554d9e32bc7933c80e.ctex"
+      ]
+    },
+    {
+      "bytes": 214776,
+      "files": [
+        ".godot/imported/vinish-farmer-detail-body_wool_normal.jpg-9dc41069ba5f26ef483b31dfbc9d8c10.ctex",
+        ".godot/imported/vinish-farmer-detail-body_wrap.jpg-9a53b2f67155b57a045a9debe6dc2928.ctex"
+      ]
+    },
+    {
+      "bytes": 68772,
+      "files": [
+        ".godot/imported/vinish-farmer-detail-body_wrap_normal.jpg-205de5891aa2e67e1186ba1ee734451b.ctex"
+      ]
+    }
+  ],
+  "candidate_caps_before_unrelated_paving_jobs_after_dressed_auth": true,
+  "candidate_earliest_actual_scoped_visible_worker_tick": [
+    26,
+    3
+  ],
+  "candidate_exact_packed_source_byte_total": 2897001,
+  "candidate_exact_prior_packed_source_jobs_old": 25,
+  "candidate_expensive_jobs_still_one_per_worker_lane_frame": true,
+  "candidate_no_cap_or_worker_geometry_change": true,
+  "candidate_no_expensive_worker_job_during_active_touch_pending_command_pause_or_modal": true,
+  "candidate_no_native_selection_query_economy_change": true,
+  "candidate_offline_auth_process_jobs_bounded": 8,
+  "candidate_old_fallback_and_all_scope_binding_checks_unchanged": true,
+  "forward_inverse_exact": true,
+  "full_ledger_sha256": "e8de11207c7643d0a3127b52ea4228dc877636e5fd0aaf5d234692ec13e422eb",
+  "imports_unchanged": 810,
+  "patch_sha256": "38dc4ba17b9b087d7245338261131637cd9fdf9bfaa02e4802e1d9911bcdeefe",
+  "runtime_or_actual_new_raster_verified": false,
+  "schema": "vc-r325-six-visible-art-admission-source-only/1",
+  "source_count": 2643,
+  "source_delta": {
+    "frontier_r142_six_detailed_keep.gd": {
+      "base_sha256": "65a4f4e1011893dc95bb5d0ab3c5e19d6b05e9adc8ff5da3b73fcacab17ad6ca",
+      "candidate_sha256": "0b1f6e5930008fa886caf1a0a324cb9cfe39235cdc509e56f214ea1a281f426e"
+    },
+    "frontier_r316_six_worker_wool.gd": {
+      "base_sha256": "fa5f858361be617da13b6516a99c538cb8b3ce486e3be9a2876905f4422d31ba",
+      "candidate_sha256": "14db6899941419a0006160ddd8d5e7601bdde61dd838088ca1fcd33a0a586e6e"
+    }
+  },
+  "source_ledger_sha256": "0bbfd3e080f90d5366fa377cb68cf096c3c5c4aa9a6933efe73768eaa70c0299",
+  "status": "source_only_no_runtime",
+  "total_count": 3545
+}

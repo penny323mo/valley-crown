@@ -1,0 +1,250 @@
+{
+  "actual_export": false,
+  "actual_import": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base": "/workspace/scratch/539b1a9434de/vc-r314-integrated-private-source/project",
+  "base_actual_import_receipt_sha256": "4e9227d2303defff5f70097aa52344d190bdbcd032ab01a55436449eb271d8a2",
+  "base_full_files_sha256": "2499c689e7cc4c623650157ad49a253078f3a1bae86aa33b57fb79be33c8bac7",
+  "base_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "base_source_files_sha256": "d13caabf4292d1108c751d91e31dffcb07a02e9d867f852c097a204ad355f258",
+  "base_source_receipt_sha256": "cffc78a3b72d3d3075cc14d28d70bc096c0b241feafa801ad0624ca7f2557e29",
+  "changed_source": {
+    "export_presets.cfg": {
+      "after": "8173a0b11ba45590fd6d82861d05bad26c522afd021eb8721e534720bc86b409",
+      "before": "4c883a934370e794db02d7ec75a9a51c1defee737d24e3581488d416db4ffaa1",
+      "bytes": 4679,
+      "exact_forward_inverse": true,
+      "from": "vc-r316-title-hk-glyph-spacing-prep/project/export_presets.cfg",
+      "lane": "R316 title genuine HK glyphs and measured layout",
+      "patch": "vc-r320-integrated-six-hk-worker-cap-prep/export_presets.cfg.patch",
+      "patch_sha256": "e572c124b74b4b17023421aae619cb8d8e16ca29e6da4392a525479a2cb9fba0"
+    },
+    "frontier_r122_cinematic_direct_title.gd": {
+      "after": "1d2a5a7ca3fc49a17045298339c24fe723f49876b075b8f7d5ceabe7d312b1b2",
+      "before": "632c1923279a7cfef658700564ecb7cb23999173435f4a0df63b31fc0fcd8433",
+      "bytes": 18456,
+      "exact_forward_inverse": true,
+      "from": "vc-r316-title-hk-glyph-spacing-prep/project/frontier_r122_cinematic_direct_title.gd",
+      "lane": "R316 title genuine HK glyphs and measured layout",
+      "patch": "vc-r320-integrated-six-hk-worker-cap-prep/frontier_r122_cinematic_direct_title.gd.patch",
+      "patch_sha256": "e5db22ecf1aad985158341cbeec0632e6865db7a22d39a3a2809f57a296eba81"
+    },
+    "frontier_r158_native_title_modes.gd": {
+      "after": "1fe1694ac733d7d1cf083512fea5f83a521da37c5bba9c6c3792ef991ae8187c",
+      "before": "23cc45cf6ad4fb8c70d097cd7d762a738ad6b7595e9acaa44a5bfe4c9361edea",
+      "bytes": 24839,
+      "exact_forward_inverse": true,
+      "from": "vc-r316-title-hk-glyph-spacing-prep/project/frontier_r158_native_title_modes.gd",
+      "lane": "R316 title genuine HK glyphs and measured layout",
+      "patch": "vc-r320-integrated-six-hk-worker-cap-prep/frontier_r158_native_title_modes.gd.patch",
+      "patch_sha256": "b64236f1959688261ca282c2984c75980fcee09cfbd72ffed40fa9d94da5159f"
+    },
+    "frontier_r306_six_fort_caps.gd": {
+      "after": "868b71997aebfa71e03b872c05ac572c1e0f0eafdd70783f2bbc860b0d0a86a5",
+      "before": "0fa89eea34506da28e70223bdcd8eeb05eacf54416446c8d993979de5d37ba25",
+      "bytes": 14741,
+      "exact_forward_inverse": true,
+      "from": "vc-r317-six-caps-active-scene-correction-prep/project/frontier_r306_six_fort_caps.gd",
+      "lane": "R317 actual active curtain donor cap correction",
+      "patch": "vc-r320-integrated-six-hk-worker-cap-prep/frontier_r306_six_fort_caps.gd.patch",
+      "patch_sha256": "02c11b55a19e4dbfacdc984ef56bf553fcc9513bc02894fc28ba70a06b3e32bf"
+    },
+    "frontier_r316_six_worker_wool.gd": {
+      "after": "fa5f858361be617da13b6516a99c538cb8b3ce486e3be9a2876905f4422d31ba",
+      "before": null,
+      "bytes": 12264,
+      "exact_forward_inverse": true,
+      "from": "vc-r316-six-authentic-worker-wool-prep/project/frontier_r316_six_worker_wool.gd",
+      "lane": "R316 genuine worker body and original 2K wool",
+      "patch": "vc-r320-integrated-six-hk-worker-cap-prep/frontier_r316_six_worker_wool.gd.patch",
+      "patch_sha256": "4f3bd2561e2ee597e9d561f90269820026a6863e6c5f501560d29a7ee131e94c"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "553e7f430b27bf79ef1085e41789ce9c4552763ea79b79a7b5f7007d7ae3af91",
+      "before": "121d350a2707211c8d6ba70ddbb133dfc412ee1225eb19c4403d8fbd267f7627",
+      "bytes": 50882,
+      "exact_forward_inverse": true,
+      "from": "vc-r320-integrated-six-hk-worker-cap-prep/merged/frontier_r46_parallel_fronts_view.gd",
+      "lane": "R316 genuine worker body and original 2K wool + late exact placement preview and failure context",
+      "patch": "vc-r320-integrated-six-hk-worker-cap-prep/frontier_r46_parallel_fronts_view.gd.patch",
+      "patch_sha256": "5e7ecc227c51c4829aad3304f82f4c60f7c4ce28ed5d6b8a9e8eb91cacd126e2"
+    },
+    "ui/fonts/R316-TITLE-HK-FONT-CREDITS.md": {
+      "after": "b67670ce31203e3329eb5d0d4a07df4f584d7bb9157735bda1dc8cd90b55c4c7",
+      "before": null,
+      "bytes": 700,
+      "exact_new_original_bytes": true,
+      "from": "vc-r316-title-hk-glyph-spacing-prep/project/ui/fonts/R316-TITLE-HK-FONT-CREDITS.md",
+      "lane": "R316 title genuine HK glyphs and measured layout",
+      "patch": null
+    },
+    "ui/fonts/r316_title_body_hk_fallback.otf": {
+      "after": "679d239c766f59930d114e96ca3da4594d119abe194c33b44065b8c1fab76050",
+      "before": null,
+      "bytes": 22032,
+      "exact_new_original_bytes": true,
+      "from": "vc-r316-title-hk-glyph-spacing-prep/project/ui/fonts/r316_title_body_hk_fallback.otf",
+      "lane": "R316 title genuine HK glyphs and measured layout",
+      "patch": null
+    },
+    "ui/fonts/r316_title_display_hk_fallback.otf": {
+      "after": "a39ac71a44975039853bbcd191d0aa0e3d891660c143af15adfa44814726c1b6",
+      "before": null,
+      "bytes": 30532,
+      "exact_new_original_bytes": true,
+      "from": "vc-r316-title-hk-glyph-spacing-prep/project/ui/fonts/r316_title_display_hk_fallback.otf",
+      "lane": "R316 title genuine HK glyphs and measured layout",
+      "patch": null
+    }
+  },
+  "default_native_admitted": [
+    2,
+    4,
+    6
+  ],
+  "default_private_web_admitted": [
+    2,
+    4
+  ],
+  "exact_r218_raw_manifest": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf"
+  },
+  "expected_font_import_layout": {
+    "ui/fonts/r316_title_body_hk_fallback.otf": {
+      "fontdata": ".godot/imported/r316_title_body_hk_fallback.otf-dc198a2850a5138053e3312b4089d324.fontdata",
+      "md5": ".godot/imported/r316_title_body_hk_fallback.otf-dc198a2850a5138053e3312b4089d324.md5"
+    },
+    "ui/fonts/r316_title_display_hk_fallback.otf": {
+      "fontdata": ".godot/imported/r316_title_display_hk_fallback.otf-3197ae1fe79112c7a0103d1c963fd601.fontdata",
+      "md5": ".godot/imported/r316_title_display_hk_fallback.otf-3197ae1fe79112c7a0103d1c963fd601.md5"
+    }
+  },
+  "expected_full_count": 3543,
+  "expected_import_count": 810,
+  "expected_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "expected_new_uid_cache_paths": [
+    "res://frontier_r316_six_worker_wool.gd",
+    "res://ui/fonts/r316_title_body_hk_fallback.otf",
+    "res://ui/fonts/r316_title_display_hk_fallback.otf"
+  ],
+  "expected_pre_import_full_count": 3536,
+  "expected_pre_import_full_files_sha256": "4cd377b8bd7926f2a29784b59ac2210723bc24d6e387c69834abf932a96d88e0",
+  "expected_pre_import_source_count": 2640,
+  "expected_source_count": 2643,
+  "expected_source_files_sha256": "6b01ed71a33292f1e21f8dd9c5fd3d1c22263d7800be59d980b0f009c9be52e2",
+  "explicit_shared_source_merge": {
+    "frontier_r46_parallel_fronts_view.gd": {
+      "actual_nonoverlapping_base_relative_edit_count": 10,
+      "each_base_candidate_sha256": {
+        "R316 genuine worker body and original 2K wool": "955cae06497f05dd0d254c3f468c40859e9edfb499c17a9e162238c8a0bcc356",
+        "late exact placement preview and failure context": "6a025b2959b7e54ad7ec57e6a73cb78c69e678c54453eb24dbc152562f08a8f5"
+      },
+      "each_source_lane_to_merged_and_reverse_verified": true,
+      "exact_forward_inverse": true,
+      "merged_sha256": "553e7f430b27bf79ef1085e41789ce9c4552763ea79b79a7b5f7007d7ae3af91"
+    }
+  },
+  "final_sealed": true,
+  "native_camera_mount_call_retained": true,
+  "new_immutable_raw": {
+    "ui/fonts/r316_title_body_hk_fallback.otf": {
+      "bytes": 22032,
+      "sha256": "679d239c766f59930d114e96ca3da4594d119abe194c33b44065b8c1fab76050"
+    },
+    "ui/fonts/r316_title_display_hk_fallback.otf": {
+      "bytes": 30532,
+      "sha256": "a39ac71a44975039853bbcd191d0aa0e3d891660c143af15adfa44814726c1b6"
+    }
+  },
+  "new_imports": [
+    ".godot/imported/r316_title_body_hk_fallback.otf-dc198a2850a5138053e3312b4089d324.fontdata",
+    ".godot/imported/r316_title_body_hk_fallback.otf-dc198a2850a5138053e3312b4089d324.md5",
+    ".godot/imported/r316_title_display_hk_fallback.otf-3197ae1fe79112c7a0103d1c963fd601.fontdata",
+    ".godot/imported/r316_title_display_hk_fallback.otf-3197ae1fe79112c7a0103d1c963fd601.md5"
+  ],
+  "new_source_paths": [
+    "frontier_r316_six_worker_wool.gd",
+    "ui/fonts/R316-TITLE-HK-FONT-CREDITS.md",
+    "ui/fonts/r316_title_body_hk_fallback.otf",
+    "ui/fonts/r316_title_display_hk_fallback.otf"
+  ],
+  "new_source_sidecars": [
+    "frontier_r316_six_worker_wool.gd.uid",
+    "ui/fonts/r316_title_body_hk_fallback.otf.import",
+    "ui/fonts/r316_title_display_hk_fallback.otf.import"
+  ],
+  "prior_806_imports_exact_expected": true,
+  "public": false,
+  "r291_exact_source_dispatch_block_retained": true,
+  "required_direct_parser_checks": [
+    "frontier_r121_native_match_router.gd",
+    "frontier_r122_cinematic_direct_title.gd",
+    "frontier_r158_native_title_modes.gd",
+    "frontier_r306_six_fort_caps.gd",
+    "frontier_r316_six_worker_wool.gd",
+    "frontier_r46_parallel_fronts_view.gd",
+    "frontier_r51_spacing_view.gd",
+    "frontier_v9_pocket_console_restore_base.gd"
+  ],
+  "schema": "vc-r320-r314-reviewed-six-hk-worker-cap-placement-source-only/1",
+  "semantic_compatibility": "R316 worker and placement revision shared R46 only: worker mounts new existing-actor helper in constants, process, menu/exit reset and native readback; placement mounts independent footprint-only overlay in actual R291 touch before/after observation, native report and refresh. Exact nonoverlapping base edits; no conflict with native R291 original one dispatch, R312 payment readback or R301 HUD/woodland. Placement amber means local currently visible clearance only, red known road/terrain/actor/fixture; no new command, reservation, path preflight, permission or economy/fog change. R315 actual rejected house 13 cells overlapped 5 reserved road cells; original authority preserved. Title-local font derivatives only add genuine missing Noto HK glyphs, measured line slots, exact OFL credits; preserve shared locale and actual route/Start/save. Real worker body uses bounded three existing actors and authenticated original 2K maps (not full-HD). Actual active curtain donor fixes missing cap mesh; query envelope/fog/actor guard unchanged. Runtime and imported font resources not yet proven.",
+  "shader_source_requires_actual_import_and_raster": [],
+  "six_web_only_argument": "--r272-private-six-balanced-web",
+  "source_component_receipt_pins": {
+    "vc-r316-six-authentic-worker-wool-prep/receipt.json": "95e7346ed3e61e06dfcfd9fabc7c5057e2c8b55bab2e4d34f4cd46e75c84d483",
+    "vc-r316-six-placement-footprint-preview-prep/receipt.json": "0d38e33e80b8370f7031dd9efd728c492f7bff2e1d536ddddc4c80be2c6e5ce8",
+    "vc-r316-title-hk-glyph-spacing-prep/receipt.json": "986c2e6d23d7e250ec76a336c2cf05e9b9afe4dc2630eb6de4d4f0ab3c740d67",
+    "vc-r317-six-caps-active-scene-correction-prep/receipt.json": "2c037ab1e615eea61fda50394a56ab109c83d0c8881f101163c9a9db3eaa6ddd"
+  },
+  "source_only": true,
+  "unchanged_critical_source_pins": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "frontier_compact_satellite_match.gd": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+    "frontier_compact_storehouse_match.gd": "a76c9cedde3eca5092a9a1ffbab246436b6e0814d025b0e981ec5d3dcefa4a90",
+    "frontier_conquest_ai.gd": "c557d9325e61bb53f801fd525d1203404c7da481658320b6ec06bb8bb4baa188",
+    "frontier_grand_controls.gd": "1b4e2c7f6a012e4ec2262b733b35bfec0a9d5c6e04d51761d8a3b525dabb27cf",
+    "frontier_r118_spacing_records_title.gd": "bc848b9a3e8cec84f20078bff4e112332914e860da9fc5fab4478fab44668370",
+    "frontier_r121_native_match_router.gd": "b70685e1ebd33d4cb306c83e03c0f9330de009a243afe96d0412b1cf3fbafa25",
+    "frontier_r126_native_field_skin.gd": "fdd19b8dbd01d762395afb4d1e24fc19049027da8cc5d17461ab932e1aa2b833",
+    "frontier_r142_six_detailed_keep.gd": "65a4f4e1011893dc95bb5d0ab3c5e19d6b05e9adc8ff5da3b73fcacab17ad6ca",
+    "frontier_r142_six_ground.gdshader": "8e6f01e6fbfd886de23a90ad63b281a5027c162ee834db02073e5fa9aa75ca4b",
+    "frontier_r142_six_ground_atlas.gd": "7ca23a3b3aaf825395e32ffe4fbd9fc9161e52f96c1d3d37e09b9702fe7c113c",
+    "frontier_r142_six_materials.gd": "4c1cb7c65ad818245f94210a192d03c093377eb1d2904dd4cd479dd977da9833",
+    "frontier_r178_native_meadow_understory.gd": "70901774ff1620eed7447490bdbb6a353b0d2e7dc6e4af09f13bbafcefa9b3f3",
+    "frontier_r219_native_horse_detail.gd": "9a22a2f08abdd0ae4233f385f0d67aeb92f449981b596c803aeb667ce540aeaa",
+    "frontier_r293_six_woodland.gd": "6571500e6ed7819219e450d7c8d89c3d625a23ad17ccd7f1bca2762b6faf2494",
+    "frontier_r293_six_woodland.gd.uid": "c74dfc7f687927581457c5c3eec8e4df2c986d44985c87b9fc8e23c439128da2",
+    "frontier_r296_six_forecourt.gdshader": "7672abece1aea7126086099fa243eac4f7d9cf56034f95de93ae11d8e8aa51c7",
+    "frontier_r296_six_forecourt.gdshader.uid": "3798c1952f1e6bd77ab08f0bab4d65dd7aa6e2e650a33cc826f780038a2369cd",
+    "frontier_r301_six_field_skin.gd": "7bde0dd82158f00160385fa38c667dc0efba706e396a4ca774a9f1bce666a8a8",
+    "frontier_r301_six_field_skin.gd.uid": "3ca8405530af43d75f5bf278673cd8c8ccda361704bdd4ef41aa44babf8207aa",
+    "frontier_r301_six_native_hud.gd": "a12faf714b2398c6b3e36774a883a249d32b7be0972386a2c8f45b80725283d9",
+    "frontier_r301_six_native_hud.gd.uid": "5847f0dae21d40909e03955e73ff137f7de2f4913af27e7e68b2150546dd4c62",
+    "frontier_r306_six_fort_caps.gd.uid": "eb2d1e2f69877683d9246aa1fe185e03fc89a271ab8c4dfe7f189a9225d7c80a",
+    "frontier_r46_parallel_fronts_ai.gd": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e",
+    "frontier_r46_parallel_fronts_private.gd": "78ce11682553ab690124ef5f7fe986d2b13fbbc03f7b4f5132d86362bd548697",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_r46_parallel_fronts_slot_fence.gd": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "3183219a9d43c1bb0f05125e96a5227c793371881e59043dcdcd6450a76e2854",
+    "frontier_r51_spacing_ai.gd": "18c93ede3ee85015eff4e40f8ea0bc3a183c11695fb57826e6dc19d089e5e257",
+    "frontier_r51_spacing_view.gd": "69135d8040752c02a4363c34970109b31b1552c2b99283c9e99fb8768b81ee08",
+    "frontier_r70_native_battle_hud_layout.gd": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+    "frontier_r78_native_detailed_keep.gd": "85cca4a024a78983ce22c286f693fd314d1c71b473194234d9af59eb92491a2a",
+    "frontier_r82_native_architecture.gd": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278",
+    "frontier_r82_native_environment.gd": "6586a1cb42bb30531c8cc13b84af24953a991a5ca0759cb9e47ee534a783eee8",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+    "frontier_v36_civic_crossroads_food_access_match_checkpoint.gd": "5c30c5c9896ea1a4930a50e0a72f5e2347348fa8666aa6bc0c04860a69daf160",
+    "frontier_v37_food_access_view_checkpoint.gd": "5c75006c372f4b0bcf3d741cd5c92cfdbbffc273f78e62528722a8da903ee36e",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "491ada4d0490270dc7cd57507c5d803107165471b589ea79d6700b7fb934d046",
+    "frontier_v7_field_command_hud.gd": "7d2e7d49c45d223f4cc7276103a005bf6d3005a5dc1eea2d6af232e61b4b0ae6",
+    "frontier_v9_pocket_console_restore_base.gd": "0c142fcad5a0706ffe011cd76c8676d8e7c9fc672f2d7211151cb7cc6bab36a0",
+    "ui/fonts/NOTO-LICENSE.txt": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b",
+    "ui/fonts/ROYAL-FONT-CREDITS.md": "6a6448664a3910e5a36f6fe1d7193633a2275a7e1f751d3a797533292c50353f",
+    "ui/fonts/field_display_hk.otf": "8b031d8b8dc2fc48b225f5373459d878da732eceb936fb5f663101f53cdf46fc",
+    "ui/fonts/field_hk.otf": "c60ff8a24e1a5d4141b86d01a5a17a81b7aa3d3e9362fa72f865feb60c0c5702"
+  }
+}

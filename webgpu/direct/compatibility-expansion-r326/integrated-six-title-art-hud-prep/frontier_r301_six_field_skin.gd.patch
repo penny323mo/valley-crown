@@ -1,0 +1,10 @@
+--- a/frontier_r301_six_field_skin.gd
++++ b/frontier_r301_six_field_skin.gd
+@@ -14,6 +14,6 @@
+ 	for site:Dictionary in g.sites:
+ 		if site.owner==v.seat:queued+=site.queue.size()
+ 	var cap:int=g.troop_cap(v.seat)
+-	var label:String="村%d/%d 閒%d  軍%d/%d"%[workers,cap_workers,idle,troops+queued,cap]
++	var label:String="村%d/%d 待%d  軍%d/%d"%[workers,cap_workers,idle,troops+queued,cap]
+ 	if roster.text!=label:roster.text=label
+ 	roster_values={"actual_worker_count":workers,"actual_worker_cap":cap_workers,"actual_idle_worker_count":idle,"actual_living_troops":troops,"actual_paid_queued_troops":queued,"actual_used_troop_capacity":troops+queued,"actual_native_troop_cap":cap}

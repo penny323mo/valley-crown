@@ -1,0 +1,59 @@
+{
+  "scope": "same session camera and unscaled raw crops, labels/spacing only, not claim completed art",
+  "raw": [
+    {
+      "file": "actual-r330-six-opening-1280x720.png",
+      "sha256": "8911503be727e9c93da4531a09fde92500547275976859771d3d4f3fef4fb0d6",
+      "pixels": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "actual-r330-six-house-paid-foundation-1280x720.png",
+      "sha256": "bc6cb5a65e7b97c1c05787fbd9d5cc666f3bc604c65c05188c849107cd774b31",
+      "pixels": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "actual-r330-six-house-progress-1280x720.png",
+      "sha256": "a9d3c57be3f7ddb0d10188e1a17853e8b27dbba1e1bb33daa5f2a1d8a774bf25",
+      "pixels": [
+        1280,
+        720
+      ]
+    },
+    {
+      "file": "actual-r330-six-builder-work-finished-1280x720.png",
+      "sha256": "fdbc75e24a1bf485f384feb2f45d8b8472560e4c52b6ccd8df0d326a5665ab66",
+      "pixels": [
+        1280,
+        720
+      ]
+    }
+  ],
+  "house_crop": [
+    834,
+    394,
+    1138,
+    666
+  ],
+  "tree_crop": [
+    648,
+    436,
+    825,
+    624
+  ],
+  "outputs": [
+    {
+      "file": "R330-actual-house-same-camera-4-stages.png",
+      "sha256": "4860794a1faeb7bdb1c6dbf6795ef467ba3952efcf72c65c277e098793aaefab"
+    },
+    {
+      "file": "R330-actual-tree-loading-comparison.png",
+      "sha256": "f69cdeef5bca12c10a17826b37bd32453f15034799720ec47e15d562262c8652"
+    }
+  ]
+}

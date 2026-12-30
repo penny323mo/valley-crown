@@ -1,0 +1,94 @@
+--- a/frontier_r158_native_title_modes.gd
++++ b/frontier_r158_native_title_modes.gd
+@@ -64,26 +64,77 @@
+ var r306_card_labels:Dictionary={}
+ var r306_atlas:Dictionary={}
+ var r306_map_source_authenticated:=false
++var r313_map_source_reason:="not_read"
++var r313_map_source_path:=""
++var r313_map_digest_verified:=false
++var r313_map_seat_count:=0
++var r313_map_flag_count:=0
+ var r306_columns:int=3
+ var r306_compact:=false
+ 
++# Godot JSON numeric values are floats. Normalize validated integral
++# values before exact comparisons or Array membership; do not weaken the
++# pinned source digest or substitute a synthetic six-player map.
++func _r313_integral(raw:Variant,minimum:int,maximum:int)->bool:
++	if not (raw is int or raw is float):return false
++	var n:=float(raw)
++	return is_finite(n) and n>=float(minimum) and n<=float(maximum) and n==floor(n)
++
++func _r313_cell(raw:Variant)->bool:
++	if not raw is Array or raw.size()!=2:return false
++	if not _r313_integral(raw[0],-168,168) or not _r313_integral(raw[1],-168,168):return false
++	return absi(int(raw[0])+int(raw[1]))<=168
++
++func _r313_map_hold(reason:String)->Dictionary:
++	r313_map_source_reason=reason
++	return {}
++
+ func _r306_map_data()->Dictionary:
+-	if not rows.has(6):return {}
++	r306_map_source_authenticated=false
++	r313_map_source_reason="not_read"
++	r313_map_source_path=""
++	r313_map_digest_verified=false
++	r313_map_seat_count=0
++	r313_map_flag_count=0
++	if not rows.has(6):return _r313_map_hold("six_not_admitted")
+ 	var private_six:bool=rows[6].geometry=="v218_parallel_fronts_equal_service_geometry_v1"
+ 	var path:String="res://candidate-layout-balanced-r218.json" if private_six else "res://candidate-layout-balanced-r102.json"
+ 	var digest:String="8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf" if private_six else "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2"
+-	if not FileAccess.file_exists(path) or FileAccess.get_sha256(path)!=digest:return {}
++	r313_map_source_path=path
++	if not FileAccess.file_exists(path):return _r313_map_hold("source_missing")
++	if FileAccess.get_sha256(path)!=digest:return _r313_map_hold("source_digest_mismatch")
++	r313_map_digest_verified=true
+ 	var raw:Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+-	if not raw is Dictionary or raw.get("model_identity")!=rows[6].identity or raw.get("map_size")!=337 or raw.get("radius")!=168 or not raw.get("seats") is Array or raw.seats.size()!=6:return {}
++	if not raw is Dictionary:return _r313_map_hold("json_not_object")
++	if raw.get("schema")!=rows[6].geometry or raw.get("model_identity")!=rows[6].identity:return _r313_map_hold("route_identity_mismatch")
++	if not _r313_integral(raw.get("map_size"),337,337) or not _r313_integral(raw.get("radius"),168,168):return _r313_map_hold("dimensions_invalid")
++	if not raw.get("seats") is Array or raw.seats.size()!=6:return _r313_map_hold("seat_count_invalid")
++	if not raw.get("flags") is Array or raw.flags.size()!=7:return _r313_map_hold("flag_count_invalid")
+ 	var positions:Array=[];var flags:Array=[]
++	var team_counts:Array[int]=[0,0]
++	var seat_ids:Dictionary={};var keep_cells:Dictionary={};var flag_cells:Dictionary={}
+ 	for seat:Variant in raw.seats:
+-		if not seat is Dictionary or not seat.get("keep") is Array or seat.keep.size()!=2 or not seat.get("team") in [0,1]:return {}
+-		var q:=Vector2(float(seat.keep[0]),float(seat.keep[1]))
+-		positions.append({"at":Vector2(q.x+q.y*.5,q.y*.8660254)/168.,"team":int(seat.team)})
++		if not seat is Dictionary:return _r313_map_hold("seat_not_object")
++		if not _r313_integral(seat.get("seat"),0,5):return _r313_map_hold("seat_id_invalid")
++		if not _r313_integral(seat.get("team"),0,1):return _r313_map_hold("seat_team_invalid")
++		if not _r313_cell(seat.get("keep")):return _r313_map_hold("keep_cell_invalid")
++		var id:=int(seat.seat);var team:=int(seat.team)
++		var cell:=Vector2i(int(seat.keep[0]),int(seat.keep[1]))
++		if seat_ids.has(id) or keep_cells.has(cell):return _r313_map_hold("duplicate_seat_or_keep")
++		seat_ids[id]=true;keep_cells[cell]=true;team_counts[team]+=1
++		var q:=Vector2(cell)
++		positions.append({"at":Vector2(q.x+q.y*.5,q.y*.8660254)/168.,"team":team})
++	if team_counts[0]!=3 or team_counts[1]!=3:return _r313_map_hold("team_distribution_invalid")
++	r313_map_seat_count=positions.size()
+ 	for q:Variant in raw.flags:
+-		if not q is Array or q.size()!=2:return {}
+-		flags.append(Vector2(float(q[0])+float(q[1])*.5,float(q[1])*.8660254)/168.)
++		if not _r313_cell(q):return _r313_map_hold("flag_cell_invalid")
++		var cell:=Vector2i(int(q[0]),int(q[1]))
++		if flag_cells.has(cell):return _r313_map_hold("duplicate_flag")
++		flag_cells[cell]=true
++		flags.append(Vector2(float(cell.x)+float(cell.y)*.5,float(cell.y)*.8660254)/168.)
++	r313_map_flag_count=flags.size()
+ 	r306_map_source_authenticated=true
++	r313_map_source_reason="exact_source_verified"
+ 	return {"positions":positions,"flags":flags}
+ 
+ func _r306_label(t,host:Control,text:String,color:Color)->Label:
+@@ -350,4 +401,4 @@
+ 			if not is_instance_valid(b) or not b.is_visible_in_tree():continue
+ 			var r:Rect2=b.get_global_rect()
+ 			visible.append({"count":n,"rect":[r.position.x,r.position.y,r.size.x,r.size.y],"enabled":not b.disabled,"actual_selected":b.button_pressed,"actual_pressed_connections":b.pressed.get_connections().size()})
+-	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":last_dispatch_count,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r306_static_six_map_authenticated":r306_map_source_authenticated,"r306_columns":r306_columns,"r306_compact":r306_compact,"r306_actual_raster_verified":false}
++	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":last_dispatch_count,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r306_actual_raster_verified":false}

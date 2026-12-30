@@ -1,0 +1,471 @@
+--- /dev/null
++++ b/art/native-r82-environment/R332-PINE-ALPHA-MIP-PROVENANCE.json
+@@ -0,0 +1,303 @@
++{
++  "actual_runtime_raster_verified": false,
++  "actual_source_alpha_zero_near_black_fraction": 1.0,
++  "actual_source_alpha_zero_pixels": 968607,
++  "actual_top_alpha_unchanged": true,
++  "actual_top_visible_rgba_unchanged": true,
++  "candidate_top_sha256": "73fb14371cf43e3fe7845f7074582f00d7adadaeb1080c13f7ec2b25e438eac6",
++  "compressed_bytes": 1593316,
++  "compressed_sha256": "a597c33c593fff8aa2233e60ff4ac59909c9e18c34ede9165051eb0c9cfb5b11",
++  "lower_mip_count": 10,
++  "method": "Top visible RGBA and every original alpha byte unchanged. Only alpha0 RGB bleed from nearest real source texel. Premultiplied linear-light box lower mip RGB with independent bounded .5..4 coverage alpha scale at existing cutoff .19 / byte49; source-zero lower alpha never manufactured. No resize of top or new geometry, no AI or fake HD; lower mip reductions only.",
++  "original": {
++    "actual_pixels": [
++      836,
++      1708
++    ],
++    "license": "https://polyhaven.com/license",
++    "original_full_texture": "Poly Haven pine_tree_01 CC0 4096 source crop at native pixels, not rescaled 2K",
++    "path": "art/native-r82-environment/pine_source4k_crop_tinted_rgba.png.bin",
++    "sha256": "2f8455855c0583af659154c0770aa25c124af76aeff97f4d69f90958b0e2a4f4",
++    "source_url": "https://polyhaven.com/a/pine_tree_01"
++  },
++  "per_level_metrics": [
++    {
++      "candidate": {
++        "coverage": 0.3034306612283316,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          95.64942933308714,
++          121.40623405998639,
++          64.8301501390604
++        ]
++      },
++      "candidate_alpha_scale": 1.0,
++      "dimensions": [
++        836,
++        1708
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.3034306612283316,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          95.64942933308714,
++          121.40623405998639,
++          64.8301501390604
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.30343836491377474,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          96.45834987398332,
++          122.28364368208717,
++          65.43314653938829
++        ]
++      },
++      "candidate_alpha_scale": 0.7607850745098038,
++      "dimensions": [
++        418,
++        854
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.3064077854845758,
++        "visible_dark_rgb_fraction": 6.399765951416633e-05,
++        "visible_mean_rgb": [
++          94.90092248054928,
++          120.55223580394774,
++          64.36558205871329
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.30344116625393586,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          97.35018463810931,
++          123.21964549483013,
++          65.89283604135893
++        ]
++      },
++      "candidate_alpha_scale": 0.5396389014134468,
++      "dimensions": [
++        209,
++        427
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.3144672411281557,
++        "visible_dark_rgb_fraction": 0.001354047890535918,
++        "visible_mean_rgb": [
++          92.46778791334094,
++          117.51143814139111,
++          62.72997434435576
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.3097688696280246,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          98.07607111629262,
++          123.9048382395803,
++          66.1729816380064
++        ]
++      },
++      "candidate_alpha_scale": 0.5,
++      "dimensions": [
++        104,
++        213
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.3332881906825569,
++        "visible_dark_rgb_fraction": 0.011919274007855885,
++        "visible_mean_rgb": [
++          87.21292157659488,
++          110.87362860625763,
++          59.19802248408506
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.32583454281567487,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          98.97939866369711,
++          124.71046770601336,
++          66.43596881959911
++        ]
++      },
++      "candidate_alpha_scale": 0.5,
++      "dimensions": [
++        52,
++        106
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.36665457184325106,
++        "visible_dark_rgb_fraction": 0.030183077684314694,
++        "visible_mean_rgb": [
++          78.98614547253835,
++          100.45769421078674,
++          53.646214745175655
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.341799709724238,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          99.29936305732484,
++          125.30785562632697,
++          66.63481953290871
++        ]
++      },
++      "candidate_alpha_scale": 0.5,
++      "dimensions": [
++        26,
++        53
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.41219158200290273,
++        "visible_dark_rgb_fraction": 0.07042253521126761,
++        "visible_mean_rgb": [
++          69.50176056338029,
++          88.44718309859155,
++          47.267605633802816
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.35502958579881655,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          99.18333333333334,
++          124.975,
++          66.575
++        ]
++      },
++      "candidate_alpha_scale": 0.5,
++      "dimensions": [
++        13,
++        26
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.46449704142011833,
++        "visible_dark_rgb_fraction": 0.09554140127388536,
++        "visible_mean_rgb": [
++          60.76433121019108,
++          77.35668789808918,
++          41.318471337579616
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.358974358974359,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          99.92857142857143,
++          125.14285714285714,
++          66.64285714285714
++        ]
++      },
++      "candidate_alpha_scale": 0.5,
++      "dimensions": [
++        6,
++        13
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.5384615384615384,
++        "visible_dark_rgb_fraction": 0.16666666666666666,
++        "visible_mean_rgb": [
++          51.714285714285715,
++          65.64285714285714,
++          35.07142857142857
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.2777777777777778,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          95.0,
++          120.0,
++          67.2
++        ]
++      },
++      "candidate_alpha_scale": 0.5002638339420027,
++      "dimensions": [
++        3,
++        6
++      ],
++      "old_naive_box_reference": {
++        "coverage": 0.6111111111111112,
++        "visible_dark_rgb_fraction": 0.36363636363636365,
++        "visible_mean_rgb": [
++          41.81818181818182,
++          53.45454545454545,
++          28.454545454545453
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.3333333333333333,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          106.0,
++          132.0,
++          67.0
++        ]
++      },
++      "candidate_alpha_scale": 0.5799613508284751,
++      "dimensions": [
++        1,
++        3
++      ],
++      "old_naive_box_reference": {
++        "coverage": 1.0,
++        "visible_dark_rgb_fraction": 0.3333333333333333,
++        "visible_mean_rgb": [
++          29.666666666666668,
++          37.333333333333336,
++          19.666666666666668
++        ]
++      }
++    },
++    {
++      "candidate": {
++        "coverage": 0.0,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": []
++      },
++      "candidate_alpha_scale": 0.6502366129119818,
++      "dimensions": [
++        1,
++        1
++      ],
++      "old_naive_box_reference": {
++        "coverage": 1.0,
++        "visible_dark_rgb_fraction": 0.0,
++        "visible_mean_rgb": [
++          29.0,
++          37.0,
++          20.0
++        ]
++      }
++    }
++  ],
++  "raw_bytes": 7614332,
++  "raw_sha256": "d4391d3378ed304d600cf6827a074e453cf8533e79755606e77c5f9fa80d84d0",
++  "schema": "vc-r332-native-exact-pine-alpha-aware-derivative/1",
++  "source_file": "r332-pine-4k-crop-alpha-aware-full-mips.bin",
++  "source_top_alpha_coverage_at_existing_49": 0.3034306612283316,
++  "source_top_sha256": "55eec3b6fa24389593f7c59d346d2f650bdba6c8a90deb7e83f70a936596ad1e",
++  "top_alpha_sha256": "fc7e8145ed2e33f2800e3f1ad8a0b7f471f32b2b01e177e06d0f431a49c235ee"
++}
+--- a/frontier_r293_six_woodland.gd
++++ b/frontier_r293_six_woodland.gd
+@@ -3,6 +3,8 @@
+ ## R82 leaf/bark/mip source stages; never a merged mesh or new game object.
+ const ParallelScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+ const Occupancy=preload("res://frontier_team_role_occupancy.gd")
++const R332Pine=preload("res://frontier_r332_six_pine_alpha.gd")
++var r332_pine=R332Pine.new()
+ const R293_PROFILE="vc-r293-native-six-authored-beech-private/1"
+ const R293_MAX_GROVES:=2
+ const R293_TREES:=3
+@@ -72,6 +74,7 @@
+ 	r293_bound.erase(id)
+ 
+ func reset():
++	r332_pine.reset()
+ 	for id:int in r293_bound.keys():_r293_restore(id)
+ 	r293_bound.clear();r293_rejected.clear();r293_model=0
+ 	r293_index=0;r293_stage="compressed";r293_ready=false;r293_error="";r293_source_hull.clear()
+@@ -264,6 +267,10 @@
+ 	for id:int in r293_bound.keys():
+ 		var row:Dictionary=r293_bound[id];var piece:=_r293_stock(v,id)
+ 		if piece!=row.piece or piece==null or piece.mesh!=row.old_mesh or piece.layers!=0:_r293_restore(id)
++	# The actual R330 first-raster trees are legacy pine cards until
++	# authenticated beech arrives. Repair the exact source's dark
++	# minified alpha edges; then continue original beech loading.
++	if r332_pine.step(self,v):return
+ 	if r293_bound.size()>=R293_MAX_GROVES:return
+ 	var ids:Array=[]
+ 	for id:int in v.resource_views:
+@@ -298,4 +305,4 @@
+ 			for role:Dictionary in roles:total+=int(role.triangles)
+ 			if roles.size()==9 and total==17124 and roles.all(func(r):return r.actual_albedo_bound):
+ 				rows.append({"stock":id,"actual_source_mesh_parts":roles,"actual_triangles":total,"actual_tree_count":3,"actual_grove_height":row.height,"old_grove_height":row.old_height,"native_resource_mesh_and_query_retained":true})
+-	return {"schema":R293_PROFILE,"actual_current_groves":rows,"max_current_groves":R293_MAX_GROVES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb") if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}
++	return {"schema":R293_PROFILE,"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_MAX_GROVES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb") if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}
+--- /dev/null
++++ b/frontier_r332_six_pine_alpha.gd
+@@ -0,0 +1,126 @@
++extends RefCounted
++## Exact original pine-card fallback only (R218 six native). Preserve
++## actual native resource mesh, pose, query, fog, source top alpha,
++## and original photo material fallback. No MSAA/alpha-to-coverage claim.
++const Pine=preload("res://frontier_recovery_pine_grove.gd")
++const Detail=preload("res://frontier_r93_pine_photo_detail.gd")
++const SOURCE="res://art/native-r82-environment/pine_source4k_crop_tinted_rgba.png.bin"
++const SOURCE_SHA="2f8455855c0583af659154c0770aa25c124af76aeff97f4d69f90958b0e2a4f4"
++const DERIVED="res://art/native-r82-environment/r332-pine-4k-crop-alpha-aware-full-mips.bin"
++const DERIVED_SHA="a597c33c593fff8aa2233e60ff4ac59909c9e18c34ede9165051eb0c9cfb5b11"
++const DERIVED_BYTES:=1593316
++const RAW_SHA="d4391d3378ed304d600cf6827a074e453cf8533e79755606e77c5f9fa80d84d0"
++const RAW_BYTES:=7614332
++const SIZE=Vector2i(836,1708)
++const MIPS:=10
++const CAP:=2
++var stage:="compressed"
++var error:=""
++var compressed:=PackedByteArray()
++var tex:ImageTexture
++var material:StandardMaterial3D
++var bound:Dictionary={}
++var source_verified:=false
++func _restore(id:int):
++ var row:Dictionary=bound[id]
++ var n:MeshInstance3D=row.piece
++ # The inherited fog route may already have switched the native mesh.
++ # A same-node slot override is cleared only if it is still ours.
++ if is_instance_valid(n) and n.get_surface_override_material_count()>1 and n.get_surface_override_material(1)==material:
++  n.set_surface_override_material(1,row.old_override)
++ bound.erase(id)
++func reset():
++ for id:int in bound.keys():_restore(id)
++ stage="compressed";error="";compressed.clear();tex=null;material=null;source_verified=false
++func _eligible(owner,v,id:int)->MeshInstance3D:
++ var n:MeshInstance3D=owner._r293_stock(v,id)
++ if n==null or n.layers==0 or n.material_override!=null or n.mesh.get_surface_count()!=2:return null
++ # Actual native fallback pine-card mesh and existing source material,
++ # never a terrain/fog shader, actual authored beech, or another route.
++ var m:=n.mesh.surface_get_material(1) as StandardMaterial3D
++ if m==null or m!=Pine.green_finish or m.albedo_texture==null or m.albedo_texture.get_size()!=Vector2(SIZE) or m.transparency!=BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR or not is_equal_approx(m.alpha_scissor_threshold,.19) or m.albedo_texture!=Detail.tinted() or m.emission_texture!=m.albedo_texture:return null
++ if bound.has(id):
++  var row:Dictionary=bound[id]
++  if row.piece!=n or row.mesh!=n.mesh or row.pose!=n.transform or row.layers!=n.layers or n.get_active_material(1)!=material:return null
++ elif n.get_surface_override_material(1)!=null:return null
++ return n
++func step(owner,v)->bool:
++ if not owner._r293_scope(v):
++  if not bound.is_empty():reset()
++  return false
++ for id:int in bound.keys():
++  if _eligible(owner,v,id)==null:_restore(id)
++ if not error.is_empty():return false
++ var ids:Array=[]
++ for id:int in v.sim.players[v.seat].stocks:
++  if _eligible(owner,v,id)!=null:ids.append(id)
++ if ids.is_empty():return false
++ var screen:Vector2=v.get_viewport().get_visible_rect().get_center()
++ ids.sort_custom(func(a,b):return v.camera.unproject_position(v.where(v.sim.stock[a].pos)).distance_squared_to(screen)<v.camera.unproject_position(v.where(v.sim.stock[b].pos)).distance_squared_to(screen))
++ ids=ids.slice(0,CAP)
++ for id:int in bound.keys():
++  if id not in ids:_restore(id)
++ if v.match_paused or v.debrief!=null or v.match_menu_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return false
++ if stage=="compressed":
++  var started:int=owner._r113_begin_work()
++  if started<0:return false
++  source_verified=FileAccess.get_sha256(SOURCE)==SOURCE_SHA
++  compressed=FileAccess.get_file_as_bytes(DERIVED)
++  var ok:bool=source_verified and compressed.size()==DERIVED_BYTES and owner._r113_hash_matches(compressed,DERIVED_SHA)
++  owner._r113_record_work(v,"six_pine_alpha_source",started,ok)
++  if not ok:error="exact original pine alpha derivative source held";compressed.clear()
++  else:stage="upload"
++  return true
++ if stage=="upload":
++  var started:int=owner._r113_begin_work()
++  if started<0:return false
++  var raw:=compressed.decompress(RAW_BYTES,FileAccess.COMPRESSION_ZSTD)
++  compressed.clear()
++  var ok:bool=raw.size()==RAW_BYTES and owner._r113_hash_matches(raw,RAW_SHA)
++  if ok:
++   var im:=Image.create_from_data(SIZE.x,SIZE.y,true,Image.FORMAT_RGBA8,raw)
++   ok=im!=null and im.has_mipmaps() and im.get_mipmap_count()==MIPS and im.get_size()==SIZE
++   if ok:tex=ImageTexture.create_from_image(im)
++   ok=ok and tex!=null and tex.get_size()==Vector2(SIZE)
++  raw.clear()
++  if ok:
++   var first:=_eligible(owner,v,ids[0])
++   if first!=null:
++    material=(first.mesh.surface_get_material(1) as StandardMaterial3D).duplicate() as StandardMaterial3D
++    ok=material!=null
++    if ok:
++     material.albedo_texture=tex;material.emission_texture=tex
++     ok=material.albedo_texture==tex and material.emission_texture==tex and is_equal_approx(material.alpha_scissor_threshold,.19) and material.texture_filter==BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
++   else:ok=false
++  owner._r113_record_work(v,"six_pine_alpha_derived_mips",started,ok)
++  if not ok:error="exact original pine alpha mip upload held";tex=null;material=null;return true
++  stage="ready"
++  # Authenticated same-node assignments can share this one upload job.
++  for id:int in ids:
++   var n:=_eligible(owner,v,id)
++   if n!=null:_bind(id,n)
++  return true
++ if stage!="ready":return false
++ # No repeat upload or duplicated source. The existing authored beech
++ # loader resumes after these bounded two jobs.
++ for id:int in ids:
++  if bound.has(id):continue
++  var n:=_eligible(owner,v,id)
++  if n!=null:_bind(id,n)
++ return false
++func _bind(id:int,n:MeshInstance3D):
++ if material==null or bound.has(id):return
++ var old:=n.get_surface_override_material(1)
++ var row:Dictionary={"piece":n,"mesh":n.mesh,"pose":n.transform,"layers":n.layers,"old_override":old}
++ n.set_surface_override_material(1,material)
++ if n.get_active_material(1)!=material or n.mesh!=row.mesh or n.transform!=row.pose or n.layers!=row.layers:
++  n.set_surface_override_material(1,old);return
++ bound[id]=row
++func receipt(owner,v)->Dictionary:
++ var rows:Array=[]
++ if owner._r293_scope(v) and source_verified and material!=null and tex!=null and material.albedo_texture==tex and material.emission_texture==tex:
++  for id:int in bound:
++   var n:=_eligible(owner,v,id)
++   if n!=null and n.is_visible_in_tree() and n.get_active_material(1)==material:
++    rows.append({"stock":id,"actual_same_native_mesh_pose_layers":true,"actual_source_crop_dimensions":[836,1708],"actual_derived_mip_levels":11,"actual_existing_alpha_threshold":material.alpha_scissor_threshold})
++ return {"schema":"vc-r332-six-original-pine-alpha-aware-fallback/1","state":stage,"error":error,"actual_exact_original_source_verified":source_verified,"actual_current_fallback_rows":rows,"actual_raw_source_sha256":SOURCE_SHA,"actual_derived_mip_sha256":DERIVED_SHA,"source_crop_from_4k_no_upscale":true,"2k_fallback_claim":false,"native_alpha_to_coverage_claim":false,"actual_raster_verified":false}

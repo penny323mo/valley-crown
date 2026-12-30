@@ -1,0 +1,51 @@
+{
+  "actual_base_full_files_sha256": "799cfd721e64fe5a47937b1eb4e744ff55c95e5ff5714cbe02c415db11ed644f",
+  "actual_base_import_files_sha256": "d98e491c274cb36d5252573116f5f383751832594845eb97d543038d19bbdffb",
+  "actual_base_import_receipt_sha256": "37d0eda661528b52407f02f1f501d13d9b1248d482e4c6c463f20ed2b9313b00",
+  "actual_base_source_files_sha256": "ad0beb60a2e3278cfee78b55c95706925a6d3daa283a10ff51c918082e59e33c",
+  "actual_base_source_receipt_sha256": "6eecfb62cba0acbdc3b2964d72d3486f158af7a131ecd981dcbe10c4c7744bb8",
+  "actual_import": false,
+  "actual_materialization": false,
+  "actual_paid_growth_proof": false,
+  "actual_runtime": false,
+  "actual_source_reason": "R76 stock census counts all active managed workers in total+active but skips material_slots for managed farm, while R76 normal growth and R165 reserve both require food>=2 and wood>=2. R218 completed two-slot estate farm is actual renewable labour, not virtual stock quantity. Current role/paid rules unchanged. Earlier R189 (pre-R218 geometry, not current qualification) real ageIII/forestry proof had 8-worker bots and one actual home food-slot diagnostic. No claim current R329 runtime reproduced stall.",
+  "critical_actual_source_pins": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "frontier_r135_parallel_growth.gd": "22b89c7387c972846322f8386251f5ab5d9b815cc9a6fc54d50e5c864db6a259",
+    "frontier_r46_parallel_fronts_ai.gd": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e",
+    "frontier_r76_competitive_growth.gd": "f694b61a24aabec4e84e35872698baf8857c42c56828079484612bc2a834d6c7",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "491ada4d0490270dc7cd57507c5d803107165471b589ea79d6700b7fb934d046"
+  },
+  "earlier_native_receipt_sha256": "8411925306aa6df621896576c44992afdbbd30305800a8e0cf567e2981f0e3e7",
+  "example_static_not_runtime": "finite food slots0 + two actual eligible assigned estate farmers => previously material_slots[0]=0, now2; total slots unchanged. If only one eligible farmer + one finite food slot =>2. Other paid-growth gates (wood, current throughput, native reserve/field/guard/civic, actual hire fee/queue) remain in original exact sources. If no current valid assigned farm, result identical.",
+  "expected_counts": {
+    "full": 3545,
+    "imports": 810,
+    "new_uid": 0,
+    "source": 2643
+  },
+  "expected_full_files_sha256": "cc9ff24033f7d62a619f6f20fc4917300d48f53efcb07bd971bb5586afa95f9c",
+  "expected_source_files_sha256": "70d568b20891012b36e8439f457cde6b8f7b41bb644feb57067694a053e3f720",
+  "forward_existing_source_changes": {
+    "frontier_r135_parallel_growth.gd": {
+      "new": "34317af2cd405a6929f5e101fb4c04bc2eecd22ddc163b4061bf7b4865ef6487",
+      "old": "22b89c7387c972846322f8386251f5ab5d9b815cc9a6fc54d50e5c864db6a259"
+    }
+  },
+  "inverse_existing_source_changes": {
+    "frontier_r135_parallel_growth.gd": {
+      "new": "22b89c7387c972846322f8386251f5ab5d9b815cc9a6fc54d50e5c864db6a259",
+      "old": "34317af2cd405a6929f5e101fb4c04bc2eecd22ddc163b4061bf7b4865ef6487"
+    }
+  },
+  "mechanism": "Only R218 native identity and estate profile. Current paid completed alive own farm matching crop node, actual previous deposited crop+produced, live visible assigned workers, unique visible/free/authored home farm contact and full visible home footprint, max actual native farm_capacity 2/site, no more than existing inherited managed count. Add only food material_slots (not total capacity, bank, fees, quantities, nodes, wood/iron or direct recruitment). Only genuine existing workers, no unoccupied prospect slots.",
+  "patch_sha256": "d80d669b65288e3555a973fbc6b970e6046344f768229bd0a1aa7b139988174c",
+  "schema": "vc-r330-r218-real-managed-food-capacity-source-only/1",
+  "source_only": true,
+  "source_recipe_sha256": "d80cd80b7917b540f3c5f53660d84f57b723e1c919fa7c9fb7072c211e44d972",
+  "static_only": true,
+  "unchanged_scope": "R102 historical and every 2/4P route unchanged; no new persistent AI field/wire/scene/UI/render or resource. Existing future dormant save candidate requires exact new solver pin/requalification but no new canonical state fields."
+}

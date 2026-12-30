@@ -1,0 +1,86 @@
+{
+  "actual_browser_run": false,
+  "actual_export": false,
+  "actual_future_sealer_pending_exact_source_stage": true,
+  "actual_import": false,
+  "actual_previous_native_event_predicate_evaluation_only": {
+    "actual_authority_source": "same native non-emulated direct-own classifier and empty to single selection transition",
+    "actual_host_aim_identity_mismatch": true,
+    "actual_native_after_row": {
+      "cargo": 0,
+      "cell": [
+        44,
+        -114
+      ],
+      "goal": [
+        42,
+        -112
+      ],
+      "id": 3,
+      "kind": "worker",
+      "mode": "gather",
+      "path_count": 3,
+      "path_cursor": 1
+    },
+    "actual_native_before_row": {
+      "cargo": 0,
+      "cell": [
+        44,
+        -114
+      ],
+      "goal": [
+        42,
+        -112
+      ],
+      "id": 3,
+      "kind": "worker",
+      "mode": "gather",
+      "path_count": 3,
+      "path_cursor": 1
+    },
+    "actual_native_classifier_down_id": 3,
+    "actual_native_classifier_up_id": 3,
+    "actual_native_event_time_selected_actor_id": 3,
+    "actual_original_host_aim_actor_id": 4,
+    "qualified": true
+  },
+  "actual_previous_native_route_own_selected": [
+    {
+      "cargo": 0,
+      "cell": [
+        42,
+        -112
+      ],
+      "id": 3,
+      "kind": "worker",
+      "mode": "gather",
+      "own": true,
+      "visible_goal": [
+        42,
+        -112
+      ]
+    }
+  ],
+  "actual_previous_r322_raw_receipt_sha256": "a8cdc5739a144c2e0f2209eb03f2fd580c172a7e783e02738d039117140734de",
+  "actual_push": false,
+  "actual_r323_atlas_source_sha256": "241d67fad5bb10dcbafa1d5a59808c98478d20d12af3352a2c7bdfdece999ef9",
+  "files": {
+    "capture_once.py": "5ce7f8c994c404aa17c9e84698a40c035093ffaea3407e6443f4f919c882dfc1",
+    "compact.js": "57795a561abaaf8e081e697c2b5dea84b9f1ce54c6695c4d1dccbe4989ec062d",
+    "crop_compare.py": "bcd3437d974289329ca2322fd811d442a265a3f909ee2e7cc4a73c4f70f4ca88",
+    "observe.js": "655fa104ca4c293410d95624dcbab4aadb4823f5b9f1a34054bb84f910b6f967",
+    "proof-gates.mjs": "07a465513ea292474831bd2a2ae69655aa6dca33a0600ef4a377cadfa8a9a27c",
+    "seal_witness_pins.py": "5cd6158d0217eceeb7913c3a07753028bd7cb63fda299ac07585505661546678",
+    "title_compare.py": "ac7cfc1d60b54d8687cade7f8e9f86851124e3bcd47d432f3aed02f511759aac",
+    "webgl-actual-target-witness.js": "e230a750545d50f804c0c08c48dae18e63f53ac679df7dd263bbbf246b6337fe"
+  },
+  "schema": "vc-next-six-actual-eligible-worker-house-witness-source-only/1",
+  "static_negative_predicate_cases_rejected": [
+    "different_up_id",
+    "not_worker",
+    "no_actual_selection",
+    "already_selected",
+    "cargo_nonzero",
+    "pending_nonempty"
+  ]
+}

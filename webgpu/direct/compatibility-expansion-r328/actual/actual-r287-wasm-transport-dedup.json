@@ -1,0 +1,109 @@
+{
+  "actual_allocated_bytes_released": 37703680,
+  "actual_tmp_available_delta": 37703680,
+  "after": {
+    "/tmp/vc-r287-native-export-artifacts/output/frontier-r287-native-playable-private.wasm": {
+      "allocated_bytes": 37703680,
+      "bytes": 37700666,
+      "device": 39,
+      "inode": 346417,
+      "links": 34,
+      "mode": 420,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "/tmp/vc-r287-native-original-stage/frontier-r287-native-playable-private.wasm": {
+      "allocated_bytes": 37703680,
+      "bytes": 37700666,
+      "device": 39,
+      "inode": 346417,
+      "links": 34,
+      "mode": 420,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "/tmp/vc-r290-native-adoption-stage/frontier-r287-native-playable-private.wasm": {
+      "allocated_bytes": 37703680,
+      "bytes": 37700666,
+      "device": 39,
+      "inode": 346417,
+      "links": 34,
+      "mode": 420,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  },
+  "canonical_after": {
+    "allocated_bytes": 37703680,
+    "bytes": 37700666,
+    "device": 39,
+    "inode": 346417,
+    "links": 34,
+    "mode": 420,
+    "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+  },
+  "canonical_before": {
+    "allocated_bytes": 37703680,
+    "bytes": 37700666,
+    "device": 39,
+    "inode": 346417,
+    "links": 31,
+    "mode": 420,
+    "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+  },
+  "canonical_path": "/tmp/vc-r243-native-export-artifacts/output/frontier-r243-native-playable-private.wasm",
+  "observed_using_old_transports": false,
+  "old_groups": [
+    {
+      "adopted": "290",
+      "before": {
+        "/tmp/vc-r287-native-export-artifacts/output/frontier-r287-native-playable-private.wasm": {
+          "allocated_bytes": 37703680,
+          "bytes": 37700666,
+          "device": 39,
+          "inode": 381195,
+          "links": 3,
+          "mode": 420,
+          "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+        },
+        "/tmp/vc-r287-native-original-stage/frontier-r287-native-playable-private.wasm": {
+          "allocated_bytes": 37703680,
+          "bytes": 37700666,
+          "device": 39,
+          "inode": 381195,
+          "links": 3,
+          "mode": 420,
+          "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+        },
+        "/tmp/vc-r290-native-adoption-stage/frontier-r287-native-playable-private.wasm": {
+          "allocated_bytes": 37703680,
+          "bytes": 37700666,
+          "device": 39,
+          "inode": 381195,
+          "links": 3,
+          "mode": 420,
+          "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+        }
+      },
+      "r": "287",
+      "unique_allocated_bytes": 37703680
+    }
+  ],
+  "old_paths_preserved": true,
+  "private": true,
+  "process_namespace_visible_scanned_count": 0,
+  "public": false,
+  "receipt_hashes_unchanged": {
+    "/tmp/vc-r287-native-original-stage/native-only-manifest.json": "607326f619a9afae560c8b012c88f5790140933ce76f80b7ed8961ca3b41a48f",
+    "/tmp/vc-r287-native-original-stage/stage-receipt.json": "6cb7f43c581fad760b4e8083ea823ce2b21f1101edb5663d9d68eea70ba8440c",
+    "/tmp/vc-r290-native-adoption-stage/native-only-manifest.json": "6617a84b95f3dd3001c5df88cf43b15e1337a73cdab0cda0cf8ba50f8832998f",
+    "/tmp/vc-r290-native-adoption-stage/stage-receipt.json": "e94dd5e00085398e42f8910c15aa053f9570cbbf16372a3edd6a51822210c2bf",
+    "/workspace/scratch/539b1a9434de/vc-r243-split-native-only-export/export-receipt.json": "3112b11f6c06a8d9b271a70660dd4d51107ce45e9978036d1e19b40f22764309",
+    "/workspace/scratch/539b1a9434de/vc-r287-integrated-private-source/actual-import-receipt.json": "493754de22ba150e0be75f7488c9f5363e7eaaf5ead0afa8aafa356fab1846e6",
+    "/workspace/scratch/539b1a9434de/vc-r287-integrated-private-source/source-receipt.json": "dd4046d240937685021220f7c3a57791dfb45aef92393a8b02f494f4b7d36e74",
+    "/workspace/scratch/539b1a9434de/vc-r287-split-native-only-export/export-receipt.json": "c9ec817d06b8014996e80b66c9a03eef2677e707893c972ec07b61cdf7262fb3"
+  },
+  "remote_changed": false,
+  "samefile_per_release_preserved": true,
+  "schema": "vc-older-wasm-content-preserving-dedup/1",
+  "source_or_pck_changed": false,
+  "tmp_free_after": 235249664,
+  "tmp_free_before": 197545984
+}

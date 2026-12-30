@@ -1,0 +1,87 @@
+--- a/rebuild/frontier_r46_parallel_fronts_view.gd
++++ b/rebuild/frontier_r46_parallel_fronts_view.gd
+@@ -181,6 +181,46 @@
+ 	var goal:Vector2i=a.goal
+ 	return {"id":id,"kind":a.kind,"cell":[pos.x,pos.y],"goal":[goal.x,goal.y],"mode":a.mode,"cargo":a.cargo,"path_count":a.path.size(),"path_cursor":a.cursor}
+ 
++# R312: read-only current own paid construction and production state,
++# in the existing scoped native event-time observer. The native payment
++# contract is a genuine appended owned site after _pay succeeds, not a
++# bank-delta inference. Never expose the total (all-player) site count.
++const R312_SITE_DETAIL_LIMIT:=4
++func _r312_current_own_site(id:int)->Dictionary:
++	if id<0 or id>=sim.sites.size():return {}
++	var s:Dictionary=sim.sites[id]
++	if s.owner!=seat or s.get("hp",1.)<=0. or not visible_now(s.pos) or not sim._visible(seat,s.pos):return {}
++	var footprint:Array[Vector2i]=sim.site_footprint(s.kind,s.pos,s.get("legacy_pad",false))
++	if footprint.is_empty() or footprint.size()>128 or not footprint.all(func(c):return visible_now(c) and sim._visible(seat,c)):return {}
++	var cells:Array=[]
++	for c:Vector2i in footprint:cells.append([c.x,c.y])
++	var spec:Dictionary=sim._building_spec(s.kind)
++	var queue:Array=[]
++	for q:Dictionary in s.queue:
++		queue.append({"kind":q.kind,"remaining":q.left})
++	var builder_id:int=int(s.get("builder",-1))
++	var builder:Dictionary=_r291_owned_actor_row(builder_id) if builder_id>=0 else {}
++	var assigned:bool=not builder.is_empty() and sim.people[builder_id].mode=="build" and sim.people[builder_id].job==id
++	if not assigned:builder={}
++	var rally_cell:Array=[]
++	if s.has("rally") and visible_now(s.rally) and sim._visible(seat,s.rally):rally_cell=[s.rally.x,s.rally.y]
++	return {"id":id,"owner":seat,"kind":s.kind,"cell":[s.pos.x,s.pos.y],"footprint":cells,"footprint_count":cells.size(),"legacy_pad":s.get("legacy_pad",false),"done":s.done,"work_remaining":s.remaining,"native_work_duration_spec":spec.get("seconds",null),"native_cost_spec":spec.get("cost",[]).duplicate(),"actual_current_visible_assigned_builder":builder,"queue":queue,"queue_count":queue.size(),"rally_set":s.has("rally"),"rally_current_visible_cell":rally_cell}
++
++func _r312_native_paid_transition(prefix:Dictionary,prior_site_count:int)->Dictionary:
++	# Original native handler was called exactly once. A real construction
++	# acknowledgement is the native placement feedback's paid state AND
++	# one genuinely new owned visible site appended by the original model
++	# after its payment, not a guessed change in resources.
++	if prefix.pressed or prefix.canceled or not prefix.same_native_tick or not placement_ui_kind(prefix.before.pending) or not prefix.after.pending.is_empty() or prefix.before.placement_state not in ["armed","rejected"] or prefix.after.placement_state!="paid" or prefix.after.placement_kind!=prefix.before.pending or sim.sites.size()!=prior_site_count+1:return {}
++	var actual:Dictionary=_r312_current_own_site(prior_site_count)
++	if actual.is_empty() or actual.kind!=prefix.before.pending or actual.done or actual.actual_current_visible_assigned_builder.is_empty() or actual.actual_current_visible_assigned_builder.id not in prefix.before.picked or actual.work_remaining!=actual.native_work_duration_spec:return {}
++	var before_bank:Array=prefix.before.bank
++	var after_bank:Array=prefix.after.bank
++	var delta:Array=[]
++	if before_bank.size()==after_bank.size() and before_bank.size()==3:
++		for i:int in 3:delta.append(int(before_bank[i])-int(after_bank[i]))
++	return {"native_paid_placement_ack":true,"actual_new_owned_site_append":true,"actual_placement_feedback_paid":true,"native_site":actual,"requested_current_visible_cell":prefix.native_current_visible_ground_cell,"requested_cell_equals_actual_site":prefix.native_current_visible_ground_cell==actual.cell,"observed_bank_before":before_bank,"observed_bank_after":after_bank,"observed_bank_delta":delta,"observed_bank_delta_matches_cost_spec":delta==actual.native_cost_spec,"payment_inferred_from_bank_delta":false,"actual_pay_function_traced":false,"native_payment_contract":"native _build_site appends this site only after _pay succeeds"}
++
+ func _r291_native_touch_state(ids:Array)->Dictionary:
+ 	var actual_picked:Array=picked_units().duplicate()
+ 	var requested:Array=ids.duplicate()
+@@ -191,7 +231,20 @@
+ 		if rows.size()>=R291_ACTOR_DETAIL_LIMIT:break
+ 		var row:Dictionary=_r291_owned_actor_row(id)
+ 		if not row.is_empty():rows.append(row)
+-	return {"tick":sim.ticks,"picked":actual_picked,"pending":pending,"actor_rows":rows,"requested_detail_count":requested.size(),"actor_detail_limit":R291_ACTOR_DETAIL_LIMIT,"touch_count":touch.positions.size(),"captured_worker_id":int(preview_worker_tap.get("worker",-1))}
++	var site_ids:Array=[]
++	if selected_facility>=0:site_ids.append(selected_facility)
++	for id:int in requested:
++		var a:Dictionary=sim._actor(seat,id,true)
++		if not a.is_empty() and a.mode=="build" and a.job not in site_ids:site_ids.append(a.job)
++	var site_rows:Array=[]
++	var visible_selected_facility:int=-1
++	for id:int in site_ids:
++		if site_rows.size()>=R312_SITE_DETAIL_LIMIT:break
++		var site:Dictionary=_r312_current_own_site(id)
++		if not site.is_empty():
++			site_rows.append(site)
++			if id==selected_facility:visible_selected_facility=id
++	return {"tick":sim.ticks,"picked":actual_picked,"pending":pending,"actor_rows":rows,"requested_detail_count":requested.size(),"actor_detail_limit":R291_ACTOR_DETAIL_LIMIT,"touch_count":touch.positions.size(),"captured_worker_id":int(preview_worker_tap.get("worker",-1)),"bank":sim.bank(seat),"placement_state":placement_ui_feedback.get("state",""),"placement_kind":placement_ui_feedback.get("kind",""),"selected_facility":visible_selected_facility,"current_visible_own_sites":site_rows,"site_detail_limit":R312_SITE_DETAIL_LIMIT}
+ 
+ func _unhandled_input(event:InputEvent):
+ 	# All old routes and all other inputs call precisely the original handler.
+@@ -218,6 +271,7 @@
+ 	if not direct.is_empty() and candidate not in related:related.append(candidate)
+ 	var captured:int=int(preview_worker_tap.get("worker",-1))
+ 	if captured>=0 and captured not in related:related.append(captured)
++	var prior_site_count:int=sim.sites.size() # Private count, never sent.
+ 	var before:Dictionary=_r291_native_touch_state(related)
+ 	var ground_cell:Array=[]
+ 	if vp.has_point(pt):
+@@ -231,6 +285,7 @@
+ 	prefix["after"]=_r291_native_touch_state(related)
+ 	prefix["native_finished_ms"]=Time.get_ticks_msec()
+ 	prefix["same_native_tick"]=prefix.before.tick==prefix.after.tick
++	prefix["r312_native_paid_transition"]=_r312_native_paid_transition(prefix,prior_site_count)
+ 	r291_event_rows.append(prefix)
+ 	if r291_event_rows.size()>R291_EVENT_HISTORY:r291_event_rows.pop_front()
+ 	var observation:Dictionary={"schema":"vc-r291-native-unhandled-touch-dispatch/1","model":str(model),"route_epoch":epoch,"last_serial":serial,"events":r291_event_rows,"actual_native_handler_observed":true,"actual_native_input_injected":false}

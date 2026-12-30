@@ -1,0 +1,32 @@
+{
+  "actual_R322_battle_hud_crop_sha256": "aa220355868c1804a9a5804002f9cc1d20037216398db41264c1c2e37588f2c8",
+  "actual_R322_browser_receipt_sha256": "a8cdc5739a144c2e0f2209eb03f2fd580c172a7e783e02738d039117140734de",
+  "actual_base_import_sha256": "9a217f9e6301b2b29dda262cfe365d0be2a526b932d2af23693a9a8e29b37a20",
+  "actual_base_source_sha256": "8836c69adcc54bb3a89d309d46a6b7767cff78edede7979d3eb96c81c10dfb2b",
+  "actual_browser": false,
+  "actual_current_field_font_sha256": "c60ff8a24e1a5d4141b86d01a5a17a81b7aa3d3e9362fa72f865feb60c0c5702",
+  "actual_font_cmap_missing": "閒",
+  "actual_font_cmap_supported": [
+    "待",
+    "命"
+  ],
+  "actual_import": false,
+  "actual_push": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "changed_source": {
+    "frontier_r301_six_field_skin.gd": {
+      "after": "e6f63822ec8226a0096708d8415dbefa0a6d9e4fd049b6b07cc4f84384a606d9",
+      "before": "7bde0dd82158f00160385fa38c667dc0efba706e396a4ca774a9f1bce666a8a8"
+    }
+  },
+  "exact_forward_inverse": true,
+  "idle_label_semantics": "待 = 待命 (existing actual idle worker count), one CJK glyph same advance as surrounding field glyphs; no changed roster calculation",
+  "label_after": "村%d/%d 待%d  軍%d/%d",
+  "label_before": "村%d/%d 閒%d  軍%d/%d",
+  "new_assets": false,
+  "new_imports": false,
+  "new_uid": false,
+  "patch_sha256": "517326ce45808f86a55735dc670b819d5a322c1d457d1caf3dbcc701191db95d",
+  "schema": "vc-r326-six-hud-supported-idle-glyph-source-only/1"
+}

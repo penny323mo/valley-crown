@@ -1,0 +1,17 @@
+--- a/frontier_r122_cinematic_direct_title.gd
++++ b/frontier_r122_cinematic_direct_title.gd
+@@ -9,7 +9,13 @@
+ func r158_start_selected():
+ 	r158_modes.start()
+ 
+-func r158_mode_receipt()->Dictionary:return r158_modes.receipt()
++func r158_mode_receipt()->Dictionary:
++	var result:Dictionary=r158_modes.receipt()
++	# Native read-only metadata from actual title-local FontFile binding.
++	# No new gameplay callback or synthetic glyph verification.
++	var actual_font:Variant=get_meta("r316_title_locale",{})
++	result["r316_title_locale"]=actual_font.duplicate(true) if actual_font is Dictionary else {}
++	return result
+ 
+ 
+ func _make_artwork():

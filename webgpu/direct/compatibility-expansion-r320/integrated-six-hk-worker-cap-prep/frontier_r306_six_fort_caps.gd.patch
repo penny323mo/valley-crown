@@ -1,0 +1,101 @@
+--- a/frontier_r306_six_fort_caps.gd
++++ b/frontier_r306_six_fort_caps.gd
+@@ -4,6 +4,19 @@
+ ## resculpt or newly merged topology. Keep original query/actors/fog.
+ const Source="res://art/fort/fort.gltf"
+ const SourceSHA="5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e"
++# The complete glTF document has 22 mesh definitions, but its active
++# scene deliberately includes only [1,2,6,12,17]. The exact cap node
++# is #10, actually imported in the existing curtain donor's scene.
++const CapSource="res://art/fort/fort_curtain.gltf"
++const CapSourceSHA="4f371cb63a571edcf1dadd658b91f99ff511e7cd7f23554af387f9166ef133df"
++const FortBin="res://art/fort/modular_fort_01.bin"
++const FortBinSHA="de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57"
++const R317PackedPins:Array[Dictionary]=[
++ {"path":"res://art/fort/fort.gltf.import","sha":"a4619e32e4c43e415ce15d7068ff912f686c32bb79394b28cd0c578cca514fce"},
++ {"path":"res://art/fort/fort_curtain.gltf.import","sha":"c7c18161793eae0fd5235a80d7f5b60bd7bf61559209a2598c83e7b3fc06a48b"},
++ {"path":"res://.godot/imported/fort.gltf-10b00b4f73055382be6b469ca63b1565.scn","sha":"4bb64f2c5c2973733e3d0ab814ca52bf68b8980c39eb15b23dca0d46b00235a0"},
++ {"path":"res://.godot/imported/fort_curtain.gltf-1e09bb48b6fc0b45091111b92ae75af8.scn","sha":"a64b4f6180101e79cee2b7e05ca957ea579230e4ae1e2612f1642c12f5f6b568"},
++]
+ const Curtain=preload("res://frontier_realm_curtain_compound.gd")
+ const Precinct=preload("res://frontier_stronghold_precinct.gd")
+ const Occupancy=preload("res://frontier_team_role_occupancy.gd")
+@@ -19,9 +32,10 @@
+ var last_camera:=Transform3D.IDENTITY
+ var last_tick:int=-1
+ var safe:=false
++var r317_source_auth:=false
+ func reset():
+ 	if is_instance_valid(holder):holder.hide();holder.queue_free()
+-	holder=null;parts.clear();material=null;caps=null;gate=null;deck_support.clear();gate_support.clear();error="";last_tick=-1;last_camera=Transform3D.IDENTITY;safe=false
++	holder=null;parts.clear();material=null;caps=null;gate=null;deck_support.clear();gate_support.clear();error="";last_tick=-1;last_camera=Transform3D.IDENTITY;safe=false;r317_source_auth=false
+ func hide():
+ 	if is_instance_valid(holder):holder.hide()
+ 	safe=false
+@@ -66,9 +80,16 @@
+ 	gate_support={"actual_retained_portcullis_mesh":true,"actual_portcullis_aabb":[pb.position.x,pb.position.y,pb.position.z,pb.size.x,pb.size.y,pb.size.z],"actual_portcullis_triangles":180}
+ 	return true
+ 
+-func _extract(source:Node3D,name:String,expected:int,expected_size:Vector3)->Mesh:
++func _r317_auth_sources()->bool:
++ if not OS.has_feature("web"):
++  return FileAccess.get_sha256(Source)==SourceSHA and FileAccess.get_sha256(CapSource)==CapSourceSHA and FileAccess.get_sha256(FortBin)==FortBinSHA
++ for pin:Dictionary in R317PackedPins:
++  if not FileAccess.file_exists(pin.path) or FileAccess.get_sha256(pin.path)!=pin.sha:return false
++ return true
++
++func _extract(source:Node3D,name:String,mesh_name:String,expected:int,vertices:int,expected_position:Vector3,expected_size:Vector3)->Mesh:
+ 	var node:=source.find_child(name,true,false) as MeshInstance3D
+-	if node==null or node.mesh==null or node.mesh.get_surface_count()!=2:return null
++	if node==null or node.mesh==null or node.mesh.resource_name!=mesh_name or node.mesh.get_surface_count()!=2:return null
+ 	# Select exact authored trim role; preserve every indexed source
+ 	# vertex, tangent, normal, UV and triangle without a SurfaceTool/merge.
+ 	var slot:=-1
+@@ -78,11 +99,11 @@
+ 	if slot<0:return null
+ 	var arr:Array=node.mesh.surface_get_arrays(slot)
+ 	var idx:PackedInt32Array=arr[Mesh.ARRAY_INDEX]
+-	if idx.size()!=expected*3:return null
++	if idx.size()!=expected*3 or arr[Mesh.ARRAY_VERTEX].size()!=vertices or arr[Mesh.ARRAY_NORMAL].size()!=vertices or arr[Mesh.ARRAY_TANGENT].size()!=vertices*4 or arr[Mesh.ARRAY_TEX_UV].size()!=vertices:return null
+ 	var result:=ArrayMesh.new()
+ 	result.add_surface_from_arrays(node.mesh.surface_get_primitive_type(slot),arr)
+ 	result.surface_set_material(0,node.mesh.surface_get_material(slot))
+-	if Curtain.triangle_count(result)!=expected or result.get_aabb().size.distance_to(expected_size)>.04:return null
++	if Curtain.triangle_count(result)!=expected or result.get_aabb().position.distance_to(expected_position)>.01 or result.get_aabb().size.distance_to(expected_size)>.01:return null
+ 	return result
+ 
+ func _part(parent:Node3D,mesh:Mesh,dimensions:Vector3,centre:Vector3,yaw:float,name:String,layers:int)->MeshInstance3D:
+@@ -144,14 +165,22 @@
+ 		return false
+ 	if not error.is_empty():return false
+ 	if not _source_support(keep):error="actual Tevy deck or portcullis partition held";return false
++	r317_source_auth=_r317_auth_sources()
++	if not r317_source_auth:error="exact native raw or actual web packed fort source held";return true
++	var cap_pack:=ResourceLoader.load(CapSource,"PackedScene") as PackedScene
++	if cap_pack==null:error="original curtain cap donor unavailable";return true
++	var cap_tree:=cap_pack.instantiate() as Node3D
++	if cap_tree==null:error="original curtain cap scene unavailable";return true
++	caps=_extract(cap_tree,"modular_fort_01_wall_thin_straight_04","fort_curtain_Plane_017",574,529,Vector3(.87896156,7.02776384,-.000541758),Vector3(1.66027188,1.57777166,7.41023922))
++	cap_tree.free()
++	if caps==null:error="exact imported curtain cap trim role/mesh/index/bounds held";return true
+ 	var packed:=ResourceLoader.load(Source,"PackedScene") as PackedScene
+-	if packed==null:error="original fort donor unavailable";return true
++	if packed==null:error="original fort gate donor unavailable";return true
+ 	var tree:=packed.instantiate() as Node3D
+-	if tree==null:error="original fort scene unavailable";return true
+-	caps=_extract(tree,"modular_fort_01_wall_thin_straight_04",574,Vector3(1.66027,1.57777,7.41024))
+-	gate=_extract(tree,"wall_thin_gate_01",984,Vector3(2.66143,8.61623,7.41024))
++	if tree==null:error="original fort gate scene unavailable";return true
++	gate=_extract(tree,"wall_thin_gate_01","fort_Plane_019",984,910,Vector3(-.122194104,-.010690598,-.000541281),Vector3(2.66142559,8.61622620,7.41023731))
+ 	tree.free()
+-	if caps==null or gate==null:error="exact original trim surface dimensions or index counts held";return true
++	if gate==null:error="exact imported fort gate trim role/mesh/index/bounds held";return true
+ 	var prior:=caps.surface_get_material(0) as StandardMaterial3D
+ 	material=prior.duplicate() as StandardMaterial3D
+ 	var existing:StandardMaterial3D=keep.r296_dressed.material
+@@ -183,4 +212,4 @@
+ 	if safe and is_instance_valid(holder) and holder.is_visible_in_tree() and _live_safe(v,keep):
+ 		for part:MeshInstance3D in parts:
+ 			actual.append({"name":String(part.name),"actual_source_role":part.mesh.surface_get_material(0).resource_name,"actual_source_surface_triangles":Curtain.triangle_count(part.mesh),"actual_shared_2k_masonry":[material.albedo_texture.get_width(),material.normal_texture.get_width(),material.ao_texture.get_width()]})
+-	return {"schema":Profile,"actual_current_parts":actual,"actual_total_source_triangles":2132 if actual.size()==3 else 0,"actual_source_deck_support":deck_support if actual.size()==3 else [],"actual_retained_gate_aperture":gate_support if actual.size()==3 else {},"original_native_query_unchanged":actual.size()==3,"actual_source_fort_sha256":SourceSHA if actual.size()==3 else "","error":error,"actual_current_safe":safe,"actual_raster_verified":false,"phone_verified":false}
++	return {"schema":Profile,"actual_current_parts":actual,"actual_total_source_triangles":2132 if actual.size()==3 else 0,"actual_source_deck_support":deck_support if actual.size()==3 else [],"actual_retained_gate_aperture":gate_support if actual.size()==3 else {},"original_native_query_unchanged":actual.size()==3,"actual_source_fort_sha256":SourceSHA if actual.size()==3 else "","actual_source_curtain_cap_sha256":CapSourceSHA if actual.size()==3 else "","actual_exact_source_authenticated":r317_source_auth,"error":error,"actual_current_safe":safe,"actual_raster_verified":false,"phone_verified":false}

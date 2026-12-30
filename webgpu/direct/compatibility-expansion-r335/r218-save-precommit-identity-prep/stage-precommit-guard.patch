@@ -1,0 +1,54 @@
+--- a/frontier_r218_full_session_stage.gd
++++ b/frontier_r218_full_session_stage.gd
+@@ -212,7 +212,7 @@
+ 	var plan:Dictionary=_view_plan(r,g,bot)
+ 	# Return private detached objects and expected descriptor. No current
+ 	# scene reference, process call, renderer swap, or persistence here.
+-	return {"ok":true,"model":g,"bot":bot,"view_plan":plan,"source_sha256":text.sha256_text(),"expected_phase2_text":nested.phase2,"expected_ai_view_records_text":nested.ai_view_records,"detached_native_model":true,"detached_native_ai":true,"descriptor_validated":true,"live_scene_assigned":false,"view_mounted":false,"durable_save_qualified":false,"cold_process_qualified":false}
++	return {"ok":true,"model":g,"bot":bot,"view_plan":plan,"source_sha256":text.sha256_text(),"expected_phase2_text":nested.phase2,"expected_ai_view_records_text":nested.ai_view_records,"expected_deployment_cache":_cache_body(cache_again).duplicate(true),"detached_native_model":true,"detached_native_ai":true,"descriptor_validated":true,"live_scene_assigned":false,"view_mounted":false,"durable_save_qualified":false,"cold_process_qualified":false}
+ 
+ # Future engine-only, read-only precommit guard. A separate future mount
+ # controller must first construct the actual native R46 view in an isolated
+@@ -221,9 +221,32 @@
+ func verify_isolated_staged_view(v,stage:Dictionary,old_view)->Dictionary:
+ 	if not stage.get("ok",false) or not stage.get("detached_native_model",false) or not stage.get("detached_native_ai",false) or stage.get("live_scene_assigned",true) or not Scope.active_view(v) or not Scope.controller(stage.model,stage.bot) or not is_same(v.sim,stage.model) or not is_same(v.bots,stage.bot):return _fail("staged_exact_native_binding")
+ 	if not is_instance_valid(old_view) or not v.is_inside_tree() or not old_view.is_inside_tree() or v==old_view or v.get_tree()!=old_view.get_tree() or v.get_tree().current_scene!=old_view or v.get_viewport()==old_view.get_viewport():return _fail("staged_isolation_or_old_route")
++	# R335: a distinct viewport alone does not prove a distinct native
++	# model/controller. Require actual old authority still separately owned.
++	if is_same(old_view.get("sim"),v.sim) or is_same(old_view.get("bots"),v.bots):return _fail("staged_old_native_authority_alias")
++	# Capture full exact deployment cache from the *original validated
++	# session*, not only Phase2's dirty flag. The renderer/native setup may
++	# have touched the cache during staging; never certify a changed cache.
++	var expected_cache:Variant=stage.get("expected_deployment_cache")
++	if not _keys(expected_cache,["dirty","indices","sha256"]) or not expected_cache.dirty is bool or not _hex(expected_cache.indices,FOG_SIZE*8) or not expected_cache.sha256 is String or expected_cache.indices.sha256_text()!=expected_cache.sha256:return _fail("staged_original_cache_pin")
++	var current_cache:Dictionary=_cache_capture(v.sim)
++	if not current_cache.ok or _cache_body(current_cache)!=expected_cache:return _fail("staged_cache_changed_before_reencode")
++	# The isolated renderer must own the new native tower signal exactly
++	# once; the existing detached bot must remain its sole satellite
++	# delivery listener. Wrong/duplicate/stale scene callbacks are a HOLD.
++	var tower_callbacks:Array=v.sim.watchtower_fired.get_connections()
++	var satellite_callbacks:Array=v.sim.satellite_delivered.get_connections()
++	if tower_callbacks.size()!=1 or satellite_callbacks.size()!=1:return _fail("staged_native_signal_count")
++	var tower:Callable=tower_callbacks[0].get("callable",Callable())
++	var satellite:Callable=satellite_callbacks[0].get("callable",Callable())
++	if not tower.is_valid() or tower.get_object()!=v or tower.get_method()!=&"on_tower_fired" or not tower.get_bound_arguments().is_empty():return _fail("staged_native_tower_callback")
++	if not satellite.is_valid() or satellite.get_object()!=v.bots or satellite.get_method()!=&"_observe_satellite_delivery" or not satellite.get_bound_arguments().is_empty():return _fail("staged_native_satellite_callback")
+ 	var vp:Viewport=v.get_viewport()
+ 	if not v.match_paused or v.is_processing() or v.is_processing_input() or v.is_processing_unhandled_input() or not vp.gui_disable_input or vp.disable_3d or v.pending!="" or v.rally_mode or not v.touch.positions.is_empty():return _fail("staged_clock_or_input_not_held")
+ 	if is_instance_valid(v.web_readback_timer) and not v.web_readback_timer.is_stopped():return _fail("staged_web_observer_not_held")
++	# R321-R329 placement ink is a derived, model-instance-scoped preview.
++	# A fresh staged paused view must not leak an old touch/candidate.
++	if not v.r316_attempt_kind.is_empty() or not v.r316_cache_key.is_empty() or not v.r316_cached_preview.is_empty() or (is_instance_valid(v.r316_ink) and v.r316_ink.is_visible_in_tree()):return _fail("staged_transient_placement_not_clear")
+ 	if not is_instance_valid(v.pause_ui) or is_instance_valid(v.pause_ui.save_button) or not is_instance_valid(v.camera) or v.r301_battle_hud==null or not v.r301_battle_hud.active(v):return _fail("staged_native_hud_or_pause_mount")
+ 	var plan:Dictionary=stage.view_plan
+ 	if v.sim.ticks!=plan.expected_tick or v.sight_now!=plan.expected_current or v.sight_then!=plan.expected_explored or not v.camera.position.is_equal_approx(plan.expected_camera_position) or not v.match_camera_offset.is_equal_approx(plan.actual_camera_offset):return _fail("staged_native_fog_or_camera")
+@@ -235,6 +258,8 @@
+ 	if not packed.ok or packed.text!=stage.expected_ai_view_records_text:return _fail("staged_native_ai_view_reencode")
+ 	var model:Dictionary=Phase2.new().encode_component(v.sim)
+ 	if not model.ok or model.text!=stage.expected_phase2_text:return _fail("staged_native_model_reencode")
++	var after_cache:Dictionary=_cache_capture(v.sim)
++	if not after_cache.ok or _cache_body(after_cache)!=expected_cache:return _fail("staged_cache_changed_after_reencode")
+ 	# A successful future actual guard is only an isolated renderer witness.
+ 	# Cold process continuation and approved route commit remain separate.
+-	return {"ok":true,"isolated_staged_view_verified":true,"old_route_still_current":true,"native_model_ai_view_reencode_verified":true,"clock_and_input_held":true,"live_scene_assigned":false,"durable_save_qualified":false,"cold_process_qualified":false}
++	return {"ok":true,"isolated_staged_view_verified":true,"old_route_still_current":true,"native_model_ai_view_reencode_verified":true,"actual_original_deployment_cache_reencode_verified":true,"actual_native_exact_signal_owners_verified":true,"clock_and_input_held":true,"live_scene_assigned":false,"durable_save_qualified":false,"cold_process_qualified":false}

@@ -1,0 +1,50 @@
+--- a/frontier_r135_parallel_growth.gd
++++ b/frontier_r135_parallel_growth.gd
+@@ -7,6 +7,47 @@
+ 	Vector2i(-7,5),Vector2i(-7,-5),Vector2i(-8,6),Vector2i(-8,-6),
+ 	Vector2i(-10,7),Vector2i(-10,-7),Vector2i(-6,9),Vector2i(-6,-9),
+ 	Vector2i(-13,7),Vector2i(-13,-7),Vector2i(-8,11),Vector2i(-8,-11)]
++
++# R330: a completed estate farm is real food employment, even after
++# the last finite berry pile is exhausted. The inherited stock census
++# ALREADY includes active managed labour in slots/active, but drops it
++# from material_slots[0]. That causes both safe paid-growth gates to
++# reject two actually working farmers as "no sustainable food".
++# Count only authenticated CURRENT native farm assignments, not a
++# virtual crop sentinel amount, forecast yield, new worker or new bank.
++# Keep inherited total slots, active/assigned, nodes and wood/iron
++# material slots byte-for-byte; R102 and all other modes are untouched.
++func _stock(g,seat:int,p:Dictionary)->Dictionary:
++	var result:Dictionary=super._stock(g,seat,p)
++	if not g.has_method("r218_identity") or not g.r218_identity() or not g.estate_enabled() or seat<0 or seat>=6 or p.seat!=seat:return result
++	var capacity:int=g.farm_capacity()
++	if capacity!=2 or p.crop_delivered<=0:return result
++	var per_farm:Dictionary={}
++	var seen_contacts:Dictionary={}
++	var paid_food_slots:int=0
++	for id:int in p.worker_ids:
++		var a:Dictionary=g.people.get(id,{})
++		if a.is_empty() or a.seat!=seat or a.kind!="worker" or a.hp<=0. or a.mode!="gather" or a.job<0 or a.job>=g.stock.size() or not g._visible(seat,a.pos):continue
++		var n:Dictionary=g.stock[a.job]
++		if n.id!=a.job or n.kind!=0 or n.owner!=seat or n.source>=0 or n.left<=0 or not n.has("farm_site") or n.get("farm_owner",-1)!=seat or n.get("produced",0)<=0 or not g._visible(seat,n.pos):continue
++		var site_id:int=n.farm_site
++		if site_id<0 or site_id>=g.sites.size():continue
++		var site:Dictionary=g.sites[site_id]
++		if site.kind!="farm" or site.owner!=seat or not site.done or site.hp<=0. or site.get("crop",-1)!=n.id or site.pos!=n.pos or not g._visible(seat,site.pos):continue
++		var count:int=per_farm.get(site_id,0)
++		if count>=capacity or not a.has("farm_contact"):continue
++		var contact:Vector2i=a.farm_contact
++		# Exact current approach, no duplicate slot or stale/blocked contact.
++		if seen_contacts.has(contact) or not g.home_survey[seat].has(contact) or not g._visible(seat,contact) or not g._free(contact) or not contact in g.site_contact("farm",site.pos):continue
++		if not g.site_footprint("farm",site.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):continue
++		per_farm[site_id]=count+1
++		seen_contacts[contact]=true
++		paid_food_slots+=1
++	# The inherited managed count includes confirmed active farm and
++	# woodlot workers. Never add more than that real already-counted
++	# capacity and never count prospective empty farm positions.
++	result.material_slots[0]+=mini(paid_food_slots,int(result.managed))
++	return result
+ 
+ func _house(g,seat:int,p:Dictionary,workers:Array,reserve:Array,work:Dictionary,target:int,accepted:Callable)->bool:
+ 	if not g.map.hex or g.map.width!=337 or (g.open_identity!="v102_parallel_fronts_equal_neutral_model_v1" and not (g.has_method("r218_identity") and g.r218_identity())):return false

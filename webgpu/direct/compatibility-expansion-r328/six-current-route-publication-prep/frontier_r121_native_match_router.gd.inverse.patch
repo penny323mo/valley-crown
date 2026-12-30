@@ -1,0 +1,55 @@
+--- a/rebuild/frontier_r121_native_match_router.gd
++++ b/rebuild/frontier_r121_native_match_router.gd
+@@ -285,32 +285,9 @@
+ 	output.buttons=rows
+ 	return output
+ 
+-# R328: a real currently running six frame may request the same native
+-# route observation before the optional art stages. The original timer
+-# remains the pause/title/transition reporter. Both use one six throttle;
+-# no republishing cached route timestamps or synthetic input/clock.
+-const R328_SIX_ROUTE_INTERVAL_MS:=350
+-var r328_route_last_ms:int=-1000
+-var r328_route_last_model:int=0
+-var r328_route_last_epoch:int=-1
+-
+-func r328_publish_current_six(v:Node):
+-	if not r272_private_six_requested() or pending or current_count!=6 or not _exact_view(v,R272_BALANCED_WEB_ROW) or v.sim==null or v.staff_overview:return
+-	var now:int=Time.get_ticks_msec()
+-	if r328_route_last_model==v.sim.get_instance_id() and r328_route_last_epoch==r122_route_epoch and now-r328_route_last_ms<R328_SIX_ROUTE_INTERVAL_MS:return
+-	_r209_readonly(true)
+-
+-func _r209_readonly(from_six_frame:bool=false):
++func _r209_readonly():
+ 	if not OS.has_feature("web"):return
+ 	var v:Node=get_tree().current_scene
+-	var six_candidate:bool=not pending and current_count==6 and r272_private_six_requested() and _exact_view(v,R272_BALANCED_WEB_ROW) and v.sim!=null and not v.staff_overview
+-	var six_live:bool=six_candidate and _actual_match(v,_mode_row(6))
+-	if from_six_frame and not six_live:return
+-	if six_live:
+-		var now:int=Time.get_ticks_msec()
+-		var model_id:int=v.sim.get_instance_id()
+-		if r328_route_last_model==model_id and r328_route_last_epoch==r122_route_epoch and now-r328_route_last_ms<R328_SIX_ROUTE_INTERVAL_MS:return
+-		r328_route_last_model=model_id;r328_route_last_epoch=r122_route_epoch;r328_route_last_ms=now
+ 	r209_sequence+=1
+ 	var result:Dictionary={"schema":"vc-r222-private-native-duel-route/1","private":true,"public":false,"sequence":r209_sequence,"epoch":r122_route_epoch,"pending":pending,"current_count":current_count,"state":"transition","native_canvas_only":true,"native_duel_command_host":false,"buttons":[],"web_admission":([2,4,6] if r272_private_six_requested() else [2,4]),"native_observed_ms":Time.get_ticks_msec()}
+ 	if is_instance_valid(v):
+@@ -333,9 +310,9 @@
+ 						if v.pause_ui.pending_action=="title":_r209_button(v.pause_ui.confirmed_button,"confirm_return",result.buttons,vp)
+ 					else:_r209_button(v.pause_ui.find_child("ReturnPocketTitle",true,false) as Button,"return_title",result.buttons,vp)
+ 				else:_r209_button(v.pause_ui.open_button,"pause",result.buttons,vp)
+-		elif six_live:
++		elif not pending and current_count==6 and r272_private_six_requested() and _actual_match(v,_mode_row(6)) and not v.staff_overview:
+ 			var model=v.sim
+-			var input_ready:bool=not v.match_paused and not v.orientation_suspended and v.debrief==null and not v.match_menu_open() and not v.expanded_map_open() and model.winner<0 and v.is_processing() and v.is_processing_unhandled_input() and not v.get_viewport().gui_disable_input
++			var input_ready:bool=not v.match_paused and not v.orientation_suspended and v.debrief==null and not v.match_menu_open() and not v.expanded_map_open() and model.winner<0 and v.is_processing() and not v.get_viewport().gui_disable_input
+ 			var resources:Dictionary=_r209_static_resource_totals(model)
+ 			resources["authored_equal"]=resources.authored_home_totals.size()==6 and resources.authored_home_count.size()==6 and resources.authored_home_totals.all(func(a):return a==resources.authored_home_totals[0]) and resources.authored_home_count.all(func(a):return a==resources.authored_home_count[0])
+ 			# Static identical per-assigned-lane contact distances only.
+@@ -348,6 +325,4 @@
+ 			else:_r209_button(v.pause_ui.open_button,"pause",result.buttons,vp)
+ 		elif not pending and current_count==4 and _exact_view(v,MODES[4]) and not v.title_active:
+ 			result["state"]="four_native_unchanged"
+-	if six_live:
+-		result["r328_current_route_observation"]={"actual_exact_six_frame_callback":from_six_frame,"actual_native_sample_started_ms":result.native_observed_ms,"actual_native_sample_finished_ms":Time.get_ticks_msec(),"native_publication_minimum_interval_ms":R328_SIX_ROUTE_INTERVAL_MS,"actual_no_cached_timestamp_refresh":true}
+ 	JavaScriptBridge.eval("window.ValleyCrownR222NativeRoute=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)

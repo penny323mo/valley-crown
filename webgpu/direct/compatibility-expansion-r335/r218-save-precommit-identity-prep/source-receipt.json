@@ -1,0 +1,133 @@
+{
+  "actual_base_full_files_sha256": "799cfd721e64fe5a47937b1eb4e744ff55c95e5ff5714cbe02c415db11ed644f",
+  "actual_base_import_files_sha256": "d98e491c274cb36d5252573116f5f383751832594845eb97d543038d19bbdffb",
+  "actual_base_import_receipt_sha256": "37d0eda661528b52407f02f1f501d13d9b1248d482e4c6c463f20ed2b9313b00",
+  "actual_base_source_files_sha256": "ad0beb60a2e3278cfee78b55c95706925a6d3daa283a10ff51c918082e59e33c",
+  "actual_base_source_receipt_sha256": "6eecfb62cba0acbdc3b2964d72d3486f158af7a131ecd981dcbe10c4c7744bb8",
+  "actual_import": false,
+  "actual_restore_view": false,
+  "actual_runtime": false,
+  "actual_source_issue": "Original phase4 verified exact deployment cache during detached stage, but returned only phase2 text and phase3 AI/view records; phase2 captures deployment_dirty but not ordered deployment_reachable. Future isolated view verifier could approve a changed cached ordered cell set with same dirty bool/model records. Also checked separate viewport but not separate old model/bot identities or exact delivery/tower signal listener closure. These are safety precommit gaps, no actual mount yet.",
+  "candidate_four_dormant_sources": {
+    "frontier_r218_actor_site_snapshot.gd": {
+      "bytes": 13972,
+      "phase_receipt_sha256": "507b78ffb3a2fa838f1e07608d9b10a07db685fd3fc457743e20fe30df51d661",
+      "sha256": "9f9580e1a262457ef10cd7510df5c7b43be9960c18681d07335ef75a38de15bd",
+      "source": "vc-r218-save-actor-site-state-prep/frontier_r218_actor_site_snapshot.gd"
+    },
+    "frontier_r218_ai_fog_view_snapshot.gd": {
+      "bytes": 31435,
+      "phase_receipt_sha256": "2b39b6b46b59ad4714d3918745d43f4116539a2b3a3dd931009550272d3dade8",
+      "sha256": "7d499bf566e6b01abd7e9de1af980d1b8152ff2add04d9e9c09091865996d395",
+      "source": "vc-r218-save-ai-fog-view-prep/frontier_r218_ai_fog_view_snapshot.gd"
+    },
+    "frontier_r218_full_session_stage.gd": {
+      "bytes": 21440,
+      "prior_source_sha256": "c797632f47e23d9e8d83203e6dd2a0b3dd13deec12a0c8777a8d828c8fda049f",
+      "sha256": "483648702d3a5a2430761335425f4caf2020b8d97cf378c1d9793e4f58112e79",
+      "source": "vc-r335-r218-save-precommit-identity-prep/frontier_r218_full_session_stage.gd"
+    },
+    "frontier_r218_geometry_stock_snapshot.gd": {
+      "bytes": 13695,
+      "phase_receipt_sha256": "d53479fdee7f8d8e927dbf6c607a9b4a86899a34d04e6a47017adccfd71b0f87",
+      "sha256": "c7f364c3f49f0ed1aa6d44c072230e9293d21a69a32c154f60eafd72848988f6",
+      "source": "vc-r218-save-geometry-finite-stock-prep/frontier_r218_geometry_stock_snapshot.gd"
+    }
+  },
+  "candidate_new_source_path": "frontier_r218_full_session_stage.gd",
+  "candidate_new_source_sha256": "483648702d3a5a2430761335425f4caf2020b8d97cf378c1d9793e4f58112e79",
+  "candidate_not_integrated": true,
+  "candidate_uid_not_created": true,
+  "durable_save_qualified": false,
+  "fix": "Carry immutable duplicated expected cache tuple from already validated detached save; exact before/after isolated model reencode, check old model/controller not same objects, exact one actual staged native tower listener and one actual native bot satellite listener, no bound args. R329 transient preview state required clear, not serialized. Existing isolated view must still be paused with input/readback held and no save button. No external/cached user bytes, no UI/slot/route mount or swap. No claim working full save.",
+  "patch_sha256": "578d30dbdd79d4c2dfd1e294286adae0a9508363374758b92d7a146ceeb7933d",
+  "prior_candidate_source_sha256": "c797632f47e23d9e8d83203e6dd2a0b3dd13deec12a0c8777a8d828c8fda049f",
+  "prior_dormant_receipt_sha256": "907e214e6e0b1b4638933e72ecd1c145e533e831aef17c7814f1b142baf6546f",
+  "qualification_next": "Future use 4 dormant source files only after independent safe clone and current disk recovery. Actual parser + four UID import, native 120 tick+39 detached canonical and distinct fresh process still pending after mandatory bwrap HOLD; no repeat. Then future actual isolated renderer mount proof with new guard, and separate authorized route commit and durable slot. Current ~204MiB workspace not enough for robust all-independent 600MiB threshold; do not execute. Existing old legacy saves remain fenced.",
+  "r329_presentation_review": "R328 route/aim publication tracks current model instance/epoch/times and uses unchanged fresh tick0 gate; do not serialize. R329 title atlas, keep/worker appearance, HUD glyph are derived presentation only. No new model/AI/fog decisions or serializable state. All authority pins verified exact; future genuine R330 growth changes require separate rebase.",
+  "recipe_sha256": "aa5c9b41bea55d9ea9e65b04e96b2cf84c36c3c627446f1f7f4e49820b614c1f",
+  "reviewed_actual_r321_to_r329_changes": {
+    "frontier_r121_native_match_router.gd": {
+      "new": "9cd453e73142756c2faa635d518a0b8ac492f7e3ed97f08a2df63d339e3835ea",
+      "old": "b70685e1ebd33d4cb306c83e03c0f9330de009a243afe96d0412b1cf3fbafa25"
+    },
+    "frontier_r142_six_detailed_keep.gd": {
+      "new": "0b1f6e5930008fa886caf1a0a324cb9cfe39235cdc509e56f214ea1a281f426e",
+      "old": "65a4f4e1011893dc95bb5d0ab3c5e19d6b05e9adc8ff5da3b73fcacab17ad6ca"
+    },
+    "frontier_r158_native_title_modes.gd": {
+      "new": "2bd255037c2fba38a47da680f12c20588bfc35e78f87f62624ea86ae881c1a1f",
+      "old": "1fe1694ac733d7d1cf083512fea5f83a521da37c5bba9c6c3792ef991ae8187c"
+    },
+    "frontier_r301_six_field_skin.gd": {
+      "new": "e6f63822ec8226a0096708d8415dbefa0a6d9e4fd049b6b07cc4f84384a606d9",
+      "old": "7bde0dd82158f00160385fa38c667dc0efba706e396a4ca774a9f1bce666a8a8"
+    },
+    "frontier_r316_six_worker_wool.gd": {
+      "new": "14db6899941419a0006160ddd8d5e7601bdde61dd838088ca1fcd33a0a586e6e",
+      "old": "fa5f858361be617da13b6516a99c538cb8b3ce486e3be9a2876905f4422d31ba"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "new": "0d6f4dc75dca8086b09797fe6df08b48a09b83ee5040330dd9b09e911506e0c5",
+      "old": "553e7f430b27bf79ef1085e41789ce9c4552763ea79b79a7b5f7007d7ae3af91"
+    }
+  },
+  "reviewed_current_pin_chain": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "frontier_compact_doctrine_match.gd": "c5094af754cad2750a7e82a1e73e6e2d60563eb129347968a2bbc6bfb66b3419",
+    "frontier_compact_fortified_match.gd": "840df4cf9bbc8869066a327c3aa454d1f26babdffa10951e6860c4e27153804b",
+    "frontier_compact_satellite_match.gd": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+    "frontier_compact_satellite_match_checkpoint.gd": "f505fb47e61293383025bb7c5c9fb7f07adc96cd4c1cfb7b3bc8a302283c7c0d",
+    "frontier_compact_storehouse_match.gd": "a76c9cedde3eca5092a9a1ffbab246436b6e0814d025b0e981ec5d3dcefa4a90",
+    "frontier_compact_v2_match_checkpoint.gd": "dbadf2553838747b78283124f8fc2b57e5732541408ce28c5b970d7c6ae5e261",
+    "frontier_compact_v5_match_checkpoint.gd": "9436884862f3421a60f192b2bbff6a259381ed6884aae81aa1ca2c7b2f06f1fe",
+    "frontier_compact_v7_fortified_match_checkpoint.gd": "31637bd2557dbb3e340c7511b655c33d1e8f68de5ca6e9cabad47eb925cd0473",
+    "frontier_conquest_ai.gd": "c557d9325e61bb53f801fd525d1203404c7da481658320b6ec06bb8bb4baa188",
+    "frontier_dirty_sight.gd": "1a6ee2de80d22df382a3c698d39e4a815a25180bb72167a370050e9c9009a4ec",
+    "frontier_map_layout.gd": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+    "frontier_r121_native_match_router.gd": "9cd453e73142756c2faa635d518a0b8ac492f7e3ed97f08a2df63d339e3835ea",
+    "frontier_r122_cinematic_direct_title.gd": "fed52c1c9c9803839a2858aa65fd11dbbc39a68a2caa5cb34c719ec5599a64d2",
+    "frontier_r135_parallel_growth.gd": "22b89c7387c972846322f8386251f5ab5d9b815cc9a6fc54d50e5c864db6a259",
+    "frontier_r158_native_title_modes.gd": "2bd255037c2fba38a47da680f12c20588bfc35e78f87f62624ea86ae881c1a1f",
+    "frontier_r301_six_field_skin.gd": "e6f63822ec8226a0096708d8415dbefa0a6d9e4fd049b6b07cc4f84384a606d9",
+    "frontier_r301_six_native_hud.gd": "a12faf714b2398c6b3e36774a883a249d32b7be0972386a2c8f45b80725283d9",
+    "frontier_r306_six_fort_caps.gd": "69999256aa1d4ea9bd628fa08bc4f8c89a3208560bce2d6e70edd9e399bff631",
+    "frontier_r316_six_worker_wool.gd": "14db6899941419a0006160ddd8d5e7601bdde61dd838088ca1fcd33a0a586e6e",
+    "frontier_r46_parallel_fronts_ai.gd": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e",
+    "frontier_r46_parallel_fronts_pause.gd": "b21dc52280575a3a598dd3dc3855aa072d8abb9a9f7e39cf65bb8e754db1733a",
+    "frontier_r46_parallel_fronts_private.gd": "78ce11682553ab690124ef5f7fe986d2b13fbbc03f7b4f5132d86362bd548697",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_r46_parallel_fronts_slot_fence.gd": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+    "frontier_r46_parallel_fronts_view.gd": "0d6f4dc75dca8086b09797fe6df08b48a09b83ee5040330dd9b09e911506e0c5",
+    "frontier_r76_competitive_growth.gd": "f694b61a24aabec4e84e35872698baf8857c42c56828079484612bc2a834d6c7",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_realm_compact_doctrine_ai.gd": "e2820430e5f9f926513e57b94568371575aab954a50e8e173f68297671510239",
+    "frontier_realm_compact_fortification_ai.gd": "45b5b786c5d63ed363adcbaed2a9439f16d6b1d89cea44c03158924ced8e93a8",
+    "frontier_realm_compact_fortified_ai.gd": "b3336c31a8fa24c4a332e7564c03136dc2c053dd5fef32a24bf1864e0e22d025",
+    "frontier_realm_compact_fortified_sequential_ai.gd": "ed9a5c38f90e59304f3359c2ae8be84ea8fbfd1effc907bdcca59839c1b046d7",
+    "frontier_realm_compact_recovery_ai.gd": "6ad9dce3dc0cfb731552981a2bd66c813988209b68b4d45c046ee849a50e5682",
+    "frontier_realm_compact_unified_ai.gd": "e5646039d79ac6245103874fe9e6783df32c4a475906ab08ebbd1ee5fd1ce425",
+    "frontier_team_ai.gd": "d3799a987654080c3f6c55a199a7f4017ed939ecfeb654fcc239ed201a984ce2",
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+    "frontier_v15_civic_crossroads_bounded_ai.gd": "9ceedbd542274ff15473bdc52cdb8e052f4b5c0bb9359a41ca80ba3dc454f86c",
+    "frontier_v16_civic_crossroads_affordable_ai.gd": "48b4f0697a7a651ae02a6b79e1ac54b3ec696116ef0f024e99f874c1a5549506",
+    "frontier_v17_civic_crossroads_timber_ai.gd": "64fabe05f8ba73eb2c29432f1e9c23c493ba3bf1c26ed794e1f0992b8ff05f16",
+    "frontier_v18_civic_crossroads_timber_home_recall_ai.gd": "8fd9241288b902db3c348c92394de22a77d2f12da90660e4916d44f548e60a81",
+    "frontier_v19_civic_crossroads_timber_secure_composition_ai.gd": "a15bac73c5f4d1e38b2513ee3e03d63f574a1c43e2e789d6cd754c0af9ad3004",
+    "frontier_v35_civic_crossroads_food_access_match.gd": "7151c1aa9cb56ab54aac88f18f0d98133063ee06ce3459913ceb6ca644845e09",
+    "frontier_v36_civic_crossroads_food_access_ai.gd": "e5d55c504b481840c8bdf4ac7ba81d9ddf1e1b49089db2786a60e626371b0fe4",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "491ada4d0490270dc7cd57507c5d803107165471b589ea79d6700b7fb934d046",
+    "frontier_v9_pocket_console_restore_base.gd": "0c142fcad5a0706ffe011cd76c8676d8e7c9fc672f2d7211151cb7cc6bab36a0",
+    "frontier_v9_pocket_flag_sight_ai.gd": "986b4627755d306f14ea7345c4aac727feb5e894e0e96bebd83e7a056d2ea158",
+    "frontier_v9_pocket_guarded_economy_ai.gd": "812cb887fa183281eb2a5ede97ffe1594dcb2726e3584602739d38dd7c7417f2",
+    "frontier_v9_pocket_opportunity_guard_ai.gd": "07fcf812bd842a0a47233448ad225212af88c62a41699bd707845691fa47c0c5",
+    "frontier_v9_roster_preview_ai.gd": "f41b74c6e3a17ebade067883924b0207b1bd2138c043a0c987db885d3cf5001a",
+    "guard_bounded_second_haul_ai.gd": "131e7083fb0338f06c59be11a114adbb55e91c909dc8f2084df5f1394749e8c8"
+  },
+  "schema": "vc-r335-r218-save-stage-precommit-source-only/1",
+  "source_only": true,
+  "untouched": "All live R329 source bytes, no UI/route/persistence activation, all legacy V9 and R135 growth and R218 terrain files untouched. No source imports, engine or remote.",
+  "wire_format_and_version_unchanged": true
+}

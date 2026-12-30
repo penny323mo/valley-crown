@@ -1,0 +1,86 @@
+{
+  "actual_R315_before_screenshot_sha256": "555e684185ca22dff676b0041ed9a4d70b63348adb99cfaf3827e1a9c4b39dba",
+  "actual_R315_browser_receipt_sha256": "6238ab1cedef58a5af39f66ec7d64b7f4ae5c83a2b69f5d996646dd1de89f85b",
+  "actual_before_screenshot_missing_glyphs": [
+    "均",
+    "衡",
+    "編",
+    "腦",
+    "紀",
+    "錄",
+    "非"
+  ],
+  "actual_browser": false,
+  "actual_import": false,
+  "actual_parser": false,
+  "actual_push": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "all_static_title_scope_codepoints_covered": true,
+  "base_actual_import_receipt_sha256": "4e9227d2303defff5f70097aa52344d190bdbcd032ab01a55436449eb271d8a2",
+  "base_actual_source_receipt_sha256": "cffc78a3b72d3d3075cc14d28d70bc096c0b241feafa801ad0624ca7f2557e29",
+  "candidate_source_files_sha256": "01467a504296c766f4fbc46d73d72683d9a0f5aa52ade05481d63695d30ed556",
+  "exact_source_changes": {
+    "export_presets.cfg": {
+      "after": "8173a0b11ba45590fd6d82861d05bad26c522afd021eb8721e534720bc86b409",
+      "before": "4c883a934370e794db02d7ec75a9a51c1defee737d24e3581488d416db4ffaa1",
+      "bytes": 4679,
+      "patch_sha256": "e572c124b74b4b17023421aae619cb8d8e16ca29e6da4392a525479a2cb9fba0"
+    },
+    "frontier_r122_cinematic_direct_title.gd": {
+      "after": "1d2a5a7ca3fc49a17045298339c24fe723f49876b075b8f7d5ceabe7d312b1b2",
+      "before": "632c1923279a7cfef658700564ecb7cb23999173435f4a0df63b31fc0fcd8433",
+      "bytes": 18456,
+      "patch_sha256": "e5db22ecf1aad985158341cbeec0632e6865db7a22d39a3a2809f57a296eba81"
+    },
+    "frontier_r158_native_title_modes.gd": {
+      "after": "1fe1694ac733d7d1cf083512fea5f83a521da37c5bba9c6c3792ef991ae8187c",
+      "before": "23cc45cf6ad4fb8c70d097cd7d762a738ad6b7595e9acaa44a5bfe4c9361edea",
+      "bytes": 24839,
+      "patch_sha256": "b64236f1959688261ca282c2984c75980fcee09cfbd72ffed40fa9d94da5159f"
+    },
+    "ui/fonts/R316-TITLE-HK-FONT-CREDITS.md": {
+      "after": "b67670ce31203e3329eb5d0d4a07df4f584d7bb9157735bda1dc8cd90b55c4c7",
+      "before": null,
+      "bytes": 700
+    },
+    "ui/fonts/r316_title_body_hk_fallback.otf": {
+      "after": "679d239c766f59930d114e96ca3da4594d119abe194c33b44065b8c1fab76050",
+      "before": null,
+      "bytes": 22032
+    },
+    "ui/fonts/r316_title_display_hk_fallback.otf": {
+      "after": "a39ac71a44975039853bbcd191d0aa0e3d891660c143af15adfa44814726c1b6",
+      "before": null,
+      "bytes": 30532
+    }
+  },
+  "expected_new_font_imports": "two new generated .otf.import sidecars and exact corresponding .godot/imported font resources to validate after real import; not claimed now",
+  "expected_preimport_source_count": 2639,
+  "font_coverage_sha256": "2890964299fcff0aa7d54bdebbf330eee18a90e3ac3f478ea381cdd12abe3aa1",
+  "font_glyph_count_per_fallback": 31,
+  "native_callbacks_auth_admission_save_unchanged": true,
+  "prior_imports_unchanged_expected": 806,
+  "required_static_codepoint_count": 290,
+  "schema": "vc-r316-native-title-hk-glyph-spacing-source-only/1",
+  "source_only": true,
+  "static_layout_metrics": {
+    "actual_native_label_metrics_runtime_required": true,
+    "compact_h": 70,
+    "compact_remaining": 2,
+    "line_height_conservative_hhea": {
+      "12": 20,
+      "13": 21,
+      "14": 23,
+      "19": 30,
+      "20": 31,
+      "21": 33
+    },
+    "minimum_native_touch_44_css_unchanged": true,
+    "one_column_normal_h": 124,
+    "one_column_remaining": 7,
+    "three_column_min_atlas_remaining": 38,
+    "three_column_normal_h": 184
+  },
+  "title_local_font_only_shared_body_display_unmutated": true
+}

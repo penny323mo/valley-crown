@@ -1,0 +1,144 @@
+--- a/rebuild/frontier_r46_parallel_fronts_view.gd
++++ b/rebuild/frontier_r46_parallel_fronts_view.gd
+@@ -221,100 +221,6 @@
+ 		for i:int in 3:delta.append(int(before_bank[i])-int(after_bank[i]))
+ 	return {"native_paid_placement_ack":true,"actual_new_owned_site_append":true,"actual_placement_feedback_paid":true,"native_site":actual,"requested_current_visible_cell":prefix.native_current_visible_ground_cell,"requested_cell_equals_actual_site":prefix.native_current_visible_ground_cell==actual.cell,"observed_bank_before":before_bank,"observed_bank_after":after_bank,"observed_bank_delta":delta,"observed_bank_delta_matches_cost_spec":delta==actual.native_cost_spec,"payment_inferred_from_bank_delta":false,"actual_pay_function_traced":false,"native_payment_contract":"native _build_site appends this site only after _pay succeeds"}
+ 
+-# R316: exact current visible native placement footprint. Amber means
+-# locally clear only (not an approval); red marks actual known blockers.
+-# Pure presentation/readback, never reserves, searches, charges or moves.
+-const R316Footprint=preload("res://frontier_team_role_occupancy.gd")
+-class R316PlacementInk extends Node2D:
+-	var polygons:Array=[]
+-	func _draw():
+-		for row:Dictionary in polygons:
+-			var polygon:PackedVector2Array=row.polygon
+-			var blocked:bool=row.blocked
+-			var fill:=Color(.88,.19,.12,.32) if blocked else Color(.97,.73,.27,.17)
+-			var edge:=Color(1.,.31,.24,.94) if blocked else Color(.98,.81,.44,.90)
+-			draw_colored_polygon(polygon,fill)
+-			var outline:PackedVector2Array=polygon.duplicate();outline.append(polygon[0])
+-			draw_polyline(outline,edge,1.6,true)
+-var r316_ink:R316PlacementInk
+-var r316_attempt_kind:=""
+-var r316_attempt_cell:=Vector2i.ZERO
+-var r316_cache_key:Array=[]
+-var r316_cached_preview:Dictionary={}
+-
+-func _r316_local_placement(kind:String,center:Vector2i,workers:Array)->Dictionary:
+-	if not _r289_current_aim_ready() or not placement_ui_kind(kind) or pending!=kind:return {}
+-	if not visible_now(center) or not sim._visible(seat,center):return {}
+-	# Exact reserved pads have different native footprint/authority.
+-	if kind in ["barracks","stable"] and center in sim.map.seats[seat].yards:return {}
+-	var footprint:Array[Vector2i]=sim.site_footprint(kind,center)
+-	if footprint.is_empty() or footprint.size()>128 or not footprint.all(func(c):return visible_now(c) and sim._visible(seat,c)):return {}
+-	var cells:Array=[];var road:Array=[];var blocked_count:int=0
+-	for c:Vector2i in footprint:
+-		var causes:Array[String]=[]
+-		if sim.map.artery_cells.has(c):causes.append("reserved_road");road.append([c.x,c.y])
+-		if not sim.map.can_walk(c):causes.append("terrain_or_stock")
+-		elif not sim._free(c) or sim.live_flag_stock_at(c):causes.append("fixture")
+-		for a:Dictionary in sim.people.values():
+-			if a.hp>0. and a.pos==c:causes.append("occupied");break
+-		if not causes.is_empty():blocked_count+=1
+-		cells.append({"cell":[c.x,c.y],"blockers":causes})
+-	var reason:Dictionary=_r305_open_build_reason(kind,center,workers)
+-	# Objective collars and other-home protection are conservatively omitted
+-	# from suggested candidates; no hidden status/contested query.
+-	var public_guard:bool=false
+-	for flag:Dictionary in sim.outposts:
+-		if visible_now(flag.pos) and sim._visible(seat,flag.pos) and sim.map.distance(center-flag.pos)<=sim.map.yard_radius+2:public_guard=true;break
+-	for player:Dictionary in sim.players:
+-		if player.seat!=seat and visible_now(player.entry) and sim._visible(seat,player.entry) and sim.map.distance(center-player.entry)<=sim.map.yard_radius+1:public_guard=true;break
+-	var projection:Vector2=camera.unproject_position(where(center))
+-	return {"kind":kind,"cell":[center.x,center.y],"point":[projection.x,projection.y],"actual_native_footprint":cells,"footprint_count":cells.size(),"actual_static_road_cells":road,"known_blocked_cells":blocked_count,"known_reason_short":reason.get("short",""),"known_reason_detail":reason.get("detail",""),"native_local_clear_only":blocked_count==0 and reason.is_empty() and not public_guard,"full_current_visible":true,"native_legal_permission_claimed":false}
+-
+-func _r316_update_placement_ink():
+-	if not _r289_current_aim_ready() or pending.is_empty() or pending!=r316_attempt_kind or touch.positions.size()>1:
+-		if is_instance_valid(r316_ink):r316_ink.hide()
+-		if pending!=r316_attempt_kind:r316_attempt_kind="";r316_cache_key.clear();r316_cached_preview.clear()
+-		return
+-	var key:Array=[sim.get_instance_id(),sim.ticks,pending,r316_attempt_cell,picked_units().duplicate()]
+-	if key!=r316_cache_key:
+-		r316_cache_key=key
+-		r316_cached_preview=_r316_local_placement(pending,r316_attempt_cell,picked_units())
+-	if r316_cached_preview.is_empty():
+-		if is_instance_valid(r316_ink):r316_ink.hide()
+-		return
+-	if not is_instance_valid(r316_ink):
+-		r316_ink=R316PlacementInk.new();r316_ink.name="R316NativePlacementFootprint";add_child(r316_ink)
+-	var tile:Array[Vector2]=R316Footprint.vertices(sim.map);var polygons:Array=[]
+-	for row:Dictionary in r316_cached_preview.actual_native_footprint:
+-		var c:=Vector2i(row.cell[0],row.cell[1]);var center:Vector3=where(c)
+-		var polygon:=PackedVector2Array()
+-		for v:Vector2 in tile:polygon.append(camera.unproject_position(center+Vector3(v.x,.03,v.y)))
+-		polygons.append({"polygon":polygon,"blocked":not row.blockers.is_empty()})
+-	r316_ink.polygons=polygons;r316_ink.show();r316_ink.queue_redraw()
+-
+-func _r316_current_placement_candidates(exclusions:Array)->Dictionary:
+-	if not _r289_current_aim_ready() or not placement_ui_kind(pending):return {}
+-	var workers:Array=picked_units();var actor:Dictionary={}
+-	for id:int in workers:
+-		var a:Dictionary=sim._actor(seat,id,true)
+-		if not a.is_empty() and a.mode!="build":actor=a;break
+-	if actor.is_empty():return {}
+-	var origin:Vector2i=r316_attempt_cell if r316_attempt_kind==pending else actor.pos
+-	var candidates:Array=[];var vp:Rect2=get_viewport().get_visible_rect()
+-	# Tiny bounded current local scan. Every proposed cell still needs the
+-	# original authoritative build command; no path preflight or retries.
+-	for radius:int in [3,6,9]:
+-		for direction:Vector2i in sim.map.HEX_DIRS:
+-			var c:Vector2i=origin+direction*radius
+-			if not visible_now(c) or camera.is_position_behind(where(c)):continue
+-			var at:Vector2=camera.unproject_position(where(c))
+-			if not vp.has_point(at) or exclusions.any(func(r):return Rect2(r[0],r[1],r[2],r[3]).has_point(at)):continue
+-			var preview:Dictionary=_r316_local_placement(pending,c,workers)
+-			if preview.get("native_local_clear_only",false):candidates.append(preview)
+-			if candidates.size()>=3:break
+-		if candidates.size()>=3:break
+-	return {"schema":"vc-r316-visible-footprint-local-preview/1","tick":sim.ticks,"kind":pending,"actual_candidate_scan_limit":18,"candidates":candidates,"last_native_touch_preview":r316_cached_preview.duplicate(true),"native_legal_permission_claimed":false}
+-
+ func _r291_native_touch_state(ids:Array)->Dictionary:
+ 	var actual_picked:Array=picked_units().duplicate()
+ 	var requested:Array=ids.duplicate()
+@@ -371,9 +277,6 @@
+ 	if vp.has_point(pt):
+ 		var c:Vector2i=cell_at(ground_on_screen(pt))
+ 		if sim.map.distance(c)<sim.map.radius and visible_now(c) and sim._visible(seat,c):ground_cell=[c.x,c.y]
+-	var preview:Dictionary={}
+-	if not ground_cell.is_empty() and placement_ui_kind(pending) and not rally_mode and construction_retreat_actor<0:
+-		preview=_r316_local_placement(pending,Vector2i(ground_cell[0],ground_cell[1]),picked_units())
+ 	var prefix:Dictionary={"serial":serial,"model":str(model),"route_epoch":epoch,"native_event_instance":str(e.get_instance_id()),"native_entered_ms":entered_ms,"index":e.index,"pressed":e.pressed,"canceled":e.canceled,"device":e.device,"logical_point":[pt.x,pt.y],"viewport":[vp.position.x,vp.position.y,vp.size.x,vp.size.y],"native_direct_own_id":candidate if not direct.is_empty() else -1,"native_direct_own_actor":direct,"native_current_visible_ground_cell":ground_cell,"before":before}
+ 	# Ordinary base gameplay dispatch, exactly once, with the actual event.
+ 	# No native model tick is advanced by the observer.
+@@ -383,14 +286,6 @@
+ 	prefix["native_finished_ms"]=Time.get_ticks_msec()
+ 	prefix["same_native_tick"]=prefix.before.tick==prefix.after.tick
+ 	prefix["r312_native_paid_transition"]=_r312_native_paid_transition(prefix,prior_site_count)
+-	prefix["r316_native_visible_placement_footprint"]=preview
+-	if placement_ui_kind(String(prefix.before.pending)):
+-		if e.canceled or pending.is_empty() or touch.positions.size()>1:
+-			r316_attempt_kind="";r316_cache_key.clear();r316_cached_preview.clear()
+-		elif not preview.is_empty() and (e.pressed or prefix.after.placement_state=="rejected"):
+-			r316_attempt_kind=prefix.before.pending;r316_attempt_cell=Vector2i(preview.cell[0],preview.cell[1]);r316_cache_key.clear()
+-		_r316_update_placement_ink()
+-		prefix["r316_actual_native_placement_feedback_detail"]=placement_ui_feedback.get("detail","")
+ 	r291_event_rows.append(prefix)
+ 	if r291_event_rows.size()>R291_EVENT_HISTORY:r291_event_rows.pop_front()
+ 	var observation:Dictionary={"schema":"vc-r291-native-unhandled-touch-dispatch/1","model":str(model),"route_epoch":epoch,"last_serial":serial,"events":r291_event_rows,"actual_native_handler_observed":true,"actual_native_input_injected":false}
+@@ -569,7 +464,6 @@
+ 	if router!=null:result["route_epoch"]=router.r122_route_epoch
+ 	if active:
+ 		result.merge(_r122_observe_current_native_input(input_ready),true)
+-		if input_ready:result["r316_native_local_placement"]=_r316_current_placement_candidates(result.get("world_input_exclusions",[]))
+ 		result["r142_native_ground"]=r142_ground.receipt(self)
+ 		result["r142_native_keep"]=r142_keep.receipt(self)
+ 		result["r142_native_lighting"]=_r142_light_current_lighting_receipt()
+@@ -641,7 +535,6 @@
+ func refresh(delta:float):
+ 	super.refresh(delta)
+ 	r142_keep.r263_tick(self)
+-	_r316_update_placement_ink()
+ 
+ func focus_home():
+ 	super.focus_home()

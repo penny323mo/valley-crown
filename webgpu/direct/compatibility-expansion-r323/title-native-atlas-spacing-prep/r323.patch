@@ -1,0 +1,178 @@
+--- a/frontier_r158_native_title_modes.gd
++++ b/frontier_r158_native_title_modes.gd
+@@ -154,7 +154,8 @@
+ 			var btn:=card as Button
+ 			# Retain real Button text/callback/parent for native route and
+ 			# accessibility; detailed visual labels are noninteractive.
+-			for key:String in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_disabled_color"]:btn.add_theme_color_override(key,Color.TRANSPARENT)
++			for key:String in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color","font_disabled_color","font_outline_color"]:btn.add_theme_color_override(key,Color.TRANSPARENT)
++			btn.add_theme_constant_override("outline_size",0)
+ 			btn.clip_text=true
+ 			btn.add_theme_stylebox_override("normal",t._button_style(Color("#15261ee8"),Color("#877247")))
+ 			btn.add_theme_stylebox_override("hover",t._button_style(Color("#2b4634f0"),Color("#f1d49b")))
+@@ -179,10 +180,11 @@
+ func r306_layout_spec(width:float,height:float,minimum:float,gap:float)->Dictionary:
+ 	var columns:int=3 if width>=3.*maxf(minimum,172.)+gap*2. else 1
+ 	var cell_w:float=(width-gap*float(columns-1))/columns
+-	var normal_h:float=maxf(minimum,184. if columns==3 else 124.)
++	var normal_h:float=maxf(minimum,222. if columns==3 else 136.)
+ 	var rows_n:int=1 if columns==3 else 3
+-	var compact:bool=height<normal_h*rows_n+gap*float(rows_n-1)
+-	var card_h:float=maxf(minimum,70.) if compact else normal_h
++	var per_row:float=(height-gap*float(rows_n-1))/float(rows_n)
++	var compact:bool=per_row<maxf(minimum,172. if columns==3 else 116.)
++	var card_h:float=maxf(minimum,70.) if compact else minf(normal_h,per_row)
+ 	var total:float=card_h*rows_n+gap*float(rows_n-1)
+ 	return {"columns":columns,"card_height":card_h,"total":total,"compact":compact,"fits":cell_w>=maxf(minimum,172. if columns==3 else 182.) and total<=height}
+ 
+@@ -197,8 +199,26 @@
+ 		t._font(label,float(label.get_theme_font_size("font_size")-1))
+ 	return ceilf(maxf(label.get_combined_minimum_size().y,label.get_theme_font("font").get_height(label.get_theme_font_size("font_size"))))+2.
+ 
++var r323_atlas_geometry:Dictionary={}
++
++# ModeAtlas._draw requires (size-Vector2(10,8)) >= Vector2(25,20).
++# The 30-pixel floor leaves a real drawable margin, not a hidden slot.
++const R323_ATLAS_MIN_WIDTH:=37.
++const R323_ATLAS_MIN_HEIGHT:=30.
++
++func _r323_atlas_source_kind(count:int)->String:
++	return "authenticated_static_keep_and_objective_positions" if count==6 and r306_map_source_authenticated else "team_formation_only"
++
++func _r323_set_caption(label:Label,count:int):
++	label.text="主城與據點示意" if count==6 and r306_map_source_authenticated else "隊伍編制示意"
++
++func _r323_clear_native_button_ink(b:Button):
++	for key:String in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color","font_disabled_color","font_outline_color"]:b.add_theme_color_override(key,Color.TRANSPARENT)
++	b.add_theme_constant_override("outline_size",0)
++
+ func r306_place(t,area:Rect2,spec:Dictionary,gap:float,minimum:float,safe:Rect2):
+ 	layout_visible=bool(spec.fits);geometry_hold=not layout_visible;r306_columns=spec.columns;r306_compact=spec.compact
++	r323_atlas_geometry.clear()
+ 	var card_w:float=(area.size.x-gap*float(r306_columns-1))/r306_columns
+ 	var card_h:float=spec.card_height
+ 	var rects:Array[Rect2]=[]
+@@ -214,8 +234,8 @@
+ 		rects.append(rect)
+ 		var labels:Array=r306_card_labels[count];var atlas:Control=r306_atlas[count]
+ 		for label:Label in labels:label.show()
+-		if buttons.has(count):
+-			for key:String in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_disabled_color"]:buttons[count].add_theme_color_override(key,Color.TRANSPARENT)
++		if buttons.has(count):_r323_clear_native_button_ink(buttons[count])
++		_r323_set_caption(labels[4],count)
+ 		var pad:float=8.
+ 		var caption_gap:float=3.
+ 		var inner_w:float=card_w-pad*2.
+@@ -235,6 +255,9 @@
+ 			var spec_h:float=_r316_line(t,labels[2],13.,inner_w)
+ 			var state_h:float=_r316_line(t,labels[3],13.,inner_w)
+ 			var caption_h:float=_r316_line(t,labels[4],12.,inner_w)
++			if _r316_line_width(labels[4])>inner_w:
++				labels[4].text="據點示意" if count==6 and r306_map_source_authenticated else "編制示意"
++				caption_h=_r316_line(t,labels[4],12.,inner_w)
+ 			var name_y:float=pad+title_h+caption_gap
+ 			var top:float=name_y+name_h+caption_gap
+ 			var bottom:float=card_h-pad-state_h
+@@ -247,11 +270,18 @@
+ 			# Keep an honest schematic caption and real atlas only when the
+ 			# actual line heights leave enough drawing space.
+ 			var atlas_h:float=caption_y-top-caption_gap
+-			atlas.visible=atlas_h>=23.
+-			labels[4].visible=atlas.visible
++			# Preserve the native schematic in its own measured slot. If
++			# a shorter normal card cannot fit a separate caption, use the
++			# space from that row and put the truthful caption in the
++			# card's tooltip, never hide otherwise drawable atlas pixels.
++			var caption_fits:bool=atlas_h>=R323_ATLAS_MIN_HEIGHT and _r316_line_width(labels[4])<=inner_w
++			if not caption_fits:atlas_h=spec_y-top-caption_gap
++			atlas.visible=atlas_h>=R323_ATLAS_MIN_HEIGHT and inner_w>=R323_ATLAS_MIN_WIDTH
++			labels[4].visible=atlas.visible and caption_fits
++			card.tooltip_text=labels[4].text
+ 			if atlas.visible:
+ 				t._place(atlas,pad,top,inner_w,atlas_h)
+-				t._place(labels[4],pad,caption_y,inner_w,caption_h)
++				if labels[4].visible:t._place(labels[4],pad,caption_y,inner_w,caption_h)
+ 		else:
+ 			var left:float=card_w*.39
+ 			var aw:float=left-pad*2.
+@@ -261,12 +291,18 @@
+ 			var spec_h:float=_r316_line(t,labels[2],13.,tw)
+ 			var state_h:float=_r316_line(t,labels[3],12.,tw)
+ 			var caption_h:float=_r316_line(t,labels[4],12.,aw)
++			if _r316_line_width(labels[4])>aw:
++				labels[4].text="據點示意" if count==6 and r306_map_source_authenticated else "編制示意"
++				caption_h=_r316_line(t,labels[4],12.,aw)
+ 			var cy:float=card_h-pad-caption_h
+-			atlas.visible=(cy-pad-caption_gap)>=23.
+-			labels[4].visible=atlas.visible
++			var caption_fits:bool=_r316_line_width(labels[4])<=aw and cy-pad-caption_gap>=R323_ATLAS_MIN_HEIGHT
++			var atlas_h:float=cy-pad-caption_gap if caption_fits else card_h-pad*2.
++			atlas.visible=aw>=R323_ATLAS_MIN_WIDTH and atlas_h>=R323_ATLAS_MIN_HEIGHT
++			labels[4].visible=atlas.visible and caption_fits
++			card.tooltip_text=labels[4].text
+ 			if atlas.visible:
+-				t._place(atlas,pad,pad,aw,cy-pad-caption_gap)
+-				t._place(labels[4],pad,cy,aw,caption_h)
++				t._place(atlas,pad,pad,aw,atlas_h)
++				if labels[4].visible:t._place(labels[4],pad,cy,aw,caption_h)
+ 			var row_y:float=pad
+ 			t._place(labels[0],tx,row_y,tw,title_h);row_y+=title_h+caption_gap
+ 			t._place(labels[1],tx,row_y,tw,name_h);row_y+=name_h+caption_gap
+@@ -283,12 +319,32 @@
+ 			if not valid:
+ 				if i in [0,3]:layout_visible=false;geometry_hold=true
+ 				else:label.hide()
+-				if i==4:atlas.hide()
++				# Caption and diagram are independently defensible. A
++				# clipped caption does not invalidate a real map/formation.
++				if i==4:card.tooltip_text=label.text
+ 				continue
+ 			placed.append(lr)
++		if atlas.visible:
++			var ar:=Rect2(atlas.position,atlas.size)
++			if not Rect2(Vector2.ZERO,card.size).grow(-2.).encloses(ar) or ar.size.x<R323_ATLAS_MIN_WIDTH or ar.size.y<R323_ATLAS_MIN_HEIGHT or placed.any(func(pr):return pr.intersects(ar)):
++				atlas.hide();labels[4].hide()
++		var current_rect:=atlas.get_global_rect()
++		var label_rects:Array=[]
++		for i:int in range(labels.size()):
++			if labels[i].visible:
++				var q:Rect2=labels[i].get_global_rect()
++				label_rects.append({"role":i,"rect":[q.position.x,q.position.y,q.size.x,q.size.y]})
++		r323_atlas_geometry[count]={"source_kind":_r323_atlas_source_kind(count),"actual_authored_seats":r306_atlas[count].authored_positions.size(),"actual_authored_objectives":r306_atlas[count].authored_flags.size(),"actual_drawable":atlas.visible,"actual_rect":[current_rect.position.x,current_rect.position.y,current_rect.size.x,current_rect.size.y] if atlas.visible else [],"actual_caption_visible":labels[4].visible,"actual_caption_text":labels[4].text,"actual_visible_label_rects":label_rects,"compact":r306_compact}
++		if buttons.has(count):
++			r323_atlas_geometry[count]["actual_hover_pressed_font_alpha"]=buttons[count].get_theme_color("font_hover_pressed_color").a
+ 		atlas.queue_redraw()
+ 	if not layout_visible:
+ 		for card:Control in r306_cards.values():card.hide()
++		for count:int in r323_atlas_geometry:
++			r323_atlas_geometry[count]["actual_drawable"]=false
++			r323_atlas_geometry[count]["actual_rect"]=[]
++			r323_atlas_geometry[count]["actual_caption_visible"]=false
++			r323_atlas_geometry[count]["actual_visible_label_rects"]=[]
+ 	_r306_refresh_cards()
+ 
+ func _title():return title_ref.get_ref() if title_ref!=null else null
+@@ -388,6 +444,7 @@
+ 	return rows.size()>=2 and width>=float(rows.size())*maxf(minimum,80.)+float(rows.size()-1)*gap
+ 
+ func place(x:float,y:float,width:float,height:float,gap:float,minimum:float,show_choices:bool,font_size:float,safe:Rect2):
++	r323_atlas_geometry.clear()
+ 	var t=_title()
+ 	if not is_instance_valid(t):return
+ 	for count:int in r306_cards:
+@@ -400,6 +457,9 @@
+ 			b.add_theme_color_override("font_color",Color("#e5d8b6"))
+ 			b.add_theme_color_override("font_hover_color",Color("#fff2cc"))
+ 			b.add_theme_color_override("font_pressed_color",Color("#fff2cc"))
++			b.add_theme_color_override("font_hover_pressed_color",Color("#fff2cc"))
++			b.add_theme_color_override("font_focus_color",Color("#fff2cc"))
++			b.add_theme_color_override("font_disabled_color",Color("#b9c0b2"))
+ 	layout_visible=show_choices and can_layout(width,minimum,gap)
+ 	geometry_hold=rows.size()>=2 and not layout_visible
+ 	var n:=buttons.size()
+@@ -457,4 +517,4 @@
+ 			if not is_instance_valid(b) or not b.is_visible_in_tree():continue
+ 			var r:Rect2=b.get_global_rect()
+ 			visible.append({"count":n,"rect":[r.position.x,r.position.y,r.size.x,r.size.y],"enabled":not b.disabled,"actual_selected":b.button_pressed,"actual_pressed_connections":b.pressed.get_connections().size()})
+-	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":last_dispatch_count,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r306_actual_raster_verified":false}
++	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":last_dispatch_count,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r323_actual_atlas_layout":r323_atlas_geometry.duplicate(true),"r306_actual_raster_verified":false}

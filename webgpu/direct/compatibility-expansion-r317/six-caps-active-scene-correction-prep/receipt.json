@@ -1,0 +1,135 @@
+{
+  "actual_failed_r315_pack_sha256": "dc57bd7368532c75c3e12e18615854cac8f7215b426753d8c2287e4c5820cf1c",
+  "actual_failed_r315_receipt_sha256": "6238ab1cedef58a5af39f66ec7d64b7f4ae5c83a2b69f5d996646dd1de89f85b",
+  "actual_imported_fit_offline_cases": [
+    {
+      "actual_imported_fit_bounds": [
+        [
+          -16.05,
+          11.021,
+          -2.375
+        ],
+        [
+          -8.15,
+          12.701,
+          -0.7250000000000003
+        ]
+      ],
+      "part": "cap -1",
+      "within_original_deck": true
+    },
+    {
+      "actual_imported_fit_bounds": [
+        [
+          8.15,
+          11.021,
+          -2.375
+        ],
+        [
+          16.05,
+          12.701,
+          -0.7250000000000003
+        ]
+      ],
+      "part": "cap 1",
+      "within_original_deck": true
+    },
+    {
+      "actual_imported_fit_bounds": [
+        [
+          -3.9000000000000004,
+          0.02,
+          9.745
+        ],
+        [
+          3.9000000000000004,
+          8.62,
+          12.295
+        ]
+      ],
+      "actual_projected_aperture_overlapping_triangles": 0,
+      "part": "gate"
+    }
+  ],
+  "actual_imported_trim_arrays": {
+    "cap": {
+      "actual_imported_array_format": "0x800001037",
+      "actual_packed_positions_bounds": [
+        0.8789615631103516,
+        7.027763843536377,
+        -0.0005417579086497426,
+        1.6602718830108643,
+        1.5777716636657715,
+        7.410239219665527
+      ],
+      "actual_source_indices": 1722,
+      "actual_source_triangles": 574,
+      "actual_source_vertices": 529,
+      "attribute_payload_sha256": "126c465346d91deef49b160b82003892b212db958256ccee2346162f79d02605",
+      "index_payload_sha256": "ca226d68199884f143c670a4fc936dc6160c28ab40b72b84fbc76bed3249c5c6",
+      "material": "modular_fort_01_trim_1",
+      "mesh_name": "fort_curtain_Plane_017",
+      "vertex_payload_sha256": "e916ffd1cd06bc0058e5ba996297d696ff451c36fcb9f26f1f85e631f803973f"
+    },
+    "gate": {
+      "actual_imported_array_format": "0x800001037",
+      "actual_packed_positions_bounds": [
+        -0.12219410389661789,
+        -0.01069059781730175,
+        -0.0005412810714915395,
+        2.6614255905151367,
+        8.616226196289062,
+        7.4102373123168945
+      ],
+      "actual_source_indices": 2952,
+      "actual_source_triangles": 984,
+      "actual_source_vertices": 910,
+      "attribute_payload_sha256": "244407874af8ad35a69e9f2ce6d75333da7dae0c7134c537def6b85414392be9",
+      "index_payload_sha256": "202118ca67cba728a205dd80f312c1149b40da28d9f6e77ab8681efaf79a3bbc",
+      "material": "modular_fort_01_trim_1",
+      "mesh_name": "fort_Plane_019",
+      "vertex_payload_sha256": "5cd22aa08878ce77ce92b9a10e8a35bf1a6f0ea2764e054bb573c6f5eec8a8ef"
+    }
+  },
+  "actual_mobile_verified": false,
+  "actual_native_runtime_render_verified": false,
+  "actual_original_native_deck_aperture_query_fog_and_actor_ray_guard_source_preserved": true,
+  "actual_previous_pack_pins": {
+    ".godot/imported/fort.gltf-10b00b4f73055382be6b469ca63b1565.scn": "4bb64f2c5c2973733e3d0ab814ca52bf68b8980c39eb15b23dca0d46b00235a0",
+    ".godot/imported/fort_curtain.gltf-1e09bb48b6fc0b45091111b92ae75af8.scn": "a64b4f6180101e79cee2b7e05ca957ea579230e4ae1e2612f1642c12f5f6b568",
+    "art/fort/fort.gltf.import": "a4619e32e4c43e415ce15d7068ff912f686c32bb79394b28cd0c578cca514fce",
+    "art/fort/fort_curtain.gltf.import": "c7c18161793eae0fd5235a80d7f5b60bd7bf61559209a2598c83e7b3fc06a48b"
+  },
+  "actual_raw_source_sha256": {
+    "art/fort/fort.gltf": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e",
+    "art/fort/fort_curtain.gltf": "4f371cb63a571edcf1dadd658b91f99ff511e7cd7f23554af387f9166ef133df",
+    "art/fort/modular_fort_01.bin": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57"
+  },
+  "actual_source_glTF_active_nodes": {
+    "cap": [
+      10,
+      14
+    ],
+    "gate": [
+      1,
+      2,
+      6,
+      12,
+      17
+    ]
+  },
+  "after_sha256": "868b71997aebfa71e03b872c05ac572c1e0f0eafdd70783f2bbc860b0d0a86a5",
+  "base_import_sha256": "4e9227d2303defff5f70097aa52344d190bdbcd032ab01a55436449eb271d8a2",
+  "before_sha256": "0fa89eea34506da28e70223bdcd8eeb05eacf54416446c8d993979de5d37ba25",
+  "candidate_full_ledger_sha256": "b618e1db935b659ab172e5e9580d0dd8aecf5cc4bea450a4d2133e9402dabd5e",
+  "candidate_source_ledger_sha256": "29e610080b40212093c373759ec8bc5bf3f2d9cb9a9bf73c4e7de840336fa5ea",
+  "candidate_source_patch_sha256": "02c11b55a19e4dbfacdc984ef56bf553fcc9513bc02894fc28ba70a06b3e32bf",
+  "forward_reverse_patch_exact": true,
+  "imports_unchanged": 806,
+  "root_cause": "complete fort glTF active scene excludes node10 although mesh definition 10 exists; actual packed imported scene lacks cap node; exact existing curtain source active scene includes same mesh",
+  "schema": "vc-r317-six-caps-active-scene-correction-source-only/1",
+  "source_count": 2636,
+  "source_file": "frontier_r306_six_fort_caps.gd",
+  "status": "source_only_no_runtime",
+  "total_count": 3532
+}

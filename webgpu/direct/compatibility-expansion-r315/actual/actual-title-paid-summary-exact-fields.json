@@ -1,0 +1,4492 @@
+{
+  "actual_arrival_pass": false,
+  "actual_authoritative_site_completion_pass": false,
+  "actual_browser_run": true,
+  "actual_build_mode_finished_observed": false,
+  "actual_cap_bracket_qualified": false,
+  "actual_cap_scope": {
+    "actual_unique_source_triangles": null,
+    "post": {
+      "actual_current_parts": [],
+      "actual_current_safe": false,
+      "actual_raster_verified": false,
+      "actual_retained_gate_aperture": {},
+      "actual_source_deck_support": [],
+      "actual_source_fort_sha256": "",
+      "actual_total_source_triangles": 0,
+      "error": "exact original trim surface dimensions or index counts held",
+      "original_native_query_unchanged": false,
+      "phone_verified": false,
+      "schema": "vc-r306-authentic-six-keep-coping-arch/1"
+    },
+    "pre": {
+      "actual_current_parts": [],
+      "actual_current_safe": false,
+      "actual_raster_verified": false,
+      "actual_retained_gate_aperture": {},
+      "actual_source_deck_support": [],
+      "actual_source_fort_sha256": "",
+      "actual_total_source_triangles": 0,
+      "error": "",
+      "original_native_query_unchanged": false,
+      "phone_verified": false,
+      "schema": "vc-r306-authentic-six-keep-coping-arch/1"
+    }
+  },
+  "actual_compact_current_aim_age_limit_ms": 100,
+  "actual_construction_completion_unverified": true,
+  "actual_construction_progress_visual_pending_manual_review": false,
+  "actual_exact_event_time_debit_seen": false,
+  "actual_exact_net_45wood_debit_seen": false,
+  "actual_forecourt_bracket_qualified": false,
+  "actual_foundation_visual_pending_manual_review": false,
+  "actual_host_aim_stale_at_place_native_house": true,
+  "actual_host_aim_stale_at_stable_worker_select": true,
+  "actual_host_compact_age_diagnostic_only_at_down": true,
+  "actual_house_armed": true,
+  "actual_house_bank_before_arm": [
+    147,
+    158,
+    48
+  ],
+  "actual_house_placement_candidate": {
+    "actual_reference_sha256": "acd1a8dc3166717b03675f564475c2e7df482ed037620ae7bfd3952d37367880",
+    "actual_visible_neighborhood_radius_cells": 3,
+    "candidate": {
+      "actualModelTick": 184,
+      "actualSelectedId": 3,
+      "cell": [
+        47,
+        -119
+      ],
+      "css": [
+        705.6629231770831,
+        423.9159749348962
+      ],
+      "currentFog": true,
+      "dist": 7,
+      "logical": [
+        529.2471923828123,
+        317.93698120117216
+      ]
+    },
+    "native_empty_legal_prevalidated": false,
+    "published_bank_before_touch": [
+      155,
+      166,
+      56
+    ]
+  },
+  "actual_hud_geometry_bracket_qualified": true,
+  "actual_hud_opening_scope": {
+    "actual_pinned_visible_portraits_post": [
+      {
+        "actual_44css_target_verified": true,
+        "actual_css_hit_size": [
+          72,
+          94.6666717529297
+        ],
+        "actual_enabled": true,
+        "actual_icon_size": [
+          512,
+          512
+        ],
+        "actual_icon_source": "res://ui/portraits/r93/villager.png",
+        "actual_inside_safe": true,
+        "actual_logical_hit_size": [
+          54,
+          71
+        ],
+        "actual_native_pressed_signals_unchanged": true,
+        "actual_rect": [
+          535,
+          14,
+          54,
+          71
+        ],
+        "name": "R119SelectVisibleWorker",
+        "text": "\u6751\u6c11"
+      }
+    ],
+    "actual_pinned_visible_portraits_pre": [
+      {
+        "actual_44css_target_verified": true,
+        "actual_css_hit_size": [
+          72,
+          94.6666717529297
+        ],
+        "actual_enabled": true,
+        "actual_icon_size": [
+          512,
+          512
+        ],
+        "actual_icon_source": "res://ui/portraits/r93/villager.png",
+        "actual_inside_safe": true,
+        "actual_logical_hit_size": [
+          54,
+          71
+        ],
+        "actual_native_pressed_signals_unchanged": true,
+        "actual_rect": [
+          535,
+          14,
+          54,
+          71
+        ],
+        "name": "R119SelectVisibleWorker",
+        "text": "\u6751\u6c11"
+      }
+    ],
+    "post": {
+      "actual_all_native_pressed_signals_unchanged": true,
+      "actual_all_visible_44css_targets": true,
+      "actual_city_actions_remain_native": true,
+      "actual_css_measurement": true,
+      "actual_css_scale": 1.33333333333333,
+      "actual_geometry_hold": false,
+      "actual_instrument_skin": {
+        "actual_commands_original": true,
+        "actual_layout_held_for_button": false,
+        "actual_map_area": [
+          9,
+          24,
+          166,
+          166
+        ],
+        "actual_map_original": true,
+        "actual_map_skin": true,
+        "actual_map_square": true,
+        "actual_mounted": true,
+        "actual_native_icons": {
+          "command_close": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              832,
+              471,
+              110,
+              54
+            ],
+            "actual_visible": false
+          },
+          "command_open": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              832,
+              471,
+              112,
+              54
+            ],
+            "actual_visible": true
+          },
+          "expand": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              203,
+              474,
+              54,
+              54
+            ],
+            "actual_visible": true
+          },
+          "home": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              772,
+              14,
+              54,
+              54
+            ],
+            "actual_visible": true
+          },
+          "menu": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              830,
+              14,
+              54,
+              54
+            ],
+            "actual_visible": true
+          },
+          "pause": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              894,
+              12,
+              54,
+              54
+            ],
+            "actual_visible": true
+          },
+          "worker": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              535,
+              14,
+              54,
+              71
+            ],
+            "actual_visible": true
+          }
+        },
+        "actual_raster_verified": false,
+        "r191_native_instrument_strip": {
+          "actual_group_rects": [
+            [
+              12,
+              12,
+              583,
+              75
+            ],
+            [
+              769,
+              12,
+              118,
+              58
+            ],
+            [
+              894,
+              12,
+              54,
+              54
+            ]
+          ],
+          "actual_rail_noninteractive": true,
+          "actual_raster_verified": false,
+          "actual_roster": {
+            "actual_idle_worker_count": 0,
+            "actual_living_troops": 2,
+            "actual_native_troop_cap": 14,
+            "actual_paid_queued_troops": 0,
+            "actual_used_troop_capacity": 2,
+            "actual_worker_cap": 12,
+            "actual_worker_count": 7
+          },
+          "actual_roster_text": "\u67517/12 \u95920  \u8ecd2/14",
+          "actual_roster_visible": true,
+          "actual_worker_portrait_dimensions": [
+            512,
+            512
+          ],
+          "actual_worker_portrait_source": "res://ui/portraits/r93/villager.png",
+          "schema": "vc-r191-native-tactical-instrument-rail/1"
+        },
+        "schema": "vc-r126-tactical-field-console/1"
+      },
+      "actual_mounted": true,
+      "actual_native_buttons": [
+        {
+          "actual_44css_target_verified": true,
+          "actual_css_hit_size": [
+            72,
+            72
+          ],
+          "actual_enabled": true,
+          "actual_icon_size": [
+            40,
+            40
+          ],
+          "actual_icon_source": "",
+          "actual_inside_safe": true,
+          "actual_logical_hit_size": [
+            54,
+            54
+          ],
+          "actual_native_pressed_signals_unchanged": true,
+          "actual_rect": [
+            772,
+            14,
+            54,
+            54
+          ],
+          "name": "TeamHome",
+          "text": "\u4e3b\u57ce"
+        },
+        {
+          "actual_44css_target_verified": true,
+          "actual_css_hit_size": [
+            72,
+            72
+          ],
+          "actual_enabled": true,
+          "actual_icon_size": [
+            40,
+            40
+          ],
+          "actual_icon_source": "",
+          "actual_inside_safe": true,
+          "actual_logical_hit_size": [
+            54,
+            54
+          ],
+          "actual_native_pressed_signals_unchanged": true,
+          "actual_rect": [
+            830,
+            14,
+            54,
+            54
+          ],
+          "name": "RealmMatchMenu",
+          "text": "\u6230\u5c40"
+        },
+        {
+          "actual_44css_target_verified": true,
+          "actual_css_hit_size": [
+            72,
+            72
+          ],
+          "actual_enabled": true,
+          "actual_icon_size": [
+            40,
+            40
+          ],
+          "actual_icon_source": "",
+          "actual_inside_safe": true,
+          "actual_logical_hit_size": [
+            54,
+            54
+          ],
+          "actual_native_pressed_signals_unchanged": true,
+          "actual_rect": [
+            894,
+            12,
+            54,
+            54
+          ],
+          "name": "PauseMatch",
+          "text": "\u66ab\u505c"
+        },
+        {
+          "actual_44css_target_verified": true,
+          "actual_css_hit_size": [
+            72,
+            72
+          ],
+          "actual_enabled": true,
+          "actual_icon_size": [
+            40,
+            40
+          ],
+          "actual_icon_source": "",
+          "actual_inside_safe": true,
+          "actual_logical_hit_size": [
+            54,
+            54
+          ],
+          "actual_native_pressed_signals_unchanged": true,
+          "actual_rect": [
+            203,
+            474,
+            54,
+            54
+          ],
+          "name": "ExpandTacticalMap",
+          "text": "\u5927\u5716"
+        },
+        {
+          "actual_44css_target_verified": true,
+          "actual_css_hit_size": [
+            72,
+            94.6666717529297
+          ],
+          "actual_enabled": true,
+          "actual_icon_size": [
+            512,
+            512
+          ],
+          "actual_icon_source": "res://ui/portraits/r93/villager.png",
+          "actual_inside_safe": true,
+          "actual_logical_hit_size": [
+            54,
+            71
+          ],
+          "actual_native_pressed_signals_unchanged": true,
+          "actual_rect": [
+            535,
+            14,
+            54,
+            71
+          ],
+          "name": "R119SelectVisibleWorker",
+          "text": "\u6751\u6c11"
+        },
+        {
+          "actual_44css_target_verified": true,
+          "actual_css_hit_size": [
+            149.333343505859,
+            72
+          ],
+          "actual_enabled": true,
+          "actual_icon_size": [
+            40,
+            40
+          ],
+          "actual_icon_source": "",
+          "actual_inside_safe": true,
+          "actual_logical_hit_size": [
+            112,
+            54
+          ],
+          "actual_native_pressed_signals_unchanged": true,
+          "actual_rect": [
+            832,
+            471,
+            112,
+            54
+          ],
+          "name": "CompactGridReopen",
+          "text": "\u6307\u4ee4"
+        }
+      ],
+      "actual_original_command_grid": true,
+      "actual_original_minimap": true,
+      "actual_original_pause": true,
+      "actual_raster_verified": false,
+      "actual_safe_rect": [
+        12,
+        12,
+        936,
+        516
+      ],
+      "actual_visible_icon_buttons": 6,
+      "phone_verified": false,
+      "schema": "vc-r301-six-native-field-hud/1"
+    },
+    "pre": {
+      "actual_all_native_pressed_signals_unchanged": true,
+      "actual_all_visible_44css_targets": true,
+      "actual_city_actions_remain_native": true,
+      "actual_css_measurement": true,
+      "actual_css_scale": 1.33333333333333,
+      "actual_geometry_hold": false,
+      "actual_instrument_skin": {
+        "actual_commands_original": true,
+        "actual_layout_held_for_button": false,
+        "actual_map_area": [
+          9,
+          24,
+          166,
+          166
+        ],
+        "actual_map_original": true,
+        "actual_map_skin": true,
+        "actual_map_square": true,
+        "actual_mounted": true,
+        "actual_native_icons": {
+          "command_close": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              832,
+              471,
+              110,
+              54
+            ],
+            "actual_visible": false
+          },
+          "command_open": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              832,
+              471,
+              112,
+              54
+            ],
+            "actual_visible": true
+          },
+          "expand": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              203,
+              474,
+              54,
+              54
+            ],
+            "actual_visible": true
+          },
+          "home": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              772,
+              14,
+              54,
+              54
+            ],
+            "actual_visible": true
+          },
+          "menu": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              830,
+              14,
+              54,
+              54
+            ],
+            "actual_visible": true
+          },
+          "pause": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              894,
+              12,
+              54,
+              54
+            ],
+            "actual_visible": true
+          },
+          "worker": {
+            "actual_icon": true,
+            "actual_pressed_connections": 1,
+            "actual_rect": [
+              535,
+              14,
+              54,
+              71
+            ],
+            "actual_visible": true
+          }
+        },
+        "actual_raster_verified": false,
+        "r191_native_instrument_strip": {
+          "actual_group_rects": [
+            [
+              12,
+              12,
+              583,
+              75
+            ],
+            [
+              769,
+              12,
+              118,
+              58
+            ],
+            [
+              894,
+              12,
+              54,
+              54
+            ]
+          ],
+          "actual_rail_noninteractive": true,
+          "actual_raster_verified": false,
+          "actual_roster": {
+            "actual_idle_worker_count": 0,
+            "actual_living_troops": 2,
+            "actual_native_troop_cap": 14,
+            "actual_paid_queued_troops": 0,
+            "actual_used_troop_capacity": 2,
+            "actual_worker_cap": 12,
+            "actual_worker_count": 7
+          },
+          "actual_roster_text": "\u67517/12 \u95920  \u8ecd2/14",
+          "actual_roster_visible": true,
+          "actual_worker_portrait_dimensions": [
+            512,
+            512
+          ],
+          "actual_worker_portrait_source": "res://ui/portraits/r93/villager.png",
+          "schema": "vc-r191-native-tactical-instrument-rail/1"
+        },
+        "schema": "vc-r126-tactical-field-console/1"
+      },
+      "actual_mounted": true,
+      "actual_native_buttons": [
+        {
+          "actual_44css_target_verified": true,
+          "actual_css_hit_size": [
+            72,
+            72
+          ],
+          "actual_enabled": true,
+          "actual_icon_size": [
+            40,
+            40
+          ],
+          "actual_icon_source": "",
+          "actual_inside_safe": true,
+          "actual_logical_hit_size": [
+            54,
+            54
+          ],
+          "actual_native_pressed_signals_unchanged": true,
+          "actual_rect": [
+            772,
+            14,
+            54,
+            54
+          ],
+          "name": "TeamHome",
+          "text": "\u4e3b\u57ce"
+        },
+        {
+          "actual_44css_target_verified": true,
+          "actual_css_hit_size": [
+            72,
+            72
+          ],
+          "actual_enabled": true,
+          "actual_icon_size": [
+            40,
+            40
+          ],
+          "actual_icon_source": "",
+          "actual_inside_safe": true,
+          "actual_logical_hit_size": [
+            54,
+            54
+          ],
+          "actual_native_pressed_signals_unchanged": true,
+          "actual_rect": [
+            830,
+            14,
+            54,
+            54
+          ],
+          "name": "RealmMatchMenu",
+          "text": "\u6230\u5c40"
+        },
+        {
+          "actual_44css_target_verified": true,
+          "actual_css_hit_size": [
+            72,
+            72
+          ],
+          "actual_enabled": true,
+          "actual_icon_size": [
+            40,
+            40
+          ],
+          "actual_icon_source": "",
+          "actual_inside_safe": true,
+          "actual_logical_hit_size": [
+            54,
+            54
+          ],
+          "actual_native_pressed_signals_unchanged": true,
+          "actual_rect": [
+            894,
+            12,
+            54,
+            54
+          ],
+          "name": "PauseMatch",
+          "text": "\u66ab\u505c"
+        },
+        {
+          "actual_44css_target_verified": true,
+          "actual_css_hit_size": [
+            72,
+            72
+          ],
+          "actual_enabled": true,
+          "actual_icon_size": [
+            40,
+            40
+          ],
+          "actual_icon_source": "",
+          "actual_inside_safe": true,
+          "actual_logical_hit_size": [
+            54,
+            54
+          ],
+          "actual_native_pressed_signals_unchanged": true,
+          "actual_rect": [
+            203,
+            474,
+            54,
+            54
+          ],
+          "name": "ExpandTacticalMap",
+          "text": "\u5927\u5716"
+        },
+        {
+          "actual_44css_target_verified": true,
+          "actual_css_hit_size": [
+            72,
+            94.6666717529297
+          ],
+          "actual_enabled": true,
+          "actual_icon_size": [
+            512,
+            512
+          ],
+          "actual_icon_source": "res://ui/portraits/r93/villager.png",
+          "actual_inside_safe": true,
+          "actual_logical_hit_size": [
+            54,
+            71
+          ],
+          "actual_native_pressed_signals_unchanged": true,
+          "actual_rect": [
+            535,
+            14,
+            54,
+            71
+          ],
+          "name": "R119SelectVisibleWorker",
+          "text": "\u6751\u6c11"
+        },
+        {
+          "actual_44css_target_verified": true,
+          "actual_css_hit_size": [
+            149.333343505859,
+            72
+          ],
+          "actual_enabled": true,
+          "actual_icon_size": [
+            40,
+            40
+          ],
+          "actual_icon_source": "",
+          "actual_inside_safe": true,
+          "actual_logical_hit_size": [
+            112,
+            54
+          ],
+          "actual_native_pressed_signals_unchanged": true,
+          "actual_rect": [
+            832,
+            471,
+            112,
+            54
+          ],
+          "name": "CompactGridReopen",
+          "text": "\u6307\u4ee4"
+        }
+      ],
+      "actual_original_command_grid": true,
+      "actual_original_minimap": true,
+      "actual_original_pause": true,
+      "actual_raster_verified": false,
+      "actual_safe_rect": [
+        12,
+        12,
+        936,
+        516
+      ],
+      "actual_visible_icon_buttons": 6,
+      "phone_verified": false,
+      "schema": "vc-r301-six-native-field-hud/1"
+    }
+  },
+  "actual_hud_portrait_before_or_selected_qualified": true,
+  "actual_idle_soldier_selection_pass": false,
+  "actual_masonry_bracket_qualified": true,
+  "actual_move_aim_fresh_at_down": false,
+  "actual_move_down_diagnostic": {
+    "actual_compact_age_at_down_ms": 29.799999997019768,
+    "actual_down_minus_observation_ms": 2764.5,
+    "actual_observed_selection_row": {
+      "cargo": 0,
+      "cell": [
+        42,
+        -112
+      ],
+      "id": 3,
+      "kind": "worker",
+      "mode": "gather",
+      "native_classifier_direct_id": 3,
+      "point": [
+        605.18115234375,
+        396.755706787109
+      ],
+      "stationary_across_ticks": true
+    }
+  },
+  "actual_move_pass": false,
+  "actual_native_construction_ground": [
+    47,
+    -119
+  ],
+  "actual_native_construction_post_actor": {
+    "cargo": 0,
+    "cell": [
+      42,
+      -112
+    ],
+    "goal": [
+      42,
+      -112
+    ],
+    "id": 3,
+    "kind": "worker",
+    "mode": "gather",
+    "path_count": 3,
+    "path_cursor": 3
+  },
+  "actual_native_construction_pre_actor": {
+    "cargo": 0,
+    "cell": [
+      42,
+      -112
+    ],
+    "goal": [
+      42,
+      -112
+    ],
+    "id": 3,
+    "kind": "worker",
+    "mode": "gather",
+    "path_count": 3,
+    "path_cursor": 3
+  },
+  "actual_native_event_time_dispatch_authoritative": true,
+  "actual_native_move_dispatch_pass": false,
+  "actual_native_route_compact_selected_crosscheck": true,
+  "actual_native_selection_dispatch_pass": true,
+  "actual_optional_terrain_hold": "actual_current_2k_terrain_before_capture",
+  "actual_paid_house_button_scope": [
+    {
+      "actual_44css_target_verified": true,
+      "actual_css_hit_size": [
+        122.66667175293,
+        178.66667175293
+      ],
+      "actual_enabled": true,
+      "actual_icon_size": [
+        512,
+        512
+      ],
+      "actual_icon_source": "res://ui/portraits/r104/house.png",
+      "actual_inside_safe": true,
+      "actual_logical_hit_size": [
+        92,
+        134
+      ],
+      "actual_native_pressed_signals_unchanged": true,
+      "actual_rect": [
+        852,
+        285,
+        92,
+        134
+      ],
+      "name": "GrandAction0",
+      "text": "\u6c11\u5c45 45\u6728\n+3\u6751 +6\u5175"
+    }
+  ],
+  "actual_paid_house_dispatch_pass": false,
+  "actual_pause_return_pass": false,
+  "actual_r312_paid_site_event_time": {},
+  "actual_route_pass": true,
+  "actual_same_r303_opening_ground_projection": true,
+  "actual_screenshot_pass": true,
+  "actual_selection_aim_fresh_at_down": false,
+  "actual_selection_down_diagnostic": {
+    "actual_compact_age_at_down_ms": 18.299999997019768,
+    "actual_down_minus_observation_ms": 3613.8999999910593,
+    "actual_observed_selection_row": {
+      "cargo": 0,
+      "cell": [
+        42,
+        -112
+      ],
+      "id": 3,
+      "kind": "worker",
+      "mode": "gather",
+      "native_classifier_direct_id": 3,
+      "point": [
+        605.18115234375,
+        396.755706787109
+      ],
+      "stationary_across_ticks": true
+    },
+    "actual_point_delta_logical_px": 1.5258789460403932e-05
+  },
+  "actual_selection_pass": true,
+  "actual_selection_scope": "actual current worker selected for house construction",
+  "actual_stale_aim_inconclusive": false,
+  "actual_terrain_bracket_qualified": true,
+  "actual_terrain_scope": {
+    "actual_existing_gl_limits_post": {
+      "buffer": [
+        1280,
+        720
+      ],
+      "maxCombinedTextureImageUnits": 64,
+      "maxTextureImageUnits": 32,
+      "notLost": true
+    },
+    "actual_existing_gl_limits_pre": {
+      "buffer": [
+        1280,
+        720
+      ],
+      "maxCombinedTextureImageUnits": 64,
+      "maxTextureImageUnits": 32,
+      "notLost": true
+    },
+    "actual_fog_route_and_current_road_binding_qualified": true,
+    "actual_gpu_sampler_active_count_measured": false,
+    "actual_gpu_texture_format_or_coverage_percent_measured": false,
+    "actual_iPhone_compatible": false,
+    "actual_prior_r303_ground": {
+      "actual_bound": true,
+      "actual_diffuse_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_height_or_query_changed": false,
+      "actual_mask_dimensions": [
+        337,
+        337
+      ],
+      "actual_mature_road_claim": false,
+      "actual_native_hex_mask": true,
+      "actual_native_home_feeders": 60,
+      "actual_normal_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_primary_routes": 18,
+      "actual_raster_verified": false,
+      "actual_same_native_mesh_and_transform": true,
+      "r289_actual_diffuse_and_normal_width": [
+        2048,
+        2048
+      ],
+      "r289_actual_layout_identity": "v218_parallel_fronts_equal_service_geometry_v1",
+      "r289_actual_photo_parity": true,
+      "r289_actual_road_mask_dimensions": [
+        674,
+        674
+      ],
+      "r289_actual_source_manifest_sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+      "r289_original_roughness_map_bound": false,
+      "r289_world_photo_scales": [
+        0.32,
+        0.41
+      ],
+      "reason": "",
+      "schema": "vc-r142-six-native-2k-ground/1",
+      "source_normal_sha256": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "source_shader_sha256": "8e6f01e6fbfd886de23a90ad63b281a5027c162ee834db02073e5fa9aa75ca4b"
+    },
+    "actual_same_projection_not_full_camera_pose": true,
+    "actual_shader_error_count": 0,
+    "original_roughness_bound": false,
+    "post": {
+      "actual_bound": true,
+      "actual_diffuse_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_height_or_query_changed": false,
+      "actual_mask_dimensions": [
+        337,
+        337
+      ],
+      "actual_mature_road_claim": false,
+      "actual_native_hex_mask": true,
+      "actual_native_home_feeders": 60,
+      "actual_normal_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_primary_routes": 18,
+      "actual_raster_verified": false,
+      "actual_same_native_mesh_and_transform": true,
+      "r289_actual_diffuse_and_normal_width": [
+        2048,
+        2048
+      ],
+      "r289_actual_layout_identity": "v218_parallel_fronts_equal_service_geometry_v1",
+      "r289_actual_photo_parity": true,
+      "r289_actual_road_mask_dimensions": [
+        674,
+        674
+      ],
+      "r289_actual_source_manifest_sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+      "r289_original_roughness_map_bound": false,
+      "r289_world_photo_scales": [
+        0.32,
+        0.41
+      ],
+      "reason": "",
+      "schema": "vc-r142-six-native-2k-ground/1",
+      "source_normal_sha256": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "source_shader_sha256": "8e6f01e6fbfd886de23a90ad63b281a5027c162ee834db02073e5fa9aa75ca4b"
+    },
+    "pre": {
+      "actual_bound": true,
+      "actual_diffuse_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_height_or_query_changed": false,
+      "actual_mask_dimensions": [
+        337,
+        337
+      ],
+      "actual_mature_road_claim": false,
+      "actual_native_hex_mask": true,
+      "actual_native_home_feeders": 60,
+      "actual_normal_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_primary_routes": 18,
+      "actual_raster_verified": false,
+      "actual_same_native_mesh_and_transform": true,
+      "r289_actual_diffuse_and_normal_width": [
+        2048,
+        2048
+      ],
+      "r289_actual_layout_identity": "v218_parallel_fronts_equal_service_geometry_v1",
+      "r289_actual_photo_parity": true,
+      "r289_actual_road_mask_dimensions": [
+        674,
+        674
+      ],
+      "r289_actual_source_manifest_sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+      "r289_original_roughness_map_bound": false,
+      "r289_world_photo_scales": [
+        0.32,
+        0.41
+      ],
+      "reason": "",
+      "schema": "vc-r142-six-native-2k-ground/1",
+      "source_normal_sha256": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "source_shader_sha256": "8e6f01e6fbfd886de23a90ad63b281a5027c162ee834db02073e5fa9aa75ca4b"
+    },
+    "prior_screenshot_sha256": "c6ec29f3b497bcd2b722ca794db32aff510e2777c5d124b7c76b1ce339fef647",
+    "source_declared_sampler2D_count": 23,
+    "source_road_rg8_format_verified_by_pinned_source_only": true
+  },
+  "actual_title_screenshot_pass": true,
+  "actual_visual_binding_scope": {
+    "actual_bark_and_leaf_normals_not_2k": true,
+    "actual_optional_curtain_observed_current": true,
+    "keep_post": {
+      "actual_curtain_masonry": [
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "mesh_triangles": 2534,
+          "normal_pixels": 2048,
+          "normal_scale": 0.270000010728836,
+          "role": "wall",
+          "slot": 0,
+          "tint": [
+            0.779999971389771,
+            0.810000002384186,
+            0.800000011920929
+          ],
+          "world_uv_scale": 0.680000007152557
+        },
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "mesh_triangles": 2534,
+          "normal_pixels": 2048,
+          "normal_scale": 0.180000007152557,
+          "role": "cap",
+          "slot": 1,
+          "tint": [
+            0.910000026226044,
+            0.920000016689301,
+            0.879999995231628
+          ],
+          "world_uv_scale": 0.680000007152557
+        }
+      ],
+      "actual_mesh_roles": {
+        "dark_l1": 1260,
+        "dressed_l1": 6702,
+        "iron_l1": 84,
+        "lead_l1": 94,
+        "stone_l1": 7232,
+        "wood_l1": 228
+      },
+      "actual_native_local_bounds": [
+        -1.83013010025024,
+        0,
+        -1.22880256175995,
+        3.66026020050049,
+        3.14644479751587,
+        2.75643658638
+      ],
+      "actual_raster_verified": false,
+      "actual_visible_detail": true,
+      "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+      "binding_error": "",
+      "curtain_binding_error": "",
+      "native_2k_structural_slots": [
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+          "normal_pixels": 2048,
+          "role": "stone_l1"
+        }
+      ],
+      "old_query_triangles": 8570,
+      "original_visible_query_body_retained": true,
+      "own_seat": 0,
+      "phone_verified": false,
+      "r263_original_fort_masonry": {
+        "actual_current_bound": true,
+        "actual_existing_diffuse_reused": true,
+        "actual_raster": false,
+        "actual_requested": true,
+        "actual_roles": [
+          {
+            "arm_pixels": 2048,
+            "diffuse_pixels": 2048,
+            "normal_pixels": 2048,
+            "role": "stone_l1",
+            "same_original_mesh_pose_layers_shadows": true,
+            "triangles": 7232
+          },
+          {
+            "arm_pixels": 2048,
+            "diffuse_pixels": 2048,
+            "normal_pixels": 2048,
+            "role": "curtain_wall",
+            "same_original_mesh_pose_layers_shadows": true,
+            "triangles": 400
+          },
+          {
+            "arm_pixels": 2048,
+            "diffuse_pixels": 2048,
+            "normal_pixels": 2048,
+            "role": "curtain_cap",
+            "same_original_mesh_pose_layers_shadows": true,
+            "triangles": 2134
+          }
+        ],
+        "actual_source_aux_sha256": [
+          "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+          "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de"
+        ],
+        "error": "",
+        "phone_verified": false,
+        "prior_derived_aux_pixels": 1024,
+        "schema": "vc-r263-native-original-fort-masonry-private/1"
+      },
+      "r278_authentic_round_shoulders": {
+        "actual_current_count": 0,
+        "actual_current_rows": [],
+        "actual_raster_verified": false,
+        "actual_total_source_triangles": 0,
+        "error": "",
+        "schema": "vc-r278-authentic-round-shoulders-private/1"
+      },
+      "r286_dressed_stone_crown": {
+        "actual_current_crown_count": 0,
+        "actual_new_geometry_triangles": 0,
+        "actual_original_donor_preserved": false,
+        "actual_raster_verified": false,
+        "schema": "vc-r286-dressed-stone-crown-private/1"
+      },
+      "r296_native_six_masonry_forecourt": {
+        "actual_cobble_diffuse_normal_arm_pixels": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_dressed_donor_6702_triangles": 6702,
+        "actual_dressed_original_2k_diffuse_normal_arm": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_dressed_source_mesh_unchanged": true,
+        "actual_dressed_world_repeats": [
+          4.42188154637892,
+          0.884376309275783
+        ],
+        "actual_existing_court_bound": true,
+        "actual_existing_terrain_blend": true,
+        "actual_original_masonry_2k_slots": 3,
+        "actual_path_diffuse_normal_pixels": [
+          2048,
+          2048
+        ],
+        "actual_raster_verified": false,
+        "actual_same_curtain_material_slots": 2,
+        "actual_same_paving_mesh_pose": true,
+        "dressed_error": "",
+        "new_ground_or_query_geometry": false,
+        "reason": ""
+      },
+      "r306_six_authentic_coping_gate": {
+        "actual_current_parts": [],
+        "actual_current_safe": false,
+        "actual_raster_verified": false,
+        "actual_retained_gate_aperture": {},
+        "actual_source_deck_support": [],
+        "actual_source_fort_sha256": "",
+        "actual_total_source_triangles": 0,
+        "error": "exact original trim surface dimensions or index counts held",
+        "original_native_query_unchanged": false,
+        "phone_verified": false,
+        "schema": "vc-r306-authentic-six-keep-coping-arch/1"
+      },
+      "schema": "vc-r78-native-detailed-keep-bindings/1",
+      "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "source_triangles": 15600,
+      "uniform_fit_scale": 0.112970984769351
+    },
+    "keep_pre": {
+      "actual_curtain_masonry": [
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "mesh_triangles": 2534,
+          "normal_pixels": 2048,
+          "normal_scale": 0.270000010728836,
+          "role": "wall",
+          "slot": 0,
+          "tint": [
+            0.779999971389771,
+            0.810000002384186,
+            0.800000011920929
+          ],
+          "world_uv_scale": 0.680000007152557
+        },
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "mesh_triangles": 2534,
+          "normal_pixels": 2048,
+          "normal_scale": 0.180000007152557,
+          "role": "cap",
+          "slot": 1,
+          "tint": [
+            0.910000026226044,
+            0.920000016689301,
+            0.879999995231628
+          ],
+          "world_uv_scale": 0.680000007152557
+        }
+      ],
+      "actual_mesh_roles": {
+        "dark_l1": 1260,
+        "dressed_l1": 6702,
+        "iron_l1": 84,
+        "lead_l1": 94,
+        "stone_l1": 7232,
+        "wood_l1": 228
+      },
+      "actual_native_local_bounds": [
+        -1.83013010025024,
+        0,
+        -1.22880256175995,
+        3.66026020050049,
+        3.14644479751587,
+        2.75643658638
+      ],
+      "actual_raster_verified": false,
+      "actual_visible_detail": true,
+      "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+      "binding_error": "",
+      "curtain_binding_error": "",
+      "native_2k_structural_slots": [
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+          "normal_pixels": 2048,
+          "role": "stone_l1"
+        }
+      ],
+      "old_query_triangles": 8570,
+      "original_visible_query_body_retained": true,
+      "own_seat": 0,
+      "phone_verified": false,
+      "r263_original_fort_masonry": {
+        "actual_current_bound": true,
+        "actual_existing_diffuse_reused": true,
+        "actual_raster": false,
+        "actual_requested": true,
+        "actual_roles": [
+          {
+            "arm_pixels": 2048,
+            "diffuse_pixels": 2048,
+            "normal_pixels": 2048,
+            "role": "stone_l1",
+            "same_original_mesh_pose_layers_shadows": true,
+            "triangles": 7232
+          },
+          {
+            "arm_pixels": 2048,
+            "diffuse_pixels": 2048,
+            "normal_pixels": 2048,
+            "role": "curtain_wall",
+            "same_original_mesh_pose_layers_shadows": true,
+            "triangles": 400
+          },
+          {
+            "arm_pixels": 2048,
+            "diffuse_pixels": 2048,
+            "normal_pixels": 2048,
+            "role": "curtain_cap",
+            "same_original_mesh_pose_layers_shadows": true,
+            "triangles": 2134
+          }
+        ],
+        "actual_source_aux_sha256": [
+          "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+          "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de"
+        ],
+        "error": "",
+        "phone_verified": false,
+        "prior_derived_aux_pixels": 1024,
+        "schema": "vc-r263-native-original-fort-masonry-private/1"
+      },
+      "r278_authentic_round_shoulders": {
+        "actual_current_count": 0,
+        "actual_current_rows": [],
+        "actual_raster_verified": false,
+        "actual_total_source_triangles": 0,
+        "error": "",
+        "schema": "vc-r278-authentic-round-shoulders-private/1"
+      },
+      "r286_dressed_stone_crown": {
+        "actual_current_crown_count": 0,
+        "actual_new_geometry_triangles": 0,
+        "actual_original_donor_preserved": false,
+        "actual_raster_verified": false,
+        "schema": "vc-r286-dressed-stone-crown-private/1"
+      },
+      "r296_native_six_masonry_forecourt": {
+        "actual_cobble_diffuse_normal_arm_pixels": [],
+        "actual_dressed_donor_6702_triangles": 6702,
+        "actual_dressed_original_2k_diffuse_normal_arm": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_dressed_source_mesh_unchanged": true,
+        "actual_dressed_world_repeats": [
+          4.42188154637892,
+          0.884376309275783
+        ],
+        "actual_existing_court_bound": false,
+        "actual_existing_terrain_blend": false,
+        "actual_original_masonry_2k_slots": 3,
+        "actual_path_diffuse_normal_pixels": [],
+        "actual_raster_verified": false,
+        "actual_same_curtain_material_slots": 2,
+        "actual_same_paving_mesh_pose": false,
+        "dressed_error": "",
+        "new_ground_or_query_geometry": false,
+        "reason": ""
+      },
+      "r306_six_authentic_coping_gate": {
+        "actual_current_parts": [],
+        "actual_current_safe": false,
+        "actual_raster_verified": false,
+        "actual_retained_gate_aperture": {},
+        "actual_source_deck_support": [],
+        "actual_source_fort_sha256": "",
+        "actual_total_source_triangles": 0,
+        "error": "",
+        "original_native_query_unchanged": false,
+        "phone_verified": false,
+        "schema": "vc-r306-authentic-six-keep-coping-arch/1"
+      },
+      "schema": "vc-r78-native-detailed-keep-bindings/1",
+      "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "source_triangles": 15600,
+      "uniform_fit_scale": 0.112970984769351
+    },
+    "manual_visual_quality_pending": true,
+    "woodland_post": {
+      "actual_current_groves": [
+        {
+          "actual_grove_height": 3.31650018692017,
+          "actual_source_mesh_parts": [
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 1470
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": true,
+              "actual_map_pixels": [
+                2048,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                512
+              ],
+              "actual_source_role": "beech_leaves_lod2",
+              "triangles": 3930
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 308
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 1470
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": true,
+              "actual_map_pixels": [
+                2048,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                512
+              ],
+              "actual_source_role": "beech_leaves_lod2",
+              "triangles": 3930
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 308
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 1470
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": true,
+              "actual_map_pixels": [
+                2048,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                512
+              ],
+              "actual_source_role": "beech_leaves_lod2",
+              "triangles": 3930
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 308
+            }
+          ],
+          "actual_tree_count": 3,
+          "actual_triangles": 17124,
+          "native_resource_mesh_and_query_retained": true,
+          "old_grove_height": 3.75808954238892,
+          "stock": 1
+        },
+        {
+          "actual_grove_height": 3.31650018692017,
+          "actual_source_mesh_parts": [
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 1470
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": true,
+              "actual_map_pixels": [
+                2048,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                512
+              ],
+              "actual_source_role": "beech_leaves_lod2",
+              "triangles": 3930
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 308
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 1470
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": true,
+              "actual_map_pixels": [
+                2048,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                512
+              ],
+              "actual_source_role": "beech_leaves_lod2",
+              "triangles": 3930
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 308
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 1470
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": true,
+              "actual_map_pixels": [
+                2048,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                512
+              ],
+              "actual_source_role": "beech_leaves_lod2",
+              "triangles": 3930
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 308
+            }
+          ],
+          "actual_tree_count": 3,
+          "actual_triangles": 17124,
+          "native_resource_mesh_and_query_retained": true,
+          "old_grove_height": 3.75808954238892,
+          "stock": 4
+        }
+      ],
+      "actual_raster_verified": false,
+      "actual_source_leaf_mips": {
+        "actual_corrected_alpha_bytes": 4,
+        "actual_derived_raw_sha_verified": "4045c0d2f2643c57520f412a2826bfe38a2a0fca28b054f6ffcb0ad4178b35e6",
+        "actual_original_raw_sha_verified": "293363f686fec3b36a948723cd9dbede098cfd79f3582c1fbfc15bd58e6cec66"
+      },
+      "actual_source_mesh_sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+      "fit_holds": 0,
+      "max_current_groves": 2,
+      "native_geometry_or_economy_changed": false,
+      "phone_verified": false,
+      "r299_actual_raw_glb_verified": false,
+      "r299_actual_verified_packed_paths": {
+        "res://.godot/imported/tevy-european-beech-lod2-standard.glb-ceecf4cc67f6faab70b01e17a67e06db.scn": "93bb967c676c85450694c99b265ee5f2f0837e6659427901c8eeea1846775bd2",
+        "res://.godot/imported/tevy-european-beech-lod2-standard_beech_bark_color_128.png-316768b24708c3f44cbed058ca500902.ctex": "1ee951cb19cde5b38359c18a16807577e2649b9d97d2a3fa64df7fbe8429c52e",
+        "res://.godot/imported/tevy-european-beech-lod2-standard_beech_bark_normal_128.png-ac54c91b8468c79af4a96d69c7d4ec14.ctex": "2421a9d6ab56aab7152d6d19f22402ac6665e8f31a624f0c2d35afeed5e7b2b6",
+        "res://.godot/imported/tevy-european-beech-lod2-standard_beech_leaves_color_512.png-4a46f0a4c0b0226ac8a089929b6ee1fb.ctex": "8c9dcb03d3097ff186f4522bd23996ddac1018b9de8018b44ee65e509fda9ddd",
+        "res://.godot/imported/tevy-european-beech-lod2-standard_beech_leaves_normal.png-2c4f7c55eab347c3849a4bfbede57524.ctex": "72226f64d891209c321ebe8d2cfbe800205c5445689ae4b9663538346d750af0",
+        "res://art/native-r96-forest/tevy-european-beech-lod2-standard.glb.import": "b4d83e8b2960cc14bc081328e15e82ae840cd034568de7c5864470ee24dc6306",
+        "res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_color_128.png.import": "c879df62a113273dc5f1bc3a7d363c82212bbc00cc07ea6a21b86e90a1d0c26a",
+        "res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png.import": "b4d6445ed3c47d3de07bd49ad507e79822d2ad6aa999ff074a2a610bdd8a822a",
+        "res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_color_512.png.import": "24e51700f3dcd46eefc23aab17a004eb8ea5f25c4469f1e456196ac6b2ab6bcd",
+        "res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png.import": "186c799bd4378e9414c889191b45cb3c5e1e41ba90ecea449666ae24b3eb5ed9"
+      },
+      "r299_original_authored_glb_sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+      "r299_source_auth_mode": "packed_import_and_remap_chain",
+      "r299_web_raw_glb_verified": false,
+      "schema": "vc-r293-native-six-authored-beech-private/1",
+      "source_error": "",
+      "source_state": "species"
+    },
+    "woodland_pre": {
+      "actual_current_groves": [
+        {
+          "actual_grove_height": 3.31650018692017,
+          "actual_source_mesh_parts": [
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 1470
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": true,
+              "actual_map_pixels": [
+                2048,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                512
+              ],
+              "actual_source_role": "beech_leaves_lod2",
+              "triangles": 3930
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 308
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 1470
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": true,
+              "actual_map_pixels": [
+                2048,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                512
+              ],
+              "actual_source_role": "beech_leaves_lod2",
+              "triangles": 3930
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 308
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 1470
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": true,
+              "actual_map_pixels": [
+                2048,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                512
+              ],
+              "actual_source_role": "beech_leaves_lod2",
+              "triangles": 3930
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 308
+            }
+          ],
+          "actual_tree_count": 3,
+          "actual_triangles": 17124,
+          "native_resource_mesh_and_query_retained": true,
+          "old_grove_height": 3.75808954238892,
+          "stock": 1
+        },
+        {
+          "actual_grove_height": 3.31650018692017,
+          "actual_source_mesh_parts": [
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 1470
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": true,
+              "actual_map_pixels": [
+                2048,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                512
+              ],
+              "actual_source_role": "beech_leaves_lod2",
+              "triangles": 3930
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 308
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 1470
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": true,
+              "actual_map_pixels": [
+                2048,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                512
+              ],
+              "actual_source_role": "beech_leaves_lod2",
+              "triangles": 3930
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 308
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 1470
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": true,
+              "actual_map_pixels": [
+                2048,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                512
+              ],
+              "actual_source_role": "beech_leaves_lod2",
+              "triangles": 3930
+            },
+            {
+              "actual_albedo_bound": true,
+              "actual_alpha_scissor": false,
+              "actual_map_pixels": [
+                1024,
+                2048
+              ],
+              "actual_normal_pixels": [
+                512,
+                1024
+              ],
+              "actual_source_role": "beech_bark_lod2",
+              "triangles": 308
+            }
+          ],
+          "actual_tree_count": 3,
+          "actual_triangles": 17124,
+          "native_resource_mesh_and_query_retained": true,
+          "old_grove_height": 3.75808954238892,
+          "stock": 4
+        }
+      ],
+      "actual_raster_verified": false,
+      "actual_source_leaf_mips": {
+        "actual_corrected_alpha_bytes": 4,
+        "actual_derived_raw_sha_verified": "4045c0d2f2643c57520f412a2826bfe38a2a0fca28b054f6ffcb0ad4178b35e6",
+        "actual_original_raw_sha_verified": "293363f686fec3b36a948723cd9dbede098cfd79f3582c1fbfc15bd58e6cec66"
+      },
+      "actual_source_mesh_sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+      "fit_holds": 0,
+      "max_current_groves": 2,
+      "native_geometry_or_economy_changed": false,
+      "phone_verified": false,
+      "r299_actual_raw_glb_verified": false,
+      "r299_actual_verified_packed_paths": {
+        "res://.godot/imported/tevy-european-beech-lod2-standard.glb-ceecf4cc67f6faab70b01e17a67e06db.scn": "93bb967c676c85450694c99b265ee5f2f0837e6659427901c8eeea1846775bd2",
+        "res://.godot/imported/tevy-european-beech-lod2-standard_beech_bark_color_128.png-316768b24708c3f44cbed058ca500902.ctex": "1ee951cb19cde5b38359c18a16807577e2649b9d97d2a3fa64df7fbe8429c52e",
+        "res://.godot/imported/tevy-european-beech-lod2-standard_beech_bark_normal_128.png-ac54c91b8468c79af4a96d69c7d4ec14.ctex": "2421a9d6ab56aab7152d6d19f22402ac6665e8f31a624f0c2d35afeed5e7b2b6",
+        "res://.godot/imported/tevy-european-beech-lod2-standard_beech_leaves_color_512.png-4a46f0a4c0b0226ac8a089929b6ee1fb.ctex": "8c9dcb03d3097ff186f4522bd23996ddac1018b9de8018b44ee65e509fda9ddd",
+        "res://.godot/imported/tevy-european-beech-lod2-standard_beech_leaves_normal.png-2c4f7c55eab347c3849a4bfbede57524.ctex": "72226f64d891209c321ebe8d2cfbe800205c5445689ae4b9663538346d750af0",
+        "res://art/native-r96-forest/tevy-european-beech-lod2-standard.glb.import": "b4d83e8b2960cc14bc081328e15e82ae840cd034568de7c5864470ee24dc6306",
+        "res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_color_128.png.import": "c879df62a113273dc5f1bc3a7d363c82212bbc00cc07ea6a21b86e90a1d0c26a",
+        "res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png.import": "b4d6445ed3c47d3de07bd49ad507e79822d2ad6aa999ff074a2a610bdd8a822a",
+        "res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_color_512.png.import": "24e51700f3dcd46eefc23aab17a004eb8ea5f25c4469f1e456196ac6b2ab6bcd",
+        "res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png.import": "186c799bd4378e9414c889191b45cb3c5e1e41ba90ecea449666ae24b3eb5ed9"
+      },
+      "r299_original_authored_glb_sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+      "r299_source_auth_mode": "packed_import_and_remap_chain",
+      "r299_web_raw_glb_verified": false,
+      "schema": "vc-r293-native-six-authored-beech-private/1",
+      "source_error": "",
+      "source_state": "species"
+    }
+  },
+  "actual_woodland_bracket_qualified": true,
+  "actual_woodland_packed_auth_bracket_qualified": true,
+  "actual_worker_selection_pass": true,
+  "blocked_phase": null,
+  "elapsed_seconds": 195.88904252399516,
+  "errors": [],
+  "export_sha256": "16cee345efb64c44df20118d41e0575eb9f9bb904a54456d0c59e69690242e4a",
+  "failure": "RuntimeError('actual native R312 paid feedback + appended owned site/assigned builder/work/fee contract not fully verified')",
+  "import_sha256": "4e9227d2303defff5f70097aa52344d190bdbcd032ab01a55436449eb271d8a2",
+  "pack_sha256": "dc57bd7368532c75c3e12e18615854cac8f7215b426753d8c2287e4c5820cf1c",
+  "pass": false,
+  "phone_verified": false,
+  "private": true,
+  "public": false,
+  "raw_receipt_bytes": 1408549,
+  "raw_receipt_preserved_locally": true,
+  "raw_receipt_sha256": "6238ab1cedef58a5af39f66ec7d64b7f4ae5c83a2b69f5d996646dd1de89f85b",
+  "schema": "vc-r312-six-title-paid-native-dispatch-match/1",
+  "scope": "Exact selected fields from actual private browser receipt; full raw native observations retained separately",
+  "screenshot": {
+    "actual_native_tick_bracket": [
+      51,
+      67
+    ],
+    "actual_pixels": true,
+    "path": "actual-r312-six-opening-1280x720.png",
+    "qualified": true,
+    "raster": [
+      1280,
+      720
+    ],
+    "scope": "opening real current 6P native frame; not play command proof",
+    "sha256": "b536bd5e9af9c2bdca5bc36f0d907dc4a645753fd6d52f760597805c671335eb"
+  },
+  "selected_actual_receipt_fields": {
+    "actual_native_house_armed": {
+      "compactAim": {
+        "model": "-9223371810479798922",
+        "native_ms": 156776,
+        "pending": "housing",
+        "picked": [
+          3
+        ],
+        "published_browser_ms": 160570,
+        "route_epoch": 1,
+        "rows": [
+          {
+            "cargo": 0,
+            "cell": [
+              35,
+              -117
+            ],
+            "id": 1,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 1,
+            "point": [
+              374.989685058594,
+              457.601135253906
+            ],
+            "stationary_across_ticks": false
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              35,
+              -115
+            ],
+            "id": 2,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 2,
+            "point": [
+              420.462524414062,
+              466.216827392578
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              42,
+              -112
+            ],
+            "id": 3,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 3,
+            "point": [
+              605.18115234375,
+              396.755706787109
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              33,
+              -107
+            ],
+            "id": 5,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 5,
+            "point": [
+              569.065307617188,
+              524.217895507812
+            ],
+            "stationary_across_ticks": false
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              38,
+              -114
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "native_classifier_direct_id": 8,
+            "point": [
+              493.131408691406,
+              435.216827392578
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              39,
+              -106
+            ],
+            "id": 9,
+            "kind": "bow",
+            "mode": "idle",
+            "native_classifier_direct_id": 9,
+            "point": [
+              691.666870117188,
+              457.910369873047
+            ],
+            "stationary_across_ticks": true
+          }
+        ],
+        "schema": "vc-r289-native-current-touch-aim/1",
+        "sequence": 126,
+        "tick": 168,
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ]
+      },
+      "compactAimAge": 318,
+      "dispatch": {
+        "actual_native_handler_observed": true,
+        "actual_native_input_injected": false,
+        "events": [
+          {
+            "after": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": 3,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 1
+            },
+            "before": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": -1,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 0
+            },
+            "canceled": false,
+            "device": 0,
+            "index": 0,
+            "logical_point": [
+              605.181091308594,
+              396.755676269531
+            ],
+            "model": "-9223371810479798922",
+            "native_current_visible_ground_cell": [
+              43,
+              -113
+            ],
+            "native_direct_own_actor": {
+              "cargo": 0,
+              "cell": [
+                42,
+                -112
+              ],
+              "goal": [
+                42,
+                -112
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "path_count": 3,
+              "path_cursor": 3
+            },
+            "native_direct_own_id": 3,
+            "native_entered_ms": 104816,
+            "native_event_instance": "-9223371726476276400",
+            "native_finished_ms": 104817,
+            "pressed": true,
+            "r312_native_paid_transition": {},
+            "route_epoch": 1,
+            "same_native_tick": true,
+            "serial": 1,
+            "viewport": [
+              0,
+              0,
+              960,
+              540
+            ]
+          },
+          {
+            "after": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": -1,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [
+                3
+              ],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 0
+            },
+            "before": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": 3,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 1
+            },
+            "canceled": false,
+            "device": 0,
+            "index": 0,
+            "logical_point": [
+              605.181091308594,
+              396.755676269531
+            ],
+            "model": "-9223371810479798922",
+            "native_current_visible_ground_cell": [
+              43,
+              -113
+            ],
+            "native_direct_own_actor": {
+              "cargo": 0,
+              "cell": [
+                42,
+                -112
+              ],
+              "goal": [
+                42,
+                -112
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "path_count": 3,
+              "path_cursor": 3
+            },
+            "native_direct_own_id": 3,
+            "native_entered_ms": 104819,
+            "native_event_instance": "-9223371726409167534",
+            "native_finished_ms": 104821,
+            "pressed": false,
+            "r312_native_paid_transition": {},
+            "route_epoch": 1,
+            "same_native_tick": true,
+            "serial": 2,
+            "viewport": [
+              0,
+              0,
+              960,
+              540
+            ]
+          }
+        ],
+        "last_serial": 2,
+        "model": "-9223371810479798922",
+        "published_browser_ms": 108607.90000000596,
+        "route_epoch": 1,
+        "schema": "vc-r291-native-unhandled-touch-dispatch/1"
+      },
+      "r": {
+        "actual_initial_assigned_lane_contact_steps": [
+          43,
+          44,
+          87
+        ],
+        "actual_initial_iron_service_equal": true,
+        "actual_no_save_button": true,
+        "actual_own_selected_observer_scope": "current_visible_owned_any_actor",
+        "actual_route_release": {
+          "actual_gui_held_before_release": true,
+          "actual_input_released": true,
+          "actual_model_instance": "-9223371810479798922",
+          "actual_process_off_before_release": true,
+          "actual_process_running": true,
+          "actual_router_epoch": 1,
+          "actual_tick_zero_at_router_release": true,
+          "actual_unhandled_input_held_before_release": true
+        },
+        "bot_count": 5,
+        "buttons": [
+          {
+            "action": "pause",
+            "clip": [
+              894,
+              12,
+              54,
+              54
+            ],
+            "name": "PauseMatch",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 6,
+        "current_fog_nonzero": 10075,
+        "epoch": 1,
+        "explored_fog_nonzero": 10649,
+        "fog_size": 113569,
+        "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+        "hex": true,
+        "human_seat": 0,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model_instance": "-9223371810479798922",
+        "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_identity": "v218_parallel_fronts_equal_service_model_v1",
+        "native_observed_ms": 155867,
+        "own_selected": [
+          {
+            "cargo": 0,
+            "cell": [
+              42,
+              -112
+            ],
+            "id": 3,
+            "kind": "worker",
+            "mode": "gather",
+            "own": true,
+            "visible_goal": [
+              42,
+              -112
+            ]
+          }
+        ],
+        "paused": false,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 159655.40000000596,
+        "save_mode": "fresh_only_codec_unqualified",
+        "scene_instance": "224546260897",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "seats": 6,
+        "sequence": 40,
+        "state": "six_balanced_private",
+        "static_resources": {
+          "authored_equal": true,
+          "authored_home_count": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "authored_home_totals": [
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ]
+          ],
+          "native_static_only": true
+        },
+        "tick": 167,
+        "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ],
+        "width": 337
+      },
+      "routeAge": 1232.5999999940395,
+      "sixAge": 37
+    },
+    "actual_native_worker_selected_route_compact": {
+      "compactAim": {
+        "model": "-9223371810479798922",
+        "native_ms": 112818,
+        "pending": "",
+        "picked": [
+          3
+        ],
+        "published_browser_ms": 116610.10000000894,
+        "route_epoch": 1,
+        "rows": [
+          {
+            "cargo": 0,
+            "cell": [
+              35,
+              -120
+            ],
+            "id": 1,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 1,
+            "point": [
+              306.780426025391,
+              444.677581787109
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              45,
+              -115
+            ],
+            "id": 3,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 3,
+            "point": [
+              580.319274902344,
+              361.831878662109
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 8,
+            "cell": [
+              48,
+              -109
+            ],
+            "id": 6,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 6,
+            "point": [
+              773.255676269531,
+              339.063812255859
+            ],
+            "stationary_across_ticks": false
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              59,
+              -120
+            ],
+            "id": 7,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 7,
+            "point": [
+              706.241333007812,
+              162.21598815918
+            ],
+            "stationary_across_ticks": false
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              38,
+              -114
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "native_classifier_direct_id": 8,
+            "point": [
+              493.131408691406,
+              435.216827392578
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              39,
+              -106
+            ],
+            "id": 9,
+            "kind": "bow",
+            "mode": "idle",
+            "native_classifier_direct_id": 9,
+            "point": [
+              691.666870117188,
+              457.910369873047
+            ],
+            "stationary_across_ticks": true
+          }
+        ],
+        "schema": "vc-r289-native-current-touch-aim/1",
+        "sequence": 81,
+        "tick": 108,
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ]
+      },
+      "compactAimAge": 335.29999999701977,
+      "dispatch": {
+        "actual_native_handler_observed": true,
+        "actual_native_input_injected": false,
+        "events": [
+          {
+            "after": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": 3,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 1
+            },
+            "before": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": -1,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 0
+            },
+            "canceled": false,
+            "device": 0,
+            "index": 0,
+            "logical_point": [
+              605.181091308594,
+              396.755676269531
+            ],
+            "model": "-9223371810479798922",
+            "native_current_visible_ground_cell": [
+              43,
+              -113
+            ],
+            "native_direct_own_actor": {
+              "cargo": 0,
+              "cell": [
+                42,
+                -112
+              ],
+              "goal": [
+                42,
+                -112
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "path_count": 3,
+              "path_cursor": 3
+            },
+            "native_direct_own_id": 3,
+            "native_entered_ms": 104816,
+            "native_event_instance": "-9223371726476276400",
+            "native_finished_ms": 104817,
+            "pressed": true,
+            "r312_native_paid_transition": {},
+            "route_epoch": 1,
+            "same_native_tick": true,
+            "serial": 1,
+            "viewport": [
+              0,
+              0,
+              960,
+              540
+            ]
+          },
+          {
+            "after": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": -1,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [
+                3
+              ],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 0
+            },
+            "before": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": 3,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 1
+            },
+            "canceled": false,
+            "device": 0,
+            "index": 0,
+            "logical_point": [
+              605.181091308594,
+              396.755676269531
+            ],
+            "model": "-9223371810479798922",
+            "native_current_visible_ground_cell": [
+              43,
+              -113
+            ],
+            "native_direct_own_actor": {
+              "cargo": 0,
+              "cell": [
+                42,
+                -112
+              ],
+              "goal": [
+                42,
+                -112
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "path_count": 3,
+              "path_cursor": 3
+            },
+            "native_direct_own_id": 3,
+            "native_entered_ms": 104819,
+            "native_event_instance": "-9223371726409167534",
+            "native_finished_ms": 104821,
+            "pressed": false,
+            "r312_native_paid_transition": {},
+            "route_epoch": 1,
+            "same_native_tick": true,
+            "serial": 2,
+            "viewport": [
+              0,
+              0,
+              960,
+              540
+            ]
+          }
+        ],
+        "last_serial": 2,
+        "model": "-9223371810479798922",
+        "published_browser_ms": 108607.90000000596,
+        "route_epoch": 1,
+        "schema": "vc-r291-native-unhandled-touch-dispatch/1"
+      },
+      "r": {
+        "actual_initial_assigned_lane_contact_steps": [
+          43,
+          44,
+          87
+        ],
+        "actual_initial_iron_service_equal": true,
+        "actual_no_save_button": true,
+        "actual_own_selected_observer_scope": "current_visible_owned_any_actor",
+        "actual_route_release": {
+          "actual_gui_held_before_release": true,
+          "actual_input_released": true,
+          "actual_model_instance": "-9223371810479798922",
+          "actual_process_off_before_release": true,
+          "actual_process_running": true,
+          "actual_router_epoch": 1,
+          "actual_tick_zero_at_router_release": true,
+          "actual_unhandled_input_held_before_release": true
+        },
+        "bot_count": 5,
+        "buttons": [
+          {
+            "action": "pause",
+            "clip": [
+              894,
+              12,
+              54,
+              54
+            ],
+            "name": "PauseMatch",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 6,
+        "current_fog_nonzero": 10271,
+        "epoch": 1,
+        "explored_fog_nonzero": 10649,
+        "fog_size": 113569,
+        "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+        "hex": true,
+        "human_seat": 0,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model_instance": "-9223371810479798922",
+        "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_identity": "v218_parallel_fronts_equal_service_model_v1",
+        "native_observed_ms": 111722,
+        "own_selected": [
+          {
+            "cargo": 0,
+            "cell": [
+              45,
+              -115
+            ],
+            "id": 3,
+            "kind": "worker",
+            "mode": "gather",
+            "own": true,
+            "visible_goal": [
+              42,
+              -112
+            ]
+          }
+        ],
+        "paused": false,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 115509.5,
+        "save_mode": "fresh_only_codec_unqualified",
+        "scene_instance": "224546260897",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "seats": 6,
+        "sequence": 28,
+        "state": "six_balanced_private",
+        "static_resources": {
+          "authored_equal": true,
+          "authored_home_count": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "authored_home_totals": [
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ]
+          ],
+          "native_static_only": true
+        },
+        "tick": 107,
+        "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ],
+        "width": 337
+      },
+      "routeAge": 1435.9000000059605,
+      "sixAge": 62.29999999701977
+    },
+    "actual_single_screen_title_raster_bracket": {
+      "compactAim": null,
+      "compactAimAge": null,
+      "dispatch": null,
+      "r": {
+        "buttons": [
+          {
+            "action": "mode_2",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183794402842",
+            "actual_selected": false,
+            "clip": [
+              55,
+              286.977996826172,
+              279.205322265625,
+              142
+            ],
+            "name": "R158NativeMode2",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_4",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183895066153",
+            "actual_selected": false,
+            "clip": [
+              340.397338867188,
+              286.977996826172,
+              279.205322265625,
+              142
+            ],
+            "name": "R158NativeMode4",
+            "pressed_connections": 1
+          },
+          {
+            "action": "mode_6",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183995729459",
+            "actual_selected": true,
+            "clip": [
+              625.794677734375,
+              286.977996826172,
+              279.205322265625,
+              142
+            ],
+            "name": "R158NativeMode6",
+            "pressed_connections": 1
+          },
+          {
+            "action": "start_selected",
+            "actual_exact_connected_callback": true,
+            "actual_instance": "183173645809",
+            "actual_selected_count": 6,
+            "clip": [
+              55,
+              435.170013427734,
+              552.5,
+              58
+            ],
+            "name": "R158StartNativeMatch6",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 4,
+        "epoch": 0,
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_observed_ms": 7848,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 11635.79999999702,
+        "scene_instance": "180019528983",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "sequence": 5,
+        "state": "hub",
+        "title_modes": {
+          "actual_default_four": false,
+          "actual_last_request_count": 0,
+          "actual_layout_hold": false,
+          "actual_native_authority_changed": false,
+          "actual_new_match_confirmed": false,
+          "actual_primary_name": "R158StartNativeMatch6",
+          "actual_router_admitted_modes": [
+            2,
+            4,
+            6
+          ],
+          "actual_router_attached": true,
+          "actual_selected_count": 6,
+          "actual_visible_modes": [
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 2,
+              "enabled": true,
+              "rect": [
+                55,
+                286.977996826172,
+                279.205322265625,
+                142
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": false,
+              "count": 4,
+              "enabled": true,
+              "rect": [
+                340.397338867188,
+                286.977996826172,
+                279.205322265625,
+                142
+              ]
+            },
+            {
+              "actual_pressed_connections": 1,
+              "actual_selected": true,
+              "count": 6,
+              "enabled": true,
+              "rect": [
+                625.794677734375,
+                286.977996826172,
+                279.205322265625,
+                142
+              ]
+            }
+          ],
+          "public_admission_changed": false,
+          "r306_actual_raster_verified": false,
+          "r306_battlefield_cards": 3,
+          "r306_columns": 3,
+          "r306_compact": false,
+          "r306_static_six_map_authenticated": true,
+          "r313_static_six_map_actual_flag_count": 7,
+          "r313_static_six_map_actual_seat_count": 6,
+          "r313_static_six_map_digest_verified": true,
+          "r313_static_six_map_source_path": "res://candidate-layout-balanced-r218.json",
+          "r313_static_six_map_source_reason": "exact_source_verified",
+          "schema": "vc-r158-native-inline-mode-title/1"
+        },
+        "title_observation": {
+          "actual_current_hub": true,
+          "actual_expected_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_live_safe_geometry": true,
+          "actual_no_input_or_authority_mutation": true,
+          "actual_observed_script": "res://frontier_r122_cinematic_direct_title.gd",
+          "actual_owner_bound": true,
+          "actual_real_button_callbacks": true,
+          "actual_selected_button_consistent": true,
+          "schema": "vc-r222-live-concrete-native-title/1"
+        },
+        "view_script": "res://frontier_r51_spacing_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ]
+      },
+      "routeAge": 440,
+      "sixAge": null
+    },
+    "place_native_house_actual_native_dispatch_pair": {
+      "compactAim": {
+        "model": "-9223371810479798922",
+        "native_ms": 178319,
+        "pending": "housing",
+        "picked": [
+          3
+        ],
+        "published_browser_ms": 182129.60000000894,
+        "route_epoch": 1,
+        "rows": [
+          {
+            "cargo": 8,
+            "cell": [
+              36,
+              -120
+            ],
+            "id": 1,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 1,
+            "point": [
+              323.424591064453,
+              432.908386230469
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 8,
+            "cell": [
+              35,
+              -120
+            ],
+            "id": 2,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 2,
+            "point": [
+              306.780426025391,
+              444.677581787109
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              42,
+              -112
+            ],
+            "id": 3,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 3,
+            "point": [
+              605.18115234375,
+              396.755706787109
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              63,
+              -124
+            ],
+            "id": 7,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 7,
+            "point": [
+              681.872436523438,
+              97.9077529907227
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              38,
+              -114
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "native_classifier_direct_id": 8,
+            "point": [
+              493.131408691406,
+              435.216827392578
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              39,
+              -106
+            ],
+            "id": 9,
+            "kind": "bow",
+            "mode": "idle",
+            "native_classifier_direct_id": 9,
+            "point": [
+              691.666870117188,
+              457.910369873047
+            ],
+            "stationary_across_ticks": true
+          }
+        ],
+        "schema": "vc-r289-native-current-touch-aim/1",
+        "sequence": 150,
+        "tick": 200,
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ]
+      },
+      "compactAimAge": 441.19999998807907,
+      "dispatch": {
+        "actual_native_handler_observed": true,
+        "actual_native_input_injected": false,
+        "events": [
+          {
+            "after": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": 3,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 1
+            },
+            "before": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": -1,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 0
+            },
+            "canceled": false,
+            "device": 0,
+            "index": 0,
+            "logical_point": [
+              605.181091308594,
+              396.755676269531
+            ],
+            "model": "-9223371810479798922",
+            "native_current_visible_ground_cell": [
+              43,
+              -113
+            ],
+            "native_direct_own_actor": {
+              "cargo": 0,
+              "cell": [
+                42,
+                -112
+              ],
+              "goal": [
+                42,
+                -112
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "path_count": 3,
+              "path_cursor": 3
+            },
+            "native_direct_own_id": 3,
+            "native_entered_ms": 104816,
+            "native_event_instance": "-9223371726476276400",
+            "native_finished_ms": 104817,
+            "pressed": true,
+            "r312_native_paid_transition": {},
+            "route_epoch": 1,
+            "same_native_tick": true,
+            "serial": 1,
+            "viewport": [
+              0,
+              0,
+              960,
+              540
+            ]
+          },
+          {
+            "after": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": -1,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [
+                3
+              ],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 0
+            },
+            "before": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": 3,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 1
+            },
+            "canceled": false,
+            "device": 0,
+            "index": 0,
+            "logical_point": [
+              605.181091308594,
+              396.755676269531
+            ],
+            "model": "-9223371810479798922",
+            "native_current_visible_ground_cell": [
+              43,
+              -113
+            ],
+            "native_direct_own_actor": {
+              "cargo": 0,
+              "cell": [
+                42,
+                -112
+              ],
+              "goal": [
+                42,
+                -112
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "path_count": 3,
+              "path_cursor": 3
+            },
+            "native_direct_own_id": 3,
+            "native_entered_ms": 104819,
+            "native_event_instance": "-9223371726409167534",
+            "native_finished_ms": 104821,
+            "pressed": false,
+            "r312_native_paid_transition": {},
+            "route_epoch": 1,
+            "same_native_tick": true,
+            "serial": 2,
+            "viewport": [
+              0,
+              0,
+              960,
+              540
+            ]
+          },
+          {
+            "after": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                155,
+                166,
+                56
+              ],
+              "captured_worker_id": -1,
+              "current_visible_own_sites": [],
+              "pending": "housing",
+              "picked": [
+                3
+              ],
+              "placement_kind": "housing",
+              "placement_state": "armed",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 197,
+              "touch_count": 1
+            },
+            "before": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                155,
+                166,
+                56
+              ],
+              "captured_worker_id": -1,
+              "current_visible_own_sites": [],
+              "pending": "housing",
+              "picked": [
+                3
+              ],
+              "placement_kind": "housing",
+              "placement_state": "armed",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 197,
+              "touch_count": 0
+            },
+            "canceled": false,
+            "device": 0,
+            "index": 0,
+            "logical_point": [
+              529.247131347656,
+              317.936950683594
+            ],
+            "model": "-9223371810479798922",
+            "native_current_visible_ground_cell": [
+              47,
+              -119
+            ],
+            "native_direct_own_actor": {},
+            "native_direct_own_id": -1,
+            "native_entered_ms": 177001,
+            "native_event_instance": "-9223371708910530926",
+            "native_finished_ms": 177011,
+            "pressed": true,
+            "r312_native_paid_transition": {},
+            "route_epoch": 1,
+            "same_native_tick": true,
+            "serial": 3,
+            "viewport": [
+              0,
+              0,
+              960,
+              540
+            ]
+          },
+          {
+            "after": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                155,
+                166,
+                56
+              ],
+              "captured_worker_id": -1,
+              "current_visible_own_sites": [],
+              "pending": "housing",
+              "picked": [
+                3
+              ],
+              "placement_kind": "housing",
+              "placement_state": "rejected",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 197,
+              "touch_count": 0
+            },
+            "before": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                155,
+                166,
+                56
+              ],
+              "captured_worker_id": -1,
+              "current_visible_own_sites": [],
+              "pending": "housing",
+              "picked": [
+                3
+              ],
+              "placement_kind": "housing",
+              "placement_state": "armed",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 197,
+              "touch_count": 1
+            },
+            "canceled": false,
+            "device": 0,
+            "index": 0,
+            "logical_point": [
+              529.247131347656,
+              317.936950683594
+            ],
+            "model": "-9223371810479798922",
+            "native_current_visible_ground_cell": [
+              47,
+              -119
+            ],
+            "native_direct_own_actor": {},
+            "native_direct_own_id": -1,
+            "native_entered_ms": 177022,
+            "native_event_instance": "-9223371708843422063",
+            "native_finished_ms": 177024,
+            "pressed": false,
+            "r312_native_paid_transition": {},
+            "route_epoch": 1,
+            "same_native_tick": true,
+            "serial": 4,
+            "viewport": [
+              0,
+              0,
+              960,
+              540
+            ]
+          }
+        ],
+        "last_serial": 4,
+        "model": "-9223371810479798922",
+        "published_browser_ms": 180811.79999999702,
+        "route_epoch": 1,
+        "schema": "vc-r291-native-unhandled-touch-dispatch/1"
+      },
+      "r": {
+        "actual_initial_assigned_lane_contact_steps": [
+          43,
+          44,
+          87
+        ],
+        "actual_initial_iron_service_equal": true,
+        "actual_no_save_button": true,
+        "actual_own_selected_observer_scope": "current_visible_owned_any_actor",
+        "actual_route_release": {
+          "actual_gui_held_before_release": true,
+          "actual_input_released": true,
+          "actual_model_instance": "-9223371810479798922",
+          "actual_process_off_before_release": true,
+          "actual_process_running": true,
+          "actual_router_epoch": 1,
+          "actual_tick_zero_at_router_release": true,
+          "actual_unhandled_input_held_before_release": true
+        },
+        "bot_count": 5,
+        "buttons": [
+          {
+            "action": "pause",
+            "clip": [
+              894,
+              12,
+              54,
+              54
+            ],
+            "name": "PauseMatch",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 6,
+        "current_fog_nonzero": 9837,
+        "epoch": 1,
+        "explored_fog_nonzero": 10649,
+        "fog_size": 113569,
+        "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+        "hex": true,
+        "human_seat": 0,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model_instance": "-9223371810479798922",
+        "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_identity": "v218_parallel_fronts_equal_service_model_v1",
+        "native_observed_ms": 176337,
+        "own_selected": [
+          {
+            "cargo": 0,
+            "cell": [
+              42,
+              -112
+            ],
+            "id": 3,
+            "kind": "worker",
+            "mode": "gather",
+            "own": true,
+            "visible_goal": [
+              42,
+              -112
+            ]
+          }
+        ],
+        "paused": false,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 180125.10000000894,
+        "save_mode": "fresh_only_codec_unqualified",
+        "scene_instance": "224546260897",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "seats": 6,
+        "sequence": 46,
+        "state": "six_balanced_private",
+        "static_resources": {
+          "authored_equal": true,
+          "authored_home_count": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "authored_home_totals": [
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ]
+          ],
+          "native_static_only": true
+        },
+        "tick": 196,
+        "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ],
+        "width": 337
+      },
+      "routeAge": 2445.699999988079,
+      "sixAge": 671.2999999970198
+    },
+    "stable_worker_select_actual_native_dispatch_pair": {
+      "compactAim": {
+        "model": "-9223371810479798922",
+        "native_ms": 106778,
+        "pending": "",
+        "picked": [
+          3
+        ],
+        "published_browser_ms": 110574.29999999702,
+        "route_epoch": 1,
+        "rows": [
+          {
+            "cargo": 0,
+            "cell": [
+              35,
+              -120
+            ],
+            "id": 1,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 1,
+            "point": [
+              306.780426025391,
+              444.677581787109
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              35,
+              -119
+            ],
+            "id": 2,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 2,
+            "point": [
+              329.516845703125,
+              448.985412597656
+            ],
+            "stationary_across_ticks": false
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              42,
+              -112
+            ],
+            "id": 3,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 3,
+            "point": [
+              605.18115234375,
+              396.755706787109
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 8,
+            "cell": [
+              53,
+              -109
+            ],
+            "id": 6,
+            "kind": "worker",
+            "mode": "gather",
+            "native_classifier_direct_id": 6,
+            "point": [
+              856.476684570312,
+              280.217681884766
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              38,
+              -114
+            ],
+            "id": 8,
+            "kind": "spear",
+            "mode": "idle",
+            "native_classifier_direct_id": 8,
+            "point": [
+              493.131408691406,
+              435.216827392578
+            ],
+            "stationary_across_ticks": true
+          },
+          {
+            "cargo": 0,
+            "cell": [
+              39,
+              -106
+            ],
+            "id": 9,
+            "kind": "bow",
+            "mode": "idle",
+            "native_classifier_direct_id": 9,
+            "point": [
+              691.666870117188,
+              457.910369873047
+            ],
+            "stationary_across_ticks": true
+          }
+        ],
+        "schema": "vc-r289-native-current-touch-aim/1",
+        "sequence": 75,
+        "tick": 100,
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ]
+      },
+      "compactAimAge": 208.30000001192093,
+      "dispatch": {
+        "actual_native_handler_observed": true,
+        "actual_native_input_injected": false,
+        "events": [
+          {
+            "after": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": 3,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 1
+            },
+            "before": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": -1,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 0
+            },
+            "canceled": false,
+            "device": 0,
+            "index": 0,
+            "logical_point": [
+              605.181091308594,
+              396.755676269531
+            ],
+            "model": "-9223371810479798922",
+            "native_current_visible_ground_cell": [
+              43,
+              -113
+            ],
+            "native_direct_own_actor": {
+              "cargo": 0,
+              "cell": [
+                42,
+                -112
+              ],
+              "goal": [
+                42,
+                -112
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "path_count": 3,
+              "path_cursor": 3
+            },
+            "native_direct_own_id": 3,
+            "native_entered_ms": 104816,
+            "native_event_instance": "-9223371726476276400",
+            "native_finished_ms": 104817,
+            "pressed": true,
+            "r312_native_paid_transition": {},
+            "route_epoch": 1,
+            "same_native_tick": true,
+            "serial": 1,
+            "viewport": [
+              0,
+              0,
+              960,
+              540
+            ]
+          },
+          {
+            "after": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": -1,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [
+                3
+              ],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 0
+            },
+            "before": {
+              "actor_detail_limit": 12,
+              "actor_rows": [
+                {
+                  "cargo": 0,
+                  "cell": [
+                    42,
+                    -112
+                  ],
+                  "goal": [
+                    42,
+                    -112
+                  ],
+                  "id": 3,
+                  "kind": "worker",
+                  "mode": "gather",
+                  "path_count": 3,
+                  "path_cursor": 3
+                }
+              ],
+              "bank": [
+                131,
+                134,
+                40
+              ],
+              "captured_worker_id": 3,
+              "current_visible_own_sites": [],
+              "pending": "",
+              "picked": [],
+              "placement_kind": "",
+              "placement_state": "",
+              "requested_detail_count": 1,
+              "selected_facility": -1,
+              "site_detail_limit": 4,
+              "tick": 97,
+              "touch_count": 1
+            },
+            "canceled": false,
+            "device": 0,
+            "index": 0,
+            "logical_point": [
+              605.181091308594,
+              396.755676269531
+            ],
+            "model": "-9223371810479798922",
+            "native_current_visible_ground_cell": [
+              43,
+              -113
+            ],
+            "native_direct_own_actor": {
+              "cargo": 0,
+              "cell": [
+                42,
+                -112
+              ],
+              "goal": [
+                42,
+                -112
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "path_count": 3,
+              "path_cursor": 3
+            },
+            "native_direct_own_id": 3,
+            "native_entered_ms": 104819,
+            "native_event_instance": "-9223371726409167534",
+            "native_finished_ms": 104821,
+            "pressed": false,
+            "r312_native_paid_transition": {},
+            "route_epoch": 1,
+            "same_native_tick": true,
+            "serial": 2,
+            "viewport": [
+              0,
+              0,
+              960,
+              540
+            ]
+          }
+        ],
+        "last_serial": 2,
+        "model": "-9223371810479798922",
+        "published_browser_ms": 108607.90000000596,
+        "route_epoch": 1,
+        "schema": "vc-r291-native-unhandled-touch-dispatch/1"
+      },
+      "r": {
+        "actual_initial_assigned_lane_contact_steps": [
+          43,
+          44,
+          87
+        ],
+        "actual_initial_iron_service_equal": true,
+        "actual_no_save_button": true,
+        "actual_own_selected_observer_scope": "current_visible_owned_any_actor",
+        "actual_route_release": {
+          "actual_gui_held_before_release": true,
+          "actual_input_released": true,
+          "actual_model_instance": "-9223371810479798922",
+          "actual_process_off_before_release": true,
+          "actual_process_running": true,
+          "actual_router_epoch": 1,
+          "actual_tick_zero_at_router_release": true,
+          "actual_unhandled_input_held_before_release": true
+        },
+        "bot_count": 5,
+        "buttons": [
+          {
+            "action": "pause",
+            "clip": [
+              894,
+              12,
+              54,
+              54
+            ],
+            "name": "PauseMatch",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 6,
+        "current_fog_nonzero": 10271,
+        "epoch": 1,
+        "explored_fog_nonzero": 10649,
+        "fog_size": 113569,
+        "geometry": "v218_parallel_fronts_equal_service_geometry_v1",
+        "hex": true,
+        "human_seat": 0,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model_instance": "-9223371810479798922",
+        "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+        "native_canvas_only": true,
+        "native_duel_command_host": false,
+        "native_identity": "v218_parallel_fronts_equal_service_model_v1",
+        "native_observed_ms": 103857,
+        "own_selected": [],
+        "paused": false,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 107645.60000000894,
+        "save_mode": "fresh_only_codec_unqualified",
+        "scene_instance": "224546260897",
+        "schema": "vc-r222-private-native-duel-route/1",
+        "seats": 6,
+        "sequence": 26,
+        "state": "six_balanced_private",
+        "static_resources": {
+          "authored_equal": true,
+          "authored_home_count": [
+            10,
+            10,
+            10,
+            10,
+            10,
+            10
+          ],
+          "authored_home_totals": [
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ],
+            [
+              660,
+              840,
+              240
+            ]
+          ],
+          "native_static_only": true
+        },
+        "tick": 96,
+        "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+        "viewport": [
+          0,
+          0,
+          960,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ],
+        "width": 337
+      },
+      "routeAge": 3137,
+      "sixAge": 516.5
+    }
+  },
+  "source_sha256": "cffc78a3b72d3d3075cc14d28d70bc096c0b241feafa801ad0624ca7f2557e29",
+  "stage_sha256": "27c8e4424f506812b58f48a6d38df3a176002f5bd497763346a09c2d53ee2cb9",
+  "title_screenshot": {
+    "actual_atlas_auth_is_not_start_gate": true,
+    "actual_manual_status_review_pending": true,
+    "actual_native_battlefield_cards": 3,
+    "actual_native_route_admitted": [
+      2,
+      4,
+      6
+    ],
+    "actual_optional_static_six_map_authenticated_post": true,
+    "actual_optional_static_six_map_authenticated_pre": true,
+    "actual_pixels": true,
+    "actual_unavailable_modes_in_current_private_route": [],
+    "path": "actual-r312-native-single-screen-title-1280x720.png",
+    "raster": [
+      1280,
+      720
+    ],
+    "sha256": "555e684185ca22dff676b0041ed9a4d70b63348adb99cfaf3827e1a9c4b39dba"
+  }
+}

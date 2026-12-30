@@ -1,0 +1,129 @@
+--- a/frontier_r158_native_title_modes.gd
++++ b/frontier_r158_native_title_modes.gd
+@@ -177,14 +177,25 @@
+ 		labels[0].add_theme_color_override("font_color",Color("#ffe2a0") if count==chosen else Color("#ddd4b4"))
+ 
+ func r306_layout_spec(width:float,height:float,minimum:float,gap:float)->Dictionary:
+-	var columns:int=3 if width>=3.*maxf(minimum,126.)+gap*2. else 1
++	var columns:int=3 if width>=3.*maxf(minimum,172.)+gap*2. else 1
+ 	var cell_w:float=(width-gap*float(columns-1))/columns
+-	var normal_h:float=maxf(minimum,142. if columns==3 else 92.)
++	var normal_h:float=maxf(minimum,184. if columns==3 else 124.)
+ 	var rows_n:int=1 if columns==3 else 3
+ 	var compact:bool=height<normal_h*rows_n+gap*float(rows_n-1)
+-	var card_h:float=maxf(minimum,64.) if compact else normal_h
++	var card_h:float=maxf(minimum,70.) if compact else normal_h
+ 	var total:float=card_h*rows_n+gap*float(rows_n-1)
+-	return {"columns":columns,"card_height":card_h,"total":total,"compact":compact,"fits":cell_w>=maxf(minimum,108. if columns==3 else 164.) and total<=height}
++	return {"columns":columns,"card_height":card_h,"total":total,"compact":compact,"fits":cell_w>=maxf(minimum,172. if columns==3 else 182.) and total<=height}
++
++func _r316_line_width(label:Label)->float:
++	var font:Font=label.get_theme_font("font")
++	var px:int=label.get_theme_font_size("font_size")
++	return ceilf(font.get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1.,px).x)+1.
++
++func _r316_line(t,label:Label,preferred:float,width:float)->float:
++	t._font(label,preferred)
++	while _r316_line_width(label)>width and label.get_theme_font_size("font_size")>12:
++		t._font(label,float(label.get_theme_font_size("font_size")-1))
++	return ceilf(maxf(label.get_combined_minimum_size().y,label.get_theme_font("font").get_height(label.get_theme_font_size("font_size"))))+2.
+ 
+ func r306_place(t,area:Rect2,spec:Dictionary,gap:float,minimum:float,safe:Rect2):
+ 	layout_visible=bool(spec.fits);geometry_hold=not layout_visible;r306_columns=spec.columns;r306_compact=spec.compact
+@@ -205,31 +216,76 @@
+ 		for label:Label in labels:label.show()
+ 		if buttons.has(count):
+ 			for key:String in ["font_color","font_hover_color","font_pressed_color","font_focus_color","font_disabled_color"]:buttons[count].add_theme_color_override(key,Color.TRANSPARENT)
+-		var pad:float=8.;var label_h:float=16. if r306_columns==1 else 18.
++		var pad:float=8.
++		var caption_gap:float=3.
++		var inner_w:float=card_w-pad*2.
+ 		atlas.visible=not r306_compact
+ 		labels[4].visible=atlas.visible
+-		if r306_columns==3:
+-			t._font(labels[0],21.);t._place(labels[0],pad,3.,card_w-pad*2.,27.)
+-			t._font(labels[1],14.);t._place(labels[1],pad,30.,card_w-pad*2.,18.)
+-			t._font(labels[2],13.);t._place(labels[2],pad,card_h-39.,card_w-pad*2.,18.)
+-			t._font(labels[3],13.);t._place(labels[3],pad,card_h-21.,card_w-pad*2.,18.)
++		if r306_compact:
++			# Compact still has the actual playable/selected state and full
++			# native target, with no stacked or cropped secondary copy.
++			for i:int in [1,2,4]:labels[i].hide()
++			var top_h:float=_r316_line(t,labels[0],20.,inner_w)
++			var state_h:float=_r316_line(t,labels[3],13.,inner_w)
++			t._place(labels[0],pad,pad,inner_w,top_h)
++			t._place(labels[3],pad,card_h-pad-state_h,inner_w,state_h)
++		elif r306_columns==3:
++			var title_h:float=_r316_line(t,labels[0],21.,inner_w)
++			var name_h:float=_r316_line(t,labels[1],14.,inner_w)
++			var spec_h:float=_r316_line(t,labels[2],13.,inner_w)
++			var state_h:float=_r316_line(t,labels[3],13.,inner_w)
++			var caption_h:float=_r316_line(t,labels[4],12.,inner_w)
++			var name_y:float=pad+title_h+caption_gap
++			var top:float=name_y+name_h+caption_gap
++			var bottom:float=card_h-pad-state_h
++			var spec_y:float=bottom-spec_h-caption_gap
++			var caption_y:float=spec_y-caption_h-caption_gap
++			t._place(labels[0],pad,pad,inner_w,title_h)
++			t._place(labels[1],pad,name_y,inner_w,name_h)
++			t._place(labels[2],pad,spec_y,inner_w,spec_h)
++			t._place(labels[3],pad,bottom,inner_w,state_h)
++			# Keep an honest schematic caption and real atlas only when the
++			# actual line heights leave enough drawing space.
++			var atlas_h:float=caption_y-top-caption_gap
++			atlas.visible=atlas_h>=23.
++			labels[4].visible=atlas.visible
+ 			if atlas.visible:
+-				t._place(atlas,pad,49.,card_w-pad*2.,maxf(20.,card_h-105.))
+-				t._font(labels[4],11.);t._place(labels[4],pad,card_h-55.,card_w-pad*2.,15.)
+-			else:
+-				labels[1].hide();labels[2].hide()
+-			if atlas.visible:labels[1].show();labels[2].show()
++				t._place(atlas,pad,top,inner_w,atlas_h)
++				t._place(labels[4],pad,caption_y,inner_w,caption_h)
+ 		else:
+-			var left:float=maxf(0.,card_w*.32) if atlas.visible else 0.
++			var left:float=card_w*.39
++			var aw:float=left-pad*2.
++			var tx:float=left+pad;var tw:float=card_w-tx-pad
++			var title_h:float=_r316_line(t,labels[0],19.,tw)
++			var name_h:float=_r316_line(t,labels[1],13.,tw)
++			var spec_h:float=_r316_line(t,labels[2],13.,tw)
++			var state_h:float=_r316_line(t,labels[3],12.,tw)
++			var caption_h:float=_r316_line(t,labels[4],12.,aw)
++			var cy:float=card_h-pad-caption_h
++			atlas.visible=(cy-pad-caption_gap)>=23.
++			labels[4].visible=atlas.visible
+ 			if atlas.visible:
+-				t._place(atlas,pad,4.,left-pad,card_h-22.)
+-				t._font(labels[4],11.);t._place(labels[4],pad,card_h-18.,left-pad,16.)
+-			var tx:float=left+pad;var tw:float=card_w-tx-pad
+-			t._font(labels[0],19.);t._place(labels[0],tx,2.,tw,24.)
+-			t._font(labels[1],13.);t._place(labels[1],tx,26.,tw,label_h)
+-			t._font(labels[2],13.);t._place(labels[2],tx,card_h-label_h*2.-3.,tw,label_h)
+-			t._font(labels[3],12.);t._place(labels[3],tx,card_h-label_h-2.,tw,label_h)
+-			labels[1].visible=card_h>=84.;labels[2].show()
++				t._place(atlas,pad,pad,aw,cy-pad-caption_gap)
++				t._place(labels[4],pad,cy,aw,caption_h)
++			var row_y:float=pad
++			t._place(labels[0],tx,row_y,tw,title_h);row_y+=title_h+caption_gap
++			t._place(labels[1],tx,row_y,tw,name_h);row_y+=name_h+caption_gap
++			t._place(labels[2],tx,row_y,tw,spec_h)
++			t._place(labels[3],tx,card_h-pad-state_h,tw,state_h)
++		# Use actual native minimum heights and real measured text widths
++		# after sizing; a narrow secondary row is hidden rather than clipped.
++		var placed:Array[Rect2]=[]
++		for i:int in [0,3,1,2,4]:
++			var label:Label=labels[i]
++			if not label.visible:continue
++			var lr:=Rect2(label.position,label.size)
++			var valid:bool=Rect2(Vector2.ZERO,card.size).grow(-2.).encloses(lr) and _r316_line_width(label)<=lr.size.x and label.get_combined_minimum_size().y<=lr.size.y and not placed.any(func(pr):return pr.intersects(lr))
++			if not valid:
++				if i in [0,3]:layout_visible=false;geometry_hold=true
++				else:label.hide()
++				if i==4:atlas.hide()
++				continue
++			placed.append(lr)
+ 		atlas.queue_redraw()
+ 	if not layout_visible:
+ 		for card:Control in r306_cards.values():card.hide()

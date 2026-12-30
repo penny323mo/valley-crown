@@ -1,0 +1,22 @@
+{
+  "directory": "vc-r316-six-placement-footprint-preview-prep",
+  "explicit_shared_paths": [
+    "frontier_r46_parallel_fronts_view.gd"
+  ],
+  "paths": {
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "6a025b2959b7e54ad7ec57e6a73cb78c69e678c54453eb24dbc152562f08a8f5",
+      "before": "121d350a2707211c8d6ba70ddbb133dfc412ee1225eb19c4403d8fbd267f7627",
+      "inverse_path": "r316-inverse.patch",
+      "inverse_sha256": "1fb0efdd9e9260ceacd79878d00c515d206530b25c7792d5845e61ad5f3b1f12",
+      "patch_path": "r316-forward.patch",
+      "patch_sha256": "b31812c2845d8da13efc25d4ff190b4b47b6bcdb2b6040f4ef9870bbd5e5c1f8",
+      "source_path": "frontier_r46_parallel_fronts_view.gd"
+    }
+  },
+  "receipt_name": "receipt.json",
+  "receipt_sha256": "0d38e33e80b8370f7031dd9efd728c492f7bff2e1d536ddddc4c80be2c6e5ce8",
+  "reviewed_source_only": true,
+  "same_base_import_sha256": "4e9227d2303defff5f70097aa52344d190bdbcd032ab01a55436449eb271d8a2",
+  "semantic_review": "R316 worker and placement revision shared R46 only: worker mounts new existing-actor helper in constants, process, menu/exit reset and native readback; placement mounts independent footprint-only overlay in actual R291 touch before/after observation, native report and refresh. Exact nonoverlapping base edits; no conflict with native R291 original one dispatch, R312 payment readback or R301 HUD/woodland. Placement amber means local currently visible clearance only, red known road/terrain/actor/fixture; no new command, reservation, path preflight, permission or economy/fog change. R315 actual rejected house 13 cells overlapped 5 reserved road cells; original authority preserved."
+}

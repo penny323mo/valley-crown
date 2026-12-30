@@ -1,0 +1,67 @@
+--- a/frontier_r142_six_ground_atlas.gd
++++ b/frontier_r142_six_ground_atlas.gd
+@@ -13,6 +13,14 @@
+ var r289_road_image:Image
+ var r289_road_atlas:ImageTexture
+ var r289_road_width:=0
++# R331: retain R/G original physical coverage. B is primary paired
++# cart wear, A is minor single footpath, inside the same legal cells.
++var r331_track_valid:=false
++var r331_primary_writes:int=0
++var r331_feeder_writes:int=0
++const R331_HALF_TRACK_GAP:=.62
++const R331_TRACK_CORE:=.16
++const R331_TRACK_FADE:=.44
+ var mask_valid:=false
+ var home_radii:Array=[]
+ var primary_count:int=0
+@@ -115,13 +123,14 @@
+ 
+ func build(map_layout,scale_unit:float)->bool:
+ 	r289_road_image=null;r289_road_atlas=null;r289_road_width=0
++	r331_track_valid=false;r331_primary_writes=0;r331_feeder_writes=0
+ 	# Exact alternate R218 (native or private R272 Web); legacy six remains
+ 	# byte-identical in raster resolution and its original shader profile.
+ 	if map_layout.get_script()==ParallelMap and map_layout.mirror_layout_id==ParallelMap.R218_ID and ParallelMap.r218_variant_requested() and map_layout.width==337 and map_layout.hex:
+ 		r289_road_width=map_layout.width*R289_ROAD_SUBDIVISION
+-		r289_road_image=Image.create(r289_road_width,r289_road_width,false,Image.FORMAT_RG8)
++		r289_road_image=Image.create(r289_road_width,r289_road_width,false,Image.FORMAT_RGBA8)
+ 		if r289_road_image==null:return false
+-		r289_road_image.fill(Color.BLACK)
++		r289_road_image.fill(Color(0.,0.,0.,0.))
+ 	if not super.build(map_layout,scale_unit):
+ 		r289_road_image=null;r289_road_width=0;return false
+ 	if r289_road_image!=null:
+@@ -130,6 +139,8 @@
+ 			# Exact 2K source photography remains available via original
+ 			# coverage if the optional finer atlas allocation fails.
+ 			r289_road_atlas=null;r289_road_width=0
++		else:
++			r331_track_valid=r331_primary_writes>0 and r331_feeder_writes>0
+ 		r289_road_image=null
+ 	return true
+ 
+@@ -153,6 +164,21 @@
+ 			if distance>=half:continue
+ 			var coverage:float=1.-smoothstep(half*.31,half,distance)
+ 			var prior_pixel:Color=r289_road_image.get_pixel(x,y)
+-			if primary:prior_pixel.r=maxf(prior_pixel.r,coverage)
+-			else:prior_pixel.g=maxf(prior_pixel.g,coverage)
++			if primary:
++				prior_pixel.r=maxf(prior_pixel.r,coverage)
++				# Two physical cart tracks .62m either side of the lane
++				# axis, zero central wear. Feather inside old road bed.
++				# Do not create curved rings around segment endcaps.
++				var projected:float=(p-a).dot(segment)/maxf(.0001,segment.length_squared())
++				if projected>=0. and projected<=1.:
++					var rut:float=(1.-smoothstep(R331_TRACK_CORE,R331_TRACK_FADE,absf(distance-R331_HALF_TRACK_GAP)))*coverage
++					if rut>0.:
++						prior_pixel.b=maxf(prior_pixel.b,rut);r331_primary_writes+=1
++			else:
++				prior_pixel.g=maxf(prior_pixel.g,coverage)
++				# Local resource trails remain single grassy footpaths,
++				# not two wide lanes or an additional paved asset.
++				var foot:float=(1.-smoothstep(.13,.53,distance))*coverage
++				if foot>0.:
++					prior_pixel.a=maxf(prior_pixel.a,foot);r331_feeder_writes+=1
+ 			r289_road_image.set_pixel(x,y,prior_pixel)

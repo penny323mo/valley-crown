@@ -1,0 +1,304 @@
+{
+  "actual_native_rig_pose_query_not_tested": true,
+  "authentic_original_2k_images": [
+    {
+      "bytes": 1872742,
+      "decoded_pixels": [
+        2048,
+        2048
+      ],
+      "license": "ambientCG Fabric019 CC0 source-authored procedural PBR",
+      "path": "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin",
+      "role": "Color",
+      "sha256": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f"
+    },
+    {
+      "bytes": 8118019,
+      "decoded_pixels": [
+        2048,
+        2048
+      ],
+      "license": "ambientCG Fabric019 CC0 source-authored procedural PBR",
+      "path": "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin",
+      "role": "NormalGL",
+      "sha256": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666"
+    },
+    {
+      "bytes": 1492264,
+      "decoded_pixels": [
+        2048,
+        2048
+      ],
+      "license": "ambientCG Fabric019 CC0 source-authored procedural PBR",
+      "path": "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin",
+      "role": "Roughness",
+      "sha256": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f"
+    }
+  ],
+  "base": "R314 actual import 4e9227d2303defff5f70097aa52344d190bdbcd032ab01a55436449eb271d8a2",
+  "body_candidate_triangles": 16816,
+  "body_old_triangles": 5150,
+  "candidate_hysteresis_min": 10,
+  "candidate_max_current_own_onscreen_workers": 3,
+  "candidate_min_logical_projected_height": 12,
+  "changed_native_pose_or_authoritative_rules": false,
+  "complete_candidate_full_ledger_sha256": "5041e2dddf804f9833eb79753ecdcf08a52a2dd85f8f20bdef6d2445473d5c31",
+  "complete_candidate_source_ledger_sha256": "16d29f973f012f7cd4a65d84927f680e5142488547a4cdbc5d7330b642c5e8e1",
+  "forward_inverse_patch_exact": true,
+  "full_counts": [
+    3532,
+    3533
+  ],
+  "full_hd_claim": false,
+  "imports_unchanged": 806,
+  "native_clips_expected": [
+    "Idle",
+    "Run",
+    "Walk",
+    "build",
+    "carry_walk",
+    "gather_food",
+    "gather_wood",
+    "repair"
+  ],
+  "patch_sha256": "35510cdaa13f5ae2f760209bcbb612cf88e12b1f735cc4a2cb82f3c8e83c5604",
+  "previous_exact_R308_pack_sha256": "d8f31c683fcf5967134dafebac61e0927d476a91392540c9b3f890b81e3fe019",
+  "prior_actual_packed_source_closure": {
+    ".godot/imported/vinish-farmer-detail-body.glb-f061b2ca673c83b23f1ee5930a59fc3a.scn": "373f0bfceac8416aa7e76a01804de73aa4514f30370269f310112dcb892bd4ce",
+    ".godot/imported/vinish-farmer-detail-body_face_g.jpg-797923d2ae18ed9f67c58dee367dbe5b.ctex": "a5d9709f65729cc10f6beaa8d9b9582864400ee5f7dada9635f0d01990e60bfc",
+    ".godot/imported/vinish-farmer-detail-body_hair.jpg-7ff7cd8226df0680664196bef0a24de6.ctex": "5da00c7099c0a8665552faad301b771319e0017b02396de0d1e8089f93f7b9bd",
+    ".godot/imported/vinish-farmer-detail-body_hair_normal.jpg-1ee15e788960079640ccefcb1127a92e.ctex": "98f14104cd7c64719ba75ce9eefec7f34ec54f9c4e9b9f709119de176c9745cd",
+    ".godot/imported/vinish-farmer-detail-body_leather.jpg-10b349df8c8818e5093d49a42cce76fc.ctex": "fb54907005c6119d72167f684daba7e1ad3febe569e6899342182f20da49f5ad",
+    ".godot/imported/vinish-farmer-detail-body_leather_normal.jpg-c8d98a6c47dfad7e623a0fd3e9495649.ctex": "80d56abfec60e618447906382b3b1970049a2ba0a1609ea9795f4d34c432ab98",
+    ".godot/imported/vinish-farmer-detail-body_woodh.jpg-0d50f7b86fcbecd242619b5c82d9f256.ctex": "2586f8318e7078fa3d7fdc11c55779d34d2193224fb689d49b06c2d24a9a7540",
+    ".godot/imported/vinish-farmer-detail-body_woodh_normal.jpg-5b96aab91870dca11a7e9afb576014b4.ctex": "bb6cf930494ae5c27aa977590916ca2cc31e1dc38e9aab127cca2d053dc24fe3",
+    ".godot/imported/vinish-farmer-detail-body_wool.jpg-ec7c9e631de5fa554d9e32bc7933c80e.ctex": "0f16c1a418669e4968492c51768d4657a5cb6e6d3637920de7937f35d6905355",
+    ".godot/imported/vinish-farmer-detail-body_wool_normal.jpg-9dc41069ba5f26ef483b31dfbc9d8c10.ctex": "1983d5eb4cd637d533a56aad38af70208afdfad1ce415cb096eee58076394876",
+    ".godot/imported/vinish-farmer-detail-body_wrap.jpg-9a53b2f67155b57a045a9debe6dc2928.ctex": "818d35043005ae280c00bf4860e8b127191092421838b551ef1eb0a86e3eb806",
+    ".godot/imported/vinish-farmer-detail-body_wrap_normal.jpg-205de5891aa2e67e1186ba1ee734451b.ctex": "9a0bae8c907b0a6f021ad9ba896a50e37c9514e852ebf29d93c074c75b2ef4ba",
+    "art/frontier_donor/vinish-farmer-work-native.scn": "771eaf071bb0f1b24004383fb05d6aef3a82f33ad277dabf1e768b5bfc341798",
+    "art/native-r83-workers/vinish-farmer-detail-body.glb.import": "70bbbe3592860454a5e433413a5cbc17271787220df485975c11ff9f13b6fa0b",
+    "art/native-r83-workers/vinish-farmer-detail-body_face_g.jpg.import": "b2bcb16e9ef076ca8db0194b7f5da5496e44468efba5204199ac245a56658bb9",
+    "art/native-r83-workers/vinish-farmer-detail-body_hair.jpg.import": "f54b1a89c6217fa77227ee1e5ed2095e4d4a450beee9ccd645e64122748c5123",
+    "art/native-r83-workers/vinish-farmer-detail-body_hair_normal.jpg.import": "8376a6e07448e83b95b77455764aacb79fe3ca9f18195547c8dee644d46225b5",
+    "art/native-r83-workers/vinish-farmer-detail-body_leather.jpg.import": "24644351989342096a33ff0507fb9aeb043f627fcecc7bbf328bfd6e08386856",
+    "art/native-r83-workers/vinish-farmer-detail-body_leather_normal.jpg.import": "3f1b343c0e11bd4d9e51c73ae5777bbf861bf6364342fe73ea0be4d9ff06faa3",
+    "art/native-r83-workers/vinish-farmer-detail-body_woodh.jpg.import": "1a222b324afa6d98fd752ad2478835c11d712054ad0669c7d34fbcce2e9eb9b6",
+    "art/native-r83-workers/vinish-farmer-detail-body_woodh_normal.jpg.import": "f9312a2bc2bd2da395f2c7bdab7b26933c5e55c77de43a1c28d39211c6b3ccf2",
+    "art/native-r83-workers/vinish-farmer-detail-body_wool.jpg.import": "58fe7dfaa08212761187eba42205a06c4c9b16ef4cb08aa5076651cdd0f23ef4",
+    "art/native-r83-workers/vinish-farmer-detail-body_wool_normal.jpg.import": "346f1c63a0ac3b89bfe03d18a8453bb302a57f1e3d62975f9d903aa33ae3cefd",
+    "art/native-r83-workers/vinish-farmer-detail-body_wrap.jpg.import": "76b53f91e5633727ab54eaa4f187810fe7af91ece52e6b298e663ef4579f21b0",
+    "art/native-r83-workers/vinish-farmer-detail-body_wrap_normal.jpg.import": "8729f23d0bfa51a690931f1813107ca9126a87e6a7fd3d6dbc511191278d49dd"
+  },
+  "raw_auth": {
+    "authored_body": "art/native-r83-workers/vinish-farmer-detail-body.glb",
+    "bones": [
+      "Hips",
+      "Spine",
+      "Chest",
+      "Neck",
+      "Head",
+      "UpperArm_L",
+      "LowerArm_L",
+      "Hand_L",
+      "UpperArm_R",
+      "LowerArm_R",
+      "Hand_R",
+      "UpperLeg_L",
+      "LowerLeg_L",
+      "Foot_L",
+      "UpperLeg_R",
+      "LowerLeg_R",
+      "Foot_R"
+    ],
+    "native_rig_sha256": "771eaf071bb0f1b24004383fb05d6aef3a82f33ad277dabf1e768b5bfc341798",
+    "roles": {
+      "Face_G": {
+        "source_tangents": false,
+        "source_uv": true,
+        "source_uv_repeat_per_human_metre": 2.869853143106268,
+        "triangles": 3072,
+        "uv_degenerate": 0,
+        "vertices": 1617
+      },
+      "Hair_Brown": {
+        "source_tangents": true,
+        "source_uv": true,
+        "source_uv_repeat_per_human_metre": 16.496126869003916,
+        "triangles": 2240,
+        "uv_degenerate": 0,
+        "vertices": 3423
+      },
+      "Leather_Brown": {
+        "source_tangents": true,
+        "source_uv": true,
+        "source_uv_repeat_per_human_metre": 8.490931224812224,
+        "triangles": 1128,
+        "uv_degenerate": 8,
+        "vertices": 803
+      },
+      "Skin_2": {
+        "source_tangents": false,
+        "source_uv": false,
+        "source_uv_repeat_per_human_metre": null,
+        "triangles": 1308,
+        "uv_degenerate": 0,
+        "vertices": 1424
+      },
+      "Sole_Black": {
+        "source_tangents": false,
+        "source_uv": false,
+        "source_uv_repeat_per_human_metre": null,
+        "triangles": 200,
+        "uv_degenerate": 0,
+        "vertices": 104
+      },
+      "Wool_Brown": {
+        "source_tangents": true,
+        "source_uv": true,
+        "source_uv_repeat_per_human_metre": 15.8836199611198,
+        "triangles": 1476,
+        "uv_degenerate": 36,
+        "vertices": 800
+      },
+      "Wool_Cream": {
+        "source_tangents": true,
+        "source_uv": true,
+        "source_uv_repeat_per_human_metre": 16.045028837120025,
+        "triangles": 4828,
+        "uv_degenerate": 228,
+        "vertices": 2766
+      },
+      "Wool_Green": {
+        "source_tangents": true,
+        "source_uv": true,
+        "source_uv_repeat_per_human_metre": 12.694620961819231,
+        "triangles": 1304,
+        "uv_degenerate": 0,
+        "vertices": 3912
+      },
+      "Wrap_Wool": {
+        "source_tangents": true,
+        "source_uv": true,
+        "source_uv_repeat_per_human_metre": 12.641948149853285,
+        "triangles": 1260,
+        "uv_degenerate": 36,
+        "vertices": 686
+      }
+    },
+    "sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca"
+  },
+  "remaining_original_legacy_material_images": [
+    {
+      "decoded_pixels": [
+        1024,
+        512
+      ],
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_face_g.jpg",
+      "sha256": "35349aa4bcc5182327c96046059c6104060fe1163fb2adb58910d702e1325aab"
+    },
+    {
+      "decoded_pixels": [
+        256,
+        256
+      ],
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_hair.jpg",
+      "sha256": "78d497f6df809037bf8d2829b874293661e906ebba69d0fdf17da08f7986be8a"
+    },
+    {
+      "decoded_pixels": [
+        256,
+        256
+      ],
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_hair_normal.jpg",
+      "sha256": "6e66659b8cb592d34aae3a470ff5a900467268032ba1811be8867e9f6d5a7d74"
+    },
+    {
+      "decoded_pixels": [
+        256,
+        256
+      ],
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_leather.jpg",
+      "sha256": "9886a3bf8eb5f7b6b03d5ce9cd9c90886289a45a2e1d4df7822860d1d5bfa3d5"
+    },
+    {
+      "decoded_pixels": [
+        256,
+        256
+      ],
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_leather_normal.jpg",
+      "sha256": "d6f44ea07f46a0aff449d730b86209ae90b66d186ea0f6df09e2a9972dd80832"
+    },
+    {
+      "decoded_pixels": [
+        256,
+        256
+      ],
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_woodh.jpg",
+      "sha256": "98fd39c44ae6237838f786a6588a177e9a49353bad39412e3c05e0bdece404a8"
+    },
+    {
+      "decoded_pixels": [
+        256,
+        256
+      ],
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_woodh_normal.jpg",
+      "sha256": "761ed05a3f9c92dca8f658fd59e8a751fede09353e7358b383ecec1bd2483bce"
+    },
+    {
+      "decoded_pixels": [
+        256,
+        256
+      ],
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_wool.jpg",
+      "sha256": "c929e3a336ad5c261082c233b619d525dc6b394044a39ceac0ceeb0cbd072cca"
+    },
+    {
+      "decoded_pixels": [
+        256,
+        256
+      ],
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_wool_normal.jpg",
+      "sha256": "bf9abb4c93ff987d28c2c1217976306fae21547e453402597c194d58f157f237"
+    },
+    {
+      "decoded_pixels": [
+        256,
+        256
+      ],
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_wrap.jpg",
+      "sha256": "5cea19cd3f9c253df94a09b1732405af14df453949bd71f96ba38dc67499007b"
+    },
+    {
+      "decoded_pixels": [
+        256,
+        256
+      ],
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_wrap_normal.jpg",
+      "sha256": "26fa1f1245644fb62a4e7e95696aeaba1f23efa83cbeacaf0b7dca6701a5e35b"
+    }
+  ],
+  "runtime_or_raster_verified": false,
+  "schema": "vc-r316-six-original-worker-wool-source-prep/1",
+  "source_counts": [
+    2636,
+    2637
+  ],
+  "source_delta": {
+    "frontier_r316_six_worker_wool.gd": {
+      "base_sha256": null,
+      "candidate_sha256": "fa5f858361be617da13b6516a99c538cb8b3ce486e3be9a2876905f4422d31ba"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "base_sha256": "121d350a2707211c8d6ba70ddbb133dfc412ee1225eb19c4403d8fbd267f7627",
+      "candidate_sha256": "955cae06497f05dd0d254c3f468c40859e9edfb499c17a9e162238c8a0bcc356"
+    }
+  },
+  "source_license_notices": [
+    "art/native-r83-workers/SOURCE-CREDITS.md",
+    "art/native-r145-woven/SOURCE-CREDITS.md",
+    "art/frontier_donor/ASSET-CREDITS.txt"
+  ],
+  "status": "source_only_no_runtime",
+  "unchanged_native_tool_triangles": 264
+}

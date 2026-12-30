@@ -1,0 +1,151 @@
+{
+  "actual_cold_restore": false,
+  "actual_import": false,
+  "actual_materialization": false,
+  "actual_parser": false,
+  "actual_runtime": false,
+  "base": "/workspace/scratch/539b1a9434de/vc-r308-integrated-private-source/project",
+  "base_actual_import_receipt_sha256": "60b13b6bc0815a9a72f1819e944b3f71a26425b1e5c74c9da006f36a4d9dc6f0",
+  "base_full_files_sha256": "113ffe690c9736003749078215ac8bdcf6573344c14982f49ceccd4df66302b3",
+  "base_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "base_source_files_sha256": "9188190547ebfdd7a266e18ef2ea23ef82d232437ff8a8f82fae1785b7450bd3",
+  "base_source_receipt_sha256": "e772351b8367a475f6a51f026535fd391b3b9bfdfa693d1e8c5aab6c708b2857",
+  "critical_unchanged_source_pins": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "frontier_compact_doctrine_match.gd": "c5094af754cad2750a7e82a1e73e6e2d60563eb129347968a2bbc6bfb66b3419",
+    "frontier_compact_fortified_match.gd": "840df4cf9bbc8869066a327c3aa454d1f26babdffa10951e6860c4e27153804b",
+    "frontier_compact_satellite_match.gd": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+    "frontier_compact_satellite_match_checkpoint.gd": "f505fb47e61293383025bb7c5c9fb7f07adc96cd4c1cfb7b3bc8a302283c7c0d",
+    "frontier_compact_storehouse_match.gd": "a76c9cedde3eca5092a9a1ffbab246436b6e0814d025b0e981ec5d3dcefa4a90",
+    "frontier_compact_v2_match_checkpoint.gd": "dbadf2553838747b78283124f8fc2b57e5732541408ce28c5b970d7c6ae5e261",
+    "frontier_compact_v5_match_checkpoint.gd": "9436884862f3421a60f192b2bbff6a259381ed6884aae81aa1ca2c7b2f06f1fe",
+    "frontier_compact_v7_fortified_match_checkpoint.gd": "31637bd2557dbb3e340c7511b655c33d1e8f68de5ca6e9cabad47eb925cd0473",
+    "frontier_conquest_ai.gd": "c557d9325e61bb53f801fd525d1203404c7da481658320b6ec06bb8bb4baa188",
+    "frontier_dirty_sight.gd": "1a6ee2de80d22df382a3c698d39e4a815a25180bb72167a370050e9c9009a4ec",
+    "frontier_map_layout.gd": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+    "frontier_r121_native_match_router.gd": "b70685e1ebd33d4cb306c83e03c0f9330de009a243afe96d0412b1cf3fbafa25",
+    "frontier_r122_cinematic_direct_title.gd": "632c1923279a7cfef658700564ecb7cb23999173435f4a0df63b31fc0fcd8433",
+    "frontier_r135_parallel_growth.gd": "22b89c7387c972846322f8386251f5ab5d9b815cc9a6fc54d50e5c864db6a259",
+    "frontier_r158_native_title_modes.gd": "1392b1e42dd12c9b70d39e3cc01e14e349203848669fd3abb48df790399cd1c2",
+    "frontier_r301_six_field_skin.gd": "7bde0dd82158f00160385fa38c667dc0efba706e396a4ca774a9f1bce666a8a8",
+    "frontier_r301_six_native_hud.gd": "a12faf714b2398c6b3e36774a883a249d32b7be0972386a2c8f45b80725283d9",
+    "frontier_r306_six_fort_caps.gd": "0fa89eea34506da28e70223bdcd8eeb05eacf54416446c8d993979de5d37ba25",
+    "frontier_r46_parallel_fronts_ai.gd": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e",
+    "frontier_r46_parallel_fronts_pause.gd": "b21dc52280575a3a598dd3dc3855aa072d8abb9a9f7e39cf65bb8e754db1733a",
+    "frontier_r46_parallel_fronts_private.gd": "78ce11682553ab690124ef5f7fe986d2b13fbbc03f7b4f5132d86362bd548697",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_r46_parallel_fronts_slot_fence.gd": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+    "frontier_r46_parallel_fronts_view.gd": "71355969a565f5e02d4b811f493f4c60593e6984354feccfc71b7921798dca96",
+    "frontier_r76_competitive_growth.gd": "f694b61a24aabec4e84e35872698baf8857c42c56828079484612bc2a834d6c7",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_realm_compact_doctrine_ai.gd": "e2820430e5f9f926513e57b94568371575aab954a50e8e173f68297671510239",
+    "frontier_realm_compact_fortification_ai.gd": "45b5b786c5d63ed363adcbaed2a9439f16d6b1d89cea44c03158924ced8e93a8",
+    "frontier_realm_compact_fortified_ai.gd": "b3336c31a8fa24c4a332e7564c03136dc2c053dd5fef32a24bf1864e0e22d025",
+    "frontier_realm_compact_fortified_sequential_ai.gd": "ed9a5c38f90e59304f3359c2ae8be84ea8fbfd1effc907bdcca59839c1b046d7",
+    "frontier_realm_compact_recovery_ai.gd": "6ad9dce3dc0cfb731552981a2bd66c813988209b68b4d45c046ee849a50e5682",
+    "frontier_realm_compact_unified_ai.gd": "e5646039d79ac6245103874fe9e6783df32c4a475906ab08ebbd1ee5fd1ce425",
+    "frontier_team_ai.gd": "d3799a987654080c3f6c55a199a7f4017ed939ecfeb654fcc239ed201a984ce2",
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+    "frontier_v15_civic_crossroads_bounded_ai.gd": "9ceedbd542274ff15473bdc52cdb8e052f4b5c0bb9359a41ca80ba3dc454f86c",
+    "frontier_v16_civic_crossroads_affordable_ai.gd": "48b4f0697a7a651ae02a6b79e1ac54b3ec696116ef0f024e99f874c1a5549506",
+    "frontier_v17_civic_crossroads_timber_ai.gd": "64fabe05f8ba73eb2c29432f1e9c23c493ba3bf1c26ed794e1f0992b8ff05f16",
+    "frontier_v18_civic_crossroads_timber_home_recall_ai.gd": "8fd9241288b902db3c348c92394de22a77d2f12da90660e4916d44f548e60a81",
+    "frontier_v19_civic_crossroads_timber_secure_composition_ai.gd": "a15bac73c5f4d1e38b2513ee3e03d63f574a1c43e2e789d6cd754c0af9ad3004",
+    "frontier_v35_civic_crossroads_food_access_match.gd": "7151c1aa9cb56ab54aac88f18f0d98133063ee06ce3459913ceb6ca644845e09",
+    "frontier_v36_civic_crossroads_food_access_ai.gd": "e5d55c504b481840c8bdf4ac7ba81d9ddf1e1b49089db2786a60e626371b0fe4",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "491ada4d0490270dc7cd57507c5d803107165471b589ea79d6700b7fb934d046",
+    "frontier_v9_pocket_console_restore_base.gd": "0c142fcad5a0706ffe011cd76c8676d8e7c9fc672f2d7211151cb7cc6bab36a0",
+    "frontier_v9_pocket_flag_sight_ai.gd": "986b4627755d306f14ea7345c4aac727feb5e894e0e96bebd83e7a056d2ea158",
+    "frontier_v9_pocket_guarded_economy_ai.gd": "812cb887fa183281eb2a5ede97ffe1594dcb2726e3584602739d38dd7c7417f2",
+    "frontier_v9_pocket_opportunity_guard_ai.gd": "07fcf812bd842a0a47233448ad225212af88c62a41699bd707845691fa47c0c5",
+    "frontier_v9_roster_preview_ai.gd": "f41b74c6e3a17ebade067883924b0207b1bd2138c043a0c987db885d3cf5001a",
+    "guard_bounded_second_haul_ai.gd": "131e7083fb0338f06c59be11a114adbb55e91c909dc8f2084df5f1394749e8c8"
+  },
+  "durable_save_qualified": false,
+  "existing_reference_scan_no_activation": true,
+  "existing_source_changes": {},
+  "expected_import_files_sha256": "e272b51df9ef4475ebbf206157c25b62be36af3b2a9533a8d26e0ab70fe3c5d2",
+  "expected_new_import_paths": [],
+  "expected_post_import_full_count_if_only_expected_uid_and_same_cache_paths": 3540,
+  "expected_post_import_import_count": 806,
+  "expected_post_import_source_count_if_exact_uid_creation": 2644,
+  "expected_pre_import_full_count": 3536,
+  "expected_pre_import_full_files_sha256": "5a3ffde97220747c8f2c1d833bc2664547cb14c3b5a7a4690ecf29c31d6c52e0",
+  "expected_pre_import_source_count": 2640,
+  "expected_source_files_sha256": "7ece32b958232b0a2e159cf032643b74b057a10c9e4ef763247e7c4c931d2bbb",
+  "external_witness_actual_run": false,
+  "external_witness_not_project_resource": "vc-r308-r218-save-dormant-codecs-prep/proof_r218_detached_session_external.gd",
+  "external_witness_sha256": "1983977ba5bbf6b32677516d68f7a3d168dd3baa178c3a39b722130d021efd28",
+  "materializer_recipe_not_invoked": true,
+  "materializer_recipe_sha256": "3d0637a6185d0d4cdd94ca6b40c4ea64abc2b2e14c9166205f9a73dd771662b6",
+  "new_sidecar_contents_unknown_until_actual_import": true,
+  "new_source": {
+    "frontier_r218_actor_site_snapshot.gd": {
+      "bytes": 13972,
+      "phase_receipt_sha256": "507b78ffb3a2fa838f1e07608d9b10a07db685fd3fc457743e20fe30df51d661",
+      "sha256": "9f9580e1a262457ef10cd7510df5c7b43be9960c18681d07335ef75a38de15bd",
+      "source": "vc-r218-save-actor-site-state-prep/frontier_r218_actor_site_snapshot.gd"
+    },
+    "frontier_r218_ai_fog_view_snapshot.gd": {
+      "bytes": 31435,
+      "phase_receipt_sha256": "2b39b6b46b59ad4714d3918745d43f4116539a2b3a3dd931009550272d3dade8",
+      "sha256": "7d499bf566e6b01abd7e9de1af980d1b8152ff2add04d9e9c09091865996d395",
+      "source": "vc-r218-save-ai-fog-view-prep/frontier_r218_ai_fog_view_snapshot.gd"
+    },
+    "frontier_r218_full_session_stage.gd": {
+      "bytes": 18703,
+      "phase_receipt_sha256": "3d6543e7a8b9fca2d7b16021e735b68545ffd3a8367db78ed5b8b8daac865081",
+      "sha256": "c797632f47e23d9e8d83203e6dd2a0b3dd13deec12a0c8777a8d828c8fda049f",
+      "source": "vc-r218-save-full-session-stage-prep/frontier_r218_full_session_stage.gd"
+    },
+    "frontier_r218_geometry_stock_snapshot.gd": {
+      "bytes": 13695,
+      "phase_receipt_sha256": "d53479fdee7f8d8e927dbf6c607a9b4a86899a34d04e6a47017adccfd71b0f87",
+      "sha256": "c7f364c3f49f0ed1aa6d44c072230e9293d21a69a32c154f60eafd72848988f6",
+      "source": "vc-r218-save-geometry-finite-stock-prep/frontier_r218_geometry_stock_snapshot.gd"
+    }
+  },
+  "new_source_sidecar_paths_expected_on_future_successful_import": [
+    "frontier_r218_actor_site_snapshot.gd.uid",
+    "frontier_r218_ai_fog_view_snapshot.gd.uid",
+    "frontier_r218_full_session_stage.gd.uid",
+    "frontier_r218_geometry_stock_snapshot.gd.uid"
+  ],
+  "public": false,
+  "schema": "vc-r308-dormant-r218-four-save-codecs-source-only-overlay/1",
+  "scope": "Add exactly four dormant RefCounted GDScript resources only, no scene/autoload/router/title/UI/slot/export activation, no existing source edits. Future isolated preimport apply recipe requires exact independent base; expect precisely four new Godot UID path names, actual content and parser/import still unknown. External native witness never writes files; isolated native view opens and progresses actual model/AI, compares canonical original vs reconstructed continuation and fog, optionally consumes exact serialized private temp bytes in a fresh process with expected final hashes. No actual prove, no live swap, no durable save claim.",
+  "source_component_receipt_pins": {
+    "vc-r218-save-actor-site-state-prep/source-receipt.json": "507b78ffb3a2fa838f1e07608d9b10a07db685fd3fc457743e20fe30df51d661",
+    "vc-r218-save-ai-fog-view-prep/source-receipt.json": "2b39b6b46b59ad4714d3918745d43f4116539a2b3a3dd931009550272d3dade8",
+    "vc-r218-save-full-session-stage-prep/source-receipt.json": "3d6543e7a8b9fca2d7b16021e735b68545ffd3a8367db78ed5b8b8daac865081",
+    "vc-r218-save-geometry-finite-stock-prep/source-receipt.json": "d53479fdee7f8d8e927dbf6c607a9b4a86899a34d04e6a47017adccfd71b0f87"
+  },
+  "source_only": true,
+  "static_parse_audit_only": true,
+  "static_preload_dependencies": {
+    "frontier_r218_actor_site_snapshot.gd": [
+      "frontier_r46_parallel_fronts_scope.gd",
+      "frontier_r218_geometry_stock_snapshot.gd",
+      "frontier_compact_satellite_match_checkpoint.gd"
+    ],
+    "frontier_r218_ai_fog_view_snapshot.gd": [
+      "frontier_r46_parallel_fronts_scope.gd",
+      "frontier_r218_actor_site_snapshot.gd",
+      "frontier_r135_parallel_growth.gd"
+    ],
+    "frontier_r218_full_session_stage.gd": [
+      "frontier_r46_parallel_fronts_scope.gd",
+      "frontier_r218_geometry_stock_snapshot.gd",
+      "frontier_r218_actor_site_snapshot.gd",
+      "frontier_r218_ai_fog_view_snapshot.gd"
+    ],
+    "frontier_r218_geometry_stock_snapshot.gd": [
+      "frontier_r46_parallel_fronts_scope.gd",
+      "frontier_v45_civic_parallel_fronts_geometry_candidate.gd"
+    ]
+  },
+  "unchanged_existing_import_count": 806,
+  "unchanged_existing_source_count": 2636
+}

@@ -1,0 +1,3 @@
+# Valley Crown title HK glyph completion
+
+Title-only fallback derivatives of the already installed Noto Sans CJK HK Regular 2.004 and Noto Serif CJK HK Regular 2.003 (collection face index 4). Original contributors retain copyright; both are under SIL Open Font License 1.1; the existing complete copyright and license notice in NOTO-LICENSE.txt accompanies these files. The derivative font family and CFF embedded names are renamed Valley Crown Title Body HK Fallback and Valley Crown Title Display HK Fallback. Only missing characters required by the present title, native route, and local record copy are included; original field fonts remain unchanged. No new drawing or approximation of glyphs.

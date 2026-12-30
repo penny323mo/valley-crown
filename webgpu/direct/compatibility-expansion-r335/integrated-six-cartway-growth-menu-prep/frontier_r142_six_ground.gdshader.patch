@@ -1,0 +1,68 @@
+--- a/frontier_r142_six_ground.gdshader
++++ b/frontier_r142_six_ground.gdshader
+@@ -17,6 +17,7 @@
+ // Exact R218 private six material parity; no change to legacy R102.
+ // Only current-visible legal terrain may sample finer physical route art.
+ uniform bool r289_six_photo_parity=false;
++uniform bool r331_authored_tracks=false;
+ uniform sampler2D r289_road_coverage : filter_linear, repeat_disable;
+ uniform sampler2D r82_leaf_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+ uniform sampler2D r82_track_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
+@@ -357,7 +358,11 @@
+ 	if (max(abs(cell.x),abs(cell.y))>atlas_radius) return original;
+ 	float legal=texture(civic_legal,(cell+atlas_radius+.5)/(2.*atlas_radius+1.)).r;
+ 	vec4 design=texture(civic_atlas,world_uv);
+-	if(r289_six_photo_parity && sight_at(p)>=.75 && !staff_overview)design.rg=texture(r289_road_coverage,world_uv).rg;
++	vec4 r331_route=vec4(0.);
++	if(r289_six_photo_parity && sight_at(p)>=.75 && !staff_overview){
++		r331_route=texture(r289_road_coverage,world_uv);
++		design.rg=r331_route.rg;
++	}
+ 	float meadow=clamp(design.b,0.,1.);
+ 	float fallow=clamp(design.a*(1.-meadow*.7),0.,1.);
+ 	// Long 6-12m authored pasture shapes from original atlas, not noise.
+@@ -588,6 +593,21 @@
+ 			ground=mix(ground,worn*vec3(.68,.67,.58),ruts*.70);
+ 		}
+ 		ground=mix(ground,dust,feeder*.61*(1.-max(bed,ruts))*irregular);
++	} else if(r331_authored_tracks && r289_six_photo_parity && r130_photo_filter){
++		// Exact original 2K meadow/path photos, not a new bitmap or
++		// simulated terrain relief. Regain grassy median INSIDE the
++		// existing legal road bed and expose authored twin cart ruts.
++		float cart=smoothstep(.10,.62,r331_route.b*reserved);
++		float foot=smoothstep(.08,.64,r331_route.a*walkable)*(1.-lane);
++		float bed=smoothstep(.04,.72,main);
++		vec3 verge=mix(field*vec3(.92,.96,.85),dust,.25);
++		vec3 compact=mix(dust,grit*vec3(.67,.64,.58),.55);
++		ground=mix(ground,field,bed*.91);
++		ground=mix(ground,verge,edge*.43*irregular);
++		ground=mix(ground,dust,main*.27*irregular);
++		ground=mix(ground,compact,cart*.91);
++		ground=mix(ground,dust,minor*.30*(1.-lane)*irregular);
++		ground=mix(ground,compact,foot*.70);
+ 	} else {
+ 		ground=mix(ground,dust,edge*.22*irregular);
+ 		ground=mix(ground,dust,lane*(.88-median)*irregular);
+@@ -762,10 +782,21 @@
+ 						// Exact authored static axial road/trail support, not invented
+ 						// mature twin-track data. Same real track normal and fog gate.
+ 						vec4 route=texture(civic_atlas,uv);
+-						if(r289_six_photo_parity)route.rg=texture(r289_road_coverage,uv).rg;
++						vec4 r331_route=vec4(0.);
++						if(r289_six_photo_parity){
++							r331_route=texture(r289_road_coverage,uv);
++							route.rg=r331_route.rg;
++						}
+ 						float main=route.r*step(.75,legal);
+ 						float minor=route.g*step(.25,legal)*(1.-main*.86);
+ 						road_relief=clamp(max(main*.82,minor*.76),0.,1.);
++						if(r331_authored_tracks && r289_six_photo_parity){
++							float cart=smoothstep(.10,.62,r331_route.b*step(.75,legal));
++							float foot=smoothstep(.08,.64,r331_route.a*step(.25,legal))*(1.-smoothstep(.10,.63,main));
++							// Actual matching path normal only on worn tracks;
++							// the central median retains the original grass normal.
++							road_relief=clamp(max(main*.24+cart*.86,minor*.23+foot*.70),0.,1.);
++						}
+ 					}
+ 					bool road_sample=road_relief>.32;
+ 					if(road_sample){

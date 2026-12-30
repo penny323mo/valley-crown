@@ -1,0 +1,17 @@
+--- a/frontier_r142_six_detailed_keep.gd
++++ b/frontier_r142_six_detailed_keep.gd
+@@ -168,8 +168,12 @@
+ 		r263_rows=staged;r263_committed=true
+ 		return true
+ 	if _r296_dressed_tick(v,frame):return true
+-	if _r296_court_tick(v,frame):return true
+-	return r306_caps.tick(v,self)
++	# Exact cap uses the already bound authentic dressed ashlar and its
++	# own native query/fog/deck/ray guards. Unrelated optional 2K paving
++	# texture jobs must not delay that visible structural art.
++	# One cap job still exclusively owns this lane's process frame.
++	if r306_caps.tick(v,self):r296_frame=frame;return true
++	return _r296_court_tick(v,frame)
+ 
+ # The inherited V15 six route does not mount the optional compound in its
+ # normal profile. Its actually visible Tevy donor dressed_l1 carries the

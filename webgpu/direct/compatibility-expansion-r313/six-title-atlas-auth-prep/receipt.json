@@ -1,0 +1,203 @@
+{
+  "actual_browser": false,
+  "actual_import": false,
+  "actual_prior_R308_pack_sha256": "d8f31c683fcf5967134dafebac61e0927d476a91392540c9b3f890b81e3fe019",
+  "actual_r309_hold_receipt_sha256": "0d6dad38008ce29779cef03ee33a0f049edf52b7d7f888b8e72c86ef8a19fc34",
+  "actual_r309_selected_default4_then6": true,
+  "actual_r309_static_auth_false": true,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base_actual_import_receipt_sha256": "60b13b6bc0815a9a72f1819e944b3f71a26425b1e5c74c9da006f36a4d9dc6f0",
+  "base_actual_source_receipt_sha256": "e772351b8367a475f6a51f026535fd391b3b9bfdfa693d1e8c5aab6c708b2857",
+  "changed_source": {
+    "frontier_r158_native_title_modes.gd": {
+      "after": "23cc45cf6ad4fb8c70d097cd7d762a738ad6b7595e9acaa44a5bfe4c9361edea",
+      "before": "1392b1e42dd12c9b70d39e3cc01e14e349203848669fd3abb48df790399cd1c2"
+    }
+  },
+  "exact_forward_inverse": true,
+  "exact_original_layouts": {
+    "candidate-layout-balanced-r102.json": {
+      "flags": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -135
+        ],
+        [
+          0,
+          -90
+        ],
+        [
+          0,
+          -45
+        ],
+        [
+          0,
+          45
+        ],
+        [
+          0,
+          90
+        ],
+        [
+          0,
+          135
+        ]
+      ],
+      "packed": true,
+      "route_identity": "v102_parallel_fronts_equal_neutral_model_v1",
+      "route_schema": "v102_parallel_fronts_equal_neutral_geometry_v1",
+      "seats": [
+        {
+          "keep": [
+            50,
+            -115
+          ],
+          "seat": 0,
+          "team": 0
+        },
+        {
+          "keep": [
+            50,
+            -25
+          ],
+          "seat": 1,
+          "team": 0
+        },
+        {
+          "keep": [
+            50,
+            65
+          ],
+          "seat": 2,
+          "team": 0
+        },
+        {
+          "keep": [
+            -50,
+            -65
+          ],
+          "seat": 3,
+          "team": 1
+        },
+        {
+          "keep": [
+            -50,
+            25
+          ],
+          "seat": 4,
+          "team": 1
+        },
+        {
+          "keep": [
+            -50,
+            115
+          ],
+          "seat": 5,
+          "team": 1
+        }
+      ],
+      "sha256": "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2",
+      "static_integral_shape_verified": true
+    },
+    "candidate-layout-balanced-r218.json": {
+      "flags": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          -135
+        ],
+        [
+          0,
+          -90
+        ],
+        [
+          0,
+          -45
+        ],
+        [
+          0,
+          45
+        ],
+        [
+          0,
+          90
+        ],
+        [
+          0,
+          135
+        ]
+      ],
+      "packed": true,
+      "route_identity": "v218_parallel_fronts_equal_service_model_v1",
+      "route_schema": "v218_parallel_fronts_equal_service_geometry_v1",
+      "seats": [
+        {
+          "keep": [
+            50,
+            -115
+          ],
+          "seat": 0,
+          "team": 0
+        },
+        {
+          "keep": [
+            50,
+            -25
+          ],
+          "seat": 1,
+          "team": 0
+        },
+        {
+          "keep": [
+            50,
+            65
+          ],
+          "seat": 2,
+          "team": 0
+        },
+        {
+          "keep": [
+            -50,
+            -65
+          ],
+          "seat": 3,
+          "team": 1
+        },
+        {
+          "keep": [
+            -50,
+            25
+          ],
+          "seat": 4,
+          "team": 1
+        },
+        {
+          "keep": [
+            -50,
+            115
+          ],
+          "seat": 5,
+          "team": 1
+        }
+      ],
+      "sha256": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+      "static_integral_shape_verified": true
+    }
+  },
+  "new_imports": false,
+  "new_raw": false,
+  "new_uid": false,
+  "public": false,
+  "schema": "vc-r313-six-title-atlas-json-integral-auth-source-only/1",
+  "source_only": true,
+  "source_patch_sha256": "4bf9fb043ac3d2f0930127127f577ecea71fd11977340421d2ee44b76e11bae8",
+  "static_diagnosis": "Exact packed R218 verified, route identity and all numeric/source schema valid. Previous seat membership used JSON number (float) in integer Array; plausible strict Variant membership mismatch, not independently isolated in Godot. New validation normalizes only integral numeric values and reports exact stage of any future HOLD."
+}
