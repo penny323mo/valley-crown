@@ -1,0 +1,122 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_import": false,
+  "actual_new_compiled_verified": false,
+  "actual_new_raw_packed_verified": false,
+  "actual_new_shader_packed_verified": false,
+  "actual_new_uid_bytes": null,
+  "actual_new_uid_value": null,
+  "actual_runtime": false,
+  "actual_stage": false,
+  "candidate_changed_compiled_scripts_expected": {
+    "frontier_r135_parallel_growth.gd": {
+      "actual_new_compiled_unverified": true,
+      "candidate_source_sha256": "34317af2cd405a6929f5e101fb4c04bc2eecd22ddc163b4061bf7b4865ef6487",
+      "prior_packed_bytes": 2188,
+      "prior_packed_path": "frontier_r135_parallel_growth.gdc",
+      "prior_packed_sha256": "fc0b3633cdd03c7be926f53cf255b3d5e984de1652a70238ebf5719377468d11"
+    },
+    "frontier_r142_six_ground_atlas.gd": {
+      "actual_new_compiled_unverified": true,
+      "candidate_source_sha256": "010fab467d70a65f4f21fb762ec61b80acd28603cd8af81c95ffce109eba7e29",
+      "prior_packed_bytes": 6408,
+      "prior_packed_path": "frontier_r142_six_ground_atlas.gdc",
+      "prior_packed_sha256": "14604066348c086d960216cd10c61a1620a07998c2ffaaab9fad119fe14d27d8"
+    },
+    "frontier_r142_six_materials.gd": {
+      "actual_new_compiled_unverified": true,
+      "candidate_source_sha256": "0a3dab843962a18d900733431e4df2de75c375f8120a4b7370e42d0969497fec",
+      "prior_packed_bytes": 6540,
+      "prior_packed_path": "frontier_r142_six_materials.gdc",
+      "prior_packed_sha256": "c1abdd7895d852f6047b86088989784c6ca856d8fd38f77f97ce31b97fa74851"
+    },
+    "frontier_r293_six_woodland.gd": {
+      "actual_new_compiled_unverified": true,
+      "candidate_source_sha256": "901029efccd655dfcf44bc3e2cdb34a87c6dcfe966284d8fc9c2456814f0f87b",
+      "prior_packed_bytes": 13495,
+      "prior_packed_path": "frontier_r293_six_woodland.gdc",
+      "prior_packed_sha256": "72b826e57a9461100aa5b3e4b65fbb930e6d546917e392dd318bbe646834dbdb"
+    },
+    "frontier_r332_six_pine_alpha.gd": {
+      "actual_new_compiled_unverified": true,
+      "candidate_source_sha256": "afbd52eb3b96a9b2ccbb939869615d00eeae6d7f805269b0735ff22cac72e4a8",
+      "prior_packed_absent": true
+    },
+    "frontier_v9_pocket_console_restore_base.gd": {
+      "actual_new_compiled_unverified": true,
+      "candidate_source_sha256": "37291996f31a2f4933cecb6b81b6a54f9f07d687f522886ccf2ff6d73a832917",
+      "prior_packed_bytes": 7971,
+      "prior_packed_path": "frontier_v9_pocket_console_restore_base.gdc",
+      "prior_packed_sha256": "81536b7e05d94a20c1f1538d6e27f0dbf1f16a412da843d2060b6a1f3dfb78db"
+    }
+  },
+  "candidate_changed_shader": {
+    "candidate_source_sha256": "0093a5c15acb6f3811a7b4f061fb7d46341f13fa3e64207e582cb5a8f69c96c2",
+    "path": "frontier_r142_six_ground.gdshader",
+    "prior_packed_sha256": "8e6f01e6fbfd886de23a90ad63b281a5027c162ee834db02073e5fa9aa75ca4b"
+  },
+  "default_web": [
+    2,
+    4
+  ],
+  "disk_preflight_estimate_only": {
+    "fresh_actual_import_export_guard_required": true,
+    "guard_pass_estimate": false,
+    "tmp_free": 196579328,
+    "tmp_required_estimate": 452116866,
+    "workspace_free": 123273216,
+    "workspace_required_estimate": 243542243
+  },
+  "exact_actual_prior_export_receipt_sha256": "6bdd16da2bac9b4af16c46d3799bef3dab15d663bd728432f6cb70e467741b6a",
+  "exact_actual_prior_import_receipt_sha256": "37d0eda661528b52407f02f1f501d13d9b1248d482e4c6c463f20ed2b9313b00",
+  "exact_actual_prior_pack_sha256": "4dd3884007ce5d820bf6c0545cad502fbd6fc85a323d7027f0b04e3398317d55",
+  "exact_actual_prior_source_receipt_sha256": "6eecfb62cba0acbdc3b2964d72d3486f158af7a131ecd981dcbe10c4c7744bb8",
+  "exact_existing_include_patterns": [
+    "art/native-r82-environment/*.bin",
+    "art/native-r82-environment/*.json"
+  ],
+  "exact_original_pine_photo_crop_sha256": "2f8455855c0583af659154c0770aa25c124af76aeff97f4d69f90958b0e2a4f4",
+  "exact_pine_regeneration_receipt_sha256": "775ea79feaf846dbfbd90de0c54dce6f03b071eae6f6992b9dd2ec1e43826218",
+  "exact_prior_uid_semantic_map_sha256": "a363bcfaca9b9fa415a3512cb5046b922af58e8ccddd51234ab2defd5fc1bd80",
+  "exact_source_overlay_receipt_sha256": "bf7abdea125aefc68ccad73d0e7f4e639765b3e85f0a5fbfe45acb8e2afae822",
+  "existing_uid_count": 1192,
+  "expected_existing_810_imports_unchanged": true,
+  "expected_import_scope": "new helper .gd.uid only; no resource importer for .bin/json with existing exact explicit wildcard, no actual new UID/cache claim",
+  "expected_new_raw_packed_paths": {
+    "art/native-r82-environment/R332-PINE-ALPHA-MIP-PROVENANCE.json": "8aff7d9f752ab0ed1c7d88ce81e0509bb366c98705a57f726733dfb91c356a7e",
+    "art/native-r82-environment/r332-pine-4k-crop-alpha-aware-full-mips.bin": "a597c33c593fff8aa2233e60ff4ac59909c9e18c34ede9165051eb0c9cfb5b11"
+  },
+  "expected_new_uid_path_only": "res://frontier_r332_six_pine_alpha.gd",
+  "expected_packed_405_imports_unchanged": true,
+  "expected_packed_raw_asset_count": 147,
+  "expected_packed_raw_binary_count": 78,
+  "expected_post_uid_count": 1193,
+  "explicit_private_web": [
+    2,
+    4,
+    6
+  ],
+  "export_preset_change_required": false,
+  "private_user_args": [
+    "--r126-native-quality-private",
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot",
+    "--r145-armored-woven-pilot",
+    "--r148-native-continue-private",
+    "--r159-archer-wool-private",
+    "--r161-native-clarity-private",
+    "--r170-armored-helmet-pilot",
+    "--r193-worker-wool-pilot",
+    "--r199-armored-stitched-garment-pilot",
+    "--r219-native-authored-horse-pilot",
+    "--r224-worker-leather-2k-pilot",
+    "--r235-private-paid-horse-observer",
+    "--r263-original-fort-masonry-private",
+    "--r272-private-six-balanced-web"
+  ],
+  "public": false,
+  "retained_actual_forecourt_shader_sha256": "7672abece1aea7126086099fa243eac4f7d9cf56034f95de93ae11d8e8aa51c7",
+  "schema": "vc-r336-source-only-split-packing-compatibility-plan/1"
+}

@@ -1,0 +1,56 @@
+--- a/frontier_r46_parallel_fronts_view.gd
++++ b/frontier_r46_parallel_fronts_view.gd
+@@ -450,6 +450,53 @@
+ func _lab_scope()->bool:
+ 	return lab_ready and lab_wide and lab_count==6 and ParallelScope.model(sim) and realm_difficulty=="normal"
+ 
++# R337: the inherited final blank-ground dispatch already protects all
++# actual actor/facility/keep/tower/resource/flag target picks. R46 lacked
++# an override and deselected a production hall on a legitimate empty tap.
++# Exact current R218 only; retain old explicit rally mode and every original
++# input/placement/formation/paid training rule. No new model or saved state.
++func _r337_direct_rally_eligible()->bool:
++	if not ParallelScope.active_view(self) or not sim.r218_identity() or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:return false
++	if OS.has_feature("web") and not r272_web_route_gate_valid(false):return false
++	if match_paused or orientation_suspended or transition_pending or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0:return false
++	if selected>=0 or not selected_group.is_empty() or not picked_units().is_empty() or selected_resource>=0 or selected_facility<0 or selected_facility>=sim.sites.size():return false
++	var site:Dictionary=sim.sites[selected_facility]
++	if site.owner!=seat or site.kind not in ["barracks","stable"] or not site.done or site.get("hp",0.)<=0. or not sim.can_edit_rally(seat,selected_facility):return false
++	if not visible_now(site.pos) or not sim._visible(seat,site.pos) or not facilities.has(selected_facility):return false
++	var footprint:Array[Vector2i]=sim.site_footprint(site.kind,site.pos,site.get("legacy_pad",false))
++	if footprint.is_empty() or not footprint.all(func(c):return visible_now(c) and sim._visible(seat,c)):return false
++	var node:Node3D=facilities[selected_facility].get("model") as Node3D
++	return is_instance_valid(node) and node.is_visible_in_tree()
++
++func select_facility(picked:int)->bool:
++	var ok:bool=super.select_facility(picked)
++	if ok and _r337_direct_rally_eligible():
++		status="已選%s｜點空地設定新兵集合點。" % facility_name(sim.sites[selected_facility].kind)
++	return ok
++
++func direct_production_rally_from_blank(screen:Vector2,cell:Vector2i)->bool:
++	# Called exclusively by the real final native no-target branch at
++	# actual tap/click. Never handle DOWN/drag/pinch, actor/stock picks or
++	# alter existing queued production; native set_rally owns legality.
++	if not _r337_direct_rally_eligible() or not touch.positions.is_empty():return false
++	if not get_viewport().get_visible_rect().has_point(screen) or sim.map.distance(cell)>=sim.map.radius or not visible_now(cell) or not sim._visible(seat,cell):return false
++	if not sim._free(cell) or int(sim.map.stock_cover.get(sim.map.index(cell),0))>0 or sim.live_flag_stock_at(cell):return false
++	for i:int in sim.outposts.size():
++		var flag:Dictionary=sim.outposts[i]
++		if not visible_now(flag.pos) or not sim._visible(seat,flag.pos):continue
++		if sim.map.distance(cell-flag.pos)<=2:return false
++		if flags.has(i):
++			var marker:Node3D=flags[i] as Node3D
++			if is_instance_valid(marker) and marker.is_visible_in_tree() and screen.distance_to(camera.unproject_position(marker.position))<=14.:return false
++	# This single original authoritative API applies existing current
++	# route reachability, native ownership, sight and exact paid unit
++	# deployment semantics. No resource, queue, actor or site mutation
++	# here other than the original accepted rally marker.
++	if not sim.set_rally(seat,selected_facility,cell):return false
++	status="已設新兵集合點｜點空地可更改。"
++	compact_grid_after_order()
++	return true
++
+ func exact_open_pad_fallback_active()->bool:return _lab_scope() and not staff_overview
+ func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
+ 

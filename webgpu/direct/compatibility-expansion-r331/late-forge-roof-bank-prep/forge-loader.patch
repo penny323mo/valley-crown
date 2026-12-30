@@ -1,0 +1,44 @@
+--- vc-r329-integrated-private-source/project/frontier_r121_paid_forge_art.gd
++++ vc-r331-late-forge-roof-bank-prep/frontier_r121_paid_forge_art.gd
+@@ -2,6 +2,8 @@
+ ## Exact current 4P own paid AgeIII siege workshop art only, no new
+ ## blacksmith facility/production/tech or native query changes.
+ const Scope=preload("res://frontier_r51_spacing_scope.gd")
++const R331RoofBank=preload("res://frontier_r331_forge_roof_bank.gd")
++var r331_roof_bank=R331RoofBank.new()
+ const OLD_SOURCE="res://art/settlement/siege-workshop.glb"
+ const OLD_SHA="ce1c27ae3ea7a893dd04b121a56a7589e614fe7bcf6a16d7f11d18ad0ccf08d3"
+ const SOURCE="res://art/native-r121-forge/tevy-blacksmith-forge-lod0-standard.glb"
+@@ -25,6 +27,7 @@
+ var last_frame:=-1
+ 
+ func reset():
++ r331_roof_bank.reset()
+  for r:Dictionary in rows.values():
+   if is_instance_valid(r.old_body):r.old_body.visible=r.old_visible
+   if is_instance_valid(r.group):
+@@ -189,12 +192,16 @@
+   if not rows.is_empty():reset()
+   return
+  if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
++ if r331_roof_bank.enabled():r331_roof_bank.prefetch(v,int(v.sim.players[v.seat].age))
+  if not source_hold.is_empty():return
+  var frame:=Engine.get_process_frames()
+  if frame==last_frame or frame==v.r82_native_architecture.last_upload_frame or frame==v.r102_private_civic.last_frame or frame==v.r83_worker_detail.last_load_frame or frame==v.r114_authored_market.last_frame or frame==v.r116_market_hd.last_frame:return
+  for id:int in range(v.sim.sites.size()):
+   var g:=_eligible(v,id,true)
+   if g.is_empty():continue
++  # Do not read optional raw roof files until exact verified bank mount.
++  # Existing native geometry and all model authority remain unchanged.
++  if r331_roof_bank.enabled() and not r331_roof_bank.ready():return
+   var h:Node3D=g.holder;var hid:int=h.get_instance_id()
+   if attempted.has(hid):continue
+   last_frame=frame
+@@ -228,4 +235,6 @@
+      detail={"diffuse_pixels":[textures[band+"_diff"].get_width(),textures[band+"_diff"].get_height()],"diffuse_source_sha256":MAP_PINS[band+"_diff"][2],"normal_pixels":[textures[band+"_normal"].get_width(),textures[band+"_normal"].get_height()],"normal_source_sha256":MAP_PINS[band+"_normal"][2],"arm_pixels":[textures[band+"_arm"].get_width(),textures[band+"_arm"].get_height()],"arm_source_sha256":MAP_PINS[band+"_arm"][2],"actual_original_uv_repeats":role.uv_before,"actual_material_uv_scale":role.uv_scale}
+     out.append({"node":String(node.name),"role":role.role,"triangles":role.tri,"band":role.band,"original_source_material_retained":role.band.is_empty(),"actual_detail":detail})
+    if out.size()==21 and mapped==7:actual.append({"site":id,"owner":r.owner,"actual_native_cells":r.cells.size(),"actual_original_smithy_mesh_preserved":true,"native_query_source_unchanged":true,"actual_forge_source_sha256":SOURCE_SHA,"actual_old_smithy_source_sha256":OLD_SHA,"actual_new_fit_bounds":[[r.new_bounds.position.x,r.new_bounds.position.y,r.new_bounds.position.z],[r.new_bounds.size.x,r.new_bounds.size.y,r.new_bounds.size.z]],"actual_roles":out})
+- return {"schema":"vc-r121-paid-forge-authored/1","actual_forges":actual,"actual_authored_forge_current":not actual.is_empty(),"actual_seven_broad_2k_materials":not actual.is_empty(),"source_hold":source_hold,"site_holds":holds.duplicate(),"loaded_maps":textures.keys(),"hd_quality_ready":false,"quality_hold":"actual source bind not raster/phone; accents/earth original source, no extra gameplay","actual_raster":false,"physical_phone":false}
++ var result:Dictionary={"schema":"vc-r121-paid-forge-authored/1","actual_forges":actual,"actual_authored_forge_current":not actual.is_empty(),"actual_seven_broad_2k_materials":not actual.is_empty(),"source_hold":source_hold,"site_holds":holds.duplicate(),"loaded_maps":textures.keys(),"hd_quality_ready":false,"quality_hold":"actual source bind not raster/phone; accents/earth original source, no extra gameplay","actual_raster":false,"physical_phone":false}
++ if r331_roof_bank.enabled():result["r331_forge_roof_bank"]=r331_roof_bank.readback()
++ return result

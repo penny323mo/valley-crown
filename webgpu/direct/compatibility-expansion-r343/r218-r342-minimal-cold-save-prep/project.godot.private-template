@@ -1,0 +1,11 @@
+config_version=5
+
+[application]
+config/name="VC R343 Detached Native Qualification"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+
+[editor]
+import/use_multiple_threads=false

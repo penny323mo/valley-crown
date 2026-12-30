@@ -1,0 +1,58 @@
+--- old/frontier_r218_geometry_stock_snapshot.gd
++++ new/frontier_r218_geometry_stock_snapshot.gd
+@@ -7,7 +7,7 @@
+ const Geometry=preload("res://frontier_v45_civic_parallel_fronts_geometry_candidate.gd")
+ const FORMAT="vc-r218-private-geometry-finite-stock-component/1"
+ # Exact current model/geometry-chain source fingerprint, not a generic codec alias.
+-const WIRE_BUILD="4152557285119345e3758a65148b8729b0a2accffe383c9a4e0c2b25042b256b"
++const WIRE_BUILD="7d31ad2bb6d55a9e03bd2ffca9b58b3e87c326bd4c9fceeffc5a890a0e99291a"
+ const MODEL_ID="v218_parallel_fronts_equal_service_model_v1"
+ const MAP_ID="v218_parallel_fronts_equal_service_geometry_v1"
+ const MANIFEST="res://candidate-layout-balanced-r218.json"
+--- old/frontier_r218_actor_site_snapshot.gd
++++ new/frontier_r218_actor_site_snapshot.gd
+@@ -9,11 +9,11 @@
+ # save_model(), restore_model(), _typed_scope() or legacy slot/session path.
+ const Typed=preload("res://frontier_compact_satellite_match_checkpoint.gd")
+ const FORMAT="vc-r218-private-actor-site-component/1"
+-const WIRE_BUILD="90afac739c532069d5382a75a05d86f0df1ca561d7e6db470a17317b11119b9a"
++const WIRE_BUILD="fa4dc5f8edf2090e563ec166b2048c7a3849ab2ff037c3627c1bb5509a37075f"
+ const MODEL_ID="v218_parallel_fronts_equal_service_model_v1"
+ const MAP_ID="v218_parallel_fronts_equal_service_geometry_v1"
+-const PHASE1_BUILD="4152557285119345e3758a65148b8729b0a2accffe383c9a4e0c2b25042b256b"
+-const PHASE1_SHA="c7f364c3f49f0ed1aa6d44c072230e9293d21a69a32c154f60eafd72848988f6"
++const PHASE1_BUILD="7d31ad2bb6d55a9e03bd2ffca9b58b3e87c326bd4c9fceeffc5a890a0e99291a"
++const PHASE1_SHA="3d1b2b9e648d44c7dce87765d0ccd7cb51ee96a67fb785d902c4181c58c3c63c"
+ const FIELDS=["players","people","stock","outposts","sites","blockers","reclaimed","groups","next_id","ticks","time","hold","winner","reason","handoff","deployment_dirty","count","economy","layout","resource","landscape","settlement","valley_layout","development","satellite_layout","satellite_records","satellite_masks","typed_paths"]
+ var typed=Typed.new()
+ 
+--- old/frontier_r218_ai_fog_view_snapshot.gd
++++ new/frontier_r218_ai_fog_view_snapshot.gd
+@@ -6,10 +6,10 @@
+ const Phase2=preload("res://frontier_r218_actor_site_snapshot.gd")
+ const Growth=preload("res://frontier_r135_parallel_growth.gd")
+ const FORMAT="vc-r218-private-ai-fog-view-component/1"
+-const WIRE_BUILD="dc4e9e26914e6309d4b6767b64484a381f30577aa3026228da0e1fe4b756e55b"
++const WIRE_BUILD="2a5a53102875f5cce772064f659434f990fe7c21ace51379b5bae7d9da8c72cd"
+ const MODEL_ID="v218_parallel_fronts_equal_service_model_v1"
+ const MAP_ID="v218_parallel_fronts_equal_service_geometry_v1"
+-const PHASE2_BUILD="90afac739c532069d5382a75a05d86f0df1ca561d7e6db470a17317b11119b9a"
++const PHASE2_BUILD="fa4dc5f8edf2090e563ec166b2048c7a3849ab2ff037c3627c1bb5509a37075f"
+ const WIDTH:=337
+ const FOG_SIZE:=113569
+ const MAX_NODES:=350000
+--- old/frontier_r218_full_session_stage.gd
++++ new/frontier_r218_full_session_stage.gd
+@@ -8,10 +8,10 @@
+ const Phase2=preload("res://frontier_r218_actor_site_snapshot.gd")
+ const Phase3=preload("res://frontier_r218_ai_fog_view_snapshot.gd")
+ const FORMAT="vc-r218-private-full-session-stage/1"
+-const WIRE_BUILD="becd31700f4c7a0187d70d85f55085ce5a4eb392dc1ae822e9e8b51f00083472"
++const WIRE_BUILD="f3a31c69e00030b1e4f58838aee74eb36addab05d8a65ed87a7c6645af778e85"
+ const MODEL_ID="v218_parallel_fronts_equal_service_model_v1"
+ const MAP_ID="v218_parallel_fronts_equal_service_geometry_v1"
+-const PHASE3_BUILD="dc4e9e26914e6309d4b6767b64484a381f30577aa3026228da0e1fe4b756e55b"
++const PHASE3_BUILD="2a5a53102875f5cce772064f659434f990fe7c21ace51379b5bae7d9da8c72cd"
+ const WIDTH:=337
+ const FOG_SIZE:=113569
+ const MAX_TEXT:=32*1024*1024

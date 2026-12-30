@@ -1,0 +1,239 @@
+--- a/capture_once.py
++++ b/capture_once.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One exact private six-player Web session using R308 one native battlefield title and paid house construction. No replay."""
++"""Future separately sealed one private six-player Web session, existing native HUD worker shortcut, genuine paid gameplay. Source only. No replay."""
+ import argparse,base64,hashlib,json,math,os,pathlib,shutil,tempfile,threading,time,re
+ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+ from urllib.parse import urlsplit
+@@ -112,10 +112,53 @@
+ def hud_btn(q,kind):
+  rows=((q.get('n') or {}).get('r301_native_hud') or {}).get('actual_native_buttons',[])
+  def matches(x):
+-  return ((kind=='barracks' and x.get('text')=='兵營') or (kind=='spear' and x.get('text','').startswith('長槍兵')) or (kind=='training' and x.get('name')=='TrainingCategory') or (kind=='open' and x.get('name')=='CompactGridReopen') or (kind=='close' and x.get('name')=='CompactGridClose'))
++  return ((kind=='house' and x.get('text','').startswith('民居 45木')) or (kind=='spear' and x.get('text','').startswith('長槍兵')) or (kind=='worker_shortcut' and x.get('name')=='R119SelectVisibleWorker') or (kind=='training' and x.get('name')=='TrainingCategory') or (kind=='open' and x.get('name')=='CompactGridReopen') or (kind=='close' and x.get('name')=='CompactGridClose'))
+  found=[x for x in rows if x.get('actual_enabled') and x.get('actual_inside_safe') and x.get('actual_44css_target_verified') and x.get('actual_native_pressed_signals_unchanged') and matches(x)]
+  if len(found)!=1:return None
+  x,y,w,h=found[0]['actual_rect'];return point(q,[x+w/2,y+h/2])
++def shortcut_observation(q):
++ h=(q.get('n') or {}).get('r301_native_hud') or {};w=h.get('r341_native_worker_shortcut') or {}
++ rows=[x for x in h.get('actual_native_buttons',[]) if x.get('name')=='R119SelectVisibleWorker']
++ return w,rows[0] if len(rows)==1 else None
++
++def shortcut_source_identity(q,same):
++ w,b=shortcut_observation(q)
++ return bool(b and w.get('schema')=='vc-r341-six-native-worker-shortcut-observer/1' and w.get('actual_current_model_instance')==same[1] and w.get('actual_button_name')==b.get('name')=='R119SelectVisibleWorker' and isinstance(w.get('actual_button_instance'),str) and w['actual_button_instance'] and w.get('actual_original_pressed_connections_unchanged') is True and w.get('actual_exact_existing_callback') is True and w.get('actual_pressed_connections')==1 and w.get('actual_observation_only') is True and b.get('actual_inside_safe') is True and b.get('actual_44css_target_verified') is True and b.get('actual_native_pressed_signals_unchanged') is True)
++
++def shortcut_ready(q,m,same):
++ w,b=shortcut_observation(q);r=q.get('r') or {};n=q.get('n') or {}
++ return bool(active(q,m,same) and r.get('input_allowed') is True and n.get('input_allowed') is True and r.get('own_selected')==[] and n.get('picked')==[] and n.get('pending')=='' and shortcut_source_identity(q,same) and b.get('actual_enabled') is True and w.get('actual_last_native_selection')=={} and w.get('actual_last_selection_current_model') is False and hud_btn(q,'worker_shortcut') is not None)
++
++def shortcut_selected(q,m,same,pre):
++ w,b=shortcut_observation(q);p,_=shortcut_observation(pre);r=q.get('r') or {};n=q.get('n') or {};last=w.get('actual_last_native_selection') or {};a=last.get('actor')
++ before=last.get('native_tick_before');after=last.get('native_tick_after')
++ return bool(active(q,m,same) and shortcut_source_identity(q,same) and w.get('actual_button_instance')==p.get('actual_button_instance') and p.get('actual_last_native_selection')=={} and w.get('actual_last_selection_current_model') is True and last.get('model_instance')==same[1] and last.get('actual_pressed') is True and type(a) is int and a>=0 and last.get('actual_own_visible_at_press') is True and last.get('actual_cargo')==0 and isinstance(last.get('actual_mode'),str) and last.get('actual_mode')!='build' and type(before) is int and type(after) is int and before==after and before>=min(pre['r']['tick'],pre['n']['tick']) and r.get('tick',-1)>=after and n.get('tick',-1)>=after and last.get('actual_selected_before')==[] and last.get('actual_selected_after')==[a] and last.get('actual_bank_unchanged') is True and last.get('actual_actor_unchanged') is True and last.get('authority')=='native_local_selection_only' and len(last.get('actual_current_projected_point',[]))==2 and all(math.isfinite(x) for x in last['actual_current_projected_point']) and compact_selected(q,m,same,a))
++
++def canonical_button_row_sha(b):
++ return hashlib.sha256(json.dumps(b,sort_keys=True,separators=(',',':')).encode()).hexdigest()
++
++def roof_row(q,site):
++ h=(q.get('n') or {}).get('r301_native_hud') or {};x=h.get('r341_native_house_thatch') or {}
++ if not (x.get('schema')=='vc-r341-six-current-paid-house-roof/1' and x.get('actual_scope') is True and x.get('geometry_query_authority_changed') is False and x.get('actual_raster_verified') is False and x.get('phone_verified') is False):return None
++ rows=[r for r in x.get('actual_current_own_visible_roofs',[]) if r.get('actual_site')==site['id']]
++ if len(rows)!=1 or any(e.get('site')==site['id'] for e in x.get('actual_current_errors',[])):return None
++ r=rows[0]
++ def close(v,target,tolerance):return isinstance(v,(float,int)) and math.isfinite(v) and abs(v-target)<=tolerance
++ expected=['dd544436986e9be6ae80996fbd132c67b38c81e8ed1b7c4384a961efe87460b7','e7b71772b830fb1a45f82cb796ace9233e5c331f4c3410aba142d8c69a8710e0','1d843bd2cf4476d1ae00c55a5d43a8a29a2dbc6e2215779bb51cee957f5893e7']
++ return r if r.get('actual_role')=='thatch_l2' and r.get('actual_source_triangles')==284 and r.get('actual_previous_pixels')==[128,0,32] and r.get('actual_original_2k_pixels')==[2048,2048,2048] and r.get('actual_original_sha256')==expected and close(r.get('actual_native_repeats_before'),1.7903121673694,.07) and close(r.get('actual_native_repeats_after'),1.8518518518518516,.0001) and close(r.get('actual_physical_tile_m'),.54,.0001) and close(r.get('actual_normal_scale'),.65,.0001) and r.get('actual_same_mesh_pose_layers_shadow') is True else None
++
++def house_point(q,cell):
++ g=q['n']['ground'];logical=[g['origin_point'][i]+(cell[0]-g['origin_cell'][0])*g['q_axis'][i]+(cell[1]-g['origin_cell'][1])*g['r_axis'][i] for i in range(2)]
++ return logical,point(q,logical)
++
++def house_crop_scope(q,cell):
++ logical,css=house_point(q,cell);cx,cy=[round(x) for x in css];box=[cx-82,cy-105,cx+82,cy+56];v=q['r']['viewport'];c=q['canvas']['rect']
++ exclusions=[]
++ for x,y,w,h in q['n'].get('world_input_exclusions',[]):
++  a,b=point(q,[x,y]);d,e=point(q,[x+w,y+h])
++  if min(box[2],d)>max(box[0],a) and min(box[3],e)>max(box[1],b):exclusions.append([a,b,d,e])
++ return {'cell':cell,'actual_ground_logical_center':logical,'actual_css_center':css,'actual_original_pixel_box':box,'inside_canvas':0<=box[0]<box[2]<=CAP[0] and 0<=box[1]<box[3]<=CAP[1],'actual_native_ui_exclusion_overlaps':exclusions,'manual_visible_roof_review_still_required':True}
++
+ def native_pair(q,baseline,events,model,epoch):
+  d=q.get('dispatch') or {};rows=[x for x in d.get('events',[]) if x.get('serial',-1)>baseline]
+  if not (d.get('schema')=='vc-r291-native-unhandled-touch-dispatch/1' and d.get('model')==model and d.get('route_epoch')==epoch and d.get('actual_native_handler_observed') is True and d.get('actual_native_input_injected') is False and d.get('last_serial')==baseline+2 and len(rows)==2 and [x.get('serial') for x in rows]==[baseline+1,baseline+2] and [x.get('pressed') for x in rows]==[True,False] and rows[0].get('index')==rows[1].get('index')):return None
+@@ -143,6 +186,9 @@
+  from playwright.sync_api import sync_playwright
+  ap=argparse.ArgumentParser();ap.add_argument('stage',type=pathlib.Path);ap.add_argument('out',type=pathlib.Path);ap.add_argument('--chromium',default='/tmp/chromium');a=ap.parse_args(); st=a.stage.resolve()
+  pins=read(D/'frozen-pins.json')
++ # Never reuse spent R341 or old R336 witness pins.
++ need(pins.get('schema')=='vc-next-six-hud-worker-shortcut-actual-witness-pins/1' and pins.get('actual_r341_worker_shortcut_observer_source_sha256') and pins.get('actual_prior_R341_raw_hold_receipt_sha256')=='7f3121b7b603f5d8b77aa35525b798e0ccf75494efc3c943a06c5bda134780d6','future actual native shortcut source stage must be independently sealed')
++ q341=W/'vc-r341-six-barracks-training-browser-proof/receipt.json';need(sha(q341)=='7f3121b7b603f5d8b77aa35525b798e0ccf75494efc3c943a06c5bda134780d6','exact spent R341 raw HOLD, no replay')
+  prior_hold=W/'vc-r309-six-title-paid-construction-browser-proof/receipt.json';hold=read(prior_hold);need(sha(prior_hold)=='0d6dad38008ce29779cef03ee33a0f049edf52b7d7f888b8e72c86ef8a19fc34' and hold['failure']=="RuntimeError('actual single-screen 3 native battlefield cards, safe visible mode/start clips')" and not hold['actual_title_screenshot_pass'] and hold['receipts']['actual_native_hub_selected_six']['r']['title_modes']['r306_static_six_map_authenticated'] is False,'exact prior optional title atlas HOLD, no prior Start')
+  need(sha(W/'vc-r289-six-current-touch-aim-prep/receipt.json')=='249b829e8eebc695b9ae889b121d21bc23e6dafdf57f1369365d539f4dbdf915' and sha(W/'vc-r289-six-current-touch-aim-prep/WITNESS.md')=='5728a714addc3d69087b63e208e5ac847505d4df8a82866d4c0449c7caa05c79','exact current aim source lineage')
+  priord=W/'vc-r303-six-native-hud-woodland-browser-proof';prior=priord/'receipt.json';old=read(prior)
+@@ -166,7 +212,7 @@
+  need(m['pack']['sha256']==r['pack_sha256']==pins['pack_sha256'] and m['engine_glue']['sha256']==r['actual_private_engine_glue_sha256'],'actual pack and adoption glue')
+  need(shutil.disk_usage(a.out.parent).free>=100*1024**2 and shutil.disk_usage('/tmp').free>=128*1024**2,'safe disk headroom')
+  a.out.mkdir(exist_ok=False);start=time.monotonic();deadline=start+690
+- out={'schema':'vc-next-six-paid-barracks-train-scout/1','private':True,'public':False,'phone_verified':False,'stage_sha256':sha(rp),'source_sha256':pins['source_sha256'],'import_sha256':pins['import_sha256'],'export_sha256':pins['export_sha256'],'pack_sha256':m['pack']['sha256'],'actual_native_event_time_dispatch_authoritative':True,'actual_host_compact_age_diagnostic_only_at_down':True,'actual_compact_current_aim_age_limit_ms':100,'actual_native_selection_dispatch_pass':False,'actual_native_move_dispatch_pass':False,'actual_title_screenshot_pass':False,'actual_cap_bracket_qualified':False,'actual_worker_2k_bracket_qualified':False,'actual_native_locally_clear_candidate_observed':False,'actual_native_local_footprint_event_time_clear':False,'actual_title_font_source_coverage_qualified':True,'actual_title_font_runtime_binding_metadata_qualified':False,'actual_barracks_armed':False,'actual_paid_barracks_dispatch_pass':False,'actual_paid_spear_queue_pass':False,'actual_new_spear_observed':False,'actual_new_spear_selected':False,'actual_new_spear_move_pass':False,'actual_new_spear_arrived':False,'actual_exact_event_time_debit_seen':False,'actual_authoritative_site_completion_pass':False,'actual_foundation_visual_pending_manual_review':False,'actual_construction_progress_visual_pending_manual_review':False,'actual_construction_completion_unverified':True,'actual_build_mode_finished_observed':False,'actual_woodland_bracket_qualified':False,'actual_woodland_packed_auth_bracket_qualified':False,'actual_hud_geometry_bracket_qualified':False,'actual_hud_portrait_before_or_selected_qualified':False,'actual_native_route_compact_selected_crosscheck':False,'actual_masonry_bracket_qualified':False,'actual_forecourt_bracket_qualified':False,'actual_selection_aim_fresh_at_down':False,'actual_move_aim_fresh_at_down':False,'actual_stale_aim_inconclusive':False,'actual_worker_selection_pass':False,'actual_idle_soldier_selection_pass':False,'actual_terrain_bracket_qualified':False,'actual_same_R330_opening_ground_projection':False,'actual_route_pass':False,'actual_selection_pass':False,'actual_move_pass':False,'actual_arrival_pass':False,'actual_pause_return_pass':False,'actual_screenshot_pass':False,'actual_browser_run':True,'pass':False,'failure':None,'blocked_phase':None,'errors':[],'receipts':{},'touches':{},'responses':[]}
++ out={'schema':'vc-next-six-native-hud-worker-paid-house-roof/1','private':True,'public':False,'phone_verified':False,'stage_sha256':sha(rp),'source_sha256':pins['source_sha256'],'import_sha256':pins['import_sha256'],'export_sha256':pins['export_sha256'],'pack_sha256':m['pack']['sha256'],'actual_native_event_time_dispatch_authoritative':True,'actual_host_compact_age_diagnostic_only_at_down':True,'actual_compact_current_aim_age_limit_ms':100,'actual_native_selection_dispatch_pass':False,'actual_native_worker_shortcut_dispatch_pass':False,'actual_native_move_dispatch_pass':False,'actual_title_screenshot_pass':False,'actual_cap_bracket_qualified':False,'actual_worker_2k_bracket_qualified':False,'actual_native_locally_clear_candidate_observed':False,'actual_native_local_footprint_event_time_clear':False,'actual_title_font_source_coverage_qualified':True,'actual_title_font_runtime_binding_metadata_qualified':False,'actual_house_armed':False,'actual_paid_house_dispatch_pass':False,'actual_roof_binding_bracket_qualified':False,'actual_paid_spear_queue_pass':False,'actual_new_spear_observed':False,'actual_new_spear_selected':False,'actual_new_spear_move_pass':False,'actual_new_spear_arrived':False,'actual_exact_event_time_debit_seen':False,'actual_authoritative_site_completion_pass':False,'actual_foundation_visual_pending_manual_review':False,'actual_construction_progress_visual_pending_manual_review':False,'actual_construction_completion_unverified':True,'actual_build_mode_finished_observed':False,'actual_woodland_bracket_qualified':False,'actual_woodland_packed_auth_bracket_qualified':False,'actual_hud_geometry_bracket_qualified':False,'actual_hud_portrait_before_or_selected_qualified':False,'actual_native_route_compact_selected_crosscheck':False,'actual_masonry_bracket_qualified':False,'actual_forecourt_bracket_qualified':False,'actual_selection_aim_fresh_at_down':False,'actual_move_aim_fresh_at_down':False,'actual_stale_aim_inconclusive':False,'actual_worker_selection_pass':False,'actual_idle_soldier_selection_pass':False,'actual_terrain_bracket_qualified':False,'actual_same_R330_opening_ground_projection':False,'actual_route_pass':False,'actual_selection_pass':False,'actual_move_pass':False,'actual_arrival_pass':False,'actual_pause_return_pass':False,'actual_screenshot_pass':False,'actual_browser_run':True,'pass':False,'failure':None,'blocked_phase':None,'errors':[],'receipts':{},'touches':{},'responses':[]}
+  def persist():(a.out/'receipt.json').write_text(json.dumps(out,sort_keys=True,indent=2)+'\n')
+  persist()
+  class Handler(SimpleHTTPRequestHandler):
+@@ -258,12 +304,12 @@
+      out['actual_new_spear_move_event_time']={'qualified':ok,'actor':sid,'ground':ground,'old':old,'new':new};out['actual_new_spear_move_pass']=ok;persist();need(ok,'actual newly trained spear native goal/path not accepted; no retry')
+     else:
+      old=actorrow(down_native['before'],actor['id']);new=actorrow(up_native['after'],actor['id']);ground=up_native.get('native_current_visible_ground_cell')
+-     ok=bool(old and new and down_native['before']['picked']==[actor['id']] and up_native['after']['picked']==[actor['id']] and down_native['before']['pending']=='barracks' and up_native['after']['pending']=='' and old['mode']!='build' and ground==cfg['goal']['cell'] and down_native.get('native_current_visible_ground_cell')==ground and new.get('mode')=='build' and new.get('kind')=='worker')
+-     preview=up_native.get('r316_native_visible_placement_footprint') or {};out['actual_r316_event_time_footprint']=preview;out['actual_native_placement_feedback_detail']=up_native.get('r316_actual_native_placement_feedback_detail');out['actual_native_local_footprint_event_time_clear']=bool(preview.get('cell')==ground and preview.get('full_current_visible') is True and preview.get('native_local_clear_only') is True and preview.get('native_legal_permission_claimed') is False and preview.get('footprint_count')==43 and preview.get('actual_static_road_cells')==[] and preview.get('known_blocked_cells')==0 and all(not x.get('blockers') for x in preview.get('actual_native_footprint',[])))
++     ok=bool(old and new and down_native['before']['picked']==[actor['id']] and up_native['after']['picked']==[actor['id']] and down_native['before']['pending']=='housing' and up_native['after']['pending']=='' and old['mode']!='build' and ground==cfg['goal']['cell'] and down_native.get('native_current_visible_ground_cell')==ground and new.get('mode')=='build' and new.get('kind')=='worker')
++     preview=up_native.get('r316_native_visible_placement_footprint') or {};out['actual_r316_event_time_footprint']=preview;out['actual_native_placement_feedback_detail']=up_native.get('r316_actual_native_placement_feedback_detail');out['actual_native_local_footprint_event_time_clear']=bool(preview.get('cell')==ground and preview.get('full_current_visible') is True and preview.get('native_local_clear_only') is True and preview.get('native_legal_permission_claimed') is False and preview.get('footprint_count')==13 and preview.get('actual_static_road_cells')==[] and preview.get('known_blocked_cells')==0 and all(not x.get('blockers') for x in preview.get('actual_native_footprint',[])))
+      paid=up_native.get('r312_native_paid_transition') or {};site=paid.get('native_site') or {};b=site.get('actual_current_visible_assigned_builder') or {}
+-     ack=bool(ok and out['actual_native_local_footprint_event_time_clear'] and paid.get('native_paid_placement_ack') is True and paid.get('actual_new_owned_site_append') is True and paid.get('actual_placement_feedback_paid') is True and paid.get('requested_current_visible_cell')==ground and paid.get('requested_cell_equals_actual_site') is True and site.get('cell')==ground and site.get('owner')==0 and site.get('kind')=='barracks' and site.get('done') is False and isinstance(site.get('id'),int) and site['id']>=0 and site.get('native_work_duration_spec')==19 and site.get('work_remaining')==19 and site.get('native_cost_spec')==[0,70,0] and site.get('footprint_count')==len(site.get('footprint',[]))==43 and site.get('footprint_count')<=128 and b.get('id')==actor['id'] and b.get('kind')=='worker' and b.get('mode')=='build' and paid.get('payment_inferred_from_bank_delta') is False and paid.get('actual_pay_function_traced') is False and paid.get('native_payment_contract')=='native _build_site appends this site only after _pay succeeds')
+-     out['actual_paid_barracks_dispatch_pass']=ack;out['actual_native_construction_ground']=ground;out['actual_native_construction_pre_actor']=old;out['actual_native_construction_post_actor']=new;out['actual_r312_paid_site_event_time']=paid
+-     out['actual_exact_event_time_debit_seen']=ack and paid.get('observed_bank_delta_matches_cost_spec') is True and paid.get('observed_bank_delta')==[0,70,0] and len(paid.get('observed_bank_before',[]))==len(paid.get('observed_bank_after',[]))==3 and [x-y for x,y in zip(paid['observed_bank_before'],paid['observed_bank_after'])]==[0,70,0];persist()
++     ack=bool(ok and out['actual_native_local_footprint_event_time_clear'] and paid.get('native_paid_placement_ack') is True and paid.get('actual_new_owned_site_append') is True and paid.get('actual_placement_feedback_paid') is True and paid.get('requested_current_visible_cell')==ground and paid.get('requested_cell_equals_actual_site') is True and site.get('cell')==ground and site.get('owner')==0 and site.get('kind')=='housing' and site.get('done') is False and isinstance(site.get('id'),int) and site['id']>=0 and site.get('native_work_duration_spec')==12 and site.get('work_remaining')==12 and site.get('native_cost_spec')==[0,45,0] and site.get('footprint_count')==len(site.get('footprint',[]))==13 and site.get('footprint_count')<=128 and b.get('id')==actor['id'] and b.get('kind')=='worker' and b.get('mode')=='build' and paid.get('payment_inferred_from_bank_delta') is False and paid.get('actual_pay_function_traced') is False and paid.get('native_payment_contract')=='native _build_site appends this site only after _pay succeeds')
++     out['actual_paid_house_dispatch_pass']=ack;out['actual_native_construction_ground']=ground;out['actual_native_construction_pre_actor']=old;out['actual_native_construction_post_actor']=new;out['actual_r312_paid_site_event_time']=paid
++     out['actual_exact_event_time_debit_seen']=ack and paid.get('observed_bank_delta_matches_cost_spec') is True and paid.get('observed_bank_delta')==[0,45,0] and len(paid.get('observed_bank_before',[]))==len(paid.get('observed_bank_after',[]))==3 and [x-y for x,y in zip(paid['observed_bank_before'],paid['observed_bank_after'])]==[0,45,0];persist()
+      need(ack,'actual native R312 paid feedback + appended owned site/assigned builder/work/fee contract not fully verified')
+     persist();return target
+    def snap(name,q):
+@@ -318,11 +364,11 @@
+     out['actual_later_cartway_bracket_qualified']=cartway(op) and cartway(after);out['actual_later_pine_fallback_bracket_qualified']=pine_fallback(op) and pine_fallback(after);out['actual_terrain_bracket_qualified']=terrain(op) and terrain(after) and not out['errors'] and op['canvas']['gl'].get('maxTextureImageUnits',0)>0 and after['canvas']['gl'].get('maxTextureImageUnits',0)>0
+     out['actual_terrain_scope']={'pre':op['n'].get('r142_native_ground'),'post':after['n'].get('r142_native_ground'),'original_roughness_bound':False,'actual_prior_R330_ground':prior_q['n'].get('r142_native_ground'),'prior_screenshot_sha256':h330['screenshot']['sha256'],'actual_same_projection_not_full_camera_pose':same_projection(op,prior_q) and same_projection(after,prior_q),'actual_existing_gl_limits_pre':op['canvas']['gl'],'actual_existing_gl_limits_post':after['canvas']['gl'],'source_declared_sampler2D_count':23,'actual_gpu_sampler_active_count_measured':False,'actual_shader_error_count':len(out['errors']),'source_road_rgba8_format_verified_by_pinned_source_only':True,'actual_gpu_texture_format_or_coverage_percent_measured':False,'actual_fog_route_and_current_road_binding_qualified':out['actual_terrain_bracket_qualified'],'actual_iPhone_compatible':False}
+     persist()
+-   # Production progression: one physical command per semantic intention,
+-   # no repeated house/barracks/spear purchase or synthetic native calls.
++   # Primary roof qualification: one genuine paid housing only.
++   # No training command in this independent variant.
+    def visible_site(row,siteid):
+     st=next((x for x in row.get('current_visible_own_sites',[]) if x.get('id')==siteid),None)
+-    return st if st and row.get('selected_facility')==siteid and st.get('kind')=='barracks' and st.get('owner')==0 else None
++    return st if st and row.get('selected_facility')==siteid and st.get('kind')=='housing' and st.get('owner')==0 else None
+    def close_grid_if_obscuring(label,q,logical):
+     blocked=any(x<=logical[0]<=x+w and y<=logical[1]<=y+h for x,y,w,h in q['n'].get('world_input_exclusions',[]))
+     if not blocked:return q
+@@ -331,70 +377,56 @@
+     return wait(label+'_current_grid_closed',lambda z:active(z,m,same) and not any(x<=logical[0]<=x+w and y<=logical[1]<=y+h for x,y,w,h in z['n'].get('world_input_exclusions',[])),25)
+    def inspect_site(label,site):
+     q=wait(label+'_actual_current_route',lambda z:active(z,m,same) and z['n'].get('pending')=='' and z['n'].get('ground') is not None,25)
+-    g=q['n']['ground'];cell=site['cell'];logical=[g['origin_point'][i]+(cell[0]-g['origin_cell'][0])*g['q_axis'][i]+(cell[1]-g['origin_cell'][1])*g['r_axis'][i] for i in range(2)]
++    g=q['n']['ground'];cell=site['cell'];logical,p=house_point(q,cell)
+     q=close_grid_if_obscuring(label,q,logical);need(q['n']['ground']==g,'actual current site projection unchanged')
+-    p=point(q,logical);need(all(32<=p[i]<=CAP[i]-32 for i in range(2)),'actual visible site centre in safe raster')
++    need(all(32<=p[i]<=CAP[i]-32 for i in range(2)),'actual visible site centre inside raster')
+     fog=page.evaluate('a=>{const n=window.ValleyCrownR122SixNativeReadback;return !!n&&n.actual_model_instance===a.model&&n.route_epoch===a.epoch&&performance.now()-n.published_browser_ms>=0&&performance.now()-n.published_browser_ms<=1500&&atob(n.current_b64).charCodeAt((a.cell[1]+n.radius)*n.width+a.cell[0]+n.radius)>0}',{'model':same[1],'epoch':same[2],'cell':cell});need(fog,'actual current native fog visible site centre')
+     dispatch=q.get('dispatch') or {};need(dispatch.get('model')==same[1] and dispatch.get('route_epoch')==same[2],'actual same native dispatch baseline');serial=dispatch['last_serial']
+     tap(label,q,p,same,False);ev=out['touches'][label]['events'];z=wait(label+'_native_pair',lambda x:native_pair(x,serial,ev,same[1],same[2]) is not None,35);pair=native_pair(z,serial,ev,same[1],same[2]);out['touches'][label]['actual_native_dispatch_pair']=pair;persist()
+-    actual=visible_site(pair[-1]['after'],site['id']);need(actual and actual.get('cell')==site['cell'] and actual.get('footprint')==site['footprint'],'actual same paid barracks native inspection identity');return z,pair[-1]['after'],actual
++    actual=visible_site(pair[-1]['after'],site['id']);need(actual and actual.get('cell')==site['cell'] and actual.get('footprint')==site['footprint'],'actual same paid house native inspection identity');return z,pair[-1]['after'],actual
+    try:
+-    cfg={'model':same[1],'epoch':same[2],'selected':None,'pending':'','allowIdleSoldier':False}
+-    chosen=acquire_and_tap('stable_worker_select',cfg,55);actor=chosen['actual_native_event_time_selected_actor_id'];need(chosen['actor']['kind']=='worker' and type(actor) is int,'actual native eligible own worker')
+-    selected=wait('actual_native_worker_selected_route_compact',lambda q:compact_selected(q,m,same,actor),35);opening_bracket(selected);out['actual_r328_selected_current_route_publication']=r328_route_observation(selected);out['actual_selection_pass']=True;out['actual_worker_selection_pass']=True;out['actual_native_route_compact_selected_crosscheck']=True;persist()
+-    if hud_btn(selected,'barracks') is None:
++    # One fixed native GUI control. Actual pressed callback recomputes
++    # current visible owned cargo0 non-builder; no moving actor chase.
++    q=wait('actual_native_worker_shortcut_visible_enabled',lambda z:shortcut_ready(z,m,same),55)
++    before_observer,before_row=shortcut_observation(q);out['actual_worker_shortcut_before']={'observer':before_observer,'native_button_row':before_row,'canonical_button_row_sha256':canonical_button_row_sha(before_row),'route_tick':q['r']['tick'],'native_tick':q['n']['tick']};persist()
++    tap('select_worker_via_native_hud',q,hud_btn(q,'worker_shortcut'),same,False)
++    selected=wait('actual_native_worker_shortcut_callback_current_route_compact',lambda z:shortcut_selected(z,m,same,q),35)
++    after_observer,after_row=shortcut_observation(selected);last=after_observer['actual_last_native_selection'];actor=last['actor']
++    out['actual_worker_shortcut_after']={'observer':after_observer,'native_button_row':after_row,'canonical_button_row_sha256':canonical_button_row_sha(after_row),'route_tick':selected['r']['tick'],'native_tick':selected['n']['tick']};out['actual_native_worker_shortcut_event_time_callback']=last;out['actual_native_worker_shortcut_dispatch_pass']=True
++    opening_bracket(selected);out['actual_r328_selected_current_route_publication']=r328_route_observation(selected);out['actual_selection_pass']=True;out['actual_worker_selection_pass']=True;out['actual_native_route_compact_selected_crosscheck']=True;persist()
++    if hud_btn(selected,'house') is None:
+      q=wait('actual_native_command_reopen',lambda q:worker_selected(q,m,same,actor) and hud_btn(q,'open') is not None,25);tap('reopen_native_commands',q,hud_btn(q,'open'),same,False)
+-    q=wait('actual_native_paid_barracks_button',lambda q:worker_selected(q,m,same,actor) and hud_btn(q,'barracks') is not None,25)
+-    out['actual_native_barracks_button_bank']=q['n']['bank'];persist();tap('arm_native_barracks',q,hud_btn(q,'barracks'),same,False)
+-    armed=wait('actual_native_barracks_armed',lambda q:worker_selected(q,m,same,actor) and q['n'].get('pending')=='barracks',25);out['actual_barracks_armed']=True;persist()
+-    pic=snap('actual-next-six-armed-barracks-1280x720.png',armed);out['actual_barracks_armed_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'raster':CAP,'actual_native_cartway_pre_capture':cartway(armed),'actual_native_pine_fallback_pre_capture':pine_fallback(armed)};persist()
+-    opt=wait('actual_native_visible_barracks_ground_candidates',lambda q:worker_selected(q,m,same,actor) and q['n'].get('pending')=='barracks' and bool(q.get('groundCandidates')),35)
+-    goal=opt['groundCandidates'][0];need(goal['cell']!=[47,-119] and goal['actual_native_local_clear_footprint']['actual_static_road_cells']==[] and goal['actual_native_local_clear_footprint']['footprint_count']==43 and goal['native_legal_permission_claimed'] is False,'one genuinely locally clear current full barracks footprint, not old road')
+-    out['actual_native_locally_clear_candidate_observed']=True;out['actual_barracks_placement_candidate']=goal;persist()
+-    cfg={'model':same[1],'epoch':same[2],'selected':actor,'pending':'barracks','ground':opt['n']['ground'],'goal':goal};acquire_and_tap('place_native_barracks',cfg,30)
+-    accepted=wait('actual_native_barracks_builder_current',lambda q:worker_selected(q,m,same,actor) and q['n'].get('pending')=='' and q['r']['own_selected'][0]['mode']=='build',35);opening_bracket(accepted);out['actual_r328_paid_current_route_publication']=r328_route_observation(accepted)
+-    site=out['actual_r312_paid_site_event_time']['native_site'];pic=snap('actual-next-six-barracks-paid-foundation-1280x720.png',accepted);out['foundation_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'raster':CAP,'actual_native_tick':accepted['r']['tick'],'actual_native_cartway_pre_capture':cartway(accepted),'actual_native_woodland_pre_capture':woodland(accepted),'actual_native_pine_fallback_pre_capture':pine_fallback(accepted)};persist()
++    q=wait('actual_native_paid_house_button',lambda q:worker_selected(q,m,same,actor) and hud_btn(q,'house') is not None,25)
++    out['actual_native_house_button_bank']=q['n']['bank'];persist();tap('arm_native_house',q,hud_btn(q,'house'),same,False)
++    armed=wait('actual_native_house_armed',lambda q:worker_selected(q,m,same,actor) and q['n'].get('pending')=='housing',25);out['actual_house_armed']=True;persist()
++    pic=snap('actual-next-six-armed-house-1280x720.png',armed);out['actual_house_armed_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'raster':CAP};persist()
++    opt=wait('actual_native_visible_house_ground_candidates',lambda q:worker_selected(q,m,same,actor) and q['n'].get('pending')=='housing' and bool(q.get('groundCandidates')),35)
++    # Prefer old R330 centre only if it is among actual visible clear current
++    # native candidates! Never force historical coordinate or cheat.
++    goal=next((x for x in opt['groundCandidates'] if x['cell']==[42,-106]),opt['groundCandidates'][0]);need(goal['cell']!=[47,-119] and goal['actual_native_local_clear_footprint']['actual_static_road_cells']==[] and goal['actual_native_local_clear_footprint']['footprint_count']==13 and goal['native_legal_permission_claimed'] is False,'actual full visible clear 13-cell current candidate, not prior road')
++    out['actual_native_locally_clear_candidate_observed']=True;out['actual_house_placement_candidate']=goal;out['actual_same_R330_house_cell_candidate']=goal['cell']==[42,-106];persist()
++    cfg={'model':same[1],'epoch':same[2],'selected':actor,'pending':'housing','ground':opt['n']['ground'],'goal':goal};acquire_and_tap('place_native_house',cfg,30)
++    accepted=wait('actual_native_house_builder_current',lambda q:worker_selected(q,m,same,actor) and q['n'].get('pending')=='' and q['r']['own_selected'][0]['mode']=='build',35);opening_bracket(accepted);out['actual_r328_paid_current_route_publication']=r328_route_observation(accepted)
++    site=out['actual_r312_paid_site_event_time']['native_site'];pic=snap('actual-next-six-house-paid-foundation-1280x720.png',accepted);out['foundation_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'raster':CAP,'actual_native_tick':accepted['r']['tick']};persist()
+     try:
+-     progress=wait('actual_current_barracks_builder_progress',lambda q:worker_selected(q,m,same,actor) and q['r']['tick']>=accepted['r']['tick']+25 and q['r']['own_selected'][0]['mode']=='build',55);pic=snap('actual-next-six-barracks-progress-1280x720.png',progress);out['progress_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'actual_native_tick':progress['r']['tick'],'raster':CAP,'actual_native_cartway_pre_capture':cartway(progress),'actual_native_woodland_pre_capture':woodland(progress),'actual_native_pine_fallback_pre_capture':pine_fallback(progress)};persist()
++     progress=wait('actual_current_house_builder_progress',lambda q:worker_selected(q,m,same,actor) and q['r']['tick']>=accepted['r']['tick']+25 and q['r']['own_selected'][0]['mode']=='build',45);pic=snap('actual-next-six-house-progress-1280x720.png',progress);out['progress_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'actual_native_tick':progress['r']['tick'],'raster':CAP};persist()
+     except Exception as e:out['optional_progress_hold']=repr(e);out['blocked_phase']=None;persist()
+-    done=wait('actual_native_barracks_builder_work_finished',lambda q:worker_selected(q,m,same,actor) and q['r']['tick']>accepted['r']['tick'] and q['r']['own_selected'][0]['mode']!='build',200);pic=snap('actual-next-six-barracks-builder-finished-1280x720.png',done);out['actual_build_mode_finished_observed']=True;out['completion_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'raster':CAP,'actual_native_tick':done['r']['tick']};persist()
+-    q,finished,actual=inspect_site('inspect_completed_barracks',site);out['actual_completed_site_event_time']=actual
++    done=wait('actual_native_house_builder_work_finished',lambda q:worker_selected(q,m,same,actor) and q['r']['tick']>accepted['r']['tick'] and q['r']['own_selected'][0]['mode']!='build',155);pic=snap('actual-next-six-house-builder-finished-1280x720.png',done);out['actual_build_mode_finished_observed']=True;out['completion_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'raster':CAP,'actual_native_tick':done['r']['tick']};persist()
++    # Primary optional art diagnostic occurs AFTER actual paid construction,
++    # before opening the site inspection deck which may occlude that roof.
++    # Art HOLD never erases actual payment and completed-site inspection.
++    try:
++     crop=house_crop_scope(done,site['cell'])
++     if crop['actual_native_ui_exclusion_overlaps'] and hud_btn(done,'close') is not None:
++      tap('close_native_deck_for_roof_raster',done,hud_btn(done,'close'),same,False)
++     art=wait('actual_completed_owned_house_original_2k_roof_binding',lambda q:active(q,m,same) and roof_row(q,site) is not None,45)
++     before_roof=roof_row(art,site);crop=house_crop_scope(art,site['cell']);pic=snap('actual-next-six-authentic-house-roof-1280x720.png',art)
++     out['actual_roof_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'raster':CAP,'actual_pre_native_tick':art['r']['tick'],'actual_post_draw_bracket_qualified':False,'actual_roof_row_pre':before_roof,'actual_crop_scope':crop,'actual_same_R330_opening_ground_projection':same_projection(art,prior_q),'actual_same_R330_house_cell':site['cell']==[42,-106],'actual_manual_review_pending':True};persist()
++     after=wait('actual_completed_owned_house_roof_post_draw_bracket',lambda q:active(q,m,same) and roof_row(q,site)==before_roof and q['draw']['count']>art['draw']['count'],20)
++     out['actual_roof_screenshot']['actual_post_draw_bracket_qualified']=True;out['actual_roof_screenshot']['actual_post_native_tick']=after['r']['tick'];out['actual_roof_screenshot']['actual_roof_row_post']=roof_row(after,site);out['actual_roof_screenshot']['actual_same_R330_opening_ground_projection']=same_projection(art,prior_q) and same_projection(after,prior_q);out['actual_roof_binding_bracket_qualified']=True;out['actual_roof_same_footprint_geometry_pose_layers_shadow_runtime_scope']=True;persist()
++    except Exception as e:out['actual_roof_art_hold']=repr(e);out['blocked_phase']=None;persist()
++    q,finished,actual=inspect_site('inspect_completed_house',site);out['actual_completed_site_event_time']=actual
+     out['actual_authoritative_site_completion_literal_zero']=actual['work_remaining']==0;out['actual_authoritative_site_completion_pass']=actual.get('done') is True and 0<=actual['work_remaining']<=.00001 and not actual['actual_current_visible_assigned_builder'];out['actual_construction_completion_unverified']=not out['actual_authoritative_site_completion_pass'];persist();need(out['actual_authoritative_site_completion_pass'],'actual native same site done/remaining <= original threshold not observed')
+-    need(actual['queue_count']==0 and actual['queue']==[],'same completed barracks queue empty before paid training')
+-    out['actual_native_before_training_site']=actual;out['actual_native_before_training_bank']=finished['bank'];persist()
+-    # Actual current native Training tab and one enabled native long spear button.
+-    if hud_btn(q,'spear') is None:
+-     if hud_btn(q,'training') is None:
+-      q=wait('actual_completed_barracks_commands_reopen',lambda z:active(z,m,same) and hud_btn(z,'open') is not None,25);tap('open_barracks_commands_for_training',q,hud_btn(q,'open'),same,False)
+-     q=wait('actual_native_training_category',lambda z:active(z,m,same) and hud_btn(z,'training') is not None,25);tap('select_native_training_category',q,hud_btn(q,'training'),same,False)
+-    train=wait('actual_native_paid_long_spear_button',lambda z:active(z,m,same) and hud_btn(z,'spear') is not None,25);purse=train['n']['bank'];need(purse[0]>=30 and purse[1]>=20,'current normal spear resource requirement')
+-    # Actual native original initial visible troop roster from fresh match. New
+-    # human spear ID >54 is never initial worker/spear/bow; no prior human paid
+-    # training input was issued. Source pinned original owner 0 spawn order.
+-    baseline={x['id'] for x in (train.get('compactAim') or {}).get('rows',[]) if x.get('kind')=='spear'};baseline|={8};out['actual_before_training_native_visible_spear_ids']=sorted(baseline);out['actual_training_before_ui_bank']=purse;persist()
+-    tap('train_one_paid_long_spear',train,hud_btn(train,'spear'),same,False)
+-    # Read actual visible native queue by a single semantic world inspection.
+-    # Bank delta across distinct ticks is only net observation, not same-tick
+-    # atomic. Source native train appends queue iff normal _pay succeeds.
+-    q,queued,queuedsite=inspect_site('inspect_paid_barracks_queue',site);out['actual_native_training_queue_site']=queuedsite;out['actual_training_after_inspection_bank']=queued['bank'];delta=[x-y for x,y in zip(purse,queued['bank'])];out['actual_training_observed_net_delta']=delta;out['actual_training_exact_net_30food20wood_seen']=delta==[30,20,0];out['actual_training_atomic_fee_callback_traced']=False
+-    out['actual_paid_spear_queue_pass']=queuedsite.get('done') is True and queuedsite.get('queue_count')==1 and len(queuedsite.get('queue',[]))==1 and queuedsite['queue'][0].get('kind')=='spear' and 0<=queuedsite['queue'][0].get('remaining',-1)<=6.0;persist();need(out['actual_paid_spear_queue_pass'],'actual same paid barracks spear queue not observed; no second training attempt')
+-    pic=snap('actual-next-six-paid-spear-queue-1280x720.png',q);out['actual_training_queue_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'raster':CAP,'actual_native_tick':q['r']['tick']};persist()
+-    def spawned_candidate(z):
+-     if not active(z,m,same):return None
+-     a=z.get('compactAim') or {};rows=[x for x in a.get('rows',[]) if x.get('kind')=='spear' and x.get('id',0)>54 and x['id'] not in baseline and x.get('native_classifier_direct_id')==x['id'] and x.get('mode')=='idle' and max(abs(x['cell'][0]-site['cell'][0]),abs(x['cell'][1]-site['cell'][1]),abs(sum(x['cell'])-sum(site['cell'])))<=5]
+-     return rows[0] if len(rows)==1 and fresh(z.get('compactAimAge')) else None
+-    # If command deck overlays spawn, close once to expose current scene.
+-    if hud_btn(q,'close') is not None:tap('close_native_training_deck_to_view_spawn',q,hud_btn(q,'close'),same,False)
+-    born=wait('actual_new_visible_native_spear_candidate',lambda z:spawned_candidate(z) is not None,100);new_spear=spawned_candidate(born);sid=new_spear['id'];out['actual_new_spear_observed']=True;out['actual_new_spear_visible_candidate']=new_spear;persist()
+-    # Same actual facility queue completed, no extra training. This semantic
+-    # inspection differs from prior queue observation and never repeats command.
+-    q,afterqueue,completedqueue=inspect_site('inspect_barracks_queue_after_spawn',site);out['actual_native_queue_after_spawn']=completedqueue;out['actual_native_spear_queue_depleted']=completedqueue.get('queue_count')==0 and completedqueue.get('queue')==[];persist();need(out['actual_native_spear_queue_depleted'],'actual paid spear queue not yet empty; no retry')
+-    if hud_btn(q,'close') is not None:tap('close_native_deck_for_new_spear_selection',q,hud_btn(q,'close'),same,False)
+-    cfg={'model':same[1],'epoch':same[2],'selected':None,'pending':'','selectKind':'spear','selectId':sid};acquire_and_tap('select_new_paid_spear',cfg,60)
+-    sel=wait('actual_new_spear_current_native_route_compact',lambda z:spear_compact_selected(z,m,same,sid),35);out['actual_new_spear_selected']=True;pic=snap('actual-next-six-new-spear-selected-1280x720.png',sel);out['actual_new_spear_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'raster':CAP};persist()
+-    move=wait('actual_new_spear_current_visible_scout_ground',lambda z:spear_compact_selected(z,m,same,sid) and bool(z.get('moveCandidates')),30);goal=move['moveCandidates'][0];out['actual_new_spear_scout_goal_candidate']=goal;persist()
+-    cfg={'model':same[1],'epoch':same[2],'selected':sid,'pending':'','ground':move['n']['ground'],'goal':goal,'move':True};acquire_and_tap('move_new_paid_spear_toward_visible_front',cfg,30)
+-    reached=wait('actual_new_paid_spear_native_goal_arrival',lambda z:spear_compact_selected(z,m,same,sid) and z['r']['own_selected'][0].get('cell')==goal['cell'] and z['r']['own_selected'][0].get('mode')=='idle',90);out['actual_new_spear_arrived']=True;pic=snap('actual-next-six-new-spear-arrived-1280x720.png',reached);out['actual_new_spear_arrival_screenshot']={'path':pic.name,'sha256':sha(pic),'actual_pixels':True,'raster':CAP,'actual_native_tick':reached['r']['tick']};persist()
+    except Exception as e:out['failure']=repr(e);out['actual_gameplay_stopped_without_retry']=True;persist()
+    # Optional independent later art view, strictly after paid gameplay and
+    # site completion observation. A single current route read and genuine
+@@ -411,6 +443,8 @@
+    ctx.close()
+  except Exception as e:out['failure']=repr(e);persist()
+  finally:srv.shutdown();srv.server_close()
+- out['actual_gameplay_paid_pass']=bool(out['actual_route_pass'] and out['actual_selection_pass'] and out['actual_native_selection_dispatch_pass'] and out['actual_native_route_compact_selected_crosscheck'] and out['actual_paid_barracks_dispatch_pass'] and not out['errors'])
+- out['pass']=bool(out['actual_gameplay_paid_pass'] and out['actual_authoritative_site_completion_pass'] and out['actual_paid_spear_queue_pass'] and out.get('actual_native_spear_queue_depleted') and out['actual_new_spear_observed'] and out['actual_new_spear_selected'] and out['actual_new_spear_move_pass'] and out['actual_new_spear_arrived'] and out['actual_screenshot_pass'] and not out['failure'] and not out['errors']);out['elapsed_seconds']=time.monotonic()-start;persist();print(json.dumps({k:out.get(k) for k in ('pass','actual_route_pass','actual_selection_pass','actual_move_pass','actual_screenshot_pass','actual_pause_return_pass','blocked_phase','failure')}));return 0 if out['pass'] else 1
++ out['actual_gameplay_paid_pass']=bool(out['actual_route_pass'] and out['actual_selection_pass'] and out['actual_native_worker_shortcut_dispatch_pass'] and out['actual_native_route_compact_selected_crosscheck'] and out['actual_paid_house_dispatch_pass'] and out['actual_exact_event_time_debit_seen'] and not out['errors'])
++ out['actual_gameplay_house_completed_pass']=bool(out['actual_gameplay_paid_pass'] and out['actual_authoritative_site_completion_pass'])
++ out['actual_roof_same_paid_site_proof_pass']=bool(out['actual_gameplay_house_completed_pass'] and out['actual_roof_binding_bracket_qualified'] and out.get('actual_roof_screenshot',{}).get('actual_post_draw_bracket_qualified'))
++ out['pass']=bool(out['actual_roof_same_paid_site_proof_pass'] and out['actual_screenshot_pass'] and not out['failure'] and not out['errors']);out['elapsed_seconds']=time.monotonic()-start;persist();print(json.dumps({k:out.get(k) for k in ('pass','actual_route_pass','actual_gameplay_house_completed_pass','actual_roof_binding_bracket_qualified','actual_roof_same_paid_site_proof_pass','actual_screenshot_pass','blocked_phase','failure')}));return 0 if out['pass'] else 1
+ if __name__=='__main__':raise SystemExit(main())

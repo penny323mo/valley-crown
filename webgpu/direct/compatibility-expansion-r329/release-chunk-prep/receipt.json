@@ -1,0 +1,136 @@
+{
+  "actual_browser": false,
+  "actual_browser_cache_reuse_unverified": true,
+  "actual_chunk_files_generated": false,
+  "actual_chunk_hashes_readonly_computed": true,
+  "actual_chunk_plan_sha256": "1327c1e4e58e2929279b048bcdb0f93382533be3cdc37b918eae131e2291817c",
+  "actual_current_pages_bandwidth_and_storage_unverified": true,
+  "actual_export": false,
+  "actual_github_pages_origin_cache_behavior_unverified": true,
+  "actual_initial_cache_miss_pack_transfer_bytes": 274031748,
+  "actual_original_boot_template_sha256": "9f21bf83d414926bf6028bd61b161be407985fe151c00fb153929d1ae4dfcdcc",
+  "actual_original_engine_memfs_implicit_full_copy_expected": true,
+  "actual_original_engine_sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+  "actual_original_pack_bytes": 274031748,
+  "actual_original_pack_plus_wasm_payload_bytes": 311732414,
+  "actual_original_pack_sha256": "4dd3884007ce5d820bf6c0545cad502fbd6fc85a323d7027f0b04e3398317d55",
+  "actual_original_stage_receipt_sha256": "9ebea7db69418bd766fcc8694ecd70b1916942ca87865e266c1b4cd0efd4af60",
+  "actual_original_stage_total_file_bytes": 312151983,
+  "actual_original_wasm_bytes": 37700666,
+  "actual_public_deploy": false,
+  "actual_stage": false,
+  "actual_wasm_and_other_transfer_additional": true,
+  "candidate_boot_sha256": "305ba2a726040661390177ab624338598794415d3a17e78ffd775712b1e02bf7",
+  "candidate_default_engine_unchanged": true,
+  "candidate_entry_sha256": "3460fd92dfab739f0df998a8c6a0b712e7ff324fbbca540acbfef1a82e8466f7",
+  "candidate_hash_addressed_chunks_stable_urls": true,
+  "candidate_latest_no_store_unique_mutable_selector_query": true,
+  "candidate_latest_selector_sha256": "5aad25da0ca83e385097177659a9e4514a60f796a014ec87747a80e3d15c83ef",
+  "candidate_manifest_sha256": "edbc4048fec41a0329240068183e4d6669ccb722be8edcd90d9be128d97546cf",
+  "candidate_one_explicit_full_pck_allocation": true,
+  "candidate_optional_adoption_actual_runtime_verified": false,
+  "candidate_optional_adoption_engine_sha256": "a34d12eaf82a220938ed6abd019ee79c01690c0c642206119eeb9f1281ccb80b",
+  "candidate_optional_adoption_entry_sha256": "edd7803c65495b483e8b266f576bf5d48dc02f4eadf5c65869da68708ca84654",
+  "candidate_release_path": "releases/edbc4048fec41a0329240068183e4d6669ccb722be8edcd90d9be128d97546cf/",
+  "candidate_webcrypto_internal_copy_unverified": true,
+  "files": {
+    "README.md": {
+      "bytes": 5600,
+      "sha256": "2b55b84920cfd7da5480d460d3b4722fd04a16489a49d4b09c32bccfc87e2038"
+    },
+    "candidate/frontier-four-r329-native-playable-private.html": {
+      "bytes": 2995,
+      "sha256": "3460fd92dfab739f0df998a8c6a0b712e7ff324fbbca540acbfef1a82e8466f7"
+    },
+    "candidate/frontier-r329-native-playable-private.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "candidate/latest-index.html": {
+      "bytes": 534,
+      "sha256": "fe908749a4863d202e3893854ae154d9a6919cd02a350b92ea06d3edd095b097"
+    },
+    "candidate/latest.mjs": {
+      "bytes": 3305,
+      "sha256": "6bb65ece4f40d9d9291401fbe43b73edf70c3c3c09a86621718d31b3147a7e36"
+    },
+    "candidate/native-only-manifest.json": {
+      "bytes": 9007,
+      "sha256": "edbc4048fec41a0329240068183e4d6669ccb722be8edcd90d9be128d97546cf"
+    },
+    "candidate/optional-adoption-engine.js": {
+      "bytes": 316556,
+      "sha256": "a34d12eaf82a220938ed6abd019ee79c01690c0c642206119eeb9f1281ccb80b"
+    },
+    "candidate/optional-adoption-entry.html": {
+      "bytes": 2982,
+      "sha256": "edd7803c65495b483e8b266f576bf5d48dc02f4eadf5c65869da68708ca84654"
+    },
+    "candidate/passive-host-source.json": {
+      "bytes": 378,
+      "sha256": "1ecd7990a43b165351d5bbe6db97cc277b17aed2c7003e4ae14e6ab683f0fa0d"
+    },
+    "candidate/runtime/native-only-boot.mjs": {
+      "bytes": 12134,
+      "sha256": "305ba2a726040661390177ab624338598794415d3a17e78ffd775712b1e02bf7"
+    },
+    "candidate/runtime/r161-canvas-budget.mjs": {
+      "bytes": 3994,
+      "sha256": "99d2f6d1af1efbf50d8b9b44ef03fbc3064f16e54a4e545aab963c001c3ba454"
+    },
+    "candidate/runtime/r65-frame-attest.mjs": {
+      "bytes": 2736,
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+    },
+    "candidate/runtime/r83-startup-admission.mjs": {
+      "bytes": 26113,
+      "sha256": "b088146c8b0acf59568d858faf945d5585005febebc0be333b04a8ecfd3f94f1"
+    },
+    "candidate/runtime/wait-current-four-native-aim-r90.mjs": {
+      "bytes": 3612,
+      "sha256": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f"
+    },
+    "chunk-assembly.source.mjs": {
+      "bytes": 4292,
+      "sha256": "cee23f3008285d9a5906ee7b78f2a18abebc58c3361dd9503e4c613132f7cdfb"
+    },
+    "chunk-plan.json": {
+      "bytes": 1555,
+      "sha256": "1327c1e4e58e2929279b048bcdb0f93382533be3cdc37b918eae131e2291817c"
+    },
+    "chunked-native-boot.template.mjs": {
+      "bytes": 12067,
+      "sha256": "ccf20ea3e427e95adba08e7827ceea795354ba08acef0b340822899a51dae9fb"
+    },
+    "latest-selector.candidate.json": {
+      "bytes": 486,
+      "sha256": "5aad25da0ca83e385097177659a9e4514a60f796a014ec87747a80e3d15c83ef"
+    },
+    "latest-selector.source.mjs": {
+      "bytes": 3305,
+      "sha256": "6bb65ece4f40d9d9291401fbe43b73edf70c3c3c09a86621718d31b3147a7e36"
+    },
+    "optional-engine-adoption-patch.json": {
+      "bytes": 1707,
+      "sha256": "d1707910f0d41f047e601f5d935d992d2d304ae020be54e875e4c70f5f51b988"
+    },
+    "packaging_recipe.py": {
+      "bytes": 15532,
+      "sha256": "af745e8851714703a806dd0e84f1da53b60fdafa436cff94d744dea8fa487477"
+    }
+  },
+  "official_github_limits_verified_by_parent": {
+    "git_lfs_supported_with_pages": false,
+    "individual_git_file_limit_MiB": 100,
+    "official_docs": [
+      "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository",
+      "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits",
+      "https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-git-large-file-storage"
+    ],
+    "published_pages_site_limit_GB": 1,
+    "soft_monthly_pages_bandwidth_GB": 100
+  },
+  "private": true,
+  "public": false,
+  "schema": "vc-r329-private-chunked-release-readiness-source-only/1"
+}

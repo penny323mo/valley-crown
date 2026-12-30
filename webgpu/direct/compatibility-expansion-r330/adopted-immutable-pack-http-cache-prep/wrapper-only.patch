@@ -1,0 +1,51 @@
+--- runtime/native-only-boot.mjs
++++ runtime/native-only-boot.mjs
+@@ -6,6 +6,24 @@
+ const local=n=>{const u=new URL(n,root);if(u.origin!==location.origin||!u.pathname.startsWith(root.pathname)||u.search||u.hash)throw Error('nonlocal asset');return u;};
+ const ck=(ok,m)=>{if(!ok)throw Error('R330 native only HOLD: '+m);};
+ async function bytes(n,p){const u=local(n);const r=await fetch(u,{cache:'no-store',credentials:'same-origin',redirect:'error'});ck(r.ok&&r.url===u.href,'actual HTTP '+n);const b=await r.arrayBuffer();ck(b.byteLength===p.bytes&&await sha(b)===p.sha256,'actual bytes '+n);return b;}
++// Only a content-addressed pack may use the ordinary HTTP cache. Manifest and
++// command/readback/runtime modules stay no-store so latest release is never
++// selected by stale metadata. Every delivered pack is still SHA-256 verified.
++async function immutablePackBytes(p){
++ ck(p&&Number.isSafeInteger(p.bytes)&&p.bytes>0&&/^[0-9a-f]{64}$/.test(p.sha256)&&typeof p.path==='string'&&p.path.endsWith('-'+p.sha256+'.pck'),'content-addressed pack');
++ const u=local(p.path);
++ const attempt=async cache=>{
++  const r=await fetch(u,{cache,credentials:'same-origin',redirect:'error'});
++  ck(r.ok&&r.url===u.href,'actual HTTP '+p.path);
++  const b=await r.arrayBuffer();
++  return b.byteLength===p.bytes&&await sha(b)===p.sha256?b:null;
++ };
++ let b=await attempt('force-cache');
++ // One retry only for byte-integrity failure; HTTP/network failure still HOLD.
++ if(b===null)b=await attempt('reload');
++ ck(b!==null,'actual bytes '+p.path);
++ return b;
++}
+ let budget=null,latest=null,client=null,booted=false,state='native-loading',reason='',packAdoption=null;
+ const canvas=document.querySelector('#canvas'),status=document.querySelector('#status'),bar=document.querySelector('#status-progress'),note=document.querySelector('#status-notice');
+ const summarize=s=>s?.active?{active:s.active,schema:s.schema,session:s.session,sequence:s.sequence,tick:s.tick,paused:s.paused,input_allowed:s.input_allowed,lineage:s.lineage,spacing_authority:s.spacing_authority,r53_render_authority:s.r53_render_authority,presentation_lease:s.presentation_lease,startup_transition:s.startup_transition,view:s.view,actors:s.actors,sites:s.sites,keeps:s.keeps,stocks:s.stocks,stock_art_current:s.stock_art_current,flags:s.flags,hud:s.hud}:null;
+@@ -46,9 +64,9 @@
+   // Never call any command, userOptIn, startupPrepare, lease, or overlay API.
+   budget=mountNativeCanvasBudget(canvas);const e=new Engine({...cfg,canvasResizePolicy:0});await e.init(m.stem);
+   ck(p.path===m.stem+'-'+p.sha256+'.pck'&&/^[a-f0-9]{64}$/.test(p.sha256)&&typeof e.copyToFS==='function','exact verified pack admission');
+-  // Exactly one hash check of the exact same full ArrayBuffer. No streaming
+-  // integrity relaxation, cache trick, second pack fetch or start retry.
+-  let pack=await bytes(p.path,p);
++  // Preserve exact full ArrayBuffer SHA verification and exclusive MEMFS adoption.
++  // The fixed hash URL may reuse HTTP cache; one integrity-failure reload only.
++  let pack=await immutablePackBytes(p);
+   const adopted=e.copyToFS(p.path,pack,{schema:'vc-r179-exclusive-verified-mainpack/1',bytes:p.bytes,sha256:p.sha256});
+   ck(adopted?.schema==='vc-r179-exclusive-verified-mainpack/1'&&adopted.actualSameBackingBuffer===true&&adopted.actualBytes===p.bytes&&adopted.actualPath===p.path,'actual exclusive MEMFS pack adoption');
+   pack=null; // no external owner; only actual engine MEMFS owns backing data
+--- frontier-four-r330-native-playable-private.html
++++ frontier-four-r330-native-playable-private.html
+@@ -111,7 +111,7 @@
+ 
+ 		<script src="frontier-r329-native-playable-private.js" integrity="sha256-2Ap5A4L8IxgFjezTwEQTorMQ9DDCj9/zpdX/3XAVneM=" crossorigin="anonymous"></script>
+ <script type="application/json" id="r330-native-config">{"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"frontier-r329-native-playable-private","experimentalVK":false,"fileSizes":{"frontier-r329-native-playable-private-4dd3884007ce5d820bf6c0545cad502fbd6fc85a323d7027f0b04e3398317d55.pck":274031748,"frontier-r329-native-playable-private.wasm":37700666},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"frontier-r329-native-playable-private-4dd3884007ce5d820bf6c0545cad502fbd6fc85a323d7027f0b04e3398317d55.pck","persistentPaths":[]}</script>
+-<script type="module" src="runtime/native-only-boot.mjs" integrity="sha256-gCvZP+V6apECqh2dxO9N5kjGipJ1QYNL+2AHb4INw2Q=" crossorigin="anonymous"></script>
++<script type="module" src="runtime/native-only-boot.mjs" integrity="sha256-YOD0HJNIzqa+G0MqcmmCxk76uVnRv5/1CY9doi9Vjs0=" crossorigin="anonymous"></script>
+ </body>
+ </html>
+ 

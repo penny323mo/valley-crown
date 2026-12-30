@@ -1,0 +1,27 @@
+--- a/frontier_r218_ai_fog_view_snapshot.gd
++++ b/frontier_r218_ai_fog_view_snapshot.gd
+@@ -6,7 +6,7 @@
+ const Phase2=preload("res://frontier_r218_actor_site_snapshot.gd")
+ const Growth=preload("res://frontier_r135_parallel_growth.gd")
+ const FORMAT="vc-r218-private-ai-fog-view-component/1"
+-const WIRE_BUILD="05e642aaae2318a73d4f94195f17d01ddd17985c15f6f6c26c90d8556312bdf2"
++const WIRE_BUILD="dc4e9e26914e6309d4b6767b64484a381f30577aa3026228da0e1fe4b756e55b"
+ const MODEL_ID="v218_parallel_fronts_equal_service_model_v1"
+ const MAP_ID="v218_parallel_fronts_equal_service_geometry_v1"
+ const PHASE2_BUILD="90afac739c532069d5382a75a05d86f0df1ca561d7e6db470a17317b11119b9a"
+@@ -270,6 +270,15 @@
+ 		if s.kind!="watchtower" or not s.done or s.hp<=0. or d.players[s.owner].hp<=0. or d.players[s.owner].team!=d.players[0].team:continue
+ 		for c:Vector2i in m.area(s.pos,Scope.Model.WATCHTOWER_SIGHT):
+ 			if m.distance(c)<m.radius:out[m.index(c)]=255
++	# Actual R46 inherits V15.refresh_sight: a live allied outer flag
++	# contributes radius 4. Use only validated captured records, NOT
++	# reference (which is a fresh tick-zero geometry model).
++	if reference.satellite_enabled() and d.players[0].hp>0.:
++		for i:int in range(1,d.outposts.size()):
++			var f:Dictionary=d.outposts[i];var owner:int=f.owner
++			if owner<0 or owner>=d.players.size() or f.hp<=0. or d.players[owner].hp<=0. or d.players[owner].team!=d.players[0].team:continue
++			for c:Vector2i in m.area(f.pos,Scope.Model.FLAG_LOCAL_SIGHT):
++				if m.distance(c)<m.radius:out[m.index(c)]=255
+ 	return out
+ func _seen(m,bytes:PackedByteArray,p:Vector2i)->bool:return _point(m,p) and bytes[m.index(p)]>0
+ func _allied(d:Dictionary,seat:int)->bool:return d.players[seat].team==d.players[0].team

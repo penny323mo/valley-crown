@@ -1,0 +1,304 @@
+{
+  "schema": "vc-r341-controlled-synthetic-browser-witness/1",
+  "synthetic_only": true,
+  "actual_game": false,
+  "actual_phone": false,
+  "actual_home_screen": false,
+  "actual_public": false,
+  "actual_browser_cache_qualified": true,
+  "source_sha256": "b0c8a5f4c4d691c1edba2e3c2c91d33dff0244a22578d02f0ad0bfdc43566e78",
+  "launches": [
+    {
+      "step": 0,
+      "startUrl": "http://127.0.0.1:35747/index.html",
+      "actualEntry": "http://127.0.0.1:35747/releases/42ae58b6342748a20998990148cf71f20e80b0c7488bd1efab6edc828643a37d/frontier-four-r900001-native-playable-private.html",
+      "visibleLabel": "SYNTHETIC VERIFIED (NOT GAMEPLAY) \u00b7 SYNTHETIC A \u00b7 SHA-256 b5395aa09205b0417b443b2c838ed437884d4429c10594a0f233277fad5bbf11",
+      "immutable": {
+        "version": "SYNTHETIC A",
+        "manifestSha": "42ae58b6342748a20998990148cf71f20e80b0c7488bd1efab6edc828643a37d",
+        "packSha": "b5395aa09205b0417b443b2c838ed437884d4429c10594a0f233277fad5bbf11",
+        "packBytes": 44,
+        "transfers": [
+          {
+            "name": "http://127.0.0.1:35747/packs/sha256/b5395aa09205b0417b443b2c838ed437884d4429c10594a0f233277fad5bbf11.bin",
+            "transferSize": 344,
+            "encodedBodySize": 44,
+            "decodedBodySize": 44
+          }
+        ]
+      },
+      "pointer": {
+        "path": "/latest.json",
+        "query": "v=e8322b91-ecc4-4db0-91ec-99fa2f468ca7",
+        "kind": "pointer",
+        "status": 200,
+        "bodyBytesServed": 471,
+        "responseCacheControl": "no-store",
+        "requestCacheControl": "no-cache",
+        "requestPragma": "no-cache"
+      },
+      "actualChunkRequests": [
+        {
+          "path": "/packs/sha256/b5395aa09205b0417b443b2c838ed437884d4429c10594a0f233277fad5bbf11.bin",
+          "query": "",
+          "kind": "chunk",
+          "status": 200,
+          "bodyBytesServed": 44,
+          "responseCacheControl": "public, max-age=31536000, immutable",
+          "requestCacheControl": "",
+          "requestPragma": ""
+        }
+      ],
+      "actualChunkBodyBytesServed": 44
+    },
+    {
+      "step": 1,
+      "startUrl": "http://127.0.0.1:35747/index.html",
+      "actualEntry": "http://127.0.0.1:35747/releases/c8e5e943841aff907d361935bea386c1cd71a9fb6df0cc28a112f1400ce9f7e9/frontier-four-r900002-native-playable-private.html",
+      "visibleLabel": "SYNTHETIC VERIFIED (NOT GAMEPLAY) \u00b7 SYNTHETIC B \u00b7 SHA-256 017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987",
+      "immutable": {
+        "version": "SYNTHETIC B",
+        "manifestSha": "c8e5e943841aff907d361935bea386c1cd71a9fb6df0cc28a112f1400ce9f7e9",
+        "packSha": "017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987",
+        "packBytes": 53,
+        "transfers": [
+          {
+            "name": "http://127.0.0.1:35747/packs/sha256/017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987.bin",
+            "transferSize": 353,
+            "encodedBodySize": 53,
+            "decodedBodySize": 53
+          }
+        ]
+      },
+      "pointer": {
+        "path": "/latest.json",
+        "query": "v=f3b6cfcb-d284-4984-9ec2-8f6d9100b51d",
+        "kind": "pointer",
+        "status": 200,
+        "bodyBytesServed": 471,
+        "responseCacheControl": "no-store",
+        "requestCacheControl": "no-cache",
+        "requestPragma": "no-cache"
+      },
+      "actualChunkRequests": [
+        {
+          "path": "/packs/sha256/017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987.bin",
+          "query": "",
+          "kind": "chunk",
+          "status": 200,
+          "bodyBytesServed": 53,
+          "responseCacheControl": "public, max-age=31536000, immutable",
+          "requestCacheControl": "",
+          "requestPragma": ""
+        }
+      ],
+      "actualChunkBodyBytesServed": 53
+    },
+    {
+      "step": 2,
+      "startUrl": "http://127.0.0.1:35747/index.html",
+      "actualEntry": "http://127.0.0.1:35747/releases/c8e5e943841aff907d361935bea386c1cd71a9fb6df0cc28a112f1400ce9f7e9/frontier-four-r900002-native-playable-private.html",
+      "visibleLabel": "SYNTHETIC VERIFIED (NOT GAMEPLAY) \u00b7 SYNTHETIC B \u00b7 SHA-256 017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987",
+      "immutable": {
+        "version": "SYNTHETIC B",
+        "manifestSha": "c8e5e943841aff907d361935bea386c1cd71a9fb6df0cc28a112f1400ce9f7e9",
+        "packSha": "017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987",
+        "packBytes": 53,
+        "transfers": [
+          {
+            "name": "http://127.0.0.1:35747/packs/sha256/017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987.bin",
+            "transferSize": 0,
+            "encodedBodySize": 53,
+            "decodedBodySize": 53
+          }
+        ]
+      },
+      "pointer": {
+        "path": "/latest.json",
+        "query": "v=34497deb-2a11-4377-bbc1-84fe9b714baf",
+        "kind": "pointer",
+        "status": 200,
+        "bodyBytesServed": 471,
+        "responseCacheControl": "no-store",
+        "requestCacheControl": "no-cache",
+        "requestPragma": "no-cache"
+      },
+      "actualChunkRequests": [],
+      "actualChunkBodyBytesServed": 0
+    }
+  ],
+  "status": "PASS",
+  "actual_stable_start_url": "http://127.0.0.1:35747/index.html",
+  "server_events": [
+    {
+      "path": "/index.html",
+      "query": "",
+      "kind": "stable",
+      "status": 200,
+      "bodyBytesServed": 288,
+      "responseCacheControl": "public, max-age=300",
+      "requestCacheControl": "",
+      "requestPragma": ""
+    },
+    {
+      "path": "/latest.mjs",
+      "query": "",
+      "kind": "stable",
+      "status": 200,
+      "bodyBytesServed": 3305,
+      "responseCacheControl": "public, max-age=300",
+      "requestCacheControl": "",
+      "requestPragma": ""
+    },
+    {
+      "path": "/latest.json",
+      "query": "v=e8322b91-ecc4-4db0-91ec-99fa2f468ca7",
+      "kind": "pointer",
+      "status": 200,
+      "bodyBytesServed": 471,
+      "responseCacheControl": "no-store",
+      "requestCacheControl": "no-cache",
+      "requestPragma": "no-cache"
+    },
+    {
+      "path": "/releases/42ae58b6342748a20998990148cf71f20e80b0c7488bd1efab6edc828643a37d/native-only-manifest.json",
+      "query": "",
+      "kind": "release",
+      "status": 200,
+      "bodyBytesServed": 760,
+      "responseCacheControl": "public, max-age=31536000, immutable",
+      "requestCacheControl": "no-cache",
+      "requestPragma": "no-cache"
+    },
+    {
+      "path": "/releases/42ae58b6342748a20998990148cf71f20e80b0c7488bd1efab6edc828643a37d/frontier-four-r900001-native-playable-private.html",
+      "query": "",
+      "kind": "release",
+      "status": 200,
+      "bodyBytesServed": 333,
+      "responseCacheControl": "public, max-age=31536000, immutable",
+      "requestCacheControl": "",
+      "requestPragma": ""
+    },
+    {
+      "path": "/releases/42ae58b6342748a20998990148cf71f20e80b0c7488bd1efab6edc828643a37d/runtime/synthetic-boot.mjs",
+      "query": "",
+      "kind": "release",
+      "status": 200,
+      "bodyBytesServed": 6263,
+      "responseCacheControl": "public, max-age=31536000, immutable",
+      "requestCacheControl": "",
+      "requestPragma": ""
+    },
+    {
+      "path": "/releases/42ae58b6342748a20998990148cf71f20e80b0c7488bd1efab6edc828643a37d/native-only-manifest.json",
+      "query": "",
+      "kind": "release",
+      "status": 200,
+      "bodyBytesServed": 760,
+      "responseCacheControl": "public, max-age=31536000, immutable",
+      "requestCacheControl": "no-cache",
+      "requestPragma": "no-cache"
+    },
+    {
+      "path": "/packs/sha256/b5395aa09205b0417b443b2c838ed437884d4429c10594a0f233277fad5bbf11.bin",
+      "query": "",
+      "kind": "chunk",
+      "status": 200,
+      "bodyBytesServed": 44,
+      "responseCacheControl": "public, max-age=31536000, immutable",
+      "requestCacheControl": "",
+      "requestPragma": ""
+    },
+    {
+      "path": "/latest.json",
+      "query": "v=f3b6cfcb-d284-4984-9ec2-8f6d9100b51d",
+      "kind": "pointer",
+      "status": 200,
+      "bodyBytesServed": 471,
+      "responseCacheControl": "no-store",
+      "requestCacheControl": "no-cache",
+      "requestPragma": "no-cache"
+    },
+    {
+      "path": "/releases/c8e5e943841aff907d361935bea386c1cd71a9fb6df0cc28a112f1400ce9f7e9/native-only-manifest.json",
+      "query": "",
+      "kind": "release",
+      "status": 200,
+      "bodyBytesServed": 760,
+      "responseCacheControl": "public, max-age=31536000, immutable",
+      "requestCacheControl": "no-cache",
+      "requestPragma": "no-cache"
+    },
+    {
+      "path": "/releases/c8e5e943841aff907d361935bea386c1cd71a9fb6df0cc28a112f1400ce9f7e9/frontier-four-r900002-native-playable-private.html",
+      "query": "",
+      "kind": "release",
+      "status": 200,
+      "bodyBytesServed": 333,
+      "responseCacheControl": "public, max-age=31536000, immutable",
+      "requestCacheControl": "",
+      "requestPragma": ""
+    },
+    {
+      "path": "/releases/c8e5e943841aff907d361935bea386c1cd71a9fb6df0cc28a112f1400ce9f7e9/runtime/synthetic-boot.mjs",
+      "query": "",
+      "kind": "release",
+      "status": 200,
+      "bodyBytesServed": 6263,
+      "responseCacheControl": "public, max-age=31536000, immutable",
+      "requestCacheControl": "",
+      "requestPragma": ""
+    },
+    {
+      "path": "/releases/c8e5e943841aff907d361935bea386c1cd71a9fb6df0cc28a112f1400ce9f7e9/native-only-manifest.json",
+      "query": "",
+      "kind": "release",
+      "status": 200,
+      "bodyBytesServed": 760,
+      "responseCacheControl": "public, max-age=31536000, immutable",
+      "requestCacheControl": "no-cache",
+      "requestPragma": "no-cache"
+    },
+    {
+      "path": "/packs/sha256/017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987.bin",
+      "query": "",
+      "kind": "chunk",
+      "status": 200,
+      "bodyBytesServed": 53,
+      "responseCacheControl": "public, max-age=31536000, immutable",
+      "requestCacheControl": "",
+      "requestPragma": ""
+    },
+    {
+      "path": "/latest.json",
+      "query": "v=34497deb-2a11-4377-bbc1-84fe9b714baf",
+      "kind": "pointer",
+      "status": 200,
+      "bodyBytesServed": 471,
+      "responseCacheControl": "no-store",
+      "requestCacheControl": "no-cache",
+      "requestPragma": "no-cache"
+    },
+    {
+      "path": "/releases/c8e5e943841aff907d361935bea386c1cd71a9fb6df0cc28a112f1400ce9f7e9/native-only-manifest.json",
+      "query": "",
+      "kind": "release",
+      "status": 200,
+      "bodyBytesServed": 760,
+      "responseCacheControl": "public, max-age=31536000, immutable",
+      "requestCacheControl": "no-cache",
+      "requestPragma": "no-cache"
+    },
+    {
+      "path": "/releases/c8e5e943841aff907d361935bea386c1cd71a9fb6df0cc28a112f1400ce9f7e9/native-only-manifest.json",
+      "query": "",
+      "kind": "release",
+      "status": 200,
+      "bodyBytesServed": 760,
+      "responseCacheControl": "public, max-age=31536000, immutable",
+      "requestCacheControl": "no-cache",
+      "requestPragma": "no-cache"
+    }
+  ]
+}

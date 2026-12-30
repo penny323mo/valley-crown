@@ -1,0 +1,23 @@
+{
+  "actual_browser": false,
+  "actual_test": false,
+  "actual_unchanged_pack": {
+    "bytes": 274031748,
+    "path": "frontier-r329-native-playable-private-4dd3884007ce5d820bf6c0545cad502fbd6fc85a323d7027f0b04e3398317d55.pck",
+    "sha256": "4dd3884007ce5d820bf6c0545cad502fbd6fc85a323d7027f0b04e3398317d55"
+  },
+  "actual_unchanged_transport_variant": "r179-exclusive-verified-mainpack-adoption",
+  "candidate_boot_sha256": "60e0f41c9348cea6be1b432a726982c64efab959d1bf9ff5098f5da22f558ecd",
+  "candidate_entry_sha256": "03f63716de85000ecd83f720f38f4d36c2fedd6ce9cca0dd3c04b9835f11dadf",
+  "entry_boot_sri_after": "sha256-YOD0HJNIzqa+G0MqcmmCxk76uVnRv5/1CY9doi9Vjs0=",
+  "entry_boot_sri_before": "sha256-gCvZP+V6apECqh2dxO9N5kjGipJ1QYNL+2AHb4INw2Q=",
+  "exact_actual_previous_stage_receipt_sha256": "611ca67294531d87378fc8a0fdf15420d664343faed81b5c118dfd2270b89362",
+  "exact_unchanged_manifest_sha256": "3b001b1ba338727d6bec2c88497ba22cc91edd6d09837d8686549ee87460aab1",
+  "original_boot_sha256": "802bd93fe57a6a9102aa1d9dc4ef4de648c68a927541834bfb60076f820dc364",
+  "original_entry_sha256": "1bc5986b6fffd14d1b625359eebc323deada470868a91a11d76343fa6873745b",
+  "public": false,
+  "schema": "vc-r330-adopted-immutable-pack-cache-wrapper-source-only/1",
+  "scope": "fresh immutable stage copy only: exactly boot+entry integrity; unchanged manifest exact hash, engine glue, WASM, exclusive same-buffer adoption, controls/route/flags/assets. Do not modify original stage receipt, public latest path or service worker. New stage requires new receipt. Same-release cache conditional; first/new release unchanged.",
+  "source_only": true,
+  "wrapper_patch_sha256": "3912127fa4fe9c56c1323217a5078571b4b0abdad87a38bc372c5e37cffdf497"
+}

@@ -1,0 +1,50 @@
+{
+  "actual_R341_crop_receipt_sha256": "c46cf8b1c1b6c6a42bd8b69b0e2d401b52eda51757eeb2c3799f77a91e18fd25",
+  "actual_R341_hold_diagnostic_sha256": "1e445dff2f8db79824fadf9046394dcd1e9c17e84066bd32ae238c303bdef60c",
+  "actual_R341_raw_hold_sha256": "7f3121b7b603f5d8b77aa35525b798e0ccf75494efc3c943a06c5bda134780d6",
+  "actual_callback_snapshot_observation_only": true,
+  "actual_import": false,
+  "actual_new_browser": false,
+  "actual_new_uid_expected": 0,
+  "actual_public": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_worker_button_original_signal_connection_unchanged": true,
+  "actual_worker_shortcut_pressed_in_R341": false,
+  "alternative_patch_variants": {
+    "exact-actual-r336": {
+      "base_path": "vc-r336-integrated-private-source/project/frontier_r301_six_native_hud.gd",
+      "base_sha256": "a12faf714b2398c6b3e36774a883a249d32b7be0972386a2c8f45b80725283d9",
+      "exact_forward_inverse": true,
+      "new_path": "project/frontier_r301_six_native_hud.gd",
+      "new_sha256": "150c919d688255fa41d25d3f7f305a7acc1386b549438f003936c9a83bf9e012",
+      "patch_path": "exact-actual-r336.patch",
+      "patch_sha256": "872b74488a6eeac946954658f36b9892c9ff7499145df33ea33bf76aebd769e7"
+    },
+    "exact-r340-compact-rebase": {
+      "base_path": "vc-r338-r218-compact-battle-dock-prep/frontier_r301_six_native_hud.gd",
+      "base_sha256": "12898e52f025e323c012247ce5f216d7ca88451567379ddf9838f0bcd51c62f3",
+      "exact_forward_inverse": true,
+      "new_path": "r340-compact-rebase/frontier_r301_six_native_hud.gd",
+      "new_sha256": "01c712f41ee6af83e5de42ebe20f4132d517ea324574c92687e4a0b77558aa2e",
+      "patch_path": "exact-r340-compact-rebase.patch",
+      "patch_sha256": "c32289ec2e32e11936376e17fd0172dd9307e0bf5ace5e11d0997b138933083b"
+    }
+  },
+  "base_actual_R336_import_sha256": "09e4a17dd730d104710b75986bd609bfafa0d1ae3a67574a47ceb2b407a013d8",
+  "future_stage_and_source_pins_required": true,
+  "native_barracks_load_delivery_source_existing": true,
+  "native_cargo0_gate_unchanged": true,
+  "native_satellite_loaded_build_rejection_unchanged": true,
+  "native_source_pins": {
+    "frontier_compact_satellite_match.gd": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+    "frontier_compact_storehouse_match.gd": "a76c9cedde3eca5092a9a1ffbab246436b6e0814d025b0e981ec5d3dcefa4a90",
+    "frontier_r301_six_native_hud.gd": "a12faf714b2398c6b3e36774a883a249d32b7be0972386a2c8f45b80725283d9",
+    "frontier_r70_native_battle_hud_layout.gd": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_v9_pocket_console_restore_base.gd": "37291996f31a2f4933cecb6b81b6a54f9f07d687f522886ccf2ff6d73a832917"
+  },
+  "pending_R340_overlay_sha256": "8529f89b0823fc633a4647c3a741aabf4831192b15cea472a0ff53a1bbac2979",
+  "schema": "vc-r341-six-native-hud-worker-shortcut-observer-prep/1",
+  "source_only": true
+}

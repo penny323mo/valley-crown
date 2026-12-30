@@ -1,0 +1,26 @@
+--- a/frontier_r301_six_native_hud.gd
++++ b/frontier_r301_six_native_hud.gd
+@@ -218,6 +218,17 @@
+ 	_r301_prepare_touch(v,target)
+ 	super.reflow(v)
+ 
++# R341 additive readback of the existing native pressed-only worker
++# shortcut. No re-scan, new signals, input, selection, order, pay or layout.
++func _r341_worker_shortcut_observation(v)->Dictionary:
++	if not is_instance_valid(worker_button):return {}
++	var sig:Array=worker_button.pressed.get_connections()
++	var button_id:int=worker_button.get_instance_id()
++	var unchanged:bool=r301_original_action_signals.has(button_id) and r301_original_action_signals[button_id]==sig
++	var exact:bool=sig.size()==1 and sig[0].get("callable",Callable())==Callable(self,"_select_current_worker")
++	var model_id:String=str(v.sim.get_instance_id())
++	return {"schema":"vc-r341-six-native-worker-shortcut-observer/1","actual_current_model_instance":model_id,"actual_button_name":String(worker_button.name),"actual_button_instance":str(button_id),"actual_original_pressed_connections_unchanged":unchanged,"actual_exact_existing_callback":exact,"actual_pressed_connections":sig.size(),"actual_last_native_selection":worker_receipt.duplicate(true),"actual_last_selection_current_model":not worker_receipt.is_empty() and worker_receipt.get("model_instance","")==model_id,"actual_observation_only":true}
++
+ func receipt(v)->Dictionary:
+ 	if not active(v) or not r301_layout_ready:return {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":false}
+ 	var safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
+@@ -243,4 +254,4 @@
+ 	var viewport_rect:Rect2=v.get_viewport().get_visible_rect()
+ 	var clipped:Rect2=command_rect.intersection(viewport_rect)
+ 	var share:float=clipped.get_area()/viewport_rect.get_area() if viewport_rect.get_area()>0. else 0.
+-	return {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":true,"r338_real_command_dock_rect":[command_rect.position.x,command_rect.position.y,command_rect.size.x,command_rect.size.y],"r338_actual_visible_viewport_area_share":share,"r338_actual_command_dock_css_size":[clipped.size.x*cached_css_scale,clipped.size.y*cached_css_scale] if cached_css_measured else [],"r338_actual_close_native_icon_only":is_instance_valid(v.compact_grid_close) and v.compact_grid_close.text.is_empty() and v.compact_grid_close.icon!=null,"r338_actual_layout_variant":"side_portrait_measured_native_command_rail","actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"actual_css_measurement":cached_css_measured,"actual_css_scale":cached_css_scale if cached_css_measured else null,"actual_all_visible_44css_targets":cached_css_measured and geometry_ok,"actual_geometry_hold":root.get_meta("r70_hud_geometry_hold",true) or not geometry_ok,"actual_all_native_pressed_signals_unchanged":signals_ok,"actual_visible_icon_buttons":visible_art,"actual_native_buttons":rows,"actual_original_command_grid":commands==v.r102_command,"actual_original_minimap":map==v.map_panel,"actual_original_pause":pause==v.pause_ui.open_button,"actual_city_actions_remain_native":v.grand_controls.compact_grid_mode and v.grand_controls.buttons.all(func(b):return b.get_parent()==v.compact_action_grid),"actual_instrument_skin":r126_field_skin_receipt(),"actual_raster_verified":false,"phone_verified":false}
++	return {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":true,"r338_real_command_dock_rect":[command_rect.position.x,command_rect.position.y,command_rect.size.x,command_rect.size.y],"r338_actual_visible_viewport_area_share":share,"r338_actual_command_dock_css_size":[clipped.size.x*cached_css_scale,clipped.size.y*cached_css_scale] if cached_css_measured else [],"r338_actual_close_native_icon_only":is_instance_valid(v.compact_grid_close) and v.compact_grid_close.text.is_empty() and v.compact_grid_close.icon!=null,"r338_actual_layout_variant":"side_portrait_measured_native_command_rail","actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"actual_css_measurement":cached_css_measured,"actual_css_scale":cached_css_scale if cached_css_measured else null,"actual_all_visible_44css_targets":cached_css_measured and geometry_ok,"actual_geometry_hold":root.get_meta("r70_hud_geometry_hold",true) or not geometry_ok,"actual_all_native_pressed_signals_unchanged":signals_ok,"actual_visible_icon_buttons":visible_art,"actual_native_buttons":rows,"r341_native_worker_shortcut":_r341_worker_shortcut_observation(v),"actual_original_command_grid":commands==v.r102_command,"actual_original_minimap":map==v.map_panel,"actual_original_pause":pause==v.pause_ui.open_button,"actual_city_actions_remain_native":v.grand_controls.compact_grid_mode and v.grand_controls.buttons.all(func(b):return b.get_parent()==v.compact_action_grid),"actual_instrument_skin":r126_field_skin_receipt(),"actual_raster_verified":false,"phone_verified":false}

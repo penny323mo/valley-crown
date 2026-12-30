@@ -1,0 +1,52 @@
+{
+  "actual_base_import_sha256": "0758fdf09de10c49ebfabcff9428835259b313daf517cf8f1444880ac9a721b0",
+  "actual_base_source_ledger_sha256": "ad792d8815deb3afd86786923dfb49db901b467bfb28b3e9b9c1cc3839ae83d4",
+  "actual_browser": false,
+  "actual_changed_authority_paths": [
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd"
+  ],
+  "actual_cold_process": false,
+  "actual_durable_slot": false,
+  "actual_import": false,
+  "actual_isolation_probe": false,
+  "actual_live_view_capture": false,
+  "actual_native_parser": false,
+  "actual_remote": false,
+  "actual_runtime": false,
+  "actual_view_mounted": false,
+  "approved_files": {
+    "README.md": "94427530f91f9c5467e3cdf1583f6b9b78fc29679fd5602a103d3849247252ca",
+    "compose.py": "1c2d39a28e9c9273f1f7f6e3260b8892489d45111214a23d36df80ce860f38d6",
+    "four-wire-rebase.patch": "40b7bfa59bd8c2135ee76fa4028b091b6ac1d8436ca06a4cf15fc9338e230883",
+    "frontier_r218_actor_site_snapshot.gd": "2ccec8f962d3639edc04657e04340ba54829d0f897dfb05340b5846c5d164549",
+    "frontier_r218_ai_fog_view_snapshot.gd": "b33cd246c2db9b8a70bb4f41a949e14c89b2c6803df2656ff93263de1fb3a8c7",
+    "frontier_r218_full_session_stage.gd": "0c109487a9f975c89fc280d085a4cbfe9f454d1eb04c9742a7a5283c6ff5a2f4",
+    "frontier_r218_geometry_stock_snapshot.gd": "3d1b2b9e648d44c7dce87765d0ccd7cb51ee96a67fb785d902c4181c58c3c63c",
+    "minimal-authority-manifest.json": "cf27ba8012384b13c7f613997c7e0681aeca008163a99d97645c5bfecbecd2ca",
+    "project.godot.private-template": "3715d97536d70f4042c0c98fa27045c6ded367eced6e80a16541f9cba69c0974",
+    "proof_r343_detached_cold.gd": "b90ede8c1a94db5ccf09f7310652ed65ddc08985e4a712cc909b865570c79d7e",
+    "qualify.py": "cf84c44f68d240e9165a3a37381ce7f46d656b14ce88dd26ffdd0a34297cbebd",
+    "sandbox_exec.py": "139255161a5e02f9e03afd29833ead1639f104e0a6d6a8fcc8bafe0433c20de6"
+  },
+  "dormant_codec_bytes": 81138,
+  "future_guard_tmp_bytes": 33554432,
+  "future_guard_workspace_bytes": 134217728,
+  "future_isolation": "same exact mandatory Landlock ABI3+/seccomp policy as R341, new independent stage and sentinel; no weaker fallback; no live slot",
+  "future_proof": "same exact ordinary model/AI/Fog 120+39 ticks count, fixture-only descriptor, new all-wire identities; report natural active unit attack order, not pursuit branch coverage unless separately qualified",
+  "historical_r341_source_receipt": "f0af43d22fbe8b7998f67b5bd3fd2b15ce26d08fdf1cf0890a9da699f4bb561e",
+  "manifest_sha256": "cf27ba8012384b13c7f613997c7e0681aeca008163a99d97645c5bfecbecd2ca",
+  "minimal_independent_copy_estimate_bytes": 882014,
+  "new_still_dormant_wire_builds": [
+    "7d31ad2bb6d55a9e03bd2ffca9b58b3e87c326bd4c9fceeffc5a890a0e99291a",
+    "fa4dc5f8edf2090e563ec166b2048c7a3849ab2ff037c3627c1bb5509a37075f",
+    "2a5a53102875f5cce772064f659434f990fe7c21ace51379b5bae7d9da8c72cd",
+    "f3a31c69e00030b1e4f58838aee74eb36addab05d8a65ed87a7c6645af778e85"
+  ],
+  "no_bwrap_retry": true,
+  "old_wire_alias_or_migration": false,
+  "python_ast_only_pass": true,
+  "schema": "vc-r343-r218-r342-minimal-detached-cold-save-prep/1",
+  "source_authority_bytes": 788166,
+  "source_authority_files": 59,
+  "source_only": true
+}

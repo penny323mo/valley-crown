@@ -1,0 +1,86 @@
+{
+  "schema": "vc-r341-stable-release-cache-witness-prep/1",
+  "base_main": "334f979dcc0e9ef70b80b1b77eedeacc0ee6b953",
+  "base_r329_release_source_receipt_sha256": "d1649bae4a8f64e76d7f5415628aa08f5ecdb18f5628b7d3f4db49787910e1a2",
+  "base_exact_r329_source_pins": {
+    "latest-selector.source.mjs": "6bb65ece4f40d9d9291401fbe43b73edf70c3c3c09a86621718d31b3147a7e36",
+    "chunk-assembly.source.mjs": "cee23f3008285d9a5906ee7b78f2a18abebc58c3361dd9503e4c613132f7cdfb",
+    "candidate/runtime/native-only-boot.mjs": "305ba2a726040661390177ab624338598794415d3a17e78ffd775712b1e02bf7",
+    "optional-engine-adoption-patch.json": "d1707910f0d41f047e601f5d935d992d2d304ae020be54e875e4c70f5f51b988",
+    "candidate/frontier-r329-native-playable-private.js": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+    "candidate/optional-adoption-engine.js": "a34d12eaf82a220938ed6abd019ee79c01690c0c642206119eeb9f1281ccb80b"
+  },
+  "source_only": true,
+  "source_code_exact": true,
+  "actual_node_vm_real_webcrypto_mock": true,
+  "mock_cache_only": true,
+  "mock_checks_passed": 19,
+  "mock_checks_total": 19,
+  "synthetic_original_pack_lengths": [
+    44,
+    53
+  ],
+  "synthetic_original_pack_sha256": [
+    "b5395aa09205b0417b443b2c838ed437884d4429c10594a0f233277fad5bbf11",
+    "017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987"
+  ],
+  "modeled_chunk_body_bytes_A_B_B": [
+    44,
+    53,
+    0
+  ],
+  "actual_tiny_fixture_generated_syntax_and_hash_verified": true,
+  "actual_tiny_fixture_offline_atomic_switch_A_to_B": true,
+  "future_repeat_switch_rejected": true,
+  "future_browser_harness_source_prepared": true,
+  "future_browser_syntax_AST_only": true,
+  "actual_browser": false,
+  "actual_browser_cache": false,
+  "actual_server_started": false,
+  "actual_native_engine": false,
+  "actual_phone": false,
+  "actual_homescreen": false,
+  "actual_public": false,
+  "actual_remote": false,
+  "actual_large_chunks_created": false,
+  "actual_R336_changes": false,
+  "limitations": [
+    "Valid stale origin pointer A still selects A. Fresh mutable pointer request alone cannot authenticate newest origin release.",
+    "Mutable pointer cosmetic version label is not a manifest identity; future acceptance uses actual immutable entry build ID and recomputed pack SHA.",
+    "Optional exact R329 generated JS MEMFS patch byte-diff verified and synthetic wrong-extent/other-path branches mocked only; actual positive 274MB same-buffer write and process peak memory not tested.",
+    "Even a future local tiny Chromium PASS does not establish actual game/PCK transfer, Pages CDN rollout, Safari or installed Home Screen behavior."
+  ],
+  "future_exact_controlled_browser_steps": [
+    "Single fresh persistent normal-cache profile with no route interception, cache clearing, hard reload or restart.",
+    "Stable start A opens immutable A and displays actual verified synthetic A pack digest.",
+    "Atomic controlled pointer update to B, reopen identical stable URL, assert immutable B entry and B actual verified digest.",
+    "Reopen B again independently, demand actual server B chunk requests and body bytes zero plus browser transferSize 0 and decodedBodySize 53.",
+    "Future actual game release approval and host quota separate; same real stable bookmark A\u2192B plus independently B\u2192B actual transfer, mobile/Home Screen separately if claimed."
+  ],
+  "files": {
+    "README.md": {
+      "bytes": 4722,
+      "sha256": "3deb250b17ac87cf299187a524ab4e4fdfc8e608a96297bd294a3f7fcabe978d"
+    },
+    "fixture.mjs": {
+      "bytes": 7249,
+      "sha256": "7a11e4a9ae946313e3ba3cf858afca8903756abc59f2c759a59bd338f0d6f0cf"
+    },
+    "future_browser_witness.py": {
+      "bytes": 5741,
+      "sha256": "b0c8a5f4c4d691c1edba2e3c2c91d33dff0244a22578d02f0ad0bfdc43566e78"
+    },
+    "mock-results.json": {
+      "bytes": 5115,
+      "sha256": "7ddc56e81fe3edd19c03daf07efedf03d20f7034761761eff55616c57be375c0"
+    },
+    "mock-witness.mjs": {
+      "bytes": 10106,
+      "sha256": "56555069389dfa5477387aa68e9012d8e8f9b0660d2d965132b3f4ad2690404f"
+    },
+    "serve_fixture.py": {
+      "bytes": 4199,
+      "sha256": "95674ef465cc10fdfe614ff7688715e64ba2d4dad5152b5ff1e596f43996fad0"
+    }
+  }
+}

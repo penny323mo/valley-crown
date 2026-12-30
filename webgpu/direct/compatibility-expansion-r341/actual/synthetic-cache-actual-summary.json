@@ -1,0 +1,55 @@
+{
+  "schema": "vc-r341-synthetic-browser-result/1",
+  "source_receipt_sha256": "b847850526259cbdd193e362f44aa1ecee6cac8f981b2aa76c74dbffe06f180a",
+  "raw_receipt_sha256": "e5f5e1dd687717a7013d2458173b1cbbf8c5b3710725e878f188fe715c9a1e26",
+  "run_log_sha256": "9fd16eda3c21af33e6f983f81dd75abf2a92b76bc807a51d06ea01f8cba075f0",
+  "actual_browser_cache_qualified": true,
+  "private_loopback_controlled_synthetic_ONLY": true,
+  "actual_game": false,
+  "actual_real_pack": false,
+  "actual_engine": false,
+  "actual_phone": false,
+  "actual_home_screen": false,
+  "actual_public": false,
+  "actual_remote": false,
+  "actual_source_changes": false,
+  "one_run_no_retry": true,
+  "same_stable_start_url_three_launches": true,
+  "visible_verified_builds": [
+    "SYNTHETIC A",
+    "SYNTHETIC B",
+    "SYNTHETIC B"
+  ],
+  "actual_pack_sha256": [
+    "b5395aa09205b0417b443b2c838ed437884d4429c10594a0f233277fad5bbf11",
+    "017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987",
+    "017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987"
+  ],
+  "actual_chunk_body_bytes_served": [
+    44,
+    53,
+    0
+  ],
+  "actual_resource_timing_transfer_size": [
+    344,
+    353,
+    0
+  ],
+  "actual_resource_timing_decoded_body_size": [
+    44,
+    53,
+    53
+  ],
+  "actual_chunk_requests": [
+    1,
+    1,
+    0
+  ],
+  "actual_unique_no_store_pointer_requests": 3,
+  "actual_exit_code": 0,
+  "limitations": [
+    "Controlled local loopback Chromium HTTP cache only; no real 274MB native package or multi-chunk performance test.",
+    "Real Pages host cache/version propagation/quotas, iPhone Safari and installed Home Screen remain unverified.",
+    "No deployment or change to live stable link."
+  ]
+}

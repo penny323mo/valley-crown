@@ -1,0 +1,178 @@
+{
+  "actual_R330_after_source_tree_crop_sha256": "3eb4936137923a2b65a4d4f40d24e0961725b007fc2706a5a45ba552f4859327",
+  "actual_R330_receipt_sha256": "49d28f20158e4fbaa06db097164301bd0d5709ebce08a0cc8db23f0ccceb8050",
+  "actual_R330_true_current_groves": 2,
+  "actual_base_import_sha256": "09e4a17dd730d104710b75986bd609bfafa0d1ae3a67574a47ceb2b407a013d8",
+  "actual_imported_source_vertex_evidence": {
+    "branches_lod2": {
+      "actual_color_bytes_sha256": "020ab8d52cfc8db92e10a9a2ef71ca9a2a8358aa3cdaa8552b43eca2fcf3944f",
+      "actual_height_quintile_gray_means": [
+        108.19753086419753,
+        118.6832298136646,
+        136.65882352941176,
+        153.26775956284152,
+        171.7910447761194
+      ],
+      "actual_imported_mesh_triangles": 1470,
+      "actual_imported_vertex_count": 1496,
+      "actual_positionY_source_gray_correlation": 0.5680414831540835,
+      "actual_raw_glTF_position_RGB_multiset_equals_imported": true,
+      "actual_source_normal_uv_tangent_attr_preserved": true,
+      "candidate_leaf_AO_proxy_quantiles": [],
+      "candidate_leaf_emission_strength_quantiles": [],
+      "source_vertex_gray_quantiles_0_5_25_50_75_95_100": [
+        104.0,
+        105.0,
+        115.0,
+        125.0,
+        147.0,
+        210.0,
+        239.0
+      ]
+    },
+    "leaves_lod2": {
+      "actual_color_bytes_sha256": "8a9ffbfbd95fbef111cff4a31e44f4d11099554d4f52c90093c01f19bec6d909",
+      "actual_height_quintile_gray_means": [
+        132.8448275862069,
+        142.36404833836858,
+        151.7490217998882,
+        157.77203166226914,
+        176.11317829457366
+      ],
+      "actual_imported_mesh_triangles": 3930,
+      "actual_imported_vertex_count": 5109,
+      "actual_positionY_source_gray_correlation": 0.30273283644026644,
+      "actual_raw_glTF_position_RGB_multiset_equals_imported": true,
+      "actual_source_normal_uv_tangent_attr_preserved": true,
+      "candidate_leaf_AO_proxy_quantiles": [
+        0.68,
+        0.6913990162962963,
+        0.7464492562962963,
+        0.8144970903703704,
+        0.88736,
+        0.9797365570370371,
+        1.0
+      ],
+      "candidate_leaf_emission_strength_quantiles": [
+        0.07,
+        0.0735621925925926,
+        0.0907653925925926,
+        0.11203034074074075,
+        0.13480000000000003,
+        0.1636676740740741,
+        0.17
+      ],
+      "source_vertex_gray_quantiles_0_5_25_50_75_95_100": [
+        87.0,
+        104.0,
+        131.0,
+        154.0,
+        177.0,
+        214.0,
+        237.0
+      ]
+    },
+    "trunk_lod2": {
+      "actual_color_bytes_sha256": "916346c7109fb9535340e65bd4e3fd616c5cdcfaa454ac0953a3eb9cd1785484",
+      "actual_height_quintile_gray_means": [
+        255.0,
+        255.0,
+        250.33333333333334,
+        137.2,
+        128.0
+      ],
+      "actual_imported_mesh_triangles": 308,
+      "actual_imported_vertex_count": 232,
+      "actual_positionY_source_gray_correlation": -0.9055402362536671,
+      "actual_raw_glTF_position_RGB_multiset_equals_imported": true,
+      "actual_source_normal_uv_tangent_attr_preserved": true,
+      "candidate_leaf_AO_proxy_quantiles": [],
+      "candidate_leaf_emission_strength_quantiles": [],
+      "source_vertex_gray_quantiles_0_5_25_50_75_95_100": [
+        128.0,
+        128.0,
+        128.0,
+        255.0,
+        255.0,
+        255.0,
+        255.0
+      ]
+    }
+  },
+  "actual_original_imported_scene_sha256": "93bb967c676c85450694c99b265ee5f2f0837e6659427901c8eeea1846775bd2",
+  "actual_original_source_glb_sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+  "actual_runtime_or_new_raster_verified": false,
+  "actual_source_texture_dimensions": [
+    {
+      "full_mip_raw_bytes": 22369620,
+      "raw_sha256": "293363f686fec3b36a948723cd9dbede098cfd79f3582c1fbfc15bd58e6cec66",
+      "sha256": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4",
+      "source": "beech-leaf-rgba8-full-mips.bin",
+      "source_license": "Tevy CC0 original authored source",
+      "top_pixels": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "full_mip_raw_bytes": 11184812,
+      "raw_sha256": "54d6ffabadfff82bc6bb0dc4834b07f9ac5931b2ddc5ab2e305bd75eee6e799a",
+      "sha256": "f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6",
+      "source": "beech-bark-high-source-mips.bin",
+      "source_license": "Tevy CC0 original authored source",
+      "top_pixels": [
+        1024,
+        2048
+      ]
+    },
+    {
+      "full_mip_raw_bytes": 2796204,
+      "raw_sha256": "4a9dfa92db0cfeb1b60b3f7a923a27384e0cfd0e740b1b57da66b6238baff8ac",
+      "sha256": "11963f45e633f98dbbe413ef0e8c5ccf61d76bb32b96a7e4105fb6c82c8b723c",
+      "source": "beech-bark-normal-original-mips.bin",
+      "source_license": "Tevy CC0 original authored source",
+      "top_pixels": [
+        512,
+        1024
+      ]
+    },
+    {
+      "sha256": "66f94976892fc9c3ac58ad220238a4672f8b511c101d8bedde438b0524c199bd",
+      "source": "tevy-european-beech-lod2-standard_beech_leaves_normal.png",
+      "source_license": "Tevy CC0 original source",
+      "top_pixels": [
+        512,
+        512
+      ]
+    }
+  ],
+  "candidate_material_change_description": "Existing canopy COLOR_0 luminance interpreted as bounded .68..1 lighting proxy, AO direct affect .42, source-mapped emissive strength .07..17 instead of uniform previous .23/.19, same 2048 RGBA leaf and alpha .36, actual 512 normal strength .32\u2192.44. Bark genuine silver-grey color and 512x1024 normals preserved; specular capped .15 and roughness minimum .88 without tint or fake high-res source.",
+  "forward_inverse_exact": true,
+  "full_2k_claim": false,
+  "full_count": 3551,
+  "full_ledger_sha256": "3d29a58ab840decb2e97c8983780e652b861ae12f1f24d63ed3071ede833ca22",
+  "imports_unchanged": 810,
+  "new_meshes_or_triangles": 0,
+  "new_source_textures": 0,
+  "original_native_geometry_fog_query_stock_and_R332_unchanged": true,
+  "patch_sha256": "37b0ac1f4c786411a6a4ac21ab961b18373ace1a70d253721cd1466f96484c5e",
+  "schema": "vc-r338-six-authored-beech-source-depth/1",
+  "source_count": 2649,
+  "source_delta": {
+    "frontier_r293_six_woodland.gd": {
+      "base_sha256": "901029efccd655dfcf44bc3e2cdb34a87c6dcfe966284d8fc9c2456814f0f87b",
+      "candidate_sha256": "ee32d1e9d4de4329154dfcc5b710946f2cca47151dc77e9ecd0ec8d0161cb7f3"
+    },
+    "frontier_r338_beech_crown.gdshader": {
+      "base_sha256": null,
+      "candidate_sha256": "bde71c419dee3ae8d415f630787b2b7a7350693d5197b04777cab3d479378243"
+    },
+    "frontier_r338_six_beech_depth.gd": {
+      "base_sha256": null,
+      "candidate_sha256": "c29e0a50a4aecd17f47131b77243a8bffd2422b3935b3d1102e713580823dc2c"
+    }
+  },
+  "source_ledger_sha256": "af250088077ea4cc72b82c7f2441beca5cac0e4e16549c17fc14c643ec9d75ab",
+  "source_luminance_proxy_not_measured_AO_map": true,
+  "status": "source_only_no_runtime"
+}

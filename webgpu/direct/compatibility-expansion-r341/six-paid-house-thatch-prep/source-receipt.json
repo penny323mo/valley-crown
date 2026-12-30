@@ -1,0 +1,107 @@
+{
+  "schema": "vc-r341-six-paid-house-thatch-source-only/1",
+  "base_actual_import_receipt_sha256": "09e4a17dd730d104710b75986bd609bfafa0d1ae3a67574a47ceb2b407a013d8",
+  "base_source_ledger_sha256": "642146cee24abb7051ef96c8ec5169010a106e987d551dfc2618b684e4bc49c7",
+  "base_full_ledger_sha256": "4f9c1db9cb73dd44d0aa82532e2ef3aa611745510c30fe3ab1c014884b0bec3b",
+  "prior_actual_r330_screenshot_sha256": "fdbc75e24a1bf485f384feb2f45d8b8472560e4c52b6ccd8df0d326a5665ab66",
+  "source_visible_problem": "R330 completed house roof is tightly stippled, flat/dark. R46 six route does not use the R82 4P scheduler; source donor default exact thatch slot is 128px diffuse, no normal, 32px ARM. Runtime prior material identity must be proven again before binding.",
+  "candidate_source_art": "Only existing exact completed own Warden donor thatch_l2 (284 triangles) gets real R110 2048^2 diffuse/GL normal/ARM original CC0 photo trio; native tile 0.54m (1.85185 repeats/m), prior authored density 1.79031/m. Normal 0.65 and true AO/roughness from original ARM. Keep authored tint, UV, mesh, shape, transform, query and shadows. No new image, upscaling, asset bytes, or scene geometry.",
+  "source_assets": [
+    {
+      "asset": "art/native-r110-thatch/thatch_roof_angled_diff_2k.jpg.bin",
+      "role": "Diffuse",
+      "bytes": 3225496,
+      "sha256": "dd544436986e9be6ae80996fbd132c67b38c81e8ed1b7c4384a961efe87460b7",
+      "publisher_md5": "d043c7e632bb9560138ccb13a036a02f",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_diff_2k.jpg"
+    },
+    {
+      "asset": "art/native-r110-thatch/thatch_roof_angled_nor_gl_2k.jpg.bin",
+      "role": "nor_gl",
+      "bytes": 5097746,
+      "sha256": "e7b71772b830fb1a45f82cb796ace9233e5c331f4c3410aba142d8c69a8710e0",
+      "publisher_md5": "cda9c9e08f034d725194a7bf49f791be",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_nor_gl_2k.jpg"
+    },
+    {
+      "asset": "art/native-r110-thatch/thatch_roof_angled_arm_2k.jpg.bin",
+      "role": "arm",
+      "bytes": 3201145,
+      "sha256": "1d843bd2cf4476d1ae00c55a5d43a8a29a2dbc6e2215779bb51cee957f5893e7",
+      "publisher_md5": "99e517dffeefee419b19aeeea09deb8e",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_arm_2k.jpg"
+    }
+  ],
+  "source_credits_sha256": "37c392bf625fd4c94f800340ca7860a914cd229a7904e6cfdce1a5e72f6aa871",
+  "source_receipt_sha256": "b25776cc4a21845efa584f40ee90f2e3fc9c1c9de8bcd149ffa7b27d12fb2182",
+  "exact_house_scene_sha256": "fc8f0ca643739df53fa870f1ea8c6e630d7a688bf9dc7bfade6603472bb5813e",
+  "source_physical_dimensions_mm": [
+    539.9999618530273,
+    539.9999618530273
+  ],
+  "license": "CC0 1.0",
+  "source_patch_sha256": "248a4c3bee3979aedfbad85713cde1e1bf93799ec024545f6b1ccd796e46745b",
+  "source_inverse_patch_sha256": "cb128f419a4d1a9e4354e3529146ac3eef261ee930b1b647fed08d6e9f588811",
+  "exact_patch_forward_reverse_byte_replay": true,
+  "changed_paths": [
+    {
+      "path": "frontier_v15_civic_crossroads_product_preview_view.gd",
+      "prior_sha256": "42e5db3d64f4b0a484cdb6edc4aea9488118a3091b26c701241431ef2d561815",
+      "candidate_sha256": "f36bb3a520283595720fc9af1cedc46cf15e10c91f9c4cd7c5da7a699f3760be",
+      "prior_bytes": 9264,
+      "candidate_bytes": 10120
+    },
+    {
+      "path": "frontier_r341_six_house_thatch.gd",
+      "prior_sha256": null,
+      "candidate_sha256": "3381a0b463499484e660fe512cd875edb211dbaf88c6fce8965c43afd8eeff20",
+      "prior_bytes": 0,
+      "candidate_bytes": 7077
+    }
+  ],
+  "base_counts": {
+    "source": 2647,
+    "imports": 810,
+    "full": 3549,
+    "uid_map": 1193
+  },
+  "candidate_preimport_counts": {
+    "source": 2648,
+    "imports": 810,
+    "full": 3550
+  },
+  "expected_postimport_counts_if_one_new_genuine_uid": {
+    "source": 2649,
+    "imports": 810,
+    "full": 3551,
+    "uid_map": 1194
+  },
+  "candidate_source_ledger_sha256": "50250e38accb531524f625ec0a5255f90782ac1530e888c7fdaad3e7d64e8876",
+  "candidate_full_ledger_sha256": "37da7e280515f6f3e14dde7674f10d67a85867b1cc4ca902589c3cc1b20c086f",
+  "guard_scope": "exact R46 current active R218 + existing quality-private flag, own completed visible entire footprint, source packed identity and geometry, exact prior texture+UV roles, no new flag. Deferred after current native route publication; one job/frame only and skip existing keep, tree or worker work frames. Art not allowed during active input/modal. Old material retained until all exact maps.",
+  "runtime_receipt_accessor": "r341_house_thatch_receipt on V15; future diagnostic readback hook not added",
+  "estimated_gpu_upper_rgba8_full_mips_bytes_three_maps": 67108860,
+  "expected_visual": "Real coarse straw arrangement, normal relief and AO shadow detail rather than tiny diffuse stipple at same camera. Actual result unknown until genuine packed/native runtime crop.",
+  "actual_parser_import_export_runtime": false,
+  "actual_render_verified": false,
+  "phone_verified": false,
+  "remote_write": false,
+  "required_future_checks": [
+    "Exact source/preimport and actual one new UID registration, old UID identities and imports unchanged",
+    "GDScript parse for new helper plus V15/V46 inherit paths; actual six route paid own completed and whole visible roof match, prior slot exact, bound maps and same mesh pose layers/shadow. No broader native authority changes",
+    "Actual same projection post-build crop before/after, check roof alias and tactile readability, preserve raw screenshot; no lower resolution substitution",
+    "If maps not exact/available hold, never claim changed roof"
+  ]
+}

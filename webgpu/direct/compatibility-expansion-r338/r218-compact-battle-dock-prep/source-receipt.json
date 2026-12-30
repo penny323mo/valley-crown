@@ -1,0 +1,82 @@
+{
+  "actual_after_not_available": true,
+  "actual_import": false,
+  "actual_materialization": false,
+  "actual_parser": false,
+  "actual_r330_action_tab_measured_heights_css": [
+    101.333333,
+    142.666667
+  ],
+  "actual_r330_action_tab_measured_heights_logical": [
+    76,
+    107
+  ],
+  "actual_r330_before_image": "vc-r330-six-gameplay-first-browser-proof/actual-r330-six-later-art-1280x720.png",
+  "actual_r330_before_image_sha256": "47b1ffa42c7cb9096b6c7a0493cd1166a2da8e12db12843bf851d85f903f494c",
+  "actual_r330_native_css_scale": 1.33333333333333,
+  "actual_r330_previous_visible_coverage_approx": 0.1641232638888889,
+  "actual_r330_receipt_sha256": "49d28f20158e4fbaa06db097164301bd0d5709ebce08a0cc8db23f0ccceb8050",
+  "actual_r330_visible_command_rect_approx_pixel": [
+    680,
+    445,
+    584,
+    259
+  ],
+  "actual_runtime": false,
+  "base_actual_import_not_claimed": true,
+  "base_materialized_preimport_full_files_sha256": "acbb9524831524435ed834ddb3bbaea5e9a4cb1ce7c117f783da6124cc110a8f",
+  "base_materialized_preimport_import_files_sha256": "d98e491c274cb36d5252573116f5f383751832594845eb97d543038d19bbdffb",
+  "base_materialized_preimport_source_files_sha256": "8eb2f58e4cdd4b408786e9419643e2a80d2eef025b28c482fda0c2bc5e8bcf4c",
+  "base_materialized_preimport_source_receipt_sha256": "30a623054dee42424487ce180eb234ae7e3cf355b2dad6dd779f123a4d4a0212",
+  "costs_and_dispatch": "No editing labels except native close icon-only with tooltip. Other action full text incl actual inline villager35F15W, prices and icons still original native children. Existing resource symbols enlarged only when physical requires. No action/signal/model/queue/gameplay or storage changes.",
+  "critical_actual_pins": {
+    "frontier_grand_controls.gd": "1b4e2c7f6a012e4ec2262b733b35bfec0a9d5c6e04d51761d8a3b525dabb27cf",
+    "frontier_locale.gd": "db085e3b9f7667c7b7c2db5e1d2715cc6f327feb63eb7ba62f66898bb7c35c78",
+    "frontier_r126_native_field_skin.gd": "fdd19b8dbd01d762395afb4d1e24fc19049027da8cc5d17461ab932e1aa2b833",
+    "frontier_r301_six_field_skin.gd": "e6f63822ec8226a0096708d8415dbefa0a6d9e4fd049b6b07cc4f84384a606d9",
+    "frontier_r301_six_native_hud.gd": "a12faf714b2398c6b3e36774a883a249d32b7be0972386a2c8f45b80725283d9",
+    "frontier_r46_parallel_fronts_view.gd": "0d6f4dc75dca8086b09797fe6df08b48a09b83ee5040330dd9b09e911506e0c5",
+    "frontier_r70_native_battle_hud_layout.gd": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c"
+  },
+  "design_budget_not_measured": "At R330 CSS scale1.333 (logical960x540), measured target54 logical=>72CSS; nominal single action row <=64 logical + tab54 + gap3 + panel4 gives <=125logical/166.7CSS (~36% less height than approximate259px); measured font/minimum can require more, actual future receipt is authoritative. Portrait scene uses same safe inset and physical target with measured width rows via existing planner, no fixed landscape cards. No claim actual portrait/admission yet; non-fit reports HOLD.",
+  "disjoint": "Only existing six HUD/field skin; R46/R293/R135/R142/V9 and R337 direct rally patch paths untouched. Existing R329 idle glyph fix retained. No new UID or activation.",
+  "evidence_new_receipt_fields": "actual command dock global rectangle, CSS clipped size, viewport coverage share, exact existing icon-only close actual state; original actual all-visible-44CSS and native pressed signals checks unchanged.",
+  "expected_preimport_counts": {
+    "full": 3548,
+    "imports": 810,
+    "new_uid": 0,
+    "source": 2646
+  },
+  "expected_preimport_full_files_sha256": "13bcb88f9cf3d18793b4f9064fbab413cd14d9e07d85be08e5498fe3f9b1927d",
+  "expected_preimport_source_files_sha256": "6f23da71e6752b640b9e253a38376c28e44cba657e342f4352642f3e27c22c4b",
+  "forward_existing_source_changes": {
+    "frontier_r301_six_field_skin.gd": {
+      "new": "eb426033714eeea89cfcaf8d61b7f817efe224db79ad30198956130e44f0781d",
+      "old": "e6f63822ec8226a0096708d8415dbefa0a6d9e4fd049b6b07cc4f84384a606d9"
+    },
+    "frontier_r301_six_native_hud.gd": {
+      "new": "12898e52f025e323c012247ce5f216d7ca88451567379ddf9838f0bcd51c62f3",
+      "old": "a12faf714b2398c6b3e36774a883a249d32b7be0972386a2c8f45b80725283d9"
+    }
+  },
+  "inverse_existing_source_changes": {
+    "frontier_r301_six_field_skin.gd": {
+      "new": "e6f63822ec8226a0096708d8415dbefa0a6d9e4fd049b6b07cc4f84384a606d9",
+      "old": "eb426033714eeea89cfcaf8d61b7f817efe224db79ad30198956130e44f0781d"
+    },
+    "frontier_r301_six_native_hud.gd": {
+      "new": "a12faf714b2398c6b3e36774a883a249d32b7be0972386a2c8f45b80725283d9",
+      "old": "12898e52f025e323c012247ce5f216d7ca88451567379ddf9838f0bcd51c62f3"
+    }
+  },
+  "mechanism": "Compact actual native buttons in a continuous bottom field rail: side portrait/icon, short text and original price row alongside, smaller tab/one real close/reopen icon, exact old signal/disabled/color/action semantics; actual cancel button in native target strip styled same. Existing fit columns/physical safe clip planner remains; scale text and fees from measured CSS, target max(54 logical,ceil(44/CSS)). Never hide original actions, reduce hit below target for fit or claim impossible viewport pass. Parent actual geometry hold if no fit. Old 4/2P untouched.",
+  "patches": {
+    "frontier_r301_six_field_skin.gd": "3200a74a4a18fda14792ddc8f7d1893b1af8c435bed2f846764253f020a41051",
+    "frontier_r301_six_native_hud.gd": "7c38bf97fdbe6ac356389ae60154494fedef6eddf355832f1daf46720bcfc5c7"
+  },
+  "qualification_next": "One actual same-camera R330 style before/after 1280x720 at opening+later art, actual rectangle area/height + each clipped hit >=44CSS, verify identical real action labels/fees/disabled/pressed signal and paid house path, exact armed cancel and both portrait/landscape safe controls. No actual runtime/import/export now.",
+  "recipe_sha256": "3cdbc56c6524056e065457abf9ed6d94d3be7df87a5b158b87d5306306b5a74d",
+  "schema": "vc-r338-r218-native-compact-command-rail-source-only/1",
+  "source_only": true
+}

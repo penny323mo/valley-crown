@@ -1,0 +1,127 @@
+{
+  "actual_candidate_raster": false,
+  "actual_current_pine_bracket": {
+    "2k_fallback_claim": false,
+    "actual_current_fallback_rows": [
+      {
+        "actual_derived_mip_levels": 11,
+        "actual_existing_alpha_threshold": 0.189999997615814,
+        "actual_same_native_mesh_pose_layers": true,
+        "actual_source_crop_dimensions": [
+          836,
+          1708
+        ],
+        "stock": 1
+      },
+      {
+        "actual_derived_mip_levels": 11,
+        "actual_existing_alpha_threshold": 0.189999997615814,
+        "actual_same_native_mesh_pose_layers": true,
+        "actual_source_crop_dimensions": [
+          836,
+          1708
+        ],
+        "stock": 4
+      }
+    ],
+    "actual_derived_mip_sha256": "a597c33c593fff8aa2233e60ff4ac59909c9e18c34ede9165051eb0c9cfb5b11",
+    "actual_exact_original_source_verified": true,
+    "actual_raster_verified": false,
+    "actual_raw_source_sha256": "2f8455855c0583af659154c0770aa25c124af76aeff97f4d69f90958b0e2a4f4",
+    "error": "",
+    "native_alpha_to_coverage_claim": false,
+    "schema": "vc-r332-six-original-pine-alpha-aware-fallback/1",
+    "source_crop_from_4k_no_upscale": true,
+    "state": "ready"
+  },
+  "actual_full_3d_camera_pose_not_measured": true,
+  "actual_same_live_light_properties": {
+    "actual_shadow_enabled": true,
+    "ambient_color": [
+      0.721568644046783,
+      0.756862759590149,
+      0.776470601558685
+    ],
+    "ambient_energy": 0.490000009536743,
+    "ambient_source": 2,
+    "light_cull_mask": 4294967295,
+    "shadow_bias": 0.0700000002980232,
+    "shadow_blend_splits": false,
+    "shadow_blur": 1,
+    "shadow_fade_start": 0.800000011920929,
+    "shadow_max_distance": 100,
+    "shadow_mode": 1,
+    "shadow_normal_bias": 1.25,
+    "shadow_opacity": 1,
+    "shadow_split_1": 0.360000014305115,
+    "sun_color": [
+      1,
+      0.898039221763611,
+      0.788235306739807
+    ],
+    "sun_energy": 1.14999997615814,
+    "sun_rotation_degrees": [
+      -46.9999961853027,
+      39.9999961853027,
+      0
+    ]
+  },
+  "actual_same_native_ground_projection": true,
+  "actual_source_crop_rows": [
+    {
+      "file": "actual-before-r330-opening-tree-fallback-original-pixels.png",
+      "sha256": "9a8fffff2583026827e5aa438a482eb256a9d0c0c4a3a8b3befe3521ce3d7ef4"
+    },
+    {
+      "file": "actual-after-current-opening-tree-fallback-original-pixels.png",
+      "sha256": "f81c5334cd3d674ddfbdabae64727754a9bc7df6bd648c5939e05973f7ffbada"
+    }
+  ],
+  "causal_limit": "R332 corrected alpha mip is itself a substantive difference; this does NOT isolate emission effects, tonemapping, actual surface normal/light, or prove removal improves raster. No new render, no material edit to images.",
+  "color_proxy_per_image": [
+    {
+      "count": 4903,
+      "green_170_count": 26,
+      "median_rgb": [
+        71.0,
+        90.0,
+        37.0
+      ]
+    },
+    {
+      "count": 6600,
+      "green_170_count": 2255,
+      "median_rgb": [
+        128.0,
+        157.0,
+        72.0
+      ]
+    }
+  ],
+  "color_proxy_shared_coordinates": [
+    {
+      "count": 4525,
+      "green_170_count": 26,
+      "median_rgb": [
+        74.0,
+        94.0,
+        38.0
+      ]
+    },
+    {
+      "count": 4525,
+      "green_170_count": 1730,
+      "median_rgb": [
+        131.0,
+        161.0,
+        73.0
+      ]
+    }
+  ],
+  "comparison_receipt": "c46cf8b1c1b6c6a42bd8b69b0e2d401b52eda51757eeb2c3799f77a91e18fd25",
+  "current_receipt": "7f3121b7b603f5d8b77aa35525b798e0ccf75494efc3c943a06c5bda134780d6",
+  "diagnostic_selection": "Original crop x<125, 12<=y<=145 (omit most UI/top), G-R>=12 and G-B>=20. Color-only proxy, not exact tree silhouette. Shared means qualifying pixels at same image coordinates in both separate runs, not same foliage texels.",
+  "prior_receipt": "49d28f20158e4fbaa06db097164301bd0d5709ebce08a0cc8db23f0ccceb8050",
+  "schema": "vc-r343-real-openings-diagnostic-only/1",
+  "separate_runs_ticks": true
+}

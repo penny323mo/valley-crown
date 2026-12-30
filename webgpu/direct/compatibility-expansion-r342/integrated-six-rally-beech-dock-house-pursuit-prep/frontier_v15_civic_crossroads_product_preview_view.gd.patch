@@ -1,0 +1,26 @@
+--- a/frontier_v15_civic_crossroads_product_preview_view.gd
++++ b/frontier_v15_civic_crossroads_product_preview_view.gd
+@@ -148,3 +148,23 @@
+ 		var count:=lab_count;var wide:=lab_wide
+ 		_show_lab_menu();next_variant=Versions.TIMBER;start_lab(count,wide);return
+ 	super.command(action)
++
++# R341 exact six R218 authored housing roof only; inherited native
++# refresh/input/gameplay remain untouched. Queue a bounded post-frame
++# optional art job after R46 current native route publication.
++const R341HouseThatch=preload("res://frontier_r341_six_house_thatch.gd")
++var r341_house_thatch
++var r341_house_thatch_queued:bool=false
++func refresh(delta:float):
++	super.refresh(delta)
++	if get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and not r341_house_thatch_queued:
++		r341_house_thatch_queued=true
++		call_deferred("_r341_house_thatch_tick")
++
++func _r341_house_thatch_tick():
++	r341_house_thatch_queued=false
++	if r341_house_thatch==null:r341_house_thatch=R341HouseThatch.new()
++	r341_house_thatch.tick(self)
++
++func r341_house_thatch_receipt()->Dictionary:
++	return r341_house_thatch.receipt(self) if r341_house_thatch!=null else {}

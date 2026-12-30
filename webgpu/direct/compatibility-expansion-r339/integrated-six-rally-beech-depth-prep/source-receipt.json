@@ -1,0 +1,233 @@
+{
+  "actual_export": false,
+  "actual_import": false,
+  "actual_new_r339_uid_raw_bytes_not_known": true,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "allow_only_actual_uid_row_order_serialization_change_and_editor_metadata": true,
+  "base": "/workspace/scratch/539b1a9434de/vc-r336-integrated-private-source/project",
+  "base_actual_import_receipt_sha256": "09e4a17dd730d104710b75986bd609bfafa0d1ae3a67574a47ceb2b407a013d8",
+  "base_full_files_sha256": "4f9c1db9cb73dd44d0aa82532e2ef3aa611745510c30fe3ab1c014884b0bec3b",
+  "base_import_files_sha256": "d98e491c274cb36d5252573116f5f383751832594845eb97d543038d19bbdffb",
+  "base_source_files_sha256": "642146cee24abb7051ef96c8ec5169010a106e987d551dfc2618b684e4bc49c7",
+  "base_source_receipt_sha256": "30a623054dee42424487ce180eb234ae7e3cf355b2dad6dd779f123a4d4a0212",
+  "changed_source": {
+    "frontier_r293_six_woodland.gd": {
+      "after": "ee32d1e9d4de4329154dfcc5b710946f2cca47151dc77e9ecd0ec8d0161cb7f3",
+      "before": "901029efccd655dfcf44bc3e2cdb34a87c6dcfe966284d8fc9c2456814f0f87b",
+      "bytes": 19158,
+      "exact_forward_inverse": true,
+      "from": "vc-r338-six-authored-beech-depth-prep/project/frontier_r293_six_woodland.gd",
+      "lane": "R338 authored beech actual source material depth",
+      "patch": "vc-r339-integrated-six-rally-beech-depth-prep/frontier_r293_six_woodland.gd.patch",
+      "patch_sha256": "7b15b79feeb8f49abaa6353392907b70f9f6976b48481544b1032306bea1def7"
+    },
+    "frontier_r338_beech_crown.gdshader": {
+      "after": "bde71c419dee3ae8d415f630787b2b7a7350693d5197b04777cab3d479378243",
+      "before": null,
+      "bytes": 1352,
+      "exact_forward_inverse": true,
+      "from": "vc-r338-six-authored-beech-depth-prep/project/frontier_r338_beech_crown.gdshader",
+      "lane": "R338 authored beech actual source material depth",
+      "patch": "vc-r339-integrated-six-rally-beech-depth-prep/frontier_r338_beech_crown.gdshader.patch",
+      "patch_sha256": "b4980f3bf5dee9d5ff838b74e7853162887176d1fd7e82a10089ee4b90cad7b3"
+    },
+    "frontier_r338_six_beech_depth.gd": {
+      "after": "c29e0a50a4aecd17f47131b77243a8bffd2422b3935b3d1102e713580823dc2c",
+      "before": null,
+      "bytes": 8777,
+      "exact_forward_inverse": true,
+      "from": "vc-r338-six-authored-beech-depth-prep/project/frontier_r338_six_beech_depth.gd",
+      "lane": "R338 authored beech actual source material depth",
+      "patch": "vc-r339-integrated-six-rally-beech-depth-prep/frontier_r338_six_beech_depth.gd.patch",
+      "patch_sha256": "d0610d092b72cd740ca38a1a782fd52b80c7c7d3b1435fd4ba626dfee445d6e7"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "e983f85bcfdad31b45241bc54cf903a98eee5258ec895dc42ae8f510de56ac99",
+      "before": "0d6f4dc75dca8086b09797fe6df08b48a09b83ee5040330dd9b09e911506e0c5",
+      "bytes": 54784,
+      "exact_forward_inverse": true,
+      "from": "vc-r337-r218-native-direct-rally-prep/frontier_r46_parallel_fronts_view.gd",
+      "lane": "R337 genuine native direct production rally no-target native path",
+      "patch": "vc-r339-integrated-six-rally-beech-depth-prep/frontier_r46_parallel_fronts_view.gd.patch",
+      "patch_sha256": "587ae303ca094b3169a90488d6c17752e6a5c163fcbd2a90f68484c28d733b24"
+    }
+  },
+  "default_native_admitted": [
+    2,
+    4,
+    6
+  ],
+  "default_private_web_admitted": [
+    2,
+    4
+  ],
+  "exact_base_uid_cache_sha256": "71e869269985346f82bb564e407777f10cb3f88148dcbfc550f6e85a9c473f3c",
+  "exact_r218_raw_manifest": {
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf"
+  },
+  "exact_unchanged_uid_semantic_map_sha256": "68579b568d0229127a4317ed6c78be75b97a27889f607f2945d3592b9bd04d91",
+  "expected_full_count": 3553,
+  "expected_import_count": 810,
+  "expected_import_files_sha256": "d98e491c274cb36d5252573116f5f383751832594845eb97d543038d19bbdffb",
+  "expected_new_uid_cache_paths": [
+    "res://frontier_r338_beech_crown.gdshader",
+    "res://frontier_r338_six_beech_depth.gd"
+  ],
+  "expected_pre_import_full_count": 3551,
+  "expected_pre_import_full_files_sha256": "a41182ee93727a41029a72dc2ad668112509b51f5940a4d90b274a5c188f87e2",
+  "expected_pre_import_source_count": 2649,
+  "expected_source_count": 2651,
+  "expected_source_files_sha256": "3ebe89fff6f1a68fa1cf1416bdb08d56617d6e000ab76e0453661e2c9c226f68",
+  "expected_unchanged_existing_uid_count": 1193,
+  "explicit_new_raw_export_files": {
+    "art/native-r82-environment/R332-PINE-ALPHA-MIP-PROVENANCE.json": "8aff7d9f752ab0ed1c7d88ce81e0509bb366c98705a57f726733dfb91c356a7e",
+    "art/native-r82-environment/r332-pine-4k-crop-alpha-aware-full-mips.bin": "a597c33c593fff8aa2233e60ff4ac59909c9e18c34ede9165051eb0c9cfb5b11"
+  },
+  "final_sealed": true,
+  "native_camera_mount_call_retained": true,
+  "new_immutable_raw": {},
+  "new_imports": [],
+  "new_source_paths": [
+    "frontier_r338_beech_crown.gdshader",
+    "frontier_r338_six_beech_depth.gd"
+  ],
+  "new_source_sidecars": [
+    "frontier_r338_beech_crown.gdshader.uid",
+    "frontier_r338_six_beech_depth.gd.uid"
+  ],
+  "public": false,
+  "r291_exact_source_dispatch_block_retained": true,
+  "r332_exact_derivative": {
+    "actual_lower_mips": 10,
+    "compressed_bytes": 1593316,
+    "compressed_sha256": "a597c33c593fff8aa2233e60ff4ac59909c9e18c34ede9165051eb0c9cfb5b11",
+    "new_runtime_raster_verified": false,
+    "no_regeneration_performed": true,
+    "original_filter_matches": [
+      "art/native-r82-environment/*.bin",
+      "art/native-r82-environment/*.json"
+    ],
+    "original_source": {
+      "actual_pixels": [
+        836,
+        1708
+      ],
+      "license": "https://polyhaven.com/license",
+      "original_full_texture": "Poly Haven pine_tree_01 CC0 4096 source crop at native pixels, not rescaled 2K",
+      "path": "art/native-r82-environment/pine_source4k_crop_tinted_rgba.png.bin",
+      "sha256": "2f8455855c0583af659154c0770aa25c124af76aeff97f4d69f90958b0e2a4f4",
+      "source_url": "https://polyhaven.com/a/pine_tree_01"
+    },
+    "raw_bytes": 7614332,
+    "raw_sha256": "d4391d3378ed304d600cf6827a074e453cf8533e79755606e77c5f9fa80d84d0",
+    "recipe_path": "vc-r332-six-pine-alpha-aware-fallback-prep/prepare_texture.py",
+    "recipe_sha256": "fd8b3d76803a5a7d0a04300d570cf4e6579c744c8eaab948c44d5b179160ec8e",
+    "top_visible_rgba_and_alpha_exact": true
+  },
+  "required_direct_parser_checks": [
+    "frontier_r121_native_match_router.gd",
+    "frontier_r122_cinematic_direct_title.gd",
+    "frontier_r135_parallel_growth.gd",
+    "frontier_r142_six_ground_atlas.gd",
+    "frontier_r142_six_materials.gd",
+    "frontier_r158_native_title_modes.gd",
+    "frontier_r293_six_woodland.gd",
+    "frontier_r332_six_pine_alpha.gd",
+    "frontier_r338_six_beech_depth.gd",
+    "frontier_r46_parallel_fronts_ai.gd",
+    "frontier_r46_parallel_fronts_view.gd",
+    "frontier_r51_spacing_view.gd",
+    "frontier_r62_duel_art_view.gd",
+    "frontier_v9_pocket_console_restore_base.gd"
+  ],
+  "schema": "vc-r339-r336-reviewed-rally-beech-depth-source-only/1",
+  "semantic_compatibility": "Actual R336 imported base retains original R330 paid crop accounting, R331 cartway source, R332 pine fallback and R334 native leave menu. Only R337 exact R218 native no-target blank-ground rally through original paid authority; original explicit rally, native train fee/FIFO/caps and dispatch/placement source unchanged except exact new override. R338 true authored donor 2048 leaf, actual 512 leaf normal and 1024x2048 bark with 512x1024 normal; use exact existing vertex source luminance as bounded lighting proxy, not AO map or full 2K claim, original fog/stock/geometry and R332 pine unchanged. Existing raw export BIN/JSON exact and shader locks required. No actual R339 import/runtime/raster evidence.",
+  "shader_export_exact_source_pins": {
+    "frontier_r142_six_ground.gdshader": "0093a5c15acb6f3811a7b4f061fb7d46341f13fa3e64207e582cb5a8f69c96c2",
+    "frontier_r142_six_ground_atlas.gd": "010fab467d70a65f4f21fb762ec61b80acd28603cd8af81c95ffce109eba7e29",
+    "frontier_r142_six_materials.gd": "0a3dab843962a18d900733431e4df2de75c375f8120a4b7370e42d0969497fec",
+    "frontier_r338_beech_crown.gdshader": "bde71c419dee3ae8d415f630787b2b7a7350693d5197b04777cab3d479378243",
+    "frontier_r338_six_beech_depth.gd": "c29e0a50a4aecd17f47131b77243a8bffd2422b3935b3d1102e713580823dc2c"
+  },
+  "shader_source_requires_actual_import_and_raster": [
+    "frontier_r142_six_ground.gdshader",
+    "frontier_r338_beech_crown.gdshader"
+  ],
+  "six_web_only_argument": "--r272-private-six-balanced-web",
+  "source_component_receipt_pins": {
+    "vc-r336-integrated-six-cartway-pine-growth-menu-prep/source-receipt.json": "bf7abdea125aefc68ccad73d0e7f4e639765b3e85f0a5fbfe45acb8e2afae822",
+    "vc-r337-r218-native-direct-rally-prep/source-receipt.json": "ddd1c125782fa9c1aad47f6f71f08207d8b7cc2ed7e6cf96fcfeb6a0539d6605",
+    "vc-r338-six-authored-beech-depth-prep/receipt.json": "ec482c9a3268aef8285dfa43a522885a35624c678774a6573e94b6f8c7e8bebe"
+  },
+  "source_only": true,
+  "unchanged_critical_source_pins": {
+    "art/native-r82-environment/R332-PINE-ALPHA-MIP-PROVENANCE.json": "8aff7d9f752ab0ed1c7d88ce81e0509bb366c98705a57f726733dfb91c356a7e",
+    "art/native-r82-environment/r332-pine-4k-crop-alpha-aware-full-mips.bin": "a597c33c593fff8aa2233e60ff4ac59909c9e18c34ede9165051eb0c9cfb5b11",
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "export_presets.cfg": "8173a0b11ba45590fd6d82861d05bad26c522afd021eb8721e534720bc86b409",
+    "frontier_compact_satellite_match.gd": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+    "frontier_compact_storehouse_match.gd": "a76c9cedde3eca5092a9a1ffbab246436b6e0814d025b0e981ec5d3dcefa4a90",
+    "frontier_conquest_ai.gd": "c557d9325e61bb53f801fd525d1203404c7da481658320b6ec06bb8bb4baa188",
+    "frontier_grand_controls.gd": "1b4e2c7f6a012e4ec2262b733b35bfec0a9d5c6e04d51761d8a3b525dabb27cf",
+    "frontier_r118_spacing_records_title.gd": "bc848b9a3e8cec84f20078bff4e112332914e860da9fc5fab4478fab44668370",
+    "frontier_r121_native_match_router.gd": "9cd453e73142756c2faa635d518a0b8ac492f7e3ed97f08a2df63d339e3835ea",
+    "frontier_r122_cinematic_direct_title.gd": "fed52c1c9c9803839a2858aa65fd11dbbc39a68a2caa5cb34c719ec5599a64d2",
+    "frontier_r126_native_field_skin.gd": "fdd19b8dbd01d762395afb4d1e24fc19049027da8cc5d17461ab932e1aa2b833",
+    "frontier_r135_parallel_growth.gd": "34317af2cd405a6929f5e101fb4c04bc2eecd22ddc163b4061bf7b4865ef6487",
+    "frontier_r142_six_detailed_keep.gd": "0b1f6e5930008fa886caf1a0a324cb9cfe39235cdc509e56f214ea1a281f426e",
+    "frontier_r142_six_ground.gdshader": "0093a5c15acb6f3811a7b4f061fb7d46341f13fa3e64207e582cb5a8f69c96c2",
+    "frontier_r142_six_ground_atlas.gd": "010fab467d70a65f4f21fb762ec61b80acd28603cd8af81c95ffce109eba7e29",
+    "frontier_r142_six_materials.gd": "0a3dab843962a18d900733431e4df2de75c375f8120a4b7370e42d0969497fec",
+    "frontier_r158_native_title_modes.gd": "2bd255037c2fba38a47da680f12c20588bfc35e78f87f62624ea86ae881c1a1f",
+    "frontier_r173_native_direct_rally.gd": "0aaecde2917e9a8997d0c7989d451991da47c4912ae9b948d2fca0b6d6c2aba0",
+    "frontier_r178_native_meadow_understory.gd": "70901774ff1620eed7447490bdbb6a353b0d2e7dc6e4af09f13bbafcefa9b3f3",
+    "frontier_r219_native_horse_detail.gd": "9a22a2f08abdd0ae4233f385f0d67aeb92f449981b596c803aeb667ce540aeaa",
+    "frontier_r293_six_woodland.gd.uid": "c74dfc7f687927581457c5c3eec8e4df2c986d44985c87b9fc8e23c439128da2",
+    "frontier_r296_six_forecourt.gdshader": "7672abece1aea7126086099fa243eac4f7d9cf56034f95de93ae11d8e8aa51c7",
+    "frontier_r296_six_forecourt.gdshader.uid": "3798c1952f1e6bd77ab08f0bab4d65dd7aa6e2e650a33cc826f780038a2369cd",
+    "frontier_r301_six_field_skin.gd": "e6f63822ec8226a0096708d8415dbefa0a6d9e4fd049b6b07cc4f84384a606d9",
+    "frontier_r301_six_field_skin.gd.uid": "3ca8405530af43d75f5bf278673cd8c8ccda361704bdd4ef41aa44babf8207aa",
+    "frontier_r301_six_native_hud.gd": "a12faf714b2398c6b3e36774a883a249d32b7be0972386a2c8f45b80725283d9",
+    "frontier_r301_six_native_hud.gd.uid": "5847f0dae21d40909e03955e73ff137f7de2f4913af27e7e68b2150546dd4c62",
+    "frontier_r306_six_fort_caps.gd": "69999256aa1d4ea9bd628fa08bc4f8c89a3208560bce2d6e70edd9e399bff631",
+    "frontier_r306_six_fort_caps.gd.uid": "eb2d1e2f69877683d9246aa1fe185e03fc89a271ab8c4dfe7f189a9225d7c80a",
+    "frontier_r316_six_worker_wool.gd": "14db6899941419a0006160ddd8d5e7601bdde61dd838088ca1fcd33a0a586e6e",
+    "frontier_r316_six_worker_wool.gd.uid": "7889e83b533ebaec9ca1ae103fc5d9b50ec2a651616a990abd9f5c28abbbec14",
+    "frontier_r332_six_pine_alpha.gd": "afbd52eb3b96a9b2ccbb939869615d00eeae6d7f805269b0735ff22cac72e4a8",
+    "frontier_r46_parallel_fronts_ai.gd": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e",
+    "frontier_r46_parallel_fronts_private.gd": "78ce11682553ab690124ef5f7fe986d2b13fbbc03f7b4f5132d86362bd548697",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_r46_parallel_fronts_slot_fence.gd": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "3183219a9d43c1bb0f05125e96a5227c793371881e59043dcdcd6450a76e2854",
+    "frontier_r51_spacing_ai.gd": "18c93ede3ee85015eff4e40f8ea0bc3a183c11695fb57826e6dc19d089e5e257",
+    "frontier_r51_spacing_view.gd": "69135d8040752c02a4363c34970109b31b1552c2b99283c9e99fb8768b81ee08",
+    "frontier_r62_duel_art_view.gd": "8a14535659337a2721b48d7956cc5ca6c8daad2d3540c1704cffb7c0e92663ed",
+    "frontier_r70_native_battle_hud_layout.gd": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+    "frontier_r76_competitive_growth.gd": "f694b61a24aabec4e84e35872698baf8857c42c56828079484612bc2a834d6c7",
+    "frontier_r78_native_detailed_keep.gd": "85cca4a024a78983ce22c286f693fd314d1c71b473194234d9af59eb92491a2a",
+    "frontier_r82_native_architecture.gd": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278",
+    "frontier_r82_native_environment.gd": "6586a1cb42bb30531c8cc13b84af24953a991a5ca0759cb9e47ee534a783eee8",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_realm_debrief.gd": "96815a7feb3b9143e8f04fa56c405ddb3c97d88ae2c957cbfe773251c323c090",
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+    "frontier_v15_civic_crossroads_product_preview_view.gd": "42e5db3d64f4b0a484cdb6edc4aea9488118a3091b26c701241431ef2d561815",
+    "frontier_v36_civic_crossroads_food_access_match_checkpoint.gd": "5c30c5c9896ea1a4930a50e0a72f5e2347348fa8666aa6bc0c04860a69daf160",
+    "frontier_v37_food_access_view_checkpoint.gd": "5c75006c372f4b0bcf3d741cd5c92cfdbbffc273f78e62528722a8da903ee36e",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "491ada4d0490270dc7cd57507c5d803107165471b589ea79d6700b7fb934d046",
+    "frontier_v7_field_command_hud.gd": "7d2e7d49c45d223f4cc7276103a005bf6d3005a5dc1eea2d6af232e61b4b0ae6",
+    "frontier_v9_pocket_console_restore_base.gd": "37291996f31a2f4933cecb6b81b6a54f9f07d687f522886ccf2ff6d73a832917",
+    "frontier_v9_roster_preview_view.gd": "d42dc0c4fac532244a1ff89a91c0f5a8142511d6bec5f5b432a180257edffdc2",
+    "ui/fonts/NOTO-LICENSE.txt": "849f4ea9c214fa4ac3593b770c699f387534b11ce671264c1b10d85bdcb5997b",
+    "ui/fonts/R316-TITLE-HK-FONT-CREDITS.md": "b67670ce31203e3329eb5d0d4a07df4f584d7bb9157735bda1dc8cd90b55c4c7",
+    "ui/fonts/ROYAL-FONT-CREDITS.md": "6a6448664a3910e5a36f6fe1d7193633a2275a7e1f751d3a797533292c50353f",
+    "ui/fonts/field_display_hk.otf": "8b031d8b8dc2fc48b225f5373459d878da732eceb936fb5f663101f53cdf46fc",
+    "ui/fonts/field_hk.otf": "c60ff8a24e1a5d4141b86d01a5a17a81b7aa3d3e9362fa72f865feb60c0c5702",
+    "ui/fonts/r316_title_body_hk_fallback.otf": "679d239c766f59930d114e96ca3da4594d119abe194c33b44065b8c1fab76050",
+    "ui/fonts/r316_title_body_hk_fallback.otf.import": "9c61820d37fc6d2d602699341549b500d7774a57a7b98135e9d643e971b0aed8",
+    "ui/fonts/r316_title_display_hk_fallback.otf": "a39ac71a44975039853bbcd191d0aa0e3d891660c143af15adfa44814726c1b6",
+    "ui/fonts/r316_title_display_hk_fallback.otf.import": "3800e1bfb39cd7150d0dc97eddb021274701389c7fdf889e308a5290e5e2f2c9"
+  }
+}

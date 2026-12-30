@@ -1,0 +1,29 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_import": false,
+  "actual_runtime": false,
+  "dependency_versions": {
+    "Pillow": "13.0.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "zstandard": "0.25.0"
+  },
+  "destination_only_redirected": true,
+  "generator_sha256": "fd8b3d76803a5a7d0a04300d570cf4e6579c744c8eaab948c44d5b179160ec8e",
+  "original_source_lane_unchanged": true,
+  "outputs": {
+    "R332-PINE-ALPHA-MIP-PROVENANCE.json": {
+      "bytes": 8300,
+      "independent_regeneration_byte_exact": true,
+      "sha256": "8aff7d9f752ab0ed1c7d88ce81e0509bb366c98705a57f726733dfb91c356a7e"
+    },
+    "r332-pine-4k-crop-alpha-aware-full-mips.bin": {
+      "bytes": 1593316,
+      "independent_regeneration_byte_exact": true,
+      "sha256": "a597c33c593fff8aa2233e60ff4ac59909c9e18c34ede9165051eb0c9cfb5b11"
+    }
+  },
+  "schema": "vc-r336-offline-pine-reproducibility/1",
+  "source_original_sha256": "2f8455855c0583af659154c0770aa25c124af76aeff97f4d69f90958b0e2a4f4"
+}

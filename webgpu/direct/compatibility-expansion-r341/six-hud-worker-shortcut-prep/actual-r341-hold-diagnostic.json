@@ -1,0 +1,314 @@
+{
+  "actual_browser_elapsed_s": 76.43683735000377,
+  "actual_failure": "RuntimeError('actual native direct-own eligible worker or empty-to-single selection transition mismatch')",
+  "actual_native_button_rows_without_shortcut_press": {
+    "actual_immediate_six_opening_raster_bracket": {
+      "canonical_row_sha256": "b82e0493c4c1960b5cb01f7c80eae9b8b8d7019c5a34cebf57511f70a80d74e7",
+      "row": {
+        "actual_44css_target_verified": true,
+        "actual_css_hit_size": [
+          72,
+          94.6666717529297
+        ],
+        "actual_enabled": true,
+        "actual_icon_size": [
+          512,
+          512
+        ],
+        "actual_icon_source": "res://ui/portraits/r93/villager.png",
+        "actual_inside_safe": true,
+        "actual_logical_hit_size": [
+          54,
+          71
+        ],
+        "actual_native_pressed_signals_unchanged": true,
+        "actual_rect": [
+          537,
+          14,
+          54,
+          71
+        ],
+        "name": "R119SelectVisibleWorker",
+        "text": "村民"
+      }
+    },
+    "actual_six_native_active": {
+      "canonical_row_sha256": "b82e0493c4c1960b5cb01f7c80eae9b8b8d7019c5a34cebf57511f70a80d74e7",
+      "row": {
+        "actual_44css_target_verified": true,
+        "actual_css_hit_size": [
+          72,
+          94.6666717529297
+        ],
+        "actual_enabled": true,
+        "actual_icon_size": [
+          512,
+          512
+        ],
+        "actual_icon_source": "res://ui/portraits/r93/villager.png",
+        "actual_inside_safe": true,
+        "actual_logical_hit_size": [
+          54,
+          71
+        ],
+        "actual_native_pressed_signals_unchanged": true,
+        "actual_rect": [
+          537,
+          14,
+          54,
+          71
+        ],
+        "name": "R119SelectVisibleWorker",
+        "text": "村民"
+      }
+    },
+    "stable_worker_select_actual_native_dispatch_pair": {
+      "canonical_row_sha256": "b82e0493c4c1960b5cb01f7c80eae9b8b8d7019c5a34cebf57511f70a80d74e7",
+      "row": {
+        "actual_44css_target_verified": true,
+        "actual_css_hit_size": [
+          72,
+          94.6666717529297
+        ],
+        "actual_enabled": true,
+        "actual_icon_size": [
+          512,
+          512
+        ],
+        "actual_icon_source": "res://ui/portraits/r93/villager.png",
+        "actual_inside_safe": true,
+        "actual_logical_hit_size": [
+          54,
+          71
+        ],
+        "actual_native_pressed_signals_unchanged": true,
+        "actual_rect": [
+          537,
+          14,
+          54,
+          71
+        ],
+        "name": "R119SelectVisibleWorker",
+        "text": "村民"
+      }
+    }
+  },
+  "actual_native_dispatch_pair": [
+    {
+      "after": {
+        "actor_detail_limit": 12,
+        "actor_rows": [],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "captured_worker_id": -1,
+        "current_visible_own_sites": [],
+        "pending": "",
+        "picked": [],
+        "placement_kind": "",
+        "placement_state": "",
+        "requested_detail_count": 0,
+        "selected_facility": -1,
+        "site_detail_limit": 4,
+        "tick": 31,
+        "touch_count": 1
+      },
+      "before": {
+        "actor_detail_limit": 12,
+        "actor_rows": [],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "captured_worker_id": -1,
+        "current_visible_own_sites": [],
+        "pending": "",
+        "picked": [],
+        "placement_kind": "",
+        "placement_state": "",
+        "requested_detail_count": 0,
+        "selected_facility": -1,
+        "site_detail_limit": 4,
+        "tick": 31,
+        "touch_count": 0
+      },
+      "canceled": false,
+      "device": 0,
+      "index": 0,
+      "logical_point": [
+        623.457824707031,
+        444.986907958984
+      ],
+      "model": "-9223371807896107666",
+      "native_current_visible_ground_cell": [
+        40,
+        -110
+      ],
+      "native_direct_own_actor": {},
+      "native_direct_own_id": -1,
+      "native_entered_ms": 57080,
+      "native_event_instance": "-9223371727583574638",
+      "native_finished_ms": 57085,
+      "pressed": true,
+      "r312_native_paid_transition": {},
+      "r316_native_visible_placement_footprint": {},
+      "route_epoch": 1,
+      "same_native_tick": true,
+      "serial": 1,
+      "viewport": [
+        0,
+        0,
+        960,
+        540
+      ]
+    },
+    {
+      "after": {
+        "actor_detail_limit": 12,
+        "actor_rows": [
+          {
+            "cargo": 8,
+            "cell": [
+              40,
+              -110
+            ],
+            "goal": [
+              45,
+              -115
+            ],
+            "id": 3,
+            "kind": "worker",
+            "mode": "gather",
+            "path_count": 6,
+            "path_cursor": 1
+          }
+        ],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "captured_worker_id": -1,
+        "current_visible_own_sites": [],
+        "pending": "",
+        "picked": [
+          3
+        ],
+        "placement_kind": "",
+        "placement_state": "",
+        "requested_detail_count": 1,
+        "selected_facility": -1,
+        "site_detail_limit": 4,
+        "tick": 31,
+        "touch_count": 0
+      },
+      "before": {
+        "actor_detail_limit": 12,
+        "actor_rows": [],
+        "bank": [
+          115,
+          110,
+          24
+        ],
+        "captured_worker_id": -1,
+        "current_visible_own_sites": [],
+        "pending": "",
+        "picked": [],
+        "placement_kind": "",
+        "placement_state": "",
+        "requested_detail_count": 0,
+        "selected_facility": -1,
+        "site_detail_limit": 4,
+        "tick": 31,
+        "touch_count": 1
+      },
+      "canceled": false,
+      "device": 0,
+      "index": 0,
+      "logical_point": [
+        623.457824707031,
+        444.986907958984
+      ],
+      "model": "-9223371807896107666",
+      "native_current_visible_ground_cell": [
+        40,
+        -110
+      ],
+      "native_direct_own_actor": {},
+      "native_direct_own_id": -1,
+      "native_entered_ms": 57087,
+      "native_event_instance": "-9223371727516465177",
+      "native_finished_ms": 57088,
+      "pressed": false,
+      "r312_native_paid_transition": {},
+      "r316_native_visible_placement_footprint": {},
+      "route_epoch": 1,
+      "same_native_tick": true,
+      "serial": 2,
+      "viewport": [
+        0,
+        0,
+        960,
+        540
+      ]
+    }
+  ],
+  "actual_no_barracks_command_or_payment": true,
+  "actual_no_retry": true,
+  "actual_opening_cartway_bracket_qualified": true,
+  "actual_opening_pine_fallback_bracket_qualified": true,
+  "actual_raw_receipt_sha256": "7f3121b7b603f5d8b77aa35525b798e0ccf75494efc3c943a06c5bda134780d6",
+  "actual_same_native_ground_projection": true,
+  "actual_shortcut_button_pressed_in_R341": false,
+  "host_down_diagnostic": {
+    "actual_compact_age_at_down_ms": 42,
+    "actual_down_minus_observation_ms": 2739.7000000029802,
+    "actual_observed_selection_row": {
+      "cargo": 8,
+      "cell": [
+        40,
+        -110
+      ],
+      "id": 3,
+      "kind": "worker",
+      "mode": "gather",
+      "native_classifier_direct_id": 3,
+      "point": [
+        617.365478515625,
+        428.909759521484
+      ],
+      "stationary_across_ticks": false
+    },
+    "actual_point_delta_logical_px": 17.192816030034464
+  },
+  "host_sample": {
+    "actor": {
+      "cargo": 0,
+      "cell": [
+        39,
+        -109
+      ],
+      "id": 3,
+      "kind": "worker",
+      "mode": "gather",
+      "native_classifier_direct_id": 3,
+      "point": [
+        623.457885742188,
+        444.986938476562
+      ],
+      "stationary_across_ticks": true
+    },
+    "aim_sequence": 20,
+    "aim_tick": 26,
+    "observed_browser_ms": 57381.70000000298,
+    "point": [
+      831.2771809895839,
+      593.3159179687493
+    ]
+  },
+  "interpretation": "Native physical click touched a newly stale world-actor position; native selection still changed to loaded worker3, but no direct-own classifier, no eligible before-state identity. Do not transform this HOLD into selection/payment pass. Actual fixed native choose-worker control was visible/enabled, not pressed. Next distinct qualified GUI path avoids moving-world coordinate chase.",
+  "schema": "vc-r341-six-actual-worker-selection-hold-root-cause/1"
+}

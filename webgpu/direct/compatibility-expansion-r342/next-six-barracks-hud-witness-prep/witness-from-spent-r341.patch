@@ -1,0 +1,88 @@
+--- a/capture_once.py
++++ b/capture_once.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One exact private six-player Web session using R308 one native battlefield title and paid house construction. No replay."""
++"""Future separately sealed one private six-player Web session, existing native HUD worker shortcut, genuine paid gameplay. Source only. No replay."""
+ import argparse,base64,hashlib,json,math,os,pathlib,shutil,tempfile,threading,time,re
+ from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+ from urllib.parse import urlsplit
+@@ -112,10 +112,31 @@
+ def hud_btn(q,kind):
+  rows=((q.get('n') or {}).get('r301_native_hud') or {}).get('actual_native_buttons',[])
+  def matches(x):
+-  return ((kind=='barracks' and x.get('text')=='兵營') or (kind=='spear' and x.get('text','').startswith('長槍兵')) or (kind=='training' and x.get('name')=='TrainingCategory') or (kind=='open' and x.get('name')=='CompactGridReopen') or (kind=='close' and x.get('name')=='CompactGridClose'))
++  return ((kind=='barracks' and x.get('text')=='兵營') or (kind=='spear' and x.get('text','').startswith('長槍兵')) or (kind=='worker_shortcut' and x.get('name')=='R119SelectVisibleWorker') or (kind=='training' and x.get('name')=='TrainingCategory') or (kind=='open' and x.get('name')=='CompactGridReopen') or (kind=='close' and x.get('name')=='CompactGridClose'))
+  found=[x for x in rows if x.get('actual_enabled') and x.get('actual_inside_safe') and x.get('actual_44css_target_verified') and x.get('actual_native_pressed_signals_unchanged') and matches(x)]
+  if len(found)!=1:return None
+  x,y,w,h=found[0]['actual_rect'];return point(q,[x+w/2,y+h/2])
++def shortcut_observation(q):
++ h=(q.get('n') or {}).get('r301_native_hud') or {};w=h.get('r341_native_worker_shortcut') or {}
++ rows=[x for x in h.get('actual_native_buttons',[]) if x.get('name')=='R119SelectVisibleWorker']
++ return w,rows[0] if len(rows)==1 else None
++
++def shortcut_source_identity(q,same):
++ w,b=shortcut_observation(q)
++ return bool(b and w.get('schema')=='vc-r341-six-native-worker-shortcut-observer/1' and w.get('actual_current_model_instance')==same[1] and w.get('actual_button_name')==b.get('name')=='R119SelectVisibleWorker' and isinstance(w.get('actual_button_instance'),str) and w['actual_button_instance'] and w.get('actual_original_pressed_connections_unchanged') is True and w.get('actual_exact_existing_callback') is True and w.get('actual_pressed_connections')==1 and w.get('actual_observation_only') is True and b.get('actual_inside_safe') is True and b.get('actual_44css_target_verified') is True and b.get('actual_native_pressed_signals_unchanged') is True)
++
++def shortcut_ready(q,m,same):
++ w,b=shortcut_observation(q);r=q.get('r') or {};n=q.get('n') or {}
++ return bool(active(q,m,same) and r.get('input_allowed') is True and n.get('input_allowed') is True and r.get('own_selected')==[] and n.get('picked')==[] and n.get('pending')=='' and shortcut_source_identity(q,same) and b.get('actual_enabled') is True and w.get('actual_last_native_selection')=={} and w.get('actual_last_selection_current_model') is False and hud_btn(q,'worker_shortcut') is not None)
++
++def shortcut_selected(q,m,same,pre):
++ w,b=shortcut_observation(q);p,_=shortcut_observation(pre);r=q.get('r') or {};n=q.get('n') or {};last=w.get('actual_last_native_selection') or {};a=last.get('actor')
++ before=last.get('native_tick_before');after=last.get('native_tick_after')
++ return bool(active(q,m,same) and shortcut_source_identity(q,same) and w.get('actual_button_instance')==p.get('actual_button_instance') and p.get('actual_last_native_selection')=={} and w.get('actual_last_selection_current_model') is True and last.get('model_instance')==same[1] and last.get('actual_pressed') is True and type(a) is int and a>=0 and last.get('actual_own_visible_at_press') is True and last.get('actual_cargo')==0 and isinstance(last.get('actual_mode'),str) and last.get('actual_mode')!='build' and type(before) is int and type(after) is int and before==after and before>=min(pre['r']['tick'],pre['n']['tick']) and r.get('tick',-1)>=after and n.get('tick',-1)>=after and last.get('actual_selected_before')==[] and last.get('actual_selected_after')==[a] and last.get('actual_bank_unchanged') is True and last.get('actual_actor_unchanged') is True and last.get('authority')=='native_local_selection_only' and len(last.get('actual_current_projected_point',[]))==2 and all(math.isfinite(x) for x in last['actual_current_projected_point']) and compact_selected(q,m,same,a))
++
++def canonical_button_row_sha(b):
++ return hashlib.sha256(json.dumps(b,sort_keys=True,separators=(',',':')).encode()).hexdigest()
++
+ def native_pair(q,baseline,events,model,epoch):
+  d=q.get('dispatch') or {};rows=[x for x in d.get('events',[]) if x.get('serial',-1)>baseline]
+  if not (d.get('schema')=='vc-r291-native-unhandled-touch-dispatch/1' and d.get('model')==model and d.get('route_epoch')==epoch and d.get('actual_native_handler_observed') is True and d.get('actual_native_input_injected') is False and d.get('last_serial')==baseline+2 and len(rows)==2 and [x.get('serial') for x in rows]==[baseline+1,baseline+2] and [x.get('pressed') for x in rows]==[True,False] and rows[0].get('index')==rows[1].get('index')):return None
+@@ -143,6 +164,9 @@
+  from playwright.sync_api import sync_playwright
+  ap=argparse.ArgumentParser();ap.add_argument('stage',type=pathlib.Path);ap.add_argument('out',type=pathlib.Path);ap.add_argument('--chromium',default='/tmp/chromium');a=ap.parse_args(); st=a.stage.resolve()
+  pins=read(D/'frozen-pins.json')
++ # Never reuse spent R341 or old R336 witness pins.
++ need(pins.get('schema')=='vc-next-six-hud-worker-shortcut-actual-witness-pins/1' and pins.get('actual_r341_worker_shortcut_observer_source_sha256') and pins.get('actual_prior_R341_raw_hold_receipt_sha256')=='7f3121b7b603f5d8b77aa35525b798e0ccf75494efc3c943a06c5bda134780d6','future actual native shortcut source stage must be independently sealed')
++ q341=W/'vc-r341-six-barracks-training-browser-proof/receipt.json';need(sha(q341)=='7f3121b7b603f5d8b77aa35525b798e0ccf75494efc3c943a06c5bda134780d6','exact spent R341 raw HOLD, no replay')
+  prior_hold=W/'vc-r309-six-title-paid-construction-browser-proof/receipt.json';hold=read(prior_hold);need(sha(prior_hold)=='0d6dad38008ce29779cef03ee33a0f049edf52b7d7f888b8e72c86ef8a19fc34' and hold['failure']=="RuntimeError('actual single-screen 3 native battlefield cards, safe visible mode/start clips')" and not hold['actual_title_screenshot_pass'] and hold['receipts']['actual_native_hub_selected_six']['r']['title_modes']['r306_static_six_map_authenticated'] is False,'exact prior optional title atlas HOLD, no prior Start')
+  need(sha(W/'vc-r289-six-current-touch-aim-prep/receipt.json')=='249b829e8eebc695b9ae889b121d21bc23e6dafdf57f1369365d539f4dbdf915' and sha(W/'vc-r289-six-current-touch-aim-prep/WITNESS.md')=='5728a714addc3d69087b63e208e5ac847505d4df8a82866d4c0449c7caa05c79','exact current aim source lineage')
+  priord=W/'vc-r303-six-native-hud-woodland-browser-proof';prior=priord/'receipt.json';old=read(prior)
+@@ -166,7 +190,7 @@
+  need(m['pack']['sha256']==r['pack_sha256']==pins['pack_sha256'] and m['engine_glue']['sha256']==r['actual_private_engine_glue_sha256'],'actual pack and adoption glue')
+  need(shutil.disk_usage(a.out.parent).free>=100*1024**2 and shutil.disk_usage('/tmp').free>=128*1024**2,'safe disk headroom')
+  a.out.mkdir(exist_ok=False);start=time.monotonic();deadline=start+690
+- out={'schema':'vc-next-six-paid-barracks-train-scout/1','private':True,'public':False,'phone_verified':False,'stage_sha256':sha(rp),'source_sha256':pins['source_sha256'],'import_sha256':pins['import_sha256'],'export_sha256':pins['export_sha256'],'pack_sha256':m['pack']['sha256'],'actual_native_event_time_dispatch_authoritative':True,'actual_host_compact_age_diagnostic_only_at_down':True,'actual_compact_current_aim_age_limit_ms':100,'actual_native_selection_dispatch_pass':False,'actual_native_move_dispatch_pass':False,'actual_title_screenshot_pass':False,'actual_cap_bracket_qualified':False,'actual_worker_2k_bracket_qualified':False,'actual_native_locally_clear_candidate_observed':False,'actual_native_local_footprint_event_time_clear':False,'actual_title_font_source_coverage_qualified':True,'actual_title_font_runtime_binding_metadata_qualified':False,'actual_barracks_armed':False,'actual_paid_barracks_dispatch_pass':False,'actual_paid_spear_queue_pass':False,'actual_new_spear_observed':False,'actual_new_spear_selected':False,'actual_new_spear_move_pass':False,'actual_new_spear_arrived':False,'actual_exact_event_time_debit_seen':False,'actual_authoritative_site_completion_pass':False,'actual_foundation_visual_pending_manual_review':False,'actual_construction_progress_visual_pending_manual_review':False,'actual_construction_completion_unverified':True,'actual_build_mode_finished_observed':False,'actual_woodland_bracket_qualified':False,'actual_woodland_packed_auth_bracket_qualified':False,'actual_hud_geometry_bracket_qualified':False,'actual_hud_portrait_before_or_selected_qualified':False,'actual_native_route_compact_selected_crosscheck':False,'actual_masonry_bracket_qualified':False,'actual_forecourt_bracket_qualified':False,'actual_selection_aim_fresh_at_down':False,'actual_move_aim_fresh_at_down':False,'actual_stale_aim_inconclusive':False,'actual_worker_selection_pass':False,'actual_idle_soldier_selection_pass':False,'actual_terrain_bracket_qualified':False,'actual_same_R330_opening_ground_projection':False,'actual_route_pass':False,'actual_selection_pass':False,'actual_move_pass':False,'actual_arrival_pass':False,'actual_pause_return_pass':False,'actual_screenshot_pass':False,'actual_browser_run':True,'pass':False,'failure':None,'blocked_phase':None,'errors':[],'receipts':{},'touches':{},'responses':[]}
++ out={'schema':'vc-next-six-native-hud-worker-paid-barracks-train-scout/1','private':True,'public':False,'phone_verified':False,'stage_sha256':sha(rp),'source_sha256':pins['source_sha256'],'import_sha256':pins['import_sha256'],'export_sha256':pins['export_sha256'],'pack_sha256':m['pack']['sha256'],'actual_native_event_time_dispatch_authoritative':True,'actual_host_compact_age_diagnostic_only_at_down':True,'actual_compact_current_aim_age_limit_ms':100,'actual_native_selection_dispatch_pass':False,'actual_native_worker_shortcut_dispatch_pass':False,'actual_native_move_dispatch_pass':False,'actual_title_screenshot_pass':False,'actual_cap_bracket_qualified':False,'actual_worker_2k_bracket_qualified':False,'actual_native_locally_clear_candidate_observed':False,'actual_native_local_footprint_event_time_clear':False,'actual_title_font_source_coverage_qualified':True,'actual_title_font_runtime_binding_metadata_qualified':False,'actual_barracks_armed':False,'actual_paid_barracks_dispatch_pass':False,'actual_paid_spear_queue_pass':False,'actual_new_spear_observed':False,'actual_new_spear_selected':False,'actual_new_spear_move_pass':False,'actual_new_spear_arrived':False,'actual_exact_event_time_debit_seen':False,'actual_authoritative_site_completion_pass':False,'actual_foundation_visual_pending_manual_review':False,'actual_construction_progress_visual_pending_manual_review':False,'actual_construction_completion_unverified':True,'actual_build_mode_finished_observed':False,'actual_woodland_bracket_qualified':False,'actual_woodland_packed_auth_bracket_qualified':False,'actual_hud_geometry_bracket_qualified':False,'actual_hud_portrait_before_or_selected_qualified':False,'actual_native_route_compact_selected_crosscheck':False,'actual_masonry_bracket_qualified':False,'actual_forecourt_bracket_qualified':False,'actual_selection_aim_fresh_at_down':False,'actual_move_aim_fresh_at_down':False,'actual_stale_aim_inconclusive':False,'actual_worker_selection_pass':False,'actual_idle_soldier_selection_pass':False,'actual_terrain_bracket_qualified':False,'actual_same_R330_opening_ground_projection':False,'actual_route_pass':False,'actual_selection_pass':False,'actual_move_pass':False,'actual_arrival_pass':False,'actual_pause_return_pass':False,'actual_screenshot_pass':False,'actual_browser_run':True,'pass':False,'failure':None,'blocked_phase':None,'errors':[],'receipts':{},'touches':{},'responses':[]}
+  def persist():(a.out/'receipt.json').write_text(json.dumps(out,sort_keys=True,indent=2)+'\n')
+  persist()
+  class Handler(SimpleHTTPRequestHandler):
+@@ -339,9 +363,15 @@
+     tap(label,q,p,same,False);ev=out['touches'][label]['events'];z=wait(label+'_native_pair',lambda x:native_pair(x,serial,ev,same[1],same[2]) is not None,35);pair=native_pair(z,serial,ev,same[1],same[2]);out['touches'][label]['actual_native_dispatch_pair']=pair;persist()
+     actual=visible_site(pair[-1]['after'],site['id']);need(actual and actual.get('cell')==site['cell'] and actual.get('footprint')==site['footprint'],'actual same paid barracks native inspection identity');return z,pair[-1]['after'],actual
+    try:
+-    cfg={'model':same[1],'epoch':same[2],'selected':None,'pending':'','allowIdleSoldier':False}
+-    chosen=acquire_and_tap('stable_worker_select',cfg,55);actor=chosen['actual_native_event_time_selected_actor_id'];need(chosen['actor']['kind']=='worker' and type(actor) is int,'actual native eligible own worker')
+-    selected=wait('actual_native_worker_selected_route_compact',lambda q:compact_selected(q,m,same,actor),35);opening_bracket(selected);out['actual_r328_selected_current_route_publication']=r328_route_observation(selected);out['actual_selection_pass']=True;out['actual_worker_selection_pass']=True;out['actual_native_route_compact_selected_crosscheck']=True;persist()
++    # One fixed native GUI control. Actual pressed callback recomputes
++    # current visible owned cargo0 non-builder; no moving actor chase.
++    q=wait('actual_native_worker_shortcut_visible_enabled',lambda z:shortcut_ready(z,m,same),55)
++    before_observer,before_row=shortcut_observation(q);out['actual_worker_shortcut_before']={'observer':before_observer,'native_button_row':before_row,'canonical_button_row_sha256':canonical_button_row_sha(before_row),'route_tick':q['r']['tick'],'native_tick':q['n']['tick']};persist()
++    tap('select_worker_via_native_hud',q,hud_btn(q,'worker_shortcut'),same,False)
++    selected=wait('actual_native_worker_shortcut_callback_current_route_compact',lambda z:shortcut_selected(z,m,same,q),35)
++    after_observer,after_row=shortcut_observation(selected);last=after_observer['actual_last_native_selection'];actor=last['actor']
++    out['actual_worker_shortcut_after']={'observer':after_observer,'native_button_row':after_row,'canonical_button_row_sha256':canonical_button_row_sha(after_row),'route_tick':selected['r']['tick'],'native_tick':selected['n']['tick']};out['actual_native_worker_shortcut_event_time_callback']=last;out['actual_native_worker_shortcut_dispatch_pass']=True
++    opening_bracket(selected);out['actual_r328_selected_current_route_publication']=r328_route_observation(selected);out['actual_selection_pass']=True;out['actual_worker_selection_pass']=True;out['actual_native_route_compact_selected_crosscheck']=True;persist()
+     if hud_btn(selected,'barracks') is None:
+      q=wait('actual_native_command_reopen',lambda q:worker_selected(q,m,same,actor) and hud_btn(q,'open') is not None,25);tap('reopen_native_commands',q,hud_btn(q,'open'),same,False)
+     q=wait('actual_native_paid_barracks_button',lambda q:worker_selected(q,m,same,actor) and hud_btn(q,'barracks') is not None,25)
+@@ -411,6 +441,6 @@
+    ctx.close()
+  except Exception as e:out['failure']=repr(e);persist()
+  finally:srv.shutdown();srv.server_close()
+- out['actual_gameplay_paid_pass']=bool(out['actual_route_pass'] and out['actual_selection_pass'] and out['actual_native_selection_dispatch_pass'] and out['actual_native_route_compact_selected_crosscheck'] and out['actual_paid_barracks_dispatch_pass'] and not out['errors'])
++ out['actual_gameplay_paid_pass']=bool(out['actual_route_pass'] and out['actual_selection_pass'] and out['actual_native_worker_shortcut_dispatch_pass'] and out['actual_native_route_compact_selected_crosscheck'] and out['actual_paid_barracks_dispatch_pass'] and not out['errors'])
+  out['pass']=bool(out['actual_gameplay_paid_pass'] and out['actual_authoritative_site_completion_pass'] and out['actual_paid_spear_queue_pass'] and out.get('actual_native_spear_queue_depleted') and out['actual_new_spear_observed'] and out['actual_new_spear_selected'] and out['actual_new_spear_move_pass'] and out['actual_new_spear_arrived'] and out['actual_screenshot_pass'] and not out['failure'] and not out['errors']);out['elapsed_seconds']=time.monotonic()-start;persist();print(json.dumps({k:out.get(k) for k in ('pass','actual_route_pass','actual_selection_pass','actual_move_pass','actual_screenshot_pass','actual_pause_return_pass','blocked_phase','failure')}));return 0 if out['pass'] else 1
+ if __name__=='__main__':raise SystemExit(main())

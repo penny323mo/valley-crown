@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Preflight exact R336 current-source lineage, actual import and one later parent-authorized stage. No browser/export."""
+from pathlib import Path
+import argparse,hashlib,json,re
+D=Path(__file__).resolve().parent;W=D.parent
+p=argparse.ArgumentParser()
+for name in ('stage','export','source','recipe'):p.add_argument('--'+name,required=True,type=Path);p.add_argument('--'+name+'-sha',required=True)
+p.add_argument('--import-sha',required=True);a=p.parse_args()
+def sha(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+get=lambda p:json.loads(p.read_text());sp=a.source/'source-receipt.json';ip=a.source/'actual-import-receipt.json';ep=a.export/'export-receipt.json';rp=a.stage/'stage-receipt.json';mp=a.stage/'native-only-manifest.json';s=get(sp);i=get(ip);e=get(ep);r=get(rp);m=get(mp);q=get(a.recipe)
+prior=W/'vc-r330-six-gameplay-first-witness-prep/frozen-pins.json';assert sha(prior)=='a130124a5dcf19dfa54744c90e595c92c509bbfe178a05226fd431b2585eda84';b=get(prior);oldroot=W/'vc-r329-integrated-private-source';oldi=get(oldroot/'actual-import-receipt.json')
+assert sha(a.recipe)==a.recipe_sha=='bf7abdea125aefc68ccad73d0e7f4e639765b3e85f0a5fbfe45acb8e2afae822' and sha(sp)==a.source_sha=='30a623054dee42424487ce180eb234ae7e3cf355b2dad6dd779f123a4d4a0212' and sha(ip)==a.import_sha=='09e4a17dd730d104710b75986bd609bfafa0d1ae3a67574a47ceb2b407a013d8'
+assert s['actual_materialization'] and s['candidate_overlay_receipt_sha256']==i['candidate_overlay_receipt_sha256']==a.recipe_sha and i['source_receipt_sha256']==a.source_sha and i['actual_import_exit']==0 and i['base_actual_import_receipt_sha256']==q['base_actual_import_receipt_sha256']==b['import_sha256'] and q['base_source_receipt_sha256']==b['source_sha256'] and sha(oldroot/'actual-import-receipt.json')==b['import_sha256']
+assert i['actual_uid_path_to_id_map_exact'] and i['actual_uid_records']==1193 and i['actual_uid_added']==1 and i['actual_uid_changed']==i['actual_uid_removed']==0 and i['source_count']==2647 and i['import_count']==810 and i['full_count']==3549 and not i['changed_imports'] and i['no_import_rerun']
+for name in ('source','import','full'):assert sha(a.source/f'actual-{name}-files.json')==i[f'{name}_files_sha256'] and sha(oldroot/f'actual-{name}-files.json')==oldi[f'{name}_files_sha256']
+old_uid=get(oldroot/'actual-uid-path-map-files.json');new_uid=get(a.source/'actual-uid-path-map-files.json');assert len(old_uid)==1192 and len(new_uid)==1193 and all(new_uid.get(k)==v for k,v in old_uid.items()) and set(new_uid)-set(old_uid)=={'res://frontier_r332_six_pine_alpha.gd'} and sha(a.source/'actual-uid-path-map-files.json')==i['actual_uid_semantic_map_sha256']
+old=get(oldroot/'actual-source-files.json');cur=get(a.source/'actual-source-files.json');ch=q['changed_source'];assert set(old)<=set(cur) and set(cur)-set(old)==set(q['new_source_paths'])|set(q['new_source_sidecars']) and {k for k in old if old[k]!=cur[k]}==set(ch)-set(q['new_source_paths'])
+for k,v in ch.items():assert old.get(k)==v['before'] and cur[k]==v['after'] and sha(a.source/'project'/k)==v['after']
+assert set(i['new_source_sidecars'])==set(q['new_source_sidecars']) and all(sha(a.source/'project'/k)==digest==cur[k] for k,digest in i['new_source_sidecars'].items());assert get(oldroot/'actual-import-files.json')==get(a.source/'actual-import-files.json')
+for k,digest in q['source_component_receipt_pins'].items():assert sha(W/k)==digest
+semantic=D/'native-source-semantics.json';assert sha(semantic)=='e75faf2bea9550d6e9814c5ac6cd944b2a7b11f74e5af1a1b9d0e8d1e152a73b';ns=get(semantic)
+for k,digest in ns['source_hashes'].items():assert sha(a.source/'project'/k)==digest==cur[k]
+assert len(ns['barracks_43_native_hex_mask_offsets_source_exact_sat'])==43 and ns['native_barracks_fee']==[0,70,0] and ns['native_barracks_definition_work_seconds']==19 and ns['native_spear_fee']==[30,20,0] and ns['native_spear_definition_work_seconds']==6 and ns['native_barracks_done_threshold_seconds']==.00001 and ns['native_source_initial_6_seats_9_actors_each']==54
+assert sha(rp)==a.stage_sha and sha(ep)==a.export_sha==r['actual_export_sha256'] and sha(mp)==r['manifest_sha256'] and r['actual_current_source_receipt_sha256']==a.source_sha and r['actual_current_import_receipt_sha256']==a.import_sha and e['source_receipt_sha256']==a.source_sha and e['actual_import_receipt_sha256']==a.import_sha and e['actual_export'] and e['pack_sha256']==r['pack_sha256']==m['pack']['sha256'] and e['actual_corrected_source_recipe_sha256']==a.recipe_sha
+assert r['private'] and not r['public'] and r['native_only_private'] and r['transport_variant']=='r179-exclusive-verified-mainpack-adoption' and not r['actual_pack_adoption_runtime_proven'] and not r['actual_memory_rss_proven']
+flags=m['private_user_args'];assert flags==b['flags'] and len(flags)==16 and flags[-1]=='--r272-private-six-balanced-web'
+version=re.fullmatch(r'vc-(r\d+)-native-only-stage-receipt/1',r['schema']).group(1);assert int(version[1:])>336 and m['schema']==f'vc-{version}-private-native-only-stage/1' and m['engine_glue']['sha256']==r['actual_private_engine_glue_sha256']
+boot=re.sub(r'\s+','',(a.stage/'runtime/native-only-boot.mjs').read_text()).replace('"',"'");guard='JSON.stringify(m.private_user_args)===JSON.stringify(['+','.join("'"+x+"'" for x in flags)+'])';assert guard in boot and boot.index(guard)<boot.index("args:['--main-pack',p.path,'--',...m.private_user_args]")
+o=dict(b);o.update(schema='vc-next-r336-six-paid-barracks-training-native-witness-pins/1',source_sha256=a.source_sha,source_directory=str(a.source.resolve()),recipe_sha256=a.recipe_sha,import_sha256=a.import_sha,export_sha256=a.export_sha,stage_sha256=a.stage_sha,manifest_sha256=sha(mp),pack_sha256=r['pack_sha256'],readback_version=version.upper(),actual_prior_R330_witness_pins_sha256=sha(prior),actual_R331_cartway_receipt_sha256=q['source_component_receipt_pins']['vc-r331-six-authored-cartway-prep/receipt.json'],actual_R332_pine_source_receipt_sha256=q['source_component_receipt_pins']['vc-r332-six-pine-alpha-aware-fallback-prep/receipt.json'],actual_barracks_native_source_semantics_sha256=sha(semantic),actual_new_UID_sidecar=i['new_source_sidecars'])
+f=D/'frozen-pins.json';assert not f.exists();f.write_text(json.dumps(o,sort_keys=True,indent=2)+'\n');print(sha(f))

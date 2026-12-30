@@ -1,0 +1,15 @@
+{
+  "actual_engine_preloader_retains_array_buffer": true,
+  "actual_original_memfs_default_copy_expected": true,
+  "actual_runtime_adoption_verified": false,
+  "after_exact_substring": "if(path===\"frontier-r329-native-playable-private-4dd3884007ce5d820bf6c0545cad502fbd6fc85a323d7027f0b04e3398317d55.pck\"){if(!(buffer instanceof ArrayBuffer)||buffer.byteLength!==274031748)throw Error(\"exact private PCK adoption extent held\");const view=new Uint8Array(buffer);if(view.buffer===HEAP8.buffer)throw Error(\"private PCK must not alias WASM heap\");FS.writeFile(path,view,{canOwn:true});const adopted=FS.lookupPath(path).node;if(!adopted.contents||adopted.contents.buffer!==buffer||adopted.contents.byteOffset!==0||adopted.usedBytes!==view.byteLength)throw Error(\"private PCK same-buffer adoption held\");Object.defineProperty(globalThis,\"ValleyCrownR329PrivateChunkAdoption\",{value:Object.freeze({sameBuffer:true,bytes:view.byteLength,path:path}),writable:false,configurable:false})}else{FS.writeFile(path,new Uint8Array(buffer))}",
+  "before_exact_substring": "FS.writeFile(path,new Uint8Array(buffer))",
+  "candidate_actual_FS_node_identity_assertion": true,
+  "candidate_canOwn_only_when_nonWASM_arraybuffer": true,
+  "candidate_engine_sha256": "a34d12eaf82a220938ed6abd019ee79c01690c0c642206119eeb9f1281ccb80b",
+  "candidate_exact_pack_bytes": 274031748,
+  "candidate_only_exact_synthetic_pack_path": "frontier-r329-native-playable-private-4dd3884007ce5d820bf6c0545cad502fbd6fc85a323d7027f0b04e3398317d55.pck",
+  "exact_prior_engine_sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+  "exact_reversible": true,
+  "schema": "vc-r329-private-chunk-adoption-source-only/1"
+}

@@ -1,0 +1,127 @@
+{
+  "schema": "vc-r341-synthetic-node-mock/1",
+  "actual_browser": false,
+  "actual_browser_http_cache": false,
+  "actual_game": false,
+  "actual_engine_start": false,
+  "actual_phone": false,
+  "actual_deploy": false,
+  "modeled_cache_only": true,
+  "source_code_exact": true,
+  "results": [
+    {
+      "name": "A→B same stable selector with normal modeled cache; B→B reuse separately",
+      "pass": true,
+      "detail": [
+        {
+          "start": "https://fixture.invalid/vc/index.html",
+          "navigation": "https://fixture.invalid/vc/releases/42ae58b6342748a20998990148cf71f20e80b0c7488bd1efab6edc828643a37d/frontier-four-r900001-native-playable-private.html",
+          "fixtureImmutableVersion": "SYNTHETIC A",
+          "modeledPointerStatus": "SYNTHETIC A · SHA-256 b5395aa09205b0417b443b2c838ed437884d4429c10594a0f233277fad5bbf11",
+          "actualPackSha": "b5395aa09205b0417b443b2c838ed437884d4429c10594a0f233277fad5bbf11",
+          "servedBodyBytes": 44,
+          "cacheHit": false,
+          "pointerRequest": "https://fixture.invalid/vc/latest.json?v=3f256dba-d511-45f2-b600-92617b9da89b"
+        },
+        {
+          "start": "https://fixture.invalid/vc/index.html",
+          "navigation": "https://fixture.invalid/vc/releases/c8e5e943841aff907d361935bea386c1cd71a9fb6df0cc28a112f1400ce9f7e9/frontier-four-r900002-native-playable-private.html",
+          "fixtureImmutableVersion": "SYNTHETIC B",
+          "modeledPointerStatus": "SYNTHETIC B · SHA-256 017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987",
+          "actualPackSha": "017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987",
+          "servedBodyBytes": 53,
+          "cacheHit": false,
+          "pointerRequest": "https://fixture.invalid/vc/latest.json?v=e417ef62-3a39-4d95-b4a7-7dd70cf30cfe"
+        },
+        {
+          "start": "https://fixture.invalid/vc/index.html",
+          "navigation": "https://fixture.invalid/vc/releases/c8e5e943841aff907d361935bea386c1cd71a9fb6df0cc28a112f1400ce9f7e9/frontier-four-r900002-native-playable-private.html",
+          "fixtureImmutableVersion": "SYNTHETIC B",
+          "modeledPointerStatus": "SYNTHETIC B · SHA-256 017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987",
+          "actualPackSha": "017891f62333534cd27ff73f491e1983cfec737531fcd2d5cfa2802bd330a987",
+          "servedBodyBytes": 0,
+          "cacheHit": true,
+          "pointerRequest": "https://fixture.invalid/vc/latest.json?v=4440c3c4-235d-40f2-9910-bb5d12e13178"
+        }
+      ]
+    },
+    {
+      "name": "chunk_digest fails closed with one attempted chunk fetch (no retry)",
+      "pass": true
+    },
+    {
+      "name": "chunk_short fails closed with one attempted chunk fetch (no retry)",
+      "pass": true
+    },
+    {
+      "name": "chunk_long fails closed with one attempted chunk fetch (no retry)",
+      "pass": true
+    },
+    {
+      "name": "chunk_http fails closed with one attempted chunk fetch (no retry)",
+      "pass": true
+    },
+    {
+      "name": "chunk_redirect fails closed with one attempted chunk fetch (no retry)",
+      "pass": true
+    },
+    {
+      "name": "whole-pack mismatch fails even when exact chunk is valid",
+      "pass": true
+    },
+    {
+      "name": "invalid offset rejected before fetching or allocation",
+      "pass": true
+    },
+    {
+      "name": "invalid content path rejected before fetching or allocation",
+      "pass": true
+    },
+    {
+      "name": "invalid oversized pack rejected before fetching or allocation",
+      "pass": true
+    },
+    {
+      "name": "invalid wrong schema rejected before fetching or allocation",
+      "pass": true
+    },
+    {
+      "name": "manifest_digest selector rejects without fallback/navigation",
+      "pass": true
+    },
+    {
+      "name": "manifest_short selector rejects without fallback/navigation",
+      "pass": true
+    },
+    {
+      "name": "pointer_path selector rejects without fallback/navigation",
+      "pass": true
+    },
+    {
+      "name": "controlled stale origin demonstrates limitation: valid A pointer still selects A",
+      "pass": true,
+      "detail": "No trusted external monotonic release record; no-store cannot authenticate latest origin freshness."
+    },
+    {
+      "name": "mutable cosmetic version label is not immutable release identity",
+      "pass": true,
+      "detail": "Selector label alone insufficient; actual immutable entry ID and verified pack SHA are mandatory."
+    },
+    {
+      "name": "active service worker rejected before fetch",
+      "pass": true
+    },
+    {
+      "name": "actual pinned native boot includes exact assembly and same explicit handoff",
+      "pass": true,
+      "detail": "Static source only; runtime preloader/MEMFS browser allocation not executed."
+    },
+    {
+      "name": "optional pinned adoption patch exact reversible, tiny wrong extent rejects before write and unrelated path unchanged",
+      "pass": true,
+      "detail": "Only non-matching extent/other-path mocked; actual exact 274MB MEMFS same-buffer assertion not executed."
+    }
+  ],
+  "passed": 19,
+  "total": 19
+}

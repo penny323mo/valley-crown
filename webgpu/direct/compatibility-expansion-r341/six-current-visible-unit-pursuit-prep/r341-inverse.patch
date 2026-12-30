@@ -1,0 +1,84 @@
+--- a/frontier_v45_civic_parallel_fronts_match_candidate.gd
++++ b/frontier_v45_civic_parallel_fronts_match_candidate.gd
+@@ -212,81 +212,3 @@
+ 		rows.append({"seat":seat,"assigned_lane_flags":flags,"actual_native_bonus_contact_steps":service,"actual_flag_shortest_steps":flag_steps})
+ 	r218_access_evidence={"schema":"vc-r218-actual-native-initial-iron-access/1","actual_model_setup_tick":ticks,"rows":rows,"actual_equal_per_lane":true,"actual_native_home_and_stock_totals_unchanged":true,"scope":"initial native service only; no actual battle outcome or Web runtime proof"}
+ 	return true
+-
+-# R341: only actual R218 unit-to-unit pursuit. Use the same native
+-# current-sight route authority as production-hall pursuit/repair.
+-# The target must remain live and currently visible; never seek its
+-# hidden location, HP, or hidden blockers. Existing structure attacks,
+-# native counter/hit/cooldown rules and other models stay inherited.
+-func _r341_unit_pursuit_active()->bool:
+-	return r218_identity() and openlands_enabled()
+-
+-func _r341_current_hostile_unit(seat:int,target_id:int)->Dictionary:
+-	var target:Dictionary=_target("unit",target_id)
+-	if target.is_empty() or not _visible(seat,target.pos):return {}
+-	if not _live(int(target.owner)) or allied(seat,int(target.owner)) or float(target.data.hp)<=0.0:return {}
+-	return target
+-
+-# Initial rejection is transactional: the existing actor mode, goal,
+-# march, repair/drop state and attack order remain untouched.
+-func attack(seat:int,id:int,kind:String,target_id:int)->bool:
+-	if kind!="unit" or not _r341_unit_pursuit_active():return super.attack(seat,id,kind,target_id)
+-	var a:Dictionary=_actor(seat,id)
+-	if a.is_empty() or a.kind=="worker":return false
+-	var target:=_r341_current_hostile_unit(seat,target_id)
+-	if target.is_empty():return false
+-	var spec:Dictionary=unit_spec(String(a.kind))
+-	if spec.is_empty():return false
+-	var route:Dictionary=_repair_path(seat,a.pos,_attack_land("unit",target,spec))
+-	if not _keep_path(a,route):return false
+-	a.attack={"kind":"unit","id":target_id};a.mode="attack"
+-	return true
+-
+-func _r341_unit_route_current(a:Dictionary,target:Dictionary,spec:Dictionary)->bool:
+-	var path:Array=a.path
+-	var cursor:int=int(a.cursor)
+-	if a.goal==a.pos or cursor<0 or cursor>=path.size():return false
+-	if not _visible(a.seat,a.goal) or not _free(a.goal) or not _attack_in_range("unit",target,spec,a.goal):return false
+-	# Same native walking clock. Validate the next physical step even if
+-	# no step completes this tick, plus every step that could complete
+-	# from retained pace. This avoids _walk's global repair fallback and
+-	# never walks a stale route through now-unseen cells.
+-	var step_budget:int=maxi(1,floori(maxf(0.0,float(a.pace))+float(spec.speed)*DT+0.00001))
+-	var previous:Vector2i=a.pos
+-	for k:int in range(cursor,mini(path.size(),cursor+step_budget)):
+-		var cell:Vector2i=path[k]
+-		if map.distance(cell-previous)!=1 or not _visible(a.seat,cell) or not _free(cell):return false
+-		previous=cell
+-	return true
+-
+-func _r341_halt_unit_pursuit(a:Dictionary):
+-	# Match the inherited stop-on-lost-target contract. No target snapshot
+-	# or new actor/save field; the ordinary idle state can take a new order.
+-	a.mode="idle"
+-	_clear_path(a)
+-
+-func _attack_tick(a:Dictionary):
+-	var order:Dictionary=a.attack
+-	if order.get("kind","")!="unit" or not _r341_unit_pursuit_active():
+-		super._attack_tick(a)
+-		return
+-	var target:=_r341_current_hostile_unit(a.seat,int(order.id))
+-	if target.is_empty():
+-		_r341_halt_unit_pursuit(a)
+-		return
+-	var spec:Dictionary=unit_spec(String(a.kind))
+-	if spec.is_empty():
+-		_r341_halt_unit_pursuit(a)
+-		return
+-	# There is only one damage implementation. On a legal current tile
+-	# already in native range, inherited combat owns every hit/counter,
+-	# cooldown, death, repair cancellation and visual committed signal.
+-	if _free(a.pos) and _attack_in_range("unit",target,spec,a.pos):
+-		super._attack_tick(a)
+-		return
+-	if not _r341_unit_route_current(a,target,spec):
+-		var route:Dictionary=_repair_path(a.seat,a.pos,_attack_land("unit",target,spec))
+-		if not _keep_path(a,route,false) or not _r341_unit_route_current(a,target,spec):
+-			_r341_halt_unit_pursuit(a)
+-			return
+-	_walk(a,float(spec.speed))

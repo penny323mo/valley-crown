@@ -1,0 +1,15 @@
+--- a/frontier_r218_full_session_stage.gd
++++ b/frontier_r218_full_session_stage.gd
+@@ -8,10 +8,10 @@
+ const Phase2=preload("res://frontier_r218_actor_site_snapshot.gd")
+ const Phase3=preload("res://frontier_r218_ai_fog_view_snapshot.gd")
+ const FORMAT="vc-r218-private-full-session-stage/1"
+-const WIRE_BUILD="1347e4b4a9d12616ea58c44d5b3789a751f94b6fdb9f9bd9f4c488efbb8aa8b3"
++const WIRE_BUILD="becd31700f4c7a0187d70d85f55085ce5a4eb392dc1ae822e9e8b51f00083472"
+ const MODEL_ID="v218_parallel_fronts_equal_service_model_v1"
+ const MAP_ID="v218_parallel_fronts_equal_service_geometry_v1"
+-const PHASE3_BUILD="05e642aaae2318a73d4f94195f17d01ddd17985c15f6f6c26c90d8556312bdf2"
++const PHASE3_BUILD="dc4e9e26914e6309d4b6767b64484a381f30577aa3026228da0e1fe4b756e55b"
+ const WIDTH:=337
+ const FOG_SIZE:=113569
+ const MAX_TEXT:=32*1024*1024

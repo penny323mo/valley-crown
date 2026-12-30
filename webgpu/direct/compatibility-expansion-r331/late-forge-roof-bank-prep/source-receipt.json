@@ -1,0 +1,29 @@
+{
+  "actual_base_export_receipt_sha256": "6bdd16da2bac9b4af16c46d3799bef3dab15d663bd728432f6cb70e467741b6a",
+  "actual_base_import_receipt_sha256": "37d0eda661528b52407f02f1f501d13d9b1248d482e4c6c463f20ed2b9313b00",
+  "actual_base_pack_sha256": "4dd3884007ce5d820bf6c0545cad502fbd6fc85a323d7027f0b04e3398317d55",
+  "actual_base_source_receipt_sha256": "6eecfb62cba0acbdc3b2964d72d3486f158af7a131ecd981dcbe10c4c7744bb8",
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_generate": false,
+  "actual_import": false,
+  "actual_parser": false,
+  "actual_prior_raw_audit_sha256": "10b6f033710362b9b7fd62bc912b66dad47f6940064248aad9f11de360d1a937",
+  "actual_web_mount": false,
+  "candidate_files": {
+    "README.md": "27a4179fd0bbcdfe1dc23928162c4ae7bd7357e075164c49ebc512f7147557ea",
+    "forge-loader.patch": "28da1c95065846532b9e2c59d2a836b69c9f089ce95e450d6367b95de0e8f75f",
+    "frontier_r121_paid_forge_art.gd": "75a1c405dc574a52adb1575abd83b0961d5e916f4c33981c33bdd17694e89f37",
+    "frontier_r331_forge_roof_bank.gd": "ae64f27bbce37a69b154c7d5388f47e948acbb654a8f9b72057bc4bc46b79b78",
+    "frontier_r331_forge_roof_bank_pin.gd": "5d2cf2765d173b6367172869923e16077485a2e8b34f13c0cf2ca8903634eb5c",
+    "pack-roof-bank.gd": "faff78c9b6823e9a5a133906428280667d5f71c3feea77f86788d0c1a417114f",
+    "verify-pack-union.py": "52d0dc1d8c1087e07e018742cdb17a3d27316db68bde72f4ef58251d1aed9d88"
+  },
+  "default_enabled": false,
+  "native_pin_unsealed": true,
+  "old_forge_source_sha256": "3243716d8a4a2edd02720f599785bff3eab02a6cd5eaae91187f23ca1b92e84b",
+  "private_flag": "--r331-forge-roof-bank-private",
+  "public": false,
+  "raw_bytes_preserved": 8173751,
+  "schema": "vc-r331-private-late-forge-roof-bank-source-only-prep/1"
+}
