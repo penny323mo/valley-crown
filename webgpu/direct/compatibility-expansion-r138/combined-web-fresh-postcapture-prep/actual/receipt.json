@@ -1,0 +1,2539 @@
+{
+  "actual_browser_runs": 1,
+  "actual_export_pack_sha256": "ccd7613297bcbc8cb05fb8282bb20d7fa7306932cb4fa5b4cf9a9228a689cfcd",
+  "actual_route_opening_pass": true,
+  "actual_screenshots_pass": true,
+  "errors": [],
+  "exact_same_existing_pack": true,
+  "opening_only": true,
+  "physical_iphone": false,
+  "prior_actual_hold_sha256": "3743362e0bfdd42ab9dd33b184521b40c3659717d0e77caa0539db2907f568d1",
+  "prior_actual_raw_png_sha256": "693d49f1b425df534652123843b5797a0586028579e66033c3db30d2985706b9",
+  "private": true,
+  "public": false,
+  "return_hub": {
+    "age": 817.8999999910593,
+    "boot": {
+      "booted": true,
+      "externalCommandHost": false,
+      "manifest": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3",
+      "private": true,
+      "public": false,
+      "reason": "",
+      "renderer": "native_webgl2_only"
+    },
+    "canvas": {
+      "backing": [
+        1168,
+        540
+      ],
+      "rect": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "visible": true
+    },
+    "duel": null,
+    "events": [
+      {
+        "pointerType": "touch",
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerdown",
+        "x": 326.2799987792969,
+        "y": 324.2827453613281
+      },
+      {
+        "pointerType": "touch",
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerup",
+        "x": 326.2799987792969,
+        "y": 324.2827453613281
+      },
+      {
+        "pointerType": "touch",
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerdown",
+        "x": 584,
+        "y": 124
+      },
+      {
+        "pointerType": "touch",
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerup",
+        "x": 584,
+        "y": 124
+      },
+      {
+        "pointerType": "touch",
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerdown",
+        "x": 894,
+        "y": 130
+      },
+      {
+        "pointerType": "touch",
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerup",
+        "x": 894,
+        "y": 130
+      },
+      {
+        "pointerType": "touch",
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerdown",
+        "x": 584,
+        "y": 427
+      },
+      {
+        "pointerType": "touch",
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerup",
+        "x": 584,
+        "y": 427
+      },
+      {
+        "pointerType": "touch",
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerdown",
+        "x": 692,
+        "y": 336
+      },
+      {
+        "pointerType": "touch",
+        "target": "canvas",
+        "trusted": true,
+        "type": "pointerup",
+        "x": 692,
+        "y": 336
+      }
+    ],
+    "externalHost": false,
+    "oldParallel": false,
+    "priorFour": false,
+    "route": {
+      "buttons": [
+        {
+          "action": "choose_mode",
+          "clip": [
+            46,
+            289.452758789062,
+            560.559997558594,
+            69.6600036621094
+          ],
+          "name": "OpenMatchSelector",
+          "pressed_connections": 1
+        }
+      ],
+      "current_count": 4,
+      "epoch": 2,
+      "native_canvas_only": true,
+      "native_observed_ms": 59438,
+      "pending": false,
+      "private": true,
+      "public": false,
+      "published_browser_ms": 62050.10000000894,
+      "renderer_host_created": false,
+      "scene_instance": "273854499422",
+      "schema": "vc-r132-combined-native-web-observation/1",
+      "sequence": 13,
+      "state": "hub",
+      "view_script": "res://frontier_r51_spacing_view.gd",
+      "viewport": [
+        0,
+        0,
+        1168,
+        540
+      ],
+      "web_admission": [
+        2,
+        4,
+        6
+      ]
+    },
+    "six": null,
+    "sw": false
+  },
+  "routes": {
+    "2": {
+      "after_capture": {
+        "age": 844.7000000029802,
+        "boot": {
+          "booted": true,
+          "externalCommandHost": false,
+          "manifest": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3",
+          "private": true,
+          "public": false,
+          "reason": "",
+          "renderer": "native_webgl2_only"
+        },
+        "canvas": {
+          "backing": [
+            1168,
+            540
+          ],
+          "rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "visible": true
+        },
+        "duel": {
+          "active": true,
+          "epoch": 1,
+          "fog_size": 38809,
+          "geometry": "v15_civic_crossroads_2p_geometry_v1",
+          "model": "v17_civic_crossroads_timber_model_2p_v1",
+          "profile": "vc-r62-crossroads-duel-native-art/1",
+          "published": 770.0999999940395,
+          "schema": "vc-r87-duel-native-web-readback/1",
+          "seats": 2,
+          "tick": 20,
+          "width": 197
+        },
+        "events": [
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 124
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 124
+          }
+        ],
+        "externalHost": false,
+        "oldParallel": false,
+        "priorFour": false,
+        "route": {
+          "bot_count": 1,
+          "buttons": [
+            {
+              "action": "pause",
+              "clip": [
+                856,
+                92,
+                76,
+                76
+              ],
+              "name": "PauseMatch",
+              "pressed_connections": 1
+            }
+          ],
+          "current_count": 2,
+          "current_fog_nonzero": 2813,
+          "epoch": 1,
+          "explored_fog_nonzero": 2813,
+          "fog_size": 38809,
+          "geometry": "v15_civic_crossroads_2p_geometry_v1",
+          "hex": false,
+          "human_seat": 0,
+          "input_allowed": true,
+          "keep_nodes": 2,
+          "model_instance": "-9223371829807151724",
+          "model_script": "res://frontier_v17_civic_crossroads_timber_match.gd",
+          "native_canvas_only": true,
+          "native_identity": "v17_civic_crossroads_timber_model_2p_v1",
+          "native_observed_ms": 39510,
+          "paused": false,
+          "pending": false,
+          "private": true,
+          "public": false,
+          "published_browser_ms": 42122,
+          "renderer_host_created": false,
+          "save_mode": "fresh_only_codec_unqualified",
+          "scene_instance": "205353125417",
+          "schema": "vc-r132-combined-native-web-observation/1",
+          "seats": 2,
+          "sequence": 6,
+          "state": "battle",
+          "tick": 18,
+          "view_script": "res://frontier_r62_duel_art_view.gd",
+          "viewport": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "web_admission": [
+            2,
+            4,
+            6
+          ],
+          "width": 197
+        },
+        "six": null,
+        "sw": false
+      },
+      "opening": {
+        "age": 301.79999999701977,
+        "boot": {
+          "booted": true,
+          "externalCommandHost": false,
+          "manifest": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3",
+          "private": true,
+          "public": false,
+          "reason": "",
+          "renderer": "native_webgl2_only"
+        },
+        "canvas": {
+          "backing": [
+            1168,
+            540
+          ],
+          "rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "visible": true
+        },
+        "duel": {
+          "active": true,
+          "epoch": 1,
+          "fog_size": 38809,
+          "geometry": "v15_civic_crossroads_2p_geometry_v1",
+          "model": "v17_civic_crossroads_timber_model_2p_v1",
+          "profile": "vc-r62-crossroads-duel-native-art/1",
+          "published": 149.70000000298023,
+          "schema": "vc-r87-duel-native-web-readback/1",
+          "seats": 2,
+          "tick": 5,
+          "width": 197
+        },
+        "events": [
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 124
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 124
+          }
+        ],
+        "externalHost": false,
+        "oldParallel": false,
+        "priorFour": false,
+        "route": {
+          "bot_count": 1,
+          "buttons": [
+            {
+              "action": "pause",
+              "clip": [
+                856,
+                92,
+                76,
+                76
+              ],
+              "name": "PauseMatch",
+              "pressed_connections": 1
+            }
+          ],
+          "current_count": 2,
+          "current_fog_nonzero": 2813,
+          "epoch": 1,
+          "explored_fog_nonzero": 2813,
+          "fog_size": 38809,
+          "geometry": "v15_civic_crossroads_2p_geometry_v1",
+          "hex": false,
+          "human_seat": 0,
+          "input_allowed": true,
+          "keep_nodes": 2,
+          "model_instance": "-9223371829807151724",
+          "model_script": "res://frontier_v17_civic_crossroads_timber_match.gd",
+          "native_canvas_only": true,
+          "native_identity": "v17_civic_crossroads_timber_model_2p_v1",
+          "native_observed_ms": 23975,
+          "paused": false,
+          "pending": false,
+          "private": true,
+          "public": false,
+          "published_browser_ms": 26590.20000000298,
+          "renderer_host_created": false,
+          "save_mode": "fresh_only_codec_unqualified",
+          "scene_instance": "205353125417",
+          "schema": "vc-r132-combined-native-web-observation/1",
+          "seats": 2,
+          "sequence": 3,
+          "state": "battle",
+          "tick": 2,
+          "view_script": "res://frontier_r62_duel_art_view.gd",
+          "viewport": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "web_admission": [
+            2,
+            4,
+            6
+          ],
+          "width": 197
+        },
+        "six": null,
+        "sw": false
+      },
+      "opening_gates": {
+        "actual_bot_count": true,
+        "actual_current_explored_fog": true,
+        "booted": true,
+        "exact_router_schema": true,
+        "expected_epoch": true,
+        "fresh_only_save_scope": true,
+        "mode_packet_active": true,
+        "mode_packet_epoch": true,
+        "mode_packet_exists": true,
+        "mode_packet_fog_size": true,
+        "mode_packet_fresh_1500ms": true,
+        "mode_packet_geometry": true,
+        "mode_packet_model": true,
+        "mode_packet_schema": true,
+        "mode_packet_seats": true,
+        "mode_packet_width": true,
+        "native_battle": true,
+        "native_canvas_visible": true,
+        "native_fog_size": true,
+        "native_geometry": true,
+        "native_human_seat": true,
+        "native_identity": true,
+        "native_input_allowed": true,
+        "native_keep_nodes": true,
+        "native_map_hex": true,
+        "native_map_width": true,
+        "native_seats": true,
+        "native_tick": true,
+        "native_view": true,
+        "no_external_host": true,
+        "no_service_worker": true,
+        "not_pending": true,
+        "old_four_packet_absent": true,
+        "old_parallel_packet_absent": true,
+        "other_mode_packet_absent": true,
+        "route_count": true,
+        "route_exists": true,
+        "route_fresh_1500ms": true
+      }
+    },
+    "6": {
+      "after_capture": {
+        "age": 665,
+        "boot": {
+          "booted": true,
+          "externalCommandHost": false,
+          "manifest": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3",
+          "private": true,
+          "public": false,
+          "reason": "",
+          "renderer": "native_webgl2_only"
+        },
+        "canvas": {
+          "backing": [
+            1168,
+            540
+          ],
+          "rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "visible": true
+        },
+        "duel": null,
+        "events": [
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 124
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 124
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 894,
+            "y": 130
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 894,
+            "y": 130
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 427
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 427
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 692,
+            "y": 336
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 692,
+            "y": 336
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 304
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 304
+          }
+        ],
+        "externalHost": false,
+        "oldParallel": false,
+        "priorFour": false,
+        "route": {
+          "bot_count": 5,
+          "buttons": [
+            {
+              "action": "pause",
+              "clip": [
+                856,
+                92,
+                76,
+                76
+              ],
+              "name": "PauseMatch",
+              "pressed_connections": 1
+            }
+          ],
+          "current_count": 6,
+          "current_fog_nonzero": 9999,
+          "epoch": 3,
+          "explored_fog_nonzero": 9999,
+          "fog_size": 113569,
+          "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+          "hex": true,
+          "human_seat": 0,
+          "input_allowed": true,
+          "keep_nodes": 6,
+          "model_instance": "-9223371723607372804",
+          "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+          "native_canvas_only": true,
+          "native_identity": "v102_parallel_fronts_equal_neutral_model_v1",
+          "native_observed_ms": 100116,
+          "paused": false,
+          "pending": false,
+          "private": true,
+          "public": false,
+          "published_browser_ms": 102728.80000001192,
+          "renderer_host_created": false,
+          "save_mode": "fresh_only_codec_unqualified",
+          "scene_instance": "311687120781",
+          "schema": "vc-r132-combined-native-web-observation/1",
+          "seats": 6,
+          "sequence": 22,
+          "state": "battle",
+          "tick": 28,
+          "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+          "viewport": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "web_admission": [
+            2,
+            4,
+            6
+          ],
+          "width": 337
+        },
+        "six": {
+          "active": true,
+          "epoch": 3,
+          "fog_size": 113569,
+          "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+          "model": "v102_parallel_fronts_equal_neutral_model_v1",
+          "profile": "vc-r102-parallel-fronts-balanced-six/1",
+          "published": 621.7999999970198,
+          "schema": "vc-r122-six-native-readback/1",
+          "seats": 6,
+          "tick": 30,
+          "width": 337
+        },
+        "sw": false
+      },
+      "opening": {
+        "age": 552,
+        "boot": {
+          "booted": true,
+          "externalCommandHost": false,
+          "manifest": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3",
+          "private": true,
+          "public": false,
+          "reason": "",
+          "renderer": "native_webgl2_only"
+        },
+        "canvas": {
+          "backing": [
+            1168,
+            540
+          ],
+          "rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "visible": true
+        },
+        "duel": null,
+        "events": [
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 124
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 124
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 894,
+            "y": 130
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 894,
+            "y": 130
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 427
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 427
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 692,
+            "y": 336
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 692,
+            "y": 336
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 304
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 304
+          }
+        ],
+        "externalHost": false,
+        "oldParallel": false,
+        "priorFour": false,
+        "route": {
+          "bot_count": 5,
+          "buttons": [
+            {
+              "action": "pause",
+              "clip": [
+                856,
+                92,
+                76,
+                76
+              ],
+              "name": "PauseMatch",
+              "pressed_connections": 1
+            }
+          ],
+          "current_count": 6,
+          "current_fog_nonzero": 9837,
+          "epoch": 3,
+          "explored_fog_nonzero": 9837,
+          "fog_size": 113569,
+          "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+          "hex": true,
+          "human_seat": 0,
+          "input_allowed": true,
+          "keep_nodes": 6,
+          "model_instance": "-9223371723607372804",
+          "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+          "native_canvas_only": true,
+          "native_identity": "v102_parallel_fronts_equal_neutral_model_v1",
+          "native_observed_ms": 90461,
+          "paused": false,
+          "pending": false,
+          "private": true,
+          "public": false,
+          "published_browser_ms": 93074.40000000596,
+          "renderer_host_created": false,
+          "save_mode": "fresh_only_codec_unqualified",
+          "scene_instance": "311687120781",
+          "schema": "vc-r132-combined-native-web-observation/1",
+          "seats": 6,
+          "sequence": 19,
+          "state": "battle",
+          "tick": 14,
+          "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+          "viewport": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "web_admission": [
+            2,
+            4,
+            6
+          ],
+          "width": 337
+        },
+        "six": {
+          "active": true,
+          "epoch": 3,
+          "fog_size": 113569,
+          "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+          "model": "v102_parallel_fronts_equal_neutral_model_v1",
+          "profile": "vc-r102-parallel-fronts-balanced-six/1",
+          "published": 522.6999999880791,
+          "schema": "vc-r122-six-native-readback/1",
+          "seats": 6,
+          "tick": 15,
+          "width": 337
+        },
+        "sw": false
+      },
+      "opening_gates": {
+        "actual_bot_count": true,
+        "actual_current_explored_fog": true,
+        "booted": true,
+        "exact_router_schema": true,
+        "expected_epoch": true,
+        "fresh_only_save_scope": true,
+        "mode_packet_active": true,
+        "mode_packet_epoch": true,
+        "mode_packet_exists": true,
+        "mode_packet_fog_size": true,
+        "mode_packet_fresh_1500ms": true,
+        "mode_packet_geometry": true,
+        "mode_packet_model": true,
+        "mode_packet_schema": true,
+        "mode_packet_seats": true,
+        "mode_packet_width": true,
+        "native_battle": true,
+        "native_canvas_visible": true,
+        "native_fog_size": true,
+        "native_geometry": true,
+        "native_human_seat": true,
+        "native_identity": true,
+        "native_input_allowed": true,
+        "native_keep_nodes": true,
+        "native_map_hex": true,
+        "native_map_width": true,
+        "native_seats": true,
+        "native_tick": true,
+        "native_view": true,
+        "no_external_host": true,
+        "no_service_worker": true,
+        "not_pending": true,
+        "old_four_packet_absent": true,
+        "old_parallel_packet_absent": true,
+        "other_mode_packet_absent": true,
+        "route_count": true,
+        "route_exists": true,
+        "route_fresh_1500ms": true
+      }
+    }
+  },
+  "schema": "vc-r138-actual-private-combined-native-browser/1",
+  "screenshots": {
+    "2": {
+      "after": {
+        "bot_count": 1,
+        "buttons": [
+          {
+            "action": "pause",
+            "clip": [
+              856,
+              92,
+              76,
+              76
+            ],
+            "name": "PauseMatch",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 2,
+        "current_fog_nonzero": 2813,
+        "epoch": 1,
+        "explored_fog_nonzero": 2813,
+        "fog_size": 38809,
+        "geometry": "v15_civic_crossroads_2p_geometry_v1",
+        "hex": false,
+        "human_seat": 0,
+        "input_allowed": true,
+        "keep_nodes": 2,
+        "model_instance": "-9223371829807151724",
+        "model_script": "res://frontier_v17_civic_crossroads_timber_match.gd",
+        "native_canvas_only": true,
+        "native_identity": "v17_civic_crossroads_timber_model_2p_v1",
+        "native_observed_ms": 39510,
+        "paused": false,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 42122,
+        "renderer_host_created": false,
+        "save_mode": "fresh_only_codec_unqualified",
+        "scene_instance": "205353125417",
+        "schema": "vc-r132-combined-native-web-observation/1",
+        "seats": 2,
+        "sequence": 6,
+        "state": "battle",
+        "tick": 18,
+        "view_script": "res://frontier_r62_duel_art_view.gd",
+        "viewport": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ],
+        "width": 197
+      },
+      "before": {
+        "bot_count": 1,
+        "buttons": [
+          {
+            "action": "pause",
+            "clip": [
+              856,
+              92,
+              76,
+              76
+            ],
+            "name": "PauseMatch",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 2,
+        "current_fog_nonzero": 2813,
+        "epoch": 1,
+        "explored_fog_nonzero": 2813,
+        "fog_size": 38809,
+        "geometry": "v15_civic_crossroads_2p_geometry_v1",
+        "hex": false,
+        "human_seat": 0,
+        "input_allowed": true,
+        "keep_nodes": 2,
+        "model_instance": "-9223371829807151724",
+        "model_script": "res://frontier_v17_civic_crossroads_timber_match.gd",
+        "native_canvas_only": true,
+        "native_identity": "v17_civic_crossroads_timber_model_2p_v1",
+        "native_observed_ms": 23975,
+        "paused": false,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 26590.20000000298,
+        "renderer_host_created": false,
+        "save_mode": "fresh_only_codec_unqualified",
+        "scene_instance": "205353125417",
+        "schema": "vc-r132-combined-native-web-observation/1",
+        "seats": 2,
+        "sequence": 3,
+        "state": "battle",
+        "tick": 2,
+        "view_script": "res://frontier_r62_duel_art_view.gd",
+        "viewport": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ],
+        "width": 197
+      },
+      "capture_wall_seconds": 15.8714852300036,
+      "file": "actual-r138-2p-native-opening.png",
+      "freshness_threshold_ms": 1500,
+      "full_before_observation": {
+        "age": 301.79999999701977,
+        "boot": {
+          "booted": true,
+          "externalCommandHost": false,
+          "manifest": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3",
+          "private": true,
+          "public": false,
+          "reason": "",
+          "renderer": "native_webgl2_only"
+        },
+        "canvas": {
+          "backing": [
+            1168,
+            540
+          ],
+          "rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "visible": true
+        },
+        "duel": {
+          "active": true,
+          "epoch": 1,
+          "fog_size": 38809,
+          "geometry": "v15_civic_crossroads_2p_geometry_v1",
+          "model": "v17_civic_crossroads_timber_model_2p_v1",
+          "profile": "vc-r62-crossroads-duel-native-art/1",
+          "published": 149.70000000298023,
+          "schema": "vc-r87-duel-native-web-readback/1",
+          "seats": 2,
+          "tick": 5,
+          "width": 197
+        },
+        "events": [
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 124
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 124
+          }
+        ],
+        "externalHost": false,
+        "oldParallel": false,
+        "priorFour": false,
+        "route": {
+          "bot_count": 1,
+          "buttons": [
+            {
+              "action": "pause",
+              "clip": [
+                856,
+                92,
+                76,
+                76
+              ],
+              "name": "PauseMatch",
+              "pressed_connections": 1
+            }
+          ],
+          "current_count": 2,
+          "current_fog_nonzero": 2813,
+          "epoch": 1,
+          "explored_fog_nonzero": 2813,
+          "fog_size": 38809,
+          "geometry": "v15_civic_crossroads_2p_geometry_v1",
+          "hex": false,
+          "human_seat": 0,
+          "input_allowed": true,
+          "keep_nodes": 2,
+          "model_instance": "-9223371829807151724",
+          "model_script": "res://frontier_v17_civic_crossroads_timber_match.gd",
+          "native_canvas_only": true,
+          "native_identity": "v17_civic_crossroads_timber_model_2p_v1",
+          "native_observed_ms": 23975,
+          "paused": false,
+          "pending": false,
+          "private": true,
+          "public": false,
+          "published_browser_ms": 26590.20000000298,
+          "renderer_host_created": false,
+          "save_mode": "fresh_only_codec_unqualified",
+          "scene_instance": "205353125417",
+          "schema": "vc-r132-combined-native-web-observation/1",
+          "seats": 2,
+          "sequence": 3,
+          "state": "battle",
+          "tick": 2,
+          "view_script": "res://frontier_r62_duel_art_view.gd",
+          "viewport": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "web_admission": [
+            2,
+            4,
+            6
+          ],
+          "width": 197
+        },
+        "six": null,
+        "sw": false
+      },
+      "last_post_failed_gates": [],
+      "last_post_observation": {
+        "age": 844.7000000029802,
+        "boot": {
+          "booted": true,
+          "externalCommandHost": false,
+          "manifest": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3",
+          "private": true,
+          "public": false,
+          "reason": "",
+          "renderer": "native_webgl2_only"
+        },
+        "canvas": {
+          "backing": [
+            1168,
+            540
+          ],
+          "rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "visible": true
+        },
+        "duel": {
+          "active": true,
+          "epoch": 1,
+          "fog_size": 38809,
+          "geometry": "v15_civic_crossroads_2p_geometry_v1",
+          "model": "v17_civic_crossroads_timber_model_2p_v1",
+          "profile": "vc-r62-crossroads-duel-native-art/1",
+          "published": 770.0999999940395,
+          "schema": "vc-r87-duel-native-web-readback/1",
+          "seats": 2,
+          "tick": 20,
+          "width": 197
+        },
+        "events": [
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 124
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 124
+          }
+        ],
+        "externalHost": false,
+        "oldParallel": false,
+        "priorFour": false,
+        "route": {
+          "bot_count": 1,
+          "buttons": [
+            {
+              "action": "pause",
+              "clip": [
+                856,
+                92,
+                76,
+                76
+              ],
+              "name": "PauseMatch",
+              "pressed_connections": 1
+            }
+          ],
+          "current_count": 2,
+          "current_fog_nonzero": 2813,
+          "epoch": 1,
+          "explored_fog_nonzero": 2813,
+          "fog_size": 38809,
+          "geometry": "v15_civic_crossroads_2p_geometry_v1",
+          "hex": false,
+          "human_seat": 0,
+          "input_allowed": true,
+          "keep_nodes": 2,
+          "model_instance": "-9223371829807151724",
+          "model_script": "res://frontier_v17_civic_crossroads_timber_match.gd",
+          "native_canvas_only": true,
+          "native_identity": "v17_civic_crossroads_timber_model_2p_v1",
+          "native_observed_ms": 39510,
+          "paused": false,
+          "pending": false,
+          "private": true,
+          "public": false,
+          "published_browser_ms": 42122,
+          "renderer_host_created": false,
+          "save_mode": "fresh_only_codec_unqualified",
+          "scene_instance": "205353125417",
+          "schema": "vc-r132-combined-native-web-observation/1",
+          "seats": 2,
+          "sequence": 6,
+          "state": "battle",
+          "tick": 18,
+          "view_script": "res://frontier_r62_duel_art_view.gd",
+          "viewport": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "web_admission": [
+            2,
+            4,
+            6
+          ],
+          "width": 197
+        },
+        "six": null,
+        "sw": false
+      },
+      "post_bound_seconds": 14,
+      "post_samples": [
+        {
+          "failed_gates": [],
+          "full_observation": {
+            "age": 844.7000000029802,
+            "boot": {
+              "booted": true,
+              "externalCommandHost": false,
+              "manifest": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3",
+              "private": true,
+              "public": false,
+              "reason": "",
+              "renderer": "native_webgl2_only"
+            },
+            "canvas": {
+              "backing": [
+                1168,
+                540
+              ],
+              "rect": [
+                0,
+                0,
+                1168,
+                540
+              ],
+              "visible": true
+            },
+            "duel": {
+              "active": true,
+              "epoch": 1,
+              "fog_size": 38809,
+              "geometry": "v15_civic_crossroads_2p_geometry_v1",
+              "model": "v17_civic_crossroads_timber_model_2p_v1",
+              "profile": "vc-r62-crossroads-duel-native-art/1",
+              "published": 770.0999999940395,
+              "schema": "vc-r87-duel-native-web-readback/1",
+              "seats": 2,
+              "tick": 20,
+              "width": 197
+            },
+            "events": [
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerdown",
+                "x": 326.2799987792969,
+                "y": 324.2827453613281
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerup",
+                "x": 326.2799987792969,
+                "y": 324.2827453613281
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerdown",
+                "x": 584,
+                "y": 124
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerup",
+                "x": 584,
+                "y": 124
+              }
+            ],
+            "externalHost": false,
+            "oldParallel": false,
+            "priorFour": false,
+            "route": {
+              "bot_count": 1,
+              "buttons": [
+                {
+                  "action": "pause",
+                  "clip": [
+                    856,
+                    92,
+                    76,
+                    76
+                  ],
+                  "name": "PauseMatch",
+                  "pressed_connections": 1
+                }
+              ],
+              "current_count": 2,
+              "current_fog_nonzero": 2813,
+              "epoch": 1,
+              "explored_fog_nonzero": 2813,
+              "fog_size": 38809,
+              "geometry": "v15_civic_crossroads_2p_geometry_v1",
+              "hex": false,
+              "human_seat": 0,
+              "input_allowed": true,
+              "keep_nodes": 2,
+              "model_instance": "-9223371829807151724",
+              "model_script": "res://frontier_v17_civic_crossroads_timber_match.gd",
+              "native_canvas_only": true,
+              "native_identity": "v17_civic_crossroads_timber_model_2p_v1",
+              "native_observed_ms": 39510,
+              "paused": false,
+              "pending": false,
+              "private": true,
+              "public": false,
+              "published_browser_ms": 42122,
+              "renderer_host_created": false,
+              "save_mode": "fresh_only_codec_unqualified",
+              "scene_instance": "205353125417",
+              "schema": "vc-r132-combined-native-web-observation/1",
+              "seats": 2,
+              "sequence": 6,
+              "state": "battle",
+              "tick": 18,
+              "view_script": "res://frontier_r62_duel_art_view.gd",
+              "viewport": [
+                0,
+                0,
+                1168,
+                540
+              ],
+              "web_admission": [
+                2,
+                4,
+                6
+              ],
+              "width": 197
+            },
+            "six": null,
+            "sw": false
+          },
+          "gates": {
+            "actual_bot_count": true,
+            "actual_current_explored_fog": true,
+            "booted": true,
+            "bounded_wall_time": true,
+            "exact_router_schema": true,
+            "expected_epoch": true,
+            "fresh_only_save_scope": true,
+            "mode_packet_active": true,
+            "mode_packet_epoch": true,
+            "mode_packet_exists": true,
+            "mode_packet_fog_size": true,
+            "mode_packet_fresh_1500ms": true,
+            "mode_packet_geometry": true,
+            "mode_packet_model": true,
+            "mode_packet_schema": true,
+            "mode_packet_seats": true,
+            "mode_packet_width": true,
+            "native_battle": true,
+            "native_canvas_visible": true,
+            "native_fog_size": true,
+            "native_geometry": true,
+            "native_human_seat": true,
+            "native_identity": true,
+            "native_input_allowed": true,
+            "native_keep_nodes": true,
+            "native_map_hex": true,
+            "native_map_width": true,
+            "native_seats": true,
+            "native_sequence_monotonic": true,
+            "native_tick": true,
+            "native_tick_monotonic": true,
+            "native_view": true,
+            "no_external_host": true,
+            "no_service_worker": true,
+            "no_source_error": true,
+            "not_pending": true,
+            "old_four_packet_absent": true,
+            "old_parallel_packet_absent": true,
+            "other_mode_packet_absent": true,
+            "route_count": true,
+            "route_exists": true,
+            "route_fresh_1500ms": true,
+            "same_actual_model_scene_epoch_count": true
+          },
+          "wall_seconds_after_capture": 0.19618856599845458
+        }
+      ],
+      "qualified": true,
+      "same_frame_or_tick_claim": false,
+      "sha256": "24c7ea513c0f66d037b2d69b2678315bb34159fac30c762246a4c4130dd42596"
+    },
+    "6": {
+      "after": {
+        "bot_count": 5,
+        "buttons": [
+          {
+            "action": "pause",
+            "clip": [
+              856,
+              92,
+              76,
+              76
+            ],
+            "name": "PauseMatch",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 6,
+        "current_fog_nonzero": 9999,
+        "epoch": 3,
+        "explored_fog_nonzero": 9999,
+        "fog_size": 113569,
+        "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+        "hex": true,
+        "human_seat": 0,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model_instance": "-9223371723607372804",
+        "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+        "native_canvas_only": true,
+        "native_identity": "v102_parallel_fronts_equal_neutral_model_v1",
+        "native_observed_ms": 100116,
+        "paused": false,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 102728.80000001192,
+        "renderer_host_created": false,
+        "save_mode": "fresh_only_codec_unqualified",
+        "scene_instance": "311687120781",
+        "schema": "vc-r132-combined-native-web-observation/1",
+        "seats": 6,
+        "sequence": 22,
+        "state": "battle",
+        "tick": 28,
+        "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+        "viewport": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ],
+        "width": 337
+      },
+      "before": {
+        "bot_count": 5,
+        "buttons": [
+          {
+            "action": "pause",
+            "clip": [
+              856,
+              92,
+              76,
+              76
+            ],
+            "name": "PauseMatch",
+            "pressed_connections": 1
+          }
+        ],
+        "current_count": 6,
+        "current_fog_nonzero": 9837,
+        "epoch": 3,
+        "explored_fog_nonzero": 9837,
+        "fog_size": 113569,
+        "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+        "hex": true,
+        "human_seat": 0,
+        "input_allowed": true,
+        "keep_nodes": 6,
+        "model_instance": "-9223371723607372804",
+        "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+        "native_canvas_only": true,
+        "native_identity": "v102_parallel_fronts_equal_neutral_model_v1",
+        "native_observed_ms": 90461,
+        "paused": false,
+        "pending": false,
+        "private": true,
+        "public": false,
+        "published_browser_ms": 93074.40000000596,
+        "renderer_host_created": false,
+        "save_mode": "fresh_only_codec_unqualified",
+        "scene_instance": "311687120781",
+        "schema": "vc-r132-combined-native-web-observation/1",
+        "seats": 6,
+        "sequence": 19,
+        "state": "battle",
+        "tick": 14,
+        "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+        "viewport": [
+          0,
+          0,
+          1168,
+          540
+        ],
+        "web_admission": [
+          2,
+          4,
+          6
+        ],
+        "width": 337
+      },
+      "capture_wall_seconds": 9.461475879012141,
+      "file": "actual-r138-6p-native-opening.png",
+      "freshness_threshold_ms": 1500,
+      "full_before_observation": {
+        "age": 552,
+        "boot": {
+          "booted": true,
+          "externalCommandHost": false,
+          "manifest": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3",
+          "private": true,
+          "public": false,
+          "reason": "",
+          "renderer": "native_webgl2_only"
+        },
+        "canvas": {
+          "backing": [
+            1168,
+            540
+          ],
+          "rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "visible": true
+        },
+        "duel": null,
+        "events": [
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 124
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 124
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 894,
+            "y": 130
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 894,
+            "y": 130
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 427
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 427
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 692,
+            "y": 336
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 692,
+            "y": 336
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 304
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 304
+          }
+        ],
+        "externalHost": false,
+        "oldParallel": false,
+        "priorFour": false,
+        "route": {
+          "bot_count": 5,
+          "buttons": [
+            {
+              "action": "pause",
+              "clip": [
+                856,
+                92,
+                76,
+                76
+              ],
+              "name": "PauseMatch",
+              "pressed_connections": 1
+            }
+          ],
+          "current_count": 6,
+          "current_fog_nonzero": 9837,
+          "epoch": 3,
+          "explored_fog_nonzero": 9837,
+          "fog_size": 113569,
+          "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+          "hex": true,
+          "human_seat": 0,
+          "input_allowed": true,
+          "keep_nodes": 6,
+          "model_instance": "-9223371723607372804",
+          "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+          "native_canvas_only": true,
+          "native_identity": "v102_parallel_fronts_equal_neutral_model_v1",
+          "native_observed_ms": 90461,
+          "paused": false,
+          "pending": false,
+          "private": true,
+          "public": false,
+          "published_browser_ms": 93074.40000000596,
+          "renderer_host_created": false,
+          "save_mode": "fresh_only_codec_unqualified",
+          "scene_instance": "311687120781",
+          "schema": "vc-r132-combined-native-web-observation/1",
+          "seats": 6,
+          "sequence": 19,
+          "state": "battle",
+          "tick": 14,
+          "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+          "viewport": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "web_admission": [
+            2,
+            4,
+            6
+          ],
+          "width": 337
+        },
+        "six": {
+          "active": true,
+          "epoch": 3,
+          "fog_size": 113569,
+          "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+          "model": "v102_parallel_fronts_equal_neutral_model_v1",
+          "profile": "vc-r102-parallel-fronts-balanced-six/1",
+          "published": 522.6999999880791,
+          "schema": "vc-r122-six-native-readback/1",
+          "seats": 6,
+          "tick": 15,
+          "width": 337
+        },
+        "sw": false
+      },
+      "last_post_failed_gates": [],
+      "last_post_observation": {
+        "age": 665,
+        "boot": {
+          "booted": true,
+          "externalCommandHost": false,
+          "manifest": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3",
+          "private": true,
+          "public": false,
+          "reason": "",
+          "renderer": "native_webgl2_only"
+        },
+        "canvas": {
+          "backing": [
+            1168,
+            540
+          ],
+          "rect": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "visible": true
+        },
+        "duel": null,
+        "events": [
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 124
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 124
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 894,
+            "y": 130
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 894,
+            "y": 130
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 427
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 427
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 692,
+            "y": 336
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 692,
+            "y": 336
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 326.2799987792969,
+            "y": 324.2827453613281
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerdown",
+            "x": 584,
+            "y": 304
+          },
+          {
+            "pointerType": "touch",
+            "target": "canvas",
+            "trusted": true,
+            "type": "pointerup",
+            "x": 584,
+            "y": 304
+          }
+        ],
+        "externalHost": false,
+        "oldParallel": false,
+        "priorFour": false,
+        "route": {
+          "bot_count": 5,
+          "buttons": [
+            {
+              "action": "pause",
+              "clip": [
+                856,
+                92,
+                76,
+                76
+              ],
+              "name": "PauseMatch",
+              "pressed_connections": 1
+            }
+          ],
+          "current_count": 6,
+          "current_fog_nonzero": 9999,
+          "epoch": 3,
+          "explored_fog_nonzero": 9999,
+          "fog_size": 113569,
+          "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+          "hex": true,
+          "human_seat": 0,
+          "input_allowed": true,
+          "keep_nodes": 6,
+          "model_instance": "-9223371723607372804",
+          "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+          "native_canvas_only": true,
+          "native_identity": "v102_parallel_fronts_equal_neutral_model_v1",
+          "native_observed_ms": 100116,
+          "paused": false,
+          "pending": false,
+          "private": true,
+          "public": false,
+          "published_browser_ms": 102728.80000001192,
+          "renderer_host_created": false,
+          "save_mode": "fresh_only_codec_unqualified",
+          "scene_instance": "311687120781",
+          "schema": "vc-r132-combined-native-web-observation/1",
+          "seats": 6,
+          "sequence": 22,
+          "state": "battle",
+          "tick": 28,
+          "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+          "viewport": [
+            0,
+            0,
+            1168,
+            540
+          ],
+          "web_admission": [
+            2,
+            4,
+            6
+          ],
+          "width": 337
+        },
+        "six": {
+          "active": true,
+          "epoch": 3,
+          "fog_size": 113569,
+          "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+          "model": "v102_parallel_fronts_equal_neutral_model_v1",
+          "profile": "vc-r102-parallel-fronts-balanced-six/1",
+          "published": 621.7999999970198,
+          "schema": "vc-r122-six-native-readback/1",
+          "seats": 6,
+          "tick": 30,
+          "width": 337
+        },
+        "sw": false
+      },
+      "post_bound_seconds": 14,
+      "post_samples": [
+        {
+          "failed_gates": [],
+          "full_observation": {
+            "age": 665,
+            "boot": {
+              "booted": true,
+              "externalCommandHost": false,
+              "manifest": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3",
+              "private": true,
+              "public": false,
+              "reason": "",
+              "renderer": "native_webgl2_only"
+            },
+            "canvas": {
+              "backing": [
+                1168,
+                540
+              ],
+              "rect": [
+                0,
+                0,
+                1168,
+                540
+              ],
+              "visible": true
+            },
+            "duel": null,
+            "events": [
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerdown",
+                "x": 326.2799987792969,
+                "y": 324.2827453613281
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerup",
+                "x": 326.2799987792969,
+                "y": 324.2827453613281
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerdown",
+                "x": 584,
+                "y": 124
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerup",
+                "x": 584,
+                "y": 124
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerdown",
+                "x": 894,
+                "y": 130
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerup",
+                "x": 894,
+                "y": 130
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerdown",
+                "x": 584,
+                "y": 427
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerup",
+                "x": 584,
+                "y": 427
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerdown",
+                "x": 692,
+                "y": 336
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerup",
+                "x": 692,
+                "y": 336
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerdown",
+                "x": 326.2799987792969,
+                "y": 324.2827453613281
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerup",
+                "x": 326.2799987792969,
+                "y": 324.2827453613281
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerdown",
+                "x": 584,
+                "y": 304
+              },
+              {
+                "pointerType": "touch",
+                "target": "canvas",
+                "trusted": true,
+                "type": "pointerup",
+                "x": 584,
+                "y": 304
+              }
+            ],
+            "externalHost": false,
+            "oldParallel": false,
+            "priorFour": false,
+            "route": {
+              "bot_count": 5,
+              "buttons": [
+                {
+                  "action": "pause",
+                  "clip": [
+                    856,
+                    92,
+                    76,
+                    76
+                  ],
+                  "name": "PauseMatch",
+                  "pressed_connections": 1
+                }
+              ],
+              "current_count": 6,
+              "current_fog_nonzero": 9999,
+              "epoch": 3,
+              "explored_fog_nonzero": 9999,
+              "fog_size": 113569,
+              "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+              "hex": true,
+              "human_seat": 0,
+              "input_allowed": true,
+              "keep_nodes": 6,
+              "model_instance": "-9223371723607372804",
+              "model_script": "res://frontier_v45_civic_parallel_fronts_match_candidate.gd",
+              "native_canvas_only": true,
+              "native_identity": "v102_parallel_fronts_equal_neutral_model_v1",
+              "native_observed_ms": 100116,
+              "paused": false,
+              "pending": false,
+              "private": true,
+              "public": false,
+              "published_browser_ms": 102728.80000001192,
+              "renderer_host_created": false,
+              "save_mode": "fresh_only_codec_unqualified",
+              "scene_instance": "311687120781",
+              "schema": "vc-r132-combined-native-web-observation/1",
+              "seats": 6,
+              "sequence": 22,
+              "state": "battle",
+              "tick": 28,
+              "view_script": "res://frontier_r46_parallel_fronts_view.gd",
+              "viewport": [
+                0,
+                0,
+                1168,
+                540
+              ],
+              "web_admission": [
+                2,
+                4,
+                6
+              ],
+              "width": 337
+            },
+            "six": {
+              "active": true,
+              "epoch": 3,
+              "fog_size": 113569,
+              "geometry": "v102_parallel_fronts_equal_neutral_geometry_v1",
+              "model": "v102_parallel_fronts_equal_neutral_model_v1",
+              "profile": "vc-r102-parallel-fronts-balanced-six/1",
+              "published": 621.7999999970198,
+              "schema": "vc-r122-six-native-readback/1",
+              "seats": 6,
+              "tick": 30,
+              "width": 337
+            },
+            "sw": false
+          },
+          "gates": {
+            "actual_bot_count": true,
+            "actual_current_explored_fog": true,
+            "booted": true,
+            "bounded_wall_time": true,
+            "exact_router_schema": true,
+            "expected_epoch": true,
+            "fresh_only_save_scope": true,
+            "mode_packet_active": true,
+            "mode_packet_epoch": true,
+            "mode_packet_exists": true,
+            "mode_packet_fog_size": true,
+            "mode_packet_fresh_1500ms": true,
+            "mode_packet_geometry": true,
+            "mode_packet_model": true,
+            "mode_packet_schema": true,
+            "mode_packet_seats": true,
+            "mode_packet_width": true,
+            "native_battle": true,
+            "native_canvas_visible": true,
+            "native_fog_size": true,
+            "native_geometry": true,
+            "native_human_seat": true,
+            "native_identity": true,
+            "native_input_allowed": true,
+            "native_keep_nodes": true,
+            "native_map_hex": true,
+            "native_map_width": true,
+            "native_seats": true,
+            "native_sequence_monotonic": true,
+            "native_tick": true,
+            "native_tick_monotonic": true,
+            "native_view": true,
+            "no_external_host": true,
+            "no_service_worker": true,
+            "no_source_error": true,
+            "not_pending": true,
+            "old_four_packet_absent": true,
+            "old_parallel_packet_absent": true,
+            "other_mode_packet_absent": true,
+            "route_count": true,
+            "route_exists": true,
+            "route_fresh_1500ms": true,
+            "same_actual_model_scene_epoch_count": true
+          },
+          "wall_seconds_after_capture": 0.29931765398941934
+        }
+      ],
+      "qualified": true,
+      "same_frame_or_tick_claim": false,
+      "sha256": "537643efa0c94e6ab79a7ad61c60845b133cf6ebf80c8eaa593048c9a7e1164e"
+    }
+  },
+  "stage_sha256": "af94e42a18b16a44f945416921c2cb4395cee5361dc37a03d0dad11eeb19c811",
+  "touches": [
+    {
+      "action": "choose_mode",
+      "before_sequence": 1,
+      "epoch": 0,
+      "event": [
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown",
+          "x": 326.2799987792969,
+          "y": 324.2827453613281
+        },
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup",
+          "x": 326.2799987792969,
+          "y": 324.2827453613281
+        }
+      ],
+      "point": [
+        326.279998779297,
+        324.2827606201167
+      ]
+    },
+    {
+      "action": "mode_2",
+      "before_sequence": 2,
+      "epoch": 0,
+      "event": [
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown",
+          "x": 584,
+          "y": 124
+        },
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup",
+          "x": 584,
+          "y": 124
+        }
+      ],
+      "point": [
+        584.0,
+        124.0
+      ]
+    },
+    {
+      "action": "pause",
+      "before_sequence": 7,
+      "epoch": 1,
+      "event": [
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown",
+          "x": 894,
+          "y": 130
+        },
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup",
+          "x": 894,
+          "y": 130
+        }
+      ],
+      "point": [
+        894.0,
+        130.0
+      ]
+    },
+    {
+      "action": "return_title",
+      "before_sequence": 9,
+      "epoch": 1,
+      "event": [
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown",
+          "x": 584,
+          "y": 427
+        },
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup",
+          "x": 584,
+          "y": 427
+        }
+      ],
+      "point": [
+        584.0,
+        427.0
+      ]
+    },
+    {
+      "action": "confirm_return",
+      "before_sequence": 11,
+      "epoch": 1,
+      "event": [
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown",
+          "x": 692,
+          "y": 336
+        },
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup",
+          "x": 692,
+          "y": 336
+        }
+      ],
+      "point": [
+        692.0,
+        336.0
+      ]
+    },
+    {
+      "action": "choose_mode",
+      "before_sequence": 13,
+      "epoch": 2,
+      "event": [
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown",
+          "x": 326.2799987792969,
+          "y": 324.2827453613281
+        },
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup",
+          "x": 326.2799987792969,
+          "y": 324.2827453613281
+        }
+      ],
+      "point": [
+        326.279998779297,
+        324.2827606201167
+      ]
+    },
+    {
+      "action": "mode_6",
+      "before_sequence": 15,
+      "epoch": 2,
+      "event": [
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown",
+          "x": 584,
+          "y": 304
+        },
+        {
+          "pointerType": "touch",
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup",
+          "x": 584,
+          "y": 304
+        }
+      ],
+      "point": [
+        584.0,
+        304.0
+      ]
+    }
+  ],
+  "verdict": "PASS"
+}

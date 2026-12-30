@@ -1,0 +1,254 @@
+{
+  "actual_base_pins": {
+    "actual-full-files.json": "0e8384b61fe2cff7787cba1217906a4e63624c9be08aece5feb2764e2a253645",
+    "actual-hud-native-receipt.json": "b555a33c837c05c60e7403c03b2e85ecf277d2d78010a63e1ea834a003d87493",
+    "actual-import-files.json": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+    "actual-import-receipt.json": "b1b5caaafb45bfe142d856a50a436042042673ad7b97f351fa452ceb877cd8df",
+    "actual-source-files.json": "6197fd80f7c28873be4b67ebfde45b20d52d4973a0f242b29a6ad9c6e719aa6f",
+    "source-receipt.json": "4ec1e3072085f18060c3d509aa07512f0fd3fa4c058e6d82cac61a7a36f20f86"
+  },
+  "actual_browser": false,
+  "actual_current_source_full_verified": true,
+  "actual_materialize": false,
+  "actual_runtime": false,
+  "base": "vc-r127-four-native-quality-hud-private-source/project",
+  "current_actual_base_import_count": 788,
+  "current_actual_base_source_count": 2405,
+  "default_native_admitted": [
+    4
+  ],
+  "default_router_sha256": "3eb71604bf5a8e058094813365669c4609db2a1655b59f58de96c65a83b05204",
+  "default_web_admitted": [
+    4
+  ],
+  "expected_default_source_count": 2443,
+  "expected_default_source_sha256": "d694d7197e928117fc2dddcda412fbd6dbeb480e77b380e736528e5ff617208e",
+  "expected_private_native_source_sha256": "45055d74b16deb1517d9cd10befb3a5c8e298d942351c99425c65f7997b613d7",
+  "fixture_sha256": "f60c6b5c4074f7d18515ad1b0dc9022bdd8c3dbe1b4bdbcbcbeefcac6d0b25c7",
+  "native_private_admission_only_one_line": true,
+  "new_binary_bytes": 0,
+  "old_current_quality_overlay_receipt_sha256": "1a58cdf4f8a1dc76a83cccb6a2ca750f1240859871923a33768643bc8508a038",
+  "overlay_files": {
+    "art/duel-r67-hd/R122-RAW-ALIAS-RECEIPT.json": {
+      "after_sha256": "1a4b72e46da39d72e60b1fa246a01ac4e0fb992e9b450a8f75c17174f636c0ae",
+      "before_sha256": null,
+      "bytes": 2519
+    },
+    "art/duel-r67-hd/R93-NORMAL-SOURCE-CREDITS.json": {
+      "after_sha256": "d163a1287cd3891d3ad352b701b82920c4cf4c72f3bea060b5c0f094778fa9a3",
+      "before_sha256": null,
+      "bytes": 1723
+    },
+    "art/duel-r67-hd/SOURCE-CREDITS.json": {
+      "after_sha256": "4be93a2a723aebcb8d48ca40fd6c9c3f79f085f25562f7e679525dca8885e69d",
+      "before_sha256": null,
+      "bytes": 3311
+    },
+    "candidate-layout-balanced-r102.json": {
+      "after_sha256": "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2",
+      "before_sha256": null,
+      "bytes": 84867
+    },
+    "export_presets.cfg": {
+      "after_sha256": "0f7edfb0063071931d57633a398aea38ee15ffa19a783d608aaf3790876a150b",
+      "before_sha256": "69e2d2d27b935467585f516836c0d2943045940a3ccd43a564307afde846da24",
+      "bytes": 3945
+    },
+    "frontier_r121_native_match_router.gd": {
+      "after_sha256": "3eb71604bf5a8e058094813365669c4609db2a1655b59f58de96c65a83b05204",
+      "before_sha256": null,
+      "bytes": 7593
+    },
+    "frontier_r121_native_match_selector.gd": {
+      "after_sha256": "ca17b73f9c910760b744c7d3774c64d31af2aab0f2bc182e1b099e6161e3d133",
+      "before_sha256": null,
+      "bytes": 3706
+    },
+    "frontier_r122_duel_base_ground.gdshader": {
+      "after_sha256": "bc5ba52e0414ef0aec780670fbf87161fb2057ec30ccfd6e2858d539019b23bc",
+      "before_sha256": null,
+      "bytes": 30101
+    },
+    "frontier_r122_duel_district_ground.gdshader": {
+      "after_sha256": "47832c2b3042b082d7373b5c9da715f3aa8761ecfb5ff6c8fc61d2f6ab5a268d",
+      "before_sha256": null,
+      "bytes": 35919
+    },
+    "frontier_r122_duel_forecourt_ground.gdshader": {
+      "after_sha256": "9587b1a3e817fedb4e0620794a950ed9bd70180b27c6e15b2c562a7b18b78930",
+      "before_sha256": null,
+      "bytes": 40061
+    },
+    "frontier_r122_duel_product_terrain.gd": {
+      "after_sha256": "186739d5f9d54fb35a1e507dafe72b4f9f2e5434bae05d1330bee903c13571e1",
+      "before_sha256": null,
+      "bytes": 7697
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after_sha256": "b38621824b443088bfee2f6dfca6ff3af0f4668840e7f6ba935f775c5525aee7",
+      "before_sha256": null,
+      "bytes": 536
+    },
+    "frontier_r46_parallel_fronts_pause.gd": {
+      "after_sha256": "b21dc52280575a3a598dd3dc3855aa072d8abb9a9f7e39cf65bb8e754db1733a",
+      "before_sha256": null,
+      "bytes": 2574
+    },
+    "frontier_r46_parallel_fronts_private.gd": {
+      "after_sha256": "863f4bf68457012371e11bdae9156d36991ad8234584c3724b506a2fa4e93fa8",
+      "before_sha256": null,
+      "bytes": 1176
+    },
+    "frontier_r46_parallel_fronts_scope.gd": {
+      "after_sha256": "9cb48b328d3ead91e56aabe8dc83e94e8093ccbd21fddcc9f24dbf591813fa1a",
+      "before_sha256": null,
+      "bytes": 2246
+    },
+    "frontier_r46_parallel_fronts_slot_fence.gd": {
+      "after_sha256": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+      "before_sha256": null,
+      "bytes": 1346
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after_sha256": "4f0e3d6ba6629192b04c19c02533df4372446383f6af1c17ead405e100d9e505",
+      "before_sha256": null,
+      "bytes": 14930
+    },
+    "frontier_r46_parallel_fronts_view.tscn": {
+      "after_sha256": "dbc038f15beeac5cf139c8894a5035f877b14f55206778bf9c3688bc570f0a98",
+      "before_sha256": null,
+      "bytes": 199
+    },
+    "frontier_r46_parallel_render_bridge.gd": {
+      "after_sha256": "cfc3f4db2458e7a379bc38cc0750a0ec8cb6f7eed8f6388d710544af5ee5ffae",
+      "before_sha256": null,
+      "bytes": 4482
+    },
+    "frontier_r46_parallel_settlement_authority.gd": {
+      "after_sha256": "dd1ec5bc021d39f5debb3b421d92b7dbb76f5e2f330adf1de33db63807af0f52",
+      "before_sha256": null,
+      "bytes": 6393
+    },
+    "frontier_r46_parallel_stock_authority.gd": {
+      "after_sha256": "1f31fc981aedf10083bc1610de5b70f8849219a9a0cae74b561577fc7a720b94",
+      "before_sha256": null,
+      "bytes": 2322
+    },
+    "frontier_r47_duel_pause.gd": {
+      "after_sha256": "c4ffd99efe8eb8a7b5051b5f78c2d0105942ad8504cb6be839a895fc231de134",
+      "before_sha256": null,
+      "bytes": 2580
+    },
+    "frontier_r47_duel_private.gd": {
+      "after_sha256": "b50d78aec12b71aa3f823d58334c081e9c8e208e8e333b441b3db44a3a6e7832",
+      "before_sha256": null,
+      "bytes": 971
+    },
+    "frontier_r47_duel_scope.gd": {
+      "after_sha256": "100b689f450a654fd08cce41af0745872f9dd9bd219edba816910107fe90813d",
+      "before_sha256": null,
+      "bytes": 2080
+    },
+    "frontier_r47_duel_slot_fence.gd": {
+      "after_sha256": "fa4ce3473936af6cab89fc11e780b6f950584c1c29b2b1053e3769c8e2ff2ec8",
+      "before_sha256": null,
+      "bytes": 1307
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after_sha256": "817b594c77e9c86c96c5c79e6e269b40d48ea808a55814bee74726005c5a5a1f",
+      "before_sha256": "0aa836a2443feac5b48b09aadcd24939e13af78b02965950e76f4a9fd241c9b5",
+      "bytes": 38403
+    },
+    "frontier_r62_duel_art_bridge.gd": {
+      "after_sha256": "2ea8417a5aff49bdac36b174a3eeab68ac2f28d7c96e008b063d59c4c207dfcb",
+      "before_sha256": null,
+      "bytes": 12821
+    },
+    "frontier_r62_duel_art_scope.gd": {
+      "after_sha256": "1453a10075d9995df3777854bc7178b5f264f7dbf389b28e6f2c95db32d2f011",
+      "before_sha256": null,
+      "bytes": 2091
+    },
+    "frontier_r62_duel_art_view.gd": {
+      "after_sha256": "2999a30c33fba36bf1882968f3d53d7c57c975d5c9c63e053c7e743632604032",
+      "before_sha256": null,
+      "bytes": 26876
+    },
+    "frontier_r62_duel_art_view.tscn": {
+      "after_sha256": "d4235f0e093c14c5c237fccb515b251703930a3daf68edbc5e18831134e1b9ca",
+      "before_sha256": null,
+      "bytes": 189
+    },
+    "frontier_r62_duel_current_terrain.gd": {
+      "after_sha256": "319ad06a7ed01794f7ea22e01d9b2dc95ac20510aa1db546444f11a4c8017c51",
+      "before_sha256": null,
+      "bytes": 10982
+    },
+    "frontier_r62_duel_district_contact.gd": {
+      "after_sha256": "1241e0ecb99be35e0286a6e7c05d5b742a540058bf8e67926b2bb8875b5784ed",
+      "before_sha256": null,
+      "bytes": 15978
+    },
+    "frontier_r62_duel_gate_forecourt.gd": {
+      "after_sha256": "3d6c62dd0f95f02fd4948b91debba6b6e646821afd18a3dbb577b9269f6e9fa1",
+      "before_sha256": null,
+      "bytes": 9308
+    },
+    "frontier_r67_duel_product_materials.gd": {
+      "after_sha256": "2865f9e917494536f53ba8c93999c03b919d8fdcbb625cd18be99528c4d8bc6e",
+      "before_sha256": null,
+      "bytes": 15303
+    },
+    "frontier_r72_duel_house_placement.gd": {
+      "after_sha256": "77276a6f950be0d67601111e4bf95f38255efbb498339861bf690ab979fd39ac",
+      "before_sha256": null,
+      "bytes": 5114
+    },
+    "frontier_r75_six_semantic_context_bridge.gd": {
+      "after_sha256": "be296e721623ff9121f2f37c0be4fe42f36e4a0d8731f66b863aec9ee0a0ca4d",
+      "before_sha256": null,
+      "bytes": 29471
+    },
+    "frontier_r83_duel_detailed_keep.gd": {
+      "after_sha256": "70e273600966c7d22ee7b56a4785723a4cdca4b71b280684de3d8a3537bbccd6",
+      "before_sha256": null,
+      "bytes": 14020
+    },
+    "frontier_r87_duel_tactical_camera.gd": {
+      "after_sha256": "37aaf77f8d170043cf1e97a1f59da493fc20dc0d7b88e1fbc1a55d8d927aa81b",
+      "before_sha256": null,
+      "bytes": 10562
+    },
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": {
+      "after_sha256": "d4ff2b68423886fb778464993f87bf66067058110038f37bfec0d12e66f0523a",
+      "before_sha256": null,
+      "bytes": 10058
+    },
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": {
+      "after_sha256": "7334a44ed8910cfa17f01a56d9756eb743392e71befc0ec2404043b8cad70fcc",
+      "before_sha256": null,
+      "bytes": 10616
+    },
+    "project.godot": {
+      "after_sha256": "8ae82bc2604a6ce2832f5b551b71e27b8c18274efa9613806aff8b96aad474ca",
+      "before_sha256": "2ffbdb43878d530ebecd59cd1e59020f5ea2ddacf4c6cb01d5b8720f7d534d42",
+      "bytes": 678
+    }
+  },
+  "prior_actual_R122_combined_native_receipt": "55349c9809a334466c35dacdf7fc07754c098b53859412489624235cc6b0aa19",
+  "private_native_admitted": [
+    2,
+    4,
+    6
+  ],
+  "private_native_router_sha256": "609ce0387f9c3da20f80c45788f89c7962b468e38bd68c616771d7d9fea4f132",
+  "public": false,
+  "schema": "vc-r128-current-R127-combined-native-source-recipe/1",
+  "unchanged_already_present_quality_files": [
+    "frontier_r126_native_field_skin.gd",
+    "frontier_r66_command_art_hud.gd",
+    "frontier_r70_native_battle_hud_layout.gd",
+    "frontier_r82_native_environment.gd",
+    "frontier_team_minimap.gd"
+  ]
+}

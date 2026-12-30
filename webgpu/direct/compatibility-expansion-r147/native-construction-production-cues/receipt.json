@@ -1,0 +1,62 @@
+{
+  "schema": "vc-r147-native-current-paid-work-cues-private-overlay/1",
+  "base": "/workspace/scratch/539b1a9434de/vc-r143-four-chainmail-ridge-private-source/project",
+  "base_source_receipt_sha256": "728b43489cfaf742f35ed6f027a6544f88157845c8de1c807da7434d1fc5e441",
+  "base_actual_import_receipt_sha256": "9561a34294aba33c3a9e3eea6f90ab9123c0fb375fcc93d662a72e9c2afd0ce4",
+  "exact_view_old_sha256": "ed1d09b645296535cfeaeca02075d7277c56be7ed3db91160455679816a9154b",
+  "new_source_sha256": {
+    "frontier_r51_spacing_view.gd": "2b80ad76737ddbfcf9840ca91d2ff45e259b38e0eb8c0b4de935112efb797e33",
+    "frontier_r147_native_paid_work_cues.gd": "c544b391c60a1099a626e1ab8eeddec12d8379f10c726efffd9e726a3d07b239"
+  },
+  "exact_export_preset_unchanged_sha256": "ab52502ce02b38b42d9e7363681171fe6ad93fe9d86bdc73f41ca680cc6a2c56",
+  "view_anchors": [
+    {
+      "old": "var r134_ridges=R134Ridges.new()\n",
+      "new": "var r134_ridges=R134Ridges.new()\nconst R147PaidWork=preload(\"res://frontier_r147_native_paid_work_cues.gd\")\nvar r147_paid_work=R147PaidWork.new()\n"
+    },
+    {
+      "old": "\t\tresult[\"native_existing_authoritative_ridges\"]=r134_ridges.receipt(self)\n",
+      "new": "\t\tresult[\"native_existing_authoritative_ridges\"]=r134_ridges.receipt(self)\n\t\tresult[\"native_current_paid_work_cues\"]=r147_paid_work.receipt(self)\n"
+    },
+    {
+      "old": "\tr121_paid_forge.tick(self)\n",
+      "new": "\tr121_paid_forge.tick(self)\n\tr147_paid_work.tick(self)\n"
+    },
+    {
+      "old": "\tr134_ridges.reset()\n",
+      "new": "\tr134_ridges.reset()\n\tr147_paid_work.reset()\n"
+    }
+  ],
+  "dependency_source_sha256": {
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_team_view.gd": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+    "frontier_team_match.gd": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6",
+    "frontier_r66_command_art_hud.gd": "37feff1c5adb022531bd393c6ad6b6972f73dcbfbff6f8e2913d090852284f60",
+    "frontier_r70_native_battle_hud_layout.gd": "22d4bd1a09d4fab73521bf6500c2028cfe5bb56ab4da47f991735ff74cc7a643",
+    "frontier_r51_spacing_render_bridge.gd": "fa5b84d4179985b98f7f8e50f38658caf0f667d5e04aa1a61c19caad113df35f",
+    "frontier_v21_crossroads_webgpu_bridge.gd": "6a681ab5b95933798e414f7fc2e0cc111c83b106a14832aac9f203948c42065b",
+    "frontier_realm_construction_art.gd": "7c54a14742f68a024bba09bbe9e9b70a012ac38f5759779d05a16fc8cfdf5e54",
+    "frontier_r134_existing_r50_ridges.gd": "0496d3825c03dc6289d96ca8a0d33f9074e0c2a5691c95b4c92c76b1d3bf06be"
+  },
+  "original_role_art_sha256": {
+    "ui/portraits/spearman.png": "54029ee0ea3cb84248bcacd751484a851f0d198ea49569cc9c3202f240f97973",
+    "ui/portraits/archer.png": "a2af0f7592fc681d5567f7f75a0fb170df8d6be072618b240dd0b22139d4c47b",
+    "ui/portraits/cavalry.png": "d7335a11c4ba47de646b01f2a9512c64bcb3edb319b1aeda8fa77dc2678f1636",
+    "ui/portraits/armour.png": "726b5eaf14e1d440011dfb1ca88991762033ee0e15fa4f8905ffc3f256a409d8",
+    "ui/portraits/siege_crew.png": "c297ef80afa877e3d8a53973da5239769794fca9b15992141ae8a413b75869a5",
+    "ui/portraits/r93/archer.png": "3e1bb84b89ec9b2cd4ba4f0bf3c63cd56516b7a6988aa59b706b13477d769afe",
+    "ui/archer.svg": "6785fb5550290482c03ec6aa9c63c2465a04a21ef7c66252cf1d023aae24b28f",
+    "ui/spearman.svg": "810d0be752d1086ed6d92bfb9d2a71b89c59b31e26c8de254d1e6cdfc54bfdfd",
+    "ui/cavalry.svg": "a5d27f21b0ed29bdd6684d119063853ec8608bd864674115c0b61dd758c040c6",
+    "ui/armour.png": "dbf1e6adff5a6afb5b6bfb00e5ab762b397a9675cf8d99b249d4bedfd67b919c",
+    "ui/siege_crew.svg": "cd4ac9e229d3601c93d39c67d5610d54db1d05dfb04bf23abe06d0ff9aac51fb"
+  },
+  "new_assets_binary": 0,
+  "actual_runtime_executed": false,
+  "actual_raster_verified": false,
+  "public_admitted": false,
+  "existing_gap": "Only selected-site text queue count/head seconds; no persistent at-site FIFO identity or actual building work bar; original current targeting cancel already authoritative and preserved.",
+  "feature": "Current paid own visible building construction work bar and builder contact/delivery/unassigned state; actual current completed production hall FIFO 4-slot role artwork and actual head countdown / waiting deployment; capped three screen-space cards, real site footprint projected, current native safe rect and existing UI exclusion; no new click target, native model, price, payment, refund, training, save, collision, input or selection changes. Hides during armed placement and overlays. No inferred queue total duration or percentage after research.",
+  "native_future_witness": "Existing real paid 70W barracks flow only; actual cue row after order has duration19 and remaining19 until existing builder arrives then actual work percent increases, same original site ID/full mask; actual completed row retires; once genuine existing training paid, queue row only same owned current completed native hall, exact native queue head left and slot order. Current raster and no actual UI overlap separately required."
+}

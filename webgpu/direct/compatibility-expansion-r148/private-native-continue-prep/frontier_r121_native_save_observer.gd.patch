@@ -1,0 +1,23 @@
+--- a/frontier_r121_native_save_observer.gd
++++ b/frontier_r121_native_save_observer.gd
+@@ -16,6 +16,8 @@
+ func snapshot(v)->Dictionary:
+ 	var out:Dictionary={"schema":"vc-r121-four-native-save-readonly/1","native_observation_only":true,"continue_enabled":false,"actual_title":false,"actual_active":false,"actual_paused":false,"actual_modal":false,"controls":{},"record_rows":[],"actual_verified_record":{}}
+ 	if not Scope.scene(v) or v.transition_pending or v.lab_new_pending:return out
++	out.continue_enabled=v.r148_continue_enabled()
++	if out.continue_enabled:out.actual_continue_available=false
+ 	if v.title_active and is_instance_valid(v.r118_title_records):
+ 		var t=v.r118_title_records.get_parent()
+ 		if not is_instance_valid(t) or t.get_script()!=Cinematic or not t is Records or t.owner_view!=v or t.records_button!=v.r118_title_records:return out
+@@ -36,6 +38,11 @@
+ 						row["visible_prefix"]=String(b.name).trim_prefix("R118VerifyRecord_").substr(0,12)
+ 						out.record_rows.append(row)
+ 			out.actual_verified_record=t.r121_last_verify.duplicate(true)
++			if out.continue_enabled:
++				var row:=_row(v,t.records_continue_control(),"continue_verified")
++				out.controls["continue_verified"]=row
++				out.actual_continue_available=not row.is_empty() and row.enabled and not t.r148_verify_busy and not t.r148_continue_busy and t.r121_last_verify.get("actual_verified",false)
++				out.actual_continue_busy=t.r148_continue_busy
+ 		return out
+ 	if not Scope.active_view(v) or not v.pause_ui is Pause:return out
+ 	out.actual_active=true

@@ -1,0 +1,18 @@
+from pathlib import Path
+import json,hashlib
+O=Path('overlay');B=Path('../../vc-r143-four-chainmail-ridge-private-source/project');V=Path('../../vc-r156-integrated-product-source-prep/overlay/frontier_r51_spacing_view.gd')
+R145=Path('../../vc-r145-prep/armored-woven-material/overlay')
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+anchors=[
+ ('var r130_armored_spear=R130ArmoredSpear.new()','var r130_armored_spear=R130ArmoredSpear.new()\nconst R159ArcherWool=preload("res://frontier_r159_native_archer_wool.gd")\nvar r159_archer_wool=R159ArcherWool.new()'),
+ ('\t\tresult["native_armored_spear_private"]=r130_armored_spear.receipt(self)','\t\tresult["native_armored_spear_private"]=r130_armored_spear.receipt(self)\n\t\tresult["native_archer_wool_private"]=r159_archer_wool.receipt(self)'),
+ ('\tr130_armored_spear.tick(self)','\tr130_armored_spear.tick(self)\n\tr159_archer_wool.tick(self)'),
+ ('\tr130_armored_spear.reset()','\tr159_archer_wool.reset()\n\tr130_armored_spear.reset()')]
+s=V.read_text()
+for a,b in anchors:assert s.count(a)==1;s=s.replace(a,b)
+# No complete view overwrite in overlay itself. Independent replay witness text only.
+Path('view-hooks.json').write_text(json.dumps({'base_r156_view_sha256':sha(V),'expected_r156_plus_r159_view_sha256':hashlib.sha256(s.encode()).hexdigest(),'hooks':[{'anchor':a,'replacement':b} for a,b in anchors]},indent=2)+'\n')
+raws={str(p.relative_to(R145)):sha(p) for p in sorted((R145/'art/native-r145-woven').glob('*.bin'))}
+r={'schema':'vc-r159-native-authored-archer-wool-source/1','exact_source_assets':{str(p.relative_to(B)):sha(p) for p in [B/'art/frontier_units/archer-role-art.glb',B/'art/frontier_units/archer-role-art_archer_atlas.png',B/'frontier_ash_archer.gd',B/'frontier_archer_lod_data.gd',B/'frontier_archer_lod_restore.gd',B/'frontier_units.gd']},'old_source_license':'Quaternius/KayKit CC0 per exact prior art/frontend notices; existing native derivatives only','old_source_triangles':[5376,44],'old_active_1024_atlas':True,'new_exact_woven_components':{'hood':522,'torso':95,'trousers':176},'old_native_24_bone_rig_and_clip_count':5,'new_semantic_material_source':'ambientCG Fabric019 CC0, true original 2048 color/normalGL/roughness (source-authored procedural, not photo), exact R145 raw dependency reused no copies','raw_2k_hashes':raws,'original_roles_native_not_changed':'No new actor or body scale. Original source geometry, all 24 bone poses/skin, hands/props/bow/quiver and animations retained; original active atlas dye and vertex color; only actual exact source roles partition and shader. Original actual source LOD identities validated, any mixed role LOD triangle or empty split fails closed. Renderer proof necessary; no actual LOD split PASS claimed. Current material no authored tangent; derivative tangent frame on skinned geometry in shader. Original colored trim protected by cloth green gate. Design tile via positive 20*UV2 (original median .30-.33/m, approx .16m); scale not source physical metadata.','unavailable_body_replacement':'Archived exact Vinish Viking Archer GLB 065de2f7… CC BY4 has 17 bind skeleton, independent hand/bow/prop and only Idle/Walk/Run; no actual attack clip. No direct replacement or fake spear reskin.','actual_source_only':True,'actual_runtime':False,'actual_raster':False,'actual_query_tested':False,'private_flag':'--r159-archer-wool-private','view_hooks_sha256':sha(Path('view-hooks.json')),'overlay_files':{p.name:sha(p) for p in sorted(O.iterdir())}}
+Path('source-receipt.json').write_text(json.dumps(r,indent=2)+'\n')
+print(sha(Path('source-receipt.json')))

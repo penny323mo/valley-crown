@@ -1,0 +1,74 @@
+{
+  "actual_browser": false,
+  "actual_native": false,
+  "actual_prior_browser_receipt_sha256": "9fa1f54428e6af7e7c3589012e7faf1ae08872d5d4f2182bbd2cd923cd784d20",
+  "actual_prior_native_receipt_sha256": "37e40f5337900898ee53339a1ed9141194e2e4f55091f28b1a75bb18134bd0dc",
+  "actual_prior_two_png_sha256": "24c7ea513c0f66d037b2d69b2678315bb34159fac30c762246a4c4130dd42596",
+  "actual_raster": false,
+  "base_pins": {
+    "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+    "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+    "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+    "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+    "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+    "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+    "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+    "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+    "frontier_r122_duel_forecourt_ground.gdshader": "9587b1a3e817fedb4e0620794a950ed9bd70180b27c6e15b2c562a7b18b78930",
+    "frontier_r46_parallel_fronts_view.gd": "4f0e3d6ba6629192b04c19c02533df4372446383f6af1c17ead405e100d9e505",
+    "frontier_r51_spacing_view.gd": "817b594c77e9c86c96c5c79e6e269b40d48ea808a55814bee74726005c5a5a1f",
+    "frontier_r62_duel_art_scope.gd": "1453a10075d9995df3777854bc7178b5f264f7dbf389b28e6f2c95db32d2f011",
+    "frontier_r62_duel_art_view.gd": "2999a30c33fba36bf1882968f3d53d7c57c975d5c9c63e053c7e743632604032",
+    "frontier_r62_duel_district_contact.gd": "1241e0ecb99be35e0286a6e7c05d5b742a540058bf8e67926b2bb8875b5784ed",
+    "frontier_r62_duel_gate_forecourt.gd": "3d6c62dd0f95f02fd4948b91debba6b6e646821afd18a3dbb577b9269f6e9fa1",
+    "frontier_r67_duel_product_materials.gd": "2865f9e917494536f53ba8c93999c03b919d8fdcbb625cd18be99528c4d8bc6e",
+    "frontier_r83_duel_detailed_keep.gd": "70e273600966c7d22ee7b56a4785723a4cdca4b71b280684de3d8a3537bbccd6",
+    "frontier_r89_native_courtyard.gd": "69a93c554b04f5ecb53254df762c73de84325b8a585eb5e8c497ba29abdc8d72"
+  },
+  "fixture_sha256": "b400ef8e6e2bc6dd3fbc52f0a9b5fbdcfa6762967f1494ff67b6692789ada02a",
+  "four_source_pins": {
+    "frontier_r51_spacing_view.gd": "515f012394bde6dcf4b5c9147a5e935b7b14de865122325a2d638dccaa10c66a",
+    "frontier_r82_native_architecture.gd": "b1b81ad2664ae33ffe080dbf31dfb7ce29202d55ff046911257304e3ec045bf5",
+    "frontier_v14_civic_product_ground.gdshader": "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5"
+  },
+  "overlay": {
+    "frontier_r146_duel_forecourt_ground.gdshader": {
+      "before_sha256": null,
+      "bytes": 43981,
+      "sha256": "dcab65361a6632d0fa44689926088885c8caf6ebbd16a9608eb1ba4202fd409b"
+    },
+    "frontier_r146_duel_organic_court.gd": {
+      "before_sha256": null,
+      "bytes": 3044,
+      "sha256": "6678738064b3b37aa47536c69c73a092842a52e288e0161f54d9116e65b13943"
+    },
+    "frontier_r62_duel_art_view.gd": {
+      "before_sha256": "2999a30c33fba36bf1882968f3d53d7c57c975d5c9c63e053c7e743632604032",
+      "bytes": 33722,
+      "sha256": "c49876cfe13a9785f3dc3932fdeee96ff17201c279d48fa60bdaeccefcccc9f9"
+    },
+    "frontier_r62_duel_district_contact.gd": {
+      "before_sha256": "1241e0ecb99be35e0286a6e7c05d5b742a540058bf8e67926b2bb8875b5784ed",
+      "bytes": 16385,
+      "sha256": "e47f8a7f94f3085e4d30b010f575c01a81f184ee9a0496747250777a1d514543"
+    },
+    "frontier_r62_duel_gate_forecourt.gd": {
+      "before_sha256": "3d6c62dd0f95f02fd4948b91debba6b6e646821afd18a3dbb577b9269f6e9fa1",
+      "bytes": 9308,
+      "sha256": "4123f81e9af1190b5e3a9b1546c58bca7a1255ff73a1fd540b030e2f645bbcb6"
+    },
+    "frontier_r67_duel_product_materials.gd": {
+      "before_sha256": "2865f9e917494536f53ba8c93999c03b919d8fdcbb625cd18be99528c4d8bc6e",
+      "bytes": 15303,
+      "sha256": "43925ac459d5ca424ed55e1038fb960b7911eb9706c11cdb83d53a5247c55607"
+    },
+    "frontier_r83_duel_detailed_keep.gd": {
+      "before_sha256": "70e273600966c7d22ee7b56a4785723a4cdca4b71b280684de3d8a3537bbccd6",
+      "bytes": 15907,
+      "sha256": "a99c786ab5a6227c305944e12db9ae07d48e1c284347a70f5242bd47fcb79690"
+    }
+  },
+  "public": false,
+  "schema": "vc-r146-duel-native-visual-parity-source-only/1",
+  "source_only": true
+}

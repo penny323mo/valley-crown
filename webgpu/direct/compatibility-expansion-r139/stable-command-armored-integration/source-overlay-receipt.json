@@ -1,0 +1,41 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_import": false,
+  "actual_new_import_changes_allowed": false,
+  "actual_paid_barracks_verified": false,
+  "base_actual_import_receipt_sha256": "cb37f619108adbc260874630fe5fde2610f6ba201d8069a6d681b8fe8bbe8aaa",
+  "base_actual_native_proof_sha256": "01e9243f25108fa2222bd2ad1080057c5717658523cae3acad280adcb707fc7a",
+  "base_actual_source_receipt_sha256": "96eaef29119fdf25c49a4b5f185020e771ab4c5c530951ce9cde6925e53fa6b6",
+  "changed_source": {
+    "frontier_r123_native_command_trace.gd": {
+      "after": "8ffbf1b61e6401a953dc00a0b2bf0f4a8dc0d2a41d0510285b9ea62b9cffae60",
+      "before": "5e36ba74a687782248c3bdc93e0920fe900a67fa82ee5b707ae2b579f34dd215",
+      "patch_sha256": "667d456f1c08316ff1020a0a17574c9f2ec36b405377ca188e12ef1fafb941bf"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "663daf6e22e0b6215daa7bb2133f16a8b39bc307ac7e65fde1827d31ec235996",
+      "before": "a174ed018e2483986bbd44ef213b55858ac69362166065bf0af16a7a061003a4",
+      "patch_sha256": "341bcf4bb11c115b077e0193eeaaea7baef38636f4602007c5b35032829a4f62"
+    },
+    "frontier_r70_native_battle_hud_layout.gd": {
+      "after": "22d4bd1a09d4fab73521bf6500c2028cfe5bb56ab4da47f991735ff74cc7a643",
+      "before": "3acf67596ca3aa68f67d943513a6c24d6bcf3ab85f6c4f22d79363cf85763b1e",
+      "patch_sha256": "e5f86df3d393472ed6b403459607db9b8cd0e24ec7c64b6961053e5a965e0946"
+    }
+  },
+  "exact_r137_source_receipt_sha256": "a6611d0a5107d00e05602c1b4508463144a95668172d8f0a96f9491d66f634a7",
+  "expected_import_count": 788,
+  "expected_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_source_count": 2420,
+  "expected_source_files_sha256": "0c05aa373a1f22ee743bd129c3565944211b3a779ac8ccb22f8c96f476f09097",
+  "private": true,
+  "private_user_args": [
+    "--r126-native-quality-private",
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot"
+  ],
+  "public": false,
+  "remaining": "actual separate source import, actual pack/stage closure, one actual physical command attempt, no CI/deploy",
+  "schema": "vc-r139-current-native-armored-command-source-overlay/1"
+}

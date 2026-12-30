@@ -1,0 +1,37 @@
+{
+  "schema": "vc-r150-matched-real-native-spear-crop/1",
+  "same_actual_native_camera": true,
+  "source_resolution": [
+    960,
+    540
+  ],
+  "visual_scope": "same original actual native scene coordinates, actor animation phase and sim tick differ, exact screenshot pixel bounds not observed, no whole-body HD claim",
+  "files": [
+    {
+      "file": "01-before-r139-actual-native-spear.png",
+      "sha256": "c04c8d30b4547101a12df7e398f102d269b7fe09302ec14594c2f747841dd0b2",
+      "source": "vc-r139-native-opening-paid-barracks-browser-proof/actual-r139-opening-native-battlefield-960x540.png",
+      "source_sha256": "3ee7d1032dfa77c08685dc30de06ff237c4e3ebb109d5c96d5bf96eedc2391a9",
+      "crop_xyxy": [
+        390,
+        365,
+        495,
+        468
+      ],
+      "no_resampling": true
+    },
+    {
+      "file": "02-after-r150-actual-native-spear.png",
+      "sha256": "4a32130f2dd0f5352a64daf7edc7437c5101a9b2fa8a3a838d0a8f07203d271d",
+      "source": "vc-r150-native-chainmail-ridge-browser-proof/actual-r150-opening-native-battlefield-960x540.png",
+      "source_sha256": "cf2ebc0008437d5b36b52ca5d431b178208f4c118510df31b58fd995192b2bac",
+      "crop_xyxy": [
+        390,
+        365,
+        495,
+        468
+      ],
+      "no_resampling": true
+    }
+  ]
+}

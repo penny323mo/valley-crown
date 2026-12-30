@@ -1,0 +1,22 @@
+--- a/frontier_r51_spacing_view.gd
++++ b/frontier_r51_spacing_view.gd
+@@ -296,7 +296,7 @@
+ 	title_new=controls.new_button
+ 	r118_title_records=title_art.records_button
+ 	lab_status=controls.status
+-	title_new.pressed.connect(request_lab_new.bind(4,true))
++	title_new.pressed.connect(title_art.r158_start_selected)
+ 
+ func start_lab(count:int,wide:bool)->bool:
+ 	if count!=4 or not wide or not title_active or transition_pending or r148_continue_busy:return false
+@@ -502,6 +502,10 @@
+ 		result["save_mode"]="manual_create_and_explicit_verified_continue_private"
+ 		result["r118_manual_save"]["continue_enabled"]=true
+ 		result["r148_continue"]={"schema":"vc-r148-native-verified-continue-readback/1","actual_enabled":true,"actual_busy":r148_continue_busy,"last_restore":r148_last_restore.duplicate(true),"actual_current_paused":match_paused if active else false,"actual_current_tick":sim.ticks if active else -1}
++	if title_active and is_instance_valid(r118_title_records):
++		var native_title=r118_title_records.get_parent()
++		if is_instance_valid(native_title) and native_title.get_script()==R118RecordsTitle:
++			result["r158_title_modes"]=native_title.r158_mode_receipt()
+ 	# Genuine native current material and HUD geometry readback, read-only.
+ 	if active:
+ 		result["native_hd"]=r70_native_hd_receipt()

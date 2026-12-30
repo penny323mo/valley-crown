@@ -1,0 +1,59 @@
+{
+  "schema": "vc-r140-chainmail-additive-r139-hooks/1",
+  "r130_base_sha256": "740dc6d6efa896e44ba7fe3c0e309d866e720edc83c21826832b0473c6eaff0b",
+  "r130_result_sha256": "59654c4447819241482d7ff5ba15246aa47980c1016b30768374f7e9f5768613",
+  "r133_base_sha256": "eebe949a66edce1b7ff2cdf50e74831e824f9c4b8967a42e7db620ec7f50aad1",
+  "r133_result_sha256": "31943ca3172307a6e36722123432a548a0fcd63a55d019420ea1e9e16bcc00df",
+  "r130_anchors": [
+    {
+      "before": "var r133_leather=R133Leather.new()",
+      "after": "var r133_leather=R133Leather.new()\nconst R140Chainmail=preload(\"res://frontier_r140_armored_chainmail.gd\")\nvar r140_chainmail=R140Chainmail.new()"
+    },
+    {
+      "before": " r133_leather.reset()",
+      "after": " r140_chainmail.reset()\n r133_leather.reset()"
+    },
+    {
+      "before": "  if not r133_leather.finalized:return\n for r:Dictionary in chosen:",
+      "after": "  if not r133_leather.finalized:return\n if r140_chainmail.enabled() and not r140_chainmail.finalized:\n  detail=r140_chainmail.step(detail,r133_leather)\n  if not r140_chainmail.finalized:return\n for r:Dictionary in chosen:"
+    },
+    {
+      "before": "\"native_leather_semantic_source\":r133_leather.receipt(detail,rows.size())}",
+      "after": "\"native_leather_semantic_source\":r133_leather.receipt(detail,rows.size()),\"native_chainmail_semantic_source\":r140_chainmail.receipt(detail,rows.size())}"
+    }
+  ],
+  "r133_anchors": [
+    {
+      "before": "var actual_mesh:ArrayMesh",
+      "after": "var actual_mesh:ArrayMesh\nvar exact_chainmail_downstream:ArrayMesh"
+    },
+    {
+      "before": "textures.clear();source_mesh=null;actual_mesh=null;actual_material=null;base_material=null;constant_material=null",
+      "after": "textures.clear();source_mesh=null;actual_mesh=null;exact_chainmail_downstream=null;actual_material=null;base_material=null;constant_material=null"
+    },
+    {
+      "before": "func receipt(mesh:ArrayMesh,current_rows:int)->Dictionary:\n var real:bool=actual_mesh!=null and mesh==actual_mesh and actual_material!=null and mesh.get_surface_count()==3 and mesh.surface_get_material(2)==actual_material",
+      "after": "# Admit only exact known downstream chainmail split; existing 349 leather\n# role and its source UV2/material remain byte-identical/representation exact.\nfunc admit_exact_chainmail_downstream(mesh:ArrayMesh)->bool:\n if actual_mesh==null or mesh==null or actual_mesh.get_surface_count()!=3 or mesh.get_surface_count()!=4:return false\n for i:int in 3:\n  if actual_mesh.surface_get_material(i)!=mesh.surface_get_material(i):return false\n var mail:=mesh.surface_get_material(3) as ShaderMaterial\n if mail==null or mail.shader==null or mail.shader.resource_path!=\"res://frontier_r140_armored_chainmail_detail.gdshader\" or mail.shader.code.sha256_text()!=\"91fa6f4973b2edfc84c21198dfb1c5059b85c6741171678a34e80d2f8a6e18ab\":return false\n for i:int in [1,2]:\n  var before:Array=actual_mesh.surface_get_arrays(i);var after:Array=mesh.surface_get_arrays(i)\n  if not _skin_array_same(before,after,i):return false\n  if before[Mesh.ARRAY_TEX_UV2]!=after[Mesh.ARRAY_TEX_UV2]:\n   if before[Mesh.ARRAY_TEX_UV2]==null or after[Mesh.ARRAY_TEX_UV2]==null or before[Mesh.ARRAY_TEX_UV2].size()!=after[Mesh.ARRAY_TEX_UV2].size():return false\n   for j:int in before[Mesh.ARRAY_TEX_UV2].size():\n    if before[Mesh.ARRAY_TEX_UV2][j].distance_to(after[Mesh.ARRAY_TEX_UV2][j])>.00001:return false\n var src:Array=actual_mesh.surface_get_arrays(0)\n var idx:PackedInt32Array=src[Mesh.ARRAY_INDEX];var uv:PackedVector2Array=src[Mesh.ARRAY_TEX_UV]\n var old:=PackedInt32Array();var moved:=PackedInt32Array()\n for i:int in range(0,idx.size(),3):\n  var tri:PackedInt32Array=idx.slice(i,i+3)\n  var inside:=true\n  for q:int in tri:\n   var p:=uv[q]*512.\n   if p.x<386. or p.x>510. or p.y<130. or p.y>254.:inside=false;break\n  if inside:moved.append_array(tri)\n  else:old.append_array(tri)\n if moved.size()!=672*3 or old.size()!=1928*3:return false\n var original_rest:Array=src.duplicate();original_rest[Mesh.ARRAY_INDEX]=old\n var original_mail:Array=src.duplicate();original_mail[Mesh.ARRAY_INDEX]=moved\n if not _skin_array_same(original_rest,mesh.surface_get_arrays(0),0) or not _skin_array_same(original_mail,mesh.surface_get_arrays(3),3):return false\n exact_chainmail_downstream=mesh\n return true\n\nfunc receipt(mesh:ArrayMesh,current_rows:int)->Dictionary:\n var real:bool=actual_mesh!=null and mesh!=null and (mesh==actual_mesh and mesh.get_surface_count()==3 or mesh==exact_chainmail_downstream and mesh.get_surface_count()==4) and actual_material!=null and mesh.surface_get_material(2)==actual_material"
+    },
+    {
+      "before": "\"source_dye_stitch_preserved\":real,\"held_source_roles\"",
+      "after": "\"source_dye_stitch_preserved\":real,\"exact_downstream_chainmail_mesh\":real and mesh==exact_chainmail_downstream,\"held_source_roles\""
+    },
+    {
+      "before": "\"chainmail_triangles\":672,\"constant_steel_helmet_triangles\"",
+      "after": "\"chainmail_triangles\":0 if real and mesh==exact_chainmail_downstream else 672,\"constant_steel_helmet_triangles\""
+    }
+  ],
+  "preset_base_sha256": "974989551d111d33b397f0172f63f6624bbde46363a6dd734f5d7c230abc4e5a",
+  "preset_result_sha256": "ab52502ce02b38b42d9e7363681171fe6ad93fe9d86bdc73f41ca680cc6a2c56",
+  "include_add": [
+    "art/native-r140-chainmail/*.bin",
+    "art/native-r140-chainmail/*.md",
+    "art/native-r140-chainmail/*.json"
+  ],
+  "private_triple_opt_in": [
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot"
+  ]
+}

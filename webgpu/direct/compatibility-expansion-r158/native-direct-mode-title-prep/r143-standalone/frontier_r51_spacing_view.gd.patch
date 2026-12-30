@@ -1,0 +1,22 @@
+--- a/frontier_r51_spacing_view.gd
++++ b/frontier_r51_spacing_view.gd
+@@ -231,7 +231,7 @@
+ 	title_new=controls.new_button
+ 	r118_title_records=title_art.records_button
+ 	lab_status=controls.status
+-	title_new.pressed.connect(request_lab_new.bind(4,true))
++	title_new.pressed.connect(title_art.r158_start_selected)
+ 
+ func start_lab(count:int,wide:bool)->bool:
+ 	if count!=4 or not wide or not title_active or transition_pending:return false
+@@ -430,6 +430,10 @@
+ 	var result:Dictionary={"schema":"vc-r51-spacing-four-readback/1","viewport":[vp.size.x,vp.size.y],"title":title_active,"transition":transition_pending or lab_new_pending,"buttons":buttons,"active":active,"paused":match_paused if active else false,"tick":sim.ticks if active else -1,"seats":sim.players.size() if active else 0,"keep_nodes":keep_views.size() if active else 0,"fog_size":sight_now.size() if active else 0,"model_bound":active,"mount":last_start,"save_mode":"manual_create_only_candidate_continue_disabled"}
+ 	# Independent manual save candidate receipt: no local key/payload/IDs.
+ 	result["r118_manual_save"]={"busy":save_busy,"actual_last_ok":r118_last_manual.get("ok",false),"actual_last_tick":r118_last_manual.get("tick",-1),"actual_last_error":r118_last_manual.get("error",""),"continue_enabled":false}
++	if title_active and is_instance_valid(r118_title_records):
++		var native_title=r118_title_records.get_parent()
++		if is_instance_valid(native_title) and native_title.get_script()==R118RecordsTitle:
++			result["r158_title_modes"]=native_title.r158_mode_receipt()
+ 	# Genuine native current material and HUD geometry readback, read-only.
+ 	if active:
+ 		result["native_hd"]=r70_native_hd_receipt()

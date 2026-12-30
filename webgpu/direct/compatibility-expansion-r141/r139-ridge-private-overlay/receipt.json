@@ -1,0 +1,117 @@
+{
+  "schema": "vc-r141-r139-authoritative-ridge-private-overlay/1",
+  "exact_r139_base_source": "/workspace/scratch/539b1a9434de/vc-r139-four-stable-command-armored-private-source/project",
+  "base_source_receipt_sha256": "634eaf40f14b5d3f0b834953377748f0e0859f7e93715318460b0170b5e80dce",
+  "base_actual_import_receipt_sha256": "cf61ebf2d8532a85db02503cea8191cc5a71555db8527141e0026c5acbc00c4c",
+  "base_actual_native_hud_receipt_sha256": "8850b22b7aeafb61a74fb1219eec6348289b027b9c8009280596f67e671fa4cd",
+  "actual_prior_r134_native_receipt_sha256": "6d78ff20380131d6e7aa8440235d794bcaf2428ad382ec78a09fa62a0ce6f5ec",
+  "prior_actual_r134_source_overlay_sha256": "dbbae703f481e68cab011d60a3cf19376e0c54e598a4f3529d27137a06e09a8e",
+  "prior_actual_r134_import_receipt_sha256": "9521b56695d9cc65752b58720dcb4636d30a7779b4be42af2b9f94958a7ca196",
+  "exact_view_old_sha256": "663daf6e22e0b6215daa7bb2133f16a8b39bc307ac7e65fde1827d31ec235996",
+  "exact_export_preset_unchanged_sha256": "974989551d111d33b397f0172f63f6624bbde46363a6dd734f5d7c230abc4e5a",
+  "actual_r141_runtime_executed": false,
+  "actual_r141_import_executed": false,
+  "actual_r141_raster_verified": false,
+  "public_admitted": false,
+  "exact_source_overlay": {
+    "frontier_r51_spacing_view.gd": "ed1d09b645296535cfeaeca02075d7277c56be7ed3db91160455679816a9154b",
+    "frontier_r134_existing_r50_ridges.gdshader.uid": "f8276974ce9ae0d844115fe4997b6c6addf7a930dbee49d13f86ccd73be0a1cc",
+    "frontier_r134_existing_r50_ridges.gd": "0496d3825c03dc6289d96ca8a0d33f9074e0c2a5691c95b4c92c76b1d3bf06be",
+    "frontier_r134_existing_r50_ridges.gdshader": "1963edde0f5d8ce10f76a8ae84534c769e7695c4d17e9796c036e0cfdb087bd4",
+    "frontier_r134_existing_r50_ridges.gd.uid": "bf2dd8684d2b76ec7e8360c2031567bb49ac074a27fde4955b639aeb076dcca3"
+  },
+  "dependency_pin_comparison": {
+    "frontier_r51_spacing_scope.gd": {
+      "r134_original": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+      "r139_current": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+      "same": true
+    },
+    "frontier_v15_civic_crossroads_geometry.gd": {
+      "r134_original": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1",
+      "r139_current": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1",
+      "same": true
+    },
+    "frontier_r50_timber_reserved_contacts_candidate.gd": {
+      "r134_original": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6",
+      "r139_current": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6",
+      "same": true
+    },
+    "frontier_map_layout.gd": {
+      "r134_original": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+      "r139_current": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+      "same": true
+    },
+    "frontier_v15_crossroads_ridge.gd": {
+      "r134_original": "793dd61c0d06d935af0bcea917424021ad8a188f871a6f3ec577a116262b86e1",
+      "r139_current": "793dd61c0d06d935af0bcea917424021ad8a188f871a6f3ec577a116262b86e1",
+      "same": true
+    },
+    "frontier_team_view.gd": {
+      "r134_original": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+      "r139_current": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+      "same": true
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "r134_original": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+      "r139_current": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+      "same": true
+    },
+    "frontier_r82_native_environment.gd": {
+      "r134_original": "146e670dd7991076737bf608a09a3569271a271d4638143c48b5a4b22e2d77f1",
+      "r139_current": "146e670dd7991076737bf608a09a3569271a271d4638143c48b5a4b22e2d77f1",
+      "same": true
+    }
+  },
+  "original_verified_2k_assets_unchanged": {
+    "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin": {
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "bytes": 4766204
+    },
+    "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin": {
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "bytes": 2788295
+    },
+    "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin": {
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "bytes": 6047262
+    },
+    "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin": {
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "bytes": 2506245
+    },
+    "art/native-r82-environment/R95-ORIGINAL-NORMAL-SOURCE-CREDITS.json": {
+      "sha256": "0251303fee4b5b496126a0dcdecea8eacd0e8d7ef85f4c144c09b41e9e9a62db",
+      "bytes": 1730
+    },
+    "art/native-r82-environment/POLYHAVEN-OFFICIAL-SOURCE-MANIFEST.json": {
+      "sha256": "bb53ff9502bb889c844cd9e26f97142f7cea2dcd40e086827f1abb019f18c04f",
+      "bytes": 4793
+    },
+    "art/native-r70-hd/SOURCE-CREDITS.json": {
+      "sha256": "9ef426a8817fcd53980d5a03050fa433b03b3b3d57352e3a449466a57593f08a",
+      "bytes": 4875
+    }
+  },
+  "view_anchors": [
+    {
+      "old": "var r122_ore=R122Ore.new()\n",
+      "new": "var r122_ore=R122Ore.new()\nconst R134Ridges=preload(\"res://frontier_r134_existing_r50_ridges.gd\")\nvar r134_ridges=R134Ridges.new()\n"
+    },
+    {
+      "old": "\t\tresult[\"native_original_ore_detail\"]=r122_ore.receipt(self)\n",
+      "new": "\t\tresult[\"native_original_ore_detail\"]=r122_ore.receipt(self)\n\t\tresult[\"native_existing_authoritative_ridges\"]=r134_ridges.receipt(self)\n"
+    },
+    {
+      "old": "\tr122_ore.tick(self)\n",
+      "new": "\tr122_ore.tick(self)\n\tr134_ridges.tick(self)\n"
+    },
+    {
+      "old": "\tr122_ore.reset()\n",
+      "new": "\tr122_ore.reset()\n\tr134_ridges.reset()\n"
+    }
+  ],
+  "new_binary_asset_count": 0,
+  "all_other_R139_source_import_identity_unchanged_by_overlay": true,
+  "scope": "Current exact R50 seed1 source, original current visible ridge cells only. No R139 body, leather, HD maps, light, SSAA, HUD, model, bridge, input, preset, save or actor source changes. Native art independent map add-on, private until actual current raster.",
+  "actual_private_web_witness_plan_sha256": "d131ceadd9e761b49a8e733e0ae7c46f81539a841ba298fe5cc0f0e35bd735c3"
+}

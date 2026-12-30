@@ -1,0 +1,84 @@
+{
+  "schema": "vc-r133-private-authored-body-semantic-leather-source/1",
+  "base_r130_geometry_sha256": "b81c8f076dd469fee2b28d55035171651de9cf034c78a358148d62ba9a661cc6",
+  "original_donor_atlas_sha256": {
+    "man-at-arms_base.png": "1e7d0e33fee32b16c630f9528c965acc6ac003e43d8830c310ce5969ed13697d",
+    "man-at-arms_normal.png": "f40cd1b72bac836317c8b48711601b0ba0458e987c083395da8ae0d477893e4f",
+    "man-at-arms_metal-rough.png": "a3c3d0b01b5e8cf57c74bd54b96d754885674232bed616ec63462496007cd792"
+  },
+  "source_donor_atlas_dimensions": [
+    512,
+    512
+  ],
+  "exact_leather_faces": 349,
+  "textured_remaining": 2600,
+  "constant_existing": 2384,
+  "source_leather_components": {
+    "belt_leather_part": 71,
+    "cuffs": 82,
+    "boots": 196
+  },
+  "source_uv_pixel_bounds": [
+    [
+      388.0,
+      4.0
+    ],
+    [
+      508.0,
+      73.23345947265625
+    ]
+  ],
+  "source_leather_indices_cw_sha256": "fc03b9ce6a49e4c154d71eee112eeddcd2585e6275875071daa6a23b19580f1c",
+  "original_uv0_unchanged": true,
+  "source_tile_dimension_m": 0.4,
+  "source_native_actor_scale": 0.68,
+  "source_tile_uv_density_percentiles_per_world_m": [
+    0.07098110765218735,
+    0.581572413444519,
+    1.0747228264808655,
+    1.223766803741455,
+    1.4462709426879883,
+    3.583670473098755,
+    48.5205192565918
+  ],
+  "new_uv2_uniform_multiplier": 2.0428728678998995,
+  "source_density_caveat": "Original atlas chart nonuniform density, calibrated global median only, extreme short edges retained; no new randomized chart/seam or degenerate UV detail.",
+  "source_maps": {
+    "brown_leather_albedo_2k.jpg": {
+      "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+      "bytes": 2137518,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "brown_leather_rough_2k.jpg": {
+      "sha256": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+      "bytes": 2801956,
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "brown_leather_nor_gl_2k.jpg": {
+      "sha256": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+      "bytes": 3030702,
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "source_license": "Poly Haven Brown Leather, Rob Tuytel CC0; real already archived official maps exact original 2048 all three",
+  "prior_source_receipt_sha256": "b895492d3ad8c1b92afa68c18160405eb5eedfa9aaf481992ae1f822ebf233ab",
+  "source_held_roles": {
+    "chainmail": 672,
+    "steel_helmet_constant": 1840,
+    "red_brigandine": 355,
+    "striped_armor": 871,
+    "woven_leg": 454
+  },
+  "source_holds": "Not exact local matched original chainmail, brushed helmet steel, brigandine, or confirmed fabric fiber. No generic substitution. Old original atlas held intentionally.",
+  "actual_runtime": false,
+  "actual_raster": false
+}

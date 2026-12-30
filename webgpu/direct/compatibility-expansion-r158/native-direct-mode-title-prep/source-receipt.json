@@ -1,0 +1,57 @@
+{
+  "actual_browser": false,
+  "actual_new_title_admitted": false,
+  "actual_parser": false,
+  "actual_runtime": false,
+  "base_r143_actual_import_sha256": "9561a34294aba33c3a9e3eea6f90ab9123c0fb375fcc93d662a72e9c2afd0ce4",
+  "base_r143_source_receipt_sha256": "728b43489cfaf742f35ed6f027a6544f88157845c8de1c807da7434d1fc5e441",
+  "changes": {
+    "frontier_r122_cinematic_direct_title.gd": {
+      "after": "75bc30165b7d5bda6548f5578d6892cf8ec684a0eeea727583031726e8f59034",
+      "before": "7160fb94ea24513139b1dc6a22a8594ebcd49758fbc824cdcb0a3273cbe1938c"
+    },
+    "frontier_r158_native_title_modes.gd": {
+      "after": "d9ffce8dc5da76eb7d01b7809e88314b76b2fb3d8025e090dbc0f08ec81d77b0",
+      "before": null
+    }
+  },
+  "default_count": 4,
+  "expected_pre_import_manifests": {
+    "r143_standalone": {
+      "sha256": "bbb2aefc3dbc02ff56754ce9fe76447bdc4c4058ce48c35a826dbb1b5fbc8bca",
+      "source_count": 2434
+    },
+    "r148_forward": {
+      "sha256": "1e57ed232adc6a8cd44c0a55cfb5637aed9ec749bf25b1d3d3936744f47a2057",
+      "source_count": 2436
+    }
+  },
+  "new_mode_ui_has_no_simulation_or_storage_authority": true,
+  "only_current_router_admitted_alternates": true,
+  "prior_r138_actual_private_opening_receipt_sha256": "9fa1f54428e6af7e7c3589012e7faf1ae08872d5d4f2182bbd2cd923cd784d20",
+  "prior_r138_opening_only": true,
+  "prior_r148_save_and_continue_scripts_untouched": true,
+  "public": false,
+  "public_web_admission_changed": false,
+  "r148_forward_source_receipt_sha256": "e6e1bb7d4334f6bab12f0387a0739bc7c3556471f9d8846f2fff9f0cff06db1a",
+  "router_source_or_autoload_changed": false,
+  "schema": "vc-r158-native-direct-mode-title-source-only/1",
+  "source_only": true,
+  "view_variants": {
+    "r143_standalone": {
+      "base_view_sha256": "ed1d09b645296535cfeaeca02075d7277c56be7ed3db91160455679816a9154b",
+      "patch_sha256": "89afb054b00526c10a35e9e2762bd8f3e7cc46377fb5ba040a51b85d425a02dc",
+      "view_sha256": "cb026e5e8d08dcebac740e2daaa416504729d9063ffb2ecb8f2f58fab7778031"
+    },
+    "r144_combined_modal_compatibility": {
+      "base_view_sha256": "817b594c77e9c86c96c5c79e6e269b40d48ea808a55814bee74726005c5a5a1f",
+      "patch_sha256": "0dc48eee40aae0d386131f88e2243f229a15894daeb1a0e14b1870a73fece5f8",
+      "view_sha256": "1a9f8ff0407c07b186eb40b56939731128578c2a88312e290d36ee0b4e101f9d"
+    },
+    "r148_forward": {
+      "base_view_sha256": "5fd58d1314def46ca18467d950d2e752f6147fb3e2e9c5b2393fa045a76890e3",
+      "patch_sha256": "1439d0ef13c559d51b96f7e331f938da22c2ad0ab6f4f75e74f3ddf762446ae3",
+      "view_sha256": "87a59b46643f30e9a47f5047f84fc8730a774f7bcf5a6a9669667e2ff17ba62f"
+    }
+  }
+}

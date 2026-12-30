@@ -1,0 +1,151 @@
+{
+  "schema": "vc-r140-official-chainmail004-source/1",
+  "license": "CC0 1.0",
+  "source_url": "https://ambientcg.com/a/Chainmail004",
+  "license_url": "https://docs.ambientcg.com/license/",
+  "download_url": "https://ambientcg.com/get?file=Chainmail004_2K-JPG.zip",
+  "actual_archive_sha256": "8af19064c4a59409ebd044463b37a5ebf3f53fe57e4cc9af3a10f5eee9e5cf92",
+  "actual_archive_bytes": 23331141,
+  "official_api_sha256": "41ed88b26125a444e79dcd01e2e032d207e98908b3b8432f0881cf266fb1097b",
+  "official_directory_range_sha256": "5e0e1f51be29f5c0f5fc8ed3787949694a550201f99499cddc1b76b72af42f46",
+  "all_archive_crc_and_directory_match": true,
+  "official_individual_header_dimensions_verified": true,
+  "physical_dimensions_official": null,
+  "source_method": "PBRProcedural (official author-created, not photo scan)",
+  "maps": {
+    "color": {
+      "name": "Chainmail004_2K-JPG_Color.jpg",
+      "bytes": 3574363,
+      "sha256": "f655ebd708a5d06959dac95a3ff060b2b234fb881123aad111fbc939ae095b7d",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "zip_crc32": "9b57e0ea"
+    },
+    "normal": {
+      "name": "Chainmail004_2K-JPG_NormalGL.jpg",
+      "bytes": 4923342,
+      "sha256": "193cfb9877797d92b31fe4bac045268a74f869218a399f3fec26dd8263e713ce",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "zip_crc32": "3b242d39"
+    },
+    "rough": {
+      "name": "Chainmail004_2K-JPG_Roughness.jpg",
+      "bytes": 1677541,
+      "sha256": "2f59f788bd32adb0a2be991e38e7b74674777aefa86707bb13f1f44e42f8deab",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "zip_crc32": "908a256f"
+    },
+    "metal": {
+      "name": "Chainmail004_2K-JPG_Metalness.jpg",
+      "bytes": 576181,
+      "sha256": "f19fcd89234a0b5a09bf39c12b034fd1031ce4a6acbc65efc3e8316583fba435",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "zip_crc32": "6dcdeef5"
+    },
+    "opacity": {
+      "name": "Chainmail004_2K-JPG_Opacity.jpg",
+      "bytes": 790070,
+      "sha256": "faa74cca295ee7983bfc55e0e96673d41c5b8cd8bfdd2f9b546003fc16f48e9f",
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "zip_crc32": "2a0e7b79"
+    }
+  },
+  "runtime_exact_color": {
+    "name": "Chainmail004_2K-JPG_Color.jpg",
+    "bytes": 3574363,
+    "sha256": "f655ebd708a5d06959dac95a3ff060b2b234fb881123aad111fbc939ae095b7d",
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB",
+    "zip_crc32": "9b57e0ea"
+  },
+  "runtime_exact_normal": {
+    "name": "Chainmail004_2K-JPG_NormalGL.jpg",
+    "bytes": 4923342,
+    "sha256": "193cfb9877797d92b31fe4bac045268a74f869218a399f3fec26dd8263e713ce",
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB",
+    "zip_crc32": "3b242d39"
+  },
+  "runtime_scalar_pack": {
+    "name": "Chainmail004_2K_Roughness-Metalness-Opacity.png.bin",
+    "sha256": "78124decb42d09f50fb84649f5b7a6423e1e0a6ccd67018775811d02a3c8e5bb",
+    "bytes": 3293247,
+    "size": [
+      2048,
+      2048
+    ],
+    "channels": {
+      "R": "roughness exact original decoded",
+      "G": "metalness exact original decoded",
+      "B": "opacity exact original decoded"
+    },
+    "decoded_pixels_exact": true,
+    "no_resampling": true
+  },
+  "old_ring_median_srgb": [
+    173.0,
+    176.0,
+    183.0
+  ],
+  "actual_source_ring_median_srgb": [
+    110.0,
+    111.0,
+    114.0
+  ],
+  "linear_silver_source_gain_halfway": [
+    1.6370747620183264,
+    1.6526338867313073,
+    1.6775360505427954
+  ],
+  "gain_clipped_fraction": 0.0,
+  "old_backing_median_srgb": [
+    14.0,
+    15.0,
+    17.0
+  ],
+  "old_backing_median_linear": [
+    0.004391442037410293,
+    0.004776953480693729,
+    0.005605391624202723
+  ],
+  "archive_not_exported": true,
+  "full_body_hd_claim": false,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "actual_current_geometry_uv_proof_sha256": "cb9488f4832dd373794eb39ecd57339658c5f12da868593ccd3131c630560dab",
+  "current_role_triangles": 672,
+  "actual_prior_R133_leather_faces_untouched": 349,
+  "material_plan": "actual chainmail Color/NormalGL and exact lossless rough-metal-opacity pack; original old chainmail UV0/geometry unchanged; matched 2K pattern sampled using calibrated rotated UV2, dark backing instead of alpha holes; broad silver gain/no double old ring pattern",
+  "known_remaining_low_res_roles": {
+    "constant_helmet_steel": 1840,
+    "red_brigandine": 355,
+    "striped_armor": 871,
+    "woven_leg": 454
+  },
+  "source_map_pack_bytes": 11790952
+}

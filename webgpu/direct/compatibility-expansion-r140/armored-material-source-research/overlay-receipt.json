@@ -1,0 +1,128 @@
+{
+  "schema": "vc-r140-private-chainmail-source-overlay/1",
+  "base_source_receipt_sha256": "634eaf40f14b5d3f0b834953377748f0e0859f7e93715318460b0170b5e80dce",
+  "base_actual_import_receipt_sha256": "cf61ebf2d8532a85db02503cea8191cc5a71555db8527141e0026c5acbc00c4c",
+  "actual_source_archive_sha256": "8af19064c4a59409ebd044463b37a5ebf3f53fe57e4cc9af3a10f5eee9e5cf92",
+  "actual_source_material_receipt_sha256": "a61740af5c42f24d4c7e48c452651036d3174d74ed1dce1ce0b1080ace407162",
+  "actual_current_geometry_uv_proof_sha256": "cb9488f4832dd373794eb39ecd57339658c5f12da868593ccd3131c630560dab",
+  "source_hooks_sha256": "40aca906413c26d9f55b8380a406a1208210af7683efb539dee98897f016b33f",
+  "actual_runtime": false,
+  "actual_raster": false,
+  "actual_import": false,
+  "canonical_changed": false,
+  "new_source_files": {
+    "frontier_r140_armored_chainmail_detail.gdshader": {
+      "sha256": "91fa6f4973b2edfc84c21198dfb1c5059b85c6741171678a34e80d2f8a6e18ab",
+      "bytes": 1653,
+      "prior_sha256": null
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "sha256": "59654c4447819241482d7ff5ba15246aa47980c1016b30768374f7e9f5768613",
+      "bytes": 17178,
+      "prior_sha256": "740dc6d6efa896e44ba7fe3c0e309d866e720edc83c21826832b0473c6eaff0b"
+    },
+    "frontier_r133_armored_leather.gd": {
+      "sha256": "31943ca3172307a6e36722123432a548a0fcd63a55d019420ea1e9e16bcc00df",
+      "bytes": 11530,
+      "prior_sha256": "eebe949a66edce1b7ff2cdf50e74831e824f9c4b8967a42e7db620ec7f50aad1"
+    },
+    "frontier_r140_armored_chainmail.gd": {
+      "sha256": "68fbd0c4f9fd9a5d651617266572b765858f29abf54746e8adc1c792d1ad7238",
+      "bytes": 7790,
+      "prior_sha256": null
+    },
+    "export_presets.cfg": {
+      "sha256": "ab52502ce02b38b42d9e7363681171fe6ad93fe9d86bdc73f41ca680cc6a2c56",
+      "bytes": 4189,
+      "prior_sha256": "974989551d111d33b397f0172f63f6624bbde46363a6dd734f5d7c230abc4e5a"
+    },
+    "art/native-r140-chainmail/Chainmail004_2K_Roughness-Metalness-Opacity.png.bin": {
+      "sha256": "78124decb42d09f50fb84649f5b7a6423e1e0a6ccd67018775811d02a3c8e5bb",
+      "bytes": 3293247,
+      "prior_sha256": null
+    },
+    "art/native-r140-chainmail/Chainmail004_2K-JPG_Color.jpg.bin": {
+      "sha256": "f655ebd708a5d06959dac95a3ff060b2b234fb881123aad111fbc939ae095b7d",
+      "bytes": 3574363,
+      "prior_sha256": null
+    },
+    "art/native-r140-chainmail/Chainmail004_2K-JPG_NormalGL.jpg.bin": {
+      "sha256": "193cfb9877797d92b31fe4bac045268a74f869218a399f3fec26dd8263e713ce",
+      "bytes": 4923342,
+      "prior_sha256": null
+    },
+    "art/native-r140-chainmail/SOURCE-RECEIPT.json": {
+      "sha256": "a61740af5c42f24d4c7e48c452651036d3174d74ed1dce1ce0b1080ace407162",
+      "bytes": 4519,
+      "prior_sha256": null
+    },
+    "art/native-r140-chainmail/SOURCE-CREDITS.md": {
+      "sha256": "7c5cbefe0a0728ad9641890a87826015d5f9bc0786f7b4370a78ff3fcd8c7ccd",
+      "bytes": 947,
+      "prior_sha256": null
+    }
+  },
+  "existing_exact_dependencies": {
+    "art/native-r130-actor-body/man-at-arms-skinned-body.bin": {
+      "sha256": "b81c8f076dd469fee2b28d55035171651de9cf034c78a358148d62ba9a661cc6",
+      "bytes": 870576
+    },
+    "art/frontier_donor/man-at-arms.glb": {
+      "sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+      "bytes": 1255176
+    },
+    "art/frontier_donor/man-at-arms_base.png": {
+      "sha256": "1e7d0e33fee32b16c630f9528c965acc6ac003e43d8830c310ce5969ed13697d",
+      "bytes": 241485
+    },
+    "art/frontier_donor/man-at-arms_normal.png": {
+      "sha256": "f40cd1b72bac836317c8b48711601b0ba0458e987c083395da8ae0d477893e4f",
+      "bytes": 251493
+    },
+    "art/frontier_donor/man-at-arms_metal-rough.png": {
+      "sha256": "a3c3d0b01b5e8cf57c74bd54b96d754885674232bed616ec63462496007cd792",
+      "bytes": 1541
+    },
+    "art/frontier_units/spearman.glb": {
+      "sha256": "b8c3771d00fe23903a1626f3b6f07ccc32157425c8a00b4f6eceb59a0e4bddc1",
+      "bytes": 998968
+    },
+    "art/frontier_units/spearman-role-art.glb": {
+      "sha256": "3fcaa584746aab8b6819324c23cd0cf63d6e4f85dd03a3d32f3d3b6492ae59ef",
+      "bytes": 998968
+    },
+    "art/native-r115-worker-clothing/brown_leather_albedo_2k.jpg.bin": {
+      "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+      "bytes": 2137518
+    },
+    "art/native-r133-actor-leather/brown_leather_nor_gl_2k.jpg.bin": {
+      "sha256": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+      "bytes": 3030702
+    },
+    "art/native-r133-actor-leather/brown_leather_rough_2k.jpg.bin": {
+      "sha256": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+      "bytes": 2801956
+    },
+    "frontier_r133_armored_leather_detail.gdshader": {
+      "sha256": "4d638f8d997295f79c73a3651cb5f286202c1082e2e99b4d741330cbc5173060",
+      "bytes": 1829
+    },
+    "frontier_r51_spacing_view.gd": {
+      "sha256": "663daf6e22e0b6215daa7bb2133f16a8b39bc307ac7e65fde1827d31ec235996",
+      "bytes": 44978
+    },
+    "frontier_team_match.gd": {
+      "sha256": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+      "bytes": 95162
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "sha256": "740dc6d6efa896e44ba7fe3c0e309d866e720edc83c21826832b0473c6eaff0b",
+      "bytes": 16811
+    },
+    "frontier_r133_armored_leather.gd": {
+      "sha256": "eebe949a66edce1b7ff2cdf50e74831e824f9c4b8967a42e7db620ec7f50aad1",
+      "bytes": 9083
+    }
+  },
+  "actual_source_archive_not_exported": true
+}

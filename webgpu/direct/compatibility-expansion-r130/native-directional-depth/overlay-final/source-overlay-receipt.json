@@ -1,0 +1,127 @@
+{
+  "actual_R125_camera": {
+    "basis": [
+      [
+        0.707106828689575,
+        0,
+        0.707106828689575
+      ],
+      [
+        0.499999970197678,
+        0.707106828689575,
+        -0.499999970197678
+      ],
+      [
+        -0.5,
+        0.70710676908493,
+        0.5
+      ]
+    ],
+    "far": 360,
+    "focus": [
+      57.6051139831543,
+      0,
+      -1.31414103507996
+    ],
+    "keep_aspect": 1,
+    "logical_rect": [
+      0,
+      0,
+      960,
+      540
+    ],
+    "near": 0.0500000007450581,
+    "orthographic_size": 19.5,
+    "position": [
+      31.4421634674072,
+      37,
+      24.8488101959229
+    ]
+  },
+  "actual_R125_camera_focus_depth": 52.325901329517386,
+  "actual_R125_camera_source_receipt_sha256": "c57acf1f5bcaaef8d9be909c1377e9efd3b97b77aa7e5dbc708869a4b21519b1",
+  "actual_R125_ground_depth_range": [
+    42.575901329517386,
+    62.075901329517386
+  ],
+  "actual_base_receipt_pins": {
+    "actual-hud-native-receipt.json": "b555a33c837c05c60e7403c03b2e85ecf277d2d78010a63e1ea834a003d87493",
+    "actual-import-files.json": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+    "actual-import-receipt.json": "b1b5caaafb45bfe142d856a50a436042042673ad7b97f351fa452ceb877cd8df",
+    "actual-source-files.json": "6197fd80f7c28873be4b67ebfde45b20d52d4973a0f242b29a6ad9c6e719aa6f",
+    "source-receipt.json": "4ec1e3072085f18060c3d509aa07512f0fd3fa4c058e6d82cac61a7a36f20f86"
+  },
+  "actual_base_source_default_lighting": "single directional key; ambient .64, old sun energy1.03 rotation(-55,-33,0); default 4 cascades max100 official documented",
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_guard_source_hashes": {
+    "frontier_r101c_broken_cartway.gdshader": "caa7c168dc251c1e0da5adcdd29a0d177c951faf72845804c4051660a73ac6f3",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r70_native_battle_hud_layout.gd": "3acf67596ca3aa68f67d943513a6c24d6bcf3ab85f6c4f22d79363cf85763b1e",
+    "frontier_r78_native_detailed_keep.gd": "e198961cd29539f7af1b3a02f89727d01c6182ce9bd5a3dd8cbe7bb88f4dd606",
+    "frontier_r82_native_environment.gd": "44b1f2b296568cbe6dceff0cd00bcae7e1a7c560354c3eaee7637b3fa2e56df4",
+    "frontier_r83_native_worker_detail.gd": "7493088cd430bfc91f40f56220a53fddc2a07f319ce62baafb288a7faea400c3",
+    "frontier_r83_startup_transition_bridge.gd": "c1ed1275212f19e47047e3d220dd7407b20fd3146b263c79775125190130b25d",
+    "frontier_r86_tactical_camera.gd": "407bc9328a6e009029c36c35715289f456187293bbbbeb114ae6e66c19c5870e",
+    "frontier_team_view.gd": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+    "frontier_v14_civic_product_district_ground.gdshader": "998957800b310618e362e9d05549792ebdcf2ca2e84c6194387c3aff36e8d1ee",
+    "frontier_v14_civic_product_ground.gdshader": "4d39cb111700ebec276c1e2b43507572f0cfe843548fa5410e1ca0ec14d853f9",
+    "project.godot": "2ffbdb43878d530ebecd59cd1e59020f5ea2ddacf4c6cb01d5b8720f7d534d42"
+  },
+  "actual_import": false,
+  "actual_performance_measured": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_source_quality_candidate": "single physical directional key warm1.15/cool ambient .49, two cascades split.36 same max100, reduced bias; no new caster or light, shader untouched",
+  "changed_source": {
+    "frontier_r51_spacing_view.gd": {
+      "after": "2a8012ce5d0e6b440ea1b93d5a55a7954c5438e30055beb55805934f854b6bf0",
+      "before": "0aa836a2443feac5b48b09aadcd24939e13af78b02965950e76f4a9fd241c9b5"
+    }
+  },
+  "expected_ground_shadow_projection_math_after": {
+    "direction_ray": [
+      -0.43838009567471314,
+      -0.7313537016191705,
+      -0.5224410539421329
+    ],
+    "ground_offset_per_m_height": [
+      -0.5994091432150649,
+      0,
+      -0.7143479998603709
+    ],
+    "ground_shadow_screen_delta_logical_px": [
+      -25.725230227615782,
+      -1.5914609971534577
+    ],
+    "pitch": -47,
+    "yaw": 40
+  },
+  "expected_ground_shadow_projection_math_before": {
+    "direction_ray": [
+      0.3123921168015919,
+      -0.8191520442889918,
+      -0.48104167563464423
+    ],
+    "ground_offset_per_m_height": [
+      0.3813603579207841,
+      0,
+      -0.5872434537500045
+    ],
+    "ground_shadow_screen_delta_logical_px": [
+      -4.031483343856393,
+      -13.411436592980815
+    ],
+    "pitch": -55,
+    "yaw": -33
+  },
+  "expected_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_source_files_sha256": "ec300cd18b0850b9751821d1edace0dad44b497e5cc5082e04235f83643cdf8f",
+  "official_docs": [
+    "https://docs.godotengine.org/en/4.6/classes/class_directionallight3d.html",
+    "https://docs.godotengine.org/en/4.6/classes/class_light3d.html"
+  ],
+  "public": false,
+  "schema": "vc-r130-native-directional-depth-source-overlay/1",
+  "source_only": true
+}

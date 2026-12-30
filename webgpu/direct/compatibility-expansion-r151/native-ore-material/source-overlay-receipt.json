@@ -1,0 +1,21 @@
+{
+  "base_actual_import_receipt_sha256": "9561a34294aba33c3a9e3eea6f90ab9123c0fb375fcc93d662a72e9c2afd0ce4",
+  "base_source_receipt_sha256": "728b43489cfaf742f35ed6f027a6544f88157845c8de1c807da7434d1fc5e441",
+  "quality_gate": "before-after real opening ore crop at same native camera/stock tick/hud-clear actual readback; preserve original texture pixels; source-only candidate not public admission",
+  "replace": {
+    "base_sha256": "ae241f66f64a929548243dc00436614cfcf14d920ecdd23b3985e237f8e5bcdf",
+    "candidate_sha256": "b561ef2fee96802796e0f458cd839385221836d61297fe7775c4d9c8ebddc9a4",
+    "path": "frontier_r122_native_ore_detail.gd"
+  },
+  "route_evidence": {
+    "current_route": "plain exact four-seat; river profile is separate, no active river shown in actual R139 opening; no water claim or edit",
+    "geometry_sha256": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1",
+    "scope_sha256": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec"
+  },
+  "schema": "vc-r151-native-ore-source-overlay/1",
+  "scope": "same original authored photogrammetry geometry 2040tri, exact 2K diffuse + matched1K normal and ARM, same UV/texture objects, original 9-cell whole-mask current visibility/query/pose and cap2 unchanged; only StandardMaterial3D finish; no new asset, light, shaders, draw, mask, geometry, query or gameplay change; not an iron mineral chemistry scan",
+  "source_credits_sha256": "2768dcfaf00e30192f2e8eb6ea76d08d0296da99d53e82f45430643955682410",
+  "source_evidence_sha256": "92539cdb1e28ccb81ed9a699ecfe1f08a7a07180f26b56992ee3b5ae4bfa4170",
+  "source_receipt_sha256": "a514c0ba99a1336853ff9f7c15e04f80854b2869ff46d9e6126b1c81eb7d1038",
+  "status": "source only; actual R139 prior raster and source map audit, candidate no runtime or raster"
+}

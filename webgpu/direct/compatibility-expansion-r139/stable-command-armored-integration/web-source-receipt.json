@@ -1,0 +1,27 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_paid_barracks_verified": false,
+  "actual_runtime": false,
+  "actual_screenshot": false,
+  "exact_overlay_receipt_sha256": "4c952082a1104aa06d1b6179315b89cbcef9d23cd4cd938387f1e04214661f13",
+  "files": {
+    "README.md": "e7962ca8fcf795aac5d3deb5db788f6721a4d72a9158a057ff5c917f8871f305",
+    "expected-import-files.json": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+    "expected-source-files.json": "0c05aa373a1f22ee743bd129c3565944211b3a779ac8ccb22f8c96f476f09097",
+    "frontier_r123_native_command_trace.patch": "667d456f1c08316ff1020a0a17574c9f2ec36b405377ca188e12ef1fafb941bf",
+    "frontier_r51_spacing_view.patch": "341bcf4bb11c115b077e0193eeaaea7baef38636f4602007c5b35032829a4f62",
+    "frontier_r70_native_battle_hud_layout.patch": "e5f86df3d393472ed6b403459607db9b8cd0e24ec7c64b6961053e5a965e0946",
+    "overlay/frontier_r123_native_command_trace.gd": "8ffbf1b61e6401a953dc00a0b2bf0f4a8dc0d2a41d0510285b9ea62b9cffae60",
+    "overlay/frontier_r51_spacing_view.gd": "663daf6e22e0b6215daa7bb2133f16a8b39bc307ac7e65fde1827d31ec235996",
+    "overlay/frontier_r70_native_battle_hud_layout.gd": "22d4bd1a09d4fab73521bf6500c2028cfe5bb56ab4da47f991735ff74cc7a643",
+    "source-overlay-receipt.json": "4c952082a1104aa06d1b6179315b89cbcef9d23cd4cd938387f1e04214661f13",
+    "web/capture_paid_barracks_once.py": "00766b93d622fab168f1e1b43d9291bf8eb069ca9a6560eb099772481da7acb4",
+    "web/fresh-witness-functions.js": "8bedcab4ec8797afc1dc4f67660ee5cbc79817d05a74684c670f0d94f03a7020",
+    "web/webgl-actual-target-witness.js": "0bbcea52974382c91ab8462f29b83a509cd28d4d9b9e0dd4e07aeb7a0f2f9d06"
+  },
+  "private": true,
+  "public": false,
+  "schema": "vc-r139-current-native-armored-command-web-proof-source/1",
+  "static_syntax_only": true
+}

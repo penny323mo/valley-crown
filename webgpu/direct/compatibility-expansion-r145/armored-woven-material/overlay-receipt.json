@@ -1,0 +1,124 @@
+{
+  "schema": "vc-r145-source-only-woven-leg-overlay/1",
+  "base": "actual R143 private source",
+  "exact_files": [
+    {
+      "path": "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin",
+      "base_sha256": null,
+      "sha256": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+      "bytes": 1872742
+    },
+    {
+      "path": "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin",
+      "base_sha256": null,
+      "sha256": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+      "bytes": 8118019
+    },
+    {
+      "path": "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin",
+      "base_sha256": null,
+      "sha256": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f",
+      "bytes": 1492264
+    },
+    {
+      "path": "art/native-r145-woven/SOURCE-CREDITS.md",
+      "base_sha256": null,
+      "sha256": "981dcbb14810903fc3fb39b9e4e69e84fcf714c27e0a70a6ccbb50725f7d6256",
+      "bytes": 708
+    },
+    {
+      "path": "art/native-r145-woven/source-files.json",
+      "base_sha256": null,
+      "sha256": "b71b9e6ceccc45ea6c5bdf62f02568c29a311d6d6811dbfebab5a27ca88c00c2",
+      "bytes": 869
+    },
+    {
+      "path": "export_presets.cfg",
+      "base_sha256": "ab52502ce02b38b42d9e7363681171fe6ad93fe9d86bdc73f41ca680cc6a2c56",
+      "sha256": "2afd5a54c0421a6480c07847883b40fdf3a92f5c600e6758bf1be5ef9b96b543",
+      "bytes": 4273
+    },
+    {
+      "path": "frontier_r130_native_armored_spear.gd",
+      "base_sha256": "59654c4447819241482d7ff5ba15246aa47980c1016b30768374f7e9f5768613",
+      "sha256": "873716c1523dbb88b8c41b81ebb4005a9dbd24cd651f8f2974e91ca255a95050",
+      "bytes": 17516
+    },
+    {
+      "path": "frontier_r133_armored_leather.gd",
+      "base_sha256": "31943ca3172307a6e36722123432a548a0fcd63a55d019420ea1e9e16bcc00df",
+      "sha256": "90cbbed729cd4312aff8ff21fa616d1b972d2d13602bde657c706200b08c4086",
+      "bytes": 12589
+    },
+    {
+      "path": "frontier_r140_armored_chainmail.gd",
+      "base_sha256": "68fbd0c4f9fd9a5d651617266572b765858f29abf54746e8adc1c792d1ad7238",
+      "sha256": "3034bf2f61ca395332727f6b4ea22c98e01e89e51c822d48863c0a80b09024e9",
+      "bytes": 9667
+    },
+    {
+      "path": "frontier_r145_armored_woven.gd",
+      "base_sha256": null,
+      "sha256": "69f823eb58f96a7393c7f97539ab081b09f4ca04032684cbbbd1e40ed76852f8",
+      "bytes": 7674
+    },
+    {
+      "path": "frontier_r145_armored_woven_detail.gdshader",
+      "base_sha256": null,
+      "sha256": "556024611317854d7953f31d65875232a0f98bf3c5d986292b9d76ad850fc7ed",
+      "bytes": 1823
+    }
+  ],
+  "actual_runtime": false,
+  "raster_verified": false,
+  "source_role_proof_sha": "2fad36c402bb30d52e08b2eecbd02803f4835ef0ee3adf2e437acf7038d3a0a9",
+  "source_official_metadata_sha": "9dec79ec45532b6b7042600fcad8283647dcd3cf39b6e4d69eb0ac5c002f05d0",
+  "source_official_zip_central_tail_sha": "cd2439d8d1a75b78162f6b6687d861b0e2bc1aeec2bfb176e60c44280b6df7ea",
+  "source_original_members": [
+    {
+      "name": "Fabric019_2K-JPG_Color.jpg",
+      "bytes": 1872742,
+      "crc32": "45e8cb13",
+      "sha256": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "original_archive_offset": 3065
+    },
+    {
+      "name": "Fabric019_2K-JPG_NormalGL.jpg",
+      "bytes": 8118019,
+      "crc32": "620116f6",
+      "sha256": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "original_archive_offset": 11732948
+    },
+    {
+      "name": "Fabric019_2K-JPG_Roughness.jpg",
+      "bytes": 1492264,
+      "crc32": "a221b063",
+      "sha256": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f",
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "mode": "L",
+      "original_archive_offset": 20337544
+    }
+  ],
+  "source_license": "CC0 ambientCG Fabric019 https://ambientcg.com/a/Fabric019",
+  "slot_triangles": [
+    1474,
+    2384,
+    349,
+    672,
+    454
+  ],
+  "private_fourth_flag": "--r145-armored-woven-pilot"
+}

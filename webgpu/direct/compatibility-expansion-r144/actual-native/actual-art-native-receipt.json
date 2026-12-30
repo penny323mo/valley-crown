@@ -1,0 +1,355 @@
+{
+  "actual": {
+    "actual_camera": {
+      "applied": true,
+      "basis_unchanged": true,
+      "input_projection_unchanged": true,
+      "new_castle_body": [
+        631.530578613281,
+        190.221176147461,
+        135.33837890625,
+        159.557601928711
+      ],
+      "new_focus": [
+        -8.31296539306641,
+        -88.7485504150391
+      ],
+      "new_size": 19.5,
+      "old_castle_body": [
+        591.942199707031,
+        164.017105102539,
+        85.1322021484375,
+        100.36686706543
+      ],
+      "old_focus": [
+        -10.625,
+        -84.6539840698242
+      ],
+      "old_size": 31.0,
+      "opening": true,
+      "scope": "native actual projected rectangles, not raster or phone quality claim",
+      "stock_types": [
+        0,
+        1,
+        2
+      ],
+      "visible_actor_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "visible_stock_ids": [
+        0,
+        1,
+        3
+      ]
+    },
+    "actual_ground": {
+      "actual_bound": true,
+      "actual_diffuse_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_height_or_query_changed": false,
+      "actual_mask_dimensions": [
+        337,
+        337
+      ],
+      "actual_mature_road_claim": false,
+      "actual_native_hex_mask": true,
+      "actual_native_home_feeders": 60,
+      "actual_normal_dimensions": [
+        2048,
+        2048
+      ],
+      "actual_primary_routes": 18,
+      "actual_raster_verified": false,
+      "actual_same_native_mesh_and_transform": true,
+      "reason": "",
+      "schema": "vc-r142-six-native-2k-ground/1",
+      "source_normal_sha256": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "source_shader_sha256": "574ac23e34ca4a5799110ae652bdd2725b914ca2f2d607a83fc31b2e489f4018"
+    },
+    "actual_keep_optional": {
+      "actual_curtain_masonry": [],
+      "actual_mesh_roles": {
+        "dark_l1": 1260,
+        "dressed_l1": 6702,
+        "iron_l1": 84,
+        "lead_l1": 94,
+        "stone_l1": 7232,
+        "wood_l1": 228
+      },
+      "actual_native_local_bounds": [
+        -1.83013010025024,
+        0.0,
+        -1.22880256175995,
+        3.66026020050049,
+        3.14644479751587,
+        2.75643658638
+      ],
+      "actual_raster_verified": false,
+      "actual_visible_detail": true,
+      "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+      "binding_error": "",
+      "curtain_binding_error": "unmodified six native curtain",
+      "native_2k_structural_slots": [
+        {
+          "arm_pixels": 1024,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+          "normal_pixels": 1024,
+          "role": "stone_l1"
+        }
+      ],
+      "old_query_triangles": 8570,
+      "original_visible_query_body_retained": true,
+      "own_seat": 0,
+      "phone_verified": false,
+      "schema": "vc-r78-native-detailed-keep-bindings/1",
+      "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "source_triangles": 15600,
+      "uniform_fit_scale": 0.112970984769351
+    },
+    "actual_light_optional": {
+      "actual_current_light_properties_bound": true,
+      "actual_ground_shadow_projection_per_world_height_logical_px": [
+        -25.7252197265625,
+        -1.59146118164062
+      ],
+      "actual_live_light": {
+        "actual_shadow_enabled": true,
+        "ambient_color": [
+          0.721568644046783,
+          0.756862759590149,
+          0.776470601558685
+        ],
+        "ambient_energy": 0.490000009536743,
+        "ambient_source": 2,
+        "light_cull_mask": 4294967295,
+        "shadow_bias": 0.0700000002980232,
+        "shadow_blend_splits": false,
+        "shadow_blur": 1.0,
+        "shadow_fade_start": 0.800000011920929,
+        "shadow_max_distance": 100.0,
+        "shadow_mode": 1,
+        "shadow_normal_bias": 1.25,
+        "shadow_opacity": 1.0,
+        "shadow_split_1": 0.360000014305115,
+        "sun_color": [
+          1.0,
+          0.898039221763611,
+          0.788235306739807
+        ],
+        "sun_energy": 1.14999997615814,
+        "sun_rotation_degrees": [
+          -46.9999961853027,
+          39.9999961853027,
+          0.0
+        ]
+      },
+      "actual_model_instance": "-9223371854436104579",
+      "actual_prior_light": {
+        "actual_shadow_enabled": true,
+        "ambient_color": [
+          0.737254917621613,
+          0.721568644046783,
+          0.650980412960052
+        ],
+        "ambient_energy": 0.639999985694885,
+        "ambient_source": 2,
+        "light_cull_mask": 4294967295,
+        "shadow_bias": 0.100000001490116,
+        "shadow_blend_splits": false,
+        "shadow_blur": 1.0,
+        "shadow_fade_start": 0.800000011920929,
+        "shadow_max_distance": 100.0,
+        "shadow_mode": 2,
+        "shadow_normal_bias": 2.0,
+        "shadow_opacity": 1.0,
+        "shadow_split_1": 0.100000001490116,
+        "sun_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sun_energy": 1.02999997138977,
+        "sun_rotation_degrees": [
+          -54.9999961853027,
+          -33.0,
+          0.0
+        ]
+      },
+      "actual_projection_only_not_raster": true,
+      "actual_raster_verified": false,
+      "added_light_count": 0,
+      "changed_native_visibility_or_caster_set": false,
+      "physical_phone_verified": false,
+      "reason": "",
+      "schema": "vc-r142-six-native-directional-depth/1"
+    },
+    "actual_raster": false,
+    "camera_size": 19.5,
+    "failures": [],
+    "homes": [
+      {
+        "native_visible": true,
+        "seat": 0,
+        "totals": [
+          660,
+          840,
+          240
+        ],
+        "view_visible": true
+      },
+      {
+        "native_visible": true,
+        "seat": 1,
+        "totals": [
+          660,
+          840,
+          240
+        ],
+        "view_visible": true
+      },
+      {
+        "native_visible": true,
+        "seat": 2,
+        "totals": [
+          660,
+          840,
+          240
+        ],
+        "view_visible": true
+      },
+      {
+        "native_visible": false,
+        "seat": 3,
+        "totals": [
+          660,
+          840,
+          240
+        ],
+        "view_visible": false
+      },
+      {
+        "native_visible": false,
+        "seat": 4,
+        "totals": [
+          660,
+          840,
+          240
+        ],
+        "view_visible": false
+      },
+      {
+        "native_visible": false,
+        "seat": 5,
+        "totals": [
+          660,
+          840,
+          240
+        ],
+        "view_visible": false
+      }
+    ],
+    "model_identity": "v102_parallel_fronts_equal_neutral_model_v1",
+    "model_instance": "-9223371854436104579",
+    "native_only": true,
+    "neutral": [
+      {
+        "count": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "count": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "count": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "count": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "count": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "count": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      },
+      {
+        "count": 7,
+        "totals": [
+          230,
+          260,
+          85
+        ]
+      }
+    ],
+    "pass": true,
+    "phone": false,
+    "physical_touch": false,
+    "public": false,
+    "schema": "vc-r142-actual-six-native-art-bound/1",
+    "ticks": 0
+  },
+  "actual_browser": false,
+  "actual_native_runs": 1,
+  "actual_raster": false,
+  "base_changed": [],
+  "check_exit": 0,
+  "check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "combined_ai_art_pass_claim": false,
+  "imports_changed": [],
+  "materialization_sha256": "6857df831d0b118a7c96aae6cea0ff99d7f3f69f0d2852efa94637426534f42a",
+  "native_exit": 0,
+  "native_log_sha256": "e7dd5bcbd78980ce21ac28f45798bda6bc1b372bcea5eaead2d92374e252a43a",
+  "public": false,
+  "role": "art",
+  "schema": "vc-r144-actual-art-native-receipt/1",
+  "source_changed": [],
+  "source_errors": false,
+  "source_sha256": "4bfd16da8b6de28ca837372ee3ea10815141d37367c9a8e145a8f555040b63a7",
+  "unexpected_source": [],
+  "verdict": "PASS",
+  "web_admitted": [
+    4
+  ]
+}

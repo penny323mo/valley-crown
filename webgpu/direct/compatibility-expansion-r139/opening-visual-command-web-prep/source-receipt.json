@@ -1,0 +1,20 @@
+{
+  "actual_browser": false,
+  "actual_payment": false,
+  "actual_runtime": false,
+  "actual_screenshot": false,
+  "exact_import_sha256": "cf61ebf2d8532a85db02503cea8191cc5a71555db8527141e0026c5acbc00c4c",
+  "exact_prior_command_harness_sha256": "00766b93d622fab168f1e1b43d9291bf8eb069ca9a6560eb099772481da7acb4",
+  "exact_prior_web_source_receipt_sha256": "14d4f2f77002c882b0f9c987ad9227f666fe46198de3b8406e262c795064d2c0",
+  "exact_source_sha256": "634eaf40f14b5d3f0b834953377748f0e0859f7e93715318460b0170b5e80dce",
+  "files": {
+    "capture_opening_and_paid_barracks_once.py": "93e4ba6f34ff41b7e3b88b62f28f88009b5e385035023a736798b2b9cfdb6d0e",
+    "fresh-witness-functions.js": "8bedcab4ec8797afc1dc4f67660ee5cbc79817d05a74684c670f0d94f03a7020",
+    "webgl-actual-target-witness.js": "0bbcea52974382c91ab8462f29b83a509cd28d4d9b9e0dd4e07aeb7a0f2f9d06"
+  },
+  "private": true,
+  "public": false,
+  "schema": "vc-r139-current-native-opening-visual-and-command-web-proof-source/1",
+  "source_scope": "one optional actual opening raster pre any worker/command inputs; one paid command; fallback post-paid screenshot only if no earlier CDP capture attempt. Visual qualified separate from gameplay HOLD; no exact raster actor pixels or phone claim.",
+  "static_syntax_only": true
+}

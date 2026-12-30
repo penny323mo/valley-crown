@@ -1,0 +1,30 @@
+{
+  "actual_browser": false,
+  "actual_fix_admitted": false,
+  "actual_prior_hold_sha256": "790f99db1b6e6e196e9f11b9268da85ec293367907cabc268d42df708b457f21",
+  "actual_runtime": false,
+  "base_actual_import_sha256": "ba2cd62de85157ad1c8773adc88c18b44c72f573ab88124e27a39eafff727471",
+  "base_actual_source_receipt_sha256": "48f0cf6293851e7c25e5c0845df347c017eeffb6e16091e448bf7a3b04efead5",
+  "limitations": "R131 actual final point inside both observed button rectangles; source intermediate layout churn is real but exact physical no-dispatch cause not proved. No physical fix claim.",
+  "observation_change": "actual exact view _input observer records all current scoped native touch and mouse-left press/release even no button clip; bounded32 rows + actual unordered overlapping controls and ancestry, registration/hover/GUI signal and skipped scope evidence; no consumption/replay",
+  "private": true,
+  "product_change": "R70 alternatives computed pure, one final GridContainer column write per reflow; on actual root native press of enabled current original button, freeze reflow before BaseButton press acquisition, bounded 8s/actual release/cancel/scope/context or geometry exit, resize bypass as before. Existing real Button and native command/placement authority unchanged",
+  "schema": "vc-r137-private-native-stable-command-source/1",
+  "source": {
+    "frontier_r123_native_command_trace.gd": {
+      "after": "8ffbf1b61e6401a953dc00a0b2bf0f4a8dc0d2a41d0510285b9ea62b9cffae60",
+      "before": "5e36ba74a687782248c3bdc93e0920fe900a67fa82ee5b707ae2b579f34dd215",
+      "patch": "667d456f1c08316ff1020a0a17574c9f2ec36b405377ca188e12ef1fafb941bf"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "5298041d52d7fc98efb7bdf6de9a3d0efe6f132ee71737602e637d2822541f1e",
+      "before": "515f012394bde6dcf4b5c9147a5e935b7b14de865122325a2d638dccaa10c66a",
+      "patch": "b25c737f17f18432b26515eab77f9c244aabbe19a258793410bf6cd6d797acdd"
+    },
+    "frontier_r70_native_battle_hud_layout.gd": {
+      "after": "22d4bd1a09d4fab73521bf6500c2028cfe5bb56ab4da47f991735ff74cc7a643",
+      "before": "3acf67596ca3aa68f67d943513a6c24d6bcf3ab85f6c4f22d79363cf85763b1e",
+      "patch": "e5f86df3d393472ed6b403459607db9b8cd0e24ec7c64b6961053e5a965e0946"
+    }
+  }
+}

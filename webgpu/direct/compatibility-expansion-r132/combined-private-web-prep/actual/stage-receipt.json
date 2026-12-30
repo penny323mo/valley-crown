@@ -1,0 +1,68 @@
+{
+  "actual_browser": false,
+  "actual_export": true,
+  "entry": "frontier-r132-combined-private.html",
+  "files": {
+    "boot.mjs": {
+      "bytes": 2603,
+      "path": "boot.mjs",
+      "sha256": "3c1890e4bf011fec163e9bb03f1dbc8880f46ac77cac25b1ea43f81dfef1fb50"
+    },
+    "frontier-r132-combined-private-ccd7613297bcbc8cb05fb8282bb20d7fa7306932cb4fa5b4cf9a9228a689cfcd.pck": {
+      "bytes": 215718052,
+      "path": "frontier-r132-combined-private-ccd7613297bcbc8cb05fb8282bb20d7fa7306932cb4fa5b4cf9a9228a689cfcd.pck",
+      "sha256": "ccd7613297bcbc8cb05fb8282bb20d7fa7306932cb4fa5b4cf9a9228a689cfcd"
+    },
+    "frontier-r132-combined-private.apple-touch-icon.png": {
+      "bytes": 11952,
+      "path": "frontier-r132-combined-private.apple-touch-icon.png",
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r132-combined-private.audio.position.worklet.js": {
+      "bytes": 2973,
+      "path": "frontier-r132-combined-private.audio.position.worklet.js",
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r132-combined-private.audio.worklet.js": {
+      "bytes": 7298,
+      "path": "frontier-r132-combined-private.audio.worklet.js",
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r132-combined-private.html": {
+      "bytes": 2915,
+      "path": "frontier-r132-combined-private.html",
+      "sha256": "e75c21758c2b99de5b4f9c6c607b0bb2a07a8e283fc7fd1107463d4787591064"
+    },
+    "frontier-r132-combined-private.icon.png": {
+      "bytes": 5702,
+      "path": "frontier-r132-combined-private.icon.png",
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r132-combined-private.js": {
+      "bytes": 315759,
+      "path": "frontier-r132-combined-private.js",
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-r132-combined-private.png": {
+      "bytes": 21443,
+      "path": "frontier-r132-combined-private.png",
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r132-combined-private.wasm": {
+      "bytes": 37700666,
+      "path": "frontier-r132-combined-private.wasm",
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "r132-native-manifest.json": {
+      "bytes": 5861,
+      "path": "r132-native-manifest.json",
+      "sha256": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3"
+    }
+  },
+  "manifest_sha256": "10431cba4398ec16190ee971360cae5505d5cc1d6a8a5928a8436d9b42b7cee3",
+  "native_proof_sha256": "37e40f5337900898ee53339a1ed9141194e2e4f55091f28b1a75bb18134bd0dc",
+  "pack_sha256": "ccd7613297bcbc8cb05fb8282bb20d7fa7306932cb4fa5b4cf9a9228a689cfcd",
+  "private": true,
+  "public": false,
+  "schema": "vc-r132-private-stage-receipt/1"
+}

@@ -1,0 +1,49 @@
+{
+  "actual_authority_uniform_set_unchanged": true,
+  "actual_import": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "current_neighbour_paid_and_gate_exclusions_preserved": true,
+  "exact_prior_forecourt_helper_shader_sha256": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+  "future_fixture_sha256": "38e3de1df80af320a0b7b71f4e5f400e1086951b253a0ea11dcf1d88467f7c00",
+  "helper_namespaced": true,
+  "new_overlay": {
+    "frontier_r146_duel_forecourt_ground.gdshader": {
+      "after": "66bada841fce7f47d54553329aaba662a4c205ef275666a61d79fe5f7ee125d2",
+      "before": "dcab65361a6632d0fa44689926088885c8caf6ebbd16a9608eb1ba4202fd409b"
+    },
+    "frontier_r146_duel_organic_court.gd": {
+      "after": "1f5fd31b9711286f589fc2dc2f236b0b11bee2d4aa4c479c1aa140c99b643e89",
+      "before": "6678738064b3b37aa47536c69c73a092842a52e288e0161f54d9116e65b13943"
+    },
+    "frontier_r67_duel_product_materials.gd": {
+      "after": "f72fe7f7492657c422791025867c38f20c6e3e0468959af60646f9b8b71f41b1",
+      "before": "43925ac459d5ca424ed55e1038fb960b7911eb9706c11cdb83d53a5247c55607"
+    }
+  },
+  "prior_actual_art_hold_sha256": "8199765fbed62571ca2b7e1cb368d6035c1bb3b6a5d4113d6e2e147a6163ff80",
+  "prior_actual_raw_log_sha256": "41ba0a627469c47d35dc1ec1e252e0ca2aed5697f8d952e53f024558f6adcbc2",
+  "public": false,
+  "schema": "vc-r164-distinct-duel-shader-helper-correction-source-only/1",
+  "variants": {
+    "r157": {
+      "prior_recipe_sha256": "04787cd76f221d8b5b61c40654dc123b89acae90b38545c270ba3ea2704d5f53",
+      "source_count": 2450,
+      "source_sha256": "26d8ccc9314f70216f567ecb533883f648ee9dc51b36efe6e503aa8545c8ba84"
+    },
+    "r162": {
+      "full_count": 3363,
+      "full_sha256": "443c14bdbcfacf3dcd0cbe5d192cccc19288858880365c9a19f31c2c2baadf00",
+      "prior_recipe_sha256": "3909ef0308430aac079d38f1be935f16802e5fa3bc1f164f89e69be6d712240d",
+      "source_count": 2488,
+      "source_sha256": "8872ddde61ebadb3ddaef7be9007878a8bf16d11ceed95562e9b393a32578094"
+    },
+    "r163": {
+      "full_count": 3366,
+      "full_sha256": "270d55219ed90f78922d2fb75d88c34a3912d19663522334a9f3544d656de7e4",
+      "prior_recipe_sha256": "b0163324f08e068148fc4405dad68222aabbaeaa2c169906c8fb2edb7d761685",
+      "source_count": 2491,
+      "source_sha256": "ec0adff2e7c0f1a99bb2b7201a53ab060a03164304e9074e3d258390caa5b235"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "actual_parser": false,
+  "actual_phone": false,
+  "actual_r142_continue_disabled": true,
+  "actual_restore_verified": false,
+  "actual_runtime": false,
+  "actual_web": false,
+  "base_actual_browser_persistence_receipt_sha256": "c315e12565ac39b206375b5d4ab72ad8c4ed11047ae166776d30d81a4e238b06",
+  "base_actual_import_receipt_sha256": "09bef54cf6ee996319ec464cf10c7f6f42eca248825673c9a9a4887fae9db286",
+  "base_source_receipt_sha256": "642e8042673a94f3583c105c5c4372c227c9547da8a51947d06480578c6cb25a",
+  "canonical_live_digest_equality_required": true,
+  "changed_source": {
+    "frontier_r118_spacing_records_title.gd": {
+      "after": "bc848b9a3e8cec84f20078bff4e112332914e860da9fc5fab4478fab44668370",
+      "before": "c334a2e439ff8c3202eadf4f11c33883ca7dee772db755f2254431f25d16c64c",
+      "patch_sha256": "96a812ddc35158ac3a2e2c2d6a231342bf16d0a2b1e7250c71cbcf8cbbd92967"
+    },
+    "frontier_r121_native_save_observer.gd": {
+      "after": "9f981ae5ba7429d462538a4eeb949241a617bd0b59f850965d9312079726eed1",
+      "before": "d44e509394dbd10860f0970c75bd6d28430fe9fd812adf28e185d203aa24595d",
+      "patch_sha256": "87d388d087c2f1bda0c64306d96cd322006bf9e669544cfeb162a8647963bae4"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "9df2cff2028dc4d203efe748ad1f8fba66516e5f0d9b778d0daa5f51e538c857",
+      "before": "f51e605b9544c6ef590ace058bd9e6616c2f900c7705aaae1962f962843e6e4d",
+      "patch_sha256": "75bb77fbf9c5e23525c130eb7953031ad4e3c4389e0eabf3bcb94888c96f10e0"
+    }
+  },
+  "continue_requires_verified_selected_row_and_explicit_click": true,
+  "current_native_armor_hud_stable_trace_unchanged": true,
+  "default_continue_enabled": false,
+  "expected_import_count": 788,
+  "expected_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_source_count": 2422,
+  "expected_source_files_sha256": "55aa9ada4d9069cee44ca6cdfbe8420c0f2e9bfc1688c502e5adfd3042f0ea7a",
+  "explicit_private_continue_arg": "--r148-native-continue-private",
+  "native_restore_helper_unchanged": true,
+  "native_save_namespace_codec_session_model_unchanged": true,
+  "no_new_uid_or_imports_expected": true,
+  "no_raw_slot_id_digest_or_payload_in_readback": true,
+  "no_storage_write_on_continue": true,
+  "prior_r142_actual_same_origin_persistence_pass": true,
+  "prior_r142_actual_saved_tick": 59,
+  "private": true,
+  "private_slot_namespace": "valley-crown.realm.session.four-r118-private.v1.",
+  "public": false,
+  "restore_stays_paused_until_real_resume": true,
+  "schema": "vc-r148-private-native-continue-source-overlay/1",
+  "source_only": true
+}

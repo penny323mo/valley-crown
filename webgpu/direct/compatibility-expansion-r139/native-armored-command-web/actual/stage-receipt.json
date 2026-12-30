@@ -1,0 +1,112 @@
+{
+  "actual_export_sha256": "d0a357a1aa4230aa8405b41d49c370202dad878ceac553ee4a706bf32c27f013",
+  "actual_native_art_proof_sha256": "01e9243f25108fa2222bd2ad1080057c5717658523cae3acad280adcb707fc7a",
+  "browser": false,
+  "entry": "frontier-four-r139-native-playable-private.html",
+  "files": {
+    "frontier-four-r139-native-playable-private.html": {
+      "bytes": 2995,
+      "sha256": "a8b3ceed8d8772cd887ffc65d1a4ecf49ae0b8f76ec2a877138e04dbf3de3792"
+    },
+    "frontier-r139-native-playable-private-a1cdda3089460d1c7f658ea4f7bf7832e421ad86aa9d2557489c26f5ae054651.pck": {
+      "bytes": 222059772,
+      "sha256": "a1cdda3089460d1c7f658ea4f7bf7832e421ad86aa9d2557489c26f5ae054651"
+    },
+    "frontier-r139-native-playable-private.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r139-native-playable-private.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r139-native-playable-private.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r139-native-playable-private.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r139-native-playable-private.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-r139-native-playable-private.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r139-native-playable-private.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "native-only-manifest.json": {
+      "bytes": 3533,
+      "sha256": "ca7c7d504d244bc75621a25ebec82ca9597c328f83a948aeff66187a14e1b096"
+    },
+    "passive-host-source.json": {
+      "bytes": 353,
+      "sha256": "efaf3d3275cff6fc76d93576d3ab2e183f8b4cd65f5f711d150a055235d1df2c"
+    },
+    "runtime/native-only-boot.mjs": {
+      "bytes": 6696,
+      "sha256": "bf35f7b09f38f35384bb0836ec8c3c1c4d5de2ab12db692c6730c88ff9b5a9e8"
+    },
+    "runtime/r65-frame-attest.mjs": {
+      "bytes": 2736,
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+    },
+    "runtime/r83-startup-admission.mjs": {
+      "bytes": 26113,
+      "sha256": "aad557bbe48c03d302c4882b370c8fec004093e34a505dd80c077eaae0f2117c"
+    },
+    "runtime/wait-current-four-native-aim-r90.mjs": {
+      "bytes": 3612,
+      "sha256": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f"
+    }
+  },
+  "manifest_sha256": "ca7c7d504d244bc75621a25ebec82ca9597c328f83a948aeff66187a14e1b096",
+  "native_observation_pair": {
+    "actual_current_ground_shaders_packed": {
+      "frontier_v14_civic_product_district_ground.gdshader": {
+        "bytes": 47733,
+        "sha256": "d19079e3a8405a2a3ef9c983d766bab2113340ef291894b03da0fe850b3024af"
+      },
+      "frontier_v14_civic_product_ground.gdshader": {
+        "bytes": 41637,
+        "sha256": "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5"
+      },
+      "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+        "bytes": 50651,
+        "sha256": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237"
+      }
+    },
+    "actual_current_r139_native_hud_receipt_sha256": "8850b22b7aeafb61a74fb1219eec6348289b027b9c8009280596f67e671fa4cd",
+    "actual_current_r139_native_hud_signal_pass": true,
+    "actual_native_barracks_payment_verified": false,
+    "actual_native_barracks_signal_only": true,
+    "actual_native_physical_input_verified": false,
+    "actual_native_raster": false,
+    "actual_native_stable_layout_frames": 3,
+    "actual_prior_atlas_pixels": 512,
+    "actual_prior_body_triangles": 5333,
+    "actual_prior_leather_triangles": 349,
+    "actual_prior_r127_hud_signal_pass": true,
+    "actual_prior_r131_ground_light_pass": true,
+    "actual_prior_r136_body_leather_pass": true,
+    "actual_r127_hud_receipt_sha256": "b555a33c837c05c60e7403c03b2e85ecf277d2d78010a63e1ea834a003d87493",
+    "actual_r131_native_receipt_sha256": "b724c6d0dfad3e864c1ef1e1f3ee4a311c855d6639c51052f013f41b100e8092",
+    "actual_r136_native_receipt_sha256": "01e9243f25108fa2222bd2ad1080057c5717658523cae3acad280adcb707fc7a",
+    "current_r139_actual_web_quality_unverified": true,
+    "current_r139_native_combined_proof": false,
+    "current_r139_stable_physical_command_verified": false,
+    "full_hd_body_claim": false,
+    "native_observation_engine": "Godot 4.6.3.stable.official.7d41c59c4",
+    "quality_admitted": false
+  },
+  "native_only_private": true,
+  "pack_sha256": "a1cdda3089460d1c7f658ea4f7bf7832e421ad86aa9d2557489c26f5ae054651",
+  "private": true,
+  "public": false,
+  "schema": "vc-r139-native-only-stage-receipt/1"
+}

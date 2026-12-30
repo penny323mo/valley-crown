@@ -1,0 +1,49 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_native_prior_sha256": "37e40f5337900898ee53339a1ed9141194e2e4f55091f28b1a75bb18134bd0dc",
+  "files": {
+    "README.md": {
+      "bytes": 3358,
+      "sha256": "324c4b908f6b1b02b5fa4c59153f8da4e046a18de7708d0041f2fc00c0dc6673"
+    },
+    "boot.template.mjs": {
+      "bytes": 2568,
+      "sha256": "a71f2081f236eb1c84c6cabcc000712a7a43a90889452cd2d93f04f341936dcf"
+    },
+    "export_once.sh": {
+      "bytes": 909,
+      "sha256": "cccc784310062ab2d202ac09b45bea9587777fee993a4f1ba85664fd4542b7ad"
+    },
+    "frontier_r121_native_match_router.gd": {
+      "bytes": 11638,
+      "sha256": "830db7219e29c5bc3fe909728b23a1049ffd9a017bad9115e831816e273b0a27"
+    },
+    "opening_once.py": {
+      "bytes": 10898,
+      "sha256": "c72ea6f856208648258d4213b4f812a79814a0dc2005fede16032b62dcacb3c4"
+    },
+    "prepare_export.py": {
+      "bytes": 3286,
+      "sha256": "dd5faa7519f8e1ccd183f84138f384a5bdde148f74ca99208cb8aeb2c5a10da7"
+    },
+    "stage.py": {
+      "bytes": 6522,
+      "sha256": "4136782741efb17319e7d13e1cc6dd12a5252d54de1cd27eae4ec789e3e93c1b"
+    }
+  },
+  "imports": 788,
+  "new_router_sha256": "830db7219e29c5bc3fe909728b23a1049ffd9a017bad9115e831816e273b0a27",
+  "prior_web_admitted": [
+    4
+  ],
+  "private_web_admitted": [
+    2,
+    4,
+    6
+  ],
+  "public": false,
+  "schema": "vc-r132-source-only-private-combined-web-recipe/1",
+  "source_count": 2443,
+  "source_only": true
+}

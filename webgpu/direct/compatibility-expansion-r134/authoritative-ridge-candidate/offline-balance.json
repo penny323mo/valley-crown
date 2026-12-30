@@ -1,0 +1,757 @@
+{
+  "schema": "vc-r134-source-derived-offline-existing-ridge-balance/1",
+  "source_only": true,
+  "existing_map_identity": "v15_civic_crossroads_4p_geometry_v1",
+  "existing_model_scope": "vc-r50-timber-reserved-contacts/1",
+  "private_visual_seed": 1,
+  "actual_existing_prior_native_opening_stock_row_match_count": 20,
+  "actual_existing_prior_native_opening_stock_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "actual_prior_receipt_sha256": "ada542f267f20c49fb3f8294cdea40704a90416cdcc280d6e14fd10797886dbb",
+  "source_home_coordinates_and_budget": [
+    {
+      "seat": 0,
+      "keep": [
+        72,
+        0
+      ],
+      "entry": [
+        66,
+        0
+      ],
+      "resource_totals": [
+        660,
+        840,
+        240
+      ],
+      "stocks": [
+        {
+          "id": 0,
+          "kind": 0,
+          "cell": [
+            57,
+            10
+          ],
+          "source_amount": 330,
+          "radius": 1
+        },
+        {
+          "id": 1,
+          "kind": 1,
+          "cell": [
+            60,
+            1
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 2,
+          "kind": 2,
+          "cell": [
+            58,
+            -9
+          ],
+          "source_amount": 120,
+          "radius": 1
+        },
+        {
+          "id": 3,
+          "kind": 2,
+          "cell": [
+            92,
+            13
+          ],
+          "source_amount": 120,
+          "radius": 1
+        },
+        {
+          "id": 4,
+          "kind": 1,
+          "cell": [
+            76,
+            -8
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 5,
+          "kind": 0,
+          "cell": [
+            85,
+            -13
+          ],
+          "source_amount": 330,
+          "radius": 1
+        },
+        {
+          "id": 6,
+          "kind": 1,
+          "cell": [
+            93,
+            18
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 7,
+          "kind": 1,
+          "cell": [
+            93,
+            6
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 8,
+          "kind": 1,
+          "cell": [
+            93,
+            -6
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 9,
+          "kind": 1,
+          "cell": [
+            93,
+            -18
+          ],
+          "source_amount": 140,
+          "radius": 2
+        }
+      ]
+    },
+    {
+      "seat": 1,
+      "keep": [
+        0,
+        72
+      ],
+      "entry": [
+        0,
+        66
+      ],
+      "resource_totals": [
+        660,
+        840,
+        240
+      ],
+      "stocks": [
+        {
+          "id": 10,
+          "kind": 0,
+          "cell": [
+            10,
+            57
+          ],
+          "source_amount": 330,
+          "radius": 1
+        },
+        {
+          "id": 11,
+          "kind": 1,
+          "cell": [
+            1,
+            60
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 12,
+          "kind": 2,
+          "cell": [
+            -9,
+            58
+          ],
+          "source_amount": 120,
+          "radius": 1
+        },
+        {
+          "id": 13,
+          "kind": 2,
+          "cell": [
+            13,
+            92
+          ],
+          "source_amount": 120,
+          "radius": 1
+        },
+        {
+          "id": 14,
+          "kind": 1,
+          "cell": [
+            -8,
+            76
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 15,
+          "kind": 0,
+          "cell": [
+            -13,
+            85
+          ],
+          "source_amount": 330,
+          "radius": 1
+        },
+        {
+          "id": 16,
+          "kind": 1,
+          "cell": [
+            18,
+            93
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 17,
+          "kind": 1,
+          "cell": [
+            6,
+            93
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 18,
+          "kind": 1,
+          "cell": [
+            -6,
+            93
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 19,
+          "kind": 1,
+          "cell": [
+            -18,
+            93
+          ],
+          "source_amount": 140,
+          "radius": 2
+        }
+      ]
+    },
+    {
+      "seat": 2,
+      "keep": [
+        -72,
+        0
+      ],
+      "entry": [
+        -66,
+        0
+      ],
+      "resource_totals": [
+        660,
+        840,
+        240
+      ],
+      "stocks": [
+        {
+          "id": 20,
+          "kind": 0,
+          "cell": [
+            -57,
+            -10
+          ],
+          "source_amount": 330,
+          "radius": 1
+        },
+        {
+          "id": 21,
+          "kind": 1,
+          "cell": [
+            -60,
+            -1
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 22,
+          "kind": 2,
+          "cell": [
+            -58,
+            9
+          ],
+          "source_amount": 120,
+          "radius": 1
+        },
+        {
+          "id": 23,
+          "kind": 2,
+          "cell": [
+            -92,
+            -13
+          ],
+          "source_amount": 120,
+          "radius": 1
+        },
+        {
+          "id": 24,
+          "kind": 1,
+          "cell": [
+            -76,
+            8
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 25,
+          "kind": 0,
+          "cell": [
+            -85,
+            13
+          ],
+          "source_amount": 330,
+          "radius": 1
+        },
+        {
+          "id": 26,
+          "kind": 1,
+          "cell": [
+            -93,
+            -18
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 27,
+          "kind": 1,
+          "cell": [
+            -93,
+            -6
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 28,
+          "kind": 1,
+          "cell": [
+            -93,
+            6
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 29,
+          "kind": 1,
+          "cell": [
+            -93,
+            18
+          ],
+          "source_amount": 140,
+          "radius": 2
+        }
+      ]
+    },
+    {
+      "seat": 3,
+      "keep": [
+        0,
+        -72
+      ],
+      "entry": [
+        0,
+        -66
+      ],
+      "resource_totals": [
+        660,
+        840,
+        240
+      ],
+      "stocks": [
+        {
+          "id": 30,
+          "kind": 0,
+          "cell": [
+            -10,
+            -57
+          ],
+          "source_amount": 330,
+          "radius": 1
+        },
+        {
+          "id": 31,
+          "kind": 1,
+          "cell": [
+            -1,
+            -60
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 32,
+          "kind": 2,
+          "cell": [
+            9,
+            -58
+          ],
+          "source_amount": 120,
+          "radius": 1
+        },
+        {
+          "id": 33,
+          "kind": 2,
+          "cell": [
+            -13,
+            -92
+          ],
+          "source_amount": 120,
+          "radius": 1
+        },
+        {
+          "id": 34,
+          "kind": 1,
+          "cell": [
+            8,
+            -76
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 35,
+          "kind": 0,
+          "cell": [
+            13,
+            -85
+          ],
+          "source_amount": 330,
+          "radius": 1
+        },
+        {
+          "id": 36,
+          "kind": 1,
+          "cell": [
+            -18,
+            -93
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 37,
+          "kind": 1,
+          "cell": [
+            -6,
+            -93
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 38,
+          "kind": 1,
+          "cell": [
+            6,
+            -93
+          ],
+          "source_amount": 140,
+          "radius": 2
+        },
+        {
+          "id": 39,
+          "kind": 1,
+          "cell": [
+            18,
+            -93
+          ],
+          "source_amount": 140,
+          "radius": 2
+        }
+      ]
+    }
+  ],
+  "ratio_of_expected_ridge_cells_to_inner_map": 0.02768166089965398,
+  "source_expected_1800_orbit_family_before_exact_protected_checks": [
+    {
+      "source_candidate_center": [
+        30,
+        24
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        36,
+        30
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        42,
+        36
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        48,
+        42
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        54,
+        48
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        60,
+        54
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        66,
+        60
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        72,
+        66
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        78,
+        72
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        84,
+        78
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        90,
+        84
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        96,
+        90
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        102,
+        96
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    },
+    {
+      "source_candidate_center": [
+        108,
+        102
+      ],
+      "radii": [
+        8,
+        12
+      ],
+      "cells": 1800,
+      "quadrant_counts": [
+        450,
+        450,
+        450,
+        450
+      ]
+    }
+  ],
+  "not_actual_selected_mask": true,
+  "source_geometry_sha256": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1",
+  "base_layout_sha256": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+  "source_native_accepted_map_checks": [
+    "all whole orbit ridge cells previously walkable and outside union of each home district+stock radius3+artery neighbor+flag radius9+all possible pocket masks",
+    "source adds static_solid before model allocation and requires BFS reachable_count==old_walkable-ridge_count, rejects broken orbit",
+    "source _valley_square_static_valid requires all home districts connected, each stock reachable and actual width3 lanes clear",
+    "later actual resource model _attach_open_fields rejects severed routes for all seats",
+    "R134 modifies no model or map; resource/entry/build/pathing/save equal to original exactly by unchanged source"
+  ],
+  "source_visual_projection_guard": "Current exact original mask only; runtime triangle projection clipping against original whole square cells, no new walkable obstruction. No actual new scene yet."
+}

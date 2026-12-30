@@ -1,0 +1,52 @@
+{
+  "R159_receipt_sha256": "3a92a9ee358222e3ef7d663abf33a3b1259b9aea667bbd2803c49337f53cc298",
+  "R161_receipt_sha256": "d0d7b28609b885d15fc9a353f007cf5b52fdfefd965960cc281d38d2fe68a3a0",
+  "actual_browser": false,
+  "actual_import": false,
+  "actual_runtime": false,
+  "base_R162_receipt_sha256": "3909ef0308430aac079d38f1be935f16802e5fa3bc1f164f89e69be6d712240d",
+  "expected_import_count": 788,
+  "expected_import_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_pre_import_full_count": 3366,
+  "expected_pre_import_full_sha256": "8fe3d3b00e69524216e808b56601a13895d7dce8e6a89bda81a94d62b5362b2b",
+  "expected_source_count": 2491,
+  "expected_source_sha256": "a27baead3e5f5c016f5d0467758c78e6ccffd8115b72126a72039dbb428905bd",
+  "future_web_runtime_not_part_of_native_source_ledger": {
+    "contract": "Ship exact r161-canvas-budget.mjs as manifest verified runtime file; static import; after exact manifest/config/source bytes checked, before Engine constructor/init, call mountNativeCanvasBudget(document.getElementById(\"canvas\")); use new Engine({...cfg,canvasResizePolicy:0}), retain same official generated cfg and official JS/WASM bytes; native args include both --r126-native-quality-private and --r161-native-clarity-private. Keep all existing native-only/passive witness args. Dispose budget on boot catch. Native receipt under existing title.r126_native_render_quality key uses new schema vc-r161-native-adaptive-clarity/1, actual cap and requested resources; actual GPU target requires real existing GL witness. No absolute freshness or phone performance claims.",
+    "file": "r161-canvas-budget.mjs",
+    "sha256": "99d2f6d1af1efbf50d8b9b44ef03fbc3064f16e54a4e545aab963c001c3ba454"
+  },
+  "overlay": {
+    "frontier_r159_archer_wool.gdshader": {
+      "after": "5bb9f3137596489130dabaf7b877efd411a5df35ec606d0bd9f180430fc96df7",
+      "before": null
+    },
+    "frontier_r159_native_archer_wool.gd": {
+      "after": "21953ea6aecdae6aadb0a481063e2815fcea18554685089ee6c0f45935ee91e4",
+      "before": null
+    },
+    "frontier_r161_native_render_quality.gd": {
+      "after": "8142b69b1f126eeed126f66192a57ef1985f69475b6d43aa73385330aa10b10a",
+      "before": null
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "5e0ee771b28b406ae75e5f3898772bab75af4544cde489557def8ceddb4be2fd",
+      "before": "388a2660411739958b93f1972036cc25d4992d620f6d2c900fd70c1060c6faa8"
+    }
+  },
+  "private_flags": [
+    "--r126-native-quality-private",
+    "--r161-native-clarity-private",
+    "--r159-archer-wool-private"
+  ],
+  "private_native_admitted": [
+    2,
+    4,
+    6
+  ],
+  "public": false,
+  "schema": "vc-r163-all-mode-private-archer-clarity-source-only/1",
+  "web_admitted": [
+    4
+  ]
+}

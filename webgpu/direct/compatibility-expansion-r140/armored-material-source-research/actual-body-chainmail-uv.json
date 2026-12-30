@@ -1,0 +1,156 @@
+{
+  "geometry_pin": "b81c8f076dd469fee2b28d55035171651de9cf034c78a358148d62ba9a661cc6",
+  "actual_source_atlas_sha256": "1e7d0e33fee32b16c630f9528c965acc6ac003e43d8830c310ce5969ed13697d",
+  "triangles": 672,
+  "all_nondegenerate_original_uv": true,
+  "actual_source_uv_pixel_bounds": [
+    [
+      388.0,
+      132.0
+    ],
+    [
+      508.0,
+      252.0
+    ]
+  ],
+  "cw_indices_sha256": "f136cf7035b0bd39826eda7a66318dc3ce16ecaad46285156eb0b8d2780b8b4e",
+  "rest_world_actor_scale": 0.68,
+  "rest_world_surface_area": 0.11277841031551361,
+  "rest_world_aabb": [
+    [
+      -0.14178971946239471,
+      0.9936992526054382,
+      -0.12024635076522827
+    ],
+    [
+      0.14178971946239471,
+      1.0813040733337402,
+      0.07081476598978043
+    ]
+  ],
+  "old_uvtile_per_world_m_percentiles": [
+    0.15355412662029266,
+    1.042053461074829,
+    3.29022753238678,
+    6.010147333145142,
+    7.747990965843201,
+    11.359160423278809,
+    11.661487579345703
+  ],
+  "atlas_luma_autocorrelation_top_x": [
+    [
+      5,
+      0.9271581291120745
+    ],
+    [
+      17,
+      0.8717290623311593
+    ],
+    [
+      10,
+      0.7539944569667044
+    ],
+    [
+      12,
+      0.6698481222969598
+    ],
+    [
+      15,
+      0.5322410032305829
+    ],
+    [
+      7,
+      0.4395255313679709
+    ],
+    [
+      20,
+      0.3147596705218775
+    ],
+    [
+      2,
+      0.22170039213853562
+    ]
+  ],
+  "atlas_luma_autocorrelation_top_y": [
+    [
+      7,
+      0.9613506994988816
+    ],
+    [
+      14,
+      0.8710538767443409
+    ],
+    [
+      15,
+      0.7673553544016863
+    ],
+    [
+      8,
+      0.6160127310926432
+    ],
+    [
+      6,
+      0.30548976457717847
+    ],
+    [
+      13,
+      0.16699018501786925
+    ],
+    [
+      16,
+      0.054318448026539866
+    ],
+    [
+      20,
+      0.043382151054780084
+    ]
+  ],
+  "old_atlas_pattern_estimate_not_physical_measurement": true,
+  "source_current_r139_raw_sha256": "b81c8f076dd469fee2b28d55035171651de9cf034c78a358148d62ba9a661cc6",
+  "same_current_R136_raw": true,
+  "source_uv_welded_positions": 336,
+  "source_uv_corners": 2016,
+  "same_welded_position_conflicting_uv_pairs": 0,
+  "official_color_preview_sha256": "27d55cd2ed8df86869f83645e2441de20d5ab97138921aa681e2244f4157befd",
+  "official_preview_dimensions": [
+    2048,
+    2048
+  ],
+  "official_preview_spatial_frequency_x_peaks": [
+    16,
+    8,
+    32,
+    40,
+    80,
+    48,
+    64,
+    24
+  ],
+  "official_preview_spatial_frequency_y_peaks": [
+    16,
+    32,
+    48,
+    64,
+    80,
+    96,
+    128,
+    144
+  ],
+  "visible_pattern_approx_wave_cycles_xy": [
+    8,
+    16
+  ],
+  "old_ring_pattern_density_per_world_m_estimate": [
+    153.85977172851562,
+    109.89983694893972
+  ],
+  "physical_tile_design_m": 0.0870049414096733,
+  "uv2_scale_from_native_actor_world_geometry": 1.9123657749350298,
+  "new_rotated_designed_wave_density_per_m": [
+    183.89760099558097,
+    91.94880049779049
+  ],
+  "official_tile_dimensions_unknown": true,
+  "source_uv2_rule": "q=UV0*4-(3,1); UV2=(-q.y,q.x)*scale; new GL normal XY=(new.y,-new.x) back in original tangent frame",
+  "opaque_dark_backing_retained": true
+}

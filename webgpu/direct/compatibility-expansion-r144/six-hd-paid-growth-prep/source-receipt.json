@@ -1,0 +1,90 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_native": false,
+  "base_source_count": 2443,
+  "estimated_independent_copy_bytes": 24515815,
+  "estimated_shared_immutable_bytes": 270334397,
+  "expected_source_count": 2448,
+  "expected_source_sha256": "4bfd16da8b6de28ca837372ee3ea10815141d37367c9a8e145a8f555040b63a7",
+  "overlay": {
+    "frontier_r135_parallel_growth.gd": {
+      "after_sha256": "b36c788f6a747b90477012e908a567620cffa52d843d1c9900c63575e0fbc1a4",
+      "before_sha256": null,
+      "bytes": 2529,
+      "folder": "vc-r135-six-paid-expansion-prep",
+      "role": "ai"
+    },
+    "frontier_r142_six_detailed_keep.gd": {
+      "after_sha256": "9ac05f2bbc9d93baed79303ece4146eeca7e87d2c134bd31b63f33a071b6623f",
+      "before_sha256": null,
+      "bytes": 2904,
+      "folder": "vc-r142-six-native-hd-parity-prep",
+      "role": "art"
+    },
+    "frontier_r142_six_ground.gdshader": {
+      "after_sha256": "574ac23e34ca4a5799110ae652bdd2725b914ca2f2d607a83fc31b2e489f4018",
+      "before_sha256": null,
+      "bytes": 42014,
+      "folder": "vc-r142-six-native-hd-parity-prep",
+      "role": "art"
+    },
+    "frontier_r142_six_ground_atlas.gd": {
+      "after_sha256": "7a18f533ce7970c72a4e516d912b1708d760d8bae0d290559df4c0fe79593070",
+      "before_sha256": null,
+      "bytes": 4654,
+      "folder": "vc-r142-six-native-hd-parity-prep",
+      "role": "art"
+    },
+    "frontier_r142_six_materials.gd": {
+      "after_sha256": "928243b31afd1e0e426dae9c4cab0a60a30069d326d0bbea67e725791fc15a3e",
+      "before_sha256": null,
+      "bytes": 8739,
+      "folder": "vc-r142-six-native-hd-parity-prep",
+      "role": "art"
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after_sha256": "c7c6869fe9a59c89dd9564aede56f676d577866f19ff1d495fa6669060caec33",
+      "before_sha256": "b38621824b443088bfee2f6dfca6ff3af0f4668840e7f6ba935f775c5525aee7",
+      "bytes": 2514,
+      "folder": "vc-r135-six-paid-expansion-prep",
+      "role": "ai"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after_sha256": "e5d69dee8979db69ab69d7b3e343082c76dc50ca446b89895143cfa3d05e6789",
+      "before_sha256": "4f0e3d6ba6629192b04c19c02533df4372446383f6af1c17ead405e100d9e505",
+      "bytes": 22206,
+      "folder": "vc-r142-six-native-hd-parity-prep",
+      "role": "art"
+    }
+  },
+  "prior_current_source_sha256": "45055d74b16deb1517d9cd10befb3a5c8e298d942351c99425c65f7997b613d7",
+  "prior_import_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "prior_native_receipt_sha256": "37e40f5337900898ee53339a1ed9141194e2e4f55091f28b1a75bb18134bd0dc",
+  "prior_private_web_receipt_sha256": "9fa1f54428e6af7e7c3589012e7faf1ae08872d5d4f2182bbd2cd923cd784d20",
+  "prior_router_sha256": "609ce0387f9c3da20f80c45788f89c7962b468e38bd68c616771d7d9fea4f132",
+  "private_native_admitted": [
+    2,
+    4,
+    6
+  ],
+  "public": false,
+  "receipts": {
+    "ai": {
+      "fixture_sha256": "816509f824bd73821774796d0590b8e573be7a3313bc2698bf352b13fd8b0bba",
+      "folder": "vc-r135-six-paid-expansion-prep",
+      "sha256": "bd9c024692b4d35d13c28b3eeacb69d5fe1521cda213a64b4c6f0a00fe4e19cd"
+    },
+    "art": {
+      "fixture_sha256": "56ca418f0d115168bf2a39b14b372b47b27bb234ecba6a5931e0952f797b6131",
+      "folder": "vc-r142-six-native-hd-parity-prep",
+      "sha256": "6ba94a000a3488b1542dc177c3ca96537ed3c0bb734ff48d715f8bd04324cc5e"
+    }
+  },
+  "schema": "vc-r144-six-hd-paid-growth-native-source-only/1",
+  "source_only": true,
+  "unchanged_import_count": 788,
+  "web_admitted": [
+    4
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "actual_original_maps": {
+    "boulder_01_arm_1k.jpg.bin": {
+      "rgb_percentiles": [
+        [
+          124.0,
+          204.0,
+          0.0
+        ],
+        [
+          173.0,
+          212.0,
+          0.0
+        ],
+        [
+          219.0,
+          224.0,
+          0.0
+        ],
+        [
+          249.0,
+          231.0,
+          1.0
+        ],
+        [
+          254.0,
+          237.0,
+          3.0
+        ]
+      ],
+      "sha256": "c57187c5746b6be913fa53846cb44ff78743e7ca5000f131c9627b99563c2b87",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "boulder_01_diff_2k.jpg.bin": {
+      "rgb_percentiles": [
+        [
+          79.0,
+          62.0,
+          44.0
+        ],
+        [
+          100.0,
+          80.0,
+          59.0
+        ],
+        [
+          115.0,
+          94.0,
+          74.0
+        ],
+        [
+          128.0,
+          106.0,
+          87.0
+        ],
+        [
+          144.0,
+          121.0,
+          103.0
+        ]
+      ],
+      "sha256": "90bbaa17c1fe0254d2b0b6e5148264fa834953a72724d566f14af029eebe3ca3",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "boulder_01_nor_gl_1k.jpg.bin": {
+      "rgb_percentiles": [
+        [
+          97.0,
+          96.0,
+          220.0
+        ],
+        [
+          112.0,
+          112.0,
+          231.0
+        ],
+        [
+          127.0,
+          127.0,
+          240.0
+        ],
+        [
+          143.0,
+          143.0,
+          246.0
+        ],
+        [
+          159.0,
+          159.0,
+          251.0
+        ]
+      ],
+      "sha256": "0810cf6e89d89bb6eb065b4d2e2855288f5dcbd2c15c6e40ab90d462021b50aa",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "actual_previous_opening_png_sha256": "3ee7d1032dfa77c08685dc30de06ff237c4e3ebb109d5c96d5bf96eedc2391a9",
+  "actual_previous_opening_receipt_sha256": "dc999b38d25b74419ca4bb48a1296a36b8eef15f20b64866880e9fb4a4dbae4e",
+  "actual_previous_ore_visual_logical_rect": [
+    167.769470214844,
+    256.922088623047,
+    51.0791320800781,
+    59.3063049316406
+  ],
+  "actual_source_diffuse_median_rgb": [
+    115.0,
+    94.0,
+    74.0
+  ],
+  "illustrative_only_not_linearized_godot_raster": true,
+  "illustrative_source_median_times_candidate_tint": [
+    83.95,
+    84.6,
+    85.84
+  ],
+  "illustrative_source_median_times_old_tint": [
+    104.65,
+    91.18,
+    76.96
+  ],
+  "schema": "vc-r151-native-source-material-evidence/1",
+  "source_rgb_percentile_order": [
+    10,
+    25,
+    50,
+    75,
+    90
+  ]
+}

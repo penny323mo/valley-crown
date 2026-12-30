@@ -1,0 +1,31 @@
+{
+  "schema": "vc-r133-leather-additive-r130-anchors/1",
+  "r130_helper_base_sha256": "f9f265c378c5d3e5edfd16e9780b894051913ae19b9e16c965542a63194a6ab5",
+  "r130_helper_result_sha256": "740dc6d6efa896e44ba7fe3c0e309d866e720edc83c21826832b0473c6eaff0b",
+  "hooks": [
+    {
+      "before": "const CAP=3",
+      "after": "const CAP=3\nconst R133Leather=preload(\"res://frontier_r133_armored_leather.gd\")\nvar r133_leather=R133Leather.new()"
+    },
+    {
+      "before": "func reset():\n for row:Dictionary in bound.values():_restore(row)",
+      "after": "func reset():\n for row:Dictionary in bound.values():_restore(row)\n r133_leather.reset()"
+    },
+    {
+      "before": "if detail==null:_load();return\n for r:Dictionary in chosen:",
+      "after": "if detail==null:_load();return\n if r133_leather.enabled() and not r133_leather.finalized:\n  detail=r133_leather.step(detail,raw_material,held_material)\n  if not r133_leather.finalized:return\n for r:Dictionary in chosen:"
+    },
+    {
+      "before": "\"actual_runtime_visual_qualified\":false,\"actual_raster_verified\":false}",
+      "after": "\"actual_runtime_visual_qualified\":false,\"actual_raster_verified\":false,\"native_leather_semantic_source\":r133_leather.receipt(detail,rows.size())}"
+    }
+  ],
+  "preset_base_sha256": "1524625395a542bcb38c463452adc8a5fe1bee92f638185959da107efdd2fff9",
+  "preset_result_sha256": "3cf0491ed11d1b7ba24520d86e25bc2ca8b53cd53166a933ac0b883949f32b58",
+  "include_filters": [
+    "art/native-r133-actor-leather/*.bin",
+    "art/native-r133-actor-leather/*.md",
+    "art/native-r133-actor-leather/*.json"
+  ],
+  "private_opt_in": "--r130-armored-spear-pilot --r133-armored-leather-pilot"
+}

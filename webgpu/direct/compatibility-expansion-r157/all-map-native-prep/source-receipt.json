@@ -1,0 +1,107 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_import": false,
+  "actual_runtime": false,
+  "base_full_sha256": "777105b9b6f5097fcc9c44f8991a689362c0e861f43d4edd080f8d0d784648c5",
+  "baseline_files_count": 3302,
+  "baseline_source_count": 2448,
+  "estimated_independent_copy_bytes": 24578199,
+  "estimated_shared_immutable_bytes": 270334397,
+  "expected_import_count": 788,
+  "expected_import_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_source_count": 2450,
+  "expected_source_sha256": "9959edabd25fa7627330a02644b8ebae4af74533cf629676b68bb840505fc177",
+  "fixtures": {
+    "ai": {
+      "folder": "vc-r152-six-wood-reserve-macro-prep",
+      "name": "proof_r152_parallel_wood_reserve.gd",
+      "sha256": "a672b8f4293743e033958c03e30e96dcbb0fa29b0d9a5e413cdf0774bfb1bd31"
+    },
+    "art": {
+      "folder": "vc-r146-duel-visual-parity-prep",
+      "name": "proof_r146_duel_native_art.gd",
+      "sha256": "b400ef8e6e2bc6dd3fbc52f0a9b5fbdcfa6762967f1494ff67b6692789ada02a"
+    }
+  },
+  "native_admitted": [
+    2,
+    4,
+    6
+  ],
+  "overlay": {
+    "frontier_r146_duel_forecourt_ground.gdshader": {
+      "before_sha256": null,
+      "bytes": 43981,
+      "folder": "vc-r146-duel-visual-parity-prep",
+      "role": "art",
+      "sha256": "dcab65361a6632d0fa44689926088885c8caf6ebbd16a9608eb1ba4202fd409b"
+    },
+    "frontier_r146_duel_organic_court.gd": {
+      "before_sha256": null,
+      "bytes": 3044,
+      "folder": "vc-r146-duel-visual-parity-prep",
+      "role": "art",
+      "sha256": "6678738064b3b37aa47536c69c73a092842a52e288e0161f54d9116e65b13943"
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "before_sha256": "c7c6869fe9a59c89dd9564aede56f676d577866f19ff1d495fa6669060caec33",
+      "bytes": 8733,
+      "folder": "vc-r152-six-wood-reserve-macro-prep",
+      "role": "ai",
+      "sha256": "6ff1612bc8d78e51898ff403c852ceb29918d418f4ae659c1057f6a9177d6bf3"
+    },
+    "frontier_r62_duel_art_view.gd": {
+      "before_sha256": "2999a30c33fba36bf1882968f3d53d7c57c975d5c9c63e053c7e743632604032",
+      "bytes": 33722,
+      "folder": "vc-r146-duel-visual-parity-prep",
+      "role": "art",
+      "sha256": "c49876cfe13a9785f3dc3932fdeee96ff17201c279d48fa60bdaeccefcccc9f9"
+    },
+    "frontier_r62_duel_district_contact.gd": {
+      "before_sha256": "1241e0ecb99be35e0286a6e7c05d5b742a540058bf8e67926b2bb8875b5784ed",
+      "bytes": 16385,
+      "folder": "vc-r146-duel-visual-parity-prep",
+      "role": "art",
+      "sha256": "e47f8a7f94f3085e4d30b010f575c01a81f184ee9a0496747250777a1d514543"
+    },
+    "frontier_r62_duel_gate_forecourt.gd": {
+      "before_sha256": "3d6c62dd0f95f02fd4948b91debba6b6e646821afd18a3dbb577b9269f6e9fa1",
+      "bytes": 9308,
+      "folder": "vc-r146-duel-visual-parity-prep",
+      "role": "art",
+      "sha256": "4123f81e9af1190b5e3a9b1546c58bca7a1255ff73a1fd540b030e2f645bbcb6"
+    },
+    "frontier_r67_duel_product_materials.gd": {
+      "before_sha256": "2865f9e917494536f53ba8c93999c03b919d8fdcbb625cd18be99528c4d8bc6e",
+      "bytes": 15303,
+      "folder": "vc-r146-duel-visual-parity-prep",
+      "role": "art",
+      "sha256": "43925ac459d5ca424ed55e1038fb960b7911eb9706c11cdb83d53a5247c55607"
+    },
+    "frontier_r83_duel_detailed_keep.gd": {
+      "before_sha256": "70e273600966c7d22ee7b56a4785723a4cdca4b71b280684de3d8a3537bbccd6",
+      "bytes": 15907,
+      "folder": "vc-r146-duel-visual-parity-prep",
+      "role": "art",
+      "sha256": "a99c786ab5a6227c305944e12db9ae07d48e1c284347a70f5242bd47fcb79690"
+    }
+  },
+  "pins": {
+    "vc-r127-four-native-quality-hud-private-source/actual-import-files.json": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+    "vc-r144-six-hd-paid-growth-native-actual/actual-ai-native-receipt.json": "9734e447fe28e67a4c6d667599d0a1105238f84c2ba7e42a05c320577bc1acca",
+    "vc-r144-six-hd-paid-growth-native-actual/actual-art-native-receipt.json": "fe251ae6711f099f5944e76cd0a50a07d3a1fbeb42eda595f22941bd555f3948",
+    "vc-r144-six-hd-paid-growth-native-actual/ai-native.log": "2a090c17259854a8b217827154476bbb29657db46826771d713af52742061360",
+    "vc-r144-six-hd-paid-growth-native-actual/materialization.json": "6857df831d0b118a7c96aae6cea0ff99d7f3f69f0d2852efa94637426534f42a",
+    "vc-r144-six-hd-paid-growth-prep/expected-source-files.json": "4bfd16da8b6de28ca837372ee3ea10815141d37367c9a8e145a8f555040b63a7",
+    "vc-r146-duel-visual-parity-prep/source-receipt.json": "b074e7e642d81044e3107a01818d983354774ffc5c0669b6386ee2599daf9f50",
+    "vc-r152-six-wood-reserve-macro-prep/source-receipt.json": "82fb15bec449a725f76a100dfdb275cf85a39d592f440329b7fac64f986ce1b4"
+  },
+  "public": false,
+  "router_sha256": "609ce0387f9c3da20f80c45788f89c7962b468e38bd68c616771d7d9fea4f132",
+  "schema": "vc-r157-integrated-all-map-native-source-only/1",
+  "six_art_view_preserved_sha256": "e5d69dee8979db69ab69d7b3e343082c76dc50ca446b89895143cfa3d05e6789",
+  "web_admitted": [
+    4
+  ]
+}

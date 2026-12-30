@@ -1,0 +1,46 @@
+{
+  "actual_native_restore_verified": false,
+  "actual_parser": false,
+  "actual_runtime": false,
+  "all_4_r147_anchors_preserved": true,
+  "all_r143_source_outside_additive_view_and_exact_2_save_scripts_preserved": true,
+  "base_r143_actual_import_receipt_sha256": "9561a34294aba33c3a9e3eea6f90ab9123c0fb375fcc93d662a72e9c2afd0ce4",
+  "base_r143_source_receipt_sha256": "728b43489cfaf742f35ed6f027a6544f88157845c8de1c807da7434d1fc5e441",
+  "exact_intermediate_r147_plus_r142_view_sha256": "d003c2fff648ababb6c583225fa8099b0682c92f3752db9eed7490a1cece8003",
+  "expected_new_uid_paths": [
+    "frontier_r147_native_paid_work_cues.gd.uid",
+    "frontier_r121_native_save_observer.gd.uid"
+  ],
+  "expected_pre_import_source_count": 2435,
+  "expected_pre_import_source_files_sha256": "7dd6440f2f926879dc54c1a56bd30a2eb6b64633e93c1b8cf280d3590934ca5e",
+  "explicit_private_continue_arg": "--r148-native-continue-private",
+  "forward_changed_source": {
+    "frontier_r118_spacing_records_title.gd": {
+      "after": "bc848b9a3e8cec84f20078bff4e112332914e860da9fc5fab4478fab44668370",
+      "before": "10b354268a54198cc036948b7ed8632543a9e8d9533b6155e2e8e90f422c1a70"
+    },
+    "frontier_r121_native_save_observer.gd": {
+      "after": "9f981ae5ba7429d462538a4eeb949241a617bd0b59f850965d9312079726eed1",
+      "before": null
+    },
+    "frontier_r147_native_paid_work_cues.gd": {
+      "after": "c544b391c60a1099a626e1ab8eeddec12d8379f10c726efffd9e726a3d07b239",
+      "before": null
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "5fd58d1314def46ca18467d950d2e752f6147fb3e2e9c5b2393fa045a76890e3",
+      "before": "ed1d09b645296535cfeaeca02075d7277c56be7ed3db91160455679816a9154b"
+    }
+  },
+  "forward_view_patch_sha256": "e66883ba354812d1b07391fca9260bd71804dc1982eecc4db64209ade26eb000",
+  "forward_view_sha256": "5fd58d1314def46ca18467d950d2e752f6147fb3e2e9c5b2393fa045a76890e3",
+  "public": false,
+  "r142_actual_browser_persistence_receipt_sha256": "c315e12565ac39b206375b5d4ab72ad8c4ed11047ae166776d30d81a4e238b06",
+  "r142_save_then_r148_source_receipt_sha256": "c357cfcd88d311fbbbc96080c8b500aa76e2c64bd1b2beb5886eb12f46103d54",
+  "r147_exact_current_view_sha256": "2b80ad76737ddbfcf9840ca91d2ff45e259b38e0eb8c0b4de935112efb797e33",
+  "r147_source_overlay_receipt_sha256": "1718841a50e53fd6e014a4e0eda6bb56d996ad624b3e98171e3f34d5446d52c6",
+  "same_prior_import_bytes": true,
+  "schema": "vc-r148-r143-r147-forward-continue-source-overlay/1",
+  "source_only": true,
+  "zero_fuzz_patch_and_reverse_equality": true
+}

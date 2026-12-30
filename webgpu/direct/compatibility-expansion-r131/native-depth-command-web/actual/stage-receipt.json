@@ -1,0 +1,204 @@
+{
+  "actual_export_sha256": "f28df44fbd032878f5a76904aa8f1cda171fe84a34a064a1e0801463c0f10b23",
+  "actual_native_art_proof_sha256": "b724c6d0dfad3e864c1ef1e1f3ee4a311c855d6639c51052f013f41b100e8092",
+  "browser": false,
+  "entry": "frontier-four-r131-native-playable-private.html",
+  "files": {
+    "frontier-four-r131-native-playable-private.html": {
+      "bytes": 2995,
+      "sha256": "00aa53a1bfd96ea3f1fb846d0e6e71b523f90fb924fd54793a218708ae533c71"
+    },
+    "frontier-r131-native-playable-private-b613eabbb453ee02a64dd64b7f907c95737cdd02aebe44d7fa1d15c5e4f84cb1.pck": {
+      "bytes": 215311368,
+      "sha256": "b613eabbb453ee02a64dd64b7f907c95737cdd02aebe44d7fa1d15c5e4f84cb1"
+    },
+    "frontier-r131-native-playable-private.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r131-native-playable-private.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r131-native-playable-private.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r131-native-playable-private.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r131-native-playable-private.js": {
+      "bytes": 315759,
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    "frontier-r131-native-playable-private.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r131-native-playable-private.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "native-only-manifest.json": {
+      "bytes": 6110,
+      "sha256": "a1517f4b69ffd56f741261353de2fc93d1faeeb3b1cb337086999882ca0fae9d"
+    },
+    "passive-host-source.json": {
+      "bytes": 353,
+      "sha256": "a7c06df4314f76fb0d0c6ff574835ee1f5a3c9f9ff9f033f86b5f58a3b0feb72"
+    },
+    "runtime/native-only-boot.mjs": {
+      "bytes": 6556,
+      "sha256": "5c0e4a8ff023d13a6420c92cc43ba91fe6a462c39ae474cc1da8a0c1c25a9b7d"
+    },
+    "runtime/r65-frame-attest.mjs": {
+      "bytes": 2736,
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+    },
+    "runtime/r83-startup-admission.mjs": {
+      "bytes": 26113,
+      "sha256": "bc9aac6c8262bd6e1ac16d9878043412f60a56232e177eb1e8b72bea3351baf4"
+    },
+    "runtime/wait-current-four-native-aim-r90.mjs": {
+      "bytes": 3612,
+      "sha256": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f"
+    }
+  },
+  "manifest_sha256": "a1517f4b69ffd56f741261353de2fc93d1faeeb3b1cb337086999882ca0fae9d",
+  "native_observation_pair": {
+    "actual_current_ground_shaders_packed": {
+      "frontier_v14_civic_product_district_ground.gdshader": {
+        "bytes": 47733,
+        "sha256": "d19079e3a8405a2a3ef9c983d766bab2113340ef291894b03da0fe850b3024af"
+      },
+      "frontier_v14_civic_product_ground.gdshader": {
+        "bytes": 41637,
+        "sha256": "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5"
+      },
+      "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+        "bytes": 50651,
+        "sha256": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237"
+      }
+    },
+    "actual_current_native_receipt_sha256": "b724c6d0dfad3e864c1ef1e1f3ee4a311c855d6639c51052f013f41b100e8092",
+    "actual_ground_source": {
+      "actual_native_mask_identity": true,
+      "actual_native_texture_identity": true,
+      "actual_normal_maps_bound": true,
+      "actual_shader_sha256": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+      "ground_boundary_profile": "vc-r101-continuous-broad-legal-decor/1",
+      "ground_material_profile": "vc-r95-original-photo-relief-2k/1",
+      "ground_photo_response_profile": "vc-r130-authentic-biome-material-footprint/1",
+      "native_ground_actual_bound": true,
+      "normal_source_pixels": [
+        2048,
+        2048
+      ],
+      "normal_source_sha256": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "source_pixels": [
+        2048,
+        2048
+      ],
+      "source_sha": [
+        "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+        "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+      ]
+    },
+    "actual_lighting": {
+      "actual_current_light_properties_bound": true,
+      "actual_ground_shadow_projection_per_world_height_logical_px": [
+        -42.4671325683594,
+        -2.62713623046875
+      ],
+      "actual_live_light": {
+        "actual_shadow_enabled": true,
+        "ambient_color": [
+          0.721568644046783,
+          0.756862759590149,
+          0.776470601558685
+        ],
+        "ambient_energy": 0.490000009536743,
+        "ambient_source": 2,
+        "light_cull_mask": 4294967295,
+        "shadow_bias": 0.0700000002980232,
+        "shadow_blend_splits": false,
+        "shadow_blur": 1.0,
+        "shadow_fade_start": 0.800000011920929,
+        "shadow_max_distance": 100.0,
+        "shadow_mode": 1,
+        "shadow_normal_bias": 1.25,
+        "shadow_opacity": 1.0,
+        "shadow_split_1": 0.360000014305115,
+        "sun_color": [
+          1.0,
+          0.898039221763611,
+          0.788235306739807
+        ],
+        "sun_energy": 1.14999997615814,
+        "sun_rotation_degrees": [
+          -46.9999961853027,
+          39.9999961853027,
+          0.0
+        ]
+      },
+      "actual_model_instance": "-9223371845091195178",
+      "actual_prior_light": {
+        "actual_shadow_enabled": true,
+        "ambient_color": [
+          0.737254917621613,
+          0.721568644046783,
+          0.650980412960052
+        ],
+        "ambient_energy": 0.639999985694885,
+        "ambient_source": 2,
+        "light_cull_mask": 4294967295,
+        "shadow_bias": 0.100000001490116,
+        "shadow_blend_splits": false,
+        "shadow_blur": 1.0,
+        "shadow_fade_start": 0.800000011920929,
+        "shadow_max_distance": 100.0,
+        "shadow_mode": 2,
+        "shadow_normal_bias": 2.0,
+        "shadow_opacity": 1.0,
+        "shadow_split_1": 0.100000001490116,
+        "sun_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sun_energy": 1.02999997138977,
+        "sun_rotation_degrees": [
+          -54.9999961853027,
+          -33.0,
+          0.0
+        ]
+      },
+      "actual_projection_only_not_raster": true,
+      "actual_raster_verified": false,
+      "actual_world_directional_count": 1,
+      "actual_world_environment_count": 1,
+      "added_light_count": 0,
+      "changed_native_visibility_or_caster_set": false,
+      "physical_phone_verified": false,
+      "reason": "",
+      "schema": "vc-r130-native-directional-depth/1"
+    },
+    "actual_native_raster": false,
+    "actual_native_trace_idle": true,
+    "actual_paid_barracks_verified": false,
+    "actual_r131_native_ground_depth_pass": true,
+    "current_r131_actual_web_quality_unverified": true,
+    "native_observation_engine": "Godot 4.6.3.stable.official.7d41c59c4",
+    "prior_r127_actual_browser_receipt_sha256": "f410688d4b26a669fb97a7bf77bf25027d5f8556bafde91a689d5bedbffb202b",
+    "quality_admitted": false
+  },
+  "native_only_private": true,
+  "pack_sha256": "b613eabbb453ee02a64dd64b7f907c95737cdd02aebe44d7fa1d15c5e4f84cb1",
+  "private": true,
+  "public": false,
+  "schema": "vc-r131-native-only-stage-receipt/1"
+}

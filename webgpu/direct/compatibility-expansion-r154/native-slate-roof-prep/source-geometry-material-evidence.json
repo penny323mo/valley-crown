@@ -1,0 +1,49 @@
+{
+  "exact_source_role": "lead_l1",
+  "matched_existing_source_maps": {
+    "arm": {
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "path": "art/native-r80-paid-halls/roof_slates_02_arm_r66_1k.jpg.bin",
+      "sha256": "057f0be2136690ea9cc141829a56f144021f004337662bd877a636e1434d0568"
+    },
+    "diff": {
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "path": "art/native-r80-paid-halls/roof_slates_02_diff_2k.jpg.bin",
+      "sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4"
+    },
+    "normal": {
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "path": "art/native-r80-paid-halls/roof_slates_02_nor_gl_r66_1k.jpg.bin",
+      "sha256": "aa776f439d73918958eb7e33700fb8423232d56272edfe14508b97ceb3a23b5b"
+    }
+  },
+  "material_interpretation": "slate cladding chosen for actual mainly20-40deg pitches; original role name retained as source identity, not continued lead photo or same lead metal PBR",
+  "old_uv_repeats_per_native_metre_at_actual_r139_fit": 4.113432205870699,
+  "old_uv_v_more_vertical_area_fraction": 0.5558409584227342,
+  "schema": "vc-r154-authored-roof-source-geometry-evidence/1",
+  "scope": "offline original GLB exact source vertices only; no Godot or actual new raster",
+  "source_degenerate_triangles": 8,
+  "source_downward_area_fraction": 0.031089982269903057,
+  "source_glb_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+  "source_map_credit_sha256": "399255a56502ff1b6a89a62874dc0514d18b6743cc1b0c81ceae607cd1a436b8",
+  "source_map_provenance_sha256": "b217af0adfa6373845a964f720220b94cbd6c7af9608af970b4d65a72cce273f",
+  "source_pitch_area_fractions": {
+    "0-10": 0.062179964539806114,
+    "10-20": 0.0,
+    "20-30": 0.5449995828704945,
+    "30-40": 0.3819790770374594,
+    "40-50": 0.0,
+    "50-91": 0.0108413755522397
+  },
+  "source_triangles": 94,
+  "source_vertices": 94
+}

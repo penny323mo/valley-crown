@@ -1,0 +1,246 @@
+{
+  "actual_import": false,
+  "actual_prior_r134_native_proof_sha256": "6d78ff20380131d6e7aa8440235d794bcaf2428ad382ec78a09fa62a0ce6f5ec",
+  "actual_raster": false,
+  "actual_runtime": false,
+  "allowed_new_source_uid_sidecars_only_after_actual_import": [
+    "frontier_r140_armored_chainmail.gd.uid",
+    "frontier_r140_armored_chainmail_detail.gdshader.uid"
+  ],
+  "base_actual_import_manifest_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "base_actual_import_receipt_sha256": "cf61ebf2d8532a85db02503cea8191cc5a71555db8527141e0026c5acbc00c4c",
+  "base_actual_source_manifest_sha256": "0c05aa373a1f22ee743bd129c3565944211b3a779ac8ccb22f8c96f476f09097",
+  "base_source_receipt_sha256": "634eaf40f14b5d3f0b834953377748f0e0859f7e93715318460b0170b5e80dce",
+  "canonical_changed": false,
+  "changed_source": {
+    "art/native-r140-chainmail/Chainmail004_2K-JPG_Color.jpg.bin": {
+      "after": "f655ebd708a5d06959dac95a3ff060b2b234fb881123aad111fbc939ae095b7d",
+      "before": null,
+      "bytes": 3574363,
+      "lane": "R140 chainmail"
+    },
+    "art/native-r140-chainmail/Chainmail004_2K-JPG_NormalGL.jpg.bin": {
+      "after": "193cfb9877797d92b31fe4bac045268a74f869218a399f3fec26dd8263e713ce",
+      "before": null,
+      "bytes": 4923342,
+      "lane": "R140 chainmail"
+    },
+    "art/native-r140-chainmail/Chainmail004_2K_Roughness-Metalness-Opacity.png.bin": {
+      "after": "78124decb42d09f50fb84649f5b7a6423e1e0a6ccd67018775811d02a3c8e5bb",
+      "before": null,
+      "bytes": 3293247,
+      "lane": "R140 chainmail"
+    },
+    "art/native-r140-chainmail/SOURCE-CREDITS.md": {
+      "after": "7c5cbefe0a0728ad9641890a87826015d5f9bc0786f7b4370a78ff3fcd8c7ccd",
+      "before": null,
+      "bytes": 947,
+      "lane": "R140 chainmail"
+    },
+    "art/native-r140-chainmail/SOURCE-RECEIPT.json": {
+      "after": "a61740af5c42f24d4c7e48c452651036d3174d74ed1dce1ce0b1080ace407162",
+      "before": null,
+      "bytes": 4519,
+      "lane": "R140 chainmail"
+    },
+    "export_presets.cfg": {
+      "after": "ab52502ce02b38b42d9e7363681171fe6ad93fe9d86bdc73f41ca680cc6a2c56",
+      "before": "974989551d111d33b397f0172f63f6624bbde46363a6dd734f5d7c230abc4e5a",
+      "bytes": 4189,
+      "lane": "R140 chainmail"
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "after": "59654c4447819241482d7ff5ba15246aa47980c1016b30768374f7e9f5768613",
+      "before": "740dc6d6efa896e44ba7fe3c0e309d866e720edc83c21826832b0473c6eaff0b",
+      "bytes": 17178,
+      "lane": "R140 chainmail"
+    },
+    "frontier_r133_armored_leather.gd": {
+      "after": "31943ca3172307a6e36722123432a548a0fcd63a55d019420ea1e9e16bcc00df",
+      "before": "eebe949a66edce1b7ff2cdf50e74831e824f9c4b8967a42e7db620ec7f50aad1",
+      "bytes": 11530,
+      "lane": "R140 chainmail"
+    },
+    "frontier_r134_existing_r50_ridges.gd": {
+      "after": "0496d3825c03dc6289d96ca8a0d33f9074e0c2a5691c95b4c92c76b1d3bf06be",
+      "before": null,
+      "bytes": 9559,
+      "lane": "R141 authoritative ridges"
+    },
+    "frontier_r134_existing_r50_ridges.gd.uid": {
+      "after": "bf2dd8684d2b76ec7e8360c2031567bb49ac074a27fde4955b639aeb076dcca3",
+      "before": null,
+      "bytes": 20,
+      "lane": "R141 authoritative ridges"
+    },
+    "frontier_r134_existing_r50_ridges.gdshader": {
+      "after": "1963edde0f5d8ce10f76a8ae84534c769e7695c4d17e9796c036e0cfdb087bd4",
+      "before": null,
+      "bytes": 3279,
+      "lane": "R141 authoritative ridges"
+    },
+    "frontier_r134_existing_r50_ridges.gdshader.uid": {
+      "after": "f8276974ce9ae0d844115fe4997b6c6addf7a930dbee49d13f86ccd73be0a1cc",
+      "before": null,
+      "bytes": 20,
+      "lane": "R141 authoritative ridges"
+    },
+    "frontier_r140_armored_chainmail.gd": {
+      "after": "68fbd0c4f9fd9a5d651617266572b765858f29abf54746e8adc1c792d1ad7238",
+      "before": null,
+      "bytes": 7790,
+      "lane": "R140 chainmail"
+    },
+    "frontier_r140_armored_chainmail_detail.gdshader": {
+      "after": "91fa6f4973b2edfc84c21198dfb1c5059b85c6741171678a34e80d2f8a6e18ab",
+      "before": null,
+      "bytes": 1653,
+      "lane": "R140 chainmail"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "ed1d09b645296535cfeaeca02075d7277c56be7ed3db91160455679816a9154b",
+      "before": "663daf6e22e0b6215daa7bb2133f16a8b39bc307ac7e65fde1827d31ec235996",
+      "bytes": 45202,
+      "lane": "R141 authoritative ridges"
+    }
+  },
+  "exact_original_dependency_pins": {
+    "art/frontier_donor/man-at-arms.glb": {
+      "base_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+      "combined_expected_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468"
+    },
+    "art/frontier_donor/man-at-arms_base.png": {
+      "base_sha256": "1e7d0e33fee32b16c630f9528c965acc6ac003e43d8830c310ce5969ed13697d",
+      "combined_expected_sha256": "1e7d0e33fee32b16c630f9528c965acc6ac003e43d8830c310ce5969ed13697d"
+    },
+    "art/frontier_donor/man-at-arms_metal-rough.png": {
+      "base_sha256": "a3c3d0b01b5e8cf57c74bd54b96d754885674232bed616ec63462496007cd792",
+      "combined_expected_sha256": "a3c3d0b01b5e8cf57c74bd54b96d754885674232bed616ec63462496007cd792"
+    },
+    "art/frontier_donor/man-at-arms_normal.png": {
+      "base_sha256": "f40cd1b72bac836317c8b48711601b0ba0458e987c083395da8ae0d477893e4f",
+      "combined_expected_sha256": "f40cd1b72bac836317c8b48711601b0ba0458e987c083395da8ae0d477893e4f"
+    },
+    "art/frontier_units/spearman-role-art.glb": {
+      "base_sha256": "3fcaa584746aab8b6819324c23cd0cf63d6e4f85dd03a3d32f3d3b6492ae59ef",
+      "combined_expected_sha256": "3fcaa584746aab8b6819324c23cd0cf63d6e4f85dd03a3d32f3d3b6492ae59ef"
+    },
+    "art/frontier_units/spearman.glb": {
+      "base_sha256": "b8c3771d00fe23903a1626f3b6f07ccc32157425c8a00b4f6eceb59a0e4bddc1",
+      "combined_expected_sha256": "b8c3771d00fe23903a1626f3b6f07ccc32157425c8a00b4f6eceb59a0e4bddc1"
+    },
+    "art/native-r115-worker-clothing/brown_leather_albedo_2k.jpg.bin": {
+      "base_sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+      "combined_expected_sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8"
+    },
+    "art/native-r130-actor-body/man-at-arms-skinned-body.bin": {
+      "base_sha256": "b81c8f076dd469fee2b28d55035171651de9cf034c78a358148d62ba9a661cc6",
+      "combined_expected_sha256": "b81c8f076dd469fee2b28d55035171651de9cf034c78a358148d62ba9a661cc6"
+    },
+    "art/native-r133-actor-leather/brown_leather_nor_gl_2k.jpg.bin": {
+      "base_sha256": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+      "combined_expected_sha256": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98"
+    },
+    "art/native-r133-actor-leather/brown_leather_rough_2k.jpg.bin": {
+      "base_sha256": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+      "combined_expected_sha256": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83"
+    },
+    "art/native-r70-hd/SOURCE-CREDITS.json": {
+      "base_sha256": "9ef426a8817fcd53980d5a03050fa433b03b3b3d57352e3a449466a57593f08a",
+      "combined_expected_sha256": "9ef426a8817fcd53980d5a03050fa433b03b3b3d57352e3a449466a57593f08a"
+    },
+    "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin": {
+      "base_sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "combined_expected_sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+    },
+    "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin": {
+      "base_sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "combined_expected_sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+    },
+    "art/native-r82-environment/POLYHAVEN-OFFICIAL-SOURCE-MANIFEST.json": {
+      "base_sha256": "bb53ff9502bb889c844cd9e26f97142f7cea2dcd40e086827f1abb019f18c04f",
+      "combined_expected_sha256": "bb53ff9502bb889c844cd9e26f97142f7cea2dcd40e086827f1abb019f18c04f"
+    },
+    "art/native-r82-environment/R95-ORIGINAL-NORMAL-SOURCE-CREDITS.json": {
+      "base_sha256": "0251303fee4b5b496126a0dcdecea8eacd0e8d7ef85f4c144c09b41e9e9a62db",
+      "combined_expected_sha256": "0251303fee4b5b496126a0dcdecea8eacd0e8d7ef85f4c144c09b41e9e9a62db"
+    },
+    "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin": {
+      "base_sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "combined_expected_sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+    },
+    "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin": {
+      "base_sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "combined_expected_sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+    },
+    "frontier_map_layout.gd": {
+      "base_sha256": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+      "combined_expected_sha256": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b"
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "base_sha256": "740dc6d6efa896e44ba7fe3c0e309d866e720edc83c21826832b0473c6eaff0b",
+      "combined_expected_sha256": "59654c4447819241482d7ff5ba15246aa47980c1016b30768374f7e9f5768613"
+    },
+    "frontier_r133_armored_leather.gd": {
+      "base_sha256": "eebe949a66edce1b7ff2cdf50e74831e824f9c4b8967a42e7db620ec7f50aad1",
+      "combined_expected_sha256": "31943ca3172307a6e36722123432a548a0fcd63a55d019420ea1e9e16bcc00df"
+    },
+    "frontier_r133_armored_leather_detail.gdshader": {
+      "base_sha256": "4d638f8d997295f79c73a3651cb5f286202c1082e2e99b4d741330cbc5173060",
+      "combined_expected_sha256": "4d638f8d997295f79c73a3651cb5f286202c1082e2e99b4d741330cbc5173060"
+    },
+    "frontier_r50_timber_reserved_contacts_candidate.gd": {
+      "base_sha256": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6",
+      "combined_expected_sha256": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6"
+    },
+    "frontier_r51_spacing_scope.gd": {
+      "base_sha256": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+      "combined_expected_sha256": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "base_sha256": "663daf6e22e0b6215daa7bb2133f16a8b39bc307ac7e65fde1827d31ec235996",
+      "combined_expected_sha256": "ed1d09b645296535cfeaeca02075d7277c56be7ed3db91160455679816a9154b"
+    },
+    "frontier_r70_native_four_hd.gd": {
+      "base_sha256": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+      "combined_expected_sha256": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442"
+    },
+    "frontier_r82_native_environment.gd": {
+      "base_sha256": "146e670dd7991076737bf608a09a3569271a271d4638143c48b5a4b22e2d77f1",
+      "combined_expected_sha256": "146e670dd7991076737bf608a09a3569271a271d4638143c48b5a4b22e2d77f1"
+    },
+    "frontier_team_match.gd": {
+      "base_sha256": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+      "combined_expected_sha256": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874"
+    },
+    "frontier_team_view.gd": {
+      "base_sha256": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+      "combined_expected_sha256": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f"
+    },
+    "frontier_v15_civic_crossroads_geometry.gd": {
+      "base_sha256": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1",
+      "combined_expected_sha256": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1"
+    },
+    "frontier_v15_crossroads_ridge.gd": {
+      "base_sha256": "793dd61c0d06d935af0bcea917424021ad8a188f871a6f3ec577a116262b86e1",
+      "combined_expected_sha256": "793dd61c0d06d935af0bcea917424021ad8a188f871a6f3ec577a116262b86e1"
+    }
+  },
+  "expected_import_manifest_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_pre_import_full_manifest_sha256": "c313bc245b7f4ca3d5260464c94cd725bd6632433f86b059d8333414b70b1f24",
+  "expected_source_manifest_sha256": "c4a0e6244ce74a6df41a2138628d5201b106558c7322938262ab71101ea70d3a",
+  "full_count_pre_import": 3306,
+  "no_theory_runtime_claim": true,
+  "private_actor_cli_flags": [
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot"
+  ],
+  "public": false,
+  "r140_source_overlay_receipt_sha256": "d45ee1941b4679dfca90b5f95696e24ae1a823f5e0a33017954432eec9bb67fe",
+  "r141_source_overlay_receipt_sha256": "8bdf2260f51c9d631065e4a351c1e6d5074e95f412dee1d7f563b9134363c13e",
+  "ridge_scope": "exact original R141 private-by-build seed1/native current fog and original blocked authority; no invented CLI flag",
+  "schema": "vc-r143-r139-chainmail-ridge-private-source-overlay/1",
+  "source_count_pre_import": 2431,
+  "unchanged_import_count_expected": 788
+}

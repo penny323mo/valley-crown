@@ -1,0 +1,16 @@
+# R132 exact private same-canvas native route admission
+Source-only preparation. No actual Godot parse/export/browser or deployment.
+Actual prior R128 receipt 37e40f5337900898ee53339a1ed9141194e2e4f55091f28b1a75bb18134bd0dc
+is PASS native 2P/6P current source, actual 45W housing, 8F deposit, movement and return, not browser physical input.
+
+R132 changes only private route router source: immutable WEB admission 2/4/6, additive read-only current-scene native scope and clipped visible actual button positions/IDs. Existing route admission, current model/AI checks, actual per-route native model, real fog sizes/counts and route epochs remain authoritative. Router timer is always-processing for pause/confirm; no render replacement, command callback, generated click, stale packet retarget, hidden enemy info or changes to economy, fog, coords, material assets, 4P source. Distinct current route observation cleared simultaneously with retired mode globals. Native original/default/public remains 4; exact original R128 proof source WEB admitted 4 never modified. Private Web route is not public or admitted for release. New parser still must pass.
+
+One output directory:
+bash /workspace/scratch/539b1a9434de/vc-r132-combined-private-web-prep/export_once.sh /workspace/scratch/539b1a9434de/vc-r132-combined-private-web-actual
+
+Verifies all actual R128 private source 2443 entries, 788 imports, original native proof/materialization/source pins. Independent imported binary caches and scripts/config ≤110MB, immutable original binary asset hardlinks only. One Godot4.6.3 check then one export ≤200s if check succeeds. Actual new pack authoritative resource remaps, every payload MD5, retained source/import SHA and original source unchanged, R102 layout JSON packed exact; generated route UID sidecars enumerated. No old PCK fallback. Stage hardlinks actual output pack/assets, no duplicate payload. Manifest/SRI exact, actual full pack+WASM SHA, no service worker. Browser boot is native canvas only, no optional Three/4P command transport. 4P remains selectable; R132 does not claim independent actual browser 4P verification. No CI/Vercel/production.
+
+One browser after exact stage SHA:
+TMPDIR=/workspace/scratch/539b1a9434de/vc-r132-combined-private-web-actual/tmp python /workspace/scratch/539b1a9434de/vc-r132-combined-private-web-prep/opening_once.py /workspace/scratch/539b1a9434de/vc-r132-combined-private-web-actual/stage /workspace/scratch/539b1a9434de/vc-r132-combined-private-web-browser --stage-sha "$(sha256sum /workspace/scratch/539b1a9434de/vc-r132-combined-private-web-actual/stage/stage-receipt.json | cut -d' ' -f1)"
+
+One mobile touchscreen context 1168x540 localhost only; native common title→2P, native pause→return→confirm, common title new scene/epoch and stale globals retired, native 6P. Each actual touch requires clipped ≥44px native control, real DOM canvas, trusted pointer events; no synthetic native action. Each actual image requires exact current native model/map/seats/AI/fog/input ready, matching per-route readback and same native instance before/after real screenshot. On HOLD no duplicate attempts; raw captured image retained and marked unqualified if bracket fails. No gameplay command beyond route/return, no physical iPhone performance or same-tick raster claim; R128 native gameplay separately valid.

@@ -1,0 +1,117 @@
+{
+  "actual": {
+    "actual_attack_source_sample": {
+      "actual_two_distinct_bone_poses": true,
+      "clip": "attack",
+      "length": 1.0,
+      "native_combat_committed": false,
+      "phase": 0.32
+    },
+    "actual_browser": false,
+    "actual_current_after_mount": {
+      "actual_raster_verified": false,
+      "actual_runtime_visual_qualified": false,
+      "current_rows": [
+        {
+          "actual_author_body_triangles": 5333,
+          "actual_clip": "idle",
+          "actual_clip_phase": 0.533333333333333,
+          "actual_constant_uv_no_normal_triangles": 2384,
+          "actual_native_hand_and_prop_triangles": 736,
+          "actual_old_mesh_preserved_hidden": true,
+          "actual_same_native_skin_animation_selection_shield": true,
+          "actual_source_uv_normal_triangles": 2949,
+          "full_hd_body_texture_claim": false,
+          "id": 8,
+          "original_512_pbr_atlas": true
+        }
+      ],
+      "error": "",
+      "native_leather_semantic_source": {
+        "actual_current_bound": true,
+        "actual_current_rows": 1,
+        "actual_leather_triangles": 349,
+        "actual_original_photo_detail_pixels": [
+          2048,
+          2048,
+          2048
+        ],
+        "actual_original_source_sha256": [
+          "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+          "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+          "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83"
+        ],
+        "actual_raster_qualified": false,
+        "enabled": true,
+        "error": "",
+        "full_hd_atlas_claim": false,
+        "held_source_roles": {
+          "chainmail_triangles": 672,
+          "constant_steel_helmet_triangles": 1840,
+          "red_brigandine_triangles": 355,
+          "striped_armor_triangles": 871,
+          "woven_leg_triangles": 454
+        },
+        "original_atlas_pixels": 512,
+        "physical_tile_m": 0.4,
+        "prepared_exact_mesh": true,
+        "schema": "vc-r133-private-armored-leather/1",
+        "source_dye_stitch_preserved": true
+      },
+      "private_enabled": true,
+      "schema": "vc-r130-private-authored-body-retarget/1"
+    },
+    "actual_move": {
+      "actual_walk_bone_motion": true,
+      "from": [
+        60,
+        4
+      ],
+      "tick": 90,
+      "to": [
+        56,
+        0
+      ]
+    },
+    "actual_prior_visual_restored": true,
+    "actual_raster": false,
+    "failures": [],
+    "fixture_fog": false,
+    "fixture_grants": false,
+    "fixture_positions": false,
+    "initial": {
+      "actual_clip": "idle",
+      "actual_native_body_triangles": [
+        4981,
+        44
+      ],
+      "actual_query": 8,
+      "actual_shield_name": "AuthenticVinishCurvedShield",
+      "actual_skin_binds": 25,
+      "body_source": "res://art/frontier_units/spearman-role-art.glb",
+      "cell": [
+        60,
+        4
+      ],
+      "id": 8,
+      "tick": 0
+    },
+    "pass": true,
+    "phone": false,
+    "public": false,
+    "schema": "vc-r136-native-private-armored-body/1",
+    "source_attack_sample_not_combat": true
+  },
+  "actual_browser": false,
+  "actual_check_exit": 0,
+  "actual_native_exit": 0,
+  "actual_project_bytes_unchanged": true,
+  "actual_raster": false,
+  "check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "fixture_sha256": "929e0de7c4bfe071014ec17b067f1b460c49b6cede6a166533dad230c6f73d08",
+  "import_receipt_sha256": "cb37f619108adbc260874630fe5fde2610f6ba201d8069a6d681b8fe8bbe8aaa",
+  "public": false,
+  "raw_native_log_sha256": "2b5a593fd5ca3065f4a0a43fa023c4e854ca9713cd903fcbaed6477241fb54f1",
+  "schema": "vc-r136-four-private-armored-leather-actual-native/1",
+  "source_receipt_sha256": "96eaef29119fdf25c49a4b5f185020e771ab4c5c530951ce9cde6925e53fa6b6"
+}

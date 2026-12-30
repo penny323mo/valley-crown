@@ -1,0 +1,25 @@
+{
+  "actual_browser": false,
+  "actual_parser": false,
+  "actual_physical_input": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "exact_base_import_sha256": "cf61ebf2d8532a85db02503cea8191cc5a71555db8527141e0026c5acbc00c4c",
+  "exact_base_source_sha256": "634eaf40f14b5d3f0b834953377748f0e0859f7e93715318460b0170b5e80dce",
+  "external_fixture_sha256": "e0ac96089f46db6c10f99e94b1d1c01e87d592480e34366282cbaaaded8a80ee",
+  "input_pins": {
+    "frontier_r123_native_command_trace.gd": "8ffbf1b61e6401a953dc00a0b2bf0f4a8dc0d2a41d0510285b9ea62b9cffae60",
+    "frontier_r126_native_field_skin.gd": "67d0d57062c5eefafcbc2a9f3fbd379373323d288ca3e8481f337e410f7129d4",
+    "frontier_r51_spacing_view.gd": "663daf6e22e0b6215daa7bb2133f16a8b39bc307ac7e65fde1827d31ec235996",
+    "frontier_r66_command_art_hud.gd": "37feff1c5adb022531bd393c6ad6b6972f73dcbfbff6f8e2913d090852284f60",
+    "frontier_r70_native_battle_hud_layout.gd": "22d4bd1a09d4fab73521bf6500c2028cfe5bb56ab4da47f991735ff74cc7a643",
+    "frontier_r90_native_compact_aim.gd": "060a75ef672cbaf8433ad7c11d08fd1ba10779a83fb71ec3c64ab42617aa3f45",
+    "frontier_team_minimap.gd": "84e0fb0acc37185e2a6e26a9091cad1edd5c45a3065b8253f37936641e9dac2d",
+    "frontier_team_selection.gd": "7caa05c0730a3cf952991dfbbdf9f90b3072ddf47768cb5fdaaa37d4906785c1",
+    "frontier_team_view.gd": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+    "ui/folios/command-folio-atlas.png": "4b5e57d0584af538dbd26ca7be43ce36c767a9ff7bde8694244b3f79949f785e"
+  },
+  "schema": "vc-r139-native-stable-hud-signal-external-source-only/1",
+  "scope": "exact original native worker/barracks Button.pressed signal only; 3 settled reflows preserve same button+rect+columns and no trial writes; actual new root observer idle and only original command callback enter/return rows after signal; no actual physical input or payment",
+  "source_only": true
+}

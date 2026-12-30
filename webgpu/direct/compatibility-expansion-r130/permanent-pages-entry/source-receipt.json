@@ -1,0 +1,81 @@
+{
+  "actual_browser": false,
+  "actual_deployment": false,
+  "actual_network": false,
+  "actual_remote_write": false,
+  "files": {
+    "README.md": {
+      "bytes": 6032,
+      "sha256": "73b6a7a03a15c6a6e623282b1e9edfb67f938f6a631667850128244f31001dff"
+    },
+    "build.py": {
+      "bytes": 1699,
+      "sha256": "32f0733c734707eeeacf5ab154c550da3ce7d8f57b2df607d2b70fe8d3f9a3a7"
+    },
+    "dist/builds/vc-e34dd7caadc3/index.html": {
+      "bytes": 14354,
+      "sha256": "38da4889d9f628bfeb28939cacd9684c7945a65c931c8bfcd3c762b40213f3b4"
+    },
+    "dist/index.html": {
+      "bytes": 14354,
+      "sha256": "38da4889d9f628bfeb28939cacd9684c7945a65c931c8bfcd3c762b40213f3b4"
+    },
+    "dist/latest.json": {
+      "bytes": 176,
+      "sha256": "4d6a298ed2732ad2b620376b6a92b26e41d4d0fdbfdfdc35a00c2a1efa4739d0"
+    },
+    "dist/manifest.webmanifest": {
+      "bytes": 500,
+      "sha256": "1340a75841f922027cbdf7387531e64bc546bf91cd1a0eaf865c2c86325f546a"
+    },
+    "dist/play/index.html": {
+      "bytes": 14354,
+      "sha256": "38da4889d9f628bfeb28939cacd9684c7945a65c931c8bfcd3c762b40213f3b4"
+    },
+    "fixture-result.json": {
+      "bytes": 1397,
+      "sha256": "d4d92a8c5c77792c453de3b825916c8f1353f4f916b08c7bfdcd6a5baf165259"
+    },
+    "fixture.mjs": {
+      "bytes": 7372,
+      "sha256": "f1722909eba42b1726ee41886d2aca98fe666bea3a9a253df322c0e704d74a51"
+    },
+    "gate.mjs": {
+      "bytes": 8720,
+      "sha256": "4ff1a0793a7c7c7380a844d6dca6becb871f82ede1dd874ce021636dd124121c"
+    },
+    "index.template.html": {
+      "bytes": 1764,
+      "sha256": "e3516db71e6eae73f3f2c7940ed43b27b1febc2d6a9a78c7e90ae55dec56c0eb"
+    },
+    "inline-check.js": {
+      "bytes": 12605,
+      "sha256": "f34006c45193a2fae110f94f9797d9a80b4626976155659fc577687b43954b1c"
+    },
+    "runtime.js.part": {
+      "bytes": 3884,
+      "sha256": "ebef08a1622d146282d152b3ed2b6390425a2e515dee45168a5b24987427b385"
+    },
+    "seal_qualified.py": {
+      "bytes": 6349,
+      "sha256": "5a9486d6b76f2eedd4ae369cc08d67175e6b5f578fbf3328e9f62dfff779caf0"
+    }
+  },
+  "historical_icon_expected": {
+    "128": "9ce1676861e3ff1a2f2d86c2239583f377e57890a0e6ce2c112ca55405ce8448",
+    "180": "ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964"
+  },
+  "local_repo_head_snapshot": "f490371951c482d13ec603c0a205c90c59e89ab2",
+  "new_release_admitted": false,
+  "prior_evidence": {
+    "/tmp/vc-r72-prep/qualified-pages-release-plan/actual-live-pages-readonly-20261230.json": "ae795a4ce807b745e01802294962074522ca9b43eb9f8c8fd80a2d9fcfbc9e31",
+    "vc-r114-main-source-repo/.github/workflows/pages-r15-playable-20261229.yml": "579d04effaeae0bb3d4aae941554696ceda29612896df35ccc605ef8f77dc45b",
+    "vc-r114-main-source-repo/webgpu/direct/r15-pages-release/stage.py": "ba43493b51dfa55606a169bd297f63e90b0280b8a6b86bec937eb626011dfbb1",
+    "vc-r125-native-only-browser-proof/receipt.json": "c57acf1f5bcaaef8d9be909c1377e9efd3b97b77aa7e5dbc708869a4b21519b1",
+    "vc-r127-native-only-stage/stage-receipt.json": "65f6b2c0aa06c573ab56a0e3bb3ffbd14e00f2397400f534a8cc4cc807c46f3c"
+  },
+  "public_latest_verified_now": false,
+  "schema": "vc-r130-permanent-pages-entry-source/1",
+  "source_only": true,
+  "synthetic_static_checks": 28
+}

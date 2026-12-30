@@ -1,0 +1,58 @@
+{
+  "schema": "vc-r130-real-r125-raster-diagnostic/1",
+  "observed_actual_crop_metrics": [
+    {
+      "raster": "01-before-r124-actual-ground.png",
+      "sha256": "3f5d7b45ca631f21a8eb4030c21fc8517b224bc6966d3435a038e662494205a2",
+      "size": [
+        315,
+        164
+      ],
+      "pure_grass_patch": [
+        12,
+        74,
+        100,
+        154
+      ],
+      "highpass_luma_rms": 0.014783549037657495,
+      "highpass_chroma_rms": 0.0035430758144220703,
+      "luma_p10_p50_p90": [
+        0.5017254901960785,
+        0.5263529411764706,
+        0.5519999999999999
+      ],
+      "rgb_mean": [
+        0.5158255347593486,
+        0.5510817736185039,
+        0.3428776737967852
+      ]
+    },
+    {
+      "raster": "02-after-r125-actual-ground.png",
+      "sha256": "ef3c0a6bb7990ce9a9cfb50d3c1cddcc2b6ccf845eac4ea43c12162eb0156d29",
+      "size": [
+        315,
+        164
+      ],
+      "pure_grass_patch": [
+        12,
+        74,
+        100,
+        154
+      ],
+      "highpass_luma_rms": 0.024191441437793844,
+      "highpass_chroma_rms": 0.014409126813445817,
+      "luma_p10_p50_p90": [
+        0.45929411764705885,
+        0.49662745098039207,
+        0.5353725490196078
+      ],
+      "rgb_mean": [
+        0.4609731506239148,
+        0.5283132798573799,
+        0.32327317290551905
+      ]
+    }
+  ],
+  "observation": "R125 stronger close RGB source response substantially amplifies gritty high-frequency color noise at 960x540. These actual fixed-crop metrics are software raster, not iPhone. No fabricated raster."
+}

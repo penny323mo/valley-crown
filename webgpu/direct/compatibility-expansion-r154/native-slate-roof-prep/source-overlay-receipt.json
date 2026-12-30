@@ -1,0 +1,20 @@
+{
+  "actual_previous_r139_crop_sha256": "02b9f4f09794e1f1333b97c3736c7fe9c4841d3d7ea15f3361d9a30495b32bb4",
+  "base_actual_import_receipt_sha256": "9561a34294aba33c3a9e3eea6f90ab9123c0fb375fcc93d662a72e9c2afd0ce4",
+  "base_source_receipt_sha256": "728b43489cfaf742f35ed6f027a6544f88157845c8de1c807da7434d1fc5e441",
+  "candidate_scope": "current actual native own keep roof only; 94 triangles exact original positions, normals, colors, bounds, one surface, original renderer material/mesh retained for restoration, same 8570 triangle native query and complete footprint as original donor. At most 282 seam vertices. New slope-aligned UV and tangents only, one shared original existing map cache, no new packed bytes, no new draw call, no new geometry/physics/fog/lighting. Prior lead photo not claimed active. Existing readback key remains native_lead_roof but schema is vc-r154-native-pitched-slate-roof-private/1 and actual dims 2048/1024/1024, actual_surface_finish cc0_roof_slates_02, same_original_metal_roughness false. Future exact native+actual screenshot required.",
+  "guard_pins": {
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r51_spacing_view.gd": "ed1d09b645296535cfeaeca02075d7277c56be7ed3db91160455679816a9154b",
+    "frontier_r78_native_detailed_keep.gd": "e198961cd29539f7af1b3a02f89727d01c6182ce9bd5a3dd8cbe7bb88f4dd606",
+    "frontier_r82_native_architecture.gd": "b1b81ad2664ae33ffe080dbf31dfb7ce29202d55ff046911257304e3ec045bf5"
+  },
+  "replace": {
+    "base_sha256": "2d2e43c7abc9e23b79e9af4e83ecc034923403619c45ea732ffe80f100ea58ac",
+    "candidate_sha256": "168deb29d342a940abf215d15a06f80cca4f87e4a115d1fa2cac90024edac1e9",
+    "path": "frontier_r95_native_lead_roof.gd"
+  },
+  "schema": "vc-r154-native-pitched-slate-roof-source-overlay/1",
+  "source_evidence_sha256": "d26b9fcc67bbb49135d494617dc3b1d787f90ccfb26029ced6e6e82ae89577f7",
+  "status": "source-only, exact offline source geometry and maps; candidate not run or rendered"
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "vc-r159-native-authored-archer-wool-source/1",
+  "exact_source_assets": {
+    "art/frontier_units/archer-role-art.glb": "07762832df37b57452e878fb9759849ef2806943e82a9e9d59e034b9035bb66e",
+    "art/frontier_units/archer-role-art_archer_atlas.png": "7305bf3ac740a73c819e7ae75703132c7135a0fd4dccf6ba377875aad287151e",
+    "frontier_ash_archer.gd": "499701292c12ee738037c887e556232c5a0a4c752c3efead35a0eaab17687b8a",
+    "frontier_archer_lod_data.gd": "dce7be77bab9384fcc029233bb74e831b03191383038d522e712ee76d932f38b",
+    "frontier_archer_lod_restore.gd": "3ab3c9e01fdb1f7af1d9b1d9c3b5d1f60a6d9d2f01786af118443aa229462629",
+    "frontier_units.gd": "01cc4ca2651fcfb1eb7d8d6500cbcf980ca4440b2012a59e78d166bc7792082c"
+  },
+  "old_source_license": "Quaternius/KayKit CC0 per exact prior art/frontend notices; existing native derivatives only",
+  "old_source_triangles": [
+    5376,
+    44
+  ],
+  "old_active_1024_atlas": true,
+  "new_exact_woven_components": {
+    "hood": 522,
+    "torso": 95,
+    "trousers": 176
+  },
+  "old_native_24_bone_rig_and_clip_count": 5,
+  "new_semantic_material_source": "ambientCG Fabric019 CC0, true original 2048 color/normalGL/roughness (source-authored procedural, not photo), exact R145 raw dependency reused no copies",
+  "raw_2k_hashes": {
+    "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+    "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+    "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f"
+  },
+  "original_roles_native_not_changed": "No new actor or body scale. Original source geometry, all 24 bone poses/skin, hands/props/bow/quiver and animations retained; original active atlas dye and vertex color; only actual exact source roles partition and shader. Original actual source LOD identities validated, any mixed role LOD triangle or empty split fails closed. Renderer proof necessary; no actual LOD split PASS claimed. Current material no authored tangent; derivative tangent frame on skinned geometry in shader. Original colored trim protected by cloth green gate. Design tile via positive 20*UV2 (original median .30-.33/m, approx .16m); scale not source physical metadata.",
+  "unavailable_body_replacement": "Archived exact Vinish Viking Archer GLB 065de2f7\u2026 CC BY4 has 17 bind skeleton, independent hand/bow/prop and only Idle/Walk/Run; no actual attack clip. No direct replacement or fake spear reskin.",
+  "actual_source_only": true,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "actual_query_tested": false,
+  "private_flag": "--r159-archer-wool-private",
+  "view_hooks_sha256": "cc8d1c7dff25c7708a1d44a43af3aebefbbea3f984b6201fd904865759c1df47",
+  "overlay_files": {
+    "frontier_r159_archer_wool.gdshader": "5bb9f3137596489130dabaf7b877efd411a5df35ec606d0bd9f180430fc96df7",
+    "frontier_r159_native_archer_wool.gd": "21953ea6aecdae6aadb0a481063e2815fcea18554685089ee6c0f45935ee91e4"
+  },
+  "source_audit_log_sha256": "24c7765626ff2fa552786695b8a5007b121e5a6307c487990c9783a678a41f69",
+  "source_role_evidence": {
+    "components": [
+      {
+        "id": 3817,
+        "triangles": 522,
+        "vertices": 354,
+        "author_uv_coverage_pixels": 21452
+      },
+      {
+        "id": 1356,
+        "triangles": 95,
+        "vertices": 81,
+        "author_uv_coverage_pixels": 10258
+      },
+      {
+        "id": 4171,
+        "triangles": 176,
+        "vertices": 126,
+        "author_uv_coverage_pixels": 34334
+      }
+    ],
+    "no_role_other_uv_overlap_full_source": true,
+    "all_role_source_vertex_colors_white": true,
+    "source_role_median_uv_repeats_per_m": [
+      0.30091715,
+      0.327361,
+      0.32757294
+    ],
+    "native_import_lod_array_vertex_order_not_assumed": "Offline GLB order differs from recorded imported LOD order; runtime exact LOD index gate + native component detection, no mixed role and no empty slot permitted. Do not misread source-only geometry audit as actual rendered LOD."
+  },
+  "existing_portraits": {
+    "ui/portraits/archer.png": {
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "a2af0f7592fc681d5567f7f75a0fb170df8d6be072618b240dd0b22139d4c47b"
+    },
+    "ui/portraits/r93/archer.png": {
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "3e1bb84b89ec9b2cd4ba4f0bf3c63cd56516b7a6988aa59b706b13477d769afe"
+    }
+  },
+  "portrait_scope": "Unchanged native portraits; no generated or upscaled archer portrait presented as current new model."
+}

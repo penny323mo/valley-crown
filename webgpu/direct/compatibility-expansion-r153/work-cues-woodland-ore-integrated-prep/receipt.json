@@ -1,0 +1,69 @@
+{
+  "actual_import_executed": false,
+  "actual_materialized_project": false,
+  "actual_raster_verified": false,
+  "actual_runtime_executed": false,
+  "allowed_new_source_uid_sidecars_only_after_actual_import": [
+    "frontier_r147_native_paid_work_cues.gd.uid"
+  ],
+  "base": "/workspace/scratch/539b1a9434de/vc-r143-four-chainmail-ridge-private-source/project",
+  "base_actual_import_receipt_sha256": "9561a34294aba33c3a9e3eea6f90ab9123c0fb375fcc93d662a72e9c2afd0ce4",
+  "base_actual_source_receipt_sha256": "728b43489cfaf742f35ed6f027a6544f88157845c8de1c807da7434d1fc5e441",
+  "base_full_files_sha256": "c8ff76e0d74de8c167733bf82219a7d050ef3acfbb7ee45d858406b6854d4ebc",
+  "base_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "base_source_files_sha256": "6b259e78bba5b6b764707afd36a35b7b9dc33d87b2b14027acf56691ba32845f",
+  "changed_source": {
+    "frontier_r122_native_ore_detail.gd": {
+      "after": "b561ef2fee96802796e0f458cd839385221836d61297fe7775c4d9c8ebddc9a4",
+      "before": "ae241f66f64a929548243dc00436614cfcf14d920ecdd23b3985e237f8e5bcdf"
+    },
+    "frontier_r147_native_paid_work_cues.gd": {
+      "after": "c544b391c60a1099a626e1ab8eeddec12d8379f10c726efffd9e726a3d07b239",
+      "before": null
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "2b80ad76737ddbfcf9840ca91d2ff45e259b38e0eb8c0b4de935112efb797e33",
+      "before": "ed1d09b645296535cfeaeca02075d7277c56be7ed3db91160455679816a9154b"
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "6b0bc8b5c971cdc6a7c7a78d081edfd1199db767ddd3c3cbe69389081399f17c",
+      "before": "146e670dd7991076737bf608a09a3569271a271d4638143c48b5a4b22e2d77f1"
+    }
+  },
+  "changed_source_count": 4,
+  "exact_preset_unchanged_sha256": "ab52502ce02b38b42d9e7363681171fe6ad93fe9d86bdc73f41ca680cc6a2c56",
+  "expected_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_pre_import_full_files_sha256": "a0331fb8c6ad7b4638b707578a3052fbba3e76c1842bb0f4ebf1af4ea809a7df",
+  "expected_source_files_sha256": "d8ad6a41366054d4ba6daa026ce3eb96d4e04cb397aed786ed8109a53ec56ec6",
+  "full_count_expected_preimport": 3309,
+  "import_count_expected_unchanged": 788,
+  "new_raw_binary_count": 0,
+  "not_integrated": [
+    "R145",
+    "R148"
+  ],
+  "prior_r153_three_source_receipt_sha256": "ddfd75815f0c2a9e16d1e8408bdb8e74d827ed9dadf34b354d06832c32a9aadf",
+  "public": false,
+  "r147_overlay_receipt_sha256": "1718841a50e53fd6e014a4e0eda6bb56d996ad624b3e98171e3f34d5446d52c6",
+  "r147_scope": "Only visual paid construction bar/production FIFO, original signals/rules; 4 additive view hooks. No current actual raster.",
+  "r149_budget": {
+    "heavy_native_ops_per_process_frame": 1,
+    "max_cached_variants": 4,
+    "max_current_groves": 2,
+    "max_installed_triangles": 74228,
+    "new_lights": 0,
+    "new_shaders": 0,
+    "new_texture_bytes": 0,
+    "surfaces_per_grove": 6,
+    "triangles_per_grove": 37114
+  },
+  "r149_overlay_receipt_sha256": "2f4c530e0bb04f3b84651fba15eab9da3e0674bd6cc84fb684fd9934d763084f",
+  "r149_scope": "fixed artistic source tree canopy placement only, actual same original CC0 meshes/UV/texture/material; current native AABB current-stock whole-mask gate retained, no new scatter/roads/collision/fog/input; projected logical hysteresis avoids immediate LOD toggles; no fake raster or GPU LOD claim",
+  "r149_source_vertex_bounds_sha256": "d0e2f615d6d52bbf7c5a6e08d3806de96eb25b26dec42120a90d72afc2af1817",
+  "r151_quality_gate": "before-after real opening ore crop at same native camera/stock tick/hud-clear actual readback; preserve original texture pixels; source-only candidate not public admission",
+  "r151_scope": "same original authored photogrammetry geometry 2040tri, exact 2K diffuse + matched1K normal and ARM, same UV/texture objects, original 9-cell whole-mask current visibility/query/pose and cap2 unchanged; only StandardMaterial3D finish; no new asset, light, shaders, draw, mask, geometry, query or gameplay change; not an iron mineral chemistry scan",
+  "r151_source_material_evidence_sha256": "92539cdb1e28ccb81ed9a699ecfe1f08a7a07180f26b56992ee3b5ae4bfa4170",
+  "r151_source_overlay_receipt_sha256": "704e16482689010044af56e3954492ba7c3bd539200c5ce76bd2b09180ae981a",
+  "schema": "vc-r153-work-cues-woodland-ore-integrated-source-only/1",
+  "source_count_expected_preimport": 2434
+}

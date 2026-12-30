@@ -1,0 +1,152 @@
+{
+  "actual_import_executed": false,
+  "actual_native_runtime": false,
+  "actual_new_raster": false,
+  "actual_project_materialized": false,
+  "allowed_new_source_uid_sidecars_only_after_actual_import": [
+    "frontier_r121_native_save_observer.gd.uid",
+    "frontier_r145_armored_woven.gd.uid",
+    "frontier_r145_armored_woven_detail.gdshader.uid",
+    "frontier_r147_native_paid_work_cues.gd.uid"
+  ],
+  "base": "/workspace/scratch/539b1a9434de/vc-r143-four-chainmail-ridge-private-source/project",
+  "base_actual_import_receipt_sha256": "9561a34294aba33c3a9e3eea6f90ab9123c0fb375fcc93d662a72e9c2afd0ce4",
+  "base_actual_source_receipt_sha256": "728b43489cfaf742f35ed6f027a6544f88157845c8de1c807da7434d1fc5e441",
+  "base_full_files_sha256": "c8ff76e0d74de8c167733bf82219a7d050ef3acfbb7ee45d858406b6854d4ebc",
+  "base_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "base_source_files_sha256": "6b259e78bba5b6b764707afd36a35b7b9dc33d87b2b14027acf56691ba32845f",
+  "changed_source": {
+    "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin": {
+      "after": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+      "before": null
+    },
+    "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin": {
+      "after": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+      "before": null
+    },
+    "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin": {
+      "after": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f",
+      "before": null
+    },
+    "art/native-r145-woven/SOURCE-CREDITS.md": {
+      "after": "981dcbb14810903fc3fb39b9e4e69e84fcf714c27e0a70a6ccbb50725f7d6256",
+      "before": null
+    },
+    "art/native-r145-woven/source-files.json": {
+      "after": "b71b9e6ceccc45ea6c5bdf62f02568c29a311d6d6811dbfebab5a27ca88c00c2",
+      "before": null
+    },
+    "export_presets.cfg": {
+      "after": "2afd5a54c0421a6480c07847883b40fdf3a92f5c600e6758bf1be5ef9b96b543",
+      "before": "ab52502ce02b38b42d9e7363681171fe6ad93fe9d86bdc73f41ca680cc6a2c56"
+    },
+    "frontier_r118_spacing_records_title.gd": {
+      "after": "bc848b9a3e8cec84f20078bff4e112332914e860da9fc5fab4478fab44668370",
+      "before": "10b354268a54198cc036948b7ed8632543a9e8d9533b6155e2e8e90f422c1a70"
+    },
+    "frontier_r121_native_save_observer.gd": {
+      "after": "9f981ae5ba7429d462538a4eeb949241a617bd0b59f850965d9312079726eed1",
+      "before": null
+    },
+    "frontier_r122_native_ore_detail.gd": {
+      "after": "b561ef2fee96802796e0f458cd839385221836d61297fe7775c4d9c8ebddc9a4",
+      "before": "ae241f66f64a929548243dc00436614cfcf14d920ecdd23b3985e237f8e5bcdf"
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "after": "873716c1523dbb88b8c41b81ebb4005a9dbd24cd651f8f2974e91ca255a95050",
+      "before": "59654c4447819241482d7ff5ba15246aa47980c1016b30768374f7e9f5768613"
+    },
+    "frontier_r133_armored_leather.gd": {
+      "after": "90cbbed729cd4312aff8ff21fa616d1b972d2d13602bde657c706200b08c4086",
+      "before": "31943ca3172307a6e36722123432a548a0fcd63a55d019420ea1e9e16bcc00df"
+    },
+    "frontier_r140_armored_chainmail.gd": {
+      "after": "3034bf2f61ca395332727f6b4ea22c98e01e89e51c822d48863c0a80b09024e9",
+      "before": "68fbd0c4f9fd9a5d651617266572b765858f29abf54746e8adc1c792d1ad7238"
+    },
+    "frontier_r145_armored_woven.gd": {
+      "after": "69f823eb58f96a7393c7f97539ab081b09f4ca04032684cbbbd1e40ed76852f8",
+      "before": null
+    },
+    "frontier_r145_armored_woven_detail.gdshader": {
+      "after": "556024611317854d7953f31d65875232a0f98bf3c5d986292b9d76ad850fc7ed",
+      "before": null
+    },
+    "frontier_r147_native_paid_work_cues.gd": {
+      "after": "c544b391c60a1099a626e1ab8eeddec12d8379f10c726efffd9e726a3d07b239",
+      "before": null
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "5fd58d1314def46ca18467d950d2e752f6147fb3e2e9c5b2393fa045a76890e3",
+      "before": "ed1d09b645296535cfeaeca02075d7277c56be7ed3db91160455679816a9154b"
+    },
+    "frontier_r82_native_environment.gd": {
+      "after": "6b0bc8b5c971cdc6a7c7a78d081edfd1199db767ddd3c3cbe69389081399f17c",
+      "before": "146e670dd7991076737bf608a09a3569271a271d4638143c48b5a4b22e2d77f1"
+    }
+  },
+  "changed_source_count": 17,
+  "expected_import_files_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_pre_import_full_files_sha256": "afe90a0b4f5bfa97dc4091f58cae9e42c4f05ca327b5aa28636cf7c8dad0001c",
+  "expected_source_files_sha256": "3f4c574ba5c6e636b5c81369cea5744a1bb7430cefe86ebb7cd58171f332288b",
+  "full_count_expected_preimport": 3317,
+  "import_count_expected_unchanged": 788,
+  "new_raw_asset_total_bytes": 11483025,
+  "new_raw_assets": [
+    {
+      "bytes": 1872742,
+      "path": "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin",
+      "sha256": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f"
+    },
+    {
+      "bytes": 8118019,
+      "path": "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin",
+      "sha256": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666"
+    },
+    {
+      "bytes": 1492264,
+      "path": "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin",
+      "sha256": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f"
+    }
+  ],
+  "note": "Exact combined private candidate source only. R148 existing R142 persistence proof does not qualify new Continue; new real restore proof required; same pilot armor source previous chainmail proof separate, five role R145 still pending. No full body HD/no iPhone claim.",
+  "overlay_original_raw_immutable_links_only": true,
+  "public": false,
+  "r143_ridge_and_model_authority_unchanged": true,
+  "r145_overlay_receipt_sha256": "b0635ffd58940746202dd60fbac3a711cedbc157e231726a5f34e0e7627af601",
+  "r145_private_pilot_args": [
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot",
+    "--r145-armored-woven-pilot"
+  ],
+  "r147_exact_paid_work_helper_unchanged": true,
+  "r148_explicit_private_continue_arg": "--r148-native-continue-private",
+  "r148_forward_merge_receipt_sha256": "e6e1bb7d4334f6bab12f0387a0739bc7c3556471f9d8846f2fff9f0cff06db1a",
+  "r149_source_art_no_new_bytes": true,
+  "r151_ore_same_original_geo_material_only": true,
+  "r153_overlay_receipt_sha256": "faec2347c67b8a5b517ce36b0dd7c33297b5722438c4c0e8c8bbac6703252f8b",
+  "r154_not_integrated": true,
+  "r155_exact_r153_plus_woven_receipt_sha256": "a26282d8ca8ef45e1ed40597cb28d06517416ccf393a7e32a6b1690486b22b01",
+  "schema": "vc-r156-integrated-work-woodland-ore-woven-continue-source-only/1",
+  "source_count_expected_preimport": 2442,
+  "source_origin_pointer": {
+    "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin": "/workspace/scratch/539b1a9434de/vc-r145-prep/armored-woven-material/overlay/art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin",
+    "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin": "/workspace/scratch/539b1a9434de/vc-r145-prep/armored-woven-material/overlay/art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin",
+    "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin": "/workspace/scratch/539b1a9434de/vc-r145-prep/armored-woven-material/overlay/art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin",
+    "art/native-r145-woven/SOURCE-CREDITS.md": "/workspace/scratch/539b1a9434de/vc-r145-prep/armored-woven-material/overlay/art/native-r145-woven/SOURCE-CREDITS.md",
+    "art/native-r145-woven/source-files.json": "/workspace/scratch/539b1a9434de/vc-r145-prep/armored-woven-material/overlay/art/native-r145-woven/source-files.json",
+    "export_presets.cfg": "/workspace/scratch/539b1a9434de/vc-r145-prep/armored-woven-material/overlay/export_presets.cfg",
+    "frontier_r118_spacing_records_title.gd": "/workspace/scratch/539b1a9434de/vc-r148-private-native-continue-prep/frontier_r118_spacing_records_title.gd",
+    "frontier_r121_native_save_observer.gd": "/workspace/scratch/539b1a9434de/vc-r148-private-native-continue-prep/frontier_r121_native_save_observer.gd",
+    "frontier_r122_native_ore_detail.gd": "/workspace/scratch/539b1a9434de/vc-r153-work-cues-woodland-ore-integrated-prep/overlay/frontier_r122_native_ore_detail.gd",
+    "frontier_r130_native_armored_spear.gd": "/workspace/scratch/539b1a9434de/vc-r145-prep/armored-woven-material/overlay/frontier_r130_native_armored_spear.gd",
+    "frontier_r133_armored_leather.gd": "/workspace/scratch/539b1a9434de/vc-r145-prep/armored-woven-material/overlay/frontier_r133_armored_leather.gd",
+    "frontier_r140_armored_chainmail.gd": "/workspace/scratch/539b1a9434de/vc-r145-prep/armored-woven-material/overlay/frontier_r140_armored_chainmail.gd",
+    "frontier_r145_armored_woven.gd": "/workspace/scratch/539b1a9434de/vc-r145-prep/armored-woven-material/overlay/frontier_r145_armored_woven.gd",
+    "frontier_r145_armored_woven_detail.gdshader": "/workspace/scratch/539b1a9434de/vc-r145-prep/armored-woven-material/overlay/frontier_r145_armored_woven_detail.gdshader",
+    "frontier_r147_native_paid_work_cues.gd": "/workspace/scratch/539b1a9434de/vc-r153-work-cues-woodland-ore-integrated-prep/overlay/frontier_r147_native_paid_work_cues.gd",
+    "frontier_r51_spacing_view.gd": "/workspace/scratch/539b1a9434de/vc-r148-private-native-continue-prep/forward-merged/frontier_r51_spacing_view.gd",
+    "frontier_r82_native_environment.gd": "/workspace/scratch/539b1a9434de/vc-r153-work-cues-woodland-ore-integrated-prep/overlay/frontier_r82_native_environment.gd"
+  }
+}

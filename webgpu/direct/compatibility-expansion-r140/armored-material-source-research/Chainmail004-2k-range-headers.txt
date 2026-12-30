@@ -1,0 +1,34 @@
+HTTP/1.1 200 OK
+date: Wed, 30 Dec 2026 14:29:10 GMT
+
+HTTP/2 302 
+server: envoy
+date: Wed, 30 Dec 2026 14:29:10 GMT
+content-type: text/html; charset=UTF-8
+location: https://acg-download.struffelproductions.com/file/ambientCG-Web/download/Chainmail004_QbmznaqY/Chainmail004_2K-JPG.zip
+x-cache-status: BYPASS
+x-envoy-upstream-service-time: 263
+
+HTTP/1.1 200 OK
+date: Wed, 30 Dec 2026 14:29:19 GMT
+
+HTTP/2 206 
+date: Wed, 30 Dec 2026 14:29:19 GMT
+content-type: application/zip
+content-length: 65536
+strict-transport-security: max-age=63072000
+x-bz-file-name: download/Chainmail004_QbmznaqY/Chainmail004_2K-JPG.zip
+x-bz-file-id: 4_z753f349018de0fd087a8061b_f1068f106e7db8e92_d20251031_m081632_c003_v0312032_t0027_u01761898592316
+x-bz-content-sha1: 134f4a125a9e4a66275f95a740c8a014c4c0525e
+x-bz-upload-timestamp: 1761898592316
+age: 20
+x-bz-info-src_last_modified_millis: 1760179902000
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=0wSMfuz7qMoHjZ2nMqE6m3keAGDAu%2BKbhoZOZVSbXepJ8Y%2FRKHCfj7vQk1ay4%2BRLt7mTy3MhrIWT82zvKBheQQSFAIqg2wpvtkTED7ZTmS3XJez3mI0UqOokO07OAWulXTjI2bXWqwJyJYFHxGVh7LmGZJBejLWAxAM56pYTYsBYxw%3D%3D"}]}
+content-range: bytes 23265605-23331140/23331141
+cache-control: max-age=57600
+cf-cache-status: HIT
+server: envoy
+cf-ray: a721bc6baf2c9347-EWR
+x-envoy-upstream-service-time: 94
+

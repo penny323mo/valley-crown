@@ -1,0 +1,15 @@
+{
+  "schema": "vc-r143-native-chainmail-fixture-source/1",
+  "fixture_sha256": "3b67ae0a97ecd1dcb783b74d5042f0937e1e8a1fa5f6f7baece04a82e480737f",
+  "overlay_receipt_sha256": "da3e793aed86c090e4ec463568cc05dc221c041879306aa1d8569b35fe40bb16",
+  "base_actual_r136_native_proof_sha256": "01e9243f25108fa2222bd2ad1080057c5717658523cae3acad280adcb707fc7a",
+  "actual_runtime": false,
+  "actual_raster": false,
+  "private_actor_flags": [
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot",
+    "--r140-armored-chainmail-pilot"
+  ],
+  "expected_success_marker": "R143_NATIVE_CURRENT_CHAINMAIL_PROOF",
+  "scope": "One actual own current existing spear8 at fresh seed1 4P source. Native ticks only, no paid actions/movement/combat/scout. Exact source texture/body/skin/props/native query/previous leather/current chainmail closure and old visual reset. No actual raster or phone claim."
+}

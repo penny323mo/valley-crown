@@ -1,0 +1,22 @@
+{
+  "base_r156_view_sha256": "5fd58d1314def46ca18467d950d2e752f6147fb3e2e9c5b2393fa045a76890e3",
+  "expected_r156_plus_r159_view_sha256": "4d985a2803e79cfc256774bb370485d259f3dde8346bff404cd0ab503385efa4",
+  "hooks": [
+    {
+      "anchor": "var r130_armored_spear=R130ArmoredSpear.new()",
+      "replacement": "var r130_armored_spear=R130ArmoredSpear.new()\nconst R159ArcherWool=preload(\"res://frontier_r159_native_archer_wool.gd\")\nvar r159_archer_wool=R159ArcherWool.new()"
+    },
+    {
+      "anchor": "\t\tresult[\"native_armored_spear_private\"]=r130_armored_spear.receipt(self)",
+      "replacement": "\t\tresult[\"native_armored_spear_private\"]=r130_armored_spear.receipt(self)\n\t\tresult[\"native_archer_wool_private\"]=r159_archer_wool.receipt(self)"
+    },
+    {
+      "anchor": "\tr130_armored_spear.tick(self)",
+      "replacement": "\tr130_armored_spear.tick(self)\n\tr159_archer_wool.tick(self)"
+    },
+    {
+      "anchor": "\tr130_armored_spear.reset()",
+      "replacement": "\tr159_archer_wool.reset()\n\tr130_armored_spear.reset()"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "vc-r139-actual-same-camera-fixed-castle-light-comparison/1",
+  "actual_current_capture_sha256": "3ee7d1032dfa77c08685dc30de06ff237c4e3ebb109d5c96d5bf96eedc2391a9",
+  "actual_prior_capture_sha256": "b94d59d588ce17ca835f7ae13c070e7d0100b8d69cec9451d10aa75364055537",
+  "camera_exact_equal": true,
+  "same_backing": true,
+  "crop_box": [
+    420,
+    125,
+    700,
+    315
+  ],
+  "native_pixels": [
+    280,
+    190
+  ],
+  "before_sha256": "4a6aa22835710d5d3a2445b0c3ccd909167a9ae0e5127a569f2dc13b7a810866",
+  "after_sha256": "02b9f4f09794e1f1333b97c3736c7fe9c4841d3d7ea15f3361d9a30495b32bb4",
+  "no_resize": true,
+  "native_current_tick_bracket": [
+    87,
+    104
+  ],
+  "native_prior_tick_bracket": [
+    59,
+    80
+  ],
+  "same_simulation_tick": false,
+  "fixed_screen_region_not_geometry_segmentation": true,
+  "public": false
+}

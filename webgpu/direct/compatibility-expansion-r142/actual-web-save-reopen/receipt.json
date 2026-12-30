@@ -1,0 +1,779 @@
+{
+  "actual_browser": true,
+  "actual_browser_run": true,
+  "actual_export_sha256": "ea170d61dc3fbdd311850624734bc8f0c48f03bcd13cb96f2b2a889c9bd16428",
+  "actual_import_sha256": "09bef54cf6ee996319ec464cf10c7f6f42eca248825673c9a9a4887fae9db286",
+  "actual_input": [
+    {
+      "action": "new_match",
+      "actual_target": {
+        "actualDomHit": true,
+        "actual_pressed_connections": 1,
+        "clip": [
+          44.7599983215332,
+          289.452758789062,
+          458.640014648438,
+          69.6600036621094
+        ],
+        "enabled": true,
+        "instance": "171563812290",
+        "point": [
+          274.0800056457522,
+          324.2827606201167
+        ],
+        "rect": [
+          44.7599983215332,
+          289.452758789062,
+          458.640014648438,
+          69.6600036621094
+        ],
+        "role": "new"
+      },
+      "attempted": true,
+      "cdp_acks": [
+        {
+          "elapsed_ms": 136.617166,
+          "type": "touchStart"
+        },
+        {
+          "elapsed_ms": 256.436609,
+          "type": "touchEnd"
+        }
+      ],
+      "delivery_observed": true,
+      "events": [
+        {
+          "hit": true,
+          "isTrusted": true,
+          "ms": 9814.5,
+          "pointerType": "touch",
+          "target": "canvas",
+          "type": "pointerdown",
+          "x": 274.08001708984375,
+          "y": 324.2827453613281
+        },
+        {
+          "hit": true,
+          "isTrusted": true,
+          "ms": 9923.40000000596,
+          "pointerType": "touch",
+          "target": "canvas",
+          "type": "pointerup",
+          "x": 274.08001708984375,
+          "y": 324.2827453613281
+        }
+      ],
+      "point": [
+        274.0800056457522,
+        324.2827606201167
+      ]
+    },
+    {
+      "action": "pause",
+      "actual_target": {
+        "actualDomHit": true,
+        "actual_pressed_connections": 1,
+        "clip": [
+          892,
+          14,
+          54,
+          54
+        ],
+        "enabled": true,
+        "instance": "229310991491",
+        "point": [
+          919,
+          41
+        ],
+        "rect": [
+          892,
+          14,
+          54,
+          54
+        ],
+        "role": "pause"
+      },
+      "attempted": true,
+      "cdp_acks": [
+        {
+          "elapsed_ms": 515.508954,
+          "type": "touchStart"
+        },
+        {
+          "elapsed_ms": 1391.853444,
+          "type": "touchEnd"
+        }
+      ],
+      "delivery_observed": true,
+      "events": [
+        {
+          "hit": true,
+          "isTrusted": true,
+          "ms": 77847.5,
+          "pointerType": "touch",
+          "target": "canvas",
+          "type": "pointerdown",
+          "x": 919,
+          "y": 41
+        },
+        {
+          "hit": true,
+          "isTrusted": true,
+          "ms": 78738.90000000596,
+          "pointerType": "touch",
+          "target": "canvas",
+          "type": "pointerup",
+          "x": 919,
+          "y": 41
+        }
+      ],
+      "point": [
+        919,
+        41
+      ]
+    },
+    {
+      "action": "manual_save",
+      "actual_target": {
+        "actualDomHit": true,
+        "actual_pressed_connections": 1,
+        "clip": [
+          284,
+          209,
+          190,
+          76
+        ],
+        "enabled": true,
+        "instance": "229914971303",
+        "point": [
+          379,
+          247
+        ],
+        "rect": [
+          284,
+          209,
+          190,
+          76
+        ],
+        "role": "manual_save"
+      },
+      "attempted": true,
+      "cdp_acks": [
+        {
+          "elapsed_ms": 4186.06265,
+          "type": "touchStart"
+        },
+        {
+          "elapsed_ms": 7540.897808,
+          "type": "touchEnd"
+        }
+      ],
+      "delivery_observed": true,
+      "events": [
+        {
+          "hit": true,
+          "isTrusted": true,
+          "ms": 87844.10000000894,
+          "pointerType": "touch",
+          "target": "canvas",
+          "type": "pointerdown",
+          "x": 379,
+          "y": 247
+        },
+        {
+          "hit": true,
+          "isTrusted": true,
+          "ms": 91202.10000000894,
+          "pointerType": "touch",
+          "target": "canvas",
+          "type": "pointerup",
+          "x": 379,
+          "y": 247
+        }
+      ],
+      "point": [
+        379,
+        247
+      ]
+    },
+    {
+      "action": "open_saved_records",
+      "actual_target": {
+        "actualDomHit": true,
+        "actual_pressed_connections": 1,
+        "clip": [
+          44.7599983215332,
+          366.852752685547,
+          229.320022583008,
+          54
+        ],
+        "enabled": true,
+        "instance": "171798693342",
+        "point": [
+          159.42000961303722,
+          393.852752685547
+        ],
+        "rect": [
+          44.7599983215332,
+          366.852752685547,
+          229.320022583008,
+          54
+        ],
+        "role": "records"
+      },
+      "attempted": true,
+      "cdp_acks": [
+        {
+          "elapsed_ms": 216.862337,
+          "type": "touchStart"
+        },
+        {
+          "elapsed_ms": 316.31123,
+          "type": "touchEnd"
+        }
+      ],
+      "delivery_observed": true,
+      "events": [
+        {
+          "hit": true,
+          "isTrusted": true,
+          "ms": 10754.20000000298,
+          "pointerType": "touch",
+          "target": "canvas",
+          "type": "pointerdown",
+          "x": 159.42001342773438,
+          "y": 393.8527526855469
+        },
+        {
+          "hit": true,
+          "isTrusted": true,
+          "ms": 10837.39999999106,
+          "pointerType": "touch",
+          "target": "canvas",
+          "type": "pointerup",
+          "x": 159.42001342773438,
+          "y": 393.8527526855469
+        }
+      ],
+      "point": [
+        159.42000961303722,
+        393.852752685547
+      ]
+    },
+    {
+      "action": "verify_saved_record",
+      "actual_target": {
+        "actualDomHit": true,
+        "actual_pressed_connections": 1,
+        "actual_visible_text": "\u6838\u9a57\u5b58\u6a94 eb6a47d11573",
+        "clip": [
+          24,
+          120,
+          912,
+          60
+        ],
+        "enabled": true,
+        "instance": "173426083379",
+        "point": [
+          480,
+          150
+        ],
+        "rect": [
+          24,
+          120,
+          912,
+          60
+        ],
+        "role": "verify_record",
+        "visible_prefix": "eb6a47d11573"
+      },
+      "attempted": true,
+      "cdp_acks": [
+        {
+          "elapsed_ms": 120.326549,
+          "type": "touchStart"
+        },
+        {
+          "elapsed_ms": 227.954203,
+          "type": "touchEnd"
+        }
+      ],
+      "delivery_observed": true,
+      "events": [
+        {
+          "hit": true,
+          "isTrusted": true,
+          "ms": 11202.79999999702,
+          "pointerType": "touch",
+          "target": "canvas",
+          "type": "pointerdown",
+          "x": 480,
+          "y": 150
+        },
+        {
+          "hit": true,
+          "isTrusted": true,
+          "ms": 11313.29999999702,
+          "pointerType": "touch",
+          "target": "canvas",
+          "type": "pointerup",
+          "x": 480,
+          "y": 150
+        }
+      ],
+      "point": [
+        480,
+        150
+      ]
+    }
+  ],
+  "after_reopen": {
+    "actual_namespace_count": 1,
+    "current_cells": 5999,
+    "current_sha256": "208b38292fdc39fa7db21060f5173b8070ea9dbdd18f4eae5b9a2dd480687f42",
+    "explored_cells": 6119,
+    "explored_sha256": "5f4cd9141df54b4e6744e944ab8c22766e22f79fbd2986e792028d9bc19ac5f4",
+    "model_tick": 59,
+    "native_verification": {
+      "actual_button_instance": "173426083379",
+      "actual_native_read_verified": true,
+      "actual_tick": 59,
+      "actual_verified": true,
+      "visible_prefix": "eb6a47d11573"
+    },
+    "same_exact_stored_bytes": true,
+    "stored_bytes": 31676,
+    "stored_sha256": "5fd4ad4514efdd8d46f2e3bd88a94430567e6df889c93f18fa9a1015c74b5534",
+    "view_bytes": 1166457,
+    "view_sha256": "ce7dfb13e6e3efb34db31b1ee1c277b2a7d26ebc0abb8faa0077f72052caee5a"
+  },
+  "blocked_phase": null,
+  "checkpoints": [
+    {
+      "actual_target": {
+        "actualDomHit": true,
+        "actual_pressed_connections": 1,
+        "clip": [
+          44.7599983215332,
+          289.452758789062,
+          458.640014648438,
+          69.6600036621094
+        ],
+        "enabled": true,
+        "instance": "171563812290",
+        "point": [
+          274.0800056457522,
+          324.2827606201167
+        ],
+        "rect": [
+          44.7599983215332,
+          289.452758789062,
+          458.640014648438,
+          69.6600036621094
+        ],
+        "role": "new"
+      },
+      "art_age_ms": 38.8999999910593,
+      "gates": {
+        "artCurrent": true,
+        "booted": true,
+        "canvas": true,
+        "nativeOnly": true,
+        "observer": true,
+        "titleIdentity": true,
+        "transition": true
+      },
+      "host_age_ms": 9630.29999999702,
+      "native_tick": -1,
+      "phase": "native_title"
+    },
+    {
+      "actual_target": {
+        "actualDomHit": true,
+        "actual_pressed_connections": 1,
+        "clip": [
+          892,
+          14,
+          54,
+          54
+        ],
+        "enabled": true,
+        "instance": "229310991491",
+        "point": [
+          919,
+          41
+        ],
+        "rect": [
+          892,
+          14,
+          54,
+          54
+        ],
+        "role": "pause"
+      },
+      "art_age_ms": 1242.699999988079,
+      "gates": {
+        "active": true,
+        "artCurrent": true,
+        "artIdentity": true,
+        "booted": true,
+        "canvas": true,
+        "currentProductScope": true,
+        "hostCurrent": true,
+        "hostIdentity": true,
+        "nativeAuthority": true,
+        "nativeOnly": true,
+        "observer": true,
+        "pauseState": true,
+        "sameModel": true,
+        "transition": true
+      },
+      "host_age_ms": 23.099999994039536,
+      "native_tick": 47,
+      "phase": "actual_native_live_tick"
+    },
+    {
+      "actual_target": {
+        "actualDomHit": true,
+        "actual_pressed_connections": 1,
+        "clip": [
+          284,
+          209,
+          190,
+          76
+        ],
+        "enabled": true,
+        "instance": "229914971303",
+        "point": [
+          379,
+          247
+        ],
+        "rect": [
+          284,
+          209,
+          190,
+          76
+        ],
+        "role": "manual_save"
+      },
+      "art_age_ms": 1013.5,
+      "gates": {
+        "active": true,
+        "artCurrent": true,
+        "artIdentity": true,
+        "booted": true,
+        "canvas": true,
+        "currentProductScope": true,
+        "hostCurrent": true,
+        "hostIdentity": true,
+        "nativeAuthority": true,
+        "nativeOnly": true,
+        "observer": true,
+        "pauseState": true,
+        "sameModel": true,
+        "transition": true
+      },
+      "host_age_ms": 946.2000000029802,
+      "native_tick": 59,
+      "phase": "actual_paused_same_model"
+    },
+    {
+      "actual_target": null,
+      "art_age_ms": 1086.9000000059605,
+      "gates": {
+        "active": true,
+        "artCurrent": true,
+        "artIdentity": true,
+        "booted": true,
+        "canvas": true,
+        "currentProductScope": true,
+        "hostCurrent": true,
+        "hostIdentity": true,
+        "nativeAuthority": true,
+        "nativeOnly": true,
+        "observer": true,
+        "pauseState": true,
+        "sameModel": true,
+        "transition": true
+      },
+      "host_age_ms": 985.5999999940395,
+      "native_tick": 59,
+      "phase": "actual_verified_manual_save"
+    },
+    {
+      "actual_target": {
+        "actualDomHit": true,
+        "actual_pressed_connections": 1,
+        "clip": [
+          44.7599983215332,
+          366.852752685547,
+          229.320022583008,
+          54
+        ],
+        "enabled": true,
+        "instance": "171798693342",
+        "point": [
+          159.42000961303722,
+          393.852752685547
+        ],
+        "rect": [
+          44.7599983215332,
+          366.852752685547,
+          229.320022583008,
+          54
+        ],
+        "role": "records"
+      },
+      "art_age_ms": 514.4000000059605,
+      "gates": {
+        "artCurrent": true,
+        "booted": true,
+        "canvas": true,
+        "nativeOnly": true,
+        "observer": true,
+        "titleIdentity": true,
+        "transition": true
+      },
+      "host_age_ms": 10496.5,
+      "native_tick": -1,
+      "phase": "reopened_native_title"
+    },
+    {
+      "actual_target": {
+        "actualDomHit": true,
+        "actual_pressed_connections": 1,
+        "actual_visible_text": "\u6838\u9a57\u5b58\u6a94 eb6a47d11573",
+        "clip": [
+          24,
+          120,
+          912,
+          60
+        ],
+        "enabled": true,
+        "instance": "173426083379",
+        "point": [
+          480,
+          150
+        ],
+        "rect": [
+          24,
+          120,
+          912,
+          60
+        ],
+        "role": "verify_record",
+        "visible_prefix": "eb6a47d11573"
+      },
+      "art_age_ms": 22.299999997019768,
+      "gates": {
+        "artCurrent": true,
+        "booted": true,
+        "canvas": true,
+        "nativeOnly": true,
+        "observer": true,
+        "titleIdentity": true,
+        "transition": true
+      },
+      "host_age_ms": 10999.09999999404,
+      "native_tick": -1,
+      "phase": "actual_single_visible_record"
+    },
+    {
+      "actual_target": null,
+      "art_age_ms": 199.3999999910593,
+      "gates": {
+        "artCurrent": true,
+        "booted": true,
+        "canvas": true,
+        "nativeOnly": true,
+        "observer": true,
+        "titleIdentity": true,
+        "transition": true
+      },
+      "host_age_ms": 21690.89999999106,
+      "native_tick": -1,
+      "phase": "actual_native_record_verified_after_reopen"
+    }
+  ],
+  "continue_enabled": false,
+  "elapsed_seconds": 180.75988076000067,
+  "failure": null,
+  "first_save": {
+    "actual_namespace_count": 1,
+    "current_cells": 5999,
+    "current_sha256": "208b38292fdc39fa7db21060f5173b8070ea9dbdd18f4eae5b9a2dd480687f42",
+    "explored_cells": 6119,
+    "explored_sha256": "5f4cd9141df54b4e6744e944ab8c22766e22f79fbd2986e792028d9bc19ac5f4",
+    "model_tick": 59,
+    "native_tick": 59,
+    "stored_bytes": 31676,
+    "stored_sha256": "5fd4ad4514efdd8d46f2e3bd88a94430567e6df889c93f18fa9a1015c74b5534",
+    "view_bytes": 1166457,
+    "view_sha256": "ce7dfb13e6e3efb34db31b1ee1c277b2a7d26ebc0abb8faa0077f72052caee5a",
+    "visible_prefix": "eb6a47d11573"
+  },
+  "network": [
+    {
+      "bytes": "2995",
+      "phase": "first_actual_browser",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/frontier-four-r142-native-playable-private.html"
+    },
+    {
+      "bytes": "21443",
+      "phase": "first_actual_browser",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/frontier-r142-native-playable-private.png"
+    },
+    {
+      "bytes": "6696",
+      "phase": "first_actual_browser",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/runtime/native-only-boot.mjs"
+    },
+    {
+      "bytes": "315759",
+      "phase": "first_actual_browser",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/frontier-r142-native-playable-private.js"
+    },
+    {
+      "bytes": "26113",
+      "phase": "first_actual_browser",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "phase": "first_actual_browser",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "4232",
+      "phase": "first_actual_browser",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/native-only-manifest.json"
+    },
+    {
+      "bytes": "26113",
+      "phase": "first_actual_browser",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "phase": "first_actual_browser",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "3612",
+      "phase": "first_actual_browser",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/runtime/wait-current-four-native-aim-r90.mjs"
+    },
+    {
+      "bytes": "222063920",
+      "phase": "first_actual_browser",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/frontier-r142-native-playable-private-0384e3474289636372c408cf20ff1762c1b2c3b895b6b863c6bace67193dde8e.pck"
+    },
+    {
+      "bytes": "37700666",
+      "phase": "first_actual_browser",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/frontier-r142-native-playable-private.wasm"
+    },
+    {
+      "bytes": "2995",
+      "phase": "second_actual_browser_reopen",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/frontier-four-r142-native-playable-private.html"
+    },
+    {
+      "bytes": "21443",
+      "phase": "second_actual_browser_reopen",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/frontier-r142-native-playable-private.png"
+    },
+    {
+      "bytes": "6696",
+      "phase": "second_actual_browser_reopen",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/runtime/native-only-boot.mjs"
+    },
+    {
+      "bytes": "315759",
+      "phase": "second_actual_browser_reopen",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/frontier-r142-native-playable-private.js"
+    },
+    {
+      "bytes": "26113",
+      "phase": "second_actual_browser_reopen",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "phase": "second_actual_browser_reopen",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "4232",
+      "phase": "second_actual_browser_reopen",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/native-only-manifest.json"
+    },
+    {
+      "bytes": "26113",
+      "phase": "second_actual_browser_reopen",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/runtime/r83-startup-admission.mjs"
+    },
+    {
+      "bytes": "2736",
+      "phase": "second_actual_browser_reopen",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/runtime/r65-frame-attest.mjs"
+    },
+    {
+      "bytes": "3612",
+      "phase": "second_actual_browser_reopen",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/runtime/wait-current-four-native-aim-r90.mjs"
+    },
+    {
+      "bytes": "222063920",
+      "phase": "second_actual_browser_reopen",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/frontier-r142-native-playable-private-0384e3474289636372c408cf20ff1762c1b2c3b895b6b863c6bace67193dde8e.pck"
+    },
+    {
+      "bytes": "37700666",
+      "phase": "second_actual_browser_reopen",
+      "status": 200,
+      "url": "http://127.0.0.1:39309/frontier-r142-native-playable-private.wasm"
+    }
+  ],
+  "no_restore_or_continue_claim": true,
+  "origin": "http://127.0.0.1:39309",
+  "pack_sha256": "0384e3474289636372c408cf20ff1762c1b2c3b895b6b863c6bace67193dde8e",
+  "page_errors": [],
+  "pass": true,
+  "phone_verified": false,
+  "private": true,
+  "public": false,
+  "reopened_record_screenshot": {
+    "actual_compositor": true,
+    "path": "actual-reopened-verified-record.png",
+    "sha256": "72ed379ca5c69fc821ef4fc8ec375bd8757177ba0bc23601a1298444a3c54081"
+  },
+  "same_origin_reopened": true,
+  "schema": "vc-r142-four-actual-web-save-reopen/1",
+  "source_errors": [],
+  "source_sha256": "642e8042673a94f3583c105c5c4372c227c9547da8a51947d06480578c6cb25a",
+  "stage_sha256": "a1654143813a9d332a331964fcec2828f7c040d711f9814fae3db5e3262768f9"
+}

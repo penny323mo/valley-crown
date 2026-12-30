@@ -1,0 +1,14 @@
+{
+  "schema": "vc-r134-external-native-ridge-proof-source/1",
+  "source_only": true,
+  "executed": false,
+  "base_overlay_receipt_sha256": "dbbae703f481e68cab011d60a3cf19376e0c54e598a4f3529d27137a06e09a8e",
+  "numerical_correction_receipt_sha256": "70f5e881496c22b824ee1dce096a0efc53877b5669dfcc58d86b3d1c2566f0b7",
+  "fixture_sha256": "7fe26ed4f36417718866dcbd0e348dd05cccddf10397e16b51cd103eee82ad40",
+  "command": "timeout 180s /tmp/vc-r32-work/pack/godot --headless --path <EXACT_INDEPENDENT_IMPORTED_R134_PROJECT> --script <ABSOLUTE_EXTERNAL_FIXTURE_PATH>",
+  "preflight": "verify frozen source/import+overlay exact helper corrected hash, same actual project import and engine as R131, no external fixture packed",
+  "maximum_natural_scout_ticks": 360,
+  "one_actual_order_only": true,
+  "native_only_no_raster_or_phone": true,
+  "failure": "HOLD on actual opening/ordinary scout not exposing ridge, actual geometry/projection/material fog mismatch, native rejected movement/build mutations or any parse/runtime error. No retries."
+}

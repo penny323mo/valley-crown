@@ -1,0 +1,133 @@
+{
+  "actual_browser_run": true,
+  "actual_close_armored_visual_pass": true,
+  "actual_elapsed_seconds": 315.6169923020061,
+  "actual_export_sha256": "01131653f2cd5d2228439d2fd246eb3221dee855e953f34c72dac1a2a6086b56",
+  "actual_import_sha256": "9561a34294aba33c3a9e3eea6f90ab9123c0fb375fcc93d662a72e9c2afd0ce4",
+  "actual_matched_prior_r139_camera": true,
+  "actual_ridge_fog_cells_before_after": [
+    48,
+    102
+  ],
+  "actual_ridge_onscreen_cells_before_after": [
+    48,
+    101
+  ],
+  "actual_ridge_raw_verdict": "HOLD same current visible cells changed with genuine scout motion; raw genuine pixels, not formal fixed raster comparison",
+  "actual_ridge_visual_pass": null,
+  "actual_scout_move_native": {
+    "cargo_amount": 0,
+    "cargo_material": -1,
+    "cell": [
+      60,
+      7
+    ],
+    "cell_world": [
+      51,
+      0,
+      5.95000028610229
+    ],
+    "has_cargo": false,
+    "hp": 95,
+    "id": 8,
+    "kind": "spear",
+    "mode": "move",
+    "seat": 0,
+    "selected": true,
+    "team": 0,
+    "visual": {
+      "clip": "walk",
+      "faction": "wardens",
+      "native_farmer": false,
+      "phase": 0.261466666666667,
+      "playing": true,
+      "speed": 1
+    },
+    "world": [
+      51,
+      0,
+      5.95000028610229
+    ],
+    "yaw": 0
+  },
+  "actual_screenshots": {
+    "close_armored": {
+      "actual_browser_pixels": true,
+      "actual_native_tick_bracket": [
+        180,
+        203
+      ],
+      "capture_method": "CDP actual compositor fromSurface true",
+      "current_verified_materials": {
+        "actual_original_2k_scope": true,
+        "before_after_actor_id": 8,
+        "chainmail_triangles": 672,
+        "leather_triangles": 349,
+        "original_512_atlas_retained": true
+      },
+      "path": "actual-r150-close_armored-native-battlefield-960x540.png",
+      "qualified": true,
+      "raster": [
+        960,
+        540
+      ],
+      "sha256": "0f38491451f1ea38b944e6b1e8d8a7d4c9fbff3fe3f2ba5d5b9518683f43836d"
+    },
+    "opening": {
+      "actual_browser_pixels": true,
+      "actual_native_tick_bracket": [
+        125,
+        144
+      ],
+      "capture_method": "CDP actual compositor fromSurface true",
+      "current_verified_materials": {
+        "actual_original_2k_scope": true,
+        "before_after_actor_id": 8,
+        "chainmail_triangles": 672,
+        "leather_triangles": 349,
+        "original_512_atlas_retained": true
+      },
+      "path": "actual-r150-opening-native-battlefield-960x540.png",
+      "qualified": true,
+      "raster": [
+        960,
+        540
+      ],
+      "sha256": "cf2ebc0008437d5b36b52ca5d431b178208f4c118510df31b58fd995192b2bac"
+    },
+    "ridge": {
+      "actual_browser_pixels": true,
+      "actual_native_tick_bracket": null,
+      "capture_method": "CDP actual compositor fromSurface true",
+      "path": "actual-r150-ridge-native-battlefield-960x540.png",
+      "qualified": false,
+      "raster": [
+        960,
+        540
+      ],
+      "sha256": "4b2e469356a182555008af3fb368cc484d47d3e7f1f0854f80f45164f3a61ee9"
+    }
+  },
+  "actual_trusted_input_actions": [
+    "close_pinch",
+    "scout_minimap_camera",
+    "scout_ordinary_move",
+    "select_scout",
+    "title"
+  ],
+  "actual_visual_capture_pass": true,
+  "native_opening_pass": true,
+  "optional_ridge_hold": "ValueError('same genuinely current visible ridge cells before/after')",
+  "pack_sha256": "119d5a211b6101c9855103a0a5b3f1308b968f08d87370d673ccf8b9f5d93db0",
+  "page_errors": [],
+  "pass": true,
+  "phone_verified": false,
+  "private": true,
+  "public": false,
+  "raw_actual_receipt_bytes": 2199359,
+  "raw_actual_receipt_sha256": "c49ff6fc66a40c6e773951d065df8a2f16207a294c1aa00041fc522cef0061b3",
+  "schema": "vc-r150-actual-current-chainmail-ridge-native-web-proof/1",
+  "source_errors": [],
+  "source_sha256": "728b43489cfaf742f35ed6f027a6544f88157845c8de1c807da7434d1fc5e441",
+  "stage_sha256": "f325e1822d2fe009e986c9c616514b097711093dd0216b9cf3b9f6ce4b2550b9"
+}

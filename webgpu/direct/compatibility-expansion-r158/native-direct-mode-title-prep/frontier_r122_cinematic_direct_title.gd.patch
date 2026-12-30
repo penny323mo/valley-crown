@@ -1,0 +1,98 @@
+--- a/frontier_r122_cinematic_direct_title.gd
++++ b/frontier_r122_cinematic_direct_title.gd
+@@ -3,6 +3,14 @@
+ ## a battlefield screenshot. No new renderer, simulation, route or save.
+ const KEY_ART_SHA="5749d0bb507dba4dabae093115ba412deca5db65339a1c26618ed02c4d96a4f5"
+ const CREST_SHA="ccaea38fad542c1330f35a06c9468ca44cc8c520731ab6b5bed498c3d0995964"
++const R158Modes=preload("res://frontier_r158_native_title_modes.gd")
++var r158_modes=R158Modes.new()
++
++func r158_start_selected():
++	r158_modes.start()
++
++func r158_mode_receipt()->Dictionary:return r158_modes.receipt()
++
+ 
+ func _make_artwork():
+ 	var base:=ColorRect.new()
+@@ -47,6 +55,7 @@
+ 	lab_status.text="新戰局 · 不沿用舊存檔"
+ 	art_mark.text="開場美術 · 非實際戰場"
+ 	art_mark.visible=fallback_art_live
++	r158_modes.mount(self)
+ 
+ func _safe_logical()->Dictionary:
+ 	var bounds:Rect2=get_viewport().get_visible_rect()
+@@ -106,17 +115,37 @@
+ 	var big:=clampf(minf(text_w*.18,h*.12),25.,72.)
+ 	var small:=clampf(minf(text_w*.055,h*.047),13.,23.)
+ 	var crest_size:=clampf(minf(text_w*.20,h*.125),32.,82.)
++	var mode_gap:=clampf(gap*.70,5.,10.)
++	var choices:=r158_modes.can_layout(text_w,min_touch,mode_gap)
++	_font(title_new,clampf(small*1.42,19.,32.))
++	_font(records_button,clampf(small*.93,14.,22.))
++	var actual_primary_min:=maxf(min_touch,title_new.get_combined_minimum_size().x)
++	var actual_records_min:=maxf(min_touch,records_button.get_combined_minimum_size().x)
++	var side_actions:=choices and text_w>=maxf(actual_primary_min+actual_records_min+gap,260.)
++	var strip_extra:=min_touch+gap if choices else 0.
++	var side_saving:=secondary_h+gap if side_actions else 0.
+ 	# Prefer one clear title and two real controls. On short layouts remove
+ 	# only decorative emblem/English tagline, not any action or status.
+ 	var short:=h<maxf(315.,primary_h+secondary_h+185.)
++	# Combined route keeps the cinematic art and uses a single action row
++	# whenever physical width permits; prioritize controls over decoration.
+ 	crest.visible=not short
+ 	title_en.visible=not short
+ 	var title_height:=big*1.2
+ 	var mode_h:=small*1.25
+ 	var status_h:=maxf(22.,small*1.45)
+-	var content:=title_height+mode_h*2.+primary_h+secondary_h+status_h+gap*5.
+-	if not short:content+=crest_size+small*1.3+gap*2.
++	var base_content:=title_height+mode_h*2.+primary_h+secondary_h+status_h+gap*5.
+ 	var bottom_space:=maxf(small*1.5,gap)
++	var decoration:=crest_size+small*1.3+gap*2.
++	if choices:
++		if base_content+strip_extra-side_saving+bottom_space>h:
++			choices=false;side_actions=false;strip_extra=0.;side_saving=0.
++		elif base_content+strip_extra-side_saving+decoration+bottom_space>h:
++			short=true
++	crest.visible=not short
++	title_en.visible=not short
++	var content:=base_content+strip_extra-side_saving
++	if not short:content+=decoration
+ 	var hold:=content+bottom_space>h or text_w<min_touch
+ 	var at_y:=y+maxf(0.,h-content-bottom_space) if portrait else y+maxf(0.,(h-content-bottom_space)*.46)
+ 	for label:Label in [title_word,title_en,mode_name,mode_meta,lab_status]:label.horizontal_alignment=align
+@@ -128,10 +157,21 @@
+ 		_font(title_en,small*.86);_place(title_en,text_x,at_y,text_w,small*1.3);at_y+=small*1.3+gap
+ 	_font(mode_name,small);_place(mode_name,text_x,at_y,text_w,mode_h);at_y+=mode_h
+ 	_font(mode_meta,small*.86);_place(mode_meta,text_x,at_y,text_w,mode_h);at_y+=mode_h+gap
+-	_font(title_new,clampf(small*1.42,19.,32.));_place(title_new,text_x,at_y,text_w,primary_h);at_y+=primary_h+gap
+-	# Secondary records is visually subordinate, not a second entrance.
+-	var rec_w:=minf(text_w,maxf(min_touch,maxf(150.,text_w*.50)))
+-	_font(records_button,clampf(small*.93,14.,22.));_place(records_button,text_x+(text_w-rec_w)*.5 if portrait else text_x,at_y,rec_w,secondary_h);at_y+=secondary_h+gap
++	r158_modes.place(text_x,at_y,text_w,min_touch,mode_gap,min_touch,choices,small*.86,safe)
++	if choices:at_y+=strip_extra
++	_font(title_new,clampf(small*1.42,19.,32.))
++	_font(records_button,clampf(small*.93,14.,22.))
++	if side_actions:
++		# One primary start, one genuinely distinct existing records action.
++		var primary_w:=clampf(text_w*.62,actual_primary_min,text_w-gap-actual_records_min)
++		_place(title_new,text_x,at_y,primary_w,primary_h)
++		_place(records_button,text_x+primary_w+gap,at_y,text_w-primary_w-gap,primary_h)
++		at_y+=primary_h+gap
++	else:
++		_place(title_new,text_x,at_y,text_w,primary_h);at_y+=primary_h+gap
++		# Preserve original standalone four-player placement exactly.
++		var rec_w:=minf(text_w,maxf(min_touch,maxf(150.,text_w*.50)))
++		_place(records_button,text_x+(text_w-rec_w)*.5 if portrait else text_x,at_y,rec_w,secondary_h);at_y+=secondary_h+gap
+ 	records_button.show()
+ 	_font(lab_status,small*.85);_place(lab_status,text_x,at_y,text_w,status_h)
+ 	_font(build_mark,small*.7);build_mark.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT;_place(build_mark,x+w*.53,y,w*.47,small*1.2)
+@@ -146,5 +186,5 @@
+ 		var fh:=minf(source_size.y,source_size.x*size.y/size.x)
+ 		var cx:=source_size.x*.80 if portrait else source_size.x*.5
+ 		fallback_atlas.region=Rect2(Vector2(clampf(cx-fw*.5,0.,source_size.x-fw),(source_size.y-fh)*.5),Vector2(fw,fh))
+-	set_meta("r122_title_layout",{"actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"portrait":portrait,"actual_web_css_measured":area.actual_web_css_measured,"logical_target_minimum":min_touch,"actual_geometry_hold":hold or not safe.encloses(title_new.get_global_rect()) or not safe.encloses(records_button.get_global_rect()),"one_direct_start_button":title_new.name=="NewSpacingFour","records_secondary":true})
++	set_meta("r122_title_layout",{"actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"portrait":portrait,"actual_web_css_measured":area.actual_web_css_measured,"logical_target_minimum":min_touch,"actual_geometry_hold":hold or not safe.encloses(title_new.get_global_rect()) or not safe.encloses(records_button.get_global_rect()) or title_new.get_global_rect().intersects(records_button.get_global_rect()),"one_direct_start_button":title_new.pressed.get_connections().size()==1,"default_four_start":r158_modes.chosen==4,"records_secondary":true,"r158_inline_mode_layout":r158_modes.layout_visible})
+ 	if is_instance_valid(records_modal):_layout_records()

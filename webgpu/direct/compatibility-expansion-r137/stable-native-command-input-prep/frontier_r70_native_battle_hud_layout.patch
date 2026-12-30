@@ -1,0 +1,110 @@
+--- a/frontier_r70_native_battle_hud_layout.gd
++++ b/frontier_r70_native_battle_hud_layout.gd
+@@ -331,12 +331,12 @@
+ 	_place(status_dock,Rect2(Vector2(safe.position.x,sy),sm))
+ 	return sy+sm.y
+ 
+-func _grid_minimum(grid:GridContainer)->Vector2:
++func _grid_minimum(grid:GridContainer,planned_cols:int=0)->Vector2:
+ 	var cells:Array[Vector2]=[]
+ 	for c:Node in grid.get_children():
+ 		if c is Control and c.visible:cells.append(c.get_combined_minimum_size())
+ 	if cells.is_empty():return Vector2.ZERO
+-	var cols:=mini(maxi(1,grid.columns),cells.size())
++	var cols:=mini(maxi(1,planned_cols if planned_cols>0 else grid.columns),cells.size())
+ 	var rows:=ceili(float(cells.size())/float(cols))
+ 	var widths:PackedFloat32Array=PackedFloat32Array()
+ 	var heights:PackedFloat32Array=PackedFloat32Array()
+@@ -355,7 +355,7 @@
+ 
+ # Calculate visible native VBox min without waiting for its deferred container
+ # layout after grid column changes. All values from the real visible controls.
+-func _deck_min(v,narrowest:bool)->Vector2:
++func _deck_min(v,narrowest:bool,planned_cols:int=0)->Vector2:
+ 	var row:BoxContainer=v.r102_command_row
+ 	var skin:StyleBox=commands.get_theme_stylebox("panel")
+ 	var width:=0.
+@@ -369,12 +369,32 @@
+ 				m=Vector2.ZERO
+ 				for c:Node in n.get_children():
+ 					if c is Control and c.visible:m.x=maxf(m.x,c.get_combined_minimum_size().x)
+-			else:m=_grid_minimum(n)
++			else:m=_grid_minimum(n,planned_cols)
+ 		width=maxf(width,m.x)
+ 		height+=m.y
+ 		count+=1
+ 	height+=float(maxi(count-1,0))*row.get_theme_constant("separation")
+ 	return (Vector2(width,height)+skin.get_minimum_size()).ceil()
++
++# Pure candidate layout. Same genuine button minima and gaps as the
++# inherited compact_grid_fit_columns, but no trial mutation of live
++# GridContainer.columns. A deferred sort can only see the final decision.
++func _r137_fit_columns(v,available:float)->int:
++	var grid:GridContainer=v.compact_action_grid
++	if not is_instance_valid(grid):return 1
++	if not grid.visible:return grid.columns
++	var widths:Array[float]=[]
++	for child:Node in grid.get_children():
++		if child is Button and child.visible:widths.append(child.get_combined_minimum_size().x)
++	if widths.is_empty():return grid.columns
++	var gap:=float(grid.get_theme_constant("h_separation"))
++	for cols:int in range(widths.size(),0,-1):
++		var column:Array[float]=[];column.resize(cols);column.fill(0.)
++		for i:int in widths.size():column[i%cols]=maxf(column[i%cols],widths[i])
++		var total:=gap*float(cols-1)
++		for width:float in column:total+=width
++		if total<=available:return cols
++	return 1
+ 
+ func _footer_plan(safe:Rect2,side:bool,map_size:Vector2,expand_size:Vector2,fs:Vector2,ds:Vector2)->Dictionary:
+ 	var vertical_dock:=map_size.x+GAP+expand_size.x>safe.size.x
+@@ -401,6 +421,9 @@
+ # pointer is down. No input interception or model/visibility changes;
+ # resize invalidation may still legitimately require new safe bounds.
+ func _r126_actual_command_held(v)->bool:
++	# Root passive observation can freeze layout before Godot GUI dispatch
++	# establishes BaseButton.is_pressed; it never replaces actual input.
++	if is_instance_valid(v.r123_command_trace) and v.r123_command_trace.layout_held(v):return true
+ 	for group in [v.compact_action_grid,v.compact_grid_target_row,v.compact_grid_tabs]:
+ 		if not is_instance_valid(group):continue
+ 		for node:Node in group.get_children():
+@@ -444,27 +467,26 @@
+ 	var side:=reserved>=maxf(_deck_min(v,true).x,fs.x)
+ 	var deck_space:=reserved if side else safe.size.x
+ 	var pad:Vector2=commands.get_theme_stylebox("panel").get_minimum_size()
+-	v.compact_grid_fit_columns(maxf(1.,deck_space-pad.x))
+-	var ds:=_deck_min(v,false)
+-	# Actual min cannot be clipped or hidden. If a newly shown command row
+-	# grows beyond reserved width, use full-width deck and move map above it.
++	var planned_cols:=_r137_fit_columns(v,maxf(1.,deck_space-pad.x))
++	var ds:=_deck_min(v,false,planned_cols)
++	# Compute all alternatives in memory. Never queue intermediate sorts.
+ 	if side and ds.x>deck_space:
+ 		side=false
+-		v.compact_grid_fit_columns(maxf(1.,safe.size.x-pad.x))
+-		ds=_deck_min(v,false)
++		planned_cols=_r137_fit_columns(v,maxf(1.,safe.size.x-pad.x))
++		ds=_deck_min(v,false,planned_cols)
+ 	var plan:=_footer_plan(safe,side,map_size,expand_size,fs,ds)
+-	# Short landscape with a large active command grid may benefit more from
+-	# the full-width grid than reserving the atlas column. Compare exact
+-	# visible minimums and use whichever actually leaves more open height.
+ 	if side and float(plan.clear_y)<top_bottom+GAP:
+-		v.compact_grid_fit_columns(maxf(1.,safe.size.x-pad.x))
+-		var wide_ds:=_deck_min(v,false)
++		var wide_cols:=_r137_fit_columns(v,maxf(1.,safe.size.x-pad.x))
++		var wide_ds:=_deck_min(v,false,wide_cols)
+ 		var wide_plan:=_footer_plan(safe,false,map_size,expand_size,fs,wide_ds)
+ 		if float(wide_plan.clear_y)>float(plan.clear_y):
+ 			side=false
++			planned_cols=wide_cols
+ 			plan=wide_plan
+-		else:
+-			v.compact_grid_fit_columns(maxf(1.,reserved-pad.x))
++	var old_cols:int=v.compact_action_grid.columns
++	var changed_cols:bool=v.compact_action_grid.visible and old_cols!=planned_cols
++	if changed_cols:v.compact_action_grid.columns=planned_cols
++	root.set_meta("r137_command_grid_commit",{"schema":"vc-r137-native-single-grid-commit/1","previous_columns":old_cols,"final_columns":v.compact_action_grid.columns,"actual_visible":v.compact_action_grid.visible,"changed_columns":changed_cols,"trial_grid_writes":0,"actual_writes_this_reflow":1 if changed_cols else 0})
+ 	# Bottom-left atlas dock, actual expand button remains outside its map.
+ 	if map.custom_minimum_size!=map_size:map.custom_minimum_size=map_size
+ 	_place(map,plan.map)

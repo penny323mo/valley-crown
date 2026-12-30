@@ -1,0 +1,332 @@
+{
+  "schema": "vc-r130-native-authentic-biome-material-footprint-overlay/1",
+  "base_r127_import_receipt_sha256": "b1b5caaafb45bfe142d856a50a436042042673ad7b97f351fa452ceb877cd8df",
+  "actual_r125_raster_diagnostic_sha256": "93a1e98aada5b1cc1dc72cd2138a58659280d36fa2e2842d7055dc66ad20e9df",
+  "source_only": true,
+  "changes": [
+    {
+      "target": "frontier_v14_civic_product_ground.gdshader",
+      "source": "vc-r130-terrain-coherent-photo/frontier_v14_civic_product_ground.gdshader",
+      "before": "4d39cb111700ebec276c1e2b43507572f0cfe843548fa5410e1ca0ec14d853f9",
+      "after": "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5"
+    },
+    {
+      "target": "frontier_v14_civic_product_district_ground.gdshader",
+      "source": "vc-r130-terrain-coherent-photo/frontier_v14_civic_product_district_ground.gdshader",
+      "before": "998957800b310618e362e9d05549792ebdcf2ca2e84c6194387c3aff36e8d1ee",
+      "after": "d19079e3a8405a2a3ef9c983d766bab2113340ef291894b03da0fe850b3024af"
+    },
+    {
+      "target": "frontier_v19_timber_gate_forecourt_ground.gdshader",
+      "source": "vc-r130-terrain-coherent-photo/frontier_v19_timber_gate_forecourt_ground.gdshader",
+      "before": "0c0bad0630f282aa9590ddc8fe1b913f5d198da714cee7e10fcfc6769e2f06c9",
+      "after": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237"
+    },
+    {
+      "target": "frontier_r82_native_environment.gd",
+      "source": "vc-r130-terrain-coherent-photo/frontier_r82_native_environment.gd",
+      "before": "44b1f2b296568cbe6dceff0cd00bcae7e1a7c560354c3eaee7637b3fa2e56df4",
+      "after": "146e670dd7991076737bf608a09a3569271a271d4638143c48b5a4b22e2d77f1",
+      "exact_anchor_replacements": [
+        {
+          "before": "4d39cb111700ebec276c1e2b43507572f0cfe843548fa5410e1ca0ec14d853f9",
+          "after": "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5",
+          "count": 1
+        },
+        {
+          "before": "998957800b310618e362e9d05549792ebdcf2ca2e84c6194387c3aff36e8d1ee",
+          "after": "d19079e3a8405a2a3ef9c983d766bab2113340ef291894b03da0fe850b3024af",
+          "count": 1
+        },
+        {
+          "before": "0c0bad0630f282aa9590ddc8fe1b913f5d198da714cee7e10fcfc6769e2f06c9",
+          "after": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+          "count": 1
+        },
+        {
+          "before": "vc-r125-original-photo-forward/1",
+          "after": "vc-r130-authentic-biome-material-footprint/1",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "target": "frontier_r70_native_four_hd.gd",
+      "source": "vc-r130-terrain-coherent-photo/frontier_r70_native_four_hd.gd",
+      "before": "7583b77243ea59627eec3ea06938501abe9fbff2482740028105605d2acb0f50",
+      "after": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+      "exact_anchor_replacements": [
+        {
+          "before": "4d39cb111700ebec276c1e2b43507572f0cfe843548fa5410e1ca0ec14d853f9",
+          "after": "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5",
+          "count": 1
+        },
+        {
+          "before": "0c0bad0630f282aa9590ddc8fe1b913f5d198da714cee7e10fcfc6769e2f06c9",
+          "after": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "target": "frontier_r89_native_courtyard.gd",
+      "source": "vc-r130-terrain-coherent-photo/frontier_r89_native_courtyard.gd",
+      "before": "69a93c554b04f5ecb53254df762c73de84325b8a585eb5e8c497ba29abdc8d72",
+      "after": "e52137d8d35fb6276d08f7399f3323ad86d1adb4cb1d08a7eec162cab1b3f292",
+      "exact_anchor_replacements": [
+        {
+          "before": "0c0bad0630f282aa9590ddc8fe1b913f5d198da714cee7e10fcfc6769e2f06c9",
+          "after": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "target": "frontier_r106_native_cobblestone.gd",
+      "source": "vc-r130-terrain-coherent-photo/frontier_r106_native_cobblestone.gd",
+      "before": "42e46f889e8925c05b71d0b58bb49f2069aba6a4696c68eebd00589bc62adf92",
+      "after": "1f3096c971cb501d03a3a0e19ad35d282f5fca596e8831fc0a46e6e102c78f96",
+      "exact_anchor_replacements": [
+        {
+          "before": "0c0bad0630f282aa9590ddc8fe1b913f5d198da714cee7e10fcfc6769e2f06c9",
+          "after": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "exact_shader_anchors": {
+    "frontier_v14_civic_product_ground.gdshader": [
+      {
+        "before": "vec3 photo=palette_photo(texture(meadow_photo,p*.32).rgb);\n\tvec2 rp=vec2(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y);\n\tvec3 broad=palette_photo(texture(meadow_photo,rp*.123+vec2(.37,.64)).rgb);",
+        "after": "// R130: same genuine texture and world wavelengths. Match the\n\t// photometric detail and normal footprint; macro tint samples a\n\t// wider real source footprint rather than amplify per-pixel RGB noise.\n\tbool r130_photo_filter=r98_natural_landscape && r82_native_detail && !staff_overview && sight_at(p)>=.75 && !hex_layout;\n\tvec2 rp=vec2(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y);\n\tvec2 r130_dx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y);\n\tvec2 r130_dy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y);\n\tvec3 photo;\n\tvec3 broad;\n\tif(r130_photo_filter){\n\t\tphoto=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*1.65,surface_dy*.32*1.65).rgb);\n\t\tbroad=palette_photo(textureGrad(meadow_photo,rp*.123+vec2(.37,.64),r130_dx*.123*6.,r130_dy*.123*6.).rgb);\n\t}else{\n\t\t// Same unbiased original derivatives in the non-current\n\t\t// branch, explicit to avoid implicit derivatives at fog edges.\n\t\tphoto=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32,surface_dy*.32).rgb);\n\t\tbroad=palette_photo(textureGrad(meadow_photo,rp*.123+vec2(.37,.64),r130_dx*.123,r130_dy*.123).rgb);\n\t}"
+      },
+      {
+        "before": "vec3 grit=palette_photo(texture(track_photo,rp*.41+vec2(.29,.71)).rgb);",
+        "after": "vec3 grit;\n\tif(r130_photo_filter)grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41*1.65,r130_dy*.41*1.65).rgb);\n\telse grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41,r130_dy*.41).rgb);"
+      },
+      {
+        "before": "bool r101_broad_allowed=r98_natural_landscape && r82_native_detail && !staff_overview && sight_at(p)>=.75 && !hex_layout;",
+        "after": "bool r101_broad_allowed=r130_photo_filter;"
+      },
+      {
+        "before": "// Source-led broad pasture response: actual existing 8.13m\n  // meadow sample participates in the moisture field rather than\n  // letting the two regular color waves dominate the real photograph.\n  float photo_cover=clamp(.50+(broad_lum-.510)*2.1,.15,.85);\n  float undulation=mix(.50+.28*sin(phase_a)+.17*sin(phase_b),photo_cover,.52);\n  float damp=smoothstep(.19,.81,mix(undulation,meadow,.23));\n  float dry=smoothstep(.30,.79,mix(1.-undulation,fallow,.38))*(1.-damp*.62);",
+        "after": "// Broad biome reflectance is rooted in the real smooth authored\n  // meadow/fallow atlas and lower-frequency photograph response. Only a\n  // weak non-authoritative coordinate variation prevents a repeated tile\n  // from defining entire biomes. No legal mask gates the broad turf tone.\n  float photo_cover=smoothstep(.38,.64,broad_lum);\n  float slow_weather=rolling(p*.063+vec2(8.1,3.7));\n  float damp=smoothstep(.18,.80,meadow*.46+(1.-photo_cover)*.22+(1.-fallow)*.16+slow_weather*.16);\n  float dry=smoothstep(.20,.82,fallow*.48+photo_cover*.25+(1.-meadow)*.12+(1.-slow_weather)*.15)*(1.-damp*.65);"
+      },
+      {
+        "before": "// Broad directional tone suggests softly rolling pasture without\n  // putting any geometry or fake impassable hill on the playable world.\n  float grade=cos(phase_a)*.56+cos(phase_b)*.44;\n  composed*=1.+grade*.032;\n  // R125: preserve actual original 2K photograph chroma and reflectance.\n  // RGB normalization is from measured genuine source means, not a\n  // generated grass painting. Existing two already sampled wavelengths\n  // stay unchanged (3.125m and 8.13m), no extra sample/sharpening.\n  vec3 source_mean=vec3(.591,.515,.350);\n  vec3 close_response=clamp(photo/source_mean,vec3(.76),vec3(1.24));\n  vec3 broad_response=clamp(broad/source_mean,vec3(.80),vec3(1.20));\n  composed*=mix(vec3(1.),close_response,.72)*mix(vec3(1.),broad_response,.53);",
+        "after": "// Genuine source scales, not a blanket low-resolution palette:\n  // low-frequency source contributes chromatic biome variation, while\n  // matching fine leaf normals use mostly luminance reflectance. This\n  // intentionally removes the R125 per-channel pixel-scale grit.\n  vec3 source_mean=vec3(.591,.515,.350);\n  float macro_luma=clamp(broad_lum/.510,.80,1.20);\n  float micro_luma=clamp(lum/.510,.88,1.12);\n  vec3 macro_chroma=clamp((broad/source_mean)/max(macro_luma,.45),vec3(.91),vec3(1.09));\n  composed*=mix(1.,macro_luma,.58)*mix(1.,micro_luma,.52);\n  composed*=mix(vec3(1.),macro_chroma,.48);"
+      },
+      {
+        "before": "field=mix(field,composed,.78);",
+        "after": "field=mix(field,composed,.86);"
+      },
+      {
+        "before": "vec3 worn_photo=palette_photo(textureGrad(track_photo,rp*.27+vec2(.29,.71),route_dx,route_dy).rgb);",
+        "after": "float road_footprint=r130_photo_filter?1.65:1.;\n\t\t\tvec3 worn_photo=palette_photo(textureGrad(track_photo,rp*.27+vec2(.29,.71),route_dx*road_footprint,route_dy*road_footprint).rgb);"
+      },
+      {
+        "before": "// Keep actual photographed dirt/gravel as the dominant\n\t\t\t\t// wheel-wear surface, inside the same existing route mask.\n\t\t\t\tcompacted=mix(vec3(.394,.335,.257),worn_photo*vec3(.85,.82,.77),.74);",
+        "after": "// Same real track photo and exact reserved support. Use the\n\t\t\t\t// photographed fine earth/gravel luminance with restrained\n\t\t\t\t// chroma and the same mip footprint as its actual normal.\n\t\t\t\tfloat road_luma=dot(worn_photo,vec3(.22,.70,.08));\n\t\t\t\tvec3 road_scan=mix(worn_photo,road_luma*vec3(1.10,1.,.77),.36);\n\t\t\t\tcompacted=mix(vec3(.394,.335,.257),road_scan*vec3(.85,.82,.77),.67);"
+      },
+      {
+        "before": "source_n=textureGrad(r82_track_normal,rp*.27+vec2(.29,.71),ndx,ndy).rgb*2.-1.;",
+        "after": "float road_footprint=r98_natural_landscape?1.65:1.;\n\t\t\t\t\t\tsource_n=textureGrad(r82_track_normal,rp*.27+vec2(.29,.71),ndx*road_footprint,ndy*road_footprint).rgb*2.-1.;"
+      },
+      {
+        "before": "source_n=textureGrad(r82_leaf_normal,p*.32,surface_dx*.32,surface_dy*.32).rgb*2.-1.;",
+        "after": "float leaf_footprint=r98_natural_landscape?1.65:1.;\n\t\t\t\t\t\tsource_n=textureGrad(r82_leaf_normal,p*.32,surface_dx*.32*leaf_footprint,surface_dy*.32*leaf_footprint).rgb*2.-1.;"
+      },
+      {
+        "before": "if(r98_natural_landscape)strength=road_sample?.48:.32;",
+        "after": "if(r98_natural_landscape)strength=road_sample?.46:.30;"
+      }
+    ],
+    "frontier_v14_civic_product_district_ground.gdshader": [
+      {
+        "before": "vec3 photo=palette_photo(texture(meadow_photo,p*.32).rgb);\n\tvec2 rp=vec2(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y);\n\tvec3 broad=palette_photo(texture(meadow_photo,rp*.123+vec2(.37,.64)).rgb);",
+        "after": "// R130: same genuine texture and world wavelengths. Match the\n\t// photometric detail and normal footprint; macro tint samples a\n\t// wider real source footprint rather than amplify per-pixel RGB noise.\n\tbool r130_photo_filter=r98_natural_landscape && r82_native_detail && !staff_overview && sight_at(p)>=.75 && !hex_layout;\n\tvec2 rp=vec2(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y);\n\tvec2 r130_dx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y);\n\tvec2 r130_dy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y);\n\tvec3 photo;\n\tvec3 broad;\n\tif(r130_photo_filter){\n\t\tphoto=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*1.65,surface_dy*.32*1.65).rgb);\n\t\tbroad=palette_photo(textureGrad(meadow_photo,rp*.123+vec2(.37,.64),r130_dx*.123*6.,r130_dy*.123*6.).rgb);\n\t}else{\n\t\t// Same unbiased original derivatives in the non-current\n\t\t// branch, explicit to avoid implicit derivatives at fog edges.\n\t\tphoto=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32,surface_dy*.32).rgb);\n\t\tbroad=palette_photo(textureGrad(meadow_photo,rp*.123+vec2(.37,.64),r130_dx*.123,r130_dy*.123).rgb);\n\t}"
+      },
+      {
+        "before": "vec3 grit=palette_photo(texture(track_photo,rp*.41+vec2(.29,.71)).rgb);",
+        "after": "vec3 grit;\n\tif(r130_photo_filter)grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41*1.65,r130_dy*.41*1.65).rgb);\n\telse grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41,r130_dy*.41).rgb);"
+      },
+      {
+        "before": "vec3 original_photo=palette_photo(textureGrad(meadow_photo,rp*.18+vec2(.21,.49),surface_dx*.22,surface_dy*.22).rgb);",
+        "after": "vec2 original_dx=r130_photo_filter?r130_dx*.18*3.0:surface_dx*.22;\n  vec2 original_dy=r130_photo_filter?r130_dy*.18*3.0:surface_dy*.22;\n  vec3 original_photo=palette_photo(textureGrad(meadow_photo,rp*.18+vec2(.21,.49),original_dx,original_dy).rgb);"
+      },
+      {
+        "before": "bool r101_broad_allowed=r98_natural_landscape && r82_native_detail && !staff_overview && sight_at(p)>=.75 && !hex_layout;",
+        "after": "bool r101_broad_allowed=r130_photo_filter;"
+      },
+      {
+        "before": "// Source-led broad pasture response: actual existing 8.13m\n  // meadow sample participates in the moisture field rather than\n  // letting the two regular color waves dominate the real photograph.\n  float photo_cover=clamp(.50+(broad_lum-.510)*2.1,.15,.85);\n  float undulation=mix(.50+.28*sin(phase_a)+.17*sin(phase_b),photo_cover,.52);\n  float damp=smoothstep(.19,.81,mix(undulation,meadow,.23));\n  float dry=smoothstep(.30,.79,mix(1.-undulation,fallow,.38))*(1.-damp*.62);",
+        "after": "// Broad biome reflectance is rooted in the real smooth authored\n  // meadow/fallow atlas and lower-frequency photograph response. Only a\n  // weak non-authoritative coordinate variation prevents a repeated tile\n  // from defining entire biomes. No legal mask gates the broad turf tone.\n  float photo_cover=smoothstep(.38,.64,broad_lum);\n  float slow_weather=rolling(p*.063+vec2(8.1,3.7));\n  float damp=smoothstep(.18,.80,meadow*.46+(1.-photo_cover)*.22+(1.-fallow)*.16+slow_weather*.16);\n  float dry=smoothstep(.20,.82,fallow*.48+photo_cover*.25+(1.-meadow)*.12+(1.-slow_weather)*.15)*(1.-damp*.65);"
+      },
+      {
+        "before": "// Broad directional tone suggests softly rolling pasture without\n  // putting any geometry or fake impassable hill on the playable world.\n  float grade=cos(phase_a)*.56+cos(phase_b)*.44;\n  composed*=1.+grade*.032;\n  // R125: preserve actual original 2K photograph chroma and reflectance.\n  // RGB normalization is from measured genuine source means, not a\n  // generated grass painting. Existing two already sampled wavelengths\n  // stay unchanged (3.125m and 8.13m), no extra sample/sharpening.\n  vec3 source_mean=vec3(.591,.515,.350);\n  vec3 close_response=clamp(photo/source_mean,vec3(.76),vec3(1.24));\n  vec3 broad_response=clamp(broad/source_mean,vec3(.80),vec3(1.20));\n  composed*=mix(vec3(1.),close_response,.72)*mix(vec3(1.),broad_response,.53);",
+        "after": "// Genuine source scales, not a blanket low-resolution palette:\n  // low-frequency source contributes chromatic biome variation, while\n  // matching fine leaf normals use mostly luminance reflectance. This\n  // intentionally removes the R125 per-channel pixel-scale grit.\n  vec3 source_mean=vec3(.591,.515,.350);\n  float macro_luma=clamp(broad_lum/.510,.80,1.20);\n  float micro_luma=clamp(lum/.510,.88,1.12);\n  vec3 macro_chroma=clamp((broad/source_mean)/max(macro_luma,.45),vec3(.91),vec3(1.09));\n  composed*=mix(1.,macro_luma,.58)*mix(1.,micro_luma,.52);\n  composed*=mix(vec3(1.),macro_chroma,.48);"
+      },
+      {
+        "before": "field=mix(field,composed,.78);",
+        "after": "field=mix(field,composed,.86);"
+      },
+      {
+        "before": "vec3 worn_photo=palette_photo(textureGrad(track_photo,rp*.27+vec2(.29,.71),route_dx,route_dy).rgb);",
+        "after": "float road_footprint=r130_photo_filter?1.65:1.;\n\t\t\tvec3 worn_photo=palette_photo(textureGrad(track_photo,rp*.27+vec2(.29,.71),route_dx*road_footprint,route_dy*road_footprint).rgb);"
+      },
+      {
+        "before": "// Keep actual photographed dirt/gravel as the dominant\n\t\t\t\t// wheel-wear surface, inside the same existing route mask.\n\t\t\t\tcompacted=mix(vec3(.394,.335,.257),worn_photo*vec3(.85,.82,.77),.74);",
+        "after": "// Same real track photo and exact reserved support. Use the\n\t\t\t\t// photographed fine earth/gravel luminance with restrained\n\t\t\t\t// chroma and the same mip footprint as its actual normal.\n\t\t\t\tfloat road_luma=dot(worn_photo,vec3(.22,.70,.08));\n\t\t\t\tvec3 road_scan=mix(worn_photo,road_luma*vec3(1.10,1.,.77),.36);\n\t\t\t\tcompacted=mix(vec3(.394,.335,.257),road_scan*vec3(.85,.82,.77),.67);"
+      },
+      {
+        "before": "source_n=textureGrad(r82_track_normal,rp*.27+vec2(.29,.71),ndx,ndy).rgb*2.-1.;",
+        "after": "float road_footprint=r98_natural_landscape?1.65:1.;\n\t\t\t\t\t\tsource_n=textureGrad(r82_track_normal,rp*.27+vec2(.29,.71),ndx*road_footprint,ndy*road_footprint).rgb*2.-1.;"
+      },
+      {
+        "before": "source_n=textureGrad(r82_leaf_normal,p*.32,surface_dx*.32,surface_dy*.32).rgb*2.-1.;",
+        "after": "float leaf_footprint=r98_natural_landscape?1.65:1.;\n\t\t\t\t\t\tsource_n=textureGrad(r82_leaf_normal,p*.32,surface_dx*.32*leaf_footprint,surface_dy*.32*leaf_footprint).rgb*2.-1.;"
+      },
+      {
+        "before": "if(r98_natural_landscape)strength=road_sample?.48:.32;",
+        "after": "if(r98_natural_landscape)strength=road_sample?.46:.30;"
+      }
+    ],
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": [
+      {
+        "before": "vec3 photo=palette_photo(texture(meadow_photo,p*.32).rgb);\n\tvec2 rp=vec2(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y);\n\tvec3 broad=palette_photo(texture(meadow_photo,rp*.123+vec2(.37,.64)).rgb);",
+        "after": "// R130: same genuine texture and world wavelengths. Match the\n\t// photometric detail and normal footprint; macro tint samples a\n\t// wider real source footprint rather than amplify per-pixel RGB noise.\n\tbool r130_photo_filter=r98_natural_landscape && r82_native_detail && !staff_overview && sight_at(p)>=.75 && !hex_layout;\n\tvec2 rp=vec2(.9063*p.x-.4226*p.y,.4226*p.x+.9063*p.y);\n\tvec2 r130_dx=vec2(.9063*surface_dx.x-.4226*surface_dx.y,.4226*surface_dx.x+.9063*surface_dx.y);\n\tvec2 r130_dy=vec2(.9063*surface_dy.x-.4226*surface_dy.y,.4226*surface_dy.x+.9063*surface_dy.y);\n\tvec3 photo;\n\tvec3 broad;\n\tif(r130_photo_filter){\n\t\tphoto=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*1.65,surface_dy*.32*1.65).rgb);\n\t\tbroad=palette_photo(textureGrad(meadow_photo,rp*.123+vec2(.37,.64),r130_dx*.123*6.,r130_dy*.123*6.).rgb);\n\t}else{\n\t\t// Same unbiased original derivatives in the non-current\n\t\t// branch, explicit to avoid implicit derivatives at fog edges.\n\t\tphoto=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32,surface_dy*.32).rgb);\n\t\tbroad=palette_photo(textureGrad(meadow_photo,rp*.123+vec2(.37,.64),r130_dx*.123,r130_dy*.123).rgb);\n\t}"
+      },
+      {
+        "before": "vec3 grit=palette_photo(texture(track_photo,rp*.41+vec2(.29,.71)).rgb);",
+        "after": "vec3 grit;\n\tif(r130_photo_filter)grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41*1.65,r130_dy*.41*1.65).rgb);\n\telse grit=palette_photo(textureGrad(track_photo,rp*.41+vec2(.29,.71),r130_dx*.41,r130_dy*.41).rgb);"
+      },
+      {
+        "before": "vec3 original_photo=palette_photo(textureGrad(meadow_photo,rp*.18+vec2(.21,.49),surface_dx*.22,surface_dy*.22).rgb);",
+        "after": "vec2 original_dx=r130_photo_filter?r130_dx*.18*3.0:surface_dx*.22;\n  vec2 original_dy=r130_photo_filter?r130_dy*.18*3.0:surface_dy*.22;\n  vec3 original_photo=palette_photo(textureGrad(meadow_photo,rp*.18+vec2(.21,.49),original_dx,original_dy).rgb);"
+      },
+      {
+        "before": "bool r101_broad_allowed=r98_natural_landscape && r82_native_detail && !staff_overview && sight_at(p)>=.75 && !hex_layout;",
+        "after": "bool r101_broad_allowed=r130_photo_filter;"
+      },
+      {
+        "before": "// Source-led broad pasture response: actual existing 8.13m\n  // meadow sample participates in the moisture field rather than\n  // letting the two regular color waves dominate the real photograph.\n  float photo_cover=clamp(.50+(broad_lum-.510)*2.1,.15,.85);\n  float undulation=mix(.50+.28*sin(phase_a)+.17*sin(phase_b),photo_cover,.52);\n  float damp=smoothstep(.19,.81,mix(undulation,meadow,.23));\n  float dry=smoothstep(.30,.79,mix(1.-undulation,fallow,.38))*(1.-damp*.62);",
+        "after": "// Broad biome reflectance is rooted in the real smooth authored\n  // meadow/fallow atlas and lower-frequency photograph response. Only a\n  // weak non-authoritative coordinate variation prevents a repeated tile\n  // from defining entire biomes. No legal mask gates the broad turf tone.\n  float photo_cover=smoothstep(.38,.64,broad_lum);\n  float slow_weather=rolling(p*.063+vec2(8.1,3.7));\n  float damp=smoothstep(.18,.80,meadow*.46+(1.-photo_cover)*.22+(1.-fallow)*.16+slow_weather*.16);\n  float dry=smoothstep(.20,.82,fallow*.48+photo_cover*.25+(1.-meadow)*.12+(1.-slow_weather)*.15)*(1.-damp*.65);"
+      },
+      {
+        "before": "// Broad directional tone suggests softly rolling pasture without\n  // putting any geometry or fake impassable hill on the playable world.\n  float grade=cos(phase_a)*.56+cos(phase_b)*.44;\n  composed*=1.+grade*.032;\n  // R125: preserve actual original 2K photograph chroma and reflectance.\n  // RGB normalization is from measured genuine source means, not a\n  // generated grass painting. Existing two already sampled wavelengths\n  // stay unchanged (3.125m and 8.13m), no extra sample/sharpening.\n  vec3 source_mean=vec3(.591,.515,.350);\n  vec3 close_response=clamp(photo/source_mean,vec3(.76),vec3(1.24));\n  vec3 broad_response=clamp(broad/source_mean,vec3(.80),vec3(1.20));\n  composed*=mix(vec3(1.),close_response,.72)*mix(vec3(1.),broad_response,.53);",
+        "after": "// Genuine source scales, not a blanket low-resolution palette:\n  // low-frequency source contributes chromatic biome variation, while\n  // matching fine leaf normals use mostly luminance reflectance. This\n  // intentionally removes the R125 per-channel pixel-scale grit.\n  vec3 source_mean=vec3(.591,.515,.350);\n  float macro_luma=clamp(broad_lum/.510,.80,1.20);\n  float micro_luma=clamp(lum/.510,.88,1.12);\n  vec3 macro_chroma=clamp((broad/source_mean)/max(macro_luma,.45),vec3(.91),vec3(1.09));\n  composed*=mix(1.,macro_luma,.58)*mix(1.,micro_luma,.52);\n  composed*=mix(vec3(1.),macro_chroma,.48);"
+      },
+      {
+        "before": "field=mix(field,composed,.78);",
+        "after": "field=mix(field,composed,.86);"
+      },
+      {
+        "before": "vec3 worn_photo=palette_photo(textureGrad(track_photo,rp*.27+vec2(.29,.71),route_dx,route_dy).rgb);",
+        "after": "float road_footprint=r130_photo_filter?1.65:1.;\n\t\t\tvec3 worn_photo=palette_photo(textureGrad(track_photo,rp*.27+vec2(.29,.71),route_dx*road_footprint,route_dy*road_footprint).rgb);"
+      },
+      {
+        "before": "// Keep actual photographed dirt/gravel as the dominant\n\t\t\t\t// wheel-wear surface, inside the same existing route mask.\n\t\t\t\tcompacted=mix(vec3(.394,.335,.257),worn_photo*vec3(.85,.82,.77),.74);",
+        "after": "// Same real track photo and exact reserved support. Use the\n\t\t\t\t// photographed fine earth/gravel luminance with restrained\n\t\t\t\t// chroma and the same mip footprint as its actual normal.\n\t\t\t\tfloat road_luma=dot(worn_photo,vec3(.22,.70,.08));\n\t\t\t\tvec3 road_scan=mix(worn_photo,road_luma*vec3(1.10,1.,.77),.36);\n\t\t\t\tcompacted=mix(vec3(.394,.335,.257),road_scan*vec3(.85,.82,.77),.67);"
+      },
+      {
+        "before": "source_n=textureGrad(r82_track_normal,rp*.27+vec2(.29,.71),ndx,ndy).rgb*2.-1.;",
+        "after": "float road_footprint=r98_natural_landscape?1.65:1.;\n\t\t\t\t\t\tsource_n=textureGrad(r82_track_normal,rp*.27+vec2(.29,.71),ndx*road_footprint,ndy*road_footprint).rgb*2.-1.;"
+      },
+      {
+        "before": "source_n=textureGrad(r82_leaf_normal,p*.32,surface_dx*.32,surface_dy*.32).rgb*2.-1.;",
+        "after": "float leaf_footprint=r98_natural_landscape?1.65:1.;\n\t\t\t\t\t\tsource_n=textureGrad(r82_leaf_normal,p*.32,surface_dx*.32*leaf_footprint,surface_dy*.32*leaf_footprint).rgb*2.-1.;"
+      },
+      {
+        "before": "if(r98_natural_landscape)strength=road_sample?.48:.32;",
+        "after": "if(r98_natural_landscape)strength=road_sample?.46:.30;"
+      }
+    ]
+  },
+  "genuine_existing_2k_assets": [
+    {
+      "path": "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin",
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "rgb_mean": [
+        0.5909774899482727,
+        0.5152370929718018,
+        0.35002225637435913
+      ],
+      "source_luma_p10_p50_p90": [
+        0.4127058863639831,
+        0.5099607902765274,
+        0.6377255094051362
+      ]
+    },
+    {
+      "path": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "rgb_mean": [
+        0.5539916753768921,
+        0.5050832033157349,
+        0.3887747526168823
+      ],
+      "source_luma_p10_p50_p90": [
+        0.36117647886276244,
+        0.5020392429828644,
+        0.6562353146076202
+      ]
+    },
+    {
+      "path": "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin",
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "rgb_mean": [
+        0.4995030164718628,
+        0.500244677066803,
+        0.8903898596763611
+      ],
+      "source_luma_p10_p50_p90": [
+        0.35866667747497555,
+        0.5345882356166839,
+        0.6971764820814133
+      ]
+    },
+    {
+      "path": "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin",
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "actual_dimensions": [
+        2048,
+        2048
+      ],
+      "rgb_mean": [
+        0.5013231635093689,
+        0.49978312849998474,
+        0.986396849155426
+      ],
+      "source_luma_p10_p50_p90": [
+        0.4629803967475891,
+        0.5388235503435135,
+        0.6129411995410919
+      ]
+    }
+  ],
+  "binary_additions": 0,
+  "actual_source_profile": "vc-r130-authentic-biome-material-footprint/1",
+  "material_sampling": {
+    "meadow_detail_world_tile_m": 3.125,
+    "meadow_low_frequency_world_tile_m": 8.130081300813009,
+    "track_wear_world_tile_m": 3.7037037037037033,
+    "matched_detail_gradient_multiplier": 1.65,
+    "macro_gradient_multiplier": 6.0,
+    "new_texture_samples": 0,
+    "actual_selected_mip_unverified": true
+  },
+  "scope": "Existing current-visible R98/R101 native ground art gate. R125 fixed matched screenshot revealed gritty chroma high-pass; R130 separates coherent biome atlas and low-frequency source chroma from fine luma and matched normal sample footprint. No new photo, upscaling, material geometry, road/stock mask, fog/query, path or model mutation. Exact source hashes only in current R127 helpers, preserve R126 leaf art and R127 HUD. Candidate actual raster quality/performance unknown until matched screenshot; ground remains flat terrain geometry by design."
+}

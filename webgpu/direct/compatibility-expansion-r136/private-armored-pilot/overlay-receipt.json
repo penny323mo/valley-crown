@@ -1,0 +1,192 @@
+{
+  "schema": "vc-r136-private-body-leather-r131-exact-overlay/1",
+  "base_source_receipt": "48f0cf6293851e7c25e5c0845df347c017eeffb6e16091e448bf7a3b04efead5",
+  "base_actual_import_receipt": "ba2cd62de85157ad1c8773adc88c18b44c72f573ab88124e27a39eafff727471",
+  "r130_source_overlay_receipt": "fd132588ea0a034124e150e8e0dac9b2646efb705540f6cb0f8cad046df4f974",
+  "r133_source_overlay_receipt": "a132139a5a7b9f40417d24d3a5d6b5b50718e6e86e79feb3c6b3a62168259326",
+  "canonical_changed": false,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "actual_import": false,
+  "source_files": {
+    "frontier_r51_spacing_view.gd": {
+      "sha256": "a174ed018e2483986bbd44ef213b55858ac69362166065bf0af16a7a061003a4",
+      "bytes": 44608,
+      "prior_sha256": "515f012394bde6dcf4b5c9147a5e935b7b14de865122325a2d638dccaa10c66a"
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "sha256": "740dc6d6efa896e44ba7fe3c0e309d866e720edc83c21826832b0473c6eaff0b",
+      "bytes": 16811,
+      "prior_sha256": null
+    },
+    "frontier_r133_armored_leather.gd": {
+      "sha256": "eebe949a66edce1b7ff2cdf50e74831e824f9c4b8967a42e7db620ec7f50aad1",
+      "bytes": 9083,
+      "prior_sha256": null
+    },
+    "export_presets.cfg": {
+      "sha256": "974989551d111d33b397f0172f63f6624bbde46363a6dd734f5d7c230abc4e5a",
+      "bytes": 4093,
+      "prior_sha256": "69e2d2d27b935467585f516836c0d2943045940a3ccd43a564307afde846da24"
+    },
+    "frontier_r133_armored_leather_detail.gdshader": {
+      "sha256": "4d638f8d997295f79c73a3651cb5f286202c1082e2e99b4d741330cbc5173060",
+      "bytes": 1829,
+      "prior_sha256": null
+    },
+    "art/native-r133-actor-leather/brown_leather_nor_gl_2k.jpg.bin": {
+      "sha256": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+      "bytes": 3030702,
+      "prior_sha256": null
+    },
+    "art/native-r133-actor-leather/SOURCE-RECEIPT.json": {
+      "sha256": "cf11bef3fafb678c788c8621217dfaf2b758c88514400adf04a1db3c9ae258e1",
+      "bytes": 2816,
+      "prior_sha256": null
+    },
+    "art/native-r133-actor-leather/brown_leather_rough_2k.jpg.bin": {
+      "sha256": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+      "bytes": 2801956,
+      "prior_sha256": null
+    },
+    "art/native-r133-actor-leather/SOURCE-CREDITS.md": {
+      "sha256": "3d7458ff39569fe553aebc1909ff8b6e57c03ae27a7ea61e59bbd02eb3f46835",
+      "bytes": 722,
+      "prior_sha256": null
+    },
+    "art/native-r130-actor-body/SOURCE-RECEIPT.json": {
+      "sha256": "e8fe1719cf8bf7328f4eea44691f4fbf76b3395e3e45398dceaa67b99c8bdbd9",
+      "bytes": 12331,
+      "prior_sha256": null
+    },
+    "art/native-r130-actor-body/man-at-arms-skinned-body.bin": {
+      "sha256": "b81c8f076dd469fee2b28d55035171651de9cf034c78a358148d62ba9a661cc6",
+      "bytes": 870576,
+      "prior_sha256": null
+    },
+    "art/native-r130-actor-body/SOURCE-CREDITS.md": {
+      "sha256": "a50e94079b4e125c17a7a4721039fe68d35265f5b5d1a1993572e0f00a5748fb",
+      "bytes": 1033,
+      "prior_sha256": null
+    }
+  },
+  "source_dependencies": {
+    "art/frontier_donor/man-at-arms.glb": {
+      "sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+      "bytes": 1255176
+    },
+    "art/frontier_donor/man-at-arms_base.png": {
+      "sha256": "1e7d0e33fee32b16c630f9528c965acc6ac003e43d8830c310ce5969ed13697d",
+      "bytes": 241485
+    },
+    "art/frontier_donor/man-at-arms_normal.png": {
+      "sha256": "f40cd1b72bac836317c8b48711601b0ba0458e987c083395da8ae0d477893e4f",
+      "bytes": 251493
+    },
+    "art/frontier_donor/man-at-arms_metal-rough.png": {
+      "sha256": "a3c3d0b01b5e8cf57c74bd54b96d754885674232bed616ec63462496007cd792",
+      "bytes": 1541
+    },
+    "art/frontier_units/spearman.glb": {
+      "sha256": "b8c3771d00fe23903a1626f3b6f07ccc32157425c8a00b4f6eceb59a0e4bddc1",
+      "bytes": 998968
+    },
+    "art/frontier_units/spearman-role-art.glb": {
+      "sha256": "3fcaa584746aab8b6819324c23cd0cf63d6e4f85dd03a3d32f3d3b6492ae59ef",
+      "bytes": 998968
+    },
+    "art/frontier_units/spearman_spearman_atlas.png": {
+      "sha256": "138cccee93845e4d50a7198ac83df872539affe3bdb226aec9b5a20b1a946d7b",
+      "bytes": 545176
+    },
+    "art/frontier_units/spearman-role-art_spearman_atlas.png": {
+      "sha256": "138cccee93845e4d50a7198ac83df872539affe3bdb226aec9b5a20b1a946d7b",
+      "bytes": 545176
+    },
+    "art/native-r115-worker-clothing/brown_leather_albedo_2k.jpg.bin": {
+      "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+      "bytes": 2137518
+    },
+    "frontier_team_view.gd": {
+      "sha256": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+      "bytes": 297253
+    },
+    "frontier_units.gd": {
+      "sha256": "01cc4ca2651fcfb1eb7d8d6500cbcf980ca4440b2012a59e78d166bc7792082c",
+      "bytes": 7822
+    },
+    "frontier_guard.gd": {
+      "sha256": "53e9eb14b5ad96a36713fa76bff64516d8da892046e440e5ad33d0a3f6826b6e",
+      "bytes": 8677
+    },
+    "frontier_equipment.gd": {
+      "sha256": "3920e48984307756e1ef401ddacc282baf55a4a6ce0c7970c656b23a5da76500",
+      "bytes": 9963
+    },
+    "frontier_r67_committed_infantry_motion.gd": {
+      "sha256": "9c3c007643d2cb92dff93e83631367a3063b71311047493e970f2df4fe96010b",
+      "bytes": 6511
+    },
+    "frontier_r51_spacing_scope.gd": {
+      "sha256": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+      "bytes": 2285
+    },
+    "frontier_r51_spacing_view.tscn": {
+      "sha256": "06745a4de39f4798a15f04a6189870632375ffe904bf6a8915c24719ee605fab",
+      "bytes": 190
+    },
+    "frontier_r70_native_battle_hud_layout.gd": {
+      "sha256": "3acf67596ca3aa68f67d943513a6c24d6bcf3ab85f6c4f22d79363cf85763b1e",
+      "bytes": 33135
+    },
+    "frontier_r123_native_command_trace.gd": {
+      "sha256": "5e36ba74a687782248c3bdc93e0920fe900a67fa82ee5b707ae2b579f34dd215",
+      "bytes": 6067
+    },
+    "frontier_v14_civic_product_ground.gdshader": {
+      "sha256": "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5",
+      "bytes": 41637
+    },
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+      "sha256": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+      "bytes": 50651
+    },
+    "frontier_team_match.gd": {
+      "sha256": "18b060960b238c6b30c3be3dbd8e2f663dbf620b7ecdfb97ff8148fb99a12874",
+      "bytes": 95162
+    }
+  },
+  "hooks": [
+    {
+      "anchor": "var r83_worker_detail=R83WorkerDetail.new()",
+      "after": "\nconst R130ArmoredSpear=preload(\"res://frontier_r130_native_armored_spear.gd\")\nvar r130_armored_spear=R130ArmoredSpear.new()"
+    },
+    {
+      "anchor": "\t\tresult[\"native_worker_detail\"]=r83_worker_detail.receipt(self)",
+      "after": "\n\t\tresult[\"native_armored_spear_private\"]=r130_armored_spear.receipt(self)"
+    },
+    {
+      "anchor": "\tr83_worker_detail.tick(self)",
+      "after": "\n\tr130_armored_spear.tick(self)"
+    },
+    {
+      "anchor": "\tr83_worker_detail.reset()",
+      "before": "\tr130_armored_spear.reset()\n"
+    }
+  ],
+  "preset_include_add": [
+    "art/native-r130-actor-body/*.bin",
+    "art/native-r130-actor-body/*.md",
+    "art/native-r130-actor-body/*.json",
+    "art/native-r133-actor-leather/*.bin",
+    "art/native-r133-actor-leather/*.md",
+    "art/native-r133-actor-leather/*.json"
+  ],
+  "private_double_opt_in": [
+    "--r130-armored-spear-pilot",
+    "--r133-armored-leather-pilot"
+  ],
+  "default_current_r131_visual_baseline_preserved": true,
+  "prior_r127_helmet_status": "not present in exact R131 native art; do not independently activate R127 helmet together",
+  "source_lexical_normalization": "R133 original 1.e-10 -> 1.0e-10; exact threshold unchanged"
+}

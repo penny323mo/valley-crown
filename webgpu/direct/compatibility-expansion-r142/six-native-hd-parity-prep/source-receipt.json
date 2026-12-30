@@ -1,0 +1,57 @@
+{
+  "actual_native": false,
+  "actual_prior_six_png_sha256": "537643efa0c94e6ab79a7ad61c60845b133cf6ebf80c8eaa593048c9a7e1164e",
+  "actual_prior_web_receipt_sha256": "9fa1f54428e6af7e7c3589012e7faf1ae08872d5d4f2182bbd2cd923cd784d20",
+  "actual_raster": false,
+  "actual_scope": "six model exact source, native mesh and fog unchanged, optional donor and existing sun only",
+  "base_pins": {
+    "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+    "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+    "art/native-r70-hd/modular_fort_01_wall_arm_derived_1k.png.bin": "b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",
+    "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+    "art/native-r70-hd/modular_fort_01_wall_nor_gl_derived_1k.png.bin": "080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",
+    "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+    "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+    "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+    "candidate-layout-balanced-r102.json": "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2",
+    "frontier_r46_parallel_fronts_scope.gd": "9cb48b328d3ead91e56aabe8dc83e94e8093ccbd21fddcc9f24dbf591813fa1a",
+    "frontier_r46_parallel_fronts_view.gd": "4f0e3d6ba6629192b04c19c02533df4372446383f6af1c17ead405e100d9e505",
+    "frontier_r70_native_four_hd.gd": "7583b77243ea59627eec3ea06938501abe9fbff2482740028105605d2acb0f50",
+    "frontier_r78_native_detailed_keep.gd": "e198961cd29539f7af1b3a02f89727d01c6182ce9bd5a3dd8cbe7bb88f4dd606",
+    "frontier_spacious_civic_atlas.gd": "3d5a06a72606c8ec20cc45575dee7181c2c0411ba1efda5da4e0a2e90aa07033",
+    "frontier_team_terrain.gd": "59d2ee67758e14821722d491f135140eae2c22dceb60faf454ce4596e17679d0",
+    "frontier_team_terrain.gdshader": "8c5df36d1f88686d5b96d0033d80195f9756d1c7e363120496fe6c97f60710d9",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "d4ff2b68423886fb778464993f87bf66067058110038f37bfec0d12e66f0523a",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "7334a44ed8910cfa17f01a56d9756eb743392e71befc0ec2404043b8cad70fcc"
+  },
+  "fixture_sha256": "56ca418f0d115168bf2a39b14b372b47b27bb234ecba6a5931e0952f797b6131",
+  "four_donor_source_pins": {
+    "frontier_r51_spacing_view.gd": "515f012394bde6dcf4b5c9147a5e935b7b14de865122325a2d638dccaa10c66a",
+    "frontier_v14_civic_product_ground.gdshader": "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5"
+  },
+  "overlay": {
+    "frontier_r142_six_detailed_keep.gd": {
+      "bytes": 2904,
+      "sha256": "9ac05f2bbc9d93baed79303ece4146eeca7e87d2c134bd31b63f33a071b6623f"
+    },
+    "frontier_r142_six_ground.gdshader": {
+      "bytes": 42014,
+      "sha256": "574ac23e34ca4a5799110ae652bdd2725b914ca2f2d607a83fc31b2e489f4018"
+    },
+    "frontier_r142_six_ground_atlas.gd": {
+      "bytes": 4654,
+      "sha256": "7a18f533ce7970c72a4e516d912b1708d760d8bae0d290559df4c0fe79593070"
+    },
+    "frontier_r142_six_materials.gd": {
+      "bytes": 8739,
+      "sha256": "928243b31afd1e0e426dae9c4cab0a60a30069d326d0bbea67e725791fc15a3e"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "bytes": 22206,
+      "sha256": "e5d69dee8979db69ab69d7b3e343082c76dc50ca446b89895143cfa3d05e6789"
+    }
+  },
+  "public": false,
+  "schema": "vc-r142-six-native-hd-parity-source/1",
+  "source_only": true
+}

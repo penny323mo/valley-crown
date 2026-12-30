@@ -1,0 +1,21 @@
+{
+  "schema": "vc-r131-native-ground-depth-proof-source/1",
+  "status": "source only, not executed",
+  "fixture": "proof_r131_ground_depth_external.gd",
+  "fixture_sha256": "e60722f91307efa70da37869eb199cc3afa482451e135ea71b5871d2f054d4ce",
+  "source_receipt_sha256": "48f0cf6293851e7c25e5c0845df347c017eeffb6e16091e448bf7a3b04efead5",
+  "actual_import_receipt_sha256": "ba2cd62de85157ad1c8773adc88c18b44c72f573ab88124e27a39eafff727471",
+  "pins": {
+    "frontier_r51_spacing_view.gd": "515f012394bde6dcf4b5c9147a5e935b7b14de865122325a2d638dccaa10c66a",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_r70_native_four_hd.gd": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+    "frontier_r82_native_environment.gd": "146e670dd7991076737bf608a09a3569271a271d4638143c48b5a4b22e2d77f1",
+    "frontier_r89_native_courtyard.gd": "e52137d8d35fb6276d08f7399f3323ad86d1adb4cb1d08a7eec162cab1b3f292",
+    "frontier_r106_native_cobblestone.gd": "1f3096c971cb501d03a3a0e19ad35d282f5fca596e8831fc0a46e6e102c78f96",
+    "frontier_r123_native_command_trace.gd": "5e36ba74a687782248c3bdc93e0920fe900a67fa82ee5b707ae2b579f34dd215",
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+    "frontier_v14_civic_product_ground.gdshader": "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5"
+  },
+  "expected_marker": "R131_NATIVE_GROUND_DEPTH_OPENING_PROOF",
+  "scope": "one native 4P opening, original 2K textures + real same-mask R53 refresh, actual bound native directional light projection only, passive trace idle, no paid command, no actual raster claim"
+}

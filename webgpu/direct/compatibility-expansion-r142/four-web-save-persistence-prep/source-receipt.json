@@ -1,0 +1,39 @@
+{
+  "actual_export": false,
+  "actual_runtime": false,
+  "actual_storage": false,
+  "actual_web": false,
+  "base_actual_native_stable_hud_signal_receipt_sha256": "8850b22b7aeafb61a74fb1219eec6348289b027b9c8009280596f67e671fa4cd",
+  "base_import_receipt_sha256": "cf61ebf2d8532a85db02503cea8191cc5a71555db8527141e0026c5acbc00c4c",
+  "base_source_count": 2420,
+  "base_source_receipt_sha256": "634eaf40f14b5d3f0b834953377748f0e0859f7e93715318460b0170b5e80dce",
+  "browser_fixture_source_sha256": "713a8014bbabeb87e7a5562aac24fd641004deac000ffd208076a32e4d207281",
+  "changed_source": {
+    "frontier_r118_spacing_records_title.gd": {
+      "after": "c334a2e439ff8c3202eadf4f11c33883ca7dee772db755f2254431f25d16c64c",
+      "before": "10b354268a54198cc036948b7ed8632543a9e8d9533b6155e2e8e90f422c1a70"
+    },
+    "frontier_r121_native_save_observer.gd": {
+      "after": "d44e509394dbd10860f0970c75bd6d28430fe9fd812adf28e185d203aa24595d",
+      "before": null
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "f51e605b9544c6ef590ace058bd9e6616c2f900c7705aaae1962f962843e6e4d",
+      "before": "663daf6e22e0b6215daa7bb2133f16a8b39bc307ac7e65fde1827d31ec235996"
+    }
+  },
+  "continue_enabled": false,
+  "expected_pre_import_source_count": 2421,
+  "expected_pre_import_source_manifest_sha256": "f10e39ba65b29da4f183d3bad03e90cbad3adc6bf6014a7c706e5bcdd3f90221",
+  "identical_r135_records_and_observer_sources": true,
+  "native_slot_model_codec_unchanged": true,
+  "no_new_persistence_api": true,
+  "prior_actual_r118_native_save_receipt_sha256": "b8553613314a29b5fd606fa4cecf7221cc09fcabbe9d5b11d3a81f8690bc4190",
+  "prior_r135_rebase_source_receipt_sha256": "811a0a6044d4dcc6faaf072ccd06bf5bdbe56d14cd89e220b3c0e63830fe980b",
+  "prior_save_observer_source_receipt_sha256": "7bb1a7f833345aa844d8783df4b249f926a26ef5c7db1c0ea268d2ddc4008908",
+  "public": false,
+  "schema": "vc-r142-four-save-persistence-source-overlay/1",
+  "slot_namespace": "valley-crown.realm.session.four-r118-private.v1.",
+  "source_only": true,
+  "source_only_static_syntax_checks": true
+}

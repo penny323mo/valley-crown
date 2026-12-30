@@ -1,0 +1,381 @@
+{
+  "actual_browser": false,
+  "actual_import": false,
+  "actual_runtime": false,
+  "base_R157_receipt_sha256": "04787cd76f221d8b5b61c40654dc123b89acae90b38545c270ba3ea2704d5f53",
+  "base_R158_receipt_sha256": "4a2c31fe051c1a37000ffdedccb1e59073711646f80f0716b34da3a951984807",
+  "base_R160_receipt_sha256": "acf4a8120461b26b6e796046959f19e8d92ec91380ecd2cd340ab05b3132c0b3",
+  "expected_import_count": 788,
+  "expected_import_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "expected_pre_import_full_count": 3363,
+  "expected_pre_import_full_sha256": "e4197fc8d5c99ee1e781ff0e0face0343c6ef472152212d90f4fbfdbdd51f88f",
+  "expected_source_count": 2488,
+  "expected_source_sha256": "206194d90173cce1d0886c2a02e16cc4e8c95dc9df210f40b55ca13c12ec50ae",
+  "merged_current_sources": [
+    "frontier_r51_spacing_view.gd",
+    "frontier_r122_cinematic_direct_title.gd",
+    "project.godot",
+    "export_presets.cfg"
+  ],
+  "native_private_admitted": [
+    2,
+    4,
+    6
+  ],
+  "new_overlay": {
+    "art/duel-r67-hd/R122-RAW-ALIAS-RECEIPT.json": {
+      "after": "1a4b72e46da39d72e60b1fa246a01ac4e0fb992e9b450a8f75c17174f636c0ae",
+      "before": null,
+      "bytes": 2519,
+      "role": "exact_R157_route_only"
+    },
+    "art/duel-r67-hd/R93-NORMAL-SOURCE-CREDITS.json": {
+      "after": "d163a1287cd3891d3ad352b701b82920c4cf4c72f3bea060b5c0f094778fa9a3",
+      "before": null,
+      "bytes": 1723,
+      "role": "exact_R157_route_only"
+    },
+    "art/duel-r67-hd/SOURCE-CREDITS.json": {
+      "after": "4be93a2a723aebcb8d48ca40fd6c9c3f79f085f25562f7e679525dca8885e69d",
+      "before": null,
+      "bytes": 3311,
+      "role": "exact_R157_route_only"
+    },
+    "candidate-layout-balanced-r102.json": {
+      "after": "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2",
+      "before": null,
+      "bytes": 84867,
+      "role": "exact_R157_route_only"
+    },
+    "export_presets.cfg": {
+      "after": "ebc329e2803840da8d2fbc779e4e707ce328bcc53a692c6c54ed28202fadf0d2",
+      "before": "2afd5a54c0421a6480c07847883b40fdf3a92f5c600e6758bf1be5ef9b96b543",
+      "bytes": 4332,
+      "role": "R128_exact_filter_replay_preserve_R160_assets"
+    },
+    "frontier_r121_native_match_router.gd": {
+      "after": "b1663f57f9c48bd73df7baffbfd30ad292ea755d2894d7720b0354b65335eb42",
+      "before": null,
+      "bytes": 7656,
+      "role": "R157_private_router_plus_R148_busy_fence"
+    },
+    "frontier_r121_native_match_selector.gd": {
+      "after": "ca17b73f9c910760b744c7d3774c64d31af2aab0f2bc182e1b099e6161e3d133",
+      "before": null,
+      "bytes": 3706,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r122_cinematic_direct_title.gd": {
+      "after": "75bc30165b7d5bda6548f5578d6892cf8ec684a0eeea727583031726e8f59034",
+      "before": "7160fb94ea24513139b1dc6a22a8594ebcd49758fbc824cdcb0a3273cbe1938c",
+      "bytes": 11766,
+      "role": "R158_exact_native_inline_selector"
+    },
+    "frontier_r122_duel_base_ground.gdshader": {
+      "after": "bc5ba52e0414ef0aec780670fbf87161fb2057ec30ccfd6e2858d539019b23bc",
+      "before": null,
+      "bytes": 30101,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r122_duel_district_ground.gdshader": {
+      "after": "47832c2b3042b082d7373b5c9da715f3aa8761ecfb5ff6c8fc61d2f6ab5a268d",
+      "before": null,
+      "bytes": 35919,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r122_duel_forecourt_ground.gdshader": {
+      "after": "9587b1a3e817fedb4e0620794a950ed9bd70180b27c6e15b2c562a7b18b78930",
+      "before": null,
+      "bytes": 40061,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r122_duel_product_terrain.gd": {
+      "after": "186739d5f9d54fb35a1e507dafe72b4f9f2e5434bae05d1330bee903c13571e1",
+      "before": null,
+      "bytes": 7697,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r135_parallel_growth.gd": {
+      "after": "b36c788f6a747b90477012e908a567620cffa52d843d1c9900c63575e0fbc1a4",
+      "before": null,
+      "bytes": 2529,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r142_six_detailed_keep.gd": {
+      "after": "9ac05f2bbc9d93baed79303ece4146eeca7e87d2c134bd31b63f33a071b6623f",
+      "before": null,
+      "bytes": 2904,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r142_six_ground.gdshader": {
+      "after": "574ac23e34ca4a5799110ae652bdd2725b914ca2f2d607a83fc31b2e489f4018",
+      "before": null,
+      "bytes": 42014,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r142_six_ground_atlas.gd": {
+      "after": "7a18f533ce7970c72a4e516d912b1708d760d8bae0d290559df4c0fe79593070",
+      "before": null,
+      "bytes": 4654,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r142_six_materials.gd": {
+      "after": "928243b31afd1e0e426dae9c4cab0a60a30069d326d0bbea67e725791fc15a3e",
+      "before": null,
+      "bytes": 8739,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r146_duel_forecourt_ground.gdshader": {
+      "after": "dcab65361a6632d0fa44689926088885c8caf6ebbd16a9608eb1ba4202fd409b",
+      "before": null,
+      "bytes": 43981,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r146_duel_organic_court.gd": {
+      "after": "6678738064b3b37aa47536c69c73a092842a52e288e0161f54d9116e65b13943",
+      "before": null,
+      "bytes": 3044,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r158_native_title_modes.gd": {
+      "after": "d9ffce8dc5da76eb7d01b7809e88314b76b2fb3d8025e090dbc0f08ec81d77b0",
+      "before": null,
+      "bytes": 8393,
+      "role": "R158_exact_native_inline_selector"
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after": "6ff1612bc8d78e51898ff403c852ceb29918d418f4ae659c1057f6a9177d6bf3",
+      "before": null,
+      "bytes": 8733,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r46_parallel_fronts_pause.gd": {
+      "after": "b21dc52280575a3a598dd3dc3855aa072d8abb9a9f7e39cf65bb8e754db1733a",
+      "before": null,
+      "bytes": 2574,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r46_parallel_fronts_private.gd": {
+      "after": "863f4bf68457012371e11bdae9156d36991ad8234584c3724b506a2fa4e93fa8",
+      "before": null,
+      "bytes": 1176,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r46_parallel_fronts_scope.gd": {
+      "after": "9cb48b328d3ead91e56aabe8dc83e94e8093ccbd21fddcc9f24dbf591813fa1a",
+      "before": null,
+      "bytes": 2246,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r46_parallel_fronts_slot_fence.gd": {
+      "after": "91d760d6eb21391040bf6fd6f859e6ed32b4d6d9b73a3355ad56ea9204fe1f10",
+      "before": null,
+      "bytes": 1346,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "e5d69dee8979db69ab69d7b3e343082c76dc50ca446b89895143cfa3d05e6789",
+      "before": null,
+      "bytes": 22206,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r46_parallel_fronts_view.tscn": {
+      "after": "dbc038f15beeac5cf139c8894a5035f877b14f55206778bf9c3688bc570f0a98",
+      "before": null,
+      "bytes": 199,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r46_parallel_render_bridge.gd": {
+      "after": "cfc3f4db2458e7a379bc38cc0750a0ec8cb6f7eed8f6388d710544af5ee5ffae",
+      "before": null,
+      "bytes": 4482,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r46_parallel_settlement_authority.gd": {
+      "after": "dd1ec5bc021d39f5debb3b421d92b7dbb76f5e2f330adf1de33db63807af0f52",
+      "before": null,
+      "bytes": 6393,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r46_parallel_stock_authority.gd": {
+      "after": "1f31fc981aedf10083bc1610de5b70f8849219a9a0cae74b561577fc7a720b94",
+      "before": null,
+      "bytes": 2322,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r47_duel_pause.gd": {
+      "after": "c4ffd99efe8eb8a7b5051b5f78c2d0105942ad8504cb6be839a895fc231de134",
+      "before": null,
+      "bytes": 2580,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r47_duel_private.gd": {
+      "after": "b50d78aec12b71aa3f823d58334c081e9c8e208e8e333b441b3db44a3a6e7832",
+      "before": null,
+      "bytes": 971,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r47_duel_scope.gd": {
+      "after": "100b689f450a654fd08cce41af0745872f9dd9bd219edba816910107fe90813d",
+      "before": null,
+      "bytes": 2080,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r47_duel_slot_fence.gd": {
+      "after": "fa4ce3473936af6cab89fc11e780b6f950584c1c29b2b1053e3769c8e2ff2ec8",
+      "before": null,
+      "bytes": 1307,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "388a2660411739958b93f1972036cc25d4992d620f6d2c900fd70c1060c6faa8",
+      "before": "5fd58d1314def46ca18467d950d2e752f6147fb3e2e9c5b2393fa045a76890e3",
+      "bytes": 51726,
+      "role": "R160_exact_view_plus_R158_inline_and_R128_route_observer"
+    },
+    "frontier_r62_duel_art_bridge.gd": {
+      "after": "2ea8417a5aff49bdac36b174a3eeab68ac2f28d7c96e008b063d59c4c207dfcb",
+      "before": null,
+      "bytes": 12821,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r62_duel_art_scope.gd": {
+      "after": "1453a10075d9995df3777854bc7178b5f264f7dbf389b28e6f2c95db32d2f011",
+      "before": null,
+      "bytes": 2091,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r62_duel_art_view.gd": {
+      "after": "c49876cfe13a9785f3dc3932fdeee96ff17201c279d48fa60bdaeccefcccc9f9",
+      "before": null,
+      "bytes": 33722,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r62_duel_art_view.tscn": {
+      "after": "d4235f0e093c14c5c237fccb515b251703930a3daf68edbc5e18831134e1b9ca",
+      "before": null,
+      "bytes": 189,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r62_duel_current_terrain.gd": {
+      "after": "319ad06a7ed01794f7ea22e01d9b2dc95ac20510aa1db546444f11a4c8017c51",
+      "before": null,
+      "bytes": 10982,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r62_duel_district_contact.gd": {
+      "after": "e47f8a7f94f3085e4d30b010f575c01a81f184ee9a0496747250777a1d514543",
+      "before": null,
+      "bytes": 16385,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r62_duel_gate_forecourt.gd": {
+      "after": "4123f81e9af1190b5e3a9b1546c58bca7a1255ff73a1fd540b030e2f645bbcb6",
+      "before": null,
+      "bytes": 9308,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r67_duel_product_materials.gd": {
+      "after": "43925ac459d5ca424ed55e1038fb960b7911eb9706c11cdb83d53a5247c55607",
+      "before": null,
+      "bytes": 15303,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r72_duel_house_placement.gd": {
+      "after": "77276a6f950be0d67601111e4bf95f38255efbb498339861bf690ab979fd39ac",
+      "before": null,
+      "bytes": 5114,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r75_six_semantic_context_bridge.gd": {
+      "after": "be296e721623ff9121f2f37c0be4fe42f36e4a0d8731f66b863aec9ee0a0ca4d",
+      "before": null,
+      "bytes": 29471,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r83_duel_detailed_keep.gd": {
+      "after": "a99c786ab5a6227c305944e12db9ae07d48e1c284347a70f5242bd47fcb79690",
+      "before": null,
+      "bytes": 15907,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_r87_duel_tactical_camera.gd": {
+      "after": "37aaf77f8d170043cf1e97a1f59da493fc20dc0d7b88e1fbc1a55d8d927aa81b",
+      "before": null,
+      "bytes": 10562,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": {
+      "after": "d4ff2b68423886fb778464993f87bf66067058110038f37bfec0d12e66f0523a",
+      "before": null,
+      "bytes": 10058,
+      "role": "exact_R157_route_only"
+    },
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": {
+      "after": "7334a44ed8910cfa17f01a56d9756eb743392e71befc0ec2404043b8cad70fcc",
+      "before": null,
+      "bytes": 10616,
+      "role": "exact_R157_route_only"
+    },
+    "project.godot": {
+      "after": "8ae82bc2604a6ce2832f5b551b71e27b8c18274efa9613806aff8b96aad474ca",
+      "before": "2ffbdb43878d530ebecd59cd1e59020f5ea2ddacf4c6cb01d5b8720f7d534d42",
+      "bytes": 678,
+      "role": "R128_router_autoload_replay"
+    }
+  },
+  "prior_R128_actual_native_sha256": "37e40f5337900898ee53339a1ed9141194e2e4f55091f28b1a75bb18134bd0dc",
+  "prior_R128_recipe_sha256": "2da1262b14d110c0f2f00fe8d6a3ee973efa896de4087c0133e7311863c489d6",
+  "public": false,
+  "schema": "vc-r162-unified-all-mode-native-source-only/1",
+  "shared_conflicts_preserve_R160": {
+    "frontier_r106_native_cobblestone.gd": [
+      "1f3096c971cb501d03a3a0e19ad35d282f5fca596e8831fc0a46e6e102c78f96",
+      "42e46f889e8925c05b71d0b58bb49f2069aba6a4696c68eebd00589bc62adf92"
+    ],
+    "frontier_r118_spacing_records_title.gd": [
+      "bc848b9a3e8cec84f20078bff4e112332914e860da9fc5fab4478fab44668370",
+      "10b354268a54198cc036948b7ed8632543a9e8d9533b6155e2e8e90f422c1a70"
+    ],
+    "frontier_r122_native_ore_detail.gd": [
+      "b561ef2fee96802796e0f458cd839385221836d61297fe7775c4d9c8ebddc9a4",
+      "ae241f66f64a929548243dc00436614cfcf14d920ecdd23b3985e237f8e5bcdf"
+    ],
+    "frontier_r70_native_battle_hud_layout.gd": [
+      "22d4bd1a09d4fab73521bf6500c2028cfe5bb56ab4da47f991735ff74cc7a643",
+      "3acf67596ca3aa68f67d943513a6c24d6bcf3ab85f6c4f22d79363cf85763b1e"
+    ],
+    "frontier_r70_native_four_hd.gd": [
+      "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+      "7583b77243ea59627eec3ea06938501abe9fbff2482740028105605d2acb0f50"
+    ],
+    "frontier_r82_native_environment.gd": [
+      "6b0bc8b5c971cdc6a7c7a78d081edfd1199db767ddd3c3cbe69389081399f17c",
+      "44b1f2b296568cbe6dceff0cd00bcae7e1a7c560354c3eaee7637b3fa2e56df4"
+    ],
+    "frontier_r89_native_courtyard.gd": [
+      "e52137d8d35fb6276d08f7399f3323ad86d1adb4cb1d08a7eec162cab1b3f292",
+      "69a93c554b04f5ecb53254df762c73de84325b8a585eb5e8c497ba29abdc8d72"
+    ],
+    "frontier_r95_native_lead_roof.gd": [
+      "168deb29d342a940abf215d15a06f80cca4f87e4a115d1fa2cac90024edac1e9",
+      "2d2e43c7abc9e23b79e9af4e83ecc034923403619c45ea732ffe80f100ea58ac"
+    ],
+    "frontier_v14_civic_product_district_ground.gdshader": [
+      "d19079e3a8405a2a3ef9c983d766bab2113340ef291894b03da0fe850b3024af",
+      "998957800b310618e362e9d05549792ebdcf2ca2e84c6194387c3aff36e8d1ee"
+    ],
+    "frontier_v14_civic_product_ground.gdshader": [
+      "8559ed57623c851092103b0ce008bd02007185ca7881b959f9d578b76aed75c5",
+      "4d39cb111700ebec276c1e2b43507572f0cfe843548fa5410e1ca0ec14d853f9"
+    ],
+    "frontier_v19_timber_gate_forecourt_ground.gdshader": [
+      "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+      "0c0bad0630f282aa9590ddc8fe1b913f5d198da714cee7e10fcfc6769e2f06c9"
+    ]
+  },
+  "source_only": true,
+  "web_admitted": [
+    4
+  ]
+}

@@ -1,0 +1,25 @@
+--- a/frontier_r51_spacing_view.gd
++++ b/frontier_r51_spacing_view.gd
+@@ -457,7 +457,9 @@
+ 		result["native_paid_forge_authored"]=r121_paid_forge.receipt(self)
+ 		result["native_paid_market_witness"]=r115_paid_market_witness.receipt(self)
+ 		if is_instance_valid(r123_command_trace):result["native_command_route_trace"]=r123_command_trace.receipt(self)
+-		if r70_battle_hud!=null and r70_battle_hud.active(self):result["r126_native_field_skin"]=r70_battle_hud.r126_field_skin_receipt()
++		if r70_battle_hud!=null and r70_battle_hud.active(self):
++			result["r126_native_field_skin"]=r70_battle_hud.r126_field_skin_receipt()
++			result["r137_command_grid_commit"]=r70_battle_hud.root.get_meta("r137_command_grid_commit",{})
+ 	# Actual same native model/bridge session/tick, no session side effects.
+ 	if active:
+ 		var model_id:int=sim.get_instance_id()
+@@ -541,6 +543,11 @@
+ 	r116_market_hd.tick(self)
+ 	r122_ore.tick(self)
+ 	r121_paid_forge.tick(self)
++
++# One passive observation from the actual exact native root, before GUI
++# dispatch. No event consumed, emitted or forwarded to fabricated controls.
++func _input(event:InputEvent):
++	if is_instance_valid(r123_command_trace):r123_command_trace.raw_root_input(self,event)
+ 
+ func _unhandled_input(event:InputEvent):
+ 	if is_instance_valid(r123_command_trace):r123_command_trace.world_unhandled(self,event)

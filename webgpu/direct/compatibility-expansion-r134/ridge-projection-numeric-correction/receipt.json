@@ -1,0 +1,8 @@
+{
+  "schema": "vc-r134-projection-local-area-source-correction/1",
+  "prior_overlay_sha256": "dbbae703f481e68cab011d60a3cf19376e0c54e598a4f3529d27137a06e09a8e",
+  "prior_helper_sha256": "80477017551ab80e0f1bd91d2de267fd4dfb22e47f93af0cfcd76e28c4120ebe",
+  "new_helper_sha256": "0496d3825c03dc6289d96ca8a0d33f9074e0c2a5691c95b4c92c76b1d3bf06be",
+  "source_only": true,
+  "exact_change": "Translate projected clipped polygon into local first-vertex frame before triangle fan area, avoids float32 absolute coordinate cross product cancellation, original exact outside area tolerance and all semantics unchanged."
+}

@@ -1,0 +1,104 @@
+{
+  "actual_import": false,
+  "actual_raster": false,
+  "base_import_receipt_sha256": "cf61ebf2d8532a85db02503cea8191cc5a71555db8527141e0026c5acbc00c4c",
+  "changed_source": {
+    "art/native-r140-chainmail/Chainmail004_2K-JPG_Color.jpg.bin": {
+      "after": "f655ebd708a5d06959dac95a3ff060b2b234fb881123aad111fbc939ae095b7d",
+      "before": null,
+      "bytes": 3574363,
+      "lane": "R140 chainmail"
+    },
+    "art/native-r140-chainmail/Chainmail004_2K-JPG_NormalGL.jpg.bin": {
+      "after": "193cfb9877797d92b31fe4bac045268a74f869218a399f3fec26dd8263e713ce",
+      "before": null,
+      "bytes": 4923342,
+      "lane": "R140 chainmail"
+    },
+    "art/native-r140-chainmail/Chainmail004_2K_Roughness-Metalness-Opacity.png.bin": {
+      "after": "78124decb42d09f50fb84649f5b7a6423e1e0a6ccd67018775811d02a3c8e5bb",
+      "before": null,
+      "bytes": 3293247,
+      "lane": "R140 chainmail"
+    },
+    "art/native-r140-chainmail/SOURCE-CREDITS.md": {
+      "after": "7c5cbefe0a0728ad9641890a87826015d5f9bc0786f7b4370a78ff3fcd8c7ccd",
+      "before": null,
+      "bytes": 947,
+      "lane": "R140 chainmail"
+    },
+    "art/native-r140-chainmail/SOURCE-RECEIPT.json": {
+      "after": "a61740af5c42f24d4c7e48c452651036d3174d74ed1dce1ce0b1080ace407162",
+      "before": null,
+      "bytes": 4519,
+      "lane": "R140 chainmail"
+    },
+    "export_presets.cfg": {
+      "after": "ab52502ce02b38b42d9e7363681171fe6ad93fe9d86bdc73f41ca680cc6a2c56",
+      "before": "974989551d111d33b397f0172f63f6624bbde46363a6dd734f5d7c230abc4e5a",
+      "bytes": 4189,
+      "lane": "R140 chainmail"
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "after": "59654c4447819241482d7ff5ba15246aa47980c1016b30768374f7e9f5768613",
+      "before": "740dc6d6efa896e44ba7fe3c0e309d866e720edc83c21826832b0473c6eaff0b",
+      "bytes": 17178,
+      "lane": "R140 chainmail"
+    },
+    "frontier_r133_armored_leather.gd": {
+      "after": "31943ca3172307a6e36722123432a548a0fcd63a55d019420ea1e9e16bcc00df",
+      "before": "eebe949a66edce1b7ff2cdf50e74831e824f9c4b8967a42e7db620ec7f50aad1",
+      "bytes": 11530,
+      "lane": "R140 chainmail"
+    },
+    "frontier_r134_existing_r50_ridges.gd": {
+      "after": "0496d3825c03dc6289d96ca8a0d33f9074e0c2a5691c95b4c92c76b1d3bf06be",
+      "before": null,
+      "bytes": 9559,
+      "lane": "R141 authoritative ridges"
+    },
+    "frontier_r134_existing_r50_ridges.gd.uid": {
+      "after": "bf2dd8684d2b76ec7e8360c2031567bb49ac074a27fde4955b639aeb076dcca3",
+      "before": null,
+      "bytes": 20,
+      "lane": "R141 authoritative ridges"
+    },
+    "frontier_r134_existing_r50_ridges.gdshader": {
+      "after": "1963edde0f5d8ce10f76a8ae84534c769e7695c4d17e9796c036e0cfdb087bd4",
+      "before": null,
+      "bytes": 3279,
+      "lane": "R141 authoritative ridges"
+    },
+    "frontier_r134_existing_r50_ridges.gdshader.uid": {
+      "after": "f8276974ce9ae0d844115fe4997b6c6addf7a930dbee49d13f86ccd73be0a1cc",
+      "before": null,
+      "bytes": 20,
+      "lane": "R141 authoritative ridges"
+    },
+    "frontier_r140_armored_chainmail.gd": {
+      "after": "68fbd0c4f9fd9a5d651617266572b765858f29abf54746e8adc1c792d1ad7238",
+      "before": null,
+      "bytes": 7790,
+      "lane": "R140 chainmail"
+    },
+    "frontier_r140_armored_chainmail_detail.gdshader": {
+      "after": "91fa6f4973b2edfc84c21198dfb1c5059b85c6741171678a34e80d2f8a6e18ab",
+      "before": null,
+      "bytes": 1653,
+      "lane": "R140 chainmail"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "ed1d09b645296535cfeaeca02075d7277c56be7ed3db91160455679816a9154b",
+      "before": "663daf6e22e0b6215daa7bb2133f16a8b39bc307ac7e65fde1827d31ec235996",
+      "bytes": 45202,
+      "lane": "R141 authoritative ridges"
+    }
+  },
+  "exact_full_hashes_sha256": "c313bc245b7f4ca3d5260464c94cd725bd6632433f86b059d8333414b70b1f24",
+  "exact_import_hashes_sha256": "3ca7d6771121d1f2648501cab08d2ffae97645125927b78e39d01d6e1fad253b",
+  "exact_source_hashes_sha256": "c4a0e6244ce74a6df41a2138628d5201b106558c7322938262ab71101ea70d3a",
+  "overlay_receipt_sha256": "da3e793aed86c090e4ec463568cc05dc221c041879306aa1d8569b35fe40bb16",
+  "public": false,
+  "schema": "vc-r143-four-chainmail-ridge-private-source/1",
+  "source_count": 2431
+}

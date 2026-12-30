@@ -1,0 +1,140 @@
+{
+  "actual": {
+    "actual_ground_source": {
+      "actual_native_mask_identity": true,
+      "actual_native_texture_identity": true,
+      "actual_normal_maps_bound": true,
+      "actual_shader_sha256": "39b3c3ad798434ef6976a302261fdb4c50ade6ee8d57ad2ff923d1417433a237",
+      "ground_boundary_profile": "vc-r101-continuous-broad-legal-decor/1",
+      "ground_material_profile": "vc-r95-original-photo-relief-2k/1",
+      "ground_photo_response_profile": "vc-r130-authentic-biome-material-footprint/1",
+      "native_ground_actual_bound": true,
+      "normal_source_pixels": [
+        2048,
+        2048
+      ],
+      "normal_source_sha256": [
+        "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+        "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"
+      ],
+      "source_pixels": [
+        2048,
+        2048
+      ],
+      "source_sha": [
+        "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+        "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79"
+      ]
+    },
+    "actual_idle_trace": {
+      "model_instance": "-9223371845091195178",
+      "native_command_dispatch_unchanged": true,
+      "observation_only": true,
+      "rows": [],
+      "schema": "vc-r123-native-command-routing-trace/1",
+      "serial": 0,
+      "synthetic_input": false
+    },
+    "actual_lighting": {
+      "actual_current_light_properties_bound": true,
+      "actual_ground_shadow_projection_per_world_height_logical_px": [
+        -42.4671325683594,
+        -2.62713623046875
+      ],
+      "actual_live_light": {
+        "actual_shadow_enabled": true,
+        "ambient_color": [
+          0.721568644046783,
+          0.756862759590149,
+          0.776470601558685
+        ],
+        "ambient_energy": 0.490000009536743,
+        "ambient_source": 2,
+        "light_cull_mask": 4294967295,
+        "shadow_bias": 0.0700000002980232,
+        "shadow_blend_splits": false,
+        "shadow_blur": 1.0,
+        "shadow_fade_start": 0.800000011920929,
+        "shadow_max_distance": 100.0,
+        "shadow_mode": 1,
+        "shadow_normal_bias": 1.25,
+        "shadow_opacity": 1.0,
+        "shadow_split_1": 0.360000014305115,
+        "sun_color": [
+          1.0,
+          0.898039221763611,
+          0.788235306739807
+        ],
+        "sun_energy": 1.14999997615814,
+        "sun_rotation_degrees": [
+          -46.9999961853027,
+          39.9999961853027,
+          0.0
+        ]
+      },
+      "actual_model_instance": "-9223371845091195178",
+      "actual_prior_light": {
+        "actual_shadow_enabled": true,
+        "ambient_color": [
+          0.737254917621613,
+          0.721568644046783,
+          0.650980412960052
+        ],
+        "ambient_energy": 0.639999985694885,
+        "ambient_source": 2,
+        "light_cull_mask": 4294967295,
+        "shadow_bias": 0.100000001490116,
+        "shadow_blend_splits": false,
+        "shadow_blur": 1.0,
+        "shadow_fade_start": 0.800000011920929,
+        "shadow_max_distance": 100.0,
+        "shadow_mode": 2,
+        "shadow_normal_bias": 2.0,
+        "shadow_opacity": 1.0,
+        "shadow_split_1": 0.100000001490116,
+        "sun_color": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sun_energy": 1.02999997138977,
+        "sun_rotation_degrees": [
+          -54.9999961853027,
+          -33.0,
+          0.0
+        ]
+      },
+      "actual_projection_only_not_raster": true,
+      "actual_raster_verified": false,
+      "actual_world_directional_count": 1,
+      "actual_world_environment_count": 1,
+      "added_light_count": 0,
+      "changed_native_visibility_or_caster_set": false,
+      "physical_phone_verified": false,
+      "reason": "",
+      "schema": "vc-r130-native-directional-depth/1"
+    },
+    "actual_native_tick": 26,
+    "actual_raster": false,
+    "actual_same_model_camera_fog": true,
+    "failures": [],
+    "paid_commands_exercised": false,
+    "pass": true,
+    "phone": false,
+    "public": false,
+    "schema": "vc-r131-native-ground-depth-opening/1"
+  },
+  "actual_browser": false,
+  "actual_check_exit": 0,
+  "actual_native_exit": 0,
+  "actual_project_bytes_unchanged": true,
+  "actual_raster": false,
+  "check_log_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "fixture_sha256": "e60722f91307efa70da37869eb199cc3afa482451e135ea71b5871d2f054d4ce",
+  "fixture_source_receipt_sha256": "5a1b2204cd49bcf7a958f5a58c69d0e1ea489942d9b7c2c35ec3ae4f70a1cacd",
+  "import_receipt_sha256": "ba2cd62de85157ad1c8773adc88c18b44c72f573ab88124e27a39eafff727471",
+  "public": false,
+  "raw_native_log_sha256": "d496f687aeb08d753cf08af1c0c555b279435713c922017d5909118bf2ed7a26",
+  "schema": "vc-r131-four-native-ground-depth-actual-native/1",
+  "source_receipt_sha256": "48f0cf6293851e7c25e5c0845df347c017eeffb6e16091e448bf7a3b04efead5"
+}

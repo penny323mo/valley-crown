@@ -1,0 +1,37 @@
+{
+  "base_actual_import_receipt_sha256": "9561a34294aba33c3a9e3eea6f90ab9123c0fb375fcc93d662a72e9c2afd0ce4",
+  "base_source_receipt_sha256": "728b43489cfaf742f35ed6f027a6544f88157845c8de1c807da7434d1fc5e441",
+  "budget": {
+    "heavy_native_ops_per_process_frame": 1,
+    "max_cached_variants": 4,
+    "max_current_groves": 2,
+    "max_installed_triangles": 74228,
+    "new_lights": 0,
+    "new_shaders": 0,
+    "new_texture_bytes": 0,
+    "surfaces_per_grove": 6,
+    "triangles_per_grove": 37114
+  },
+  "exact_unchanged_authored_assets_and_provenance": {
+    "R107-OFFICIAL-2K-ATLAS-PROVENANCE.json": "12e1706861e12b6704cd93666804ebb90635fe90054a90569a72b7c3cf8b3e55",
+    "TEVY-CC0-SOURCE-CREDITS.json": "eae07c883f5d578a6fc044a70e4e5191693a0961b92cbf3bd9ff4c590d6bc71a",
+    "beech-bark-high-source-mips.bin": "f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6",
+    "beech-leaf-rgba8-full-mips.bin": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4",
+    "european-beech-CC0.json": "169703434cb2784e44de5a85b1476db350e038ba29cb8346a97fb33d905a9227",
+    "european-beech-CONVERSION-RECEIPT.json": "e25779c026ccb035c08fe7487723714a35aa90952404cab674434b4969cd60c2",
+    "norway-spruce-CONVERSION-RECEIPT.json": "84826564ed8d4ed4c1d49a8e673365cf85d50142d00a87a7b3b6727ee7537f74",
+    "spruce-bark-high-source-mips.bin": "6fa312dea908b5765ad1326e065f50cd7b88ed84ac46eb57aee2262a4852d687",
+    "spruce-leaf-rgba8-full-mips.bin": "c36d432be380836a5e84e6e557a28d5a6e95021fbc31f1b8642a4a195880a2b1",
+    "tevy-european-beech-lod2-standard.glb": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+    "tevy-norway-spruce-lod1-standard.glb": "2db9348a0eedf550fe8ed60bda8eeb54f40a048a13cff61ae682fed63fb2fbcd"
+  },
+  "replace": {
+    "base_sha256": "146e670dd7991076737bf608a09a3569271a271d4638143c48b5a4b22e2d77f1",
+    "candidate_sha256": "6b0bc8b5c971cdc6a7c7a78d081edfd1199db767ddd3c3cbe69389081399f17c",
+    "path": "frontier_r82_native_environment.gd"
+  },
+  "schema": "vc-r149-native-woodland-silhouette-source-overlay/1",
+  "scope": "fixed artistic source tree canopy placement only, actual same original CC0 meshes/UV/texture/material; current native AABB current-stock whole-mask gate retained, no new scatter/roads/collision/fog/input; projected logical hysteresis avoids immediate LOD toggles; no fake raster or GPU LOD claim",
+  "source_vertex_bounds_sha256": "d0e2f615d6d52bbf7c5a6e08d3806de96eb25b26dec42120a90d72afc2af1817",
+  "status": "source-only and offline source-vertex bounds; no native/raster/phone/public"
+}

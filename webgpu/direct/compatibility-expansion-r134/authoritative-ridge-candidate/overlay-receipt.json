@@ -1,0 +1,78 @@
+{
+  "schema": "vc-r134-existing-authoritative-native-ridge-private-source-overlay/1",
+  "base": "/workspace/scratch/539b1a9434de/vc-r131-four-coherent-ground-depth-command-private-source/project",
+  "exact_prior_import_receipt_sha256": "ba2cd62de85157ad1c8773adc88c18b44c72f573ab88124e27a39eafff727471",
+  "source_only": true,
+  "native_runtime_executed": false,
+  "actual_raster_verified": false,
+  "public_admitted": false,
+  "base_source_sha256": {
+    "frontier_r51_spacing_view.gd": "515f012394bde6dcf4b5c9147a5e935b7b14de865122325a2d638dccaa10c66a",
+    "frontier_r51_spacing_scope.gd": "8d1a03dff1775f63b88a4b0d78220a637b26af132e41adc753cb41c3aa8b75ec",
+    "frontier_v15_civic_crossroads_geometry.gd": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "cc6b3048d8598f78ed547999f611940ebe029a08773f38f1b3a6d587940249d6",
+    "frontier_map_layout.gd": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+    "frontier_v15_crossroads_ridge.gd": "793dd61c0d06d935af0bcea917424021ad8a188f871a6f3ec577a116262b86e1",
+    "frontier_team_view.gd": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+    "frontier_r70_native_four_hd.gd": "a2da3b614d214cfe2f166defbd1b50562be42bcb48576b030d73216439829442",
+    "frontier_r82_native_environment.gd": "146e670dd7991076737bf608a09a3569271a271d4638143c48b5a4b22e2d77f1"
+  },
+  "new_source_sha256": {
+    "frontier_r51_spacing_view.gd": "b52b813a254444b579898f6209f322bf10f2106e1218f3183591a918e78603b0",
+    "frontier_r134_existing_r50_ridges.gd": "80477017551ab80e0f1bd91d2de267fd4dfb22e47f93af0cfcd76e28c4120ebe",
+    "frontier_r134_existing_r50_ridges.gdshader": "1963edde0f5d8ce10f76a8ae84534c769e7695c4d17e9796c036e0cfdb087bd4"
+  },
+  "existing_source_provenance": {
+    "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin": {
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "bytes": 4766204
+    },
+    "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin": {
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "bytes": 2788295
+    },
+    "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin": {
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "bytes": 6047262
+    },
+    "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin": {
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "bytes": 2506245
+    },
+    "art/native-r82-environment/R95-ORIGINAL-NORMAL-SOURCE-CREDITS.json": {
+      "sha256": "0251303fee4b5b496126a0dcdecea8eacd0e8d7ef85f4c144c09b41e9e9a62db",
+      "bytes": 1730
+    },
+    "art/native-r82-environment/POLYHAVEN-OFFICIAL-SOURCE-MANIFEST.json": {
+      "sha256": "bb53ff9502bb889c844cd9e26f97142f7cea2dcd40e086827f1abb019f18c04f",
+      "bytes": 4793
+    },
+    "art/native-r70-hd/SOURCE-CREDITS.json": {
+      "sha256": "9ef426a8817fcd53980d5a03050fa433b03b3b3d57352e3a449466a57593f08a",
+      "bytes": 4875
+    }
+  },
+  "new_binary_assets": 0,
+  "export_preset_changed": false,
+  "view_anchors": [
+    {
+      "old": "var r122_ore=R122Ore.new()\n",
+      "new": "var r122_ore=R122Ore.new()\nconst R134Ridges=preload(\"res://frontier_r134_existing_r50_ridges.gd\")\nvar r134_ridges=R134Ridges.new()\n"
+    },
+    {
+      "old": "\t\tresult[\"native_original_ore_detail\"]=r122_ore.receipt(self)\n",
+      "new": "\t\tresult[\"native_original_ore_detail\"]=r122_ore.receipt(self)\n\t\tresult[\"native_existing_authoritative_ridges\"]=r134_ridges.receipt(self)\n"
+    },
+    {
+      "old": "\tr122_ore.tick(self)\n",
+      "new": "\tr122_ore.tick(self)\n\tr134_ridges.tick(self)\n"
+    },
+    {
+      "old": "\tr122_ore.reset()\n",
+      "new": "\tr122_ore.reset()\n\tr134_ridges.reset()\n"
+    }
+  ],
+  "offline_balance_sha256": "66673956f462da81144b3b6fc8d5364049d1c93be67e4d41d2aa1f21c2aaf912",
+  "scope": "Exact current private R50 4P seed1, no opening preload, real original immutable 1800 blocked off-home cells only, native current fog and actual orthographic projection audit; geometry, model, movement/build rules, queries, camera, title and save authority unchanged except new visual mesh in that blocked area. Hold if any projected triangle has visible area exterior to source blocked mask.",
+  "applicability": "Only copy independently after exact base pin verification; compose same four anchors onto later independently pinned view if parent integrates other source; no remote/public."
+}

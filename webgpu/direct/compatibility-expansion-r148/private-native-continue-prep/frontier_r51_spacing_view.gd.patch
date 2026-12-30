@@ -1,0 +1,144 @@
+--- a/frontier_r51_spacing_view.gd
++++ b/frontier_r51_spacing_view.gd
+@@ -9,6 +9,12 @@
+ const R118Pause=preload("res://frontier_r118_spacing_manual_pause.gd")
+ const R118RecordsTitle=preload("res://frontier_r122_cinematic_direct_title.gd")
+ const R118Slot=preload("res://frontier_r118_four_manual_slot.gd")
++const R148Restore=preload("res://frontier_r118_four_verified_mount.gd")
++const R148ViewCodec=preload("res://frontier_r118_four_view_checkpoint.gd")
++const R148_CONTINUE_ARG="--r148-native-continue-private"
++var r148_continue_busy:=false
++var r148_last_restore:Dictionary={}
++
+ const R121SaveObserver=preload("res://frontier_r121_native_save_observer.gd")
+ var r121_save_observer=R121SaveObserver.new()
+ const R123CommandTrace=preload("res://frontier_r123_native_command_trace.gd")
+@@ -204,7 +210,62 @@
+ func r98_native_first_touch_strict_actor()->bool:
+ 	return r90_compact_aim.native_surface(self) and preview_first_worker_tap_active()
+ 
++func r148_continue_enabled()->bool:
++	return SpacingScope.scene(self) and R148_CONTINUE_ARG in OS.get_cmdline_user_args()
++
++func _r148_current_title(source)->bool:
++	return r148_continue_enabled() and title_active and not transition_pending and not lab_new_pending and not save_busy and not staff_overview and not _pocket_restoring and is_instance_valid(source) and source.get_script()==R118RecordsTitle and source.owner_view==self and is_instance_valid(r118_title_records) and r118_title_records.get_parent()==source and is_instance_valid(lab_menu) and lab_menu.is_ancestor_of(source)
++
++func request_lab_new(count:int,wide:bool):
++	if r148_continue_busy:return
++	super.request_lab_new(count,wide)
++
++func r148_request_continue(source,id:String,sha:String,tick:int,modal_id:int,button_id:int)->bool:
++	if r148_continue_busy or not _r148_current_title(source) or not source.r148_selection_matches(id,sha,tick,modal_id,button_id,false):return false
++	r148_continue_busy=true
++	r148_last_restore.clear()
++	source.r148_set_loading()
++	_r148_finish_continue.call_deferred(source,id,sha,tick,modal_id,button_id)
++	return true
++
++func _r148_finish_continue(source,id:String,sha:String,tick:int,modal_id:int,button_id:int):
++	# Like native New, retain the real title through mouse-emulated release.
++	await get_tree().process_frame
++	if not r148_continue_busy or not _r148_current_title(source) or not source.r148_selection_matches(id,sha,tick,modal_id,button_id,true):
++		r148_continue_busy=false
++		if _r148_current_title(source):source.r148_restore_rejected()
++		return
++	var origin_instance:int=source.get_instance_id()
++	# Existing exact R118 helper re-reads selected ID and digest before any
++	# native model/view replacement; old namespace is never accessed.
++	var restored:Dictionary=R148Restore.new().mount_verified(self,id,sha)
++	var accepted:bool=restored.get("ok",false)
++	var canonical_equal:=false
++	if accepted:
++		set_process(false)
++		# Use saved camera, never the fresh opening camera preset.
++		_r130_apply_lighting()
++		_r126_apply_default_render_quality()
++		if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="已恢復戰局｜撳繼續由存檔時間開始"
++		var canonical:Dictionary=R148ViewCodec.new().capture(self)
++		canonical_equal=canonical.get("ok",false) and canonical.get("tick",-1)==tick and canonical.get("text") is String and canonical.text.sha256_text()==sha
++		accepted=canonical_equal and SpacingScope.active_view(self) and match_paused and restored.get("tick",-1)==tick and restored.get("actual_model_id",0)==sim.get_instance_id() and r70_battle_hud!=null and r70_battle_hud.active(self) and is_instance_valid(pause_ui.resume_button) and not is_instance_valid(pause_ui.save_button)
++		if not accepted:restored={"ok":false,"error":"continue_current_native_digest_or_hud"}
++	# Only harmless receipt metadata leaves native; full ID/digest never.
++	r148_continue_busy=false
++	if not accepted:
++		if not title_active:_show_lab_menu()
++		if _r148_current_title(source) and source.get_instance_id()==origin_instance:source.r148_restore_rejected()
++		elif is_instance_valid(lab_status):lab_status.text="未能恢復戰局｜未修改存檔"
++		r148_last_restore={"schema":"vc-r148-native-verified-continue/1","actual_attempted":true,"actual_restore_pass":false,"visible_prefix":id.substr(0,12),"actual_expected_tick":tick,"canonical_digest_match":false,"actual_storage_write":false,"error":restored.get("error","continue_held")}
++		return
++	r148_last_restore={"schema":"vc-r148-native-verified-continue/1","actual_attempted":true,"actual_restore_pass":true,"visible_prefix":id.substr(0,12),"actual_expected_tick":tick,"actual_restored_tick":sim.ticks,"actual_restored_model_instance":str(sim.get_instance_id()),"actual_restored_paused_at_mount":match_paused,"canonical_digest_match":canonical_equal,"actual_saved_camera_focus_zoom_clock_fog_model_ai_exact":canonical_equal,"actual_current_native_hud_mounted":true,"actual_storage_write":false,"actual_automatic_resume":false,"actual_raster_verified":false,"physical_phone_verified":false}
++	# Actual restored game stays paused. Existing visible Resume button alone
++	# advances it; presentation refresh is the same original native process.
++	set_process(true)
++
+ func _show_lab_menu():
++	r148_continue_busy=false;r148_last_restore.clear()
+ 	_r130_reset_lighting()
+ 	# Reset only the explicit automatic quality candidate on the fresh title.
+ 	if _r126_quality_enabled():
+@@ -234,8 +295,8 @@
+ 	title_new.pressed.connect(request_lab_new.bind(4,true))
+ 
+ func start_lab(count:int,wide:bool)->bool:
+-	if count!=4 or not wide or not title_active or transition_pending:return false
+-	r118_last_manual.clear()
++	if count!=4 or not wide or not title_active or transition_pending or r148_continue_busy:return false
++	r118_last_manual.clear();r148_last_restore.clear()
+ 	var r:=SpacingEntry.start(SpacingScope.PRESET,count,session_seed)
+ 	last_start={"entry":r.get("ok",false),"error":r.get("error",""),"controller":SpacingScope.controller(r.get("model"),r.get("bot")),"precinct":Precinct.ready(),"grand_controls":GrandControls.assets_ready(),"storehouse":StorehouseArt.prepare()}
+ 	if not last_start.entry or not last_start.controller or not last_start.precinct or not last_start.grand_controls or not last_start.storehouse:
+@@ -257,7 +318,7 @@
+ 	last_start["no_legacy_save_button"]=is_instance_valid(pause_ui) and not is_instance_valid(pause_ui.save_button)
+ 	if not last_start.pause_mount or not last_start.bound_controller or not last_start.view_scope or not last_start.no_legacy_save_button:
+ 		_show_lab_menu();lab_status.text="未能建立獨立四人控制器";return false
+-	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="手動新增存檔｜暫未開放續玩"
++	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="手動新增存檔｜可從已核驗紀錄恢復" if r148_continue_enabled() else "手動新增存檔｜暫未開放續玩"
+ 	# Install only after native scene + real pause controls are bound. Unknown
+ 	# hierarchy retains the old native layout; no actual order is replaced.
+ 	r70_battle_hud=R70BattleHUD.new()
+@@ -289,11 +350,12 @@
+ 	pause_ui.confirm_requested.connect(_confirm_spacing_title)
+ 	pause_ui.manual_save_requested.connect(r118_request_manual_save)
+ 	pause_ui.set_paused(match_paused,false)
++	if match_paused and r148_continue_enabled() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="手動新增存檔｜可從已核驗紀錄恢復"
+ 	return not is_instance_valid(pause_ui.save_button) and is_instance_valid(pause_ui.find_child("ReturnPocketTitle",true,false))
+ 
+ func _request_spacing_title():
+ 	if SpacingScope.active_view(self) and match_paused and not save_busy and pause_ui is SpacingPause:
+-		pause_ui.ask("title","返回主選單？未儲存進度不保留；已新增嘅本機存檔會保留，暫未開放續玩。")
++		pause_ui.ask("title","返回主選單？未儲存進度不保留；可從已核驗本機存檔恢復。" if r148_continue_enabled() else "返回主選單？未儲存進度不保留；已新增嘅本機存檔會保留，暫未開放續玩。")
+ func _confirm_spacing_title(action:String):
+ 	if action=="title" and SpacingScope.active_view(self) and match_paused and not save_busy and pause_ui is SpacingPause:
+ 		_finish_spacing_title.call_deferred(sim.get_instance_id())
+@@ -313,9 +375,10 @@
+ 	if is_instance_valid(pause_ui) and pause_ui is R118Pause:
+ 		pause_ui.set_manual_busy(false)
+ 		pause_ui.report_saved(result)
++		if result.get("ok",false) and r148_continue_enabled() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="已新增本機存檔｜可從已核驗紀錄恢復"
+ 
+ func toggle_match_pause():
+-	if save_busy:return
++	if save_busy or r148_continue_busy:return
+ 	super.toggle_match_pause()
+ 
+ func _finish_spacing_title(model_id:int):
+@@ -431,6 +494,10 @@
+ 	# Independent manual save candidate receipt: no local key/payload/IDs.
+ 	result["r118_manual_save"]={"busy":save_busy,"actual_last_ok":r118_last_manual.get("ok",false),"actual_last_tick":r118_last_manual.get("tick",-1),"actual_last_error":r118_last_manual.get("error",""),"continue_enabled":false}
+ 	result["r121_save_controls"]=r121_save_observer.snapshot(self)
++	if r148_continue_enabled():
++		result["save_mode"]="manual_create_and_explicit_verified_continue_private"
++		result["r118_manual_save"]["continue_enabled"]=true
++		result["r148_continue"]={"schema":"vc-r148-native-verified-continue-readback/1","actual_enabled":true,"actual_busy":r148_continue_busy,"last_restore":r148_last_restore.duplicate(true),"actual_current_paused":match_paused if active else false,"actual_current_tick":sim.ticks if active else -1}
+ 	# Genuine native current material and HUD geometry readback, read-only.
+ 	if active:
+ 		result["native_hd"]=r70_native_hd_receipt()
+@@ -477,7 +544,7 @@
+ func set_match_paused(paused:bool,background:bool=false):
+ 	super.set_match_paused(paused,background)
+ 	if paused and match_paused and spacing_render_bridge!=null:spacing_render_bridge._restore("native_pause_or_background")
+-	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="手動新增存檔｜暫未開放續玩"
++	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="手動新增存檔｜可從已核驗紀錄恢復" if r148_continue_enabled() else "手動新增存檔｜暫未開放續玩"
+ func command(action:String):
+ 	if action=="r76_military_research":
+ 		r76_issue_research();return

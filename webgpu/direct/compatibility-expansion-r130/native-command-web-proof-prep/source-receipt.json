@@ -1,0 +1,34 @@
+{
+  "schema": "vc-r130-native-command-trace-current-r127-source-only/1",
+  "base": "/workspace/scratch/539b1a9434de/vc-r127-four-native-quality-hud-private-source/project",
+  "source_only": true,
+  "exact_r127_source_receipt_sha256": "4ec1e3072085f18060c3d509aa07512f0fd3fa4c058e6d82cac61a7a36f20f86",
+  "exact_r127_import_receipt_sha256": "b1b5caaafb45bfe142d856a50a436042042673ad7b97f351fa452ceb877cd8df",
+  "r129_actual_native_hud_signal_receipt_sha256": "b555a33c837c05c60e7403c03b2e85ecf277d2d78010a63e1ea834a003d87493",
+  "r123_source_receipt_sha256": "d83475fcf34fd60932a11b6affaa24cad8ed7269783068a28f8d8a1d70e3d057",
+  "input_pins": {
+    "frontier_r51_spacing_view.gd": "0aa836a2443feac5b48b09aadcd24939e13af78b02965950e76f4a9fd241c9b5",
+    "frontier_r70_native_battle_hud_layout.gd": "3acf67596ca3aa68f67d943513a6c24d6bcf3ab85f6c4f22d79363cf85763b1e",
+    "frontier_r126_native_field_skin.gd": "67d0d57062c5eefafcbc2a9f3fbd379373323d288ca3e8481f337e410f7129d4",
+    "frontier_r115_paid_market_witness.gd": "383da4263a1d59853f510069783a14923b9e6d7ae46b685cbdb69a5893f5a91b",
+    "frontier_team_view.gd": "72f46b3461ddb7e62b1d1c7f2f02922a141df0bc7d991bd8bb2edfecb867e15f",
+    "frontier_team_selection.gd": "7caa05c0730a3cf952991dfbbdf9f90b3072ddf47768cb5fdaaa37d4906785c1",
+    "frontier_r90_native_compact_aim.gd": "060a75ef672cbaf8433ad7c11d08fd1ba10779a83fb71ec3c64ab42617aa3f45"
+  },
+  "output_pins": {
+    "README.md": "881bc555e4bd8eaf8e08d5656d5e609f829d2883c3a9febac69a35699a5b6227",
+    "frontier_r51_spacing_view.gd": "5d83c65d77a3da53574bc3c7359111312737860d5fe6b647326c02680c6db7fb",
+    "fresh-witness-functions.js": "30c7f2c16671a7d30813931c7be18e704c1b29667e23b327405d9666ec2cf9da",
+    "current-view.patch": "20374a0e77068e40b8abf317bdf999374e63a7a69032165fc8c6e389a1383bb4",
+    "frontier_r123_native_command_trace.gd": "5e36ba74a687782248c3bdc93e0920fe900a67fa82ee5b707ae2b579f34dd215",
+    "capture_paid_barracks_once.py": "ef8d85f1bbfd7248845ea056504439d4bf343981af9c1a37e6876766344f01af"
+  },
+  "actual_runtime": false,
+  "actual_native_parser": false,
+  "actual_browser": false,
+  "python_ast_only": true,
+  "freshness_changed": false,
+  "gameplay_changed": false,
+  "layout_changed": false,
+  "source_mutated": false
+}

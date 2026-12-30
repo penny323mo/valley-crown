@@ -1,0 +1,37 @@
+{
+  "actual_export": false,
+  "actual_runtime": false,
+  "actual_storage": false,
+  "actual_web": false,
+  "base_actual_native_ground_depth_receipt_sha256": "b724c6d0dfad3e864c1ef1e1f3ee4a311c855d6639c51052f013f41b100e8092",
+  "base_import_receipt_sha256": "ba2cd62de85157ad1c8773adc88c18b44c72f573ab88124e27a39eafff727471",
+  "base_source_count": 2407,
+  "base_source_receipt_sha256": "48f0cf6293851e7c25e5c0845df347c017eeffb6e16091e448bf7a3b04efead5",
+  "browser_fixture_source_sha256": "b43df4f06ddd0b52cf37a24960527922c4acc007cd553f6a08e86afbd83f6a87",
+  "changed_source": {
+    "frontier_r118_spacing_records_title.gd": {
+      "after": "c334a2e439ff8c3202eadf4f11c33883ca7dee772db755f2254431f25d16c64c",
+      "before": "10b354268a54198cc036948b7ed8632543a9e8d9533b6155e2e8e90f422c1a70"
+    },
+    "frontier_r121_native_save_observer.gd": {
+      "after": "d44e509394dbd10860f0970c75bd6d28430fe9fd812adf28e185d203aa24595d",
+      "before": null
+    },
+    "frontier_r51_spacing_view.gd": {
+      "after": "c6cf53983b0e1852b37ae057289f573e4dee4e807399a1ca4ef6f9882592cef1",
+      "before": "515f012394bde6dcf4b5c9147a5e935b7b14de865122325a2d638dccaa10c66a"
+    }
+  },
+  "continue_enabled": false,
+  "expected_pre_import_source_count": 2408,
+  "expected_pre_import_source_manifest_sha256": "ba7d16d2b60591487a4dad6176021e2864da37dfe3f7d7534d1b5f47531d22b7",
+  "native_slot_model_codec_unchanged": true,
+  "no_new_persistence_api": true,
+  "prior_actual_r118_native_save_receipt_sha256": "b8553613314a29b5fd606fa4cecf7221cc09fcabbe9d5b11d3a81f8690bc4190",
+  "prior_save_observer_source_receipt_sha256": "7bb1a7f833345aa844d8783df4b249f926a26ef5c7db1c0ea268d2ddc4008908",
+  "public": false,
+  "schema": "vc-r135-four-save-persistence-source-overlay/1",
+  "slot_namespace": "valley-crown.realm.session.four-r118-private.v1.",
+  "source_only": true,
+  "source_only_static_syntax_checks": true
+}

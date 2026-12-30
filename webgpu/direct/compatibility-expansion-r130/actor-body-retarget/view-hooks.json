@@ -1,0 +1,32 @@
+{
+  "schema": "vc-r130-private-authored-body-hooks/1",
+  "view_base_sha256": "3a4d1fbf899627acd0426046bcd8df8451837e0cf9b8adaefcc077f5cefebe7e",
+  "view_result_sha256": "4989d6b287cdaec1d8195cb280cfe07354acb259a9d785341821ef3072f41824",
+  "hooks": [
+    {
+      "anchor": "var r83_worker_detail=R83WorkerDetail.new()",
+      "after": "\nconst R130ArmoredSpear=preload(\"res://frontier_r130_native_armored_spear.gd\")\nvar r130_armored_spear=R130ArmoredSpear.new()"
+    },
+    {
+      "anchor": "\t\tresult[\"native_worker_detail\"]=r83_worker_detail.receipt(self)",
+      "after": "\n\t\tresult[\"native_armored_spear_private\"]=r130_armored_spear.receipt(self)"
+    },
+    {
+      "anchor": "\tr83_worker_detail.tick(self)",
+      "after": "\n\tr130_armored_spear.tick(self)"
+    },
+    {
+      "anchor": "\tr83_worker_detail.reset()",
+      "before": "\tr130_armored_spear.reset()\n"
+    }
+  ],
+  "preset_base_sha256": "69e2d2d27b935467585f516836c0d2943045940a3ccd43a564307afde846da24",
+  "preset_result_sha256": "1524625395a542bcb38c463452adc8a5fe1bee92f638185959da107efdd2fff9",
+  "include_add": [
+    "art/native-r130-actor-body/*.bin",
+    "art/native-r130-actor-body/*.md",
+    "art/native-r130-actor-body/*.json"
+  ],
+  "private_opt_in": "--r130-armored-spear-pilot",
+  "do_not_compose_with": "R127 helmet active on same actor; R130 replaces full head, old Wardrobe_Head hidden while mounted"
+}
