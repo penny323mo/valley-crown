@@ -1,0 +1,121 @@
+{
+  "actual_artifact_transfer_mode": "same_filesystem_hardlink",
+  "actual_current_import_receipt_sha256": "eb4aaf6d240416c1b53e701e729e269eafa5a1eebd5b0a1e4dcc26b0ebadd1f2",
+  "actual_current_source_receipt_sha256": "55f4e95b644935452b35c985301a1c3c77d1a6eb64d3ee92302baec34929dabd",
+  "actual_export_sha256": "1e10182de473965ed7674db1b91eee7a0db93d7f1eed2cf5164c7879523f6d9c",
+  "actual_memory_rss_proven": false,
+  "actual_native_art_proof_kind": "prior actual R229 native paid horse and worker leather source proof only; prior R204 material lineage; no current R262 native/Web/raster proof",
+  "actual_native_art_proof_sha256": "48844e07513f7bc0991aafc7861dec9cf9afa73ab3be8c990c97d013b325e775",
+  "actual_original_engine_glue_sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981",
+  "actual_pack_adoption_runtime_proven": false,
+  "actual_prior_r180_adoption_proof_sha256": "7a535564ef0fc95a796e88591debc6a297fd4786003558fe813afa15ac14ce2a",
+  "actual_prior_stage_sha256": "0f51acdbafb5f13dbec5aa1167fd386c137cba4f8a06c35b2debc8e6a10d2b24",
+  "actual_private_engine_glue_sha256": "d80a790382fc2318058decd3c04413a2b310f430c28fdff3a5d5ffdd70159de3",
+  "actual_split_output_location_sha256": "3615c4a317b0bfd73795e65a2db8cdf521c720f2cae8b329f92d7b075180b73b",
+  "browser": false,
+  "entry": "frontier-four-r268-native-playable-private.html",
+  "files": {
+    "frontier-four-r268-native-playable-private.html": {
+      "bytes": 2995,
+      "sha256": "96fcea206f9bb2c74bee403fd64278c097c7f36649d9ce6cf16537a075fe9f63"
+    },
+    "frontier-r262-native-playable-private-b5f34bdcb8400aef53ac3f323b7829ac0a831ced25872517a7f82620580f02b3.pck": {
+      "bytes": 265301940,
+      "sha256": "b5f34bdcb8400aef53ac3f323b7829ac0a831ced25872517a7f82620580f02b3"
+    },
+    "frontier-r262-native-playable-private.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r262-native-playable-private.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r262-native-playable-private.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r262-native-playable-private.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r262-native-playable-private.js": {
+      "bytes": 317036,
+      "sha256": "d80a790382fc2318058decd3c04413a2b310f430c28fdff3a5d5ffdd70159de3"
+    },
+    "frontier-r262-native-playable-private.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r262-native-playable-private.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "native-only-manifest.json": {
+      "bytes": 5002,
+      "sha256": "5a4a8feae8c9613ee76034fc1ba7df3681d3d0df4be4e4d002f2f3f16f8f07c5"
+    },
+    "passive-host-source.json": {
+      "bytes": 520,
+      "sha256": "0f97322c74582dbdbc6c65c9b298e304131c27767a2b5e29cc447ea7d085f4fd"
+    },
+    "runtime/native-only-boot.mjs": {
+      "bytes": 8903,
+      "sha256": "d7f26fb72a56cf85d4ba7c07667dc88d4455dc7ff009663e29b7e8e7123df02c"
+    },
+    "runtime/r161-canvas-budget.mjs": {
+      "bytes": 3994,
+      "sha256": "99d2f6d1af1efbf50d8b9b44ef03fbc3064f16e54a4e545aab963c001c3ba454"
+    },
+    "runtime/r65-frame-attest.mjs": {
+      "bytes": 2736,
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+    },
+    "runtime/r83-startup-admission.mjs": {
+      "bytes": 26113,
+      "sha256": "b0edef0a8d77e0952603e136944286b5db06ca5d45eb87665593adae8e8e96fd"
+    },
+    "runtime/wait-current-four-native-aim-r90.mjs": {
+      "bytes": 3612,
+      "sha256": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f"
+    }
+  },
+  "manifest_sha256": "5a4a8feae8c9613ee76034fc1ba7df3681d3d0df4be4e4d002f2f3f16f8f07c5",
+  "native_export_reused": true,
+  "native_observation_pair": {
+    "actual_R262_current_horse_source_verified": false,
+    "actual_R262_current_worker_leather_verified": false,
+    "actual_current_ground_shaders_packed": {
+      "frontier_v14_civic_product_district_ground.gdshader": {
+        "bytes": 47733,
+        "sha256": "8b909bf9b27d2d09ca765b6d9f5981b7785c70c39b26ee6508675261f2586c09"
+      },
+      "frontier_v14_civic_product_ground.gdshader": {
+        "bytes": 41637,
+        "sha256": "51d515c373a1611d0a3faeed94d26e6fbd682d1d2202b0a3dc94573dd588ec85"
+      },
+      "frontier_v19_timber_gate_forecourt_ground.gdshader": {
+        "bytes": 54610,
+        "sha256": "3ad12d57b6aed5e136c60e33656bccdbff37f87fe543f8983021aa01eaeaa53e"
+      }
+    },
+    "actual_current_r262_web_raster_verified": false,
+    "actual_current_raster_verified": false,
+    "actual_current_web_verified": false,
+    "actual_prior_R229_paid_horse_native_proof_sha256": "48844e07513f7bc0991aafc7861dec9cf9afa73ab3be8c990c97d013b325e775",
+    "actual_prior_R229_worker_leather_native_proof_sha256": "e2300b0ff4ba36eb6f29a34ea096dec7ef91abf01a42c87f246e77cb0dc2bd71",
+    "prior_R150_actual_opening_receipt_sha256": "c49ff6fc66a40c6e773951d065df8a2f16207a294c1aa00041fc522cef0061b3",
+    "prior_R150_practical_close_scout_order": true,
+    "prior_R150_ridge_raster_pass": false,
+    "prior_R160_native_five_role_log_sha256": "55e9d7466102b614724019f5ba3a10c0097b53863b0b7e2c0a4167bc71bb66b4",
+    "prior_R204_native_material_proof_sha256": "22e6cd0c66f829a4d85d96a9706c8ebd9d289162ada38fb48310085cef76692a",
+    "quality_admitted": false
+  },
+  "native_only_private": true,
+  "pack_sha256": "b5f34bdcb8400aef53ac3f323b7829ac0a831ced25872517a7f82620580f02b3",
+  "private": true,
+  "public": false,
+  "schema": "vc-r268-native-only-stage-receipt/1",
+  "transport_patch_sha256": "9156af9782c3eb0ecbfae46fa71c526bcf7ff650aaa07d45ba272ac20b51450f",
+  "transport_variant": "r179-exclusive-verified-mainpack-adoption"
+}

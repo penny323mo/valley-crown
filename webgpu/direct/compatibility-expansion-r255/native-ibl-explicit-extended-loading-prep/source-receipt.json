@@ -1,0 +1,34 @@
+{
+  "actual_base_r253_import_sha256": "e0e1ba881ac86835999bb27b4e8026d3e43eb5ea5aa1ac7caeb8a577fc48c6c1",
+  "actual_base_r253_source_sha256": "7912d46bd89a4aa158cdf9f33cda386e2c07a57e3e624202874a372500f49e34",
+  "actual_browser": false,
+  "actual_import": false,
+  "actual_prior_cube_faces": 6,
+  "actual_prior_live_sampler_draws": 6,
+  "actual_prior_loading_ms": 6136,
+  "actual_prior_r250_hold_sha256": "43dd904f25acee45ce931585ea78e99d580807fc3a9e16e2e33f98b523753b08",
+  "actual_prior_r254_hold_sha256": "d5cc2a1c91b0e22174fe542bd32c6d6a6a184f171457ce57eabdfd3b755d8ae0",
+  "actual_prior_raster": false,
+  "actual_prior_retained_battle_ibl": false,
+  "actual_runtime": false,
+  "base_view_sha256": "8edb9f0dfa4ca63c86450bba32b8d26e13ee84055343b9f903e0ec6c5547c910",
+  "default_r252_limit_ms_retained": 1500,
+  "explicit_private_flags": [
+    "--r220-native-static-sky-ibl-private",
+    "--r252-native-sky-loading-private",
+    "--r255-native-sky-extended-loading-private"
+  ],
+  "extended_limit_ms": 8000,
+  "extended_soft_not_hard": true,
+  "new_assets_or_uids": 0,
+  "no_active_retry": true,
+  "original_active_stability_and_fallback_unchanged": true,
+  "public": false,
+  "schema": "vc-r255-native-ibl-explicit-extended-loading-source/1",
+  "source_files": {
+    "README.md": "82d7f4342cfa5a016d148b67ad1504585f8ac2cd61dec48319616f6791c05f6e",
+    "compose.py": "aaa3d9815fea78b6fb30e2653e2fc122d3e5dfb83bed0fa4db2da0dbc425b537",
+    "frontier_r51_spacing_view.gd": "774d2b0206c985c6747aae1caba20c730e95cf052fd71beb82098f39957e1a5b",
+    "view-additive.patch": "4d26d0240e88eff1f18a7144d4e9bfb585acdff8b1c953a1541ac5a07fc30673"
+  }
+}

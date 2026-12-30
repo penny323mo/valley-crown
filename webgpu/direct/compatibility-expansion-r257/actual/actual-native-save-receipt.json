@@ -1,0 +1,77 @@
+{
+  "actual": {
+    "actual_fixture_actor_positions": false,
+    "actual_fixture_fog": false,
+    "actual_fixture_grants": false,
+    "actual_physical_input": false,
+    "actual_view_save_continue": false,
+    "arrival": {
+      "cargo": 8,
+      "cell": [
+        57,
+        -2
+      ],
+      "mode": "gather",
+      "phase": "deliver",
+      "tick": 49
+    },
+    "deposit": {
+      "actor": 3,
+      "amount": 8,
+      "cell": [
+        66,
+        0
+      ],
+      "crop": -1,
+      "kind": 1,
+      "seat": 0,
+      "tick": 74
+    },
+    "existing_save_result": {
+      "bytes": 92165,
+      "error": "",
+      "ok": true,
+      "sha256": "b5245457a45afb9b156cd1b54e0c9e2707b5726799e12f2106c51d9ae0f91fe6",
+      "tick": 31
+    },
+    "failures": [],
+    "origin": {
+      "bank": [
+        115,
+        110,
+        24
+      ],
+      "cargo": 8,
+      "from": [
+        63,
+        4
+      ],
+      "id": 3,
+      "job": 1,
+      "material": 1,
+      "target": [
+        57,
+        -2
+      ],
+      "tick": 29
+    },
+    "pass": true,
+    "schema": "vc-r257-four-native-loaded-waypoint-inflight-save-proof/1"
+  },
+  "actual_base_import_receipt_sha256": "e0e1ba881ac86835999bb27b4e8026d3e43eb5ea5aa1ac7caeb8a577fc48c6c1",
+  "actual_browser": false,
+  "actual_complete_source_and_cache_unchanged": true,
+  "actual_full_import_not_run": true,
+  "actual_import_files_sha256": "2e6a722732b51de61a348b2972ee34eafbb72f9c2dd57dfa1eaafcd63627532c",
+  "actual_native_check_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_native_exit": 0,
+  "actual_native_log_sha256": "1c78ef4955caad6744a286f105b2c3a6bde8d5285cfd10d86499d649891c1100",
+  "actual_original_r253_unchanged": true,
+  "actual_raster": false,
+  "actual_source_files_sha256": "63e6e3dbaf06b8611fdd67a347c5daf35e7bdf22e8c130d4202b6f8f2b5648c0",
+  "fixture_sha256": "1aae80bec0a4f355a056dcb4fb8aacca6ec49173bd29b9d48a7bc2f90b69b0e3",
+  "overlay_receipt_sha256": "3034d1265c8cc6da7b66a6009a472e0bdd3b1df2f1953e6da94750850741ff8c",
+  "public": false,
+  "schema": "vc-r257-actual-native-4p-inflight-loaded-save-model-proof/1",
+  "source_receipt_sha256": "4b85127f62a0aabb917fd490894f9cdf1cff7f039464b80fb098cfbceb317fd5"
+}

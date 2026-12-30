@@ -1,0 +1,112 @@
+{
+  "schema": "vc-r253-actual-native-committed-combat-cue-proof/1",
+  "actual": {
+    "actual_last_fx_receipt": {
+      "actual_active_fx": 1,
+      "actual_bound_current_model": true,
+      "actual_fog_retired": 0,
+      "actual_geometry_or_damage_changed": false,
+      "actual_raster_verified": false,
+      "actual_visible_commits_admitted": 1,
+      "explicit_private_enabled": true,
+      "last_actual_admitted_model_tick": 101,
+      "schema": "vc-r249-native-current-committed-unit-cues/1"
+    },
+    "actual_mesh": {
+      "active": 1,
+      "actual_native_node": "R249ActualCommittedUnitContactFX",
+      "actual_people_unchanged": true,
+      "actual_tick_unchanged": true,
+      "surfaces": 1
+    },
+    "actual_physical_input": false,
+    "actual_raster": false,
+    "actual_strikes": [
+      {
+        "actor": 9,
+        "actual_active_last_fx": {
+          "a": [
+            30.6000003814697,
+            0.0,
+            -27.2000007629395
+          ],
+          "actual_current_segment": true,
+          "actual_source_pose_current": true,
+          "actual_target_pose_current": true,
+          "b": [
+            30.6000003814697,
+            0.0,
+            -30.6000003814697
+          ],
+          "life": 0.28,
+          "role": "bow",
+          "target_kind": "unit"
+        },
+        "actual_fx_admitted_delta": 1,
+        "actual_last_fx_tick": 101,
+        "actual_native_hp_after_commit": 70.3,
+        "actual_native_hp_before_tick_or_previous_commit": 95.0,
+        "actual_positive_hp_loss": true,
+        "actual_source_current": true,
+        "actual_target_current": true,
+        "role": "bow",
+        "source_cell": [
+          36,
+          -32
+        ],
+        "target": 35,
+        "target_cell": [
+          36,
+          -36
+        ],
+        "tick": 101
+      }
+    ],
+    "actual_terminal_tick": 101,
+    "attack_order": {
+      "actor": 9,
+      "actual_native_attack_accepted": true,
+      "source": [
+        36,
+        -30
+      ],
+      "target": 35,
+      "target_cell": [
+        36,
+        -36
+      ],
+      "tick": 96
+    },
+    "failures": [],
+    "fixture_actor": false,
+    "fixture_damage": false,
+    "fixture_fog": false,
+    "fixture_grants": false,
+    "fixture_positions": false,
+    "pass": true,
+    "public": false,
+    "schema": "vc-r249-ordinary-native-battle-cue/1",
+    "scout": {
+      "actor": 9,
+      "actual_contact": 35,
+      "actual_order_accepted": true,
+      "elapsed_ticks": 96,
+      "maximum_ticks": 600,
+      "public_objective_cell": [
+        36,
+        -36
+      ],
+      "start": [
+        67,
+        -4
+      ]
+    }
+  },
+  "actual_native_log_sha256": "124b5d92a19b9cce3fc9c776746103ed7ac47ba18683af78b150fffdc9769d9b",
+  "actual_native_check_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "source_receipt_sha256": "7912d46bd89a4aa158cdf9f33cda386e2c07a57e3e624202874a372500f49e34",
+  "import_receipt_sha256": "e0e1ba881ac86835999bb27b4e8026d3e43eb5ea5aa1ac7caeb8a577fc48c6c1",
+  "public": false,
+  "actual_browser": false,
+  "actual_raster": false
+}

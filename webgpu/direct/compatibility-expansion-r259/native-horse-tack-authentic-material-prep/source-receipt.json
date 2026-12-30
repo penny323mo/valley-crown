@@ -1,0 +1,127 @@
+{
+  "schema": "vc-r259-native-horse-tack-original-material-chart-source/1",
+  "actual_r253_import_receipt_sha256": "e0e1ba881ac86835999bb27b4e8026d3e43eb5ea5aa1ac7caeb8a577fc48c6c1",
+  "exact_original_horse_sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+  "exact_original_horse_helper_sha256": "7229895ab98ab16600bc77b98b89c95c1860bce69025077c1abfff3379b8c35b",
+  "horse_coat_8808_tris_and_3_original_2k_maps_unchanged": true,
+  "horse_wood_steel_original_constant_material_roles_unchanged": true,
+  "original_model_56_bone_skin_socket_clips_and_scene_unchanged": true,
+  "actual_original_tack_roles": [
+    {
+      "role": "VC_Original_Woven_Oxblood_Cloth",
+      "slot": 1,
+      "tris": 240,
+      "original_vertices": 143,
+      "chart_vertices": 173,
+      "exact_per_triangle_position_normal_skin_weight_identity": true,
+      "source_UV0_constant_0_1_all_faces": true,
+      "new_nondegenerate_UV_min_abs_det": 0.030215442180633545,
+      "new_UV_sha256": "3428659b5f5b0fb2f5529722e00aec9ea6e025724b9f9a305bb64eb0dab6775b",
+      "new_tangent_sha256": "7143389c7b1479ddea2c08c1eca933168cfe9139429f02cdcd2db2ca019ae2b3",
+      "source_chart_axis_face_counts": [
+        72,
+        168,
+        0
+      ],
+      "design_tile_actor_units": 0.16,
+      "original_native_mount_scale": 0.62,
+      "actual_world_scale_verified": false
+    },
+    {
+      "role": "VC_Original_Warm_Tanned_Leather",
+      "slot": 2,
+      "tris": 868,
+      "original_vertices": 556,
+      "chart_vertices": 840,
+      "exact_per_triangle_position_normal_skin_weight_identity": true,
+      "source_UV0_constant_0_1_all_faces": true,
+      "new_nondegenerate_UV_min_abs_det": 6.22951120021753e-05,
+      "new_UV_sha256": "7ae29e2297eaba4338390cdb72d7b33d36ad8dcf591b1e419128aeee649b3cfb",
+      "new_tangent_sha256": "4c87556e918b3587e91b393d4f94e8b3d1076e8786aa86158f65ac4b7cf9c260",
+      "source_chart_axis_face_counts": [
+        360,
+        434,
+        74
+      ],
+      "design_tile_actor_units": 0.4,
+      "original_native_mount_scale": 0.62,
+      "actual_world_scale_verified": false
+    }
+  ],
+  "existing_original_map_donors": {
+    "cloth": {
+      "color": {
+        "path": "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin",
+        "sha256": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+        "bytes": 1872742,
+        "actual_source_pixels": [
+          2048,
+          2048
+        ],
+        "median_linear_luminance": 0.9046613574028015
+      },
+      "normal": {
+        "path": "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin",
+        "sha256": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+        "bytes": 8118019,
+        "actual_source_pixels": [
+          2048,
+          2048
+        ]
+      },
+      "rough": {
+        "path": "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin",
+        "sha256": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f",
+        "bytes": 1492264,
+        "actual_source_pixels": [
+          2048,
+          2048
+        ]
+      }
+    },
+    "leather": {
+      "color": {
+        "path": "art/native-r115-worker-clothing/brown_leather_albedo_2k.jpg.bin",
+        "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+        "bytes": 2137518,
+        "actual_source_pixels": [
+          2048,
+          2048
+        ],
+        "median_linear_luminance": 0.03611304238438606
+      },
+      "normal": {
+        "path": "art/native-r133-actor-leather/brown_leather_nor_gl_2k.jpg.bin",
+        "sha256": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+        "bytes": 3030702,
+        "actual_source_pixels": [
+          2048,
+          2048
+        ]
+      },
+      "rough": {
+        "path": "art/native-r133-actor-leather/brown_leather_rough_2k.jpg.bin",
+        "sha256": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+        "bytes": 2801956,
+        "actual_source_pixels": [
+          2048,
+          2048
+        ]
+      }
+    }
+  },
+  "candidate_glb_sha256": "42102fcb3f5cacfe42faf730c414373dee8cdd8188bb044bc0a6405649b495a4",
+  "candidate_glb_bytes": 3891564,
+  "increment_bytes_over_original": 77860,
+  "original_source_payload_all_bytes_retained": true,
+  "new_texture_bytes_embedded": false,
+  "actual_import": false,
+  "actual_pose": false,
+  "actual_render": false,
+  "actual_material_bound": false,
+  "public": false,
+  "shader_sha256": "ab1518440d1b67ec80742db341cfc02c6024f7e94d251e75f42b7cdf46475245",
+  "source_helper_sha256": "9c6d319ae3f4c21cf097e0fc65501020dc9ad8dfc6ca42127e95db331742922a",
+  "standalone_source_no_view_hook": true,
+  "new_materials_require_exact_shared_existing_R193_R224_texture_objects": true
+}

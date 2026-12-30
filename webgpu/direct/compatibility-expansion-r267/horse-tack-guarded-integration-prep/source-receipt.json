@@ -1,0 +1,142 @@
+{
+  "actual_browser": false,
+  "actual_forward_and_reverse_patch_exact": true,
+  "actual_import": false,
+  "actual_native_runtime": false,
+  "actual_phone": false,
+  "actual_visual": false,
+  "base_actual_R258_import_receipt_sha256": "ec6525a382e20cad7e6b92fe09a1d3e0e31eedccd2f9e46502df260551e69234",
+  "base_expected_R262_source_only_receipt_sha256": "41a67a2dd0518cc2577c7db26899738af300223d90113d93df755e86eb887146",
+  "compact_model_source_independently_verified": {
+    "bytes": 2320,
+    "sha256": "74a34dd380c15bec9f7bec79afa386f6b25444a7c88ff19759c2410b57029a0f"
+  },
+  "compact_source_recipe": {
+    "bytes": 4979,
+    "sha256": "60ef04f3ab8b38a28c6b4895d06feba6135df3eaa08eee5d39f5b27db6eb544f"
+  },
+  "exact_existing_tack_texture_donor_bytes": {
+    "art/native-r115-worker-clothing/brown_leather_albedo_2k.jpg.bin": {
+      "bytes": 2137518,
+      "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8"
+    },
+    "art/native-r133-actor-leather/brown_leather_nor_gl_2k.jpg.bin": {
+      "bytes": 3030702,
+      "sha256": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98"
+    },
+    "art/native-r133-actor-leather/brown_leather_rough_2k.jpg.bin": {
+      "bytes": 2801956,
+      "sha256": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83"
+    },
+    "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin": {
+      "bytes": 1872742,
+      "sha256": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f"
+    },
+    "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin": {
+      "bytes": 8118019,
+      "sha256": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666"
+    },
+    "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin": {
+      "bytes": 1492264,
+      "sha256": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f"
+    }
+  },
+  "existing_current_tack_chart_triangles": [
+    240,
+    868
+  ],
+  "future_fixture_recipe": {
+    "bytes": 4001,
+    "sha256": "19f440c80693da6c2d3e9fc7fb31d1cc7b1e250d310730e10026cd6e76c7de2e"
+  },
+  "future_native_fixture": {
+    "bytes": 16302,
+    "sha256": "009fde80de43a609fa19b0f8c7d2acd63cd38544177b27f6cf8681ef0a5dcf96"
+  },
+  "new_duplicate_texture_bytes": 0,
+  "ordinary_original_R219_restored_on_chart_HOLD": true,
+  "original_R259_exact_source_receipt_sha256": "054aab485c0cec7cf94d93f00c3dea319d7663d04879373819d8290b96d40bb1",
+  "original_actor_body_rider_grip_lance_selection_identity_checks_retained": true,
+  "original_unchanged_R219_helper": {
+    "bytes": 17543,
+    "sha256": "7229895ab98ab16600bc77b98b89c95c1860bce69025077c1abfff3379b8c35b"
+  },
+  "prior_actual_R234_earned_paid_horse_receipt_sha256": "48844e07513f7bc0991aafc7861dec9cf9afa73ab3be8c990c97d013b325e775",
+  "public": false,
+  "raw_candidate_and_original_coat_required_no_remap_only_claim": true,
+  "required_flags": [
+    "--r219-native-authored-horse-pilot",
+    "--r259-native-horse-tack-pilot",
+    "--r193-worker-wool-pilot",
+    "--r224-worker-leather-2k-pilot"
+  ],
+  "rules_geometry_gameplay_authority_save_model_not_modified": true,
+  "schema": "vc-r267-guarded-existing-native-horse-tack-source-integration/1",
+  "source_compose_recipe": {
+    "bytes": 15705,
+    "sha256": "363f9b92f46cbc1e45eafc0ec8c4262e15b021ad18278c44ebc2253ce556e7e0"
+  },
+  "source_license_existing_notices": {
+    "art/native-r115-worker-clothing/SOURCE-CREDITS.md": {
+      "bytes": 817,
+      "sha256": "4a874239e66746c34d8325c6c5a4aa819c91950a0f2b10eb421ce1e9de1a64ab"
+    },
+    "art/native-r133-actor-leather/SOURCE-CREDITS.md": {
+      "bytes": 722,
+      "sha256": "3d7458ff39569fe553aebc1909ff8b6e57c03ae27a7ea61e59bbd02eb3f46835"
+    },
+    "art/native-r145-woven/SOURCE-CREDITS.md": {
+      "bytes": 708,
+      "sha256": "981dcbb14810903fc3fb39b9e4e69e84fcf714c27e0a70a6ccbb50725f7d6256"
+    },
+    "art/native-r219-mounted/LICENSE-MESH2MOTION-CC0.MD": {
+      "bytes": 294,
+      "sha256": "52fec1c484df708c16b4c27b2bf0d7f0d3994105c57adc4b9e6f95bcfd9de65f"
+    },
+    "art/native-r219-mounted/MOUNTED-SOURCE-LICENSE-CLOSURE.json": {
+      "bytes": 5288,
+      "sha256": "afbc5969d40a3c6da1a78c46342961919b5e3f6ace8b218d92af625f751dea47"
+    },
+    "art/native-r219-mounted/SOURCE-CREDITS.md": {
+      "bytes": 749,
+      "sha256": "21a7e303473579536ae921c40bac4c70b591ddd4d00b8bf99ea0495c4522b92a"
+    }
+  },
+  "source_original_pose_and_native_factory_unchanged": true,
+  "source_overlay": {
+    "art/native-r267-mounted/SOURCE-CREDITS.md": {
+      "bytes": 1875,
+      "candidate_file": "SOURCE-CREDITS.md",
+      "sha256": "0a0a42fcb108d0734f3e280b6e174f0ea449b5d4cf07fef9bf5d19ef6e584a8c"
+    },
+    "art/native-r267-mounted/SOURCE-RECEIPT.json": {
+      "bytes": 2320,
+      "candidate_file": "shared-coat-receipt.json",
+      "sha256": "74a34dd380c15bec9f7bec79afa386f6b25444a7c88ff19759c2410b57029a0f"
+    },
+    "art/native-r267-mounted/native-r267-horse-tack-shared-coat.glb": {
+      "bytes": 871924,
+      "candidate_file": "native-r267-horse-tack-shared-coat.glb",
+      "sha256": "8b0e3077831790eb904939470d34ca46e138172e6ee3eb07295f345bb7c22310"
+    },
+    "frontier_r219_native_horse_detail.gd": {
+      "bytes": 23231,
+      "candidate_file": "frontier_r219_native_horse_detail.gd",
+      "sha256": "9a22a2f08abdd0ae4233f385f0d67aeb92f449981b596c803aeb667ce540aeaa"
+    },
+    "frontier_r259_native_tack_pbr.gd": {
+      "bytes": 7531,
+      "candidate_file": "frontier_r259_native_tack_pbr.gd",
+      "sha256": "593cd7f78d666e6b9c5fa5dae31ef14d737ff1639565d109f52cd08619fd7616"
+    },
+    "frontier_r259_native_tack_pbr.gdshader": {
+      "bytes": 1046,
+      "candidate_file": "frontier_r259_native_tack_pbr.gdshader",
+      "sha256": "ab1518440d1b67ec80742db341cfc02c6024f7e94d251e75f42b7cdf46475245"
+    }
+  },
+  "source_patch": {
+    "bytes": 10552,
+    "sha256": "feadbbfc5130a10dcae1d8c0ca29a5ca3f8989c91ff131a30ae40a0e43ebac53"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "vc-r263-original-fort-masonry-source-only/1",
+  "exact_actual_base_source_receipt_sha256": "6b309fc06e6d1533e87f19b09da756175e0d8403e06f23cfa08849c70a1d2aea",
+  "actual_base_project": "vc-r258-integrated-private-source/project",
+  "source_changes": [
+    {
+      "path": "frontier_r78_native_detailed_keep.gd",
+      "before_sha256": "e198961cd29539f7af1b3a02f89727d01c6182ce9bd5a3dd8cbe7bb88f4dd606",
+      "after_sha256": "742d6a513bcea9cb2cdd08783cd62bcfd6860ac74646d5d5dc57793b484d7cd3",
+      "patch_sha256": "437e19c046122db25b040f6dc16e98c5195b7d8b41fae35f96898a8174d24342"
+    },
+    {
+      "path": "frontier_r82_native_architecture.gd",
+      "before_sha256": "ef9326f697fde9830495cf6b6c5d3b0693a8823ad3eb094b371cce74c1c4ec39",
+      "after_sha256": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278",
+      "patch_sha256": "f9ff98432212e5ddd57dc16804d1237497cd5536ccc120bc1d599e5121860577"
+    },
+    {
+      "path": "art/native-r70-hd/SOURCE-CREDITS.json",
+      "before_sha256": "9ef426a8817fcd53980d5a03050fa433b03b3b3d57352e3a449466a57593f08a",
+      "after_sha256": "a13898652d7a7aafff608186dd15055f4a80b174135ce932a0ae8cb244addbb8",
+      "overlay_file": "SOURCE-CREDITS-r263.json"
+    }
+  ],
+  "existing_exact_raw_assets_to_link_only_on_integration": [
+    {
+      "source_path": "vc-r69-startup-private-stage/assets/hd-material-r54/modular_fort_01_wall_nor_gl_2k.jpg",
+      "target_path": "art/native-r70-hd/modular_fort_01_wall_nor_gl_2k.jpg.bin",
+      "bytes": 4606374,
+      "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+      "license": "CC0 1.0",
+      "width": 2048,
+      "height": 2048,
+      "no_resample": true
+    },
+    {
+      "source_path": "vc-r69-startup-private-stage/assets/hd-material-r54/modular_fort_01_wall_arm_2k.jpg",
+      "target_path": "art/native-r70-hd/modular_fort_01_wall_arm_2k.jpg.bin",
+      "bytes": 3485850,
+      "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+      "license": "CC0 1.0",
+      "width": 2048,
+      "height": 2048,
+      "no_resample": true
+    }
+  ],
+  "extra_raw_source_bytes": 8092224,
+  "new_diffuse_bytes": 0,
+  "actual_source_original_bytes_verified": true,
+  "source_credit_manifest_sha256": "5a6d66b34eba976c04ebaca84e0313448dfa07a1081a193ff8ba1e56649ec4d4",
+  "r263_private_flags": [
+    "--r126-native-quality-private",
+    "--r263-original-fort-masonry-private"
+  ],
+  "source_triangle_scope": {
+    "main_stone": 7232,
+    "curtain_two_materials": 2534,
+    "total": 9766
+  },
+  "source_material_binding_candidate_only": true,
+  "actual_runtime": false,
+  "new_raw_copied": false,
+  "actual_raster": false,
+  "actual_phone": false,
+  "public": false,
+  "preserved_query_mesh_and_fog": true,
+  "source_loader_staged_existing_r82_upload_frame": true,
+  "known_limitations": [
+    "Only actual current own visible Warden castle and exterior curtain, not paid halls, enemy, 2P or 6P.",
+    "Normal and ARM top 2K source fidelity increases; no raster or perceived clarity claim.",
+    "Requires exact original two assets inserted at indicated paths; existing .bin include glob covers raw files.",
+    "Raw archive transfer adds 8.09 MB, two live 2K RGBA+mip textures can increase working-set; no mobile performance estimate.",
+    "Atomic three material mount waits if existing R78 curtain incomplete."
+  ]
+}

@@ -1,0 +1,160 @@
+--- a/frontier_r78_native_detailed_keep.gd
++++ b/frontier_r78_native_detailed_keep.gd
+@@ -31,6 +31,15 @@
+ var model_id:int=0
+ var attempted:=false
+ var reason:=""
++# R263 private original masonry detail. Two exact old 1K derivative
++# auxiliaries remain fallback; no new diffuse, geometry or visibility data.
++const R263_FLAG="--r263-original-fort-masonry-private"
++const R263_SOURCE_ROOT="res://art/native-r70-hd/"
++const R263_MAPS:Dictionary={"normal":{"file":"modular_fort_01_wall_nor_gl_2k.jpg.bin","bytes":4606374,"sha":"86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f"},"arm":{"file":"modular_fort_01_wall_arm_2k.jpg.bin","bytes":3485850,"sha":"41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de"}}
++var r263_textures:Dictionary={}
++var r263_rows:Array[Dictionary]=[]
++var r263_failed:=""
++var r263_committed:=false
+ 
+ func reset():
+ 	for row:Dictionary in curtain_rows:
+@@ -43,6 +52,7 @@
+ 		donor.free()
+ 	original=null;donor=null;original_mesh=null;actual_stone.clear();actual_roles.clear()
+ 	fit_scale=0.;model_id=0;attempted=false;reason=""
++	r263_rows.clear();r263_textures.clear();r263_committed=false;r263_failed=""
+ 
+ func _fail(tree:Node,why:String)->bool:
+ 	if is_instance_valid(tree):tree.free()
+@@ -137,13 +147,123 @@
+ 			return
+ 	curtain_rows=staged;curtain_reason=""
+ 
++func _r263_requested()->bool:
++	return "--r126-native-quality-private" in OS.get_cmdline_user_args() and R263_FLAG in OS.get_cmdline_user_args()
++
++func _r263_masonry(v)->Array[Dictionary]:
++	if not current_visible_detail(v) or actual_stone.size()!=1 or curtain_rows.size()!=2:return []
++	if v.camera==null or v.camera.is_position_behind(donor.global_position) or not v.get_viewport().get_visible_rect().has_point(v.camera.unproject_position(donor.global_position)):return []
++	var diffuse:Texture2D=v.r70_native_hd.textures.get("fort_wall_diff")
++	var normal:Texture2D=v.r70_native_hd.textures.get("fort_wall_normal")
++	var arm:Texture2D=v.r70_native_hd.textures.get("fort_wall_arm")
++	if diffuse==null or normal==null or arm==null or diffuse.get_size()!=Vector2(2048,2048) or normal.get_size()!=Vector2(1024,1024) or arm.get_size()!=Vector2(1024,1024):return []
++	var rows:Array[Dictionary]=[]
++	var castle:Dictionary=actual_stone[0]
++	var sm:MeshInstance3D=castle.mesh
++	var st:StandardMaterial3D=castle.mat
++	if not is_instance_valid(sm) or not sm.is_visible_in_tree() or sm.layers==0 or not sm.mesh is ArrayMesh or sm.mesh.get_surface_count()!=1 or sm.mesh.surface_get_material(0).resource_name!="stone_l1" or (sm.mesh as ArrayMesh).surface_get_array_index_len(0)!=7232*3:return []
++	rows.append({"mesh":sm,"slot":0,"mat":st,"row":castle,"role":"stone_l1","material_key":"mat","triangles":7232})
++	for r:Dictionary in curtain_rows:
++		var cm:MeshInstance3D=r.mesh
++		var slot:int=r.slot
++		if not is_instance_valid(cm) or not cm.is_visible_in_tree() or cm.layers==0 or cm.mesh!=Curtain.merged or cm.mesh.get_surface_count()!=2 or Curtain.triangle_count(cm.mesh)!=2534 or cm.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or slot not in [0,1]:return []
++		var count:int=int((cm.mesh as ArrayMesh).surface_get_array_index_len(slot)/3)
++		if count<=0:return []
++		rows.append({"mesh":cm,"slot":slot,"mat":r.material,"row":r,"role":"curtain_wall" if slot==0 else "curtain_cap","material_key":"material","triangles":count})
++	if rows[1].slot==rows[2].slot or int(rows[1].triangles)+int(rows[2].triangles)!=2534:return []
++	for r:Dictionary in rows:
++		var orig:StandardMaterial3D=r.mat
++		if not is_instance_valid(orig) or r.mesh.get_active_material(r.slot)!=orig or orig.albedo_texture!=diffuse or orig.normal_texture!=normal or orig.roughness_texture!=arm or orig.ao_texture!=arm or not orig.normal_enabled or not orig.ao_enabled or not orig.uv1_triplanar or not orig.uv1_world_triplanar or orig.roughness_texture_channel!=BaseMaterial3D.TEXTURE_CHANNEL_GREEN or orig.ao_texture_channel!=BaseMaterial3D.TEXTURE_CHANNEL_RED:return []
++	return rows
++
++func _r263_load(role:String)->bool:
++	var pin:Dictionary=R263_MAPS[role]
++	var path:String=R263_SOURCE_ROOT+pin.file
++	var bytes:=FileAccess.get_file_as_bytes(path)
++	if bytes.size()!=pin.bytes or FileAccess.get_sha256(path)!=pin.sha:return false
++	var image:=Image.new()
++	if image.load_jpg_from_buffer(bytes)!=OK or image.get_width()!=2048 or image.get_height()!=2048:return false
++	if image.generate_mipmaps(role=="normal")!=OK:return false
++	var texture:=ImageTexture.create_from_image(image)
++	if texture==null or texture.get_size()!=Vector2(2048,2048):return false
++	texture.resource_name="R263 original CC0 masonry "+role+" "+str(pin.sha)
++	r263_textures[role]=texture
++	return true
++
++# Called only in existing R82 architecture work loop, after normal castle
++# stages finish. Shared upload frame budget prevents a second R82 decode
++# the same frame. Returns true only when an operation actually ran.
++func r263_tick(v)->bool:
++	if not _r263_requested() or r263_committed or not r263_failed.is_empty() or v.sim.ticks<40:return false
++	var rows:=_r263_masonry(v)
++	if rows.size()!=3:return false
++	var frame:int=Engine.get_process_frames()
++	if v.r82_native_architecture.last_upload_frame==frame:return false
++	for role:String in ["normal","arm"]:
++		if not r263_textures.has(role):
++			v.r82_native_architecture.last_upload_frame=frame
++			if not _r263_load(role):
++				r263_failed="exact original 2K source unavailable: "+role
++				r263_textures.clear()
++			return true
++	var staged:Array[Dictionary]=[]
++	for r:Dictionary in rows:
++		var replacement:=r.mat.duplicate() as StandardMaterial3D
++		if replacement==null:
++			r263_failed="masonry material clone unavailable"
++			r263_textures.clear()
++			return true
++		replacement.normal_texture=r263_textures.normal
++		replacement.roughness_texture=r263_textures.arm
++		replacement.ao_texture=r263_textures.arm
++		r["replacement"]=replacement
++		r["prior_override"]=r.mesh.get_surface_override_material(r.slot)
++		r["original_mesh"]=r.mesh.mesh
++		r["original_pose"]=r.mesh.global_transform
++		r["original_shadow"]=r.mesh.cast_shadow
++		r["original_layers"]=r.mesh.layers
++		staged.append(r)
++	for r:Dictionary in staged:r.mesh.set_surface_override_material(r.slot,r.replacement)
++	for r:Dictionary in staged:
++		if r.mesh.get_active_material(r.slot)!=r.replacement or r.mesh.mesh!=r.original_mesh or not r.mesh.global_transform.is_equal_approx(r.original_pose) or r.mesh.cast_shadow!=r.original_shadow or r.mesh.layers!=r.original_layers:
++			for prior:Dictionary in staged:prior.mesh.set_surface_override_material(prior.slot,prior.prior_override)
++			r263_failed="actual current masonry assignment held"
++			r263_textures.clear()
++			return true
++	for r:Dictionary in staged:
++		var native_row:Dictionary=r.row
++		native_row[r.material_key]=r.replacement
++	r263_rows=staged
++	r263_committed=true
++	return true
++
++func _r263_current(v)->bool:
++	if not r263_committed or not current_visible_detail(v) or r263_rows.size()!=3 or r263_textures.size()!=2:return false
++	var diffuse:Texture2D=v.r70_native_hd.textures.get("fort_wall_diff")
++	for r:Dictionary in r263_rows:
++		var n:MeshInstance3D=r.mesh
++		var m:StandardMaterial3D=r.replacement
++		if not is_instance_valid(n) or not n.is_visible_in_tree() or n.get_active_material(r.slot)!=m or n.mesh!=r.original_mesh or not n.global_transform.is_equal_approx(r.original_pose) or n.cast_shadow!=r.original_shadow or n.layers!=r.original_layers or m.albedo_texture!=diffuse or m.normal_texture!=r263_textures.normal or m.roughness_texture!=r263_textures.arm or m.ao_texture!=m.roughness_texture:return false
++	return true
++
++func _r263_expected_aux(v,role:String)->Texture2D:
++	if r263_committed:return r263_textures.get(role)
++	return v.r70_native_hd.textures.get("fort_wall_"+role)
++
++func _r263_receipt(v)->Dictionary:
++	var ready:bool=_r263_current(v)
++	var rows:Array=[]
++	if ready:
++		for r:Dictionary in r263_rows:rows.append({"role":r.role,"triangles":r.triangles,"diffuse_pixels":2048,"normal_pixels":2048,"arm_pixels":2048,"same_original_mesh_pose_layers_shadows":true})
++	return {"schema":"vc-r263-native-original-fort-masonry-private/1","actual_requested":_r263_requested(),"actual_current_bound":ready,"actual_roles":rows,"actual_source_aux_sha256":[R263_MAPS.normal.sha,R263_MAPS.arm.sha] if ready else [],"prior_derived_aux_pixels":1024,"actual_existing_diffuse_reused":ready,"error":r263_failed,"actual_raster":false,"phone_verified":false}
++
+ func _curtain_receipt(v,current:bool)->Array:
+ 	var out:Array=[]
+ 	if not current:return out
+ 	for row:Dictionary in curtain_rows:
+ 		var n:MeshInstance3D=row.mesh;var m:StandardMaterial3D=row.material
+ 		if not is_instance_valid(n) or not n.is_visible_in_tree() or n.layers==0 or n.mesh!=Curtain.merged or n.get_active_material(row.slot)!=m or n.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:return []
+-		if m.albedo_texture!=v.r70_native_hd.textures.get("fort_wall_diff") or m.normal_texture!=v.r70_native_hd.textures.get("fort_wall_normal") or m.ao_texture!=v.r70_native_hd.textures.get("fort_wall_arm") or m.roughness_texture!=m.ao_texture:return []
++		if m.albedo_texture!=v.r70_native_hd.textures.get("fort_wall_diff") or m.normal_texture!=_r263_expected_aux(v,"normal") or m.ao_texture!=_r263_expected_aux(v,"arm") or m.roughness_texture!=m.ao_texture:return []
+ 		if not m.albedo_color.is_equal_approx(CURTAIN_COLOURS[row.slot]) or not m.uv1_triplanar or not m.uv1_world_triplanar:return []
+ 		out.append({"slot":row.slot,"role":"wall" if row.slot==0 else "cap","diffuse_pixels":m.albedo_texture.get_width(),"normal_pixels":m.normal_texture.get_width(),"arm_pixels":m.ao_texture.get_width(),"tint":[m.albedo_color.r,m.albedo_color.g,m.albedo_color.b],"world_uv_scale":m.uv1_scale.x,"normal_scale":m.normal_scale,"mesh_triangles":2534})
+ 	return out
+@@ -241,6 +361,6 @@
+ 	if current:
+ 		for row:Dictionary in actual_stone:
+ 			var m:StandardMaterial3D=row.mat
+-			if is_instance_valid(row.mesh) and row.mesh.is_visible_in_tree() and row.mesh.get_active_material(0)==m and m.albedo_texture==v.r70_native_hd.textures.get("fort_wall_diff") and m.normal_texture==v.r70_native_hd.textures.get("fort_wall_normal") and m.ao_texture==v.r70_native_hd.textures.get("fort_wall_arm") and m.roughness_texture==m.ao_texture:
++			if is_instance_valid(row.mesh) and row.mesh.is_visible_in_tree() and row.mesh.get_active_material(0)==m and m.albedo_texture==v.r70_native_hd.textures.get("fort_wall_diff") and m.normal_texture==_r263_expected_aux(v,"normal") and m.ao_texture==_r263_expected_aux(v,"arm") and m.roughness_texture==m.ao_texture:
+ 				stone_rows.append({"role":"stone_l1","diffuse_pixels":m.albedo_texture.get_width(),"normal_pixels":m.normal_texture.get_width(),"arm_pixels":m.ao_texture.get_width(),"diffuse_sha256":HD.PINS.fort_wall_diff.sha})
+-	return {"schema":"vc-r78-native-detailed-keep-bindings/1","actual_visible_detail":current,"own_seat":v.seat if current else null,"asset_path":Asset if current else null,"source_asset_sha256":AssetSHA if current else null,"source_triangles":SOURCE_TRIANGLES if current else 0,"old_query_triangles":OLD_TRIANGLES if current else 0,"actual_mesh_roles":actual_roles if current else {},"uniform_fit_scale":fit_scale if current else null,"actual_native_local_bounds":[native_bounds.position.x,native_bounds.position.y,native_bounds.position.z,native_bounds.size.x,native_bounds.size.y,native_bounds.size.z] if current else [],"original_visible_query_body_retained":current,"native_2k_structural_slots":stone_rows,"binding_error":reason,"actual_curtain_masonry":_curtain_receipt(v,current),"curtain_binding_error":curtain_reason,"actual_raster_verified":false,"phone_verified":false}
++	return {"schema":"vc-r78-native-detailed-keep-bindings/1","actual_visible_detail":current,"own_seat":v.seat if current else null,"asset_path":Asset if current else null,"source_asset_sha256":AssetSHA if current else null,"source_triangles":SOURCE_TRIANGLES if current else 0,"old_query_triangles":OLD_TRIANGLES if current else 0,"actual_mesh_roles":actual_roles if current else {},"uniform_fit_scale":fit_scale if current else null,"actual_native_local_bounds":[native_bounds.position.x,native_bounds.position.y,native_bounds.position.z,native_bounds.size.x,native_bounds.size.y,native_bounds.size.z] if current else [],"original_visible_query_body_retained":current,"native_2k_structural_slots":stone_rows,"binding_error":reason,"actual_curtain_masonry":_curtain_receipt(v,current),"curtain_binding_error":curtain_reason,"r263_original_fort_masonry":_r263_receipt(v),"actual_raster_verified":false,"phone_verified":false}

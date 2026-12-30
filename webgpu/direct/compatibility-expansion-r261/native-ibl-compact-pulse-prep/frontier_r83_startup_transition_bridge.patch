@@ -1,0 +1,52 @@
+--- frontier_r83_startup_transition_bridge.gd
++++ frontier_r83_startup_transition_bridge.gd
+@@ -31,6 +31,7 @@
+ var pending_startup_deadline:int=0
+ var pending_startup_after_pulse:int=0
+ var passive_native_readback:bool=false
++var r261_compact_ibl_published:=false
+ 
+ func _native_readback_only()->bool:return passive_native_readback
+ 
+@@ -310,7 +311,32 @@
+ 	var now:=Time.get_ticks_msec()
+ 	if now-last_publish_ms<500:return
+ 	last_publish_ms=now
+-	_send({"schema":R83_WIRE,"type":"snapshot","snapshot":snapshot()})
++	var packet:Dictionary=snapshot()
++	# Same original packet and pulse, never a second snapshot/session call.
++	# It is observed before ordinary host transport; a browser witness must
++	# require exact accepted host session/sequence/tick/model identity.
++	_r261_publish_compact_ibl(packet)
++	_send({"schema":R83_WIRE,"type":"snapshot","snapshot":packet})
++
++func _r261_clear_compact_ibl()->void:
++	if not r261_compact_ibl_published:return
++	r261_compact_ibl_published=false
++	if OS.has_feature("web"):JavaScriptBridge.eval("window.ValleyCrownR261NativeSkyReadback=null;",true)
++
++func _r261_publish_compact_ibl(packet:Dictionary)->void:
++	var g=v()
++	if not passive_native_readback or not is_instance_valid(g) or not g.has_method("r261_native_ibl_pulse_receipt"):
++		_r261_clear_compact_ibl();return
++	var row:Dictionary=g.r261_native_ibl_pulse_receipt(self,packet)
++	if row.is_empty():
++		_r261_clear_compact_ibl();return
++	# Bounded small object, no hidden scene data, no host wire change. The
++	# JS timestamp is set at actual publication, not copied from full art.
++	var encoded:String=JSON.stringify(row)
++	if encoded.to_utf8_buffer().size()>8192:
++		_r261_clear_compact_ibl();return
++	JavaScriptBridge.eval("window.ValleyCrownR261NativeSkyReadback="+encoded+";window.ValleyCrownR261NativeSkyReadback.actual_browser_published_ms=performance.now();",true)
++	r261_compact_ibl_published=true
+ 
+ func _send(payload:Dictionary):
+ 	if host==null or disposed:return
+@@ -324,6 +350,7 @@
+ 		_restore("startup_host_callback_rejected")
+ 
+ func dispose():
++	_r261_clear_compact_ibl()
+ 	_clear_pending_startup()
+ 	_restore_transition("bridge_disposed")
+ 	_stop_transition_clock()

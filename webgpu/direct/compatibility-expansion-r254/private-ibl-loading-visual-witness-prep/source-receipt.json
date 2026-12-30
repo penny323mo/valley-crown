@@ -1,0 +1,25 @@
+{
+  "actual_browser_by_agent": false,
+  "actual_capture_backing_requested": [
+    960,
+    540
+  ],
+  "actual_prior_r250_hold_sha256": "43dd904f25acee45ce931585ea78e99d580807fc3a9e16e2e33f98b523753b08",
+  "actual_prior_r250_raster": false,
+  "actual_r253_import_sha256": "e0e1ba881ac86835999bb27b4e8026d3e43eb5ea5aa1ac7caeb8a577fc48c6c1",
+  "actual_r253_source_sha256": "7912d46bd89a4aa158cdf9f33cda386e2c07a57e3e624202874a372500f49e34",
+  "actual_runtime_by_agent": false,
+  "actual_shader_sample_contribution_claimed": false,
+  "actual_stage_pins_pending": true,
+  "public": false,
+  "schema": "vc-r254-four-private-fresh-loading-ibl-witness-source/1",
+  "source_files": {
+    "README.md": "62b3e70f58e3e1a8dc3c52b331ad1783a825a8e99e113999fd8b200e213bd546",
+    "build_capture.py": "c034506c91da6b9df4b1becef76cfe348e94e4132694ffb7ae7545365965877b",
+    "capture_once.py": "833e40722e79e656e1b5757c997f8c479538d51b23c8230d7aa56f63b6e41fcb",
+    "ibl-gate.js": "b4cd9bd050afefa42ed0ea09382af06667ec16f63855e9eedbe3d3a93a47ab2d",
+    "seal_witness_pins.py": "b5351eb5ffc5c6e0a15e8dcdebcfdc4c3ae5e8fdb17acdb8e86aad3a85f5be46",
+    "webgl-actual-cubemap-use-witness.js": "c540add59396b786504399531a096d844adeaf6918d0d54bd2ab28ca589ef7b5",
+    "webgl-actual-target-witness.js": "770b903e6b28c0cabfd818352119744368243b6f2a5b2c48c4eb9d440d886506"
+  }
+}

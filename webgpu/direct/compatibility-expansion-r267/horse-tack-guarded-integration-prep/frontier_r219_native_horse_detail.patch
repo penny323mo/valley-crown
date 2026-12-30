@@ -1,0 +1,162 @@
+--- a/frontier_r219_native_horse_detail.gd
++++ b/frontier_r219_native_horse_detail.gd
+@@ -8,6 +8,16 @@
+ const SOURCE="res://art/native-r219-mounted/original-author-horse-lod1.glb"
+ const SOURCE_SHA="50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70"
+ const SOURCE_BYTES=3813704
++# R267 optional compact R259 variant; the only three coat texture resources
++# are exact existing R219 authored images, not copied or enlarged.
++const Tack=preload("res://frontier_r259_native_tack_pbr.gd")
++const TACK_SOURCE="res://art/native-r267-mounted/native-r267-horse-tack-shared-coat.glb"
++const TACK_SHA="8b0e3077831790eb904939470d34ca46e138172e6ee3eb07295f345bb7c22310"
++const TACK_BYTES=871924
++const COAT_PINS={
++ "basecolor":{"path":"res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png","sha":"a21a240903f2a25ed1b8be174e8aa1085d47ea89ccb063c4734b188454f384e6","bytes":707914},
++ "normal":{"path":"res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-normal.png","sha":"de653298e8adc7d4e5cb7e2ad7280d8762ef0c152e6152686c030464c0143475","bytes":1579631},
++ "rough":{"path":"res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-rough-metal.png","sha":"1fc78c678f88e57479b71f75f080d00fe07e9d12852998f756954c75409f7e06","bytes":731052}}
+ const CAP=2
+ const MIN_PROJECTED=24.
+ const SCALE=.62
+@@ -25,6 +35,10 @@
+ var last_load_frame:=-1
+ var source_raw_verified:=false
+ var error:=""
++var tack=Tack.new()
++var tack_pack_active:=false
++var tack_error:=""
++func _tack_requested()->bool:return "--r259-native-horse-tack-pilot" in OS.get_cmdline_user_args()
+ func enabled()->bool:return "--r219-native-authored-horse-pilot" in OS.get_cmdline_user_args()
+ func _tris(mesh:Mesh,slot:int)->int:
+  var a:Array=mesh.surface_get_arrays(slot)
+@@ -37,7 +51,7 @@
+   r.root.queue_free()
+ func reset():
+  for r:Dictionary in bound.values():_restore(r)
+- bound.clear();pack=null;session=0;last_load_frame=-1;source_raw_verified=false;error=""
++ bound.clear();pack=null;session=0;last_load_frame=-1;source_raw_verified=false;error="";tack_pack_active=false;tack_error=""
+ func _load()->bool:
+  # Native source/import candidate checks exact original bytes. Godot Web
+  # export may only retain imported resource remap, not original GLB bytes.
+@@ -46,9 +60,59 @@
+   if FileAccess.get_file_as_bytes(SOURCE).size()!=SOURCE_BYTES or FileAccess.get_sha256(SOURCE)!=SOURCE_SHA:return false
+   source_raw_verified=true
+  elif not OS.has_feature("web"):return false
++ # Optional candidate is fail-closed: actual raw candidate and exact
++ # existing coat source bytes required. Remap-only Web export cannot assert
++ # this; it uses ordinary proven R219. No source raw duplication.
++ if _tack_requested():
++  if source_raw_verified and FileAccess.file_exists(TACK_SOURCE) and FileAccess.get_file_as_bytes(TACK_SOURCE).size()==TACK_BYTES and FileAccess.get_sha256(TACK_SOURCE)==TACK_SHA and _tack_coat_raw():
++   if ResourceLoader.exists(TACK_SOURCE,"PackedScene"):
++    pack=ResourceLoader.load(TACK_SOURCE,"PackedScene") as PackedScene
++    if pack!=null:tack_pack_active=true;return true
++   tack_error="exact compact chart import unavailable; original retained"
++  else:tack_error="exact raw compact chart or original coat unavailable; original retained"
++ return _load_original()
++func _load_original()->bool:
++ tack_pack_active=false
+  if not ResourceLoader.exists(SOURCE,"PackedScene"):return false
+  pack=ResourceLoader.load(SOURCE,"PackedScene") as PackedScene
+  return pack!=null
++func _tack_coat_raw()->bool:
++ for p:Dictionary in COAT_PINS.values():
++  if not FileAccess.file_exists(p.path) or FileAccess.get_file_as_bytes(p.path).size()!=p.bytes or FileAccess.get_sha256(p.path)!=p.sha:return false
++ return true
++func _tack_original_coat(coat:StandardMaterial3D)->bool:
++ if coat==null:return false
++ var existing:Dictionary={"basecolor":coat.albedo_texture,"normal":coat.normal_texture,"rough":coat.roughness_texture}
++ for role:String in existing:
++  var t:=existing[role] as Texture2D
++  if t==null or t.resource_path!=COAT_PINS[role].path or t.get_width()!=2048 or t.get_height()!=2048 or ResourceLoader.load(COAT_PINS[role].path)!=t:return false
++ return coat.metallic_texture==coat.roughness_texture
++func _fallback_tack(why:String)->bool:
++ # One-way fallback for this native session. If a chart mount/pose fails,
++ # restore all authoritative original presentations before ordinary R219.
++ for r:Dictionary in bound.values():_restore(r)
++ bound.clear();tack_error=why
++ return _load_original()
++func _tack_owner(v):
++ var owner=v.r83_worker_detail
++ return owner if owner.model_id==v.sim.get_instance_id() else null
++func _update_tack(v,row:Dictionary)->void:
++ if not tack_pack_active:return
++ var owner=_tack_owner(v)
++ if row.has("r259_binding"):
++  if not tack.current(row,owner):
++   tack.restore(row)
++   row["tack_reason"]="exact current shared cache no longer current; flat source restored"
++  return
++ # No allocate or retry failed binding, no new provider load. A new actor
++ # gets one opportunity only after original same-live-model caches ready.
++ if bool(row.get("tack_attempted",false)) or not tack.providers_ready(owner):return
++ row["tack_attempted"]=true
++ var c:=_current(v,int(row.id))
++ if c.is_empty() or c.actor!=row.actor or c.body!=row.body or c.rider!=row.rider or c.grip!=row.grip or c.lance!=row.lance or c.selection!=row.selection:return
++ var held:bool=not tack.bind_exact_current(row,owner,TACK_SHA)
++ row["tack_reason"]="actual original shared maps bound" if not held else "exact imported material binding held; flat source retained"
++
+ func _old_parts(actor:Node3D,body:Node3D)->Array:
+  var coat:=body.get_node_or_null("SculptedHorse") as MeshInstance3D
+  if coat==null or coat.mesh!=Anatomy.coat():return []
+@@ -177,6 +241,8 @@
+  root.scale=Vector3.ONE*SCALE;root.rotation.y=PI
+  var art:=_validate_tree(root,row.team)
+  if art.is_empty():root.queue_free();return false
++ if tack_pack_active and (not tack.imported_candidate_geometry(art) or not _tack_original_coat(art.coat)):
++  root.queue_free();return false
+  row.merge(art)
+  row["root"]=root;row["clip"]="";row["phase"]=0.;row["last_ms"]=Time.get_ticks_msec()
+  row["hidden"]=[]
+@@ -186,6 +252,9 @@
+  var rest:Vector3=row.actor.to_local(row.socket.global_position)
+  if absf(rest.y-.978113)>.055 or absf(rest.z+.0093)>.055 or absf(rest.x)>.03 or not _pose(v,row):
+   row.root.queue_free();return false
++ if tack_pack_active:
++  row["tack_reason"]="waiting for existing shared current worker source maps"
++  _update_tack(v,row)
+  for q:Dictionary in row.hidden:q.node.hide()
+  root.show();bound[row.id]=row
+  return true
+@@ -207,7 +276,12 @@
+  if chosen.is_empty():return
+  for id:int in bound.keys():
+   if not _pose(v,bound[id]):
+-   _restore(bound[id]);bound.erase(id);error="actual native source saddle registration held; original restored";return
++   if tack_pack_active:
++    if not _fallback_tack("actual chart saddle registration held; original R219 restored"):error="original R219 fallback load held"
++   else:
++    _restore(bound[id]);bound.erase(id);error="actual native source saddle registration held; original restored"
++   return
++  _update_tack(v,bound[id])
+  var frame:int=Engine.get_process_frames()
+  if last_load_frame==frame:return
+  if pack==null:
+@@ -217,7 +291,10 @@
+  for row:Dictionary in chosen:
+   if bound.has(row.id):continue
+   last_load_frame=frame
+-  if not _install(v,row):error="actual exact source horse rig/socket/material held; original remains"
++  if not _install(v,row):
++   if tack_pack_active:
++    if not _fallback_tack("exact chart import geometry/coat/socket/material held; original R219 restored"):error="original R219 fallback load held"
++   else:error="actual exact source horse rig/socket/material held; original remains"
+   return
+ func receipt(v)->Dictionary:
+  var rows:Array=[]
+@@ -228,4 +305,16 @@
+    if r.mesh.get_active_material(r.role_slots["VC_Original_Mature_Anatomical_Coat_PBR"])!=r.coat or r.mesh.get_active_material(r.cloth_slot)!=r.cloth:continue
+    if not r.hidden.all(func(q):return is_instance_valid(q.node) and not q.node.visible):continue
+    rows.append({"id":id,"actual_source_triangles":10444,"actual_current_imported_horse_bind_count":r.mesh.skin.get_bind_count(),"actual_source_clip":str(r.anim.assigned_animation),"actual_source_phase":r.anim.current_animation_position,"actual_observed_native_motion":r.actual_observed_moving,"actual_coat_maps_pixels":[2048,2048,2048],"actual_same_existing_native_rider_body_lance_grip_selection_objects":true,"actual_source_socket_native_rider_distance":r.actual_saddle_native_rider_distance,"offline_source_ground_estimate_only":r.source_ground_estimate_only,"actual_native_gait_pose_equivalence":false,"human_rider_art_upgraded":false,"actual_native_gameplay_mutation":false})
+- return {"schema":"vc-r219-native-authored-mounted-horse/1","enabled":enabled(),"actual_current_rows":rows,"expected_source_sha256":SOURCE_SHA,"actual_native_raw_source_verified":source_raw_verified,"actual_web_original_bytes_may_be_remapped":OS.has_feature("web") and not source_raw_verified,"current_cap":CAP,"error":error,"actual_raster_verified":false,"actual_phone_verified":false}
++ var result={"schema":"vc-r219-native-authored-mounted-horse/1","enabled":enabled(),"actual_current_rows":rows,"expected_source_sha256":SOURCE_SHA,"actual_native_raw_source_verified":source_raw_verified,"actual_web_original_bytes_may_be_remapped":OS.has_feature("web") and not source_raw_verified,"current_cap":CAP,"error":error,"actual_raster_verified":false,"actual_phone_verified":false}
++ if _tack_requested():
++  var active:Array=[]
++  var hold:Array=[]
++  var owner=_tack_owner(v)
++  if enabled() and Scope.active_view(v) and session==v.sim.get_instance_id():
++   for row:Dictionary in rows:
++    var r:Dictionary=bound[int(row.id)]
++    if tack_pack_active and tack.current(r,owner):
++     active.append({"id":row.id,"actual_tack_triangles":[240,868],"actual_existing_shared_source_2k_pixels":[2048,2048,2048],"actual_native_original_faction_tint_uniform_preserved":true,"actual_raster_verified":false})
++    else:hold.append({"id":row.id,"reason":r.get("tack_reason",tack_error)})
++  result["native_tack_r267_private"]={"schema":"vc-r267-native-tack-runtime/1","tack_pack_active_exact_raw":tack_pack_active,"candidate_sha256":TACK_SHA,"current_bound_rows":active,"held_rows":hold,"reason":tack_error,"actual_gameplay_mutation":false,"actual_raster_verified":false,"actual_phone_verified":false}
++ return result

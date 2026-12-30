@@ -1,0 +1,16 @@
+{
+  "schema": "vc-r254-ordinary-current-battle-cue-proof-recipe/1",
+  "actual_run": false,
+  "source_only": true,
+  "base_project": "/workspace/scratch/539b1a9434de/vc-r253-integrated-private-source/project",
+  "actual_import_receipt_sha256": "e0e1ba881ac86835999bb27b4e8026d3e43eb5ea5aa1ac7caeb8a577fc48c6c1",
+  "script_sha256": "4667616d8cc4d48c318d86669a3ccb3e9b05bd0893a1fafa296b8acd0368fa71",
+  "source_pins": {
+    "frontier_r249_native_battle_cues.gd": "6a84033b6933edc701f8772aa3e9f4051c37026f405b975e84e4d3a804e8c9ae",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "154d435ea477d05673ae6603c241440e98cda83e5f9db66f409f1349a78db9d8",
+    "frontier_r51_spacing_view.gd": "8edb9f0dfa4ca63c86450bba32b8d26e13ee84055343b9f903e0ec6c5547c910",
+    "frontier_battle_fx.gd": "f69b118d92fc47aa1987533f29fdb5e7552957ecb4a89c78a031a3c7c81393bb"
+  },
+  "future_command": "Godot 4.6.3 --headless --path exact actual R253 project --script absolute external proof_r249_actual_normal_battle_cue.gd -- --r249-native-battle-cues",
+  "scope": "Existing actual initial human archer, one ordinary direct native public flag scout; no hidden target search, ordinary native AI and model ticks, max600 scout/104 chase attack ticks, stop at first selected-source real HP-loss callback even if FX held. Actual dual-fog, actual model event and single visual admission + one native ImmediateMesh surface; no real raster/physical input claim. Honest HOLD if no contact, rejected native command, no commit or actual renderer gate held."
+}

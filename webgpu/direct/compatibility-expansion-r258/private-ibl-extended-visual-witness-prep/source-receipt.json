@@ -1,0 +1,27 @@
+{
+  "actual_browser_by_agent": false,
+  "actual_capture_backing_requested": [
+    960,
+    540
+  ],
+  "actual_gui_disable_input_directly_observed": false,
+  "actual_prior_r254_hold_sha256": "d5cc2a1c91b0e22174fe542bd32c6d6a6a184f171457ce57eabdfd3b755d8ae0",
+  "actual_prior_r254_loading_ms": 6136,
+  "actual_prior_r254_raster": false,
+  "actual_prior_r254_retained_ibl": false,
+  "actual_r258_source_sha256": "6b309fc06e6d1533e87f19b09da756175e0d8403e06f23cfa08849c70a1d2aea",
+  "actual_runtime_by_agent": false,
+  "actual_soft_extended_load_limit_ms": 8000,
+  "actual_stage_pins_pending": true,
+  "public": false,
+  "schema": "vc-r258-private-native-extended-ibl-witness-source/1",
+  "source_files": {
+    "README.md": "e284d0d22da93016daea37fff63aad5013ccfaf7c37d69c78f9408822caa670e",
+    "build_capture.py": "56a6ca0a4a363be87cea1663b2d3a56ebc02ffa6eb7ef090afd1f208fd9751e6",
+    "capture_once.py": "68d6d6acc65f9dbd60e40bd4cc812bbce8088c19ce76af179c4c790041259a26",
+    "ibl-gate.js": "66b914a4fff1abbe36e0c4b393d7aff54890c1e017f4cd13990231dd99bba70c",
+    "seal_witness_pins.py": "72598ec2133617a091ed3496e642379ae3152ef77790464fa4f9efc96be2491a",
+    "webgl-actual-cubemap-use-witness.js": "c540add59396b786504399531a096d844adeaf6918d0d54bd2ab28ca589ef7b5",
+    "webgl-actual-target-witness.js": "770b903e6b28c0cabfd818352119744368243b6f2a5b2c48c4eb9d440d886506"
+  }
+}

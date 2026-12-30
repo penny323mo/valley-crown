@@ -1,0 +1,55 @@
+{
+  "actual_base_import_receipt_sha256": "e0e1ba881ac86835999bb27b4e8026d3e43eb5ea5aa1ac7caeb8a577fc48c6c1",
+  "actual_base_source_files_sha256": "d0852f35578bb0976c158816f8c3dd1969f6c72d1196f1897377d11763d340a8",
+  "actual_native_runtime": false,
+  "actual_save_roundtrip_verified": false,
+  "blocked_leg": "current visible native bounded BFS max56 and R49 hard same-seat collision; preserve original deposit/resume, never command idle worker for this explicit detour. If static path or bounded owned collision stops detour, clear path at current actual cell and resume original physical delivery, no grant.",
+  "changed_source": {
+    "frontier_r50_timber_reserved_contacts_candidate.gd": {
+      "addition": "# R257: exact 4P human single-loaded-worker ground detour. Preserve the\n# ordinary native cargo/source job throughout, including compatible managed\n# origins. The existing satellite codec requires gather/deliver at the\n# flag/keep; no new waypoint mode for that cargo without a new codec proof.\nconst R257_VISIBLE_PATH_LIMIT:=56\nfunc r257_loaded_worker_eligible(seat:int,id:int)->bool:\n\tif not r76_research_scope() or seat!=0 or seat!=home_food_handoff_seat:return false\n\tvar a:Dictionary=_actor(seat,id,true)\n\tif a.is_empty() or a.mode not in [\"gather\",\"move\"] or a.phase!=\"deliver\" or a.cargo<=0 or a.material not in [0,1,2] or a.job<0 or a.job>=stock.size():return false\n\tif a.has(\"satellite_origin\") or satellite_fields.has(a.job) or a.has(\"forward_drop\") or (a.mode==\"move\" and a.has(\"storehouse_drop\")):return false\n\tvar source:Dictionary=stock[a.job]\n\tif source.id!=a.job or source.kind!=a.material or source.source>=0:return false\n\tif source.has(\"farm_site\"):\n\t\treturn a.material==0 and a.get(\"crop_origin\",-1)==a.job and source.get(\"farm_owner\",-1)==seat and not a.has(\"woodlot_origin\")\n\tif source.has(\"woodlot_site\"):\n\t\treturn a.material==1 and a.get(\"woodlot_origin\",-1)==a.job and source.get(\"woodlot_owner\",-1)==seat and not a.has(\"crop_origin\")\n\treturn a.job in players[seat].stocks and source.owner==seat and not a.has(\"crop_origin\") and not a.has(\"woodlot_origin\")\n\nfunc _r257_current_route(a:Dictionary,to:Vector2i)->Dictionary:\n\tif not _visible(a.seat,a.pos) or not _visible(a.seat,to) or not _free(to):return {}\n\tvar occupied:Dictionary=_owned_traffic_cells(a)\n\tif occupied.has(to):return {}\n\tvar bound:int=mini(R257_VISIBLE_PATH_LIMIT,map.distance(to-a.pos)+8)\n\tif bound<=0:return {}\n\treturn _traffic_find(a,occupied,{to:bound},bound)\n\nfunc r257_manual_loaded_ground_move(seat:int,id:int,to:Vector2i)->bool:\n\tif not r257_loaded_worker_eligible(seat,id):return false\n\tvar a:Dictionary=people[id]\n\tif a.pos==to:return false\n\tvar route:Dictionary=_r257_current_route(a,to)\n\tif not _keep_path(a,route):return false\n\t# Existing _keep_path detaches ordinary commands and clears a former\n\t# optional warehouse destination, but retains real cargo/origin/job.\n\ta.mode=\"move\";a.attack={}\n\treturn true\n\nfunc _walk(a:Dictionary,speed:float)->bool:\n\tif a.mode!=\"move\" or not r257_loaded_worker_eligible(a.seat,a.id):return super._walk(a,speed)\n\tif a.pos==a.goal:return true\n\t# Do not enter R49's ordinary global-path recovery on a now hidden or\n\t# blocked step of this specific manual leg. Visible own-collision BFS\n\t# only; if route fails, stop here and resume original physical delivery.\n\tvar invalid:bool=a.cursor>=a.path.size()\n\tvar next_steps:int=maxi(1,floori(float(a.pace)+speed*DT+.00001))\n\tfor i:int in range(a.cursor,mini(a.cursor+next_steps,a.path.size())):\n\t\tif not _visible(a.seat,a.path[i]) or not _free(a.path[i]):invalid=true;break\n\tif invalid and not _keep_path(a,_r257_current_route(a,a.goal),false):\n\t\t_clear_path(a);return true\n\t# Existing R49 actual hard same-seat occupancy and bounded detours.\n\t# A persistent collision ends only the requested detour, not delivery.\n\tvar arrived:bool=super._walk(a,speed)\n\tif arrived:return true\n\tvar traffic:Dictionary=traffic_states.get(a.id,{})\n\tif traffic.get(\"hold\",false) and int(traffic.get(\"wait\",0))>=HOLD_STREAK:\n\t\t_clear_path(a);return true\n\treturn false\n\nfunc _traffic_idle_worker_yield(a:Dictionary,state:Dictionary,other:Dictionary)->bool:\n\t# This explicit human detour may not command a second idle worker.\n\tif a.mode==\"move\" and r257_loaded_worker_eligible(a.seat,a.id):return false\n\treturn super._traffic_idle_worker_yield(a,state,other)\n\nfunc _r242_finish_manual_move(a:Dictionary)->bool:\n\tif not r257_loaded_worker_eligible(a.seat,a.id):return super._r242_finish_manual_move(a)\n\t# Actual stopped cell is only a waypoint if it equals the accepted goal;\n\t# no early deposit. Resume real original native keep/warehouse selection.\n\tr243_loaded_waypoint_stopped.emit(a.id,a.pos,a.cargo,a.material,a.job,ticks)\n\ta.mode=\"gather\"\n\t_go_home(a)\n\treturn true\n\n",
+      "after": "3183219a9d43c1bb0f05125e96a5227c793371881e59043dcdcd6450a76e2854",
+      "anchor": "func _native_home_job(a:Dictionary)->bool:",
+      "before": "154d435ea477d05673ae6603c241440e98cda83e5f9db66f409f1349a78db9d8"
+    },
+    "frontier_r51_spacing_view.gd": {
+      "addition": "# Same existing final blank-ground native dispatch as qualified 2P R242,\n# but this exact four-seat model retains the R106 checkpoint cargo ABI.\nfunc r242_manual_loaded_ground_move(screen:Vector2,cell:Vector2i)->bool:\n\tif not SpacingScope.active_view(self) or match_paused or orientation_suspended or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_facility>=0:return false\n\tvar ids:Array=picked_units()\n\tif ids.size()!=1 or not visible_now(cell) or not preview_worker_tap_clear_ground(screen):return false\n\tfor i:int in sim.outposts.size():\n\t\tvar flag:Dictionary=sim.outposts[i]\n\t\tif not visible_now(flag.pos):continue\n\t\tif sim.map.distance(cell-flag.pos)<=2 or (flags.has(i) and screen.distance_to(camera.unproject_position(flags[i].position))<=14.):return false\n\tvar id:int=ids[0]\n\tvar worker:Dictionary=sim._actor(seat,id,true)\n\tif worker.is_empty() or worker.cargo<=0 or not units.has(id) or not units[id].visible:return false\n\tif not sim.r257_loaded_worker_eligible(seat,id):\n\t\tif worker.mode==\"gather\" and worker.phase==\"deliver\":status=\"\u524d\u7dda\u8ca8\u7269\u5148\u6309\u539f\u8def\u4ea4\u8ca8\uff1b\u8ca8\u7269\u4fdd\u7559\uff0c\u4ea4\u8ca8\u5f8c\u518d\u79fb\u52d5\u3002\"\n\t\treturn false\n\tif not sim.r257_manual_loaded_ground_move(seat,id,cell):\n\t\tstatus=\"\u672a\u6709\u53ef\u898b\u5b89\u5168\u7a7a\u5730\u8def\u7dda\uff1b\u4fdd\u7559\u539f\u6709\u8ca8\u7269\u53ca\u4ea4\u8ca8\u6307\u4ee4\u3002\"\n\t\treturn false\n\tif practice_guide!=null:practice_guide.note_move(id)\n\treturn true\n\n",
+      "after": "47be0ae2ccaf19b9dbfd36e13e689b94b414a4ec407e42d724aa92e3573f030d",
+      "anchor": "func point(screen:Vector2):",
+      "before": "8edb9f0dfa4ca63c86450bba32b8d26e13ee84055343b9f903e0ec6c5547c910"
+    }
+  },
+  "future_native_fixture": {
+    "path": "vc-r257-four-loaded-move-save-compat-prep/proof_r257_four_native_inflight_save.gd",
+    "scope": "actual exact native four-player model, naturally loaded home worker, one manual waypoint, actual R106 midleg model save/restore and exact original cargo deposit; not UI/physical browser/6P/managed-origin proof",
+    "sha256": "1aae80bec0a4f355a056dcb4fb8aacca6ec49173bd29b9d48a7bc2f90b69b0e3"
+  },
+  "native_scope": "exact current R50 four-player human seat0, single loaded worker only through actual existing final blank ground dispatch; home ordinary stock plus genuine compatible crop or woodlot origins; no satellite/outpost/forward cargo, no group/bot/6P change",
+  "new_resources": [],
+  "new_uid_expectations": [],
+  "ordinary_command_unchanged": true,
+  "physical_input_verified": false,
+  "public": false,
+  "save_codec_reason": "R106 and inherited actor schema admit move/deliver and existing ordinary cargo fields, path, traffic_state, crop/woodlot provenance; satellite actor ledger strictly requires gather/deliver at flag/keep, so excluded. No save envelope/codec/actor fields or map identity changed. Actual model-only mid-leg save/restore and same-cargo arrival/deposit required before runtime claim.",
+  "schema": "vc-r257-four-human-loaded-ground-move-save-compatible-source-only/1",
+  "unchanged_exact_pins": {
+    "frontier_compact_satellite_match_checkpoint.gd": "f505fb47e61293383025bb7c5c9fb7f07adc96cd4c1cfb7b3bc8a302283c7c0d",
+    "frontier_compact_v5_match_checkpoint.gd": "9436884862f3421a60f192b2bbff6a259381ed6884aae81aa1ca2c7b2f06f1fe",
+    "frontier_match_checkpoint.gd": "e353af9dcd53b48580caaafe8eb8475c1705958c1d1442c82feea08b66a36f9d",
+    "frontier_r106_four_model_checkpoint.gd": "2dd064043bfb0bcf4a2623b4012392e9188d47ae4ab189759f4c15dca7bd3ae5",
+    "frontier_r110_four_native_session.gd": "d480769bc7d946bc27ebcf082fde950f3beb5b424e5e4e70c3158a35d4a21146",
+    "frontier_r118_four_manual_slot.gd": "1e27bdd0a31823a4b7ebf55ac1b5215da696b0bb4e581d7b2ebee9424c9f024c",
+    "frontier_r118_four_verified_mount.gd": "64fcaaf2d719ee9c8761a3f6c5f4a42f713750907379126489a285ecea66a3b2",
+    "frontier_r118_four_view_checkpoint.gd": "52de9a67038b14047f5b0ab2e365f563a70d78c49a1a3504a92cfc880a24dff4",
+    "frontier_r121_native_match_router.gd": "cb65e4b95f4d6c32bb17767033dd96958e4853bed95138378a53b8195832629e",
+    "frontier_r220_native_sky_ibl.gd": "e71b3b07f19d2e5d17ee70011c285b3860d60829f6a2dd1ff6bdc48d859351c8",
+    "frontier_r235_duel_move_aim.gd": "61ad4a052ae29755f711176d1aa3dd8ea8d4db1d86c5f6bdfca68986eca88009",
+    "frontier_r239_duel_field_hud.gd": "6f5b41e60efb03997e6ecec1a8e068e3b511fcfb049e2f1ec8938368e6c3ca4d",
+    "frontier_r249_native_battle_cues.gd": "6a84033b6933edc701f8772aa3e9f4051c37026f405b975e84e4d3a804e8c9ae",
+    "frontier_r49_timber_native_traffic_candidate.gd": "5aacb7eb49b4c88c3bd7bebbbb5756077e69ecdf18eda968d533d50c706faa50",
+    "frontier_r62_duel_art_view.gd": "8a14535659337a2721b48d7956cc5ca6c8daad2d3540c1704cffb7c0e92663ed",
+    "frontier_team_match.gd": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+    "frontier_team_view.gd": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+    "frontier_v17_civic_crossroads_timber_match.gd": "d2c4c6708c9ee0785a666ae00412c008ae29798a8cebe0b243dcfee0a68797bf",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "ddb7eae015f427b13baeab450c44f5803439dc02976aeb124a85bc6f36b7d840"
+  }
+}

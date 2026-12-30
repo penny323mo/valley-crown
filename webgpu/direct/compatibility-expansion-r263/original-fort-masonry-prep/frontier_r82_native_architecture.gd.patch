@@ -1,0 +1,11 @@
+--- a/frontier_r82_native_architecture.gd
++++ b/frontier_r82_native_architecture.gd
+@@ -402,6 +402,8 @@
+ 						return
+ 				if not _apply(-1,castle_rows):errors[-1]="actual castle texture assignment mismatch"
+ 				return
++	# Private original 2K main masonry, one existing architecture operation.
++	if v.r78_detailed_keep.r263_tick(v):return
+ 	# A single candidate per refresh. Old scene stays rendered until all
+ 	# candidate-band assets match and native material assignment is atomic.
+ 	for key in v.facilities.keys():

@@ -1,0 +1,76 @@
+{
+  "schema": "vc-r256-exact-authored-rider-chainmail-role-source/1",
+  "r253_actual_import_receipt_sha256": "e0e1ba881ac86835999bb27b4e8026d3e43eb5ea5aa1ac7caeb8a577fc48c6c1",
+  "original_r130_donor_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+  "original_hidden_r238_body_sha256": "ccc9a788d52d7df647839b5eade88b84899f850ad123cb2727b16779ae84bf96",
+  "original_attributes_byte_equal_sha256": {
+    "0": "cfa15797f670fbebc0c234a3679ffc2fc6790d095d7bcdd0e647795087383b88",
+    "1": "f1370d318e26ce7af98be519f5c3f4b252bf889ec101090b26218f748973df59",
+    "2": "7e41b7f70f0ad05922fc705ebc2761219c41a38fba496ffbe48a58d7944b3269",
+    "3": "683032852172e4d6cbf1ffe9c89b8885c4709d47734766b30facd2d637160cf1",
+    "4": "897595b7bfaea579d9ad5045cc1c537315c83ef4e6cf58e544306c8be6e7360a"
+  },
+  "whole_original_geometry_indices_exact_after_disconnected_weapon_removal": true,
+  "chainmail_index_stream_sha256": "ef6411adb42f4f3352cb2f1b93e993ac7dbbd1f032009f99aa48316eb74a658d",
+  "retained_wardens_other_role_index_stream_sha256": "d3e240ef8fa04d72c6a2cc803f858dbfd12cc2d6544809d24b2f1a983381e778",
+  "same_exact_672_source_faces_as_R140_atlas_semantic_guard": true,
+  "chainmail_672_nondegenerate_min_uv_det": 9.049713298736606e-07,
+  "same_decoded_Warden_original_vs_R130_guarded_atlas_region_386_510_130_254": true,
+  "source_warden_changed_outside_region": true,
+  "total_body_triangles": 5993,
+  "body_other_triangles": 5321,
+  "mail_triangles": 672,
+  "source_original_skin_joint_count": 17,
+  "source_old_skin_and_clip_data_byte_identical": true,
+  "source_original_UV0_preserved": true,
+  "source_original_normals_weights_preserved": true,
+  "source_generated_UV2_role_only_sha256": "7a0041fed85d69dd3af3cd7e034a797505bd9bd134b3a1b662ddb796688bf5b1",
+  "candidate_original_role_UV2_scale": 1.6614760160446167,
+  "candidate_raw_rider_rest_net_actor_scale": 0.589,
+  "candidate_original_rest_median_tile_uv_per_actor_m": 6.9177045822143555,
+  "calibrated_tile_m_design_only": 0.08700494,
+  "actual_world_or_animated_scale_verified": false,
+  "same_r140_shader_sha256": "91fa6f4973b2edfc84c21198dfb1c5059b85c6741171678a34e80d2f8a6e18ab",
+  "existing_true_2k_original_PBR_donors": [
+    {
+      "path": "art/native-r140-chainmail/Chainmail004_2K-JPG_Color.jpg.bin",
+      "sha256": "f655ebd708a5d06959dac95a3ff060b2b234fb881123aad111fbc939ae095b7d",
+      "bytes": 3574363,
+      "pixels": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "path": "art/native-r140-chainmail/Chainmail004_2K-JPG_NormalGL.jpg.bin",
+      "sha256": "193cfb9877797d92b31fe4bac045268a74f869218a399f3fec26dd8263e713ce",
+      "bytes": 4923342,
+      "pixels": [
+        2048,
+        2048
+      ]
+    },
+    {
+      "path": "art/native-r140-chainmail/Chainmail004_2K_Roughness-Metalness-Opacity.png.bin",
+      "sha256": "78124decb42d09f50fb84649f5b7a6423e1e0a6ccd67018775811d02a3c8e5bb",
+      "bytes": 3293247,
+      "pixels": [
+        2048,
+        2048
+      ]
+    }
+  ],
+  "output_candidate_glb_sha256": "42b5f4a79b86414638615d2dddf721c8f1480a5cd690e2187632d6f34be11ebc",
+  "output_candidate_glb_bytes": 1663904,
+  "no_new_texture_bytes_embedded": true,
+  "material_binding_not_in_GLB": true,
+  "original_512_atlas_remaining_role_not_hd": true,
+  "actual_runtime": false,
+  "actual_import": false,
+  "actual_material_bound": false,
+  "actual_seated_pose": false,
+  "public": false,
+  "source_helper_sha256": "3dae298df8ce2f445e0b43f0b3d139442b026759b0367346fef0de6335643b7b",
+  "future_hidden_only_helper": "vc-r256-rider-authentic-chainmail-prep/frontier_r256_hidden_rider_chainmail.gd",
+  "source_candidate_must_not_replace_R238_runtime": true
+}

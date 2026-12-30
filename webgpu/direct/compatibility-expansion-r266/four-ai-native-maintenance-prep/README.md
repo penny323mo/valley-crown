@@ -1,0 +1,11 @@
+# R266 — surviving AI settlements can recover after raids
+The current native simulation already has ordinary player repair orders, owning actor/target authentication, visible-contact routes, discrete wood fees and healing. The exact four-player R51 AI had no call to that mechanic, unlike actual manual player control; it could rebuild ruined halls in some contexts but could not preserve a damaged surviving building. This candidate uses the same ordinary native command, not a separate AI health/resource system.
+
+## Scope
+- Only exact four-player nonhuman R51 native controller; existing civic/economy, growth, paid research and recruitment keep priority. R262 and its current model, lighting and touch paths remain byte-identical.
+- No new persistent state or format: existing repair_order, mode, path and normal campaign order trace; existing repair target/fee/unit model unchanged.
+- One real unloaded home worker, idle first, or spare untouched ordinary same-pile collector while five other harvesters remain. No repair while an existing repair, active visible danger, expedition/guard, current tactical reform, necessary civic reserve or ongoing age/guild upgrade applies.
+- Prioritizes owned damaged surviving keep, barracks and other eligible local buildings. Requires current sight and native own target validation, real damage, conservative admission for the full currently observed repair cost plus normal reserve and 20 wood headroom. This is not an escrow or promise against future spending/damage. Max 4 existing native repair route attempts per decision. No hidden route query beyond the original native visible-only repair API.
+
+## Future, separately authorized one-pass proof
+External script proof_r266_native_maintenance.gd runs only ordinary native model and actual bot updates on the exact four-player opening, bounded 1800 ticks. The proof requires a natural damaged safe settlement and actual AI maintenance acceptance, then a native R110 combined model+bot save/restore at the actual in-flight order and up to 240 ticks for real native building_repaired emission with matching target, worker, paid wood fee and actual HP. If this natural scenario does not trigger or does not complete, it reports explicit HOLD. No synthetic fixture damage, bank, positions, fog, or manufactured success. No physical Web or iPhone proof.

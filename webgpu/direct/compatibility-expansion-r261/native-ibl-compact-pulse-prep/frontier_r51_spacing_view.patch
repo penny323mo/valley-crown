@@ -1,0 +1,30 @@
+--- frontier_r51_spacing_view.gd
++++ frontier_r51_spacing_view.gd
+@@ -388,6 +388,27 @@
+ var r252_load_backing:=Vector2i.ZERO
+ var r252_load_layer:CanvasLayer
+ var r252_load_receipt:Dictionary={}
++# R261 compact current IBL receipt: not the heavy full-art timer. It is
++# sampled exactly once beside the real existing native host packet on its
++# own root pulse. No new Timer, renderer, data refresh, commands or frame.
++func r261_native_ibl_pulse_receipt(bridge,packet:Dictionary)->Dictionary:
++	if not _r255_extended_loading_requested() or not SpacingScope.active_view(self) or not is_instance_valid(bridge) or not is_same(bridge,spacing_render_bridge) or not bridge.passive_native_readback or not bridge._clock_live():return {}
++	if not packet.get("active",false) or packet.get("schema","")!="vc-r83-four-watchdog-pulse-transition/1" or not packet.get("input_allowed",false) or packet.get("paused",true) or transition_pending or title_active or not is_processing() or r252_loading:return {}
++	var model_id:int=sim.get_instance_id()
++	var lease:Dictionary=packet.get("presentation_lease",{})
++	var transition:Dictionary=packet.get("startup_transition",{})
++	var offer:Dictionary=lease.get("offer",{})
++	var sid:int=int(packet.get("session",0))
++	var sequence:int=int(packet.get("sequence",0))
++	var tick:int=int(packet.get("tick",-1))
++	if sid<=0 or sequence<=0 or tick<0 or tick!=sim.ticks or bridge.last_model_id!=model_id or int(bridge.epoch)!=sid or lease.get("state","")!="native" or lease.get("actual_viewport_disable_3d",true) or transition.get("state","")!="native" or transition.get("native_changed_process",true) or str(offer.get("model_instance",""))!=str(model_id) or int(offer.get("session",0))!=sid or int(offer.get("sequence",0))!=sequence or int(offer.get("tick",-1))!=tick:return {}
++	var viewport:Viewport=get_viewport()
++	if viewport.disable_3d or viewport.gui_disable_input:return {}
++	# Live property reads only. The loading receipt is historical once-off
++	# evidence, clearly separate from current actual environment binding.
++	var sky_now:Dictionary=r220_ibl.receipt(self)
++	return {"schema":"vc-r261-native-current-ibl-pulse/1","active":true,"actual_session":sid,"actual_sequence":sequence,"actual_tick":tick,"actual_model_instance":str(model_id),"actual_native_pulse":bridge.transition_clock_pulses,"actual_native_pulse_ms":bridge.transition_last_pulse_ms,"actual_native_packet_offer_bound":true,"actual_current_scene_scope":true,"actual_process_running":is_processing(),"actual_input_released":not viewport.gui_disable_input,"actual_native_msaa_property":int(viewport.msaa_3d),"actual_native_render_scale":viewport.scaling_3d_scale,"actual_camera_instance":str(camera.get_instance_id()),"actual_live_ibl":sky_now,"actual_loading_receipt_historical":r252_load_receipt.duplicate(true),"actual_observation_only":true,"actual_no_full_art_claim":true,"actual_gpu_sample_verified":false,"actual_raster_verified":false,"actual_phone_verified":false}
++
+ func _r255_extended_loading_requested()->bool:
+ 	return R220SkyIBL.loading_requested() and R255_EXTENDED_LOAD_ARG in OS.get_cmdline_user_args()
+ func _r252_prepare_fresh_loading()->bool:

@@ -1,0 +1,191 @@
+{
+  "actual": {
+    "actual_elapsed_ms": 6456,
+    "actual_final_tick": 49,
+    "actual_fixture_fog_change": false,
+    "actual_fixture_grants": false,
+    "actual_fixture_position_change": false,
+    "actual_material_rows": [
+      {
+        "current_dims": [
+          2048,
+          2048,
+          2048
+        ],
+        "old_aux_pixels": [
+          1024,
+          1024
+        ],
+        "same_actual_mesh_pose_material_coordinates": true,
+        "slot": 0,
+        "triangles": 7232
+      },
+      {
+        "current_dims": [
+          2048,
+          2048,
+          2048
+        ],
+        "old_aux_pixels": [
+          1024,
+          1024
+        ],
+        "same_actual_mesh_pose_material_coordinates": true,
+        "slot": 0,
+        "triangles": 400
+      },
+      {
+        "current_dims": [
+          2048,
+          2048,
+          2048
+        ],
+        "old_aux_pixels": [
+          1024,
+          1024
+        ],
+        "same_actual_mesh_pose_material_coordinates": true,
+        "slot": 1,
+        "triangles": 2134
+      }
+    ],
+    "actual_model_same": true,
+    "actual_raster": false,
+    "actual_receipt": {
+      "actual_curtain_masonry": [
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "mesh_triangles": 2534,
+          "normal_pixels": 2048,
+          "normal_scale": 0.270000010728836,
+          "role": "wall",
+          "slot": 0,
+          "tint": [
+            0.779999971389771,
+            0.810000002384186,
+            0.800000011920929
+          ],
+          "world_uv_scale": 0.680000007152557
+        },
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "mesh_triangles": 2534,
+          "normal_pixels": 2048,
+          "normal_scale": 0.180000007152557,
+          "role": "cap",
+          "slot": 1,
+          "tint": [
+            0.910000026226044,
+            0.920000016689301,
+            0.879999995231628
+          ],
+          "world_uv_scale": 0.680000007152557
+        }
+      ],
+      "actual_mesh_roles": {
+        "dark_l1": 1260,
+        "dressed_l1": 6702,
+        "iron_l1": 84,
+        "lead_l1": 94,
+        "stone_l1": 7232,
+        "wood_l1": 228
+      },
+      "actual_native_local_bounds": [
+        -1.83013010025024,
+        0.0,
+        -1.22880256175995,
+        3.66026020050049,
+        3.14644479751587,
+        2.75643658638
+      ],
+      "actual_raster_verified": false,
+      "actual_visible_detail": true,
+      "asset_path": "res://art/native-r76-title/tevy-castle-keep-lod1-standard.glb",
+      "binding_error": "",
+      "curtain_binding_error": "",
+      "native_2k_structural_slots": [
+        {
+          "arm_pixels": 2048,
+          "diffuse_pixels": 2048,
+          "diffuse_sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+          "normal_pixels": 2048,
+          "role": "stone_l1"
+        }
+      ],
+      "old_query_triangles": 8570,
+      "original_visible_query_body_retained": true,
+      "own_seat": 0,
+      "phone_verified": false,
+      "r263_original_fort_masonry": {
+        "actual_current_bound": true,
+        "actual_existing_diffuse_reused": true,
+        "actual_raster": false,
+        "actual_requested": true,
+        "actual_roles": [
+          {
+            "arm_pixels": 2048,
+            "diffuse_pixels": 2048,
+            "normal_pixels": 2048,
+            "role": "stone_l1",
+            "same_original_mesh_pose_layers_shadows": true,
+            "triangles": 7232
+          },
+          {
+            "arm_pixels": 2048,
+            "diffuse_pixels": 2048,
+            "normal_pixels": 2048,
+            "role": "curtain_wall",
+            "same_original_mesh_pose_layers_shadows": true,
+            "triangles": 400
+          },
+          {
+            "arm_pixels": 2048,
+            "diffuse_pixels": 2048,
+            "normal_pixels": 2048,
+            "role": "curtain_cap",
+            "same_original_mesh_pose_layers_shadows": true,
+            "triangles": 2134
+          }
+        ],
+        "actual_source_aux_sha256": [
+          "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+          "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de"
+        ],
+        "error": "",
+        "phone_verified": false,
+        "prior_derived_aux_pixels": 1024,
+        "schema": "vc-r263-native-original-fort-masonry-private/1"
+      },
+      "schema": "vc-r78-native-detailed-keep-bindings/1",
+      "source_asset_sha256": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+      "source_triangles": 15600,
+      "uniform_fit_scale": 0.112970984769351
+    },
+    "actual_triangles": 9766,
+    "failures": [],
+    "initial_tick": 0,
+    "pass": true,
+    "phone_verified": false,
+    "public": false,
+    "schema": "vc-r269-actual-native-original-fort-masonry/1"
+  },
+  "actual_browser": false,
+  "actual_complete_source_and_cache_unchanged": true,
+  "actual_full_files_sha256": "5d4cd147344686a6706ff52e0e994f01932e9058a218d70ea9650f0578e48afd",
+  "actual_import_files_sha256": "2e6a722732b51de61a348b2972ee34eafbb72f9c2dd57dfa1eaafcd63627532c",
+  "actual_import_receipt_sha256": "453cc88b3f6085fe01353dc061d193b75ddd885a4d9d650ee56dfea5054b17ad",
+  "actual_native_check_sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da",
+  "actual_native_exit": 0,
+  "actual_native_log_sha256": "172f12394ab52d93fb40ba72d1032fbcb46405035f2d7695c8604275e84bea22",
+  "actual_original_r262_unchanged": true,
+  "actual_phone": false,
+  "actual_raster": false,
+  "actual_source_files_sha256": "e2e332b6466f7690f5ed47c7f3743f19ca7ba1ff2b0ecc609240f066c5f0ee3f",
+  "actual_source_receipt_sha256": "88c6399a3b85aeffb3b2cab577f619f5c83cd52971fc1392c4f76025d17e81f3",
+  "fixture_sha256": "3401d1f96457f7411e00fb167bf52fb1daabafabbf9da59c9363e49c59d27830",
+  "overlay_receipt_sha256": "14f353276429962852ed47576232a052288466bcccb2d6a22468ef8fce91dee9",
+  "public": false,
+  "schema": "vc-r269-actual-native-masonry-material-proof/1"
+}

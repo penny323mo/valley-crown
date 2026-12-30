@@ -1,0 +1,10 @@
+/* Optional future witness adapter. Call on original current q and AGAIN on
+ * same-task cloned q before consuming capture evidence. No stale full art
+ * timestamp may be substituted for this exact accepted packet observation. */
+function actualR261CompactNativeIBLGates(q){
+ const n=q.readback?.native,l=n?.presentation_lease,c=q.actualCompactIBL,now=performance.now();
+ const age=Number.isFinite(c?.actual_browser_published_ms)?now-c.actual_browser_published_ms:null;
+ const base=actualNativeStrictGates(q,{requireArtStamp:false,targetBacking:[960,540]});
+ const gates={freshAcceptedNativeHost:base.all===true,compactSchema:c?.schema==='vc-r261-native-current-ibl-pulse/1',compactActive:c?.active===true,compactCurrentExactPacket:c?.actual_session===n?.session&&c?.actual_sequence===n?.sequence&&c?.actual_tick===n?.tick&&c?.actual_model_instance===l?.offer?.model_instance,compactCurrentExactOffer:c?.actual_session===l?.offer?.session&&c?.actual_sequence===l?.offer?.sequence&&c?.actual_tick===l?.offer?.tick,compactIdentityValidated:c?.actual_native_packet_offer_bound===true&&c?.actual_current_scene_scope===true,compactStrictAge:age!==null&&age>=0&&age<=1500,compactRealPulse:Number.isSafeInteger(c?.actual_native_pulse)&&c.actual_native_pulse>0&&Number.isFinite(c?.actual_native_pulse_ms)&&c.actual_native_pulse_ms>=0,compactNativeInputActivated:c?.actual_process_running===true&&c?.actual_input_released===true&&n?.input_allowed===true&&n?.paused===false,compactActualMSAAOff:c?.actual_native_msaa_property===0,compactNativeCurrentIBL:c?.actual_live_ibl?.actual_native_environment_bound===true,compactObservationOnly:c?.actual_observation_only===true&&c?.actual_no_full_art_claim===true,compactNoGPUClaim:c?.actual_gpu_sample_verified===false&&c?.actual_raster_verified===false&&c?.actual_phone_verified===false};
+ return {all:Object.values(gates).every(x=>x===true),gates,actualCompactAgeMs:age,actualHostBase:base,actualHistoricalFullArtAgeMs:base.artAgeMs,actualFullArtFreshnessClaimed:false,actualCompactSource:c??null};
+}

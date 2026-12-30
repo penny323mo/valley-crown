@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""Seal only exact current actual R253/R254 export and stage; no runtime."""
+from pathlib import Path
+import argparse,hashlib,json,re
+D=Path(__file__).resolve().parent;W=D.parent
+p=argparse.ArgumentParser();p.add_argument('--stage',required=True,type=Path);p.add_argument('--stage-sha',required=True);p.add_argument('--export',required=True,type=Path);p.add_argument('--export-sha',required=True);a=p.parse_args()
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();get=lambda p:json.loads(p.read_text());src=W/'vc-r253-integrated-private-source';s=get(src/'source-receipt.json');imp=get(src/'actual-import-receipt.json');rpath=a.stage/'stage-receipt.json';r=get(rpath);m=get(a.stage/'native-only-manifest.json');e=get(a.export/'export-receipt.json')
+S='7912d46bd89a4aa158cdf9f33cda386e2c07a57e3e624202874a372500f49e34';I='e0e1ba881ac86835999bb27b4e8026d3e43eb5ea5aa1ac7caeb8a577fc48c6c1'
+assert sha(src/'source-receipt.json')==S and sha(src/'actual-import-receipt.json')==I and sha(rpath)==a.stage_sha and sha(a.export/'export-receipt.json')==a.export_sha==r['actual_export_sha256'] and sha(a.stage/'native-only-manifest.json')==r['manifest_sha256']
+assert r['private'] and not r['public'] and r['native_only_private'] and r['actual_current_source_receipt_sha256']==S and r['actual_current_import_receipt_sha256']==I and e['source_receipt_sha256']==S and e['actual_import_receipt_sha256']==I and e['actual_export'] and e['pack_sha256']==r['pack_sha256']==m['pack']['sha256']
+flags=m['private_user_args'];assert flags.count('--r220-native-static-sky-ibl-private')==1 and flags.count('--r252-native-sky-loading-private')==1 and '--r210-native-msaa2-private' not in flags and '--r126-native-quality-private' in flags and '--r161-native-clarity-private' in flags
+assert e['audit']['actual_current_shader_bytes']['frontier_r220_native_sky_ibl.gdshader']=='b6a2989fee107b1f0b232a02019058d33136f716d509d854b9ead555e9a2b4b6' and 'frontier_r220_native_sky_ibl.gd' in e['audit']['compiled_resources']['compiled_scripts']
+version=re.fullmatch(r'vc-(r\d+)-native-only-stage-receipt/1',r['schema']).group(1);assert m['schema']==f'vc-{version}-private-native-only-stage/1'
+old=get(W/'vc-r197-high-output-diagnostic-observation-prep/frozen-pins.json');out={**old,'source_directory':src.name,'source_receipt_name':'source-receipt.json','source_receipt_sha256':S,'import_receipt_sha256':I,'readback_version':version.upper(),'actual_export_directory':str(a.export.resolve()),'actual_export_sha256':a.export_sha,'actual_stage_sha256':a.stage_sha,'stage_schema':r['schema'],'manifest_schema':m['schema'],'private_user_args':flags,'actual_native_proof_sha256':r['actual_native_art_proof_sha256'],'prior_stage_sha256':r['actual_prior_stage_sha256'],'native_export_reused':r.get('native_export_reused',False),'actual_pack_sha256':r['pack_sha256'],'adopted_engine_js_sha256':r['actual_private_engine_glue_sha256'],'transport_patch_sha256':r['transport_patch_sha256']}
+f=D/'frozen-pins.json';assert not f.exists();f.write_text(json.dumps(out,indent=2,sort_keys=True)+'\n');print(sha(f))

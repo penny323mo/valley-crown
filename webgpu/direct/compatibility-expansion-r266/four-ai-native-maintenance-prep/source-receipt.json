@@ -1,0 +1,23 @@
+{
+  "schema": "vc-r266-four-ai-native-maintenance-source/1",
+  "public": false,
+  "source_only": true,
+  "base_actual_import_receipt_sha256": "ec6525a382e20cad7e6b92fe09a1d3e0e31eedccd2f9e46502df260551e69234",
+  "base_r262_candidate_receipt_sha256": "41a67a2dd0518cc2577c7db26899738af300223d90113d93df755e86eb887146",
+  "exact_source_changes": {
+    "frontier_r51_spacing_ai.gd": {
+      "before": "18c93ede3ee85015eff4e40f8ea0bc3a183c11695fb57826e6dc19d089e5e257",
+      "after": "d7d33b4ac3a96ca3afa6937c45ae1f35b19ee96825730e92d63fa65c67ff27ff"
+    }
+  },
+  "source_count_delta": 0,
+  "new_raw_assets": [],
+  "new_uid": [],
+  "no_codec_change": true,
+  "forward_inverse_exact": true,
+  "all_other_sources_unchanged": true,
+  "actual_runtime": false,
+  "native_authority": "begin_repair existing target, worker, visible-only route, gradual actual cost and heal; no grants/teleports, no new bank state",
+  "scope": "exact native 4P spacing AI only; ordinary inherited paid and research priority first; 2P/6P unchanged",
+  "proof_fixture_sha256": "a1318a8af432bf0ad87df34e064ae3cc9c7b1578c2cfd3fee1fc887ab18e2f20"
+}
