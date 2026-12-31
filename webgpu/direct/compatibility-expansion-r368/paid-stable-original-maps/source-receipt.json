@@ -1,0 +1,168 @@
+{
+  "schema": "vc-r368-six-authored-stable-source/1",
+  "status": "SOURCE_ONLY",
+  "files": [
+    {
+      "path": "frontier_r82_native_architecture.gd",
+      "before": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278",
+      "after": "fdeb65a3766825f5732d9119512958a032303d349494e1260902246fad72599e",
+      "candidate": "vc-r368-production-building-art-prep/frontier_r82_native_architecture.gd",
+      "patch": "vc-r368-production-building-art-prep/frontier_r82_native_architecture.gd.patch",
+      "patch_sha256": "e1b1b796350088fb572415cda84697b25d5d0dd1b80fe4221c1ba12b4089eb06"
+    },
+    {
+      "path": "frontier_v15_civic_crossroads_product_preview_view.gd",
+      "before": "58eaa2aaa16fa9fa6b851178907541c79759c259e14098e649d59b13c2b7a9c0",
+      "after": "d2714fbfb054ab9f2eb756575d8d4645966014e719fac4e0b4ff81ef08d5487e",
+      "candidate": "vc-r368-production-building-art-prep/frontier_v15_civic_crossroads_product_preview_view.gd",
+      "patch": "vc-r368-production-building-art-prep/frontier_v15_civic_crossroads_product_preview_view.gd.patch",
+      "patch_sha256": "f782703f7f8e59dc32ead5f1ef700a51942b6b82116d441a300ab099f33e1575"
+    },
+    {
+      "path": "frontier_r301_six_native_hud.gd",
+      "before": "f90b185621a29d8900ebc25bf18c65be10ec823b188590ceeabf8707fba95775",
+      "after": "f1629275cb4e2afed15e2dbb3564c367a100f22e22ca0ea1c96d4b3cc38fec7e",
+      "candidate": "vc-r368-production-building-art-prep/frontier_r301_six_native_hud.gd",
+      "patch": "vc-r368-production-building-art-prep/frontier_r301_six_native_hud.gd.patch",
+      "patch_sha256": "9a45a3120daccd5fe477204b0ccb420bef2c04d9ebe4a87d10aa6e24d576e7c7"
+    }
+  ],
+  "exact_stable_glb_sha256": "4539422edfadb091a1394f16952b0a0013b075e7a91a0fe4f70b4e69a2fb7694",
+  "donor_credit": "Vinish.dev Stable CC BY 4.0; original geometry with existing R132b refinement",
+  "offline_exact_role_uv_and_refined_geometry": {
+    "Timber": {
+      "original": {
+        "triangles": 350,
+        "uv_degenerate_faces": 0,
+        "world_density_meter": 3.6566272936017903
+      },
+      "refined": {
+        "triangles": 350,
+        "uv_degenerate_faces": 0,
+        "world_density_meter": 3.6566272936017903
+      },
+      "source_moved_vertices": 0
+    },
+    "BoardPanels": {
+      "refined": {
+        "triangles": 20,
+        "uv_degenerate_faces": 0,
+        "world_density_meter": 2.380952381184071
+      },
+      "source": "Boards",
+      "refinement": "exact existing affine R132b quads"
+    },
+    "Boards": {
+      "original": {
+        "triangles": 183,
+        "uv_degenerate_faces": 0,
+        "world_density_meter": 2.3088732910387884
+      },
+      "refined": {
+        "triangles": 181,
+        "uv_degenerate_faces": 0,
+        "world_density_meter": 2.3012730720287595
+      },
+      "source_moved_vertices": 0
+    },
+    "Door_Wood": {
+      "original": {
+        "triangles": 196,
+        "uv_degenerate_faces": 0,
+        "world_density_meter": 2.3571712778738347
+      },
+      "refined": {
+        "triangles": 196,
+        "uv_degenerate_faces": 0,
+        "world_density_meter": 2.3571712778738347
+      },
+      "source_moved_vertices": 168
+    },
+    "Tile_Red": {
+      "original": {
+        "triangles": 62,
+        "uv_degenerate_faces": 0,
+        "world_density_meter": 1.802693618912437
+      },
+      "refined": {
+        "triangles": 62,
+        "uv_degenerate_faces": 0,
+        "world_density_meter": 1.8685090809350557
+      },
+      "source_moved_vertices": 30
+    }
+  },
+  "wood_original_2k_triangles": 747,
+  "roof_original_2k_diffuse_only_triangles": 62,
+  "roof_original_aux_dimensions": [
+    1024,
+    1024
+  ],
+  "map_inputs_verified": {
+    "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin": {
+      "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 3034644,
+      "original_2k": true
+    },
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin": {
+      "sha256": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 2928634,
+      "original_2k": true
+    },
+    "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin": {
+      "sha256": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 733544,
+      "original_2k": true
+    },
+    "art/native-r82-architecture/clay_roof_tiles_02_diff_2k.jpg.bin": {
+      "sha256": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 3459427,
+      "original_2k": true
+    },
+    "art/native-r82-architecture/clay_roof_tiles_02_nor_gl_r82_cw90_1k.jpg.bin": {
+      "sha256": "c1a0398d0b93eb7e5572ca154d867924d1f5da044467e307d72b796cf2a0dbd7",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 901123,
+      "original_2k": false
+    },
+    "art/native-r82-architecture/clay_roof_tiles_02_arm_r82_cw90_1k.jpg.bin": {
+      "sha256": "731d534a5d1a92c2f8b63c7a3726f042c5c401e118cf92d85b23a4958a0b74a5",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 444109,
+      "original_2k": false
+    }
+  },
+  "wood_uploads": 0,
+  "max_existing_clay_map_uploads_per_frame": 1,
+  "max_current_paid_stables": 2,
+  "new_source_raw_count": 0,
+  "new_uid_paths": 0,
+  "gameplay_or_mesh_mutation": false,
+  "actual_runtime": false,
+  "actual_material_bound": false,
+  "actual_raster": false,
+  "physical_phone": false,
+  "limitations": "2K authentic CC0 Medieval Wood color/normal/ARM for four current native stable timber roles. Existing compatible original Clay Roof Tiles 02 2K diffuse; normal/ARM exact consistently rotated 1K derivatives from R82, not original 2K. No claim of full 2K stable or live image. Source gate requires actual paid completed owner Warden onscreen full native fog visibility, exact original donor/refinement source paths, physical fit, original active maps and UV/triangle pins."
+}

@@ -1,0 +1,170 @@
+--- a/frontier_r82_native_architecture.gd
++++ b/frontier_r82_native_architecture.gd
+@@ -537,6 +537,7 @@
+ 	return R368Scope.active_view(v) and v.sim.r218_identity() and "--r126-native-quality-private" in OS.get_cmdline_user_args()
+ 
+ func _r368_holder(v,id:int,onscreen:bool=true)->Node3D:
++	if id>=0 and id<v.sim.sites.size() and v.sim.sites[id].kind=="storehouse":return _r375_granary_holder(v,id,onscreen)
+ 	if id<0 or id>=v.sim.sites.size() or not v.facilities.has(id):return null
+ 	var s:Dictionary=v.sim.sites[id]
+ 	if s.kind!="stable" or s.owner!=v.seat or v.sim.players[s.owner].team!=0 or s.get("legacy_pad",false):return null
+@@ -554,6 +555,7 @@
+ 	return h
+ 
+ func _r368_maps(v,band:String)->Array:
++	if band=="stone":return _r375_granary_stone(v)
+ 	if band=="wood":
+ 		var owner=v.r142_keep.r351_materials
+ 		if owner==null:return []
+@@ -571,6 +573,7 @@
+ 	return clay
+ 
+ func _r368_rows(h:Node3D,band:String)->Array:
++	if h.get_node_or_null("GranaryBody") is MeshInstance3D:return _r375_granary_rows(h,band)
+ 	var n:=h.get_node_or_null("AuthenticShelteredStable") as MeshInstance3D
+ 	var boards:=n.get_node_or_null("AuthenticThreeStallFrontPanels") as MeshInstance3D
+ 	var seen:Dictionary={};var rows:Array=[]
+@@ -605,7 +608,7 @@
+ 	m.normal_enabled=true;m.ao_enabled=true
+ 	m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN;m.ao_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
+ 	m.metallic=0.;m.metallic_texture=null;m.roughness=1.;m.uv1_scale=row.uv
+-	m.normal_scale=.32
++	m.normal_scale=.30 if band=="stone" else .32
+ 	m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+ 	return m
+ 
+@@ -641,19 +644,23 @@
+ 		var host:=_r368_holder(v,rec.id,false)
+ 		if host==null:
+ 			if not v.facilities.has(rec.id) or not is_instance_valid(rec.rows[0].node):_r368_restore(key)
+-			else:current_ids[rec.id]=true
++			else:current_ids[rec.id]=rec.kind
+ 			continue
+ 		var t:Array=_r368_maps(v,rec.band)
+ 		if host!=rec.holder or (not t.is_empty() and not rec.rows.all(func(row):return _r368_same(row,t))):
+ 			_r368_restore(key);r368_held[key]="exact current stable identity/material changed; restored"
+-		else:current_ids[rec.id]=true
+-	# Limit current visual owners to two paid stables; one band/one upload
++		else:current_ids[rec.id]=rec.kind
++	# Limit current visual owners to two paid buildings per native kind; one band/one upload
+ 	# per idle deferred frame. Roof holds do not erase genuine wood.
+ 	for id:int in v.facilities:
+-		if not current_ids.has(id) and current_ids.size()>=2:continue
++		if id<0 or id>=v.sim.sites.size():continue
++		var kind:String=v.sim.sites[id].kind
++		if kind not in ["stable","storehouse"]:continue
++		if not current_ids.has(id) and current_ids.values().count(kind)>=2:continue
+ 		var h:=_r368_holder(v,id)
+ 		if h==null:continue
+-		for band:String in ["wood","roof"]:
++		var bands:Array[String]=["wood","stone","roof"] if kind=="storehouse" else ["wood","roof"]
++		for band:String in bands:
+ 			var key:String="%d:%s"%[id,band]
+ 			if r368_bound.has(key) or r368_held.has(key):continue
+ 			var rows:=_r368_rows(h,band)
+@@ -662,8 +669,8 @@
+ 				continue
+ 			var maps:=_r368_maps(v,band)
+ 			if maps.is_empty():
+-				if band=="wood":
+-					r368_reason="awaiting shared original 2K timber color/normal/ARM";continue
++				if band!="roof":
++					r368_reason="awaiting shared original 2K "+band+" color/normal/ARM";continue
+ 				r368_last_frame=frame
+ 				if not _load_one("clay"):
+ 					r368_held[key]="exact existing clay original/aux decode held";return
+@@ -682,12 +689,12 @@
+ 			if not rows.all(func(row):return _r368_same(row,maps)):
+ 				for row:Dictionary in rows:row.node.set_surface_override_material(row.slot,row.old_override)
+ 				r368_held[key]="atomic stable band assignment held";return
+-			r368_bound[key]={"id":id,"band":band,"holder":h,"rows":rows};r368_reason=""
++			r368_bound[key]={"id":id,"kind":kind,"band":band,"holder":h,"rows":rows};r368_reason=""
+ 			return
+ 	r368_next_probe=v.sim.ticks+10
+ 
+ func r368_stable_receipt(v)->Dictionary:
+-	var actual:Array=[];var errors:Array=[]
++	var actual:Array=[];var errors:Array=[];var granary:Array=[];var granary_errors:Array=[]
+ 	if _r368_scope(v) and r368_model==v.sim.get_instance_id():
+ 		for rec:Dictionary in r368_bound.values():
+ 			if _r368_holder(v,rec.id)!=rec.holder:continue
+@@ -695,9 +702,75 @@
+ 			if maps.is_empty() or not rec.rows.all(func(row):return _r368_same(row,maps) and row.node.is_visible_in_tree()):continue
+ 			var roles:Array=[]
+ 			for row:Dictionary in rec.rows:
+-				roles.append({"role":row.role,"triangles":row.triangles,"previous_color_normal_pixels":[128,128] if rec.band=="roof" else [512,512],"actual_color_normal_arm_pixels":maps.map(func(t):return t.get_width()),"actual_source_sha256":R368WoodPins if rec.band=="wood" else [PINS.clay_diff.sha,PINS.clay_normal.sha,PINS.clay_arm.sha],"source_uv_repeats_per_metre":row.density,"actual_uv_sampling":[row.uv.x,row.uv.y],"same_mesh_pose_layers_shadow":true})
+-			actual.append({"site":rec.id,"band":rec.band,"roles":roles,"actual_geometry_role_count":roles.size(),"actual_existing_refinement_proof":R368Refinement.proof.duplicate(true),"all_three_maps_original_2k":rec.band=="wood","clay_normal_and_arm_are_1k_derivatives":rec.band=="roof"})
++				var old_size:Array=[512,0] if rec.band=="stone" else [128,128] if rec.kind=="stable" and rec.band=="roof" else [512,512]
++				var pins:Array=R368WoodPins if rec.band=="wood" else R375StonePins if rec.band=="stone" else [PINS.clay_diff.sha,PINS.clay_normal.sha,PINS.clay_arm.sha]
++				roles.append({"role":row.role,"triangles":row.triangles,"previous_color_normal_pixels":old_size,"actual_color_normal_arm_pixels":maps.map(func(t):return t.get_width()),"actual_source_sha256":pins,"source_uv_repeats_per_metre":row.density,"actual_uv_sampling":[row.uv.x,row.uv.y],"same_mesh_pose_layers_shadow":true})
++			if rec.kind=="stable":actual.append({"site":rec.id,"band":rec.band,"roles":roles,"actual_geometry_role_count":roles.size(),"actual_existing_refinement_proof":R368Refinement.proof.duplicate(true),"all_three_maps_original_2k":rec.band=="wood","clay_normal_and_arm_are_1k_derivatives":rec.band=="roof"})
++			else:granary.append({"site":rec.id,"band":rec.band,"roles":roles,"actual_native_locked_granary":true,"original_donor_cc_by4":true,"all_three_maps_original_2k":rec.band!="roof","clay_normal_and_arm_are_1k_derivatives":rec.band=="roof"})
+ 		for key:String in r368_held:
+ 			var id:int=int(key.get_slice(":",0))
+-			if _r368_holder(v,id)!=null:errors.append({"site_band":key,"reason":r368_held[key]})
+-	return {"schema":"vc-r368-current-six-authored-stable-materials/1","actual_current_bound_bands":actual,"actual_current_held_bands":errors,"actual_reason":r368_reason,"actual_clay_loaded_keys":textures.keys(),"wood_original_2k_source_pins":R368WoodPins,"actual_gameplay_geometry_changed":false,"actual_raster_verified":false,"phone_verified":false,"full_stable_2k_claim":false}
++			if _r368_holder(v,id)!=null:
++				var e:Dictionary={"site_band":key,"reason":r368_held[key]}
++				if v.sim.sites[id].kind=="storehouse":granary_errors.append(e)
++				else:errors.append(e)
++	return {"schema":"vc-r368-current-six-authored-stable-materials/1","actual_current_bound_bands":actual,"actual_current_held_bands":errors,"r375_current_granary_bands":granary,"r375_current_granary_holds":granary_errors,"r375_full_granary_2k_claim":false,"actual_reason":r368_reason,"actual_clay_loaded_keys":textures.keys(),"wood_original_2k_source_pins":R368WoodPins,"actual_gameplay_geometry_changed":false,"actual_raster_verified":false,"phone_verified":false,"full_stable_2k_claim":false}
++
++# R375: the actual licensed Granary body on the same native paid storehouse
++# route. Borrow the keep's authenticated photos; do not create proxy geometry,
++# new collision, source image upscales, or a second wood/stone upload.
++const R375GranaryRoles={
++	"Timber":[596,1.99433552,"wood","oak","oak_normal",.50],
++	"Boards":[358,1.26406257,"wood","boards","boards_normal",.50],
++	"Door_Wood":[28,1.29400655,"wood","boards","boards_normal",.50],
++	"Tile_Red":[62,.98931625,"roof","tiles","tiles_normal",.40],
++	"Stone_Trim":[1296,.87226401,"stone","ashlar","",.50]}
++const R375GranaryPath="res://art/settlement/storehouse_"
++const R375StonePins=["63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902","16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe","50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c"]
++
++func _r375_granary_holder(v,id:int,onscreen:bool=true)->Node3D:
++	if id<0 or id>=v.sim.sites.size() or not v.facilities.has(id):return null
++	var s:Dictionary=v.sim.sites[id]
++	if s.kind!="storehouse" or s.owner!=v.seat or v.sim.players[s.owner].team!=0 or s.get("legacy_pad",false):return null
++	if not v.compact_unified_mechanics_active():return null
++	var h:=_eligible(v,id,onscreen)
++	if h==null or h==v.facilities[id].foundation or not h.global_position.is_equal_approx(v.where(s.pos)):return null
++	var n:=h.get_node_or_null("GranaryBody") as MeshInstance3D
++	if n==null or n.get_parent()!=h or n.mesh!=R107StorehouseArt.body or n.mesh.get_surface_count()!=6 or not n.is_visible_in_tree() or not n.global_transform.basis.get_scale().is_equal_approx(Vector3.ONE*R107StorehouseArt.SCALE) or not n.position.is_equal_approx(R107StorehouseArt.local_origin):return null
++	if h.has_meta("town_body_meshes") and n not in h.get_meta("town_body_meshes"):return null
++	return h
++
++func _r375_granary_rows(h:Node3D,band:String)->Array:
++	var n:=h.get_node_or_null("GranaryBody") as MeshInstance3D
++	if n==null or n.mesh!=R107StorehouseArt.body or n.layers==0 or n.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:return []
++	var seen:Dictionary={};var rows:Array=[]
++	for slot:int in n.mesh.get_surface_count():
++		var src:=n.mesh.surface_get_material(slot) as StandardMaterial3D
++		if src==null:return []
++		var role:String=src.resource_name
++		if not R375GranaryRoles.has(role):continue
++		var pin:Array=R375GranaryRoles[role]
++		if pin[2]!=band:continue
++		var old:=n.get_active_material(slot) as StandardMaterial3D
++		# Exact current donor source role, old texture object and old per-site
++		# finish are mandatory; no atlas-wide replacement or unrelated Iron.
++		if seen.has(role) or old==null or old.resource_name!=role or _triangles(n.mesh,slot)!=pin[0]:return []
++		if old.albedo_texture==null or old.albedo_texture!=src.albedo_texture or old.albedo_texture.resource_path!=R375GranaryPath+str(pin[3])+".jpg" or old.albedo_texture.get_size()!=Vector2(512,512):return []
++		if str(pin[4]).is_empty():
++			if old.normal_enabled or old.normal_texture!=null:return []
++		elif not old.normal_enabled or old.normal_texture==null or old.normal_texture!=src.normal_texture or old.normal_texture.resource_path!=R375GranaryPath+str(pin[4])+".jpg" or old.normal_texture.get_size()!=Vector2(512,512):return []
++		if old.uv1_triplanar or not old.uv1_scale.is_equal_approx(Vector3.ONE):return []
++		var density:float=_r93_uv_repeats(n,slot)
++		if not is_finite(density) or absf(density-float(pin[1]))>.05:return []
++		var scale:float=float(pin[5])/density
++		if not is_finite(scale) or scale<.15 or scale>1.:return []
++		seen[role]=true
++		rows.append({"node":n,"holder":h,"mesh":n.mesh,"slot":slot,"role":role,"triangles":pin[0],"old":old,"old_override":n.get_surface_override_material(slot),"pose":n.transform,"world_pose":n.global_transform,"layers":n.layers,"shadow":n.cast_shadow,"density":density,"uv":Vector3(scale,scale,1.),"granary":true})
++	return rows if seen.size()==(3 if band=="wood" else 1) else []
++
++func _r375_granary_stone(v)->Array:
++	var k=v.r142_keep
++	if k==null or k.r296_ashlar==null:return []
++	var t:Array=[k.r296_ashlar.textures.get("dressed_diff"),k.r296_ashlar.textures.get("r198_dressed_normal"),k.r296_ashlar.textures.get("r198_dressed_arm")]
++	for i:int in 3:
++		if t[i]==null or t[i].get_size()!=Vector2(2048,2048) or not t[i].resource_name.contains(R375StonePins[i]):return []
++	return t

@@ -1,0 +1,38 @@
+{
+  "actual_parser": false,
+  "actual_runtime": false,
+  "checks": {
+    "actual_economic_constants_unchanged": true,
+    "actual_only_own_live_unloaded_gatherer": true,
+    "candidate_current_visibility_before_material_read": true,
+    "candidate_no_hidden_route": true,
+    "candidate_same_kind_own_finite_only": true,
+    "exact_current_model_identity_scope": true,
+    "exact_patch_reverse_reproduces_base": true,
+    "exhausted_original_owned_finite_home": true,
+    "existing_human_scope_unchanged": true,
+    "existing_storehouse_native_delivery_calls_same_helper": true,
+    "helper_invokes_existing_current_human_scope": true,
+    "native_bounded_command_only": true,
+    "native_observation_after_acceptance": true,
+    "native_original_exact__deposit_cargo": true,
+    "native_original_exact__forward_delivery_tick": true,
+    "native_original_exact__home_gather_route_seat": true,
+    "native_original_exact__keep_path": true,
+    "native_original_exact__work_gather": true,
+    "native_original_exact_enable_home_food_handoff": true,
+    "native_original_exact_gather": true,
+    "old_food_execution_exact": true,
+    "r366_expected_base_unmodified": true,
+    "target_current_visibility_before_material_read": true,
+    "wood_iron_branch_only": true
+  },
+  "count": 24,
+  "illustrative_rank_order_not_runtime": [
+    15,
+    20,
+    12
+  ],
+  "native_command_limit_per_handoff": 3,
+  "schema": "vc-r368-native-home-material-handoff-static-review/1"
+}

@@ -1,0 +1,127 @@
+--- a/frontier_r46_parallel_fronts_view.gd
++++ b/frontier_r46_parallel_fronts_view.gd
+@@ -26,17 +26,30 @@
+ var r359_spear=R359Spear.new()
+ const R366Horse=preload("res://frontier_r219_native_horse_detail.gd")
+ var r366_horse=R366Horse.new()
++const R368Archer=preload("res://frontier_r159_native_archer_wool.gd")
++var r368_archer=R368Archer.new()
+ # R130 private native light rig. Change only the existing physical
+ # directional sun/environment after exact fresh native battle mount.
+ # No light, caster, contact geometry, postprocess or terrain shader added.
++# R368: daylight key from the visible-side shoulder, sky fill and gentler
++# shadow opacity. Read the fixed native camera basis once; no camera/fog writes.
+ const R142_LIGHTING_PROFILE="vc-r142-six-native-directional-depth/1"
++const R368_AMBIENT_COLOR=Color("#c5c9c7")
++const R368_AMBIENT_ENERGY:=.67
++const R368_KEY_COLOR=Color("#fff0de")
++const R368_KEY_ENERGY:=1.04
++const R368_KEY_ELEVATION:=50.
++const R368_KEY_SHOULDER:=32.
++const R368_SHADOW_OPACITY:=.84
++const R368_SHADOW_BLUR:=1.35
++var r368_light_rotation:Vector3=Vector3.ZERO
+ var r142_light_sun:DirectionalLight3D
+ var r142_light_environment:WorldEnvironment
+ var r142_light_light_prior:Dictionary={}
+ var r142_light_light_model:int=0
+ var r142_light_light_reason:="not_attempted"
+ func _r142_light_reset_lighting():
+-	r142_light_sun=null;r142_light_environment=null;r142_light_light_prior.clear();r142_light_light_model=0;r142_light_light_reason="not_attempted"
++	r142_light_sun=null;r142_light_environment=null;r142_light_light_prior.clear();r142_light_light_model=0;r142_light_light_reason="not_attempted";r368_light_rotation=Vector3.ZERO
+ func _r142_light_sample_lighting(sun:DirectionalLight3D,holder:WorldEnvironment)->Dictionary:
+ 	if not is_instance_valid(sun) or not is_instance_valid(holder) or holder.environment==null:return {}
+ 	var env:Environment=holder.environment
+@@ -55,30 +68,38 @@
+ 	var env:Environment=holder.environment
+ 	if env==null or env.ambient_light_source!=Environment.AMBIENT_SOURCE_COLOR or not env.ambient_light_color.is_equal_approx(Color("#bcb8a6")) or not is_equal_approx(env.ambient_light_energy,.64) or not sun.rotation_degrees.is_equal_approx(Vector3(-55.,-33.,0.)) or not sun.light_color.is_equal_approx(Color.WHITE) or not is_equal_approx(sun.light_energy,1.03) or not sun.shadow_enabled or sun.directional_shadow_mode!=DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS or not is_equal_approx(sun.directional_shadow_max_distance,100.):
+ 		r142_light_light_reason="exact_original_native_light_held";return
+-	# Camera looking 45 degrees down; near opening ground depth 43–62 m.
+-	# The old sun projects behind the castle. Same single real light now
+-	# comes across the visible scene for legible lateral cast shadows.
++	# Actual R361 native shadow projected almost exactly sideways across the
++	# screen. Move the key to 32 degrees off the fixed viewing shoulder, so
++	# the near wall gets diffuse daylight while the side relief remains.
++	var camera_back:Vector3=camera.global_transform.basis.z
++	var flat_back:=Vector2(camera_back.x,camera_back.z)
++	if camera.projection!=Camera3D.PROJECTION_ORTHOGONAL or not camera_back.is_finite() or flat_back.length_squared()<.001:
++		r142_light_light_reason="exact_native_camera_heading_unavailable";return
++	var camera_yaw:float=rad_to_deg(atan2(flat_back.x,flat_back.y))
++	r368_light_rotation=Vector3(-R368_KEY_ELEVATION,wrapf(camera_yaw+R368_KEY_SHOULDER,-180.,180.),0.)
+ 	r142_light_light_prior=_r142_light_sample_lighting(sun,holder)
+ 	var old_mask:int=sun.light_cull_mask
+-	env.ambient_light_color=Color("#b8c1c6")
+-	env.ambient_light_energy=.49
+-	sun.rotation_degrees=Vector3(-47.,40.,0.)
+-	sun.light_color=Color("#ffe5c9")
+-	sun.light_energy=1.15
++	env.ambient_light_color=R368_AMBIENT_COLOR
++	env.ambient_light_energy=R368_AMBIENT_ENERGY
++	sun.rotation_degrees=r368_light_rotation
++	sun.light_color=R368_KEY_COLOR
++	sun.light_energy=R368_KEY_ENERGY
+ 	# Two real shadow cascades instead of the prior four. Keep the original
+ 	# 100m range/fade/blend/cull mask so far-zoom range doesn't regress.
+ 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+ 	sun.directional_shadow_split_1=.36
+-	# Modest bias reduction for contact. Never increase a pre-existing
+-	# lower bias, and keep the original shadow opacity and filtering.
++	# Keep the same native two-cascade shadow footprint and stable bias.
++	# Opacity and softness apply only to the existing light, not visibility.
+ 	sun.shadow_bias=minf(sun.shadow_bias,.07)
+ 	sun.shadow_normal_bias=minf(sun.shadow_normal_bias,1.25)
++	sun.shadow_opacity=R368_SHADOW_OPACITY
++	sun.shadow_blur=R368_SHADOW_BLUR
+ 	if sun.light_cull_mask!=old_mask:r142_light_light_reason="actual_cull_mask_changed";return
+ 	r142_light_sun=sun;r142_light_environment=holder;r142_light_light_model=sim.get_instance_id();r142_light_light_reason=""
+ func _r142_light_current_lighting_receipt()->Dictionary:
+ 	var known:bool=ParallelScope.active_view(self) and sim.get_instance_id()==r142_light_light_model and is_instance_valid(r142_light_sun) and is_instance_valid(r142_light_environment) and r142_light_sun.get_parent()==world and r142_light_environment.get_parent()==world
+ 	var actual:Dictionary=_r142_light_sample_lighting(r142_light_sun,r142_light_environment) if known else {}
+-	var active:bool=known and not actual.is_empty() and r142_light_sun.shadow_enabled and r142_light_sun.rotation_degrees.is_equal_approx(Vector3(-47.,40.,0.)) and r142_light_sun.light_color.is_equal_approx(Color("#ffe5c9")) and is_equal_approx(r142_light_sun.light_energy,1.15) and r142_light_environment.environment.ambient_light_color.is_equal_approx(Color("#b8c1c6")) and is_equal_approx(r142_light_environment.environment.ambient_light_energy,.49) and r142_light_sun.directional_shadow_mode==DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS and is_equal_approx(r142_light_sun.directional_shadow_split_1,.36) and is_equal_approx(r142_light_sun.directional_shadow_max_distance,float(r142_light_light_prior.get("shadow_max_distance",-1.))) and r142_light_sun.light_cull_mask==int(r142_light_light_prior.get("light_cull_mask",-1))
++	var active:bool=known and not actual.is_empty() and r142_light_sun.shadow_enabled and r142_light_sun.rotation_degrees.is_equal_approx(r368_light_rotation) and r142_light_sun.light_color.is_equal_approx(R368_KEY_COLOR) and is_equal_approx(r142_light_sun.light_energy,R368_KEY_ENERGY) and r142_light_environment.environment.ambient_light_source==Environment.AMBIENT_SOURCE_COLOR and r142_light_environment.environment.ambient_light_color.is_equal_approx(R368_AMBIENT_COLOR) and is_equal_approx(r142_light_environment.environment.ambient_light_energy,R368_AMBIENT_ENERGY) and is_equal_approx(r142_light_sun.shadow_opacity,R368_SHADOW_OPACITY) and is_equal_approx(r142_light_sun.shadow_blur,R368_SHADOW_BLUR) and r142_light_sun.directional_shadow_mode==DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS and is_equal_approx(r142_light_sun.directional_shadow_split_1,.36) and is_equal_approx(r142_light_sun.directional_shadow_max_distance,float(r142_light_light_prior.get("shadow_max_distance",-1.))) and r142_light_sun.light_cull_mask==int(r142_light_light_prior.get("light_cull_mask",-1))
+ 	var screen_shadow:Array=[]
+ 	if active and is_instance_valid(camera):
+ 		var ray:Vector3=-r142_light_sun.global_transform.basis.z.normalized()
+@@ -87,7 +108,7 @@
+ 			var center:Vector3=focus
+ 			var shadow_delta:Vector2=camera.unproject_position(center+offset)-camera.unproject_position(center)
+ 			screen_shadow=[shadow_delta.x,shadow_delta.y]
+-	return {"schema":R142_LIGHTING_PROFILE,"actual_current_light_properties_bound":active,"actual_live_light":actual,"actual_prior_light":r142_light_light_prior.duplicate(true),"actual_model_instance":str(r142_light_light_model) if known else null,"actual_ground_shadow_projection_per_world_height_logical_px":screen_shadow,"actual_projection_only_not_raster":true,"reason":r142_light_light_reason,"added_light_count":0,"changed_native_visibility_or_caster_set":false,"actual_raster_verified":false,"physical_phone_verified":false}
++	return {"schema":R142_LIGHTING_PROFILE,"daylight_revision":"R368","configured_key_offset_from_fixed_native_camera_deg":R368_KEY_SHOULDER,"configured_key_elevation_deg":R368_KEY_ELEVATION,"configured_target_rotation":[r368_light_rotation.x,r368_light_rotation.y,r368_light_rotation.z],"actual_current_light_properties_bound":active,"actual_live_light":actual,"actual_prior_light":r142_light_light_prior.duplicate(true),"actual_model_instance":str(r142_light_light_model) if known else null,"actual_ground_shadow_projection_per_world_height_logical_px":screen_shadow,"actual_projection_only_not_raster":true,"reason":r142_light_light_reason,"added_light_count":0,"changed_native_visibility_or_caster_set":false,"actual_raster_verified":false,"physical_phone_verified":false}
+ 
+ 
+ var title_new:Button
+@@ -138,6 +159,7 @@
+ 	r316_worker.tick(self)
+ 	r359_spear.tick_six(self)
+ 	r366_horse.tick_six(self)
++	r368_archer.tick_six(self)
+ 	_r356_tick()
+ 
+ # R356 source-authenticated own paid house work presentation. Original
+@@ -606,7 +628,7 @@
+ 
+ func _show_lab_menu():
+ 	_r272_release_route_hold();r272_route_release.clear()
+-	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
++	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r368_archer.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+ 	r86_tactical_camera_receipt.clear()
+ 	set_process(false)
+ 	lab_ready=false;title_active=true;lab_count=0;lab_wide=false;lab_new_pending=false;transition_pending=false
+@@ -740,6 +762,7 @@
+ 		result["r316_native_worker_wool"]=r316_worker.receipt(self)
+ 		result["r359_native_six_authored_spear"]=r359_spear.six_receipt(self)
+ 		result["r366_native_six_authored_cavalry"]=r366_horse.six_receipt(self)
++		result["r368_native_six_authored_archer"]=r368_archer.six_receipt(self)
+ 		result["r350_native_home_ore"]=r350_six_ore_receipt()
+ 		result["r356_native_paid_house_progress"]=r356_construction_receipt()
+ 	JavaScriptBridge.eval("window.ValleyCrownR122SixNativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
+@@ -774,7 +797,7 @@
+ func external_viewport_resume_from_bridge()->bool:return false
+ func _exit_tree():
+ 	_r272_release_route_hold()
+-	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
++	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r368_archer.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+ 	if six_render_bridge!=null:
+ 		six_render_bridge.dispose();six_render_bridge=null
+ 	super._exit_tree()

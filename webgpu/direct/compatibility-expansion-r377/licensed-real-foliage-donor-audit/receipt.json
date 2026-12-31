@@ -1,0 +1,200 @@
+{
+  "actual_browser": false,
+  "actual_complete_texture_download_bytes": 0,
+  "actual_game_renderer_changed": false,
+  "actual_import": false,
+  "actual_metadata_and_bounded_geometry_inspection": true,
+  "actual_screenshot": false,
+  "actual_total_geometry_download_bytes": 1007376,
+  "actual_total_texture_header_bytes": 198,
+  "lolipop_oak": {
+    "author": "LOLIPOP",
+    "author_profile": "https://sketchfab.com/lolipop_1707",
+    "decision": "BEST_CANDIDATE_CONDITIONAL_HOLD_NOT_AN_IMPORTED_ASSET",
+    "full_pngs_not_downloaded": true,
+    "full_pngs_not_source_hash_verified": true,
+    "independent_attribution_reference": "https://tangled.org/mert.tngl.sh/m2d-engine/blob/master/THIRD_PARTY_NOTICES.md",
+    "model_api": "https://api.sketchfab.com/v3/models/a5e4e64f9f1d4089bdcc6170a9333393",
+    "model_page": "https://sketchfab.com/3d-models/oak-trees-pack-17var-lods-seasons-gameready-a5e4e64f9f1d4089bdcc6170a9333393",
+    "original_author_bark_resolution": [
+      1024,
+      2048
+    ],
+    "original_author_branch_resolution": [
+      4096,
+      4096
+    ],
+    "original_author_media_route": "https://drive.google.com/drive/folders/1h5BSaebMFbxedcDKRuokD_fvVOyvq2MO?usp=sharing",
+    "original_author_pack_bytes_not_downloaded": true,
+    "original_author_triangle_estimates": {
+      "big": "~10K",
+      "large": "~19-24K",
+      "medium": "~6K"
+    },
+    "original_author_vertex_colors_described": true,
+    "original_pack_all_triangles": 409422,
+    "original_pack_is_downloadable": true,
+    "original_pack_license": "CC-BY-4.0",
+    "original_pack_license_url": "http://creativecommons.org/licenses/by/4.0/",
+    "planned_next_gate": "Obtain original author shared summer maps and selected Big1/Medium1 LOD0 and LOD2 from licensed source; verify exact SHA, decoded 4096\u00d74096 color+alpha/normal/ORM and 1024\u00d72048 bark sets. Make bounded, verified 2K derivatives only from actual 4K original if needed (never upscale), preserve authored matched UV/tangent and normals; keep attribution; cap two near big mature oak and other medium or existing lower LOD within native woodland geometry and current full visibility. No new game resources, ownership, positions, stock rules, blockers, or premature fake replacement.",
+    "reasons": [
+      "actual split geometry meets target big 11016 near, medium 5122 near, lower 3193/1071",
+      "actual split PNG headers confirm author-declared sizes and matching embedded material URI set: split-repo 4K foliage color with alpha channel, normal and ORM; bark 1024\u00d72048",
+      "no complete texture payload or alpha distribution/roughness values verified, and no independent full-source-byte equivalence between original author and split repo; original pack citation required plus exact derivation attribution and any changes",
+      "original source vertex colors described but inspected split GLBs lack COLOR_0; do not silently claim original wind/AO channels preserved; obtain complete original export or explicitly approve static visual adaptation with proof",
+      "material uses BLEND; mobile deployment would need validated cutout/alpha-preserving mips and real near/mid same-camera captures before promotion",
+      "actual full candidate map bytes >8MB cap; separate licensed acquisition or author-proven compact source is required, no partial-texture substitution"
+    ],
+    "split_bark_full_png_metadata_bytes": 12591254,
+    "split_candidate_repository": "https://github.com/danemadsen/realistic_forest",
+    "split_foliage_full_png_metadata_bytes": 22523931,
+    "split_geometry_raw_bytes": 1007376,
+    "split_repository_maps_listing": "https://api.github.com/repos/danemadsen/realistic_forest/contents/assets/textures/oak",
+    "split_repository_models_listing": "https://api.github.com/repos/danemadsen/realistic_forest/contents/assets/models",
+    "split_texture_header_bytes": 198
+  },
+  "no_binary_model_written_to_project": true,
+  "no_raw_upload": true,
+  "polyhaven": {
+    "actual_descriptor_bytes": 9075,
+    "actual_descriptor_md5_matches": true,
+    "actual_descriptor_sha256": "a1a7c8a145c811392457c111bff8192146f655a75b5de163ec659cd32af17726",
+    "actual_mesh_buffer_downloaded": false,
+    "advertised_lods": true,
+    "api_files": "https://api.polyhaven.com/files/tree_small_02",
+    "api_info": "https://api.polyhaven.com/info/tree_small_02",
+    "api_source_triangles": 4652585,
+    "author": "Rico Cilliers",
+    "decision": "REJECT_DIRECT_GAME_DONOR",
+    "descriptor_mesh_nodes": [
+      {
+        "mesh": 0,
+        "name": "tree_small_02_LOD0"
+      }
+    ],
+    "descriptor_triangles_by_material": [
+      {
+        "material": "tree_small_02_branches",
+        "triangles": 94814,
+        "vertices": 62772
+      },
+      {
+        "material": "tree_small_02_leaves",
+        "triangles": 1939380,
+        "vertices": 1698569
+      },
+      {
+        "material": "tree_small_02_trunk",
+        "triangles": 28293,
+        "vertices": 15937
+      }
+    ],
+    "export_lod0_triangles": 2062487,
+    "license": "CC0",
+    "license_url": "https://polyhaven.com/license",
+    "model_page": "https://polyhaven.com/a/tree_small_02",
+    "official_2k_gltf_full_dependency_bytes": 115328490,
+    "official_height_m": 4.649933725595474,
+    "official_leaf_map_separate_files": {
+      "leaves_alpha": {
+        "md5": "4d94de8e4677e92ce6d812871f9cf541",
+        "size": 636661,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/png/2k/tree_small_02/tree_small_02_leaves_alpha_2k.png"
+      },
+      "leaves_diff": {
+        "md5": "021ddc0cf1d94b99716a106cede576c7",
+        "size": 961870,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_small_02/tree_small_02_leaves_diff_2k.jpg"
+      },
+      "leaves_nor_gl": {
+        "md5": "ab509e55b5d763f68195e0eb257bb5e3",
+        "size": 2395771,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_small_02/tree_small_02_leaves_nor_gl_2k.jpg"
+      },
+      "leaves_rough": {
+        "md5": "d9e2a970e08ed0af96f360c964cc7bfe",
+        "size": 902847,
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/tree_small_02/tree_small_02_leaves_rough_2k.jpg"
+      }
+    },
+    "official_matched_2k_leaf_set_min_bytes": 4897149,
+    "official_required_mesh_buffer_bytes": 95102324,
+    "official_required_mesh_buffer_md5": "7a7019a87e6fe0d7475c0fa2e08d8962",
+    "official_tags": [
+      "tree",
+      "natural",
+      "nature",
+      "plant",
+      "outdoor",
+      "green",
+      "botany",
+      "leaf",
+      "leaves",
+      "forest",
+      "jungle",
+      "foliage",
+      "geometry nodes",
+      "trunk",
+      "bark",
+      "medium",
+      "garden",
+      "branches",
+      "burkea africana",
+      "wild syringa",
+      "small"
+    ],
+    "other_lods_geometry_not_verified": true,
+    "reasons": [
+      "actual direct downloadable descriptor contains only LOD0 >2M indexed triangles; 95MB shared geometry exceeds capped acquisition",
+      "LOD label on product and .blend cannot establish game-ready reduced mesh; no reduced direct glTF verified",
+      "4.65m small Burkea / wild syringa species and shape unlike mature temperate oak",
+      "direct glTF leaf material alphaMode BLEND but listed color base image is JPEG; missing separately bound opacity requires authored correction, not assumed intact alpha"
+    ],
+    "reported_descriptor_md5": "7b77f2ca02edf5d7964ca3514e66c6b7"
+  },
+  "public": false,
+  "retained_metadata_files": {
+    "audit.py": {
+      "bytes": 11206,
+      "sha256": "e8f4202bbb3173328624b7474d3f4dcfdcc765d76ad065b702f6a6731c4e9c7e"
+    },
+    "forest-model-list.json": {
+      "bytes": 386142,
+      "sha256": "595ee051309a8a35e7100890d9175f65936a290d96c1a554f289d0c335d4fec8"
+    },
+    "forest-oak-texture-list.json": {
+      "bytes": 63660,
+      "sha256": "afb9216da5afa6ced38479965c60f78a93487e814897fc9d2c6d64894610ce90"
+    },
+    "forest-texture-list.json": {
+      "bytes": 15510,
+      "sha256": "f5ef7107f065d6fdd877caa99b628082308189cb7d6c069710f22838d4066c8d"
+    },
+    "geometry-probe.json": {
+      "bytes": 18443,
+      "sha256": "31c1084de7d414ff990743c4cd3eeca505b0143caf46e915f53c2108e61eb1d6"
+    },
+    "lolipop-official-model.json": {
+      "bytes": 7069,
+      "sha256": "bb9d2c23ca2df5dddc52f4c92cc8c610d27932ba4af0167024d0484625c973a0"
+    },
+    "oak-texture-headers.json": {
+      "bytes": 3924,
+      "sha256": "aaa05c1761b96ffef26e8fdc875a7add4abcd5f09655c6d608ae6f29e91a4a1e"
+    },
+    "polyhaven-2k-descriptor.gltf": {
+      "bytes": 9075,
+      "sha256": "a1a7c8a145c811392457c111bff8192146f655a75b5de163ec659cd32af17726"
+    },
+    "polyhaven-files.json": {
+      "bytes": 82342,
+      "sha256": "e9f8de7e9aa66602ad559c0786e8bc05ea8ee60ab692f5dfb8e8a554d8c8911a"
+    },
+    "polyhaven-info.json": {
+      "bytes": 1202,
+      "sha256": "bde1f4d6798044f765b078e50820b2d5e7a95840f062d9546fc00ff4e62779e6"
+    }
+  },
+  "schema": "vc-r377-foliage-donor-audit/1",
+  "source_only": true
+}

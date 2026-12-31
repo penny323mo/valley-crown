@@ -1,0 +1,226 @@
+{
+  "schema": "vc-r375-native-granary-art-source/1",
+  "status": "SOURCE_ONLY",
+  "depends_on_exact_prior_lane_receipt": "e370552ce46bf89bce019e8ff2621519de4a3f5abbff923ada099454cb158783",
+  "files": [
+    {
+      "path": "frontier_r82_native_architecture.gd",
+      "before": "fdeb65a3766825f5732d9119512958a032303d349494e1260902246fad72599e",
+      "after": "24ce9181bc574dbefc383e12d9f4e874e7c03798fcbab577c1bbfb8dd54d49d1",
+      "candidate": "vc-r375-building-art-prep/frontier_r82_native_architecture.gd",
+      "patch": "vc-r375-building-art-prep/frontier_r82_native_architecture.gd.patch",
+      "patch_sha256": "e4c6da89a6e4f17fa13bd004844f675d754680e14a8ab19dbe34442fe7b8e554"
+    }
+  ],
+  "exact_retained_granary_sha256": "8b1b608c2245e12d8ee603f50abef1712e3356717443a3ae75cf149b24da116f",
+  "credit": "Vinish.dev Granary source CC BY 4.0; independent Poly Haven CC0 Medieval Wood, Medieval Blocks 03, Clay Roof Tiles 02 existing original bytes",
+  "donor_roles_verified": {
+    "Stone_Trim": {
+      "triangles": 1296,
+      "uv_degenerate_faces": 0,
+      "world_density_meter": 0.8722640083760768,
+      "maps": {
+        "color": {
+          "name": "ashlar",
+          "pixels": [
+            512,
+            512
+          ],
+          "sha256": "c3b4ed456ba8f899fa311afa8b7401eaa1e6ed37c0a15683ddc0486746ac66a4"
+        }
+      }
+    },
+    "Timber": {
+      "triangles": 596,
+      "uv_degenerate_faces": 0,
+      "world_density_meter": 1.99433552002606,
+      "maps": {
+        "color": {
+          "name": "oak",
+          "pixels": [
+            512,
+            512
+          ],
+          "sha256": "c2ca887a5a53425792a634a5d58a4a98bc5de61b2d39302a9340668c20a50797"
+        },
+        "normal": {
+          "name": "oak_normal",
+          "pixels": [
+            512,
+            512
+          ],
+          "sha256": "58e7e4a98cdf0883e1653923bb9541b745620bbf66c883054d0b1b3f3128559d"
+        }
+      }
+    },
+    "Boards": {
+      "triangles": 358,
+      "uv_degenerate_faces": 0,
+      "world_density_meter": 1.2640625658705968,
+      "maps": {
+        "color": {
+          "name": "boards",
+          "pixels": [
+            512,
+            512
+          ],
+          "sha256": "291dde104486e6a0c7f41d2ca50fd6e26fb46d93cebbb4abfc0948e2d5cdb98f"
+        },
+        "normal": {
+          "name": "boards_normal",
+          "pixels": [
+            512,
+            512
+          ],
+          "sha256": "9a0870038fa23191b140542dfb2e3a7f707b43006fac4599dfa340525debb5fe"
+        }
+      }
+    },
+    "Door_Wood": {
+      "triangles": 28,
+      "uv_degenerate_faces": 0,
+      "world_density_meter": 1.2940065469235342,
+      "maps": {
+        "color": {
+          "name": "boards",
+          "pixels": [
+            512,
+            512
+          ],
+          "sha256": "291dde104486e6a0c7f41d2ca50fd6e26fb46d93cebbb4abfc0948e2d5cdb98f"
+        },
+        "normal": {
+          "name": "boards_normal",
+          "pixels": [
+            512,
+            512
+          ],
+          "sha256": "9a0870038fa23191b140542dfb2e3a7f707b43006fac4599dfa340525debb5fe"
+        }
+      }
+    },
+    "Tile_Red": {
+      "triangles": 62,
+      "uv_degenerate_faces": 0,
+      "world_density_meter": 0.9893162480798487,
+      "maps": {
+        "color": {
+          "name": "tiles",
+          "pixels": [
+            512,
+            512
+          ],
+          "sha256": "9c0724cb2c7e5694affd88d75c2dbe36d328e75157381f664598d865211fe1a0"
+        },
+        "normal": {
+          "name": "tiles_normal",
+          "pixels": [
+            512,
+            512
+          ],
+          "sha256": "eec7fec748fa822a3bda8006889fbe1f2546de371c57ca8248b703ee679f647a"
+        }
+      }
+    }
+  },
+  "wood_original_2k_triangles": 982,
+  "stone_original_2k_triangles": 1296,
+  "clay_original_2k_color_only_triangles": 62,
+  "clay_aux_original_2k": false,
+  "map_inputs_verified": {
+    "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin": {
+      "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 3034644,
+      "original_2k": true
+    },
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin": {
+      "sha256": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 2928634,
+      "original_2k": true
+    },
+    "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin": {
+      "sha256": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 733544,
+      "original_2k": true
+    },
+    "art/native-r82-architecture/clay_roof_tiles_02_diff_2k.jpg.bin": {
+      "sha256": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 3459427,
+      "original_2k": true
+    },
+    "art/native-r82-architecture/clay_roof_tiles_02_nor_gl_r82_cw90_1k.jpg.bin": {
+      "sha256": "c1a0398d0b93eb7e5572ca154d867924d1f5da044467e307d72b796cf2a0dbd7",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 901123,
+      "original_2k": false
+    },
+    "art/native-r82-architecture/clay_roof_tiles_02_arm_r82_cw90_1k.jpg.bin": {
+      "sha256": "731d534a5d1a92c2f8b63c7a3726f042c5c401e118cf92d85b23a4958a0b74a5",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 444109,
+      "original_2k": false
+    },
+    "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin": {
+      "sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 3839924,
+      "original_2k": true
+    },
+    "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin": {
+      "sha256": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 5073770,
+      "original_2k": true
+    },
+    "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin": {
+      "sha256": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 2286192,
+      "original_2k": true
+    }
+  },
+  "existing_shared_original_wood_and_stone_uploads_reused": true,
+  "new_raw_count": 0,
+  "new_uid_paths": 0,
+  "max_paid_storehouses": 2,
+  "max_paid_stables_unchanged": 2,
+  "once_per_idle_frame_inherited_guard": true,
+  "patch_apply_exact": true,
+  "unchanged_native_geometry_authority": true,
+  "actual_runtime": false,
+  "actual_material_bound": false,
+  "actual_raster": false,
+  "physical_phone": false,
+  "limitations": "Existing source only, dependent on exact R368 stable candidate. Original 2K wood and masonry PBR replaces exact 512\u00b2 source groups (ashlar lacked normal map); clay original 2K diffuse and matching already-rotated 1K normal/ARM; remaining Iron intentionally retained. Future actual six owner Warden paid complete visible granary route only; no rendered or screenshot claim."
+}

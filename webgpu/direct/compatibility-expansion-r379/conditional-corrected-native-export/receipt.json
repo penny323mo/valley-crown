@@ -1,0 +1,111 @@
+{
+  "actual_R366_export_receipt_sha256": "f500b24ae6b48ff8c5c88dce395a50918a2948313973db5eef8bfb077f85c7a2",
+  "actual_R366_pack_sha256": "0660afd54c50a7a99081821f1bd5669b63834af573fc61b9f9c23364d0851cc9",
+  "actual_adoption": false,
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_import": false,
+  "actual_prior_pack_entry_inventory_count": 2618,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_stage": false,
+  "conditional_R379_compose_sha256": "2f355772c2e00a0310319c45873e3e258888ce4b72a900188e5cee340f93f4e3",
+  "conditional_R379_import_seal_sha256": "7f85a66f9969329b4c4d49a164423710e3f8e237bbde96716644a483a1b3cf45",
+  "estimated_tmp_guard": 459659686,
+  "estimated_workspace_guard": 242812426,
+  "expected_changed_compiled": {
+    "frontier_r159_native_archer_wool.gd": {
+      "actual_future_GDSC_verified": false,
+      "before_source_sha256": "21953ea6aecdae6aadb0a481063e2815fcea18554685089ee6c0f45935ee91e4",
+      "future_source_sha256": "b0ebd8fe6d780d462bd065725d231fd0917a334a35b9a0d4d50c186fcc296ddb",
+      "prior_gdc": "frontier_r159_native_archer_wool.gdc",
+      "prior_gdc_sha256": "c08716e3b99fabe182076f9546f95e09e39242c8ae052cdea2384488b21b362b"
+    },
+    "frontier_r293_six_woodland.gd": {
+      "actual_future_GDSC_verified": false,
+      "before_source_sha256": "cf3020623c0b47d1490a885bf7a2f615b7b05bc1c44f860b11ed0e1d510b5e25",
+      "future_source_sha256": "55fcce440d98082aa5e6e93e0f9a2db2757d61dafffbee708f0c9bd61ab548d0",
+      "prior_gdc": "frontier_r293_six_woodland.gdc",
+      "prior_gdc_sha256": "9ef0034ac2f9434400c1ea1cff0d8b3c9ae7f91585e30c2a6b16f13405e9901c"
+    },
+    "frontier_r301_six_native_hud.gd": {
+      "actual_future_GDSC_verified": false,
+      "before_source_sha256": "f90b185621a29d8900ebc25bf18c65be10ec823b188590ceeabf8707fba95775",
+      "future_source_sha256": "f1629275cb4e2afed15e2dbb3564c367a100f22e22ca0ea1c96d4b3cc38fec7e",
+      "prior_gdc": "frontier_r301_six_native_hud.gdc",
+      "prior_gdc_sha256": "b21d49db66bcf6293dfddf0c448ed783faa9b63e68aa06dbc933cc6cccfe6fb3"
+    },
+    "frontier_r341_six_house_thatch.gd": {
+      "actual_future_GDSC_verified": false,
+      "before_source_sha256": "cfab3f796f009fd1e48d466ff1dd0662867387e357b6fb3d3080ec6ff2c68ad9",
+      "future_source_sha256": "b3f83072f2218df13fcc097519299d1a0189b49372997e730b082197eae24449",
+      "prior_gdc": "frontier_r341_six_house_thatch.gdc",
+      "prior_gdc_sha256": "945743812a63660894f50c039a94c8215c1f21841713bc09facf62a6408288ac"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "actual_future_GDSC_verified": false,
+      "before_source_sha256": "04b78d34d251c3baec54d5d59685570eb60623ddf5819bdbfa661f952c27b5be",
+      "future_source_sha256": "c075a1a2ec210488aa72aaca5eb9a3b5566e2d10be5de2474f4e53dcc8db26fd",
+      "prior_gdc": "frontier_r46_parallel_fronts_view.gdc",
+      "prior_gdc_sha256": "a0d98471d52bcc601e052aa8e2fdb1c8b627b2ee3ac27f0c778f0a3f42abd50d"
+    },
+    "frontier_r82_native_architecture.gd": {
+      "actual_future_GDSC_verified": false,
+      "before_source_sha256": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278",
+      "future_source_sha256": "fdeb65a3766825f5732d9119512958a032303d349494e1260902246fad72599e",
+      "prior_gdc": "frontier_r82_native_architecture.gdc",
+      "prior_gdc_sha256": "8e24ae6225303855508bb0b9cdd7f200b82b678d544ae7370fa3babebfe17659"
+    },
+    "frontier_team_match.gd": {
+      "actual_future_GDSC_verified": false,
+      "before_source_sha256": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+      "future_source_sha256": "fce6e49a90471a4d4e15c988182fd49d4645be85b9c4ac6a7f2fd40666525c49",
+      "prior_gdc": "frontier_team_match.gdc",
+      "prior_gdc_sha256": "0b97686e71200ab95b7d14939d46d223e1d2cde8813226aab341941f495d8cdf"
+    },
+    "frontier_v15_civic_crossroads_product_preview_view.gd": {
+      "actual_future_GDSC_verified": false,
+      "before_source_sha256": "58eaa2aaa16fa9fa6b851178907541c79759c259e14098e649d59b13c2b7a9c0",
+      "future_source_sha256": "d2714fbfb054ab9f2eb756575d8d4645966014e719fac4e0b4ff81ef08d5487e",
+      "prior_gdc": "frontier_v15_civic_crossroads_product_preview_view.gdc",
+      "prior_gdc_sha256": "2a74e61be29ee8f0989248fd4395b11101930f57a3bcce8559303dd78325a1ef"
+    }
+  },
+  "expected_retained_compiled": 744,
+  "expected_retained_packed_imports": 405,
+  "expected_retained_raw_paths": 151,
+  "expected_retained_shaders": 45,
+  "expected_retained_uid_records": 1201,
+  "files": {
+    "README.md": "e97adf2046fdc2edd3afb6b74d7742d10963a53560a4da9a1353a25051801b37",
+    "freeze_after_actual_import.py": "15dbb4c118b228f14dc4aa5f91bf63f9ba43ef36f29053a705fc86df81b04135",
+    "host.template.mjs": "e29c25fa38d8ca26c0bdd8158236db6b7de8637a2905d5cd3e9a2b674e3eddf2",
+    "native-only-boot.template.mjs": "b64c56eb07aa27f8b068113af90712da32130f6cccc78e681c20e7e3336bf091",
+    "proof_r94_art_clarity.gd": "855a45205dbdf24d89c8ee6005533a3499deb0fe9c908764723208f3a28aa04f",
+    "r161-canvas-budget.mjs": "99d2f6d1af1efbf50d8b9b44ef03fbc3064f16e54a4e545aab963c001c3ba454",
+    "r65-frame-attest.mjs": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf",
+    "recipe.py": "0391305e250a2a13509cf19f1326c8886d7ac71f06e334391e494a1539f7781b",
+    "source-only-packing-plan.json": "aa7e45f838d5c054ff8d6bc594f4f62d09c650b9bc751a184150924f54ca5b7f",
+    "source_only_audit.py": "e4552f5c79163e194327e7a290400081ec655bcaa4bfad1450ea43ffa2c6bb3b",
+    "wait-current-four-native-aim-r90.mjs": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f"
+  },
+  "observed_exact_scene_serializer_exceptions": {
+    ".godot/exported/133200997/export-0de862f8063d83513ef3b67f919bf3b5-frontier_r46_parallel_fronts_view.scn": {
+      "actual_current_bytes": "5d872f11",
+      "actual_prior_bytes": "a876ff04",
+      "length": 717,
+      "offset": 541
+    },
+    ".godot/exported/133200997/export-d1fc1255a90bb8c6da5f646fec466a89-frontier_r62_duel_art_view.scn": {
+      "actual_current_bytes": "56e71746",
+      "actual_prior_bytes": "3ec5411c",
+      "length": 707,
+      "offset": 531
+    }
+  },
+  "public": false,
+  "schema": "vc-r379-conditional-private-native-split-source-receipt/1",
+  "source_only": true,
+  "static_python_js_syntax_pass": true,
+  "tmp_insufficient_at_prep": true
+}

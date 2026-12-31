@@ -1,0 +1,38 @@
+{
+  "base_source_recipe_sha256": "4da2b9c940bd21477bcd1f69e2d81bfe77f4cf64915878d9c8d3a5a69fcd96ed",
+  "files": {
+    "frontier_r159_native_archer_wool.gd": {
+      "after": "b0ebd8fe6d780d462bd065725d231fd0917a334a35b9a0d4d50c186fcc296ddb",
+      "before": "21953ea6aecdae6aadb0a481063e2815fcea18554685089ee6c0f45935ee91e4",
+      "from": "vc-r368-six-archer-art-prep/frontier_r159_native_archer_wool.gd"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "1cdc0bce559452b5811e1bf1dcf858526b39285f49e7f4b5b21d8c58fd9aaf39",
+      "before": "04b78d34d251c3baec54d5d59685570eb60623ddf5819bdbfa661f952c27b5be",
+      "from": "vc-r368-six-archer-art-prep/frontier_r46_parallel_fronts_view.gd"
+    }
+  },
+  "guard_pins": {
+    "art/frontier_units/archer.glb": "802a9be2b7b21b78ca4374602aa2e4be3a4128361fd58271853f3652002e5d7d",
+    "art/frontier_units/archer_archer_atlas.png": "7305bf3ac740a73c819e7ae75703132c7135a0fd4dccf6ba377875aad287151e",
+    "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+    "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+    "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f",
+    "art/native-r145-woven/SOURCE-CREDITS.md": "981dcbb14810903fc3fb39b9e4e69e84fcf714c27e0a70a6ccbb50725f7d6256",
+    "frontier_archer_lod_restore.gd": "3ab3c9e01fdb1f7af1d9b1d9c3b5d1f60a6d9d2f01786af118443aa229462629",
+    "frontier_equipment.gd": "3920e48984307756e1ef401ddacc282baf55a4a6ce0c7970c656b23a5da76500",
+    "frontier_r159_archer_wool.gdshader": "5bb9f3137596489130dabaf7b877efd411a5df35ec606d0bd9f180430fc96df7",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_units.gd": "01cc4ca2651fcfb1eb7d8d6500cbcf980ca4440b2012a59e78d166bc7792082c"
+  },
+  "import_guard_pins": {
+    ".godot/imported/archer.glb-47460940c57d1d062d8630a351a4fec9.scn": "443fc711aaabe7884c78938568966f036d6b74f138fa262ae1c9900f8d28495f",
+    ".godot/imported/archer_archer_atlas.png-b45b4dc25831ba36d13ee03c2379c826.ctex": "064519e3064d486e63d031a0e023b5617e3f3bef4efabca9ab4ac14a4c10929f"
+  },
+  "lane": "R368 six current own original native archer: exact imported 793 wool role triangles; genuine shared original2K Fabric019 color/normal/rough; exact THREE original native LOD partitions distinct from role-art and same native skin/equipment/camera; no new texture uploads; source-only",
+  "patch": "vc-r368-six-archer-art-prep/source.patch",
+  "patch_sha256": "9653a43888c2b7309b951bbbe32b09710227a72c69b4b154be664c0b2fe2e57e",
+  "receipt": "vc-r368-six-archer-art-prep/source-receipt.json",
+  "receipt_sha256": "ca432c9f0e9e96a0b552560ae0255ee5666151e803fe4b128bef1f40ff381db7",
+  "source_only": true
+}

@@ -1,0 +1,281 @@
+{
+  "actual_import": false,
+  "actual_parser": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base_actual_import_sha256": "3d89bfbe73dac4910a0805ec793df36bf0c20ab7626a42368db77afc5c1a74db",
+  "base_source_ledger_sha256": "fbd5004a8a8a4e822fd45f1f924cc948632a9b72bbda84a575bb1a3a4c29e241",
+  "changed_source": {
+    "frontier_r345_six_paid_barracks_masonry.gd": {
+      "after": "e103c20bc3ac65733838f21cdb63017daef53a288e2219c579611ed8dc750ba0",
+      "before": "ea001e800d7340bb0e32dde2620a4e63ef63da1f15c8453c4dd7a929a76e069a",
+      "exact_forward_inverse": true,
+      "patch_sha256": "8a207377158eb5e8cd4b8dad3af15f6315f195f35ef25a873eb3fadc98bb9182",
+      "path": "vc-r375-architecture-prep/frontier_r345_six_paid_barracks_masonry.gd"
+    }
+  },
+  "conditional_direct_r374_parent_source_receipt_sha256": "fdbc569d93977cb78663a06f215fde38ca0ef6a03083f5628d7f929cfc7ff7d2",
+  "full_tower_2k_claim": false,
+  "licensed_donor": {
+    "actual_source_only_verified_roles": {
+      "Boards": {
+        "band": "timber",
+        "degenerate_source_triangles": 2,
+        "native_area_m2": 3.0086619914014525,
+        "native_repeat": 2.3965090424553503,
+        "new_original_2k_repeats_per_metre": 1.59,
+        "old_normal_enabled": true,
+        "source_original_maps": {
+          "art/settlement/realm-lookout_boards.jpg": {
+            "pixels": [
+              512,
+              512
+            ],
+            "sha256": "c5f04928a487bc1d1ccee0d33d73722d2e067ff402b065eb3b16ce25e8c0ee55"
+          },
+          "art/settlement/realm-lookout_boards_normal.jpg": {
+            "pixels": [
+              512,
+              512
+            ],
+            "sha256": "05f4941927d8935a4a04beac57c327612a021965418a2a43438369b36acfe0b1"
+          }
+        },
+        "target_repeat": 1.59,
+        "triangles": 290,
+        "uv_area": 17.279514802252642,
+        "uv_override_factor": 0.663465053472513
+      },
+      "Masonry": {
+        "band": "stone",
+        "degenerate_source_triangles": 0,
+        "native_area_m2": 4.625996804559908,
+        "native_repeat": 1.2859559893024541,
+        "new_original_2k_repeats_per_metre": 0.68,
+        "old_normal_enabled": false,
+        "source_original_maps": {
+          "art/settlement/realm-lookout_masonry.jpg": {
+            "pixels": [
+              512,
+              512
+            ],
+            "sha256": "a98a4a8ce610397b4b730c4d12eceec7dc3e9d12222ea713edb2691222d442d2"
+          }
+        },
+        "target_repeat": 0.68,
+        "triangles": 44,
+        "uv_area": 7.649931378267782,
+        "uv_override_factor": 0.5287894808661803
+      },
+      "Planks_Floor": {
+        "band": "timber",
+        "degenerate_source_triangles": 0,
+        "native_area_m2": 3.174975883394894,
+        "native_repeat": 2.4000988507790892,
+        "new_original_2k_repeats_per_metre": 1.59,
+        "old_normal_enabled": true,
+        "source_original_maps": {
+          "art/settlement/realm-lookout_boards.jpg": {
+            "pixels": [
+              512,
+              512
+            ],
+            "sha256": "c5f04928a487bc1d1ccee0d33d73722d2e067ff402b065eb3b16ce25e8c0ee55"
+          },
+          "art/settlement/realm-lookout_boards_normal.jpg": {
+            "pixels": [
+              512,
+              512
+            ],
+            "sha256": "05f4941927d8935a4a04beac57c327612a021965418a2a43438369b36acfe0b1"
+          }
+        },
+        "target_repeat": 1.59,
+        "triangles": 44,
+        "uv_area": 18.289367593809175,
+        "uv_override_factor": 0.6624727141900321
+      },
+      "Roof_Team": {
+        "band": "slate",
+        "degenerate_source_triangles": 0,
+        "native_area_m2": 5.052872280779437,
+        "native_repeat": 1.9487769733804547,
+        "new_original_2k_repeats_per_metre": 0.55,
+        "old_normal_enabled": true,
+        "source_original_maps": {
+          "art/settlement/realm-lookout_teamroof.jpg": {
+            "pixels": [
+              512,
+              512
+            ],
+            "sha256": "071d60028f0b0481d998cd4bb47cad75f3e02169de1eabe234e91317532d8326"
+          },
+          "art/settlement/realm-lookout_teamroof_normal.jpg": {
+            "pixels": [
+              512,
+              512
+            ],
+            "sha256": "ad0734be95163823bc3fd25834cff42dfd91393c69314e0fb8c9637d4b139bd9"
+          }
+        },
+        "target_repeat": 0.55,
+        "triangles": 16,
+        "uv_area": 19.18945319623265,
+        "uv_override_factor": 0.2822282937005049
+      },
+      "Timber": {
+        "band": "timber",
+        "degenerate_source_triangles": 0,
+        "native_area_m2": 5.012589948925751,
+        "native_repeat": 3.585453135148054,
+        "new_original_2k_repeats_per_metre": 1.59,
+        "old_normal_enabled": true,
+        "source_original_maps": {
+          "art/settlement/realm-lookout_oak.jpg": {
+            "pixels": [
+              512,
+              512
+            ],
+            "sha256": "58470789d032dbbca1e28ed09cbac087cc94bf3f5e63779c263d871d4319c21f"
+          },
+          "art/settlement/realm-lookout_oak_normal.jpg": {
+            "pixels": [
+              512,
+              512
+            ],
+            "sha256": "f040605ce98f387405c74f5f398b8b43ba1ace7e99b046d2a40eea8d3945c3eb"
+          }
+        },
+        "target_repeat": 1.59,
+        "triangles": 954,
+        "uv_area": 64.43922068511223,
+        "uv_override_factor": 0.4434585922803714
+      }
+    },
+    "asset": "RTS Watchtower",
+    "author": "vinish.dev",
+    "authored_geometry_unchanged": true,
+    "credits": "art/settlement/REALM-LOOKOUT-CREDITS.txt",
+    "license": "CC BY 4.0",
+    "pins": {
+      ".godot/imported/realm-lookout.glb-284a4075250fe657a8323d6d3c63cd57.scn": "add1ad134eed46672ac68601f87fd6fed75a51233b2bfc53fac5856877f8298c",
+      "art/settlement/realm-lookout.glb": "7a7d769a37b253cdcb9639bbaf894e9ec8cc9075c50f468c98e65781307a0e46",
+      "art/settlement/realm-lookout.glb.import": "d0630958dd222647e7540d6e33d53b0a10db7457061831f8fc22fa1c14a12fc9"
+    },
+    "retained_roles": {
+      "Boards": 290,
+      "Coal": 132,
+      "Fire": 68,
+      "Gold": 180,
+      "Iron": 144,
+      "Masonry": 44,
+      "Planks_Floor": 44,
+      "Roof_Team": 16,
+      "Team_Blue": 32,
+      "Timber": 954
+    },
+    "retained_triangles": 1904,
+    "targeted_triangles": 1348,
+    "unmodified_triangles": 556
+  },
+  "new_imports": [],
+  "new_raw_paths": [],
+  "new_texture_uploads": 0,
+  "new_uid": [],
+  "no_gameplay_query_pose_shadow_geometry_changes": true,
+  "not_phone_verified": true,
+  "original_map_license": "CC0 1.0 Poly Haven",
+  "original_native_2k_map_roles": {
+    "slate": [
+      {
+        "bytes": 1838933,
+        "path": "art/native-r80-paid-halls/roof_slates_02_diff_2k.jpg.bin",
+        "pixels": [
+          2048,
+          2048
+        ],
+        "sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4"
+      },
+      {
+        "bytes": 2919261,
+        "path": "art/native-r80-paid-halls/roof_slates_02_nor_gl_2k.jpg.bin",
+        "pixels": [
+          2048,
+          2048
+        ],
+        "sha256": "4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e"
+      },
+      {
+        "bytes": 788012,
+        "path": "art/native-r80-paid-halls/roof_slates_02_arm_2k.jpg.bin",
+        "pixels": [
+          2048,
+          2048
+        ],
+        "sha256": "2696f42f9d3d021ce32fa7999bbb0b1e33dab673a5df2a334214526d1d456193"
+      }
+    ],
+    "stone": [
+      {
+        "bytes": 3768092,
+        "path": "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin",
+        "pixels": [
+          2048,
+          2048
+        ],
+        "sha256": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041"
+      },
+      {
+        "bytes": 4606374,
+        "path": "art/native-r70-hd/modular_fort_01_wall_nor_gl_2k.jpg.bin",
+        "pixels": [
+          2048,
+          2048
+        ],
+        "sha256": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f"
+      },
+      {
+        "bytes": 3485850,
+        "path": "art/native-r70-hd/modular_fort_01_wall_arm_2k.jpg.bin",
+        "pixels": [
+          2048,
+          2048
+        ],
+        "sha256": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de"
+      }
+    ],
+    "timber": [
+      {
+        "bytes": 3034644,
+        "path": "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin",
+        "pixels": [
+          2048,
+          2048
+        ],
+        "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413"
+      },
+      {
+        "bytes": 2928634,
+        "path": "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin",
+        "pixels": [
+          2048,
+          2048
+        ],
+        "sha256": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56"
+      },
+      {
+        "bytes": 733544,
+        "path": "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin",
+        "pixels": [
+          2048,
+          2048
+        ],
+        "sha256": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2"
+      }
+    ]
+  },
+  "public": false,
+  "schema": "vc-r375-six-own-native-watchtower-authored-2k-source-only/1",
+  "scope": "current player 0 team0 paid complete six R218 current full native+render footprint and current model; max2; exact imported retained source and old active cached material before atomic override; reuse original live native keep photo textures; inactive if any guard missing",
+  "source_only": true
+}

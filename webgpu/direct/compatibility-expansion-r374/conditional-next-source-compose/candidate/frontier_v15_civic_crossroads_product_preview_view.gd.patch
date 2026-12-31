@@ -1,0 +1,26 @@
+--- a/frontier_v15_civic_crossroads_product_preview_view.gd
++++ b/frontier_v15_civic_crossroads_product_preview_view.gd
+@@ -159,6 +159,7 @@
+ var r345_barracks_masonry
+ const R350SixOre=preload("res://frontier_r350_six_native_ore.gd")
+ var r350_six_ore
++var r368_stable_arch
+ func refresh(delta:float):
+ 	super.refresh(delta)
+ 	if get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and not r341_house_thatch_queued:
+@@ -173,6 +174,8 @@
+ 	r345_barracks_masonry.tick(self)
+ 	if r350_six_ore==null:r350_six_ore=R350SixOre.new()
+ 	r350_six_ore.tick(self)
++	if r368_stable_arch==null:r368_stable_arch=R82NativeArchitecture.new()
++	r368_stable_arch.r368_stable_tick(self)
+ 
+ func r341_house_thatch_receipt()->Dictionary:
+ 	return r341_house_thatch.receipt(self) if r341_house_thatch!=null else {}
+@@ -182,3 +185,6 @@
+ 
+ func r350_six_ore_receipt()->Dictionary:
+ 	return r350_six_ore.receipt(self) if r350_six_ore!=null else {}
++
++func r368_native_stable_receipt()->Dictionary:
++	return r368_stable_arch.r368_stable_receipt(self) if r368_stable_arch!=null else {}

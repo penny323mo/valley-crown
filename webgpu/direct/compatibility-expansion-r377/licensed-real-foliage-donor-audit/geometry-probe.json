@@ -1,0 +1,607 @@
+[
+  {
+    "actual_asset_metadata": {
+      "extras": {
+        "modifications": "Split from oak.glb. One LOD per file; node transforms baked into the mesh (Y-up, metres, authored trunk-base pivot); display offsets removed; textures moved to external files."
+      },
+      "generator": "realistic_forest/scripts/extract-models.py",
+      "version": "2.0"
+    },
+    "actual_bounds_max": [
+      10.37070369720459,
+      19.60661506652832,
+      9.021888732910156
+    ],
+    "actual_bounds_min": [
+      -10.182554244995117,
+      -0.01790158450603485,
+      -6.643130779266357
+    ],
+    "actual_complete_bytes": 398012,
+    "actual_complete_sha256": "2945ca84e0752fb3ccdf83d7a968ecab84a920865f8ff835fcfa4476928eda0d",
+    "actual_dimensions_m": [
+      20.553257942199707,
+      19.624516651034355,
+      15.665019512176514
+    ],
+    "actual_geometry_split_source_url": "https://raw.githubusercontent.com/danemadsen/realistic_forest/master/assets/models/oak-big-1-lod-0.glb",
+    "actual_git_blob_sha1": "c564d599bfd74e7aa1fafe6a0ed1fd248b719775",
+    "actual_material_bindings": [
+      {
+        "actual_alpha_mode": "OPAQUE",
+        "actual_color": "../textures/oak/bark-mat-base-color.png",
+        "actual_double_sided": true,
+        "actual_met_rough": "../textures/oak/bark-mat-orm.png",
+        "actual_normal": "../textures/oak/bark-mat-normal.png",
+        "actual_occlusion": "../textures/oak/bark-mat-orm.png",
+        "actual_same_uv": true,
+        "material": "Bark_Mat"
+      },
+      {
+        "actual_alpha_mode": "BLEND",
+        "actual_color": "../textures/oak/cluster-mat-base-color.png",
+        "actual_double_sided": true,
+        "actual_met_rough": "../textures/oak/cluster-mat-orm.png",
+        "actual_normal": "../textures/oak/cluster-mat-normal.png",
+        "actual_occlusion": "../textures/oak/cluster-mat-orm.png",
+        "actual_same_uv": true,
+        "material": "Cluster_Mat"
+      }
+    ],
+    "actual_raw_file_local_only_not_in_audit_dir": true,
+    "actual_triangles": 11016,
+    "actual_uv_normal_accessors": [
+      {
+        "actual_vertex_color_present": false,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "bounds_max": [
+          8.885469436645508,
+          18.330272674560547,
+          7.813197135925293
+        ],
+        "bounds_min": [
+          -8.525784492492676,
+          -0.01790158450603485,
+          -5.111139297485352
+        ],
+        "material": "Bark_Mat",
+        "normal_accessor": {
+          "bufferView": 1,
+          "componentType": 5126,
+          "count": 2150,
+          "type": "VEC3"
+        },
+        "triangles": 3030,
+        "uv_accessors": {
+          "bufferView": 2,
+          "componentType": 5126,
+          "count": 2150,
+          "type": "VEC2"
+        },
+        "vertices": 2150
+      },
+      {
+        "actual_vertex_color_present": false,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "bounds_max": [
+          10.37070369720459,
+          19.60661506652832,
+          9.021888732910156
+        ],
+        "bounds_min": [
+          -10.182554244995117,
+          2.132789373397827,
+          -6.643130779266357
+        ],
+        "material": "Cluster_Mat",
+        "normal_accessor": {
+          "bufferView": 5,
+          "componentType": 5126,
+          "count": 8118,
+          "type": "VEC3"
+        },
+        "triangles": 7986,
+        "uv_accessors": {
+          "bufferView": 6,
+          "componentType": 5126,
+          "count": 8118,
+          "type": "VEC2"
+        },
+        "vertices": 8118
+      }
+    ],
+    "name": "oak-big-1-lod-0.glb"
+  },
+  {
+    "actual_asset_metadata": {
+      "extras": {
+        "modifications": "Split from oak.glb. One LOD per file; node transforms baked into the mesh (Y-up, metres, authored trunk-base pivot); display offsets removed; textures moved to external files."
+      },
+      "generator": "realistic_forest/scripts/extract-models.py",
+      "version": "2.0"
+    },
+    "actual_bounds_max": [
+      10.332280158996582,
+      19.448530197143555,
+      9.01423454284668
+    ],
+    "actual_bounds_min": [
+      -10.176445960998535,
+      -0.013214647769927979,
+      -6.633694171905518
+    ],
+    "actual_complete_bytes": 201420,
+    "actual_complete_sha256": "3a817bb9da1fe2a33efbc133d2fd8e4a92e5096ee5cccfcb53a7d27009489f5e",
+    "actual_dimensions_m": [
+      20.508726119995117,
+      19.461744844913483,
+      15.647928714752197
+    ],
+    "actual_geometry_split_source_url": "https://raw.githubusercontent.com/danemadsen/realistic_forest/master/assets/models/oak-big-1-lod-1.glb",
+    "actual_git_blob_sha1": "85b017f5ecfe668880e2c582f50d61648a2d733f",
+    "actual_material_bindings": [
+      {
+        "actual_alpha_mode": "OPAQUE",
+        "actual_color": "../textures/oak/bark-mat-base-color.png",
+        "actual_double_sided": true,
+        "actual_met_rough": "../textures/oak/bark-mat-orm.png",
+        "actual_normal": "../textures/oak/bark-mat-normal.png",
+        "actual_occlusion": "../textures/oak/bark-mat-orm.png",
+        "actual_same_uv": true,
+        "material": "Bark_Mat"
+      },
+      {
+        "actual_alpha_mode": "BLEND",
+        "actual_color": "../textures/oak/cluster-mat-base-color.png",
+        "actual_double_sided": true,
+        "actual_met_rough": "../textures/oak/cluster-mat-orm.png",
+        "actual_normal": "../textures/oak/cluster-mat-normal.png",
+        "actual_occlusion": "../textures/oak/cluster-mat-orm.png",
+        "actual_same_uv": true,
+        "material": "Cluster_Mat"
+      }
+    ],
+    "actual_raw_file_local_only_not_in_audit_dir": true,
+    "actual_triangles": 4859,
+    "actual_uv_normal_accessors": [
+      {
+        "actual_vertex_color_present": false,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "bounds_max": [
+          6.852067947387695,
+          16.415266036987305,
+          6.656351089477539
+        ],
+        "bounds_min": [
+          -5.865856170654297,
+          -0.013214647769927979,
+          -5.109623908996582
+        ],
+        "material": "Bark_Mat",
+        "normal_accessor": {
+          "bufferView": 1,
+          "componentType": 5126,
+          "count": 785,
+          "type": "VEC3"
+        },
+        "triangles": 1007,
+        "uv_accessors": {
+          "bufferView": 2,
+          "componentType": 5126,
+          "count": 785,
+          "type": "VEC2"
+        },
+        "vertices": 785
+      },
+      {
+        "actual_vertex_color_present": false,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "bounds_max": [
+          10.332280158996582,
+          19.448530197143555,
+          9.01423454284668
+        ],
+        "bounds_min": [
+          -10.176445960998535,
+          2.153930425643921,
+          -6.633694171905518
+        ],
+        "material": "Cluster_Mat",
+        "normal_accessor": {
+          "bufferView": 5,
+          "componentType": 5126,
+          "count": 4494,
+          "type": "VEC3"
+        },
+        "triangles": 3852,
+        "uv_accessors": {
+          "bufferView": 6,
+          "componentType": 5126,
+          "count": 4494,
+          "type": "VEC2"
+        },
+        "vertices": 4494
+      }
+    ],
+    "name": "oak-big-1-lod-1.glb"
+  },
+  {
+    "actual_asset_metadata": {
+      "extras": {
+        "modifications": "Split from oak.glb. One LOD per file; node transforms baked into the mesh (Y-up, metres, authored trunk-base pivot); display offsets removed; textures moved to external files."
+      },
+      "generator": "realistic_forest/scripts/extract-models.py",
+      "version": "2.0"
+    },
+    "actual_bounds_max": [
+      10.345815658569336,
+      19.457029342651367,
+      9.027875900268555
+    ],
+    "actual_bounds_min": [
+      -10.185798645019531,
+      -0.014831979759037495,
+      -6.647597789764404
+    ],
+    "actual_complete_bytes": 152064,
+    "actual_complete_sha256": "16733810c7ec8b8bd866fb4d29cf8bd72f2d77973c11a79f91c9dfc465957936",
+    "actual_dimensions_m": [
+      20.531614303588867,
+      19.471861322410405,
+      15.675473690032959
+    ],
+    "actual_geometry_split_source_url": "https://raw.githubusercontent.com/danemadsen/realistic_forest/master/assets/models/oak-big-1-lod-2.glb",
+    "actual_git_blob_sha1": "959e8ab57d46d070139ca1658578387c159ffb87",
+    "actual_material_bindings": [
+      {
+        "actual_alpha_mode": "OPAQUE",
+        "actual_color": "../textures/oak/bark-mat-base-color.png",
+        "actual_double_sided": true,
+        "actual_met_rough": "../textures/oak/bark-mat-orm.png",
+        "actual_normal": "../textures/oak/bark-mat-normal.png",
+        "actual_occlusion": "../textures/oak/bark-mat-orm.png",
+        "actual_same_uv": true,
+        "material": "Bark_Mat"
+      },
+      {
+        "actual_alpha_mode": "BLEND",
+        "actual_color": "../textures/oak/cluster-mat-base-color.png",
+        "actual_double_sided": true,
+        "actual_met_rough": "../textures/oak/cluster-mat-orm.png",
+        "actual_normal": "../textures/oak/cluster-mat-normal.png",
+        "actual_occlusion": "../textures/oak/cluster-mat-orm.png",
+        "actual_same_uv": true,
+        "material": "Cluster_Mat"
+      }
+    ],
+    "actual_raw_file_local_only_not_in_audit_dir": true,
+    "actual_triangles": 3193,
+    "actual_uv_normal_accessors": [
+      {
+        "actual_vertex_color_present": false,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "bounds_max": [
+          6.852067947387695,
+          16.381603240966797,
+          6.656351089477539
+        ],
+        "bounds_min": [
+          -5.865856170654297,
+          -0.014831979759037495,
+          -3.4787044525146484
+        ],
+        "material": "Bark_Mat",
+        "normal_accessor": {
+          "bufferView": 1,
+          "componentType": 5126,
+          "count": 369,
+          "type": "VEC3"
+        },
+        "triangles": 476,
+        "uv_accessors": {
+          "bufferView": 2,
+          "componentType": 5126,
+          "count": 369,
+          "type": "VEC2"
+        },
+        "vertices": 369
+      },
+      {
+        "actual_vertex_color_present": false,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "bounds_max": [
+          10.345815658569336,
+          19.457029342651367,
+          9.027875900268555
+        ],
+        "bounds_min": [
+          -10.185798645019531,
+          2.1169137954711914,
+          -6.647597789764404
+        ],
+        "material": "Cluster_Mat",
+        "normal_accessor": {
+          "bufferView": 5,
+          "componentType": 5126,
+          "count": 3680,
+          "type": "VEC3"
+        },
+        "triangles": 2717,
+        "uv_accessors": {
+          "bufferView": 6,
+          "componentType": 5126,
+          "count": 3680,
+          "type": "VEC2"
+        },
+        "vertices": 3680
+      }
+    ],
+    "name": "oak-big-1-lod-2.glb"
+  },
+  {
+    "actual_asset_metadata": {
+      "extras": {
+        "modifications": "Split from oak.glb. One LOD per file; node transforms baked into the mesh (Y-up, metres, authored trunk-base pivot); display offsets removed; textures moved to external files."
+      },
+      "generator": "realistic_forest/scripts/extract-models.py",
+      "version": "2.0"
+    },
+    "actual_bounds_max": [
+      4.304616451263428,
+      10.495748519897461,
+      3.1129822731018066
+    ],
+    "actual_bounds_min": [
+      -4.565406799316406,
+      -0.027678046375513077,
+      -4.421112537384033
+    ],
+    "actual_complete_bytes": 206372,
+    "actual_complete_sha256": "dbf375003cba12df038e1cb02b954dd0805b1067def01f3e11d44c5831a7bf1a",
+    "actual_dimensions_m": [
+      8.870023250579834,
+      10.523426566272974,
+      7.53409481048584
+    ],
+    "actual_geometry_split_source_url": "https://raw.githubusercontent.com/danemadsen/realistic_forest/master/assets/models/oak-medium-1-lod-0.glb",
+    "actual_git_blob_sha1": "54f23060ec0e9279edb5d03bf00a3f2981dc16e7",
+    "actual_material_bindings": [
+      {
+        "actual_alpha_mode": "OPAQUE",
+        "actual_color": "../textures/oak/bark-mat-base-color.png",
+        "actual_double_sided": true,
+        "actual_met_rough": "../textures/oak/bark-mat-orm.png",
+        "actual_normal": "../textures/oak/bark-mat-normal.png",
+        "actual_occlusion": "../textures/oak/bark-mat-orm.png",
+        "actual_same_uv": true,
+        "material": "Bark_Mat"
+      },
+      {
+        "actual_alpha_mode": "BLEND",
+        "actual_color": "../textures/oak/cluster-mat-base-color.png",
+        "actual_double_sided": true,
+        "actual_met_rough": "../textures/oak/cluster-mat-orm.png",
+        "actual_normal": "../textures/oak/cluster-mat-normal.png",
+        "actual_occlusion": "../textures/oak/cluster-mat-orm.png",
+        "actual_same_uv": true,
+        "material": "Cluster_Mat"
+      }
+    ],
+    "actual_raw_file_local_only_not_in_audit_dir": true,
+    "actual_triangles": 5122,
+    "actual_uv_normal_accessors": [
+      {
+        "actual_vertex_color_present": false,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "bounds_max": [
+          2.830077886581421,
+          9.676623344421387,
+          2.1044225692749023
+        ],
+        "bounds_min": [
+          -2.958106517791748,
+          -0.027678046375513077,
+          -2.9375457763671875
+        ],
+        "material": "Bark_Mat",
+        "normal_accessor": {
+          "bufferView": 1,
+          "componentType": 5126,
+          "count": 1148,
+          "type": "VEC3"
+        },
+        "triangles": 1744,
+        "uv_accessors": {
+          "bufferView": 2,
+          "componentType": 5126,
+          "count": 1148,
+          "type": "VEC2"
+        },
+        "vertices": 1148
+      },
+      {
+        "actual_vertex_color_present": false,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "bounds_max": [
+          4.304616451263428,
+          10.495748519897461,
+          3.1129822731018066
+        ],
+        "bounds_min": [
+          -4.565406799316406,
+          2.7747020721435547,
+          -4.421112537384033
+        ],
+        "material": "Cluster_Mat",
+        "normal_accessor": {
+          "bufferView": 5,
+          "componentType": 5126,
+          "count": 4236,
+          "type": "VEC3"
+        },
+        "triangles": 3378,
+        "uv_accessors": {
+          "bufferView": 6,
+          "componentType": 5126,
+          "count": 4236,
+          "type": "VEC2"
+        },
+        "vertices": 4236
+      }
+    ],
+    "name": "oak-medium-1-lod-0.glb"
+  },
+  {
+    "actual_asset_metadata": {
+      "extras": {
+        "modifications": "Split from oak.glb. One LOD per file; node transforms baked into the mesh (Y-up, metres, authored trunk-base pivot); display offsets removed; textures moved to external files."
+      },
+      "generator": "realistic_forest/scripts/extract-models.py",
+      "version": "2.0"
+    },
+    "actual_bounds_max": [
+      4.321400165557861,
+      10.489665985107422,
+      3.0380542278289795
+    ],
+    "actual_bounds_min": [
+      -4.624473571777344,
+      -0.022812478244304657,
+      -4.3951520919799805
+    ],
+    "actual_complete_bytes": 49508,
+    "actual_complete_sha256": "177c892c3035f0715ed0cfa19f079fdfee73e2f4597635437a048483a11fc387",
+    "actual_dimensions_m": [
+      8.945873737335205,
+      10.512478463351727,
+      7.43320631980896
+    ],
+    "actual_geometry_split_source_url": "https://raw.githubusercontent.com/danemadsen/realistic_forest/master/assets/models/oak-medium-1-lod-2.glb",
+    "actual_git_blob_sha1": "1696e3a0cbc73c37a588250be72e8c36cd4bc61c",
+    "actual_material_bindings": [
+      {
+        "actual_alpha_mode": "OPAQUE",
+        "actual_color": "../textures/oak/bark-mat-base-color.png",
+        "actual_double_sided": true,
+        "actual_met_rough": "../textures/oak/bark-mat-orm.png",
+        "actual_normal": "../textures/oak/bark-mat-normal.png",
+        "actual_occlusion": "../textures/oak/bark-mat-orm.png",
+        "actual_same_uv": true,
+        "material": "Bark_Mat"
+      },
+      {
+        "actual_alpha_mode": "BLEND",
+        "actual_color": "../textures/oak/cluster-mat-base-color.png",
+        "actual_double_sided": true,
+        "actual_met_rough": "../textures/oak/cluster-mat-orm.png",
+        "actual_normal": "../textures/oak/cluster-mat-normal.png",
+        "actual_occlusion": "../textures/oak/cluster-mat-orm.png",
+        "actual_same_uv": true,
+        "material": "Cluster_Mat"
+      }
+    ],
+    "actual_raw_file_local_only_not_in_audit_dir": true,
+    "actual_triangles": 1071,
+    "actual_uv_normal_accessors": [
+      {
+        "actual_vertex_color_present": false,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "bounds_max": [
+          1.3869234323501587,
+          7.880393028259277,
+          0.2703172564506531
+        ],
+        "bounds_min": [
+          -2.952911376953125,
+          -0.022812478244304657,
+          -2.9375457763671875
+        ],
+        "material": "Bark_Mat",
+        "normal_accessor": {
+          "bufferView": 1,
+          "componentType": 5126,
+          "count": 195,
+          "type": "VEC3"
+        },
+        "triangles": 294,
+        "uv_accessors": {
+          "bufferView": 2,
+          "componentType": 5126,
+          "count": 195,
+          "type": "VEC2"
+        },
+        "vertices": 195
+      },
+      {
+        "actual_vertex_color_present": false,
+        "attributes": [
+          "NORMAL",
+          "POSITION",
+          "TEXCOORD_0"
+        ],
+        "bounds_max": [
+          4.321400165557861,
+          10.489665985107422,
+          3.0380542278289795
+        ],
+        "bounds_min": [
+          -4.624473571777344,
+          2.772644281387329,
+          -4.3951520919799805
+        ],
+        "material": "Cluster_Mat",
+        "normal_accessor": {
+          "bufferView": 5,
+          "componentType": 5126,
+          "count": 1047,
+          "type": "VEC3"
+        },
+        "triangles": 777,
+        "uv_accessors": {
+          "bufferView": 6,
+          "componentType": 5126,
+          "count": 1047,
+          "type": "VEC2"
+        },
+        "vertices": 1047
+      }
+    ],
+    "name": "oak-medium-1-lod-2.glb"
+  }
+]

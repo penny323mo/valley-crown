@@ -1,0 +1,27 @@
+import fs from 'node:fs';import vm from 'node:vm';import path from 'node:path';import crypto from 'node:crypto';import {fileURLToPath} from 'node:url';
+const D=path.dirname(fileURLToPath(import.meta.url));
+const read=n=>fs.readFileSync(path.join(D,n),'utf8'),hash=s=>crypto.createHash('sha256').update(s).digest('hex');
+const helper=read('chunk-assembly.mjs'),current=JSON.parse(read('chunk-plan.json')),prior=JSON.parse(read('../vc-r366-r361-entry-stable-cache-prep/r361-entry-stable-plan.json')),old=JSON.parse(read('../vc-r366-r361-chunk-cache-source-prep/prior-r354-chunk-plan.json')),mf=read('candidate/native-only-manifest.json'),m=JSON.parse(mf),latest=JSON.parse(read('latest-selector.candidate.json')),boot=read('candidate/runtime/native-only-boot.mjs'),host=read('candidate/runtime/r83-startup-admission.mjs'),passive=read('candidate/passive-host-source.json'),selector=read('candidate/latest.mjs'),entry=read('candidate/'+latest.entry);
+const ctx=vm.createContext({ck:(ok,err)=>{if(!ok)throw Error(err);},current,prior,old,pack:m.pack});
+const report=vm.runInContext(helper+`
+const check=(c,p)=>{try{validateChunkPlan(c,p);return true;}catch{return false;}};
+const bad=(i,fields)=>({...current,chunks:current.chunks.map((r,k)=>k===i?{...r,...fields}:r)});
+({current_exact_accepted:check(current,pack),prior_entry_scheme_accepted:check(prior,{bytes:prior.whole_bytes,sha256:prior.whole_sha256}),old_anchor_scheme_accepted:check(old,{bytes:old.whole_bytes,sha256:old.whole_sha256}),bad_offset_rejected:!check(bad(3,{offset:current.chunks[3].offset+1}),pack),bad_order_rejected:!check(bad(1,{index:0}),pack),bad_path_rejected:!check(bad(1,{path:'../stale.bin'}),pack),bad_digest_rejected:!check(bad(1,{sha256:'a'.repeat(63)}),pack),bad_total_rejected:!check({...current,whole_bytes:current.whole_bytes+1},pack),unknown_schema_rejected:!check({...current,schema:'unknown'},pack),concurrency_limit:CHUNK_CONCURRENCY});
+`,ctx);
+const ck=(n,v)=>{if(!v)throw Error(n);report[n]=true};
+ck('all_validator_cases',Object.values(report).every(v=>v===true||v===2));
+ck('candidate_manifest_cap_and_digest',latest.manifest_bytes===Buffer.byteLength(mf)&&latest.manifest_bytes<=131072&&latest.manifest_sha256===hash(mf));
+ck('manifest_exact_plan',JSON.stringify(m.pack_chunks)===JSON.stringify(current)&&m.pack.sha256===latest.pack_sha256&&current.whole_sha256===latest.pack_sha256);
+ck('immutable_release_folder',latest.release_path==='releases/'+hash(mf)+'/'&&latest.entry==='frontier-four-r366-native-playable-private.html');
+ck('boot_exact_manifest_binding',boot.includes("MANIFEST_SHA='"+hash(mf)+"'")&&boot.includes('MANIFEST_BYTES='+latest.manifest_bytes));
+ck('exact_R367_loader_unmodified',hash(helper)==='ae7b85656fb845eaa018fd9949a32d9a600a68422b5ca32a27d90979cc2d415e'&&boot.includes(helper));
+ck('same_buffer_and_abort',helper.includes('const pack=new ArrayBuffer(p.bytes)')&&helper.includes('Promise.allSettled')&&helper.includes('controller.abort()')&&helper.includes('await sha(pack)===p.sha256'));
+ck('no_direct_full_pack_fetch',boot.includes('let pack=await assembleChunkedPack(m.pack_chunks,p,')&&!boot.includes('let pack=await bytes(p.path,p)'));
+ck('exclusive_native_adoption',boot.includes("e.copyToFS(p.path,pack,{schema:'vc-r179-exclusive-verified-mainpack/1'")&&boot.includes('adopted.actualSameBackingBuffer===true'));
+ck('passive_host_binding',hash(passive)===m.passive_host_source_sha256&&host.includes("QUALIFIED_RENDER_SOURCE_SHA256='"+m.passive_host_source_sha256+"'")&&hash(host)===m.files['runtime/r83-startup-admission.mjs'].sha256);
+ck('entry_boot_SRI',entry.includes('sha256-'+Buffer.from(hash(boot),'hex').toString('base64')));
+ck('entry_native_glue_SRI',entry.includes('sha256-'+Buffer.from(m.engine_glue.sha256,'hex').toString('base64')));
+ck('latest_cache_bypass_source',hash(selector)==='6bb65ece4f40d9d9291401fbe43b73edf70c3c3c09a86621718d31b3147a7e36'&&selector.includes("cache:'no-store'")&&selector.includes("url.searchParams.set('v',crypto.randomUUID())")&&selector.includes('location.replace(entry.href)')&&selector.includes('!navigator.serviceWorker?.controller'));
+ck('content_addressed_cache_source',helper.includes("cache:'force-cache'")&&helper.includes('await sha(target.subarray(row.offset,row.offset+row.bytes))===row.sha256'));
+report.actual_network=false;report.actual_browser=false;report.actual_host_billing=false;report.actual_validation_only=true;
+console.log(JSON.stringify(report,null,2));

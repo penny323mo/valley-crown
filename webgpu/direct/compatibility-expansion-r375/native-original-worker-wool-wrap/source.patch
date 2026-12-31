@@ -1,0 +1,166 @@
+--- a/frontier_r316_six_worker_wool.gd
++++ b/frontier_r316_six_worker_wool.gd
+@@ -50,11 +50,22 @@
+ var r316_last_frame:int=-1
+ var r316_last_scope:=false
+ 
++# R375: actual original 256px wool trouser and wrap surfaces only.
++const R375_EXTRA_WOOL:Dictionary={
++ "Wool_Brown":{"triangles":1476,"repeat":15.88361996111982,"degenerate":36,"scale":0.39348712795312724,"tint_gain":0.7026561761879474,"color":"res://art/native-r83-workers/vinish-farmer-detail-body_wool.jpg","normal":"res://art/native-r83-workers/vinish-farmer-detail-body_wool_normal.jpg"},
++ "Wrap_Wool":{"triangles":1260,"repeat":12.641948149853281,"degenerate":36,"scale":0.49438582771536965,"tint_gain":0.9594684210982963,"color":"res://art/native-r83-workers/vinish-farmer-detail-body_wrap.jpg","normal":"res://art/native-r83-workers/vinish-farmer-detail-body_wrap_normal.jpg"},
++}
++const R375_WOOL_MIN:=18.
++var r375_materials:Dictionary={}
++var r375_error:=""
++var r375_first_bound_tick:int=-1
++
+ func _r316_scope(v)->bool:
+  return ParallelScope.active_view(v) and v.sim.r218_identity() and not v.staff_overview and not v.orientation_suspended
+ 
+ func reset()->void:
+  super.reset()
++ r375_materials.clear();r375_error="";r375_first_bound_tick=-1
+  r325_auth_frames=0;r325_auth_bytes=0;r325_first_bound_tick=-1;r325_stage="awaiting_current_worker"
+  r316_auth_index=0;r316_auth_native=false;r316_ready=false;r316_verified.clear();r316_next_tick=0;r316_last_frame=-1;r316_last_scope=false
+ 
+@@ -138,8 +149,9 @@
+   var current:=_r316_current(v,id,true)
+   if current.is_empty():
+    _restore(bound[id]);bound.erase(id)
+-  elif current.height<R224WorkerLeather.MIN_PROJECTED:
+-   r224_worker_leather.restore(bound[id])
++  else:
++   if current.height<R224WorkerLeather.MIN_PROJECTED:r224_worker_leather.restore(bound[id])
++   if current.height<R375_WOOL_MIN:_r375_restore(bound[id])
+  if not error.is_empty():r325_stage="held";return
+  # Do not hold real opening art until arbitrary simulation tick 26.
+  # The actual own current actor and rig predicates still gate every
+@@ -192,6 +204,7 @@
+  # Wool has completed; load at most one additional genuine leather map
+  # or bind one currently owned visible authored body per process-frame.
+  if _r355_current_leather_step(chosen):return
++ if _r375_extra_wool_step(v,chosen):return
+  r316_next_tick=v.sim.ticks+13
+ 
+ func _r355_current_leather_step(chosen:Array)->bool:
+@@ -244,5 +257,118 @@
+     roles.append({"role":role,"actual_original_2k_color_normal_rough":[2048,2048,2048],"triangles":R193WorkerWool.ROLES[role].triangles,"actual_physical_design_uv_scale":R193WorkerWool.ROLES[role].scale,"actual_original_uv_degenerate_normal_gated":R193WorkerWool.ROLES[role].degenerate})
+    if roles.size()!=2:continue
+    var anim:AnimationPlayer=row.anim
+-   rows.append({"id":id,"actual_original_body_triangles":16816,"old_body_triangles":5150,"native_tool_triangles":264,"actual_same_skin_and_animation_object":true,"actual_same_body_pose_and_selection_node":true,"actual_native_clip":str(anim.current_animation),"actual_native_clip_position":anim.current_animation_position,"actual_logical_projected_height":current.height,"roles":roles,"r355_actual_current_original_leather":r224_worker_leather.current(self,row,current.height)})
+- return {"schema":"vc-r316-six-original-authored-worker-wool/1","actual_current_rows":rows,"source_geometry_sha256":ASSET_SHA,"source_native_rig_sha256":R316_NATIVE_RIG_SHA,"actual_source_authenticated":_r316_authenticated(),"r325_stage":r325_stage,"r325_actual_auth_process_jobs":r325_auth_frames,"r325_actual_authenticated_bytes":r325_auth_bytes,"r325_first_successful_native_bind_tick":r325_first_bound_tick,"r325_actual_uploaded_texture_count":r193_worker_wool.textures.size(),"r325_actual_source_detail_prepared":detail_mesh!=null,"actual_web_packed_files_verified":r316_verified.size(),"bound_cap":R316_CAP,"ready":r316_ready,"r355_exact_original_leather_enabled":r224_worker_leather.enabled(),"r355_exact_original_leather_uploaded":r224_worker_leather.textures.size(),"r355_exact_original_leather_error":r224_worker_leather.error,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false,"error":error}
++   rows.append({"id":id,"actual_original_body_triangles":16816,"old_body_triangles":5150,"native_tool_triangles":264,"actual_same_skin_and_animation_object":true,"actual_same_body_pose_and_selection_node":true,"actual_native_clip":str(anim.current_animation),"actual_native_clip_position":anim.current_animation_position,"actual_logical_projected_height":current.height,"roles":roles,"r355_actual_current_original_leather":r224_worker_leather.current(self,row,current.height),"r375_actual_current_original_extra_wool":_r375_current_roles(row,current.height)})
++ return {"schema":"vc-r316-six-original-authored-worker-wool/1","actual_current_rows":rows,"source_geometry_sha256":ASSET_SHA,"source_native_rig_sha256":R316_NATIVE_RIG_SHA,"actual_source_authenticated":_r316_authenticated(),"r325_stage":r325_stage,"r325_actual_auth_process_jobs":r325_auth_frames,"r325_actual_authenticated_bytes":r325_auth_bytes,"r325_first_successful_native_bind_tick":r325_first_bound_tick,"r325_actual_uploaded_texture_count":r193_worker_wool.textures.size(),"r325_actual_source_detail_prepared":detail_mesh!=null,"actual_web_packed_files_verified":r316_verified.size(),"bound_cap":R316_CAP,"ready":r316_ready,"r355_exact_original_leather_enabled":r224_worker_leather.enabled(),"r355_exact_original_leather_uploaded":r224_worker_leather.textures.size(),"r355_exact_original_leather_error":r224_worker_leather.error,"r375_new_wool_error":r375_error,"r375_first_current_bound_tick":r375_first_bound_tick,"r375_added_raw_assets":0,"r375_added_texture_uploads":0,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false,"error":error}
++
++# Existing live role source/hash/UV guard, no new asset, no extra uploads.
++# Restore only the override owned by this six-only adapter; the inherited
++# R316 two faction cloth and R355 leather roles keep their exact objects.
++func _r375_restore(row:Dictionary)->void:
++ if not row.has("r375_extra_wool"):return
++ var body:MeshInstance3D=row.body
++ if is_instance_valid(body) and body.mesh==detail_mesh:
++  for slot:int in row.r375_extra_wool:
++   var role:Dictionary=row.r375_extra_wool[slot]
++   if body.get_surface_override_material(slot)==role.material:body.set_surface_override_material(slot,role.old_override)
++ row.r375_extra_wool.clear()
++
++func _restore(row:Dictionary)->void:
++ _r375_restore(row)
++ super._restore(row)
++
++func _r375_exact_maps()->bool:
++ if R193WorkerWool.ShaderSource.code.sha256_text()!=R193WorkerWool.SHADER_SHA:return false
++ for pin:Dictionary in R193WorkerWool.PINS:
++  var tex:Texture2D=r193_worker_wool.textures.get(pin.key)
++  if not r193_worker_wool._same_texture(tex,pin):return false
++ return true
++
++func _r375_tint(original:StandardMaterial3D,spec:Dictionary)->Vector3:
++ # Design-only median gain compensates source neutral texture changes;
++ # preserve relative authored brown pigment without copying the old pixels.
++ var c:Color=original.albedo_color
++ return Vector3(c.r,c.g,c.b)*float(spec.tint_gain)
++
++func _r375_source_slot(slot:int,role:String)->StandardMaterial3D:
++ if not R375_EXTRA_WOOL.has(role) or slot<0 or slot>=body_material_slots.size() or body_material_slots[slot]!=role or detail_mesh==null:return null
++ var spec:Dictionary=R375_EXTRA_WOOL[role]
++ var source:=detail_mesh.surface_get_material(slot) as StandardMaterial3D
++ if source==null or source.resource_name!=role or _triangles(detail_mesh,slot)!=int(spec.triangles):return null
++ if source.albedo_texture==null or source.normal_texture==null or source.albedo_texture.get_size()!=Vector2(256,256) or source.normal_texture.get_size()!=Vector2(256,256):return null
++ if source.albedo_texture.resource_path!=spec.color or source.normal_texture.resource_path!=spec.normal or ResourceLoader.load(spec.color)!=source.albedo_texture or ResourceLoader.load(spec.normal)!=source.normal_texture:return null
++ if not source.normal_enabled or absf(source.roughness-.95)>.01 or source.metallic!=0. or source.cull_mode!=BaseMaterial3D.CULL_BACK or source.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED or source.uv1_triplanar or not source.uv1_scale.is_equal_approx(Vector3.ONE):return null
++ var a:Array=detail_mesh.surface_get_arrays(slot)
++ var p:PackedVector3Array=a[Mesh.ARRAY_VERTEX];var uv:PackedVector2Array=a[Mesh.ARRAY_TEX_UV];var ta:PackedFloat32Array=a[Mesh.ARRAY_TANGENT];var ix:PackedInt32Array=a[Mesh.ARRAY_INDEX]
++ if uv.size()!=p.size() or ta.size()!=p.size()*4 or absf(_r115_rest_repeat(slot)-float(spec.repeat))>.03:return null
++ var deg:int=0
++ for i:int in range(0,ix.size(),3):
++  if absf((uv[ix[i+1]]-uv[ix[i]]).cross(uv[ix[i+2]]-uv[ix[i]]))*.5<=1.e-10:deg+=1
++ if deg!=int(spec.degenerate):return null
++ return source
++
++func _r375_expected_material(slot:int,role:String,source:StandardMaterial3D)->ShaderMaterial:
++ if not _r375_exact_maps():return null
++ var key:Array=[slot,source.get_instance_id()]
++ if r375_materials.has(key):return r375_materials[key]
++ var spec:Dictionary=R375_EXTRA_WOOL[role]
++ var m:=ShaderMaterial.new();m.shader=R193WorkerWool.ShaderSource
++ var parameters:Dictionary={"wool_color":r193_worker_wool.textures.color,"wool_normal":r193_worker_wool.textures.normal,"wool_rough":r193_worker_wool.textures.rough,"faction_dye":_r375_tint(source,spec),"physical_scale":float(spec.scale),"source_specular":source.metallic_specular}
++ for k:String in parameters:m.set_shader_parameter(k,parameters[k])
++ for k:String in parameters:
++  if m.get_shader_parameter(k)!=parameters[k]:return null
++ r375_materials[key]=m
++ return m
++
++func _r375_exact_row(row:Dictionary,slot:int,entry:Dictionary)->bool:
++ var role:String=body_material_slots[slot]
++ if not R375_EXTRA_WOOL.has(role):return false
++ var body:MeshInstance3D=row.body;var source:StandardMaterial3D=entry.source;var m:ShaderMaterial=entry.material
++ if not _r115_current_body(row,body) or body.get_surface_override_material(slot)!=m or body.get_active_material(slot)!=m or source!=body.mesh.surface_get_material(slot) or m.shader!=R193WorkerWool.ShaderSource:return false
++ var spec:Dictionary=R375_EXTRA_WOOL[role]
++ if m.get_shader_parameter("faction_dye")!=_r375_tint(source,spec) or absf(float(m.get_shader_parameter("physical_scale"))-float(spec.scale))>.00001:return false
++ if not _r375_exact_maps():return false
++ for pin:Dictionary in R193WorkerWool.PINS:
++  if m.get_shader_parameter("wool_"+pin.key)!=r193_worker_wool.textures[pin.key]:return false
++ return true
++
++func _r375_current_roles(row:Dictionary,height:float)->Array:
++ if height<R375_WOOL_MIN or not row.has("r375_extra_wool") or row.r375_extra_wool.size()!=2:return []
++ var result:Array=[]
++ for slot:int in row.r375_extra_wool:
++  var entry:Dictionary=row.r375_extra_wool[slot]
++  if not _r375_exact_row(row,slot,entry):return []
++  var role:String=body_material_slots[slot];var spec:Dictionary=R375_EXTRA_WOOL[role]
++  result.append({"role":role,"old_source_color_and_normal_pixels":[256,256],"actual_original_2k_color_normal_rough_pixels":[2048,2048,2048],"actual_role_triangles":spec.triangles,"actual_original_authored_uv_degenerate_normal_gated":spec.degenerate,"actual_existing_shared_map_objects":true,"actual_same_native_skin_animation_tools":true,"original_tint":entry.source.albedo_color.to_html(false),"design_median_gain":spec.tint_gain,"design_uv_scale":spec.scale})
++ return result
++
++func _r375_extra_wool_step(v,chosen:Array)->bool:
++ if not r375_error.is_empty() or not _r375_exact_maps():return false
++ for a:Dictionary in chosen:
++  if not bound.has(a.id) or a.height<R375_WOOL_MIN:continue
++  var row:Dictionary=bound[a.id];var body:MeshInstance3D=row.body
++  # The current native selection, animation, tools, exact R316 faction
++  # wool slots and original body must still be present. No visibility scope widen.
++  if a.body!=body or not _r115_current_body(row,body) or not is_instance_valid(row.r316_selection) or row.actor.get_node_or_null("Selection")!=row.r316_selection:continue
++  if not row.has("r193_cloth") or row.r193_cloth.size()!=2:continue
++  var base_cloth_good:bool=true
++  for base_slot:int in row.r193_cloth:
++   if not _r316_current_material(row,base_slot):base_cloth_good=false;break
++  if not base_cloth_good:continue
++  var existing:=_r375_current_roles(row,a.height)
++  if existing.size()==2:continue
++  _r375_restore(row)
++  var replacements:Dictionary={}
++  for role:String in R375_EXTRA_WOOL:
++   var slot:int=body_material_slots.find(role);var source:=_r375_source_slot(slot,role)
++   if source==null or body.get_active_material(slot)!=source or body.get_surface_override_material(slot)!=null:r375_error="exact original native wool slot held: "+role;return false
++   var m:=_r375_expected_material(slot,role,source)
++   if m==null:r375_error="exact original 2K reused wool map held: "+role;return false
++   replacements[slot]={"source":source,"material":m,"old_override":body.get_surface_override_material(slot)}
++  if replacements.size()!=2:return false
++  row["r375_extra_wool"]=replacements
++  for slot:int in replacements:body.set_surface_override_material(slot,replacements[slot].material)
++  if _r375_current_roles(row,a.height).size()!=2:
++   _r375_restore(row);r375_error="exact current native extra wool assignment held";return true
++  if r375_first_bound_tick<0:r375_first_bound_tick=v.sim.ticks
++  return true
++ return false

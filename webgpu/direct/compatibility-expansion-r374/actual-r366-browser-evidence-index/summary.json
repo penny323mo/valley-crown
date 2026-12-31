@@ -1,0 +1,406 @@
+{
+  "actual_browser_run_once": true,
+  "actual_completed_site_event_time": {
+    "done": true,
+    "footprint_count": 19,
+    "id": 5,
+    "kind": "barracks",
+    "legacy_pad": false,
+    "native_work_duration_spec": 19,
+    "owner": 0,
+    "queue_count": 0,
+    "rally_set": false,
+    "work_remaining": 0
+  },
+  "actual_full_receipt_bytes": 8015979,
+  "actual_full_receipt_preserved": true,
+  "actual_full_receipt_sha256": "e1098e12cee4036bc52bafb9778296fd6df3f256c0f26a86aa31b25accc32263",
+  "actual_move_down_diagnostic": {
+    "actual_compact_age_at_down_ms": 82.90000000596046,
+    "actual_down_minus_observation_ms": 2436.800000011921
+  },
+  "actual_native_barracks_masonry_hold": "R354 current actual native binder/observer not qualified, or current complete same-site/visibility/raw bracket/clear crop failed; no art claim",
+  "actual_native_before_training_bank": [
+    171,
+    144,
+    80
+  ],
+  "actual_native_completed_site_inspection_pass": true,
+  "actual_new_spear_arrived": true,
+  "actual_new_spear_event_time_selection": {
+    "actor": 64,
+    "qualified": true
+  },
+  "actual_new_spear_move_pass": true,
+  "actual_new_spear_visible_candidate": {
+    "cargo": 0,
+    "id": 64,
+    "kind": "spear",
+    "mode": "idle",
+    "native_classifier_direct_id": 64,
+    "stationary_across_ticks": false
+  },
+  "actual_paid_site_exact": {
+    "actual_new_owned_site_append": true,
+    "actual_pay_function_traced": false,
+    "actual_placement_feedback_paid": true,
+    "native_paid_placement_ack": true,
+    "native_payment_contract": "native _build_site appends this site only after _pay succeeds",
+    "native_site": {
+      "actual_current_visible_assigned_builder": {
+        "cargo": 0,
+        "cell": [
+          41,
+          -115
+        ],
+        "goal": [
+          45,
+          -109
+        ],
+        "id": 1,
+        "kind": "worker",
+        "mode": "build",
+        "path_count": 10,
+        "path_cursor": 0
+      },
+      "cell": [
+        45,
+        -106
+      ],
+      "done": false,
+      "footprint": [
+        [
+          45,
+          -108
+        ],
+        [
+          46,
+          -108
+        ],
+        [
+          47,
+          -108
+        ],
+        [
+          44,
+          -107
+        ],
+        [
+          45,
+          -107
+        ],
+        [
+          46,
+          -107
+        ],
+        [
+          47,
+          -107
+        ],
+        [
+          43,
+          -106
+        ],
+        [
+          44,
+          -106
+        ],
+        [
+          45,
+          -106
+        ],
+        [
+          46,
+          -106
+        ],
+        [
+          47,
+          -106
+        ],
+        [
+          43,
+          -105
+        ],
+        [
+          44,
+          -105
+        ],
+        [
+          45,
+          -105
+        ],
+        [
+          46,
+          -105
+        ],
+        [
+          43,
+          -104
+        ],
+        [
+          44,
+          -104
+        ],
+        [
+          45,
+          -104
+        ]
+      ],
+      "footprint_count": 19,
+      "id": 5,
+      "kind": "barracks",
+      "legacy_pad": false,
+      "native_cost_spec": [
+        0,
+        70,
+        0
+      ],
+      "native_work_duration_spec": 19,
+      "owner": 0,
+      "queue": [],
+      "queue_count": 0,
+      "rally_current_visible_cell": [],
+      "rally_set": false,
+      "work_remaining": 19
+    },
+    "observed_bank_after": [
+      131,
+      64,
+      32
+    ],
+    "observed_bank_before": [
+      131,
+      134,
+      32
+    ],
+    "observed_bank_delta": [
+      0,
+      70,
+      0
+    ],
+    "observed_bank_delta_matches_cost_spec": true,
+    "payment_inferred_from_bank_delta": false,
+    "requested_cell_equals_actual_site": true,
+    "requested_current_visible_cell": [
+      45,
+      -106
+    ]
+  },
+  "actual_training_after_inspection_bank": [
+    141,
+    132,
+    88
+  ],
+  "actual_training_net_bank_delta": null,
+  "actual_training_source_normal_fee": [
+    30,
+    20,
+    0
+  ],
+  "art_and_gameplay_flags": {
+    "actual_R354_dense_tree_bracket_qualified": true,
+    "actual_R354_original_keep_wood_iron_bracket_qualified": false,
+    "actual_R354_product_visual_attempted": true,
+    "actual_R359_new_paid_spear_art_bracket_qualified": false,
+    "actual_R366_horse_not_purchased_in_this_witness": true,
+    "actual_R366_paid_barracks_roof_door_bracket_qualified": false,
+    "actual_arrival_pass": false,
+    "actual_authoritative_site_completion_literal_zero": true,
+    "actual_authoritative_site_completion_pass": true,
+    "actual_barracks_armed": true,
+    "actual_browser_run": true,
+    "actual_build_mode_finished_observed": true,
+    "actual_cap_bracket_qualified": true,
+    "actual_construction_completion_unverified": false,
+    "actual_construction_progress_visual_pending_manual_review": false,
+    "actual_exact_event_time_debit_seen": true,
+    "actual_forecourt_bracket_qualified": true,
+    "actual_foundation_visual_pending_manual_review": false,
+    "actual_gameplay_paid_pass": true,
+    "actual_host_aim_stale_at_move_new_paid_spear_toward_visible_front": true,
+    "actual_host_aim_stale_at_place_native_barracks": true,
+    "actual_host_aim_stale_at_select_new_paid_spear": true,
+    "actual_host_compact_age_diagnostic_only_at_down": true,
+    "actual_hud_geometry_bracket_qualified": true,
+    "actual_hud_portrait_before_or_selected_qualified": true,
+    "actual_idle_soldier_selection_pass": false,
+    "actual_later_cartway_bracket_qualified": true,
+    "actual_later_pine_fallback_bracket_qualified": false,
+    "actual_masonry_bracket_qualified": true,
+    "actual_move_aim_fresh_at_down": false,
+    "actual_move_pass": false,
+    "actual_native_event_time_dispatch_authoritative": true,
+    "actual_native_local_footprint_event_time_clear": true,
+    "actual_native_locally_clear_candidate_observed": true,
+    "actual_native_move_dispatch_pass": false,
+    "actual_native_route_compact_selected_crosscheck": true,
+    "actual_native_selection_dispatch_pass": false,
+    "actual_native_spear_queue_depleted": true,
+    "actual_native_worker_shortcut_dispatch_pass": true,
+    "actual_new_spear_arrived": true,
+    "actual_new_spear_move_pass": true,
+    "actual_new_spear_observed": true,
+    "actual_new_spear_selected": true,
+    "actual_opening_cartway_bracket_qualified": true,
+    "actual_opening_cartway_pre_qualified": true,
+    "actual_opening_pine_fallback_bracket_qualified": false,
+    "actual_opening_pine_fallback_pre_qualified": true,
+    "actual_opening_raster_captured_immediately": true,
+    "actual_paid_barracks_dispatch_pass": true,
+    "actual_paid_barracks_masonry_bracket_qualified": false,
+    "actual_paid_spear_queue_pass": true,
+    "actual_pause_return_pass": false,
+    "actual_prior_barracks_candidate_not_frozen": true,
+    "actual_route_pass": true,
+    "actual_same_R330_opening_ground_projection": true,
+    "actual_screenshot_pass": true,
+    "actual_selection_aim_fresh_at_down": false,
+    "actual_selection_pass": true,
+    "actual_stale_aim_inconclusive": false,
+    "actual_terrain_bracket_qualified": true,
+    "actual_title_atlas_geometry_bracket_qualified": true,
+    "actual_title_font_runtime_binding_metadata_qualified": true,
+    "actual_title_font_source_coverage_qualified": true,
+    "actual_title_screenshot_pass": true,
+    "actual_training_atomic_fee_callback_traced": false,
+    "actual_training_exact_net_30food20wood_seen": false,
+    "actual_woodland_bracket_qualified": false,
+    "actual_woodland_packed_auth_bracket_qualified": true,
+    "actual_worker_2k_bracket_qualified": true,
+    "actual_worker_selection_pass": true
+  },
+  "blocked_phase": null,
+  "browser_errors_count": 0,
+  "elapsed_seconds": 484.1195157040056,
+  "export_sha256": "f500b24ae6b48ff8c5c88dce395a50918a2948313973db5eef8bfb077f85c7a2",
+  "failure": null,
+  "import_sha256": "3d89bfbe73dac4910a0805ec793df36bf0c20ab7626a42368db77afc5c1a74db",
+  "original_raster_receipts": {
+    "actual_R354_product_visual": {
+      "actual_pixels": true,
+      "path": "actual-next-six-product-visual-1280x720.png",
+      "raster": [
+        1280,
+        720
+      ],
+      "sha256": "42204d21761926fd5156ecf9e561358bfd94bba894ae4290cf8fecea333b6d56"
+    },
+    "actual_barracks_armed_screenshot": {
+      "actual_pixels": true,
+      "path": "actual-next-six-armed-barracks-1280x720.png",
+      "raster": [
+        1280,
+        720
+      ],
+      "sha256": "6a08948630ec65a402d52b4d4e8ecb05bf14a7fa1f6147bbd0cf93944c0effbb"
+    },
+    "actual_later_art_screenshot": {
+      "actual_pixels": true,
+      "path": "actual-next-six-later-art-1280x720.png",
+      "raster": [
+        1280,
+        720
+      ],
+      "sha256": "3f74f9a3873831575923b831784f5cab81f355447987a60c20133cb1267531b7"
+    },
+    "actual_new_spear_arrival_screenshot": {
+      "actual_native_tick": 483,
+      "actual_pixels": true,
+      "path": "actual-next-six-new-spear-arrived-1280x720.png",
+      "raster": [
+        1280,
+        720
+      ],
+      "sha256": "c4e9a27aa3738e98827890143aeea8e736e5f76d4adbfe90ecdc126043386759"
+    },
+    "actual_new_spear_screenshot": {
+      "actual_pixels": true,
+      "path": "actual-next-six-new-spear-selected-1280x720.png",
+      "raster": [
+        1280,
+        720
+      ],
+      "sha256": "2dc05038682adab50665b8b519372b0b56c117405b1a081fb2c5cd2c4a934bd0"
+    },
+    "actual_opening_raster_raw": {
+      "actual_pixels": true,
+      "path": "actual-next-six-opening-1280x720.png",
+      "raster": [
+        1280,
+        720
+      ],
+      "sha256": "3967f9f305d9ace6667142396a70281b1d2c0a0f3f347afb53526a1fe955ed16"
+    },
+    "actual_training_queue_screenshot": {
+      "actual_native_tick": 345,
+      "actual_pixels": true,
+      "path": "actual-next-six-paid-spear-queue-1280x720.png",
+      "raster": [
+        1280,
+        720
+      ],
+      "sha256": "a2869d72bdc57f18be8dd2385e598f63ebcef2d8a528221656170f53bf9be672"
+    },
+    "completion_screenshot": {
+      "actual_native_tick": 294,
+      "actual_pixels": true,
+      "path": "actual-next-six-barracks-builder-finished-1280x720.png",
+      "raster": [
+        1280,
+        720
+      ],
+      "sha256": "483d794a4ba190cca16eebcd73b7e83462dd79b8b8f9bbd8bfe3bc6ae3f9e405"
+    },
+    "foundation_screenshot": {
+      "actual_native_tick": 89,
+      "actual_pixels": true,
+      "path": "actual-next-six-barracks-paid-foundation-1280x720.png",
+      "raster": [
+        1280,
+        720
+      ],
+      "sha256": "21da62eeba35f4f0733a915ad9b07438d066e647662660d59e0ed76adb86958c"
+    },
+    "progress_screenshot": {
+      "actual_native_tick": 114,
+      "actual_pixels": true,
+      "path": "actual-next-six-barracks-progress-1280x720.png",
+      "raster": [
+        1280,
+        720
+      ],
+      "sha256": "911bf3cdd7b6915785fd5715cb02ea3b1049803d4be2c5eb38e4a6351ad9e250"
+    },
+    "screenshot": {
+      "actual_native_tick_bracket": [
+        7,
+        33
+      ],
+      "actual_pixels": true,
+      "path": "actual-next-six-opening-1280x720.png",
+      "qualified": true,
+      "raster": [
+        1280,
+        720
+      ],
+      "sha256": "3967f9f305d9ace6667142396a70281b1d2c0a0f3f347afb53526a1fe955ed16"
+    },
+    "title_screenshot": {
+      "actual_pixels": true,
+      "path": "actual-next-native-single-screen-title-1280x720.png",
+      "raster": [
+        1280,
+        720
+      ],
+      "sha256": "4f41c963818ef299e89888f438895a315715fed01f408c154c542d7a32123d65"
+    }
+  },
+  "pack_sha256": "0660afd54c50a7a99081821f1bd5669b63834af573fc61b9f9c23364d0851cc9",
+  "pass": true,
+  "phone_verified": false,
+  "private": true,
+  "public": false,
+  "schema": "vc-r374-r366-final-browser-evidence-index/1",
+  "source_sha256": "d8d7d45428fb4d9512064ba65d1345d4fe616d5a71d4b027f2cf77418f0c5d38",
+  "stage_sha256": "9a981e0e7f5f252ff7e4f84c6e17368d6fed0ffbbcabf861f228e76a9efc10b2"
+}

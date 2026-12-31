@@ -1,0 +1,57 @@
+--- a/frontier_r293_six_woodland.gd
++++ b/frontier_r293_six_woodland.gd
+@@ -37,7 +37,8 @@
+ const R368_SHADOW_MARGIN_M:=1.70
+ const R368_RECEIVER_BELOW_GROUND_M:=.35
+ const R368_MAX_SHADOW_CELLS:=256
+-const R368_SHADOW_LIGHT_ROTATION:=Vector3(-47.,40.,0.)
++const R379_DAYLIGHT_ELEVATION:=50.
++const R379_DAYLIGHT_SHOULDER:=32.
+ var r293_bound:Dictionary={}
+ var r293_rejected:Dictionary={}
+ var r293_model:int=0
+@@ -552,11 +553,34 @@
+ # No expensive source texture reload; cache immutable geometry and exact
+ # native sun vector, revalidate current native cells each refresh. On fog,
+ # changed light/material/pose or provisional source, go OFF immediately.
++# The composed R368 daylight doesn't use the obsolete (-47,40,0) sun.
++# Authenticate the exact scene's actual single native light, owner and
++# fixed native camera offset; recompute the same configured shoulder ray.
++# Do not authorize arbitrary sun rotations or relax swept fog checks.
++func _r379_daylight_current(v,sun:DirectionalLight3D)->bool:
++	if not _r293_scope(v) or not is_instance_valid(sun) or sun!=v.r142_light_sun or sun.get_parent()!=v.world or v.r142_light_light_model!=v.sim.get_instance_id() or not v.r142_light_light_reason.is_empty():return false
++	var holder:WorldEnvironment=v.r142_light_environment
++	if not is_instance_valid(holder) or holder.get_parent()!=v.world or holder.environment==null or not is_instance_valid(v.camera) or v.camera.get_parent()!=v.world or v.camera.projection!=Camera3D.PROJECTION_ORTHOGONAL:return false
++	var native_offset:Vector3=v.default_match_camera_offset(v.seat)
++	var camera_back:Vector3=v.camera.global_transform.basis.z
++	if not native_offset.is_finite() or native_offset.length_squared()<.001 or not camera_back.is_finite() or camera_back.length_squared()<.001 or not camera_back.normalized().is_equal_approx(native_offset.normalized()):return false
++	var flat_back:=Vector2(camera_back.x,camera_back.z)
++	if flat_back.length_squared()<.001:return false
++	var expected:=Vector3(-R379_DAYLIGHT_ELEVATION,wrapf(rad_to_deg(atan2(flat_back.x,flat_back.y))+R379_DAYLIGHT_SHOULDER,-180.,180.),0.)
++	if not v.r368_light_rotation.is_equal_approx(expected) or not sun.rotation_degrees.is_equal_approx(expected) or not sun.shadow_enabled:return false
++	var env:Environment=holder.environment
++	var prior:Dictionary=v.r142_light_light_prior
++	if prior.is_empty() or not sun.light_color.is_equal_approx(Color("#fff0de")) or not is_equal_approx(sun.light_energy,1.04) or env.ambient_light_source!=Environment.AMBIENT_SOURCE_COLOR or not env.ambient_light_color.is_equal_approx(Color("#c5c9c7")) or not is_equal_approx(env.ambient_light_energy,.67):return false
++	if not is_equal_approx(sun.shadow_opacity,.84) or not is_equal_approx(sun.shadow_blur,1.35) or sun.directional_shadow_mode!=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS or not is_equal_approx(sun.directional_shadow_split_1,.36) or not is_equal_approx(sun.directional_shadow_max_distance,float(prior.get("shadow_max_distance",-1.))) or sun.light_cull_mask!=int(prior.get("light_cull_mask",-1)):return false
++	# The actual world-space projection must still be the exact transformed
++	# existing light. Its local and world bases agree in this native scene.
++	return sun.global_transform.basis.z.normalized().is_equal_approx(sun.transform.basis.z.normalized())
++
+ func _r368_update_native_shadow(v,id:int,row:Dictionary):
+ 	if row.get("r357_early",false) or not row.get("r353_dense",false) or not r338_beech.ready:
+ 		_r368_shadow_mode(row,false);return
+ 	var sun:DirectionalLight3D=v.r142_light_sun
+-	if not is_instance_valid(sun) or sun.get_parent()!=v.world or v.r142_light_light_model!=v.sim.get_instance_id() or not sun.shadow_enabled or not sun.rotation_degrees.is_equal_approx(R368_SHADOW_LIGHT_ROTATION) or (sun.light_cull_mask & int(row.layers))==0:
++	if not _r379_daylight_current(v,sun) or (sun.light_cull_mask & int(row.layers))==0:
+ 		_r368_shadow_mode(row,false);return
+ 	var ray:Vector3=-sun.global_transform.basis.z.normalized()
+ 	if ray.y>=-.30 or row.nodes.size()!=R353_DENSE_TREES*3 or row.r348_planned_local_poses.size()!=row.nodes.size():
+@@ -590,7 +614,7 @@
+ 	var actual:bool=row.get("r368_shadow_on",false)
+ 	var cells:Array=row.get("r368_shadow_cells",[])
+ 	if actual:
+-		actual=not cells.is_empty() and cells.all(func(c):return _current(v,c))
++		actual=_r379_daylight_current(v,v.r142_light_sun) and not cells.is_empty() and cells.all(func(c):return _current(v,c))
+ 		for node:MeshInstance3D in row.nodes:
+ 			if not is_instance_valid(node) or node.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_ON:actual=false;break
+ 	return {"actual_mature_native_directional_caster_enabled":actual,"actual_current_conservative_projection_cells":cells.size() if actual else 0,"actual_source_shadow_node_count":row.nodes.size() if actual else 0,"world_receiver_margin_m":R368_SHADOW_MARGIN_M,"actual_real_shadow_raster_verified":false,"actual_geometry_or_native_footprint_changed":false,"original_low_resolution_normal_ceiling_retained":true}

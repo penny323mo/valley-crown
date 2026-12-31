@@ -1,0 +1,134 @@
+{
+  "R15_first_cold_pack_wasm_bytes": 320876850,
+  "actual_R366_pack_sha256": "0660afd54c50a7a99081821f1bd5669b63834af573fc61b9f9c23364d0851cc9",
+  "actual_base_plan_receipt_sha256": "16683f45399b41dd3992ad243bab3470f197f66b9f84e4008fd3da31c6546c31",
+  "actual_bound_R366_stage_sha256": "9a981e0e7f5f252ff7e4f84c6e17368d6fed0ffbbcabf861f228e76a9efc10b2",
+  "actual_browser": false,
+  "actual_chunks_written": false,
+  "actual_ci": false,
+  "actual_duplicate_pack_written": false,
+  "actual_extent_count": 128,
+  "actual_host_billing": false,
+  "actual_host_cache": false,
+  "actual_independent_byte_reconstruction": true,
+  "actual_js_syntax_pass": true,
+  "actual_live_pointer": false,
+  "actual_local_static_validation": {
+    "actual_browser": false,
+    "actual_host_billing": false,
+    "actual_network": false,
+    "actual_validation_only": true,
+    "all_validator_cases": true,
+    "bad_digest_rejected": true,
+    "bad_offset_rejected": true,
+    "bad_order_rejected": true,
+    "bad_path_rejected": true,
+    "bad_total_rejected": true,
+    "boot_exact_manifest_binding": true,
+    "candidate_manifest_cap_and_digest": true,
+    "concurrency_limit": 2,
+    "content_addressed_cache_source": true,
+    "current_exact_accepted": true,
+    "entry_boot_SRI": true,
+    "entry_native_glue_SRI": true,
+    "exact_R367_loader_unmodified": true,
+    "exclusive_native_adoption": true,
+    "immutable_release_folder": true,
+    "latest_cache_bypass_source": true,
+    "manifest_exact_plan": true,
+    "no_direct_full_pack_fetch": true,
+    "old_anchor_scheme_accepted": true,
+    "passive_host_binding": true,
+    "prior_entry_scheme_accepted": true,
+    "same_buffer_and_abort": true,
+    "unknown_schema_rejected": true
+  },
+  "actual_network": false,
+  "actual_novel_extents": 4,
+  "actual_phone": false,
+  "actual_public": false,
+  "actual_r367_loader_receipt_sha256": "2597b712bb430a7516d21ed42a0312e65a66702c17b85d3470b06439ed188bdd",
+  "actual_reused_bytes": 281171216,
+  "actual_reused_extents": 124,
+  "actual_site_tree": false,
+  "actual_source_verification_sha256": "640d98672c2834737e9d0b0580c88ffbf2de49887b5b9c82aeca38687dce07f5",
+  "candidate_manifest_bytes": 47309,
+  "candidate_manifest_sha256": "dd626e00332db05a12ec4fe53eaa4d0728fa85b7d1074a20c1de5768e48204b3",
+  "files": {
+    "README.md": {
+      "bytes": 2276,
+      "sha256": "0e3aac428981833a74efd9251bdd12b8efcca0800014bcdcc87b4cf9962d07d6"
+    },
+    "actual-source-verify.json": {
+      "bytes": 3375,
+      "sha256": "640d98672c2834737e9d0b0580c88ffbf2de49887b5b9c82aeca38687dce07f5"
+    },
+    "bind.py": {
+      "bytes": 12121,
+      "sha256": "978c007dfde31c84833cd38432e7ef848d7a7f701b0997ec3243195c90d8ef82"
+    },
+    "candidate/frontier-four-r366-native-playable-private.html": {
+      "bytes": 2995,
+      "sha256": "a9d0f8fdde4901873cc23a388f7690ef2b59a600a7419fc50e9e0f6019207ceb"
+    },
+    "candidate/latest-index.html": {
+      "bytes": 534,
+      "sha256": "fe908749a4863d202e3893854ae154d9a6919cd02a350b92ea06d3edd095b097"
+    },
+    "candidate/latest.mjs": {
+      "bytes": 3305,
+      "sha256": "6bb65ece4f40d9d9291401fbe43b73edf70c3c3c09a86621718d31b3147a7e36"
+    },
+    "candidate/native-only-manifest.json": {
+      "bytes": 47309,
+      "sha256": "dd626e00332db05a12ec4fe53eaa4d0728fa85b7d1074a20c1de5768e48204b3"
+    },
+    "candidate/passive-host-source.json": {
+      "bytes": 588,
+      "sha256": "dbd61b18c0a1d3e6a56c675e5e8f10aab43337eccf60a0edd9522822a2e6a5db"
+    },
+    "candidate/release-files-required.json": {
+      "bytes": 1587,
+      "sha256": "0fbaf7646de8b74b21c2010f1c30591891da9e52f20a64d67d315f9d07b7ec3e"
+    },
+    "candidate/runtime/native-only-boot.mjs": {
+      "bytes": 14373,
+      "sha256": "a03597d685b05d810a7c7376b8b34bb96e0890348e70872cb10402823aa8097f"
+    },
+    "candidate/runtime/r83-startup-admission.mjs": {
+      "bytes": 26113,
+      "sha256": "950a8ce16b79eb5ffb5025ff702a917ce3239360f4afc3162074942f5b4b6477"
+    },
+    "chunk-assembly.mjs": {
+      "bytes": 5345,
+      "sha256": "ae7b85656fb845eaa018fd9949a32d9a600a68422b5ca32a27d90979cc2d415e"
+    },
+    "chunk-plan.json": {
+      "bytes": 34066,
+      "sha256": "844d6c773ecf43022068ebd30a6d89c84f76e37aa6b87aa3673a9c2c149f23e7"
+    },
+    "latest-selector.candidate.json": {
+      "bytes": 500,
+      "sha256": "7a9be911999633b380e8a0ec460682eb9aec286f1ff1d1740e349a88967efefa"
+    },
+    "prepare.stdout.json": {
+      "bytes": 3375,
+      "sha256": "640d98672c2834737e9d0b0580c88ffbf2de49887b5b9c82aeca38687dce07f5"
+    },
+    "source-binding.json": {
+      "bytes": 3683,
+      "sha256": "0fa3b9a6d5231703799bf437a616c26a16d427da8a855a2901c07ab89d51d9d6"
+    },
+    "source-validation.json": {
+      "bytes": 946,
+      "sha256": "a4b875bd8d95555c085cf948c2bcb90b2b48ddc0ab08394ac7ac5850ab1df721"
+    },
+    "validate_source.mjs": {
+      "bytes": 4447,
+      "sha256": "d47094dd1096d8f4f4e0f747e649d1678fdada431dd39e9cf12499bb468b5989"
+    }
+  },
+  "potential_same_scheme_warm_pack_bytes": 2004968,
+  "schema": "vc-r375-r366-entry-loader-source-only/1",
+  "source_only": true
+}

@@ -1,0 +1,32 @@
+{
+  "active_sun_environ_projected_target_and_original_owner_same": true,
+  "actual_import": false,
+  "actual_parser": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "changed_source": {
+    "frontier_r293_six_woodland.gd": {
+      "after": "55fcce440d98082aa5e6e93e0f9a2db2757d61dafffbee708f0c9bd61ab548d0",
+      "before": "cf3020623c0b47d1490a885bf7a2f615b7b05bc1c44f860b11ed0e1d510b5e25",
+      "exact_forward_inverse": true,
+      "patch_sha256": "dc9830980ee85002e497dee7f0614824179817bf03950a87579b6b8130b56afe",
+      "path": "vc-r374-light-shadow-composition-correction-prep/frontier_r293_six_woodland.gd"
+    }
+  },
+  "daylight_view_rotation_composed_from_exact_native_camera_plus_32_at_50_elevation": true,
+  "direct_actual_r366_before_sha256": "cf3020623c0b47d1490a885bf7a2f615b7b05bc1c44f860b11ed0e1d510b5e25",
+  "exact_combined_daylight_view_sha256": "c075a1a2ec210488aa72aaca5eb9a3b5566e2d10be5de2474f4e53dcc8db26fd",
+  "exact_r374_correction_patch_sha256": "84770f2bb3ef009bae3444629000f8d8b73eb41e63ac21bd814e2629a022622c",
+  "fixed_camera_native_heading_from_existing_default_match_camera_offset": true,
+  "full_1_7m_padding_256cell_900scan_57080tri_cap_preserved": true,
+  "held_r374_source_receipt_sha256": "fdbc569d93977cb78663a06f215fde38ca0ef6a03083f5628d7f929cfc7ff7d2",
+  "held_woodland_candidate_sha256": "709b33661d1090ee9943218dad5b9aed69cd6f8f4c557670cbb69676224f7d56",
+  "hold_reason": "R374 woodland assumed obsolete fixed -47,40,0 while composed daylight uses actual native fixed heading+32, elevation50; no R374 native import/export attempted",
+  "new_raw": false,
+  "new_uid": false,
+  "old_incompatible_rotation_rejected": true,
+  "phone_verified": false,
+  "same_authored_geometry_sweep_native_visibility_and_budget": true,
+  "schema": "vc-r379-r374-light-shadow-composition-correction-source-only/1",
+  "source_only": true
+}

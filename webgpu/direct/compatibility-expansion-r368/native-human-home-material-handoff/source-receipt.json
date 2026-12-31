@@ -1,0 +1,42 @@
+{
+  "actual_handoff_proof": false,
+  "actual_import": false,
+  "actual_materialization": false,
+  "actual_parser": false,
+  "actual_runtime": false,
+  "base_actual_import_receipt_sha256": "176d2a89efaf241de08099160de4e939018b50b2fdc0f218b9555d23c5d6e9d1",
+  "base_actual_source_receipt_sha256": "ed4058cf57bb17e25a4b77c3ba8f13c76b2e0a47626e934c73f8a582a3e0d95d",
+  "changes": {
+    "frontier_team_match.gd": {
+      "after": "fce6e49a90471a4d4e15c988182fd49d4645be85b9c4ac6a7f2fd40666525c49",
+      "before": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+      "from": "vc-r368-native-economy-prep/frontier_team_match.gd"
+    }
+  },
+  "composer_sha256": "a2afed9416cd945d821e7a4d455bc4f82f88a8732f79603ce588fee52a063744",
+  "guard_pins": {
+    "frontier_compact_satellite_match.gd": "53fb55dc8bb6cc3c045f8c8352588646c30cdd0f5a818a704137c496e54d86e4",
+    "frontier_compact_storehouse_match.gd": "a76c9cedde3eca5092a9a1ffbab246436b6e0814d025b0e981ec5d3dcefa4a90",
+    "frontier_r121_native_match_router.gd": "9cd453e73142756c2faa635d518a0b8ac492f7e3ed97f08a2df63d339e3835ea",
+    "frontier_r49_timber_native_traffic_candidate.gd": "5aacb7eb49b4c88c3bd7bebbbb5756077e69ecdf18eda968d533d50c706faa50",
+    "frontier_r50_timber_reserved_contacts_candidate.gd": "3183219a9d43c1bb0f05125e96a5227c793371881e59043dcdcd6450a76e2854",
+    "frontier_v17_civic_crossroads_timber_match.gd": "d2c4c6708c9ee0785a666ae00412c008ae29798a8cebe0b243dcfee0a68797bf",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "142033f53037a401de5ebf0cad6ced94668931b8351acbb34cb9e393bef6ac35"
+  },
+  "limitations": "Source only exact forward/inverse byte patch and 24 static checks, not actual Godot parser or gameplay. Require one future bounded native actual wood/iron exhaustion\u2192new eligible source\u2192normal physical deposit witness; report if no reachable visible source and worker correctly idles. New behavior does not auto-reseek remote/neutral/managed resource or retask loaded/repair/build/military actors.",
+  "mechanism": "Current exact declared human 2P V17 / 4P R50 / 6P R218 through existing R348 native model scope, no legacy R102 or bots. Only actual live unloaded seeking worker whose prior original owned finite visible home stock is exhausted, same material wood or iron, no neutral/managed farms/woodlots. Rank current owned visible home candidate stocks by native distance plus five per actual visible own active assignment, tie by ID. At most three candidate attempts; preflight exact native home gather path and goal wholly visible/surveyed, then invoke only native gather command. Actual accepted native assignment signal records old/new stock, kind, worker, tick only; no resource granted. Existing normal work/deposit clocks, prices, cargo, resource provenance, route policy, food continuation, AI, save schema unchanged. Current 4P R50 may still apply inherited currently visible traffic contact planner after acceptance.",
+  "new_file": 0,
+  "new_raw": 0,
+  "new_uid": 0,
+  "root_cause": "The actual normal gather/deposit paths call _continue_home_food after stock exhaustion; the existing helper immediately rejects kinds other than food. The same native helper also occurs in warehouse and optional depot delivery. Human workers on an exhausted wood or iron node therefore idle even where another valid visible finite home source exists. This is an actual source gap; no new runtime repro claimed.",
+  "schema": "vc-r368-native-current-human-home-material-handoff-source-only/1",
+  "sealed_r366_base_path_unchanged": true,
+  "sealed_r366_expected_source_files_sha256": "fbd5004a8a8a4e822fd45f1f924cc948632a9b72bbda84a575bb1a3a4c29e241",
+  "sealed_r366_expected_source_receipt_sha256": "4da2b9c940bd21477bcd1f69e2d81bfe77f4cf64915878d9c8d3a5a69fcd96ed",
+  "source_only": true,
+  "source_patch": "vc-r368-native-economy-prep/r368-native-home-material-handoff.patch",
+  "source_patch_sha256": "544279ac7d36275ab3eb7290180c7d6781bf818237bddada32c8c70bbf8d05d6",
+  "static_review_count": 24,
+  "static_review_script_sha256": "8f8f560eac6c00de309469f3501fe40e0899efae1e9c4e312979e2c709e6be2e",
+  "static_review_sha256": "1c999d004d59a9c6afc684b2d1e82cb7a1cdc03d6b0ce9be366393ef36f38b4d"
+}

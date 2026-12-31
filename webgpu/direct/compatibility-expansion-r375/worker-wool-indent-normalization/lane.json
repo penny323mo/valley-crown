@@ -1,0 +1,41 @@
+{
+  "base_actual_import_sha256": "3d89bfbe73dac4910a0805ec793df36bf0c20ab7626a42368db77afc5c1a74db",
+  "base_source_receipt_sha256": "d8d7d45428fb4d9512064ba65d1345d4fe616d5a71d4b027f2cf77418f0c5d38",
+  "files": {
+    "frontier_r316_six_worker_wool.gd": {
+      "after": "c9c04e3d6090382a0e8905e2f0e871d36622e1acd6fdefbaac13b8f87e16d957",
+      "before": "0a99eae56dd04e9b3b7395892a87f4296ab2bfc81e4a3b41a7e9252e46b7836c",
+      "from": "vc-r375-unit-art-indent-correction-prep/frontier_r316_six_worker_wool.gd"
+    }
+  },
+  "guard_pins": {
+    "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+    "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+    "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f",
+    "art/native-r145-woven/SOURCE-CREDITS.md": "981dcbb14810903fc3fb39b9e4e69e84fcf714c27e0a70a6ccbb50725f7d6256",
+    "art/native-r83-workers/SOURCE-CREDITS.md": "570fa08ece922c0e43b97c54550c92be37f2cd74f474218b6779a2633fd42de0",
+    "art/native-r83-workers/vinish-farmer-detail-body.glb": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+    "art/native-r83-workers/vinish-farmer-detail-body_wool.jpg": "c929e3a336ad5c261082c233b619d525dc6b394044a39ceac0ceeb0cbd072cca",
+    "art/native-r83-workers/vinish-farmer-detail-body_wool_normal.jpg": "bf9abb4c93ff987d28c2c1217976306fae21547e453402597c194d58f157f237",
+    "art/native-r83-workers/vinish-farmer-detail-body_wrap.jpg": "5cea19cd3f9c253df94a09b1732405af14df453949bd71f96ba38dc67499007b",
+    "art/native-r83-workers/vinish-farmer-detail-body_wrap_normal.jpg": "26fa1f1245644fb62a4e7e95696aeaba1f23efa83cbeacaf0b7dca6701a5e35b",
+    "frontier_r193_native_worker_wool.gd": "be562656c793ecb32b4dbf7dc14f300dab7794cbd4546c2e02329482c2fa3eb3",
+    "frontier_r193_worker_wool.gdshader": "2f895b6d2e7d46565d05f3bfedb3dd21f7723eaa3b1cdd93c037551783500868",
+    "frontier_r224_native_worker_leather.gd": "e586b8befae18cb33d3b8c27aefaf512fd8216694f64681bce64c053a7e561aa",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_r83_native_worker_detail.gd": "791120b0fc23d87a1fcf0ebf35cdc0f21eed9d5c57db97fbf09840fe897caf61"
+  },
+  "import_guard_pins": {
+    ".godot/imported/vinish-farmer-detail-body.glb-f061b2ca673c83b23f1ee5930a59fc3a.scn": "373f0bfceac8416aa7e76a01804de73aa4514f30370269f310112dcb892bd4ce",
+    ".godot/imported/vinish-farmer-detail-body_wool.jpg-ec7c9e631de5fa554d9e32bc7933c80e.ctex": "0f16c1a418669e4968492c51768d4657a5cb6e6d3637920de7937f35d6905355",
+    ".godot/imported/vinish-farmer-detail-body_wool_normal.jpg-9dc41069ba5f26ef483b31dfbc9d8c10.ctex": "1983d5eb4cd637d533a56aad38af70208afdfad1ce415cb096eee58076394876",
+    ".godot/imported/vinish-farmer-detail-body_wrap.jpg-9a53b2f67155b57a045a9debe6dc2928.ctex": "818d35043005ae280c00bf4860e8b127191092421838b551ef1eb0a86e3eb806",
+    ".godot/imported/vinish-farmer-detail-body_wrap_normal.jpg-205de5891aa2e67e1186ba1ee734451b.ctex": "9a0bae8c907b0a6f021ad9ba896a50e37c9514e852ebf29d93c074c75b2ef4ba"
+  },
+  "lane": "R375 corrected exact six current wool role candidate (25 inherited constant-array continuation tabs normalized only), genuine source prior pin",
+  "patch": "vc-r375-unit-art-indent-correction-prep/source.patch",
+  "patch_sha256": "0707728de33bf9cf92a74198953ffe1b2354dce3a762b92b0134bfa860108a0d",
+  "receipt": "vc-r375-unit-art-indent-correction-prep/source-receipt.json",
+  "receipt_sha256": "604dfddca1017fe73d0c315a42278c5eb3833e223bf0b38b98d9efdd1f225873",
+  "source_only": true
+}

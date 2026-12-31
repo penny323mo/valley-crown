@@ -1,0 +1,145 @@
+{
+  "actual_R361_browser_receipt_sha256": "921d96213a1594e3fa45e38b186a9aa863baf84dd9cd5c9d4785c0fee5cf9aa9",
+  "actual_R361_crop_native_pixels": [
+    225,
+    190
+  ],
+  "actual_R361_full_opening_sha256": "ed1e5a7fac5f3b21b8b7737437f243a4e0cfbb754ac2478bdd03e0a0e0a298bc",
+  "actual_R361_ground_shadow_projection_px_per_world_height": [
+    -25.7252807617188,
+    -1.59140014648438
+  ],
+  "actual_R361_live_lighting": {
+    "actual_shadow_enabled": true,
+    "ambient_color": [
+      0.721568644046783,
+      0.756862759590149,
+      0.776470601558685
+    ],
+    "ambient_energy": 0.490000009536743,
+    "ambient_source": 2,
+    "light_cull_mask": 4294967295,
+    "shadow_bias": 0.0700000002980232,
+    "shadow_blend_splits": false,
+    "shadow_blur": 1,
+    "shadow_fade_start": 0.800000011920929,
+    "shadow_max_distance": 100,
+    "shadow_mode": 1,
+    "shadow_normal_bias": 1.25,
+    "shadow_opacity": 1,
+    "shadow_split_1": 0.360000014305115,
+    "sun_color": [
+      1,
+      0.898039221763611,
+      0.788235306739807
+    ],
+    "sun_energy": 1.14999997615814,
+    "sun_rotation_degrees": [
+      -46.9999961853027,
+      39.9999961853027,
+      0
+    ]
+  },
+  "actual_R361_original_pixel_sample_diagnostics_not_material_measurement": {
+    "actual_cast_shadow": {
+      "median_luma8bit": 46.071799999999996,
+      "original_crop_rect": [
+        10,
+        96,
+        35,
+        132
+      ],
+      "p10_p90_luma8bit": [
+        41.28172,
+        56.7004
+      ]
+    },
+    "lit_outer_wall": {
+      "median_luma8bit": 116.52439999999999,
+      "original_crop_rect": [
+        152,
+        113,
+        178,
+        146
+      ],
+      "p10_p90_luma8bit": [
+        45.7714,
+        143.944
+      ]
+    },
+    "near_facade_dark": {
+      "median_luma8bit": 35.8135,
+      "original_crop_rect": [
+        51,
+        104,
+        89,
+        143
+      ],
+      "p10_p90_luma8bit": [
+        21.36772,
+        51.340999999999994
+      ]
+    },
+    "near_open_grass": {
+      "median_luma8bit": 118.1144,
+      "original_crop_rect": [
+        188,
+        158,
+        219,
+        181
+      ],
+      "p10_p90_luma8bit": [
+        110.93379999999999,
+        124.66763999999999
+      ]
+    }
+  },
+  "actual_R361_raw_keep_crop_sha256": "222b8e8cfa9d7a2256e78a21fedfc2c52c682e986ea96ec49ce32bff6e005b36",
+  "actual_import": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "changed_native_camera": false,
+  "changed_native_fog_or_visibility": false,
+  "changed_resources_or_gameplay": false,
+  "changed_shadow_caster_geometry": false,
+  "changed_source": {
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "3e9dcadf447c538f38699672b8459cd183197cfcc2b95b0757ff86a6fe33e2db",
+      "before": "04b78d34d251c3baec54d5d59685570eb60623ddf5819bdbfa661f952c27b5be",
+      "bytes": 62788,
+      "exact_forward_inverse": true,
+      "from": "vc-r368-six-daylight-art-prep/frontier_r46_parallel_fronts_view.gd",
+      "patch": "vc-r368-six-daylight-art-prep/source.patch",
+      "patch_sha256": "280bcef4709f6475d1baaf2bd22d6c46a603f54fc1b88bf92ee2332be036a0d7"
+    }
+  },
+  "exact_R361_R366_prior_lighting_helper_sha256": "98ef4859bf668011f2dc1b73bc44f9c2e7bd5043dcc5eb80a1046ff9306d7a86",
+  "exact_R361_actual_import_sha256": "176d2a89efaf241de08099160de4e939018b50b2fdc0f218b9555d23c5d6e9d1",
+  "exact_R366_overlay_sha256": "4da2b9c940bd21477bcd1f69e2d81bfe77f4cf64915878d9c8d3a5a69fcd96ed",
+  "exact_changed_helper_sha256": "c47fd4f300d3851cf61d013f2f2e91bfee8cd3024b289c1e309a30cff21a55ba",
+  "exact_original_scope_gate_retained": true,
+  "fog_or_offmap_background_not_modified": true,
+  "new_light_count": 0,
+  "public": false,
+  "same_source_bytes_outside_surgical_span": true,
+  "schema": "vc-r368-six-daylight-art-source-only/1",
+  "source_before_span": [
+    1689,
+    8115
+  ],
+  "source_only": true,
+  "target_parameters": {
+    "ambient_color": "#c5c9c7",
+    "ambient_energy": 0.67,
+    "key_color": "#fff0de",
+    "key_elevation_deg": 50,
+    "key_energy": 1.04,
+    "key_fixed_camera_shoulder_deg": 32,
+    "shadow_blur_request": 1.35,
+    "shadow_max_distance_retained": 100,
+    "shadow_opacity": 0.84,
+    "shadow_softness_web_effect_unverified": true,
+    "shadow_split_1": 0.36,
+    "shadow_splits": 2
+  }
+}

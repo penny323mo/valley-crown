@@ -1,0 +1,192 @@
+{
+  "actual_decompressed_import_sha256": "8a66b5a9a15f28d2514a6c29eecf0ed3c3f657986d22b1a1b9c875e9c3af54b3",
+  "actual_exact_native_imported_original_index_hashes": [
+    "43d754893334344510b630366dfa40c6cb27c7022bb4afeedad65e0af8372e05",
+    "7e944fabfef3c523a40f4fd133df2771f4eb4dc71c41baa6b5fe92560096628c"
+  ],
+  "actual_export": false,
+  "actual_import": false,
+  "actual_imported_full_role_partition": [
+    4583,
+    793
+  ],
+  "actual_imported_native_source_role_components": {
+    "hood": {
+      "imported_component_root": 787,
+      "maximum": [
+        0.15259619057178497,
+        1.865963339805603,
+        0.14117519557476044
+      ],
+      "minimum": [
+        -0.15259617567062378,
+        1.5253551006317139,
+        -0.1957017332315445
+      ],
+      "native_original_shape": true,
+      "source_triangles": 522,
+      "vertices": 354
+    },
+    "torso": {
+      "imported_component_root": 453,
+      "maximum": [
+        0.18112939596176147,
+        1.5612456798553467,
+        0.10248854011297226
+      ],
+      "minimum": [
+        -0.18026401102542877,
+        1.287561058998108,
+        -0.14567652344703674
+      ],
+      "native_original_shape": true,
+      "source_triangles": 95,
+      "vertices": 81
+    },
+    "trouser": {
+      "imported_component_root": 332,
+      "maximum": [
+        0.182040274143219,
+        1.0513644218444824,
+        0.07143232226371765
+      ],
+      "minimum": [
+        -0.182040274143219,
+        0.4255073666572571,
+        -0.1544870138168335
+      ],
+      "native_original_shape": true,
+      "source_triangles": 176,
+      "vertices": 126
+    }
+  },
+  "actual_imported_original_lod_partitions": [
+    {
+      "cloth_triangles": 353,
+      "index_count": 6459,
+      "index_sha256": "170f539d94342c99d099744d498cb0dd71e413cdcfffec669f66d577f26c14de",
+      "kept_triangles": 1800,
+      "raw_u16_sha256": "f0be5221fbdd0ddc1c356f38fc78688daa92b5c30df97e7dfa0c143a5b06e94d",
+      "threshold": 0.2072039246559143
+    },
+    {
+      "cloth_triangles": 327,
+      "index_count": 2673,
+      "index_sha256": "55be5b59ccf826e07004fd4f6013e91a274a9e63349bcb427c2fb33ca7568c88",
+      "kept_triangles": 564,
+      "raw_u16_sha256": "f1b5bce4c6e43e277df6084244662f5229b7246915d108ce581d47c4b2649695",
+      "threshold": 0.31080591678619385
+    },
+    {
+      "cloth_triangles": 86,
+      "index_count": 1242,
+      "index_sha256": "fed4db9bc1935cfc0389cd4d3c27c9722f39b9beb713330cdc0b2c4478ca3d00",
+      "kept_triangles": 328,
+      "raw_u16_sha256": "b58bd2e03a6f186ebeb1a2dd89978e07a8685da2d29e1cef6c38c31af714a3d5",
+      "threshold": 0.4662088453769684
+    }
+  ],
+  "actual_imported_original_position_sha256": "be049fcfbd86b93f89f4033a5ea15e32edf1af755b8c26ee1ad56da9b12a051a",
+  "actual_imported_original_uv_sha256": "7f9e7cac7700a4efdab00f1e296390356eb2aa39b7b68724fe1fa1c5279843b2",
+  "actual_new_engine_parser": false,
+  "actual_original_import_resource": ".godot/imported/archer.glb-47460940c57d1d062d8630a351a4fec9.scn",
+  "actual_original_import_sha256": "443fc711aaabe7884c78938568966f036d6b74f138fa262ae1c9900f8d28495f",
+  "actual_prior_packed_export": "8bf8a2d7a4ed103130afb92b50569510801f3c77196c6ae55b7caf238c069655",
+  "actual_prior_packed_remap_import_pins": [
+    {
+      "bytes": 168,
+      "path": "res://art/frontier_units/archer.glb.import",
+      "sha": "e4d726497660d2e337f33b3e2442b7607c9c59ac0f59be5e8da1fe258c7647d8"
+    },
+    {
+      "bytes": 246014,
+      "path": "res://.godot/imported/archer.glb-47460940c57d1d062d8630a351a4fec9.scn",
+      "sha": "443fc711aaabe7884c78938568966f036d6b74f138fa262ae1c9900f8d28495f"
+    },
+    {
+      "bytes": 208,
+      "path": "res://art/frontier_units/archer_archer_atlas.png.import",
+      "sha": "850c49320036474e6f0a5a7580467e304cdbafd8436aa783ea556a7fbc7bf680"
+    },
+    {
+      "bytes": 402144,
+      "path": "res://.godot/imported/archer_archer_atlas.png-b45b4dc25831ba36d13ee03c2379c826.ctex",
+      "sha": "064519e3064d486e63d031a0e023b5617e3f3bef4efabca9ab4ac14a4c10929f"
+    }
+  ],
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_second_native_surface_has_lods": false,
+  "actual_second_native_surface_triangles": 44,
+  "actual_source_imported_uv_degenerate_selected_faces": 0,
+  "actual_source_old_4P_logic_preserved": true,
+  "base_actual_R361_import": "176d2a89efaf241de08099160de4e939018b50b2fdc0f218b9555d23c5d6e9d1",
+  "base_sealed_R366_compose": "4da2b9c940bd21477bcd1f69e2d81bfe77f4cf64915878d9c8d3a5a69fcd96ed",
+  "files": {
+    "frontier_r159_native_archer_wool.gd": {
+      "after": "b0ebd8fe6d780d462bd065725d231fd0917a334a35b9a0d4d50c186fcc296ddb",
+      "before": "21953ea6aecdae6aadb0a481063e2815fcea18554685089ee6c0f45935ee91e4",
+      "from": "vc-r368-six-archer-art-prep/frontier_r159_native_archer_wool.gd"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "1cdc0bce559452b5811e1bf1dcf858526b39285f49e7f4b5b21d8c58fd9aaf39",
+      "before": "04b78d34d251c3baec54d5d59685570eb60623ddf5819bdbfa661f952c27b5be",
+      "from": "vc-r368-six-archer-art-prep/frontier_r46_parallel_fronts_view.gd"
+    }
+  },
+  "max_current_native_archers": 2,
+  "new_binary_assets": 0,
+  "new_texture_uploads": 0,
+  "no_mixed_role_lod_triangles_exact_actual_source": true,
+  "old_role_art_lod_order_not_reused": true,
+  "original2k_wool_pins": {
+    "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin": {
+      "bytes": 1872742,
+      "sha256": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin": {
+      "bytes": 8118019,
+      "sha256": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+      "size": [
+        2048,
+        2048
+      ]
+    },
+    "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin": {
+      "bytes": 1492264,
+      "sha256": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f",
+      "size": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "original_native_import_guard_pins": {
+    ".godot/imported/archer.glb-47460940c57d1d062d8630a351a4fec9.scn": "443fc711aaabe7884c78938568966f036d6b74f138fa262ae1c9900f8d28495f",
+    ".godot/imported/archer_archer_atlas.png-b45b4dc25831ba36d13ee03c2379c826.ctex": "064519e3064d486e63d031a0e023b5617e3f3bef4efabca9ab4ac14a4c10929f"
+  },
+  "original_native_source_pins": [
+    {
+      "bytes": 1167568,
+      "path": "res://art/frontier_units/archer.glb",
+      "sha": "802a9be2b7b21b78ca4374602aa2e4be3a4128361fd58271853f3652002e5d7d"
+    },
+    {
+      "bytes": 588968,
+      "path": "res://art/frontier_units/archer_archer_atlas.png",
+      "sha": "7305bf3ac740a73c819e7ae75703132c7135a0fd4dccf6ba377875aad287151e"
+    }
+  ],
+  "original_source_CC0_role": "Quaternius/KayKit original native source; ambientCG Fabric019 CC0 genuine original 2K color normalGL roughness",
+  "other_original_1024_atlas_triangles": 4627,
+  "patch_sha256": "9653a43888c2b7309b951bbbe32b09710227a72c69b4b154be664c0b2fe2e57e",
+  "phone_verified": false,
+  "public": false,
+  "schema": "vc-r368-six-original-native-archer-wool-source/1",
+  "source_only": true,
+  "source_role_triangles": 793
+}

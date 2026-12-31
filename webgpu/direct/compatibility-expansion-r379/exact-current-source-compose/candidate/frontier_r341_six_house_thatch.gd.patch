@@ -1,0 +1,129 @@
+--- a/frontier_r341_six_house_thatch.gd
++++ b/frontier_r341_six_house_thatch.gd
+@@ -11,6 +11,13 @@
+ var next_probe:int=0
+ var reason:=""
+ var error_by_site:Dictionary={}
++# R367: follow a bounded set of already-current unfinished own housing
++# sites. No eager textures, no hidden-state watch, no authority writes.
++const R367_WATCH_CAP:int=8
++var r367_watched:Dictionary={}
++var r367_fast_wakes:int=0
++var r367_last_fast_wake_tick:int=-1
++var r367_same_frame_final_bind:int=0
+ 
+ func _scope(v)->bool:
+ 	return Scope.active_view(v) and v.sim.r218_identity() and "--r126-native-quality-private" in OS.get_cmdline_user_args()
+@@ -20,6 +27,7 @@
+ 
+ func _reset()->void:
+ 	arch.reset();last_frame=-1;next_probe=0;reason="";error_by_site.clear()
++	r367_watched.clear();r367_fast_wakes=0;r367_last_fast_wake_tick=-1;r367_same_frame_final_bind=0
+ 
+ func _candidate(v,id:int,h:Node3D)->Dictionary:
+ 	# Reuse exact full paid-house source, full visibility, ownership and
+@@ -40,20 +48,62 @@
+ 	if not is_finite(scale) or scale<.9 or scale>1.2:return {}
+ 	return {"mesh":n,"slot":0,"role":p.role,"band":p.band,"triangles":p.triangles,"old":old,"old_size":p.old_size,"old_override":n.get_surface_override_material(0),"old_mesh":n.mesh,"old_transform":n.transform,"r109_house_uv_before":repeat,"r109_house_uv_scale":scale,"r109_house_target":p.target,"r109_house_source_node":p.node,"world_pose":n.global_transform,"layers":n.layers,"shadow":n.cast_shadow}
+ 
++# Existing model data is read only after actual current own center gate.
++# Full footprint visibility is required for both watching and awakening.
++func _r367_watch_current(v,id:int)->bool:
++	if id<0 or id>=v.sim.sites.size() or not v.facilities.has(id):return false
++	var s:Dictionary=v.sim.sites[id]
++	if s.owner!=v.seat or s.kind!="housing" or not v.visible_now(s.pos) or not v.sim._visible(v.seat,s.pos):return false
++	if v.sim.players[s.owner].team!=0 or s.hp<=0. or s.get("ruined",false):return false
++	var cells:Array=v.sim.site_footprint(s.kind,s.pos,s.get("legacy_pad",false))
++	return not cells.is_empty() and cells.all(func(c):return v.visible_now(c) and v.sim._visible(v.seat,c))
++
++func _r367_notice_building(v,id:int)->void:
++	if r367_watched.size()>=R367_WATCH_CAP or r367_watched.has(id) or arch.bound.has(id) or error_by_site.has(id) or not _r367_watch_current(v,id):return
++	var s:Dictionary=v.sim.sites[id]
++	if not s.done:r367_watched[id]=s.pos
++
++func _r367_completion_wake(v)->bool:
++	for id:int in r367_watched.keys():
++		if not _r367_watch_current(v,id) or arch.bound.has(id) or error_by_site.has(id):
++			r367_watched.erase(id);continue
++		var s:Dictionary=v.sim.sites[id]
++		if s.pos!=r367_watched[id]:
++			r367_watched.erase(id);continue
++		if not s.done:continue
++		# No attempt until the actual current owned native completed model is
++		# mounted and on screen. The full existing _eligible + _candidate
++		# checks below remain mandatory before any map decode or bind.
++		var h:=v.facilities[id].get("model") as Node3D
++		if not is_instance_valid(h) or h.get_parent()!=v.world or not h.is_visible_in_tree() or h.get_node_or_null("StrongholdHouseBody")==null:continue
++		if v.camera.is_position_behind(h.global_position) or not v.get_viewport().get_visible_rect().has_point(v.camera.unproject_position(h.global_position)):continue
++		r367_watched.erase(id)
++		r367_fast_wakes+=1;r367_last_fast_wake_tick=v.sim.ticks
++		return true
++	return false
++
+ func tick(v)->void:
+ 	if not _scope(v):
+ 		if arch.model_id!=0:_reset()
+ 		return
+ 	if arch.model_id!=v.sim.get_instance_id():
+ 		_reset();arch.model_id=v.sim.get_instance_id()
+-	if not _ready_now(v) or v.sim.ticks<next_probe:return
++	if not _ready_now(v):return
+ 	var frame:int=Engine.get_process_frames()
+ 	if frame==last_frame:return
+ 	# Deferred after native input publication. Never co-schedule a
+ 	# decode/upload with a known existing six visual operation.
+ 	if v.r142_keep.r296_frame==frame or v.r293_woodland.forest_work_frame==frame or v.r316_worker.r316_last_frame==frame:return
++	# Bypass only the idle polling interval when a tracked CURRENT legal
++	# house newly completes. Never bypass readiness, fog, or art budget.
++	if v.sim.ticks<next_probe:
++		if not _r367_completion_wake(v):return
++		next_probe=v.sim.ticks
+ 	for id:int in v.facilities:
+ 		if id<0 or id>=v.sim.sites.size() or v.sim.sites[id].kind!="housing" or arch.bound.has(id) or error_by_site.has(id):continue
++		if not v.sim.sites[id].done:
++			_r367_notice_building(v,id);continue
++		r367_watched.erase(id)
+ 		var h:Node3D=arch._eligible(v,id)
+ 		if h==null:continue
+ 		var row:Dictionary=_candidate(v,id,h)
+@@ -61,11 +111,21 @@
+ 			error_by_site[id]="exact current original roof/source identity held"
+ 			continue
+ 		last_frame=frame
++		var final_map_uploaded:=false
+ 		if not arch._band_ready("thatch"):
+ 			if not arch._load_one("thatch"):
+ 				reason="exact R110 original photographic source held"
+ 				error_by_site[id]=reason
+-			return
++				return
++			# One exact source map decode/upload only. The final map's ready
++			# material may bind on this same idle operation (no second decode
++			# or geometry work). Recheck all native gates and same old role
++			# after the final decode before any surface override.
++			if not arch._band_ready("thatch"):return
++			if not _ready_now(v) or arch._eligible(v,id)!=h:return
++			var after:Dictionary=_candidate(v,id,h)
++			if after.is_empty() or after.mesh!=row.mesh or after.old!=row.old or after.old_mesh!=row.old_mesh or after.old_override!=row.old_override or after.old_transform!=row.old_transform or after.world_pose!=row.world_pose or after.layers!=row.layers or after.shadow!=row.shadow:return
++			row=after;final_map_uploaded=true
+ 		# Existing R82 _apply binds all 3 true 2K maps atomically to
+ 		# the exact existing one roof. Its R109 branch retains authored
+ 		# UVs with .54m tile repeat, normal scale .65 and ARM channels.
+@@ -76,6 +136,8 @@
+ 		if n.global_transform!=row.world_pose or n.layers!=row.layers or n.cast_shadow!=row.shadow:
+ 			n.set_surface_override_material(0,row.old_override);arch.bound.erase(id)
+ 			error_by_site[id]="actual original pose/layers/shadow held"
++			return
++		if final_map_uploaded:r367_same_frame_final_bind+=1
+ 		return
+ 	next_probe=v.sim.ticks+10
+ 
+@@ -186,7 +248,7 @@
+ 	var texture_rows:Dictionary={}
+ 	for key:String in MAP_KEYS:
+ 		texture_rows[key]={"actual_loaded":arch.textures.has(key),"actual_failed":arch.failed.get(key,"")}
+-	return {"schema":"vc-r355-current-visible-owned-house-eligibility-diagnostic/1","actual_observation_only":true,"actual_max_rows":2,"actual_facility_scan_cap":64,"actual_facilities_scanned":scanned,"actual_scan_cap_reached":scanned>=64,"actual_rows":rows,"actual_ready_now":_ready_now(v),"actual_match_paused":v.match_paused,"actual_orientation_suspended":v.orientation_suspended,"actual_debrief_open":v.debrief!=null,"actual_menu_open":v.match_menu_open(),"actual_expanded_map_open":v.expanded_map_open(),"actual_pending_empty":v.pending.is_empty(),"actual_touch_empty":v.touch.positions.is_empty(),"actual_tick":v.sim.ticks,"actual_frame":frame,"actual_last_roof_work_frame":last_frame,"actual_next_probe_tick":next_probe,"actual_arch_model_matches":arch.model_id==v.sim.get_instance_id(),"actual_frame_conflict_keep":v.r142_keep.r296_frame==frame,"actual_frame_conflict_woodland":v.r293_woodland.forest_work_frame==frame,"actual_frame_conflict_worker":v.r316_worker.r316_last_frame==frame,"actual_cached_map_entries":texture_rows,"actual_raster_verified":false,"phone_verified":false,"actual_game_authority_changed":false}
++	return {"schema":"vc-r355-current-visible-owned-house-eligibility-diagnostic/1","actual_observation_only":true,"actual_max_rows":2,"actual_facility_scan_cap":64,"actual_facilities_scanned":scanned,"actual_scan_cap_reached":scanned>=64,"actual_rows":rows,"actual_ready_now":_ready_now(v),"actual_match_paused":v.match_paused,"actual_orientation_suspended":v.orientation_suspended,"actual_debrief_open":v.debrief!=null,"actual_menu_open":v.match_menu_open(),"actual_expanded_map_open":v.expanded_map_open(),"actual_pending_empty":v.pending.is_empty(),"actual_touch_empty":v.touch.positions.is_empty(),"actual_tick":v.sim.ticks,"actual_frame":frame,"actual_last_roof_work_frame":last_frame,"actual_next_probe_tick":next_probe,"actual_arch_model_matches":arch.model_id==v.sim.get_instance_id(),"actual_frame_conflict_keep":v.r142_keep.r296_frame==frame,"actual_frame_conflict_woodland":v.r293_woodland.forest_work_frame==frame,"actual_frame_conflict_worker":v.r316_worker.r316_last_frame==frame,"actual_cached_map_entries":texture_rows,"r367_completion_watch_cap":R367_WATCH_CAP,"r367_current_waiting_count":r367_watched.size(),"r367_actual_fast_completion_wakes":r367_fast_wakes,"r367_actual_last_fast_wake_tick":r367_last_fast_wake_tick,"r367_actual_same_frame_final_map_and_bind":r367_same_frame_final_bind,"actual_raster_verified":false,"phone_verified":false,"actual_game_authority_changed":false}
+ 
+ func receipt(v)->Dictionary:
+ 	var rows:Array=[]

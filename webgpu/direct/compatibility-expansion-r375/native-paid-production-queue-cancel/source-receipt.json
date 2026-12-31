@@ -1,0 +1,53 @@
+{
+  "actual_iPhone": false,
+  "base_dependency": "exact R368 native economy lane must be integrated before this model patch, no first-match broad apply",
+  "base_r366_actual_import_receipt_sha256": "3d89bfbe73dac4910a0805ec793df36bf0c20ab7626a42368db77afc5c1a74db",
+  "base_r368_source_receipt_sha256": "5c13b7c3d7dc9299b491e9d145f8a2933cc1d09d86d182cf1cdeababd9dd4408",
+  "browser": false,
+  "check_count": 20,
+  "checks": {
+    "R368 gather handoff retained": true,
+    "actual product scene/input/selection modal gating": true,
+    "exact current model scope retained": true,
+    "five synthetic arithmetic/identity replay counterexamples, explicitly not native runtime": true,
+    "fixed costs original UNIT ARMOUR SIEGE native table unchanged": true,
+    "human/current scope plus selected owner/existing complete alive production": true,
+    "immutable cost taken from actual fixed native spec": true,
+    "known unit spec only one actual declaration": true,
+    "native and current view whole footprint plus visible model": true,
+    "native current whole footprint required": true,
+    "new source indent uses tabs only": true,
+    "no active timer/retry/rally/model actor change in cancellation": true,
+    "no new save schema/state fields or altered existing train payload": true,
+    "only queued not-active last index and cap": true,
+    "original military stop behavior intact": true,
+    "original pay/train/deploy/destruction functions identical": true,
+    "real button in compact deck not battlefield": true,
+    "refresh hook and world reset retire integrated exactly once": true,
+    "revalidates exact waiting entry reference and count before sole mutation": true,
+    "stale/old touch callback incapable of affecting new queue": true
+  },
+  "economy": "fixed already paid native cost refund from UNIT/ARMOUR/SIEGE. No active head cancellation/progress modification, no new train/stock/deposit/actor/save/AI changes",
+  "limits": "layout mobile/actual parser/click/native operation unverified. Synthetic examples are arithmetic/identity only.",
+  "new_screenshot": false,
+  "patch": "vc-r375-gameplay-prep/r375-cancel-paid-waiting-training.patch",
+  "patch_sha256": "cefcd9c4bc1a931a1eefcd54161b3a72961080c0a3c716e4e4fd12d93f605774",
+  "prepare_sha256": "8affb83fc008cdf54d71f8c5f0dcc18f0e5f6848500a0d5fe35aa2377a964678",
+  "runtime": false,
+  "scope": "2/4/R218 balanced6 human current exact model, native selected complete owned visible training FIFO with waiting entry only",
+  "source_files": {
+    "frontier_team_match.gd": {
+      "after": "200539c404b988822b8adf22301166a3110adc8741f200f9b9c3591b63694bec",
+      "before": "fce6e49a90471a4d4e15c988182fd49d4645be85b9c4ac6a7f2fd40666525c49",
+      "from": "vc-r375-gameplay-prep/frontier_team_match.gd"
+    },
+    "frontier_team_view.gd": {
+      "after": "ea6b35db4290cf2e84405fb9b05d6d0cd947f05e86ccf2f96c30b8a43757c44b",
+      "before": "e4a798f85f94be66b06ce58dae74529131bde3d5c904e01b4613fddb484e93b2",
+      "from": "vc-r375-gameplay-prep/frontier_team_view.gd"
+    }
+  },
+  "static_review_script_sha256": "ffa3e19699a580e1dd1a65118646874d04930974e43546ab6c24e590ade7b354",
+  "static_review_sha256": "ee175b386ff32aa040eb63e86aca6429fac25d9d5d650dfbaa993a6a15e93931",
+  "status": "SOURCE_ONLY_STATIC_REVIEW_PASS"
+}

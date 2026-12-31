@@ -1,0 +1,174 @@
+--- a/frontier_r293_six_woodland.gd
++++ b/frontier_r293_six_woodland.gd
+@@ -29,6 +29,16 @@
+ const R353_DENSE_HEIGHTS=[.985,.89,.82,.73,.70]
+ const R353_DENSE_ROOTS=[Vector2(0.,-.12),Vector2(-.60,-.34),Vector2(.59,-.36),Vector2(.61,.57),Vector2(-.56,.61)]
+ const R353_TREE_TRIANGLES:=5708
++# R368: actual authored crown/trunk casts from the original native sun.
++# Project the full transformed AABB conservatively into currently visible
++# neighbouring ground. No art quad, texture, extra collider or fake shadow.
++# Extra world margin accounts for receiver height/filtering; actual GPU
++# shadow coverage and iPhone cost remain unverified until a real raster.
++const R368_SHADOW_MARGIN_M:=1.70
++const R368_RECEIVER_BELOW_GROUND_M:=.35
++const R368_MAX_SHADOW_CELLS:=256
++const R379_DAYLIGHT_ELEVATION:=50.
++const R379_DAYLIGHT_SHOULDER:=32.
+ var r293_bound:Dictionary={}
+ var r293_rejected:Dictionary={}
+ var r293_model:int=0
+@@ -418,7 +428,8 @@
+ 			else:
+ 				mi=MeshInstance3D.new();mi.name="AuthenticatedBeechPart"+str(k)+"_"+str(by_mesh.size());mi.mesh=row.mesh
+ 				mi.transform=transforms[k]*row.transform;mi.layers=piece.layers
+-				# No shadows leaking beyond legal stock or into hidden cells.
++				# No caster until a mature grove passes the complete
++				# conservative R368 current-visible projection guard.
+ 				mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ 				holder.add_child(mi);by_mesh[key2]=mi;actual_nodes.append(mi);planned_poses.append(mi.transform)
+ 			var prior:StandardMaterial3D=row.material
+@@ -435,7 +446,7 @@
+ 	# native query metadata or resource_views. Child nodes retain their own
+ 	# draw layers. Existing base visual remains ready for synchronous fallback.
+ 	piece.layers=0;holder.show()
+-	r293_bound[id]={"piece":piece,"holder":holder,"old_mesh":old,"layers":old_layers,"nodes":actual_nodes,"height":union.size.y,"old_height":old.get_aabb().end.y,"r348_mature":plan.mature,"r348_heights":plan.heights,"r348_planned_local_poses":planned_poses,"r353_dense":plan.dense,"r353_tree_count":tree_count,"r357_early":early,"r357_provisional_materials":provisional_materials}
++	r293_bound[id]={"piece":piece,"holder":holder,"old_mesh":old,"layers":old_layers,"nodes":actual_nodes,"height":union.size.y,"old_height":old.get_aabb().end.y,"r348_mature":plan.mature,"r348_heights":plan.heights,"r348_planned_local_poses":planned_poses,"r353_dense":plan.dense,"r353_tree_count":tree_count,"r357_early":early,"r357_provisional_materials":provisional_materials,"r368_union":union,"r368_shadow_cells":[],"r368_shadow_ray":Vector3.ZERO,"r368_shadow_materials":[],"r368_shadow_on":false}
+ 	if early:
+ 		if r357_early_mount_tick<0:r357_early_mount_tick=v.sim.ticks
+ 		r360_early_mount_ticks[id]=v.sim.ticks
+@@ -498,6 +509,116 @@
+ 			rows.append({"stock":id,"actual_authored_tree_count":5,"actual_authored_triangles":triangles,"actual_genuine_leaf_color_pixels":[2048,2048],"actual_original_leaf_normal_pixels":[512,512],"temporary_authored_bark_color_normal_pixels":[128,256],"actual_leaf_parts":leaf_count,"actual_original_depth_lit_leaf_parts":leaf_count,"actual_early_depth_shader_sha256":R338Beech.SHADER_SHA,"temporary_bark_parts":bark_count,"actual_full_footprint_current":true,"actual_native_resource_mesh_and_query_retained":true,"finished_materials":false,"actual_raster_verified":false})
+ 	return rows
+ 
++# Current terrain is the exact native flat R218 plane. The shadow's swept
++# XZ envelope includes ALL source AABB corners and heights down to the
++# ground, then pads the receiver/filter boundary. A real shadow can extend
++# beyond tree stock onto already-current visible ground, but never into a
++# hidden cell, outside world bounds or any newly claimed resource footprint.
++func _r368_shadow_projection_cells(v,p:Dictionary,row:Dictionary,ray:Vector3)->Array[Vector2i]:
++	var result:Array[Vector2i]=[]
++	var b:AABB=row.r368_union
++	if ray.y>=-.30 or b.size.y<=0. or b.end.y>row.old_height+.001:return result
++	var metres:=Vector2(ray.x,ray.z)/(-ray.y)*(maxf(0.,b.end.y)+R368_RECEIVER_BELOW_GROUND_M)
++	var lo:=Vector2(b.position.x,b.position.z)+Vector2(minf(0.,metres.x),minf(0.,metres.y))-Vector2.ONE*R368_SHADOW_MARGIN_M
++	var hi:=Vector2(b.end.x,b.end.z)+Vector2(maxf(0.,metres.x),maxf(0.,metres.y))+Vector2.ONE*R368_SHADOW_MARGIN_M
++	var origin:Vector3=v.where(p.pos)
++	var low:=Vector2i(2147483647,2147483647);var high:=Vector2i(-2147483647,-2147483647)
++	for q:Vector2 in [lo,Vector2(lo.x,hi.y),hi,Vector2(hi.x,lo.y)]:
++		var c:Vector2i=v.cell_at(origin+Vector3(q.x,0.,q.y))
++		low=Vector2i(mini(low.x,c.x),mini(low.y,c.y));high=Vector2i(maxi(high.x,c.x),maxi(high.y,c.y))
++	# Candidate bound intentionally larger than exact footprint. The
++	# native hex and rectangle overlap test below over-admits cell edges.
++	low-=Vector2i.ONE*2;high+=Vector2i.ONE*2
++	if (high.x-low.x+1)*(high.y-low.y+1)>900:return result
++	var tile:Array[Vector2]=Occupancy.vertices(v.sim.map)
++	var cover:Array[Vector2]=[lo,Vector2(hi.x,lo.y),hi,Vector2(lo.x,hi.y)]
++	for y:int in range(low.y,high.y+1):
++		for x:int in range(low.x,high.x+1):
++			var c:=Vector2i(x,y);var w:Vector3=v.where(c)-origin
++			var cell_poly:Array[Vector2]=[]
++			for corner:Vector2 in tile:cell_poly.append(Vector2(w.x,w.z)+corner)
++			if not Occupancy.convex_overlap(cover,cell_poly):continue
++			if v.sim.map.distance(c)>=v.sim.map.radius:return []
++			result.append(c)
++			if result.size()>R368_MAX_SHADOW_CELLS:return []
++	return result
++
++func _r368_shadow_mode(row:Dictionary,on:bool):
++	var desired:=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if on else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
++	for node:MeshInstance3D in row.nodes:
++		if is_instance_valid(node) and node.cast_shadow!=desired:node.cast_shadow=desired
++	row.r368_shadow_on=on
++
++# Called every refresh AFTER the existing stock/current-visibility guard.
++# No expensive source texture reload; cache immutable geometry and exact
++# native sun vector, revalidate current native cells each refresh. On fog,
++# changed light/material/pose or provisional source, go OFF immediately.
++# The composed R368 daylight doesn't use the obsolete (-47,40,0) sun.
++# Authenticate the exact scene's actual single native light, owner and
++# fixed native camera offset; recompute the same configured shoulder ray.
++# Do not authorize arbitrary sun rotations or relax swept fog checks.
++func _r379_daylight_current(v,sun:DirectionalLight3D)->bool:
++	if not _r293_scope(v) or not is_instance_valid(sun) or sun!=v.r142_light_sun or sun.get_parent()!=v.world or v.r142_light_light_model!=v.sim.get_instance_id() or not v.r142_light_light_reason.is_empty():return false
++	var holder:WorldEnvironment=v.r142_light_environment
++	if not is_instance_valid(holder) or holder.get_parent()!=v.world or holder.environment==null or not is_instance_valid(v.camera) or v.camera.get_parent()!=v.world or v.camera.projection!=Camera3D.PROJECTION_ORTHOGONAL:return false
++	var native_offset:Vector3=v.default_match_camera_offset(v.seat)
++	var camera_back:Vector3=v.camera.global_transform.basis.z
++	if not native_offset.is_finite() or native_offset.length_squared()<.001 or not camera_back.is_finite() or camera_back.length_squared()<.001 or not camera_back.normalized().is_equal_approx(native_offset.normalized()):return false
++	var flat_back:=Vector2(camera_back.x,camera_back.z)
++	if flat_back.length_squared()<.001:return false
++	var expected:=Vector3(-R379_DAYLIGHT_ELEVATION,wrapf(rad_to_deg(atan2(flat_back.x,flat_back.y))+R379_DAYLIGHT_SHOULDER,-180.,180.),0.)
++	if not v.r368_light_rotation.is_equal_approx(expected) or not sun.rotation_degrees.is_equal_approx(expected) or not sun.shadow_enabled:return false
++	var env:Environment=holder.environment
++	var prior:Dictionary=v.r142_light_light_prior
++	if prior.is_empty() or not sun.light_color.is_equal_approx(Color("#fff0de")) or not is_equal_approx(sun.light_energy,1.04) or env.ambient_light_source!=Environment.AMBIENT_SOURCE_COLOR or not env.ambient_light_color.is_equal_approx(Color("#c5c9c7")) or not is_equal_approx(env.ambient_light_energy,.67):return false
++	if not is_equal_approx(sun.shadow_opacity,.84) or not is_equal_approx(sun.shadow_blur,1.35) or sun.directional_shadow_mode!=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS or not is_equal_approx(sun.directional_shadow_split_1,.36) or not is_equal_approx(sun.directional_shadow_max_distance,float(prior.get("shadow_max_distance",-1.))) or sun.light_cull_mask!=int(prior.get("light_cull_mask",-1)):return false
++	# The actual world-space projection must still be the exact transformed
++	# existing light. Its local and world bases agree in this native scene.
++	return sun.global_transform.basis.z.normalized().is_equal_approx(sun.transform.basis.z.normalized())
++
++func _r368_update_native_shadow(v,id:int,row:Dictionary):
++	if row.get("r357_early",false) or not row.get("r353_dense",false) or not r338_beech.ready:
++		_r368_shadow_mode(row,false);return
++	var sun:DirectionalLight3D=v.r142_light_sun
++	if not _r379_daylight_current(v,sun) or (sun.light_cull_mask & int(row.layers))==0:
++		_r368_shadow_mode(row,false);return
++	var ray:Vector3=-sun.global_transform.basis.z.normalized()
++	if ray.y>=-.30 or row.nodes.size()!=R353_DENSE_TREES*3 or row.r348_planned_local_poses.size()!=row.nodes.size():
++		_r368_shadow_mode(row,false);return
++	# Authenticate every live mature material/pose once, then independently
++	# ensure the same exact cached identities and pose stay on every frame.
++	if row.r368_shadow_materials.is_empty():
++		var bound:Array[Material]=[]
++		for node:MeshInstance3D in row.nodes:
++			if not is_instance_valid(node):_r368_shadow_mode(row,false);return
++			var got:Dictionary=r338_beech.current(self,node,0)
++			if not got.get("actual_albedo_bound",false) or not got.get("r338_actual_same_mesh_and_source_vertices",false):
++				_r368_shadow_mode(row,false);return
++			bound.append(node.get_active_material(0))
++		row.r368_shadow_materials=bound
++	for i:int in row.nodes.size():
++		var node:MeshInstance3D=row.nodes[i]
++		if not is_instance_valid(node) or not node.is_visible_in_tree() or node.layers!=row.layers or node.mesh!=species.beech.rows[posmod(i,3)].mesh or node.get_active_material(0)!=row.r368_shadow_materials[i] or not node.transform.is_equal_approx(row.r348_planned_local_poses[i]):
++			_r368_shadow_mode(row,false);return
++	if not ray.is_equal_approx(row.r368_shadow_ray):
++		row.r368_shadow_ray=ray
++		row.r368_shadow_cells=_r368_shadow_projection_cells(v,v.sim.stock[id],row,ray)
++	if row.r368_shadow_cells.is_empty():
++		_r368_shadow_mode(row,false);return
++	for cell:Vector2i in row.r368_shadow_cells:
++		if not _current(v,cell):
++			_r368_shadow_mode(row,false);return
++	_r368_shadow_mode(row,true)
++
++func _r368_shadow_receipt(v,row:Dictionary)->Dictionary:
++	var actual:bool=row.get("r368_shadow_on",false)
++	var cells:Array=row.get("r368_shadow_cells",[])
++	if actual:
++		actual=_r379_daylight_current(v,v.r142_light_sun) and not cells.is_empty() and cells.all(func(c):return _current(v,c))
++		for node:MeshInstance3D in row.nodes:
++			if not is_instance_valid(node) or node.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_ON:actual=false;break
++	return {"actual_mature_native_directional_caster_enabled":actual,"actual_current_conservative_projection_cells":cells.size() if actual else 0,"actual_source_shadow_node_count":row.nodes.size() if actual else 0,"world_receiver_margin_m":R368_SHADOW_MARGIN_M,"actual_real_shadow_raster_verified":false,"actual_geometry_or_native_footprint_changed":false,"original_low_resolution_normal_ceiling_retained":true}
++
+ func refresh(v):
+ 	if not _r293_scope(v):
+ 		if not r293_bound.is_empty() or r293_model!=0:reset()
+@@ -506,7 +627,10 @@
+ 		reset();r293_model=v.sim.get_instance_id()
+ 	for id:int in r293_bound.keys():
+ 		var row:Dictionary=r293_bound[id];var piece:=_r293_stock(v,id)
+-		if piece!=row.piece or piece==null or piece.mesh!=row.old_mesh or piece.layers!=0:_r293_restore(id)
++		if piece!=row.piece or piece==null or piece.mesh!=row.old_mesh or piece.layers!=0:
++			_r293_restore(id)
++		else:
++			_r368_update_native_shadow(v,id,row)
+ 	# The actual R330 first-raster trees are legacy pine cards until
+ 	# authenticated beech arrives. Repair the exact source's dark
+ 	# minified alpha edges; then continue original beech loading.
+@@ -591,5 +715,5 @@
+ 				for index:int in row.nodes.size():
+ 					var node:MeshInstance3D=row.nodes[index]
+ 					if not is_instance_valid(node) or not node.transform.is_equal_approx(row.r348_planned_local_poses[index]):pose_ok=false;break
+-				rows.append({"stock":id,"r338_actual_finished_leaf_parts":roles.filter(func(r):return r.get("r338_actual_source_luminance_lighting",false)).size(),"r338_actual_finished_bark_parts":roles.filter(func(r):return r.get("r338_actual_bark_photo_pbr",false)).size(),"actual_source_mesh_parts":roles,"actual_triangles":total, "actual_tree_count":count,"actual_grove_height":row.height,"old_grove_height":row.old_height,"r348_actual_mature_uniform_source_scale":row.r348_mature and not row.r353_dense and pose_ok,"r348_actual_tree_heights_m":row.r348_heights if pose_ok and not row.r353_dense else [],"r348_same_source_geometry_and_triangle_budget":pose_ok and count==R293_TREES,"r353_actual_dense_authored_grove":row.r353_dense and pose_ok and count==R353_DENSE_TREES and roles.all(func(r):return r.get("r338_actual_same_mesh_and_source_vertices",false)),"r353_actual_tree_heights_m":row.r348_heights if pose_ok and row.r353_dense else [],"r353_actual_source_triangle_budget":total if pose_ok else null,"native_resource_mesh_and_query_retained":true})
++				rows.append({"stock":id,"r368_native_directional_shadow":_r368_shadow_receipt(v,row),"r338_actual_finished_leaf_parts":roles.filter(func(r):return r.get("r338_actual_source_luminance_lighting",false)).size(),"r338_actual_finished_bark_parts":roles.filter(func(r):return r.get("r338_actual_bark_photo_pbr",false)).size(),"actual_source_mesh_parts":roles,"actual_triangles":total, "actual_tree_count":count,"actual_grove_height":row.height,"old_grove_height":row.old_height,"r348_actual_mature_uniform_source_scale":row.r348_mature and not row.r353_dense and pose_ok,"r348_actual_tree_heights_m":row.r348_heights if pose_ok and not row.r353_dense else [],"r348_same_source_geometry_and_triangle_budget":pose_ok and count==R293_TREES,"r353_actual_dense_authored_grove":row.r353_dense and pose_ok and count==R353_DENSE_TREES and roles.all(func(r):return r.get("r338_actual_same_mesh_and_source_vertices",false)),"r353_actual_tree_heights_m":row.r348_heights if pose_ok and row.r353_dense else [],"r353_actual_source_triangle_budget":total if pose_ok else null,"native_resource_mesh_and_query_retained":true})
+ 	return {"schema":R293_PROFILE,"r357_progressive_native_beech":{"actual_auth_groups_file_counts":r357_auth_group_sizes.duplicate(),"actual_auth_groups_bytes":r357_auth_group_bytes.duplicate(),"source_auth_group_max_files":R357_AUTH_MAX_FILES,"source_auth_group_max_bytes":R357_AUTH_MAX_BYTES,"actual_provisional_current_groves":_r357_provisional_receipt(v),"actual_provisional_mount_tick":r357_early_mount_tick if r357_early_mount_tick>=0 else null,"actual_first_final_mount_tick":r357_first_final_tick if r357_first_final_tick>=0 else null,"actual_in_place_full_promotion_count":r357_promoted_count,"provisional_cap":R357_EARLY_MAX_GROVES,"r360_actual_provisional_attempted_ids":r360_early_attempted_ids.duplicate(),"r360_actual_provisional_mount_ticks":r360_early_mount_ticks.duplicate(),"r360_depth_shader_ready":r360_early_depth.ready,"r360_provisional_authored_triangles_cap":R357_EARLY_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"provisional_is_final_quality":false,"actual_operation_trace":forest_work_trace.duplicate(true),"source_Rgba_mips_byte_cap":R357_BEHIND_FRAME_SOURCE_RAW_BUDGET,"platform_memory_or_phone_FPS_claim":false,"early_hold":r357_early_hold,"actual_raster_verified":false},"r338_native_beech_depth":{"actual_source_material_ready":r338_beech.ready,"error":r338_beech.error,"actual_raster_verified":false},"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_MAX_GROVES,"r353_max_authored_trees_per_grove":R353_DENSE_TREES,"r353_max_authored_triangles_two_groves":R293_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb") if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}

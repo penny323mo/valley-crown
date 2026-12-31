@@ -1,0 +1,141 @@
+{
+  "actual_barracks_paid_site": {
+    "actual_paid_wood": 70,
+    "actual_roof_door_2k_bracket_qualified": false,
+    "actual_same_ground_projection": true,
+    "actual_strict_completed_site_inspection": true,
+    "actual_whole_building_2k_claim": false,
+    "crops": [
+      {
+        "no_resize_or_redraw": true,
+        "original_box": [
+          931,
+          398,
+          1179,
+          620
+        ],
+        "original_size": [
+          248,
+          222
+        ],
+        "path": "barracks-foundation-original.png",
+        "raw": "vc-r366-six-compact-barracks-spear-browser-proof/actual-next-six-barracks-paid-foundation-1280x720.png",
+        "raw_sha256": "21da62eeba35f4f0733a915ad9b07438d066e647662660d59e0ed76adb86958c",
+        "sha256": "78ebd0116cf9b646455446deea7ec158cdb6b704afd8ff7fea1fb6db4cce40b1"
+      },
+      {
+        "no_resize_or_redraw": true,
+        "original_box": [
+          931,
+          398,
+          1179,
+          620
+        ],
+        "original_size": [
+          248,
+          222
+        ],
+        "path": "barracks-progress-original.png",
+        "raw": "vc-r366-six-compact-barracks-spear-browser-proof/actual-next-six-barracks-progress-1280x720.png",
+        "raw_sha256": "911bf3cdd7b6915785fd5715cb02ea3b1049803d4be2c5eb38e4a6351ad9e250",
+        "sha256": "2b98232793f543020cdfd038caf579c87d044b3a03dc138c99e4f3276129bbd4"
+      },
+      {
+        "no_resize_or_redraw": true,
+        "original_box": [
+          931,
+          398,
+          1179,
+          620
+        ],
+        "original_size": [
+          248,
+          222
+        ],
+        "path": "barracks-finished-original.png",
+        "raw": "vc-r366-six-compact-barracks-spear-browser-proof/actual-next-six-barracks-builder-finished-1280x720.png",
+        "raw_sha256": "483d794a4ba190cca16eebcd73b7e83462dd79b8b8f9bbd8bfe3bc6ae3f9e405",
+        "sha256": "8b5f6af118f1fde4ed4b993866ba85d55b0a876a76c5946fc8ca21eb52d971a6"
+      }
+    ],
+    "montage": {
+      "actual_source_pixels_unresized": true,
+      "dimensions": [
+        792,
+        270
+      ],
+      "labels_outside_game_pixels": true,
+      "path": "barracks-comparison.png",
+      "sha256": "0890f004785dbd8c84b8d5fa77b4858af527cdf500d8776d491b81f23e179752"
+    },
+    "site": 5
+  },
+  "actual_failure": null,
+  "actual_gameplay_pass": true,
+  "actual_ground": {
+    "actual_R366_cartway_runtime_bracket": true,
+    "actual_R366_original_diffuse_normal_shader_runtime_bracket": true,
+    "actual_R366_roughness_map_bound": false,
+    "actual_same_full_camera_pose_independently_measured": false,
+    "actual_same_native_ground_projection": true,
+    "crops": [
+      {
+        "no_resize_or_redraw": true,
+        "original_box": [
+          815,
+          115,
+          1215,
+          275
+        ],
+        "original_size": [
+          400,
+          160
+        ],
+        "path": "ground-R361-before-original.png",
+        "raw": "vc-r361-six-paid-house-stages-browser-proof/actual-next-six-opening-1280x720.png",
+        "raw_sha256": "ed1e5a7fac5f3b21b8b7737437f243a4e0cfbb754ac2478bdd03e0a0e0a298bc",
+        "sha256": "17ec9249fe56da4cbe79ebe83a18db5427d3686d2a46ccad8e83f5589049ba03"
+      },
+      {
+        "no_resize_or_redraw": true,
+        "original_box": [
+          815,
+          115,
+          1215,
+          275
+        ],
+        "original_size": [
+          400,
+          160
+        ],
+        "path": "ground-R366-after-original.png",
+        "raw": "vc-r366-six-compact-barracks-spear-browser-proof/actual-next-six-opening-1280x720.png",
+        "raw_sha256": "3967f9f305d9ace6667142396a70281b1d2c0a0f3f347afb53526a1fe955ed16",
+        "sha256": "1b7eaf96e3cc63bad1cb362c733606fc141007615011868f871234690777b7a9"
+      }
+    ],
+    "montage": {
+      "actual_source_pixels_unresized": true,
+      "dimensions": [
+        836,
+        208
+      ],
+      "labels_outside_game_pixels": true,
+      "path": "ground-comparison.png",
+      "sha256": "4e4fc646be2488b00b5e6c511f700c38a2ebfdf6f674b7980bf53c9589abed84"
+    },
+    "new_native_tick_bracket": [
+      7,
+      33
+    ],
+    "old_native_tick_bracket": [
+      9,
+      32
+    ]
+  },
+  "actual_no_resize_or_redraw_of_game_pixels": true,
+  "actual_receipt_sha256": "e1098e12cee4036bc52bafb9778296fd6df3f256c0f26a86aa31b25accc32263",
+  "phone_verified": false,
+  "prior_actual_receipt_sha256": "921d96213a1594e3fa45e38b186a9aa863baf84dd9cd5c9d4785c0fee5cf9aa9",
+  "schema": "vc-r374-actual-r366-localized-product-comparison/1"
+}

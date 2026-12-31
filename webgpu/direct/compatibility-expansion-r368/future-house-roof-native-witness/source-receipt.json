@@ -1,0 +1,119 @@
+{
+  "actual_13cell_native_exact_mask": [
+    [
+      -2,
+      1
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      2
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      -2
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      -1
+    ]
+  ],
+  "actual_R361_source_receipt_sha256": "ed4058cf57bb17e25a4b77c3ba8f13c76b2e0a47626e934c73f8a582a3e0d95d",
+  "actual_R366_source_prepared_receipt_sha256": "4da2b9c940bd21477bcd1f69e2d81bfe77f4cf64915878d9c8d3a5a69fcd96ed",
+  "actual_R367_required_exact_roof_source_sha256": "b3f83072f2218df13fcc097519299d1a0189b49372997e730b082197eae24449",
+  "actual_R367_required_future_roof_completion_component_receipt_sha256": "af591cca14e1229ed19be5e854528781df6081ebb70d172d4080a4453f57a9ba",
+  "actual_R367_same_acquisition_fog_correction_source_receipt_sha256": "d74c6abca51f40c1b0610fb7bd8d8181e0e408bab0bc8ee41dce514267a17726",
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_new_source_materialization": false,
+  "actual_prior_R361_house_HOLD_sha256": "921d96213a1594e3fa45e38b186a9aa863baf84dd9cd5c9d4785c0fee5cf9aa9",
+  "actual_prior_R361_paid45W_builder_finished_but_strict_inspection_HOLD": true,
+  "actual_prior_R361_prepared_witness_sha256": "baedf96c80ddbe0f714a8ded1a2ba2b0a15a21f2e3da95f55c50b31262767be4",
+  "actual_python_AST_and_JS_syntax_pass": true,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_source_only_native_payment_work_unchanged": [
+    45,
+    12
+  ],
+  "actual_stage_sealed": false,
+  "exact_unchanged_source_helper_members": [
+    "compact.js",
+    "observe.js",
+    "proof-gates.mjs",
+    "verified-house-mask.json",
+    "webgl-actual-target-witness.js"
+  ],
+  "files": {
+    "README.md": "d91726b515d6acaf04d775a8948a2ebd0f35d771aade025806b4f8c3bcdbf1b1",
+    "capture_once.py": "5fce5d57c0d4eb9c9b45273928e16a71ef1a1d2f2d26482f6400c5501b7633f9",
+    "check_synthetic.js": "f5da8743afdcdd3c10079108147e5aca54c1ba45bd320fa91d04a621d8a3823f",
+    "compact.js": "69e9355187a7c2a5e621c56039aaf1be0af32ff5419e9b570cadbc2be7515726",
+    "crop_actual_receipt.py": "5d65ddf57eab15997581890d7db103f2a686349d4f04f3d518098fa50207b478",
+    "house_art_gates.py": "f7d061b8ad1b73d773e9380b61d6e7a560c7b9dadc27b6e76d328273ca8e20aa",
+    "observe.js": "65b5e33d75a1e39251c582c58ede45a5eec5917c80a0506be0ae1ee06b662a91",
+    "proof-gates.mjs": "07a465513ea292474831bd2a2ae69655aa6dca33a0600ef4a377cadfa8a9a27c",
+    "seal_witness_pins.py": "6eeb63a039733df7298669fd8a08e3f30b07f296ecf11c015a6c2112e3085a30",
+    "site-inspection.js": "f86c406d7269b67c5f77b50eb28189e60d6e91fd17c32abccec1e745f72d6346",
+    "source-preflight-result.json": "db2163eec24aecdb060093e768547032f1fa5c55f42d342970fda8db75f582c5",
+    "verified-house-mask.json": "a7ad0b3d0dfa008bef754ace7fd0e8bec0b62b5d02408068cc7cf34e50641aee",
+    "webgl-actual-target-witness.js": "e230a750545d50f804c0c08c48dae18e63f53ac679df7dd263bbbf246b6337fe"
+  },
+  "future_actual_browser_max": 1,
+  "future_actual_official_export_exclusive_adoption_required": true,
+  "future_direct_R366_actual_import_successor_required": true,
+  "future_distinct_finalized_R366_browser_before_new_stage_seal_required": true,
+  "future_natural_stage_capture_max": 3,
+  "phone_verified": false,
+  "schema": "vc-r368-future-distinct-native-six-completed-house-original-2k-roof-witness-prep/1",
+  "source_only": true,
+  "source_only_atomic_same_acquisition_whole_raw_13_visibility": true,
+  "source_only_exact_native_284_triangle_2K_roof_current_identity_and_map_trio": true,
+  "source_only_no_additional_art_wait": true,
+  "source_only_no_intervening_rpc_before_physical_site_touch": true,
+  "source_only_one_physical_paid_house_max_and_one_inspection_max": true,
+  "source_only_ordinary_post_inspection_capture_only_if_already_bound": true,
+  "source_only_original2K_worker_roughness_exact_literal_correction": {
+    "actual_R361_readonly_adjudication_sha256": "e03bc386dd3ca8e83fd59ac39b9352d576b873e82a312f7bdfd357a27cb66e9e",
+    "new_actual_raw_and_source": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+    "old_wrong": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2bebe83"
+  },
+  "source_only_trusted_event_time_native_whole_footprint_required": true,
+  "synthetic_current_site_fog_contract_8_of_8": true,
+  "synthetic_not_actual_gameplay": true
+}

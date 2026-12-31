@@ -1,0 +1,32 @@
+{
+  "base_actual_import_sha256": "3d89bfbe73dac4910a0805ec793df36bf0c20ab7626a42368db77afc5c1a74db",
+  "base_source_receipt_sha256": "d8d7d45428fb4d9512064ba65d1345d4fe616d5a71d4b027f2cf77418f0c5d38",
+  "files": {
+    "frontier_r122_cinematic_direct_title.gd": {
+      "after": "74ccb4d38342e3ebd18c4c57cb94edb8871ab00bde46560933e7a49d198c9493",
+      "before": "fed52c1c9c9803839a2858aa65fd11dbbc39a68a2caa5cb34c719ec5599a64d2",
+      "from": "vc-r376-game-shell-prep/frontier_r122_cinematic_direct_title.gd"
+    },
+    "frontier_r158_native_title_modes.gd": {
+      "after": "a33a326cd5d4ceaf2968b4dafb3545582a236940cc025b430a0df2826ed639bd",
+      "before": "cc45be0e3349e67645b0b540a759967fe251971275de6e4241fdfaf4b5577385",
+      "from": "vc-r376-game-shell-prep/frontier_r158_native_title_modes.gd"
+    }
+  },
+  "guard_pins": {
+    "candidate-layout-balanced-r102.json": "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2",
+    "candidate-layout-balanced-r218.json": "8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf",
+    "frontier_locale.gd": "db085e3b9f7667c7b7c2db5e1d2715cc6f327feb63eb7ba62f66898bb7c35c78",
+    "frontier_map_layout.gd": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+    "frontier_r118_spacing_records_title.gd": "21b05dcef32a5f0226c52feee76b3fe023cc41d5aadef56dc8403ad982b19dbd",
+    "frontier_r121_native_match_router.gd": "9cd453e73142756c2faa635d518a0b8ac492f7e3ed97f08a2df63d339e3835ea",
+    "frontier_r67_native_immersive_title.gd": "078267ec0dd8010863b4c6f8c4bbe68705e10e22549a3515321018f20d7d9f84",
+    "frontier_v15_civic_crossroads_geometry.gd": "069e68047125c57ee9dd2617f089ef75e8df406d793031b72ad38e04b4204aa1"
+  },
+  "lane": "R376 native game shell single selected authentic static war-table + real compact 2/4/6 mode rail direct Start/records no route change, exact source-only",
+  "patch": "vc-r376-game-shell-prep/source.patch",
+  "patch_sha256": "2145cdab7d90a867e0333cccc988056fefc657d1ebb24d4c17b3022615698489",
+  "receipt": "vc-r376-game-shell-prep/source-receipt.json",
+  "receipt_sha256": "c38463fc975ea02437fa325dea35b980fb12e835f4c681eecbca8789dfa9692f",
+  "source_only": true
+}

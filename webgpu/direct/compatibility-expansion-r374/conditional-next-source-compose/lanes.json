@@ -1,0 +1,102 @@
+{
+  "base_actual_import_sha256": "3d89bfbe73dac4910a0805ec793df36bf0c20ab7626a42368db77afc5c1a74db",
+  "base_source_receipt_sha256": "d8d7d45428fb4d9512064ba65d1345d4fe616d5a71d4b027f2cf77418f0c5d38",
+  "lanes": [
+    {
+      "files": [
+        {
+          "after": "b3f83072f2218df13fcc097519299d1a0189b49372997e730b082197eae24449",
+          "before": "cfab3f796f009fd1e48d466ff1dd0662867387e357b6fb3d3080ec6ff2c68ad9",
+          "candidate": "vc-r367-house-roof-completion-prep/frontier_r341_six_house_thatch.gd",
+          "path": "frontier_r341_six_house_thatch.gd"
+        }
+      ],
+      "lane": "paid house completion wake and final atomic thatch bind",
+      "receipt": "vc-r367-house-roof-completion-prep/source-receipt.json",
+      "receipt_sha256": "af591cca14e1229ed19be5e854528781df6081ebb70d172d4080a4453f57a9ba"
+    },
+    {
+      "files": [
+        {
+          "after": "709b33661d1090ee9943218dad5b9aed69cd6f8f4c557670cbb69676224f7d56",
+          "before": "cf3020623c0b47d1490a885bf7a2f615b7b05bc1c44f860b11ed0e1d510b5e25",
+          "candidate": "vc-r368-woodland-composition-prep/frontier_r293_six_woodland.gd",
+          "path": "frontier_r293_six_woodland.gd"
+        }
+      ],
+      "lane": "actual directional mature grove shadows",
+      "receipt": "vc-r368-woodland-composition-prep/source-receipt.json",
+      "receipt_sha256": "14e3bb8030db34680b890e29c0d22dd3f36e10ed87c124a32230318b23093f8d"
+    },
+    {
+      "files": [
+        {
+          "after": "fdeb65a3766825f5732d9119512958a032303d349494e1260902246fad72599e",
+          "before": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278",
+          "candidate": "vc-r368-production-building-art-prep/frontier_r82_native_architecture.gd",
+          "path": "frontier_r82_native_architecture.gd"
+        },
+        {
+          "after": "d2714fbfb054ab9f2eb756575d8d4645966014e719fac4e0b4ff81ef08d5487e",
+          "before": "58eaa2aaa16fa9fa6b851178907541c79759c259e14098e649d59b13c2b7a9c0",
+          "candidate": "vc-r368-production-building-art-prep/frontier_v15_civic_crossroads_product_preview_view.gd",
+          "path": "frontier_v15_civic_crossroads_product_preview_view.gd"
+        },
+        {
+          "after": "f1629275cb4e2afed15e2dbb3564c367a100f22e22ca0ea1c96d4b3cc38fec7e",
+          "before": "f90b185621a29d8900ebc25bf18c65be10ec823b188590ceeabf8707fba95775",
+          "candidate": "vc-r368-production-building-art-prep/frontier_r301_six_native_hud.gd",
+          "path": "frontier_r301_six_native_hud.gd"
+        }
+      ],
+      "lane": "paid current stable original timber and clay roof",
+      "receipt": "vc-r368-production-building-art-prep/source-receipt.json",
+      "receipt_sha256": "e370552ce46bf89bce019e8ff2621519de4a3f5abbff923ada099454cb158783"
+    },
+    {
+      "files": [
+        {
+          "after": "fce6e49a90471a4d4e15c988182fd49d4645be85b9c4ac6a7f2fd40666525c49",
+          "before": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+          "candidate": "vc-r368-native-economy-prep/frontier_team_match.gd",
+          "path": "frontier_team_match.gd"
+        }
+      ],
+      "lane": "R368 current human 2/4/R218-6 same-material finite wood/iron native handoff after actual exhaustion; no food/bot/fee/cargo/schema changes",
+      "receipt": "vc-r368-native-economy-prep/source-receipt.json",
+      "receipt_sha256": "5c13b7c3d7dc9299b491e9d145f8a2933cc1d09d86d182cf1cdeababd9dd4408"
+    },
+    {
+      "files": [
+        {
+          "after": "b0ebd8fe6d780d462bd065725d231fd0917a334a35b9a0d4d50c186fcc296ddb",
+          "before": "21953ea6aecdae6aadb0a481063e2815fcea18554685089ee6c0f45935ee91e4",
+          "candidate": "vc-r368-six-archer-art-prep/frontier_r159_native_archer_wool.gd",
+          "path": "frontier_r159_native_archer_wool.gd"
+        },
+        {
+          "after": "1cdc0bce559452b5811e1bf1dcf858526b39285f49e7f4b5b21d8c58fd9aaf39",
+          "before": "04b78d34d251c3baec54d5d59685570eb60623ddf5819bdbfa661f952c27b5be",
+          "candidate": "vc-r368-six-archer-art-prep/frontier_r46_parallel_fronts_view.gd",
+          "path": "frontier_r46_parallel_fronts_view.gd"
+        }
+      ],
+      "lane": "R368 six current own original native archer: exact imported 793 wool role triangles; genuine shared original2K Fabric019 color/normal/rough; exact THREE original native LOD partitions distinct from role-art and same native skin/equipment/camera; no new texture uploads; source-only",
+      "receipt": "vc-r368-six-archer-art-prep/source-receipt.json",
+      "receipt_sha256": "ca432c9f0e9e96a0b552560ae0255ee5666151e803fe4b128bef1f40ff381db7"
+    },
+    {
+      "files": [
+        {
+          "after": "3e9dcadf447c538f38699672b8459cd183197cfcc2b95b0757ff86a6fe33e2db",
+          "before": "04b78d34d251c3baec54d5d59685570eb60623ddf5819bdbfa661f952c27b5be",
+          "candidate": "vc-r368-six-daylight-art-prep/frontier_r46_parallel_fronts_view.gd",
+          "path": "frontier_r46_parallel_fronts_view.gd"
+        }
+      ],
+      "lane": "native six daylight key/fill actual measured contrast",
+      "receipt": "vc-r368-six-daylight-art-prep/source-receipt.json",
+      "receipt_sha256": "bc248aac0ae05a12b320a11d19025dcec9a0455777bf30d847e31315344855e4"
+    }
+  ]
+}
