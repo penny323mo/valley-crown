@@ -881,6 +881,108 @@ func _r359_restore_after_battle(seat:int,p:Dictionary)->void:
 			_op_record(seat,"r359_native_repair_order",target.index,id)
 			return
 
+# Exact R102 second estate: native cap already permits two, but the
+# inherited planner visits only the first farm. Preserve every prior
+# paid/civic/military/repair decision and add one genuinely affordable
+# sustainable food plot only after finite home berries are exhausted.
+var r102_second_farm_due:Dictionary={}
+var r102_second_farm_cursor:Dictionary={}
+
+func _r102_second_farm_workers(seat:int,p:Dictionary)->Array:
+	var g=match_state
+	var ids:Array=[]
+	for id:int in _workers(seat,p):
+		var a:Dictionary=g.people[id]
+		if not g.home_survey[seat].has(a.pos) or not _spare(seat,p,id):continue
+		ids.append(id)
+	return ids
+
+func _r102_second_farm_plot(seat:int,p:Dictionary,ids:Array)->int:
+	var g=match_state
+	var candidates:Array=g.map.area(p.keep,18)
+	candidates.sort_custom(func(x,y):
+		var dx:int=g.map.distance(x-p.entry);var dy:int=g.map.distance(y-p.entry)
+		if dx!=dy:return dx<dy
+		var a:Vector2i=g.map.seat_local(x-p.entry,seat);var b:Vector2i=g.map.seat_local(y-p.entry,seat)
+		return a.x<b.x if a.x!=b.x else a.y<b.y)
+	var reserved:Dictionary=_r186_live_yard_mask(seat)
+	var occupied:Dictionary={}
+	for a:Dictionary in g.people.values():
+		if g._visible(seat,a.pos) and a.hp>0.:occupied[a.pos]=true
+	var start:int=int(r102_second_farm_cursor.get(seat,0))
+	var attempts:=0
+	for i:int in mini(R186_FORESTRY_SCAN_BUDGET,candidates.size()):
+		var index:int=posmod(start+i,candidates.size())
+		var q:Vector2i=candidates[index]
+		r102_second_farm_cursor[seat]=posmod(index+1,candidates.size())
+		if not g.home_survey[seat].has(q) or not g._visible(seat,q) or g.map.distance(q-p.keep)<6:continue
+		var mask:Array=g.site_footprint("farm",q)
+		if mask.is_empty() or not g._clears_home_drive(p,mask):continue
+		if mask.any(func(c):return not g.home_survey[seat].has(c) or not g._visible(seat,c) or not g._free(c) or g.live_flag_stock_at(c) or g.map.artery_cells.has(c) or reserved.has(c) or occupied.has(c)):continue
+		if g.site_contact("farm",q).filter(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c) and g._free(c)).size()<g.farm_capacity():continue
+		for id:int in ids:
+			if attempts>=R186_FORESTRY_NATIVE_ATTEMPTS:return -1
+			attempts+=1
+			if g.build_open(seat,id,"farm",q):return g.sites.size()-1
+	return -1
+
+func _r102_second_farm(seat:int,p:Dictionary)->bool:
+	var g=match_state
+	if _satellite_first_flag()!=0 or not _selected(seat) or p.age<2 or p.age_ready>0 or p.guild_ready>0 or not g.estate_enabled() or g.farm_capacity()!=2:return false
+	if _home_enemy(seat,p) or satellite_expeditions.has(seat) or retained_guards.has(seat) or r165_plan.has(seat):return false
+	if g.ticks<int(r102_second_farm_due.get(seat,0)):return false
+	r102_second_farm_due[seat]=g.ticks+R186_FORESTRY_CHECK_TICKS
+	var ordinary:Dictionary=_ordinary_goal(seat,p)
+	if ordinary.field<4:return false
+	if _reserve_need(seat,p,ordinary.field,_farm(p),g.siege_workshop(seat)).kind!="" or budget.get(seat,[0,0,0])!=[0,0,0]:return false
+	var enemy:Dictionary=_visible_force(seat);var own:Dictionary=_current_force(seat,p)
+	if enemy.siege_crew>0 or enemy.horse*2>own.spear or enemy.spear*2>own.bow or (enemy.bow>=2 and own.armour<2 and own.spear+own.bow+own.horse>=3) or enemy.spear+enemy.bow+enemy.horse+enemy.armour>ordinary.field:return false
+	var farms:Array=[]
+	for i:int in g.sites.size():
+		var s:Dictionary=g.sites[i]
+		if s.owner!=seat or s.kind!="farm" or s.hp<=0.:continue
+		if not g.site_footprint("farm",s.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return false
+		farms.append(i)
+	if farms.is_empty() or farms.size()>2 or not g.sites[farms[0]].done:return false
+	var ids:Array=_r102_second_farm_workers(seat,p)
+	if ids.is_empty():return false
+	# Existing paid second farm keeps priority over another investment.
+	if farms.size()==2:
+		var i:int=farms[1];var s:Dictionary=g.sites[i]
+		if not s.done:
+			var builder:Dictionary=g.people.get(s.builder,{})
+			if not builder.is_empty() and builder.hp>0. and builder.mode=="build" and builder.job==i:return false
+			for id:int in ids.slice(0,R186_FORESTRY_NATIVE_ATTEMPTS):
+				if g.resume_construction(seat,id,i):
+					_op_record(seat,"r102_second_farm_resume",i,id);return true
+			return false
+		var crop:int=s.get("crop",-1)
+		if crop<0 or crop>=g.stock.size() or not g._visible(seat,g.stock[crop].pos):return false
+		var assigned:int=p.worker_ids.filter(func(id):var a:Dictionary=g.people[id];return a.hp>0. and a.mode=="gather" and a.job==crop).size()
+		if assigned>=g.farm_capacity():return false
+		for id:int in ids.slice(0,R186_FORESTRY_NATIVE_ATTEMPTS):
+			if g.gather(seat,id,crop):
+				_op_record(seat,"r102_second_farm_worker",i,id);return true
+		return false
+	if g.farm_count(seat)>=g.MAX_FARMS or p.crop_delivered<=0 or g.bank(seat)[0]>=2*_need(seat,p)[0]:return false
+	var first:Dictionary=g.sites[farms[0]]
+	var node:int=first.get("crop",-1)
+	if node<0 or node>=g.stock.size() or not g._visible(seat,g.stock[node].pos) or int(g.stock[node].get("produced",0))<=0:return false
+	if p.worker_ids.filter(func(id):var a:Dictionary=g.people[id];return a.hp>0. and a.mode=="gather" and a.job==node).size()!=g.farm_capacity():return false
+	for id:int in p.stocks:
+		var n:Dictionary=g.stock[id]
+		if n.kind!=0 or n.source>=0:continue
+		if not g._visible(seat,n.pos) or n.owner!=seat or n.left>0:return false
+	var cost:Array=g.ESTATE_FARM_SPEC.cost
+	if not _afford(p,cost,ordinary.goal):return false
+	var before:Array=g.bank(seat)
+	r102_second_farm_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
+	var site:int=_r102_second_farm_plot(seat,p,ids)
+	if site<0:return false
+	_paid_civic(seat,"r102_paid_second_farm",site,before,cost)
+	_op_record(seat,"r102_paid_second_farm",site,g.sites[site].builder)
+	return true
+
 func _economy(seat:int,p:Dictionary)->void:
 	if not _r359_repair_scope(seat):
 		_r359_previous_economy(seat,p);return
@@ -902,3 +1004,7 @@ func _economy(seat:int,p:Dictionary)->void:
 	if canceled or before!=g.bank(seat) or sites_before!=g.sites.size() or ready_before!=p.worker_ready:return
 	if workers!=_r186_worker_state(p) or outer!=_r165_outer_priority_stamp() or growth!=_r186_growth_stamp():return
 	_r359_restore_after_battle(seat,p)
+	# Repair retains its priority; this optional crop investment only uses
+	# a still-unused ordinary native decision.
+	if workers==_r186_worker_state(p) and _r359_active_repairs(seat,p).is_empty():
+		_r102_second_farm(seat,p)

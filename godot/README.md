@@ -695,3 +695,59 @@ compressed stage with zero bound nodes, while the existing child exact
 source authentication was ready. Three existing authored workers also
 bound, retired and re-bound normally at ticks32/33/45. Both actual runs
 exited 0 with no diagnostics, no raster or Web/phone claim.
+
+### Native R102 paid second sustainable farm
+
+The canonical six-player native model already permits two farms, but the
+inherited AI visited/staffed only the first. The optional second genuine
+paid plot is considered only after prior civic/military/repair decisions,
+actual finite visible home food exhaustion, first farm staffed/delivering,
+real food need, ordinary reserve, safe current home footprint and native
+100W fee. Original R218 behavior remains. In a deliberately prepared paid
+native 9-troop/eight-worker AgeII/III model with first farm and market,
+natural berries reached [0,0], two first-farm workers produced actual
+lifetime crop816; 28 ordinary paid food-to-wood trades prepared the real
+shortage, bank176F1121W169I (not spontaneous match). Old 500-tick economy
+left one farm. Candidate tick6331 paid100W (1099→999) on a visible native
+home footprint(-36,16), builder41; genuine completion and additional farm
+worker actual delivered +10 food at tick6582. Food material slots2→4,
+wood/iron2/0 unchanged. Actual R218 regression retained one farm and
+baseline final bank. All final native model runs exit0. Earlier insufficient
+1700-tick depletion fixture HOLD preserved; no grant, full candidate match,
+interrupted builder resume, Web/phone or raster proof.
+
+### Native long-distance path request cost
+
+The existing authoritative search scratch now also stamps the current
+blocker set under its fresh epoch and uses a flat row-major queue; previous
+path ordering, candidate filtering, reflected home tie order, exceptional
+fallback and current physical blockers remain. No visibility/path answer
+persists across queries. Actual normal paid 4P80 and 6P120 actor models,
+1,320 ticks, 80 accepted long move/formation commands and 4,137 actual path
+steps (2,006/2,131), 260 local resource/blocked/exceptional path probes,
+resource exhaustion reclaimed200/228 cells, epoch rollover, full model and
+path ordering SHA exact. Observed actual order batches 4P254→126ms and
+6P339→195ms; grown local probes65→41ms and280→154ms. 6P walking tick1081→743ms,
+4P2026→1960ms; 4P growth4456→4923ms (slower). Additional scratch at most
+908,552 bytes for 337² grid. Actual shared-host pair, not universal speed/FPS
+or phone claim. Both real native exit0.
+
+### Native four-player distant-zoom hostile halo distinction
+
+The exact native R51 selected-own-military context now distinguishes a
+currently visible legal unoccupied ground click outside the hostile rig's
+conservative current projected mesh+gear bounds (with 3-pixel safety
+margin) from a genuine enemy hit. Strict direct hits and other/unverified
+routes retain the original forgiving behavior; only a visible clean ground
+command can decline the old 22-pixel center halo. Actual native zoom63.0849
+through ordinary wheel callbacks, tick189, actual two own troops8/9 moved
+to(47,14)/(47,16) and visible foe26(53,15), selected via actual rectangle.
+Identical click screen(461.7073,467.0650), visible blank cell(53,13), 19.71
+logical px from enemy, outside its projected real five-part rig/gear bounds
++3: baseline both erroneously attacked26; candidate both real move with
+empty attack and distinct formation goals(54,13),(52,13), eight native path
+steps each, same selection/bank/tick. Then direct enemy screen(480.0001,
+474.4045) immediately issued both true native attack commands. Both paired
+native callback runs exit0. Prior blocked-position fixture and close-zoom
+nonblank candidate HOLD not claimed as proven. No GPU pixel, phone or Web
+input claim; original combat/formation rules unchanged.

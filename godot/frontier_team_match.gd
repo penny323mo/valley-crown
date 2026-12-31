@@ -331,6 +331,8 @@ func _free(p:Vector2i)->bool:
 var _bfs_seen:=PackedInt32Array()
 var _bfs_target:=PackedInt32Array()
 var _bfs_parent:=PackedInt32Array()
+var _bfs_blocked:=PackedInt32Array()
+var _bfs_queue:=PackedInt32Array()
 var _bfs_epoch:=0
 
 func _search(start:Vector2i,candidates:Array,home_gather_seat:int=-1)->Dictionary:
@@ -345,9 +347,11 @@ func _search(start:Vector2i,candidates:Array,home_gather_seat:int=-1)->Dictionar
 		_bfs_seen.resize(board_size);_bfs_seen.fill(0)
 		_bfs_target.resize(board_size);_bfs_target.fill(0)
 		_bfs_parent.resize(board_size)
+		_bfs_blocked.resize(board_size);_bfs_blocked.fill(0)
+		_bfs_queue.resize(board_size)
 		_bfs_epoch=0
 	if _bfs_epoch>=2147483646:
-		_bfs_seen.fill(0);_bfs_target.fill(0);_bfs_epoch=0
+		_bfs_seen.fill(0);_bfs_target.fill(0);_bfs_blocked.fill(0);_bfs_epoch=0
 	_bfs_epoch+=1
 	var epoch:=_bfs_epoch
 	var any_goal:=false
@@ -359,8 +363,18 @@ func _search(start:Vector2i,candidates:Array,home_gather_seat:int=-1)->Dictionar
 	var start_index:=(start.y+r)*w+start.x+r
 	if _bfs_target[start_index]==epoch:return {"goal":start,"cells":[]}
 	_bfs_seen[start_index]=epoch
-	var q:Array[Vector2i]=[start]
+	# Stamp the actual current blocker set under this call's fresh epoch.
+	# No path, occupancy or visibility result survives another search.
+	# Unexpected non-cell keys keep the prior dictionary predicate.
+	var flat_blockers:=true
+	for key in blockers:
+		if not key is Vector2i:flat_blockers=false;break
+		var blocked_cell:Vector2i=key
+		if abs(blocked_cell.x)<=r and abs(blocked_cell.y)<=r:
+			_bfs_blocked[(blocked_cell.y+r)*w+blocked_cell.x+r]=epoch
+	_bfs_queue[0]=start_index
 	var cursor:=0
+	var tail:=1
 	var dirs:Array=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
 	# Explicit private mirrored-home gather tie order only. All nodes, goal
 	# filtering, physical blockers and BFS length remain authoritative.
@@ -370,15 +384,18 @@ func _search(start:Vector2i,candidates:Array,home_gather_seat:int=-1)->Dictionar
 		for d:Vector2i in dirs:local_dirs.append(map.seat_local(d,home_gather_seat))
 		dirs=local_dirs
 	var solid:PackedByteArray=map.solid
-	while cursor<q.size():
-		var at:Vector2i=q[cursor];cursor+=1
-		var at_index:=(at.y+r)*w+at.x+r
-		for d:Vector2i in dirs:
-			var land:=at+d
+	var offsets:=PackedInt32Array()
+	for d:Vector2i in dirs:offsets.append(d.y*w+d.x)
+	while cursor<tail:
+		var at_index:int=_bfs_queue[cursor];cursor+=1
+		for offset:int in offsets:
 			# Non-start queue cells only come from current in-grid free
 			# terrain; permanently solid outer ring prevents row wrap.
-			var land_index:=at_index+d.y*w+d.x
-			if _bfs_seen[land_index]==epoch or solid[land_index]!=0 or blockers.has(land):continue
+			var land_index:int=at_index+offset
+			if _bfs_seen[land_index]==epoch or solid[land_index]!=0:continue
+			if flat_blockers:
+				if _bfs_blocked[land_index]==epoch:continue
+			elif blockers.has(map.decode(land_index)):continue
 			_bfs_seen[land_index]=epoch
 			_bfs_parent[land_index]=at_index
 			if _bfs_target[land_index]==epoch:
@@ -387,8 +404,9 @@ func _search(start:Vector2i,candidates:Array,home_gather_seat:int=-1)->Dictionar
 				while cur!=start_index:
 					path.append(map.decode(cur));cur=_bfs_parent[cur]
 				path.reverse()
-				return {"goal":land,"cells":path}
-			q.append(land)
+				return {"goal":map.decode(land_index),"cells":path}
+			_bfs_queue[tail]=land_index
+			tail+=1
 	return {}
 
 func _search_reference(start:Vector2i,candidates:Array)->Dictionary:

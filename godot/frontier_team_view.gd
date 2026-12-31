@@ -3844,6 +3844,10 @@ func direct_production_rally_from_blank(_screen:Vector2,_cell:Vector2i)->bool:re
 # Optional specific native human-loaded ground command; no base changes.
 func r242_manual_loaded_ground_move(_screen:Vector2,_cell:Vector2i)->bool:return false
 
+# Exact child view may distinguish current visible blank ground from a
+# forgiving hostile halo; strict direct actor hit remains authoritative.
+func hostile_context_forgiving_hit(_id:int,_screen:Vector2,_cell:Vector2i)->bool:return true
+
 func _point_original(screen:Vector2):
 	if title_active or match_paused or debrief!=null:return
 	depot_abandon_confirm=false
@@ -3959,7 +3963,7 @@ func _point_original(screen:Vector2):
 			status="已選取 %s #%d" % [unit_name(a.kind),closest]
 			compact_grid_after_selection()
 			return
-		if not sim.allied(seat,a.seat) and ((hostile_hall_target<0 and hostile_tower_target<0) or best<=direct_actor_radius) and group_attack("unit",closest):
+		if not sim.allied(seat,a.seat) and (best<=direct_actor_radius or (hostile_hall_target<0 and hostile_tower_target<0 and hostile_context_forgiving_hit(closest,screen,cell))) and group_attack("unit",closest):
 			status="部隊已出發迎敵。";compact_grid_after_order()
 			return
 	if try_context_repair("keep",keep_target):return
