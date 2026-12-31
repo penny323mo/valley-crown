@@ -1,6 +1,8 @@
 extends RefCounted
 ## Private 4P current owned paid work only. Draw-only, no command/input/model writes.
 const Scope=preload("res://frontier_r51_spacing_scope.gd")
+const DuelQueueScope=preload("res://frontier_r62_duel_art_scope.gd")
+const SixQueueScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
 const UNIT_PORTRAIT={"spear":"spearman","bow":"archer","horse":"cavalry","armour":"armour","siege_crew":"siege_crew"}
 const BUILDINGS=["housing","barracks","stable","farm","woodlot","storehouse","market","watchtower","siege_workshop"]
 const TRAINING=["barracks","stable","siege_workshop"]
@@ -162,12 +164,24 @@ func _queue_row(v,s:Dictionary)->Dictionary:
  # research can change training_seconds() AFTER payment.
  var head:Dictionary=items[0];var waiting:bool=head.left<=.00001
  return {"kind":"queue","phase":"deployment" if waiting else "training","title":v.facility_name(s.kind)+" · "+v.unit_name(head.role)+" "+str(queue.size())+"/4","subtitle":"待出兵" if waiting else str(ceili(head.left))+"秒","queue":items,"actual_queue_head_left":head.left,"actual_queue_count":queue.size(),"training_fraction_claimed":false}
+# The original four-player HUD and Web lease checks are unchanged.
+# New routes admit only exact local native Duel and R102 6P HUDs; a
+# different private Web/alternate model never inherits new admission.
+func _selected_hud(v):
+ if Scope.active_view(v):return v.r70_battle_hud
+ if OS.has_feature("web"):return null
+ if DuelQueueScope.active_view(v):return v.r239_duel_hud
+ if SixQueueScope.active_view(v) and v.sim.open_identity==SixQueueScope.Model.PARALLEL_MODEL_ID:return v.r301_battle_hud
+ return null
 func _selected_queue_scope(v)->bool:
- if not Scope.active_view(v) or v.match_paused or v.orientation_suspended or v.sim.winner>=0 or v.match_menu_open() or v.expanded_map_open() or not v.pending.is_empty() or v.rally_mode or v.construction_retreat_actor>=0:return false
- if v.r70_battle_hud==null or not v.r70_battle_hud.active(v) or not is_instance_valid(v.realm_card) or not v.realm_card.is_visible_in_tree() or not is_instance_valid(v.realm_card_hint):return false
+ var hud=_selected_hud(v)
+ if hud==null or not hud.active(v) or v.match_paused or v.orientation_suspended or v.sim.winner>=0 or v.match_menu_open() or v.expanded_map_open() or not v.pending.is_empty() or v.rally_mode or v.construction_retreat_actor>=0:return false
+ if not is_instance_valid(v.realm_card) or not v.realm_card.is_visible_in_tree() or not is_instance_valid(v.realm_card_hint):return false
  if v.get_viewport().disable_3d:return false
- if OS.has_feature("web") and not v.r90_compact_aim.native_surface(v):return false
- if v.spacing_render_bridge!=null and v.spacing_render_bridge.transition_state!="native":return false
+ if Scope.active_view(v):
+  if OS.has_feature("web") and not v.r90_compact_aim.native_surface(v):return false
+  if v.spacing_render_bridge!=null and v.spacing_render_bridge.transition_state!="native":return false
+ elif not v.is_processing_unhandled_input() or v.get_viewport().gui_disable_input:return false
  return true
 func _current_selected_queue(v)->Dictionary:
  if not _selected_queue_scope(v):return {}
@@ -186,7 +200,8 @@ func _current_selected_queue(v)->Dictionary:
  return row
 func _queue_geometry_ok(v)->bool:
  if not is_instance_valid(queue_strip) or not queue_strip.is_visible_in_tree():return false
- var hud=v.r70_battle_hud
+ var hud=_selected_hud(v)
+ if hud==null:return false
  var rect:Rect2=queue_strip.get_global_rect()
  var safe:Rect2=hud.root.get_meta("r70_hud_safe_rect",Rect2())
  if not rect.has_area() or not safe.encloses(rect) or not hud.feedback.get_global_rect().encloses(rect) or bool(hud.root.get_meta("r70_hud_geometry_hold",true)):return false
@@ -203,7 +218,8 @@ func _refresh_selected_queue(v)->void:
  var row:Dictionary=_current_selected_queue(v)
  if row.is_empty():
   _hide_selected_queue(v);queue_block_key.clear();return
- var hud=v.r70_battle_hud
+ var hud=_selected_hud(v)
+ if hud==null:return
  var safe:Rect2=hud.root.get_meta("r70_hud_safe_rect",Rect2())
  if not safe.has_area() or (OS.has_feature("web") and not hud.cached_css_measured):
   _hide_selected_queue(v);return
@@ -261,9 +277,15 @@ func _fits(r:Rect2,safe:Rect2,excluded:Array,occupied:Array)->bool:
  for other:Rect2 in occupied:
   if r.grow(3.).intersects(other):return false
  return true
-func tick(v)->void:
+# Selected only: do not run four-player world-plaque projection/bridge
+# code in other routes. Original 4P tick still calls this first.
+func tick_selected(v)->void:
  if is_instance_valid(v.sim) and model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
  _refresh_selected_queue(v)
+func selected_receipt(v)->Dictionary:return _selected_queue_receipt(v)
+
+func tick(v)->void:
+ tick_selected(v)
  if not active(v):hide_rows("inactive or ordinary targeting/overlay active");return
  var hud=v.r70_battle_hud
  var root:Control=hud.root

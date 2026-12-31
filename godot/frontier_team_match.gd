@@ -1357,21 +1357,66 @@ func live_flag_stock_at(cell:Vector2i)->bool:
 	var i:int=flag_stock_cells.get(cell,-1)
 	return i>=0 and stock[i].left>0
 
+# A complete physical flood is needed by authoritative open construction,
+# hypothetical preview occupancy and troop deployment. The exact current
+# map passability and current blockers are captured only for this synchronous
+# call. No actor, visibility, path answer or new persistent state is cached.
+# The same directional discovery order preserves dictionary iteration order.
+func _physical_reachable(origin:Vector2i,extra:Dictionary={},result:Dictionary={})->Dictionary:
+	result.clear()
+	var radius:int=map.radius
+	var width:int=map.width
+	if radius<1 or origin.x<=-radius or origin.x>=radius or origin.y<=-radius or origin.y>=radius:
+		return _physical_reachable_reference(origin,extra,result)
+	var passable:PackedByteArray=map._distance_passability(false)
+	if passable.is_empty() or passable.size()!=width*width:
+		return _physical_reachable_reference(origin,extra,result)
+	for mask:Dictionary in [blockers,extra]:
+		for raw in mask:
+			if not raw is Vector2i:return _physical_reachable_reference(origin,extra,result)
+			var cell:Vector2i=raw
+			if map.distance(cell)<radius:passable[map.index(cell)]=0
+	var first:int=map.index(origin)
+	# The reference deliberately includes a possibly blocked start.
+	passable[first]=0
+	var queue:=PackedInt32Array()
+	queue.resize(width*width)
+	queue[0]=first
+	var offsets:=PackedInt32Array([1,width,width-1,-1,-width,1-width] if map.hex else [1,width,-1,-width])
+	var head:=0
+	var tail:=1
+	while head<tail:
+		var here:int=queue[head]
+		head+=1
+		for offset:int in offsets:
+			var neighbour:int=here+offset
+			if passable[neighbour]==0:continue
+			passable[neighbour]=0
+			queue[tail]=neighbour
+			tail+=1
+	for i:int in tail:result[map.decode(queue[i])]=true
+	return result
+
+func _physical_reachable_reference(origin:Vector2i,extra:Dictionary,result:Dictionary)->Dictionary:
+	result.clear()
+	result[origin]=true
+	var queue:Array[Vector2i]=[origin]
+	var head:=0
+	var dirs=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
+	while head<queue.size():
+		var here:Vector2i=queue[head]
+		head+=1
+		for d:Vector2i in dirs:
+			var neighbour:Vector2i=here+d
+			if result.has(neighbour) or not _free(neighbour) or extra.has(neighbour):continue
+			result[neighbour]=true
+			queue.append(neighbour)
+	return result
+
 func _open_routes_survive(origin:Vector2i,seat:int=-1,required_contacts:Array=[],minimum_contacts:int=-1)->bool:
 	# One flood over real occupied cells. Require all home entries, remaining
 	# live resource approaches and neutral objectives to stay connected.
-	var seen={origin:true}
-	var paths:Array[Vector2i]=[origin]
-	var next:=0
-	var dirs=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
-	while next<paths.size():
-		var point:Vector2i=paths[next]
-		next+=1
-		for delta in dirs:
-			var cell:Vector2i=point+delta
-			if seen.has(cell) or not _free(cell):continue
-			seen[cell]=true
-			paths.append(cell)
+	var seen:=_physical_reachable(origin)
 	if not required_contacts.is_empty() and required_contacts.filter(func(c):return seen.has(c)).size()<(farm_capacity() if minimum_contacts<0 else minimum_contacts):return false
 	for player in players:
 		if player.hp>0.0 and not seen.has(player.entry):return false
@@ -1573,19 +1618,7 @@ func _deployment_routes()->Dictionary:
 	# owner's home entry and present on both team map profiles.
 	var crown:=Vector2i.ZERO
 	if not _free(crown):return deployment_reachable
-	var queue:Array[Vector2i]=[crown]
-	deployment_reachable[crown]=true
-	var i:=0
-	var dirs=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
-	while i<queue.size():
-		var here:Vector2i=queue[i]
-		i+=1
-		for delta in dirs:
-			var next:Vector2i=here+delta
-			if deployment_reachable.has(next) or not _free(next):continue
-			deployment_reachable[next]=true
-			queue.append(next)
-	return deployment_reachable
+	return _physical_reachable(crown,{},deployment_reachable)
 
 func facility_deployment(s:Dictionary,occupied:Dictionary={})->Dictionary:
 	if not _live_hall_site(s):return {}
@@ -2072,18 +2105,7 @@ func _preview_barracks_path_exists(start:Vector2i,candidates:Array,extra:Diction
 func _preview_barracks_routes_survive(origin:Vector2i,seat:int,extra:Dictionary)->bool:
 	# One flood over real occupied cells. Require all home entries, remaining
 	# live resource approaches and neutral objectives to stay connected.
-	var seen={origin:true}
-	var paths:Array[Vector2i]=[origin]
-	var next:=0
-	var dirs=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
-	while next<paths.size():
-		var point:Vector2i=paths[next]
-		next+=1
-		for delta in dirs:
-			var cell:Vector2i=point+delta
-			if seen.has(cell) or not _preview_barracks_free(cell,extra):continue
-			seen[cell]=true
-			paths.append(cell)
+	var seen:=_physical_reachable(origin,extra)
 	for player in players:
 		if player.hp>0.0 and not seen.has(player.entry):return false
 	for flag in outposts:

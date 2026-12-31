@@ -18,6 +18,8 @@ var r142_ground=R142Ground.new()
 var r142_keep=R142Keep.new()
 const R301HUD=preload("res://frontier_r301_six_native_hud.gd")
 var r301_battle_hud
+const SelectedPaidQueue=preload("res://frontier_r147_native_paid_work_cues.gd")
+var selected_paid_queue=SelectedPaidQueue.new()
 const R293Woodland=preload("res://frontier_r293_six_woodland.gd")
 var r293_woodland=R293Woodland.new()
 const R316Worker=preload("res://frontier_r316_six_worker_wool.gd")
@@ -610,6 +612,7 @@ func r98_native_first_touch_strict_actor()->bool:
 	return ParallelScope.active_view(self) and preview_first_worker_tap_active()
 
 func _show_lab_menu():
+	selected_paid_queue.reset()
 	_r272_release_route_hold();r272_route_release.clear()
 	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
 	r86_tactical_camera_receipt.clear()
@@ -778,6 +781,7 @@ func external_viewport_resume_ready()->bool:return false
 func external_viewport_recovery_snapshot()->Dictionary:return {}
 func external_viewport_resume_from_bridge()->bool:return false
 func _exit_tree():
+	selected_paid_queue.reset()
 	_r272_release_route_hold()
 	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
 	if six_render_bridge!=null:
@@ -813,6 +817,7 @@ func _r102_reflow():
 
 func refresh(delta:float):
 	super.refresh(delta)
+	selected_paid_queue.tick_selected(self)
 	r142_keep.r263_tick(self)
 	_r316_update_placement_ink()
 

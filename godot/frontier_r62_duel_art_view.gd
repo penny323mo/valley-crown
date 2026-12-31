@@ -85,6 +85,8 @@ func _r146_light_current_lighting_receipt()->Dictionary:
 
 const R239DuelFieldHUD=preload("res://frontier_r239_duel_field_hud.gd")
 var r239_duel_hud
+const SelectedPaidQueue=preload("res://frontier_r147_native_paid_work_cues.gd")
+var selected_paid_queue=SelectedPaidQueue.new()
 func _r102_reflow():
 	if r239_duel_hud!=null and r239_duel_hud.active(self):r239_duel_hud.reflow(self)
 	else:super._r102_reflow()
@@ -210,6 +212,7 @@ func r98_native_first_touch_strict_actor()->bool:
 
 
 func _show_lab_menu():
+	selected_paid_queue.reset()
 	r239_duel_hud=null
 	r87_tactical_camera_receipt.clear()
 	r84_clear_observation()
@@ -515,6 +518,7 @@ func external_viewport_resume_ready()->bool:return false
 func external_viewport_recovery_snapshot()->Dictionary:return {}
 func external_viewport_resume_from_bridge()->bool:return false
 func _exit_tree():
+	selected_paid_queue.reset()
 	if OS.has_feature("web"):JavaScriptBridge.eval("delete window.ValleyCrownR235DuelAim;delete window.ValleyCrownR241DuelAim;delete window.ValleyCrownR243DuelAim;delete window.ValleyCrownR247DuelAim;",true)
 	_r62_release_landscape()
 	if duel_render_bridge!=null:
@@ -554,6 +558,7 @@ func r62_refresh_actual_landscape()->bool:
 
 func refresh(delta:float):
 	super.refresh(delta)
+	selected_paid_queue.tick_selected(self)
 	if DuelScope.active_view(self):
 		duel_detailed_keep.refresh(self)
 		r62_refresh_actual_landscape()

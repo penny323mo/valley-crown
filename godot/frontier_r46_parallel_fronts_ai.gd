@@ -44,7 +44,19 @@ func _outward_step(seat:int,a:Dictionary,flag:int)->Vector2i:
 		if rel.dot(heading)<=old.dot(heading)+.01:continue
 		choices.append({"cell":q,"score":rel.dot(heading)-1.5*absf(rel.cross(heading))})
 	choices.sort_custom(func(x,y):return x.score>y.score if not is_equal_approx(x.score,y.score) else _canonical_less(seat,x.cell,y.cell,origin))
-	return choices[0].cell if not choices.is_empty() else a.pos
+	if choices.is_empty():return a.pos
+	# A single straight current-visible corridor has a unique shortest
+	# axial path. Extend at most three cells in that SAME direction,
+	# keeping every cell visible/free and clear of visible danger.
+	# This lets the existing strict 130-tick paid second-haul policy
+	# complete its prospect without extending its guard/deadline.
+	var next:Vector2i=choices[0].cell
+	var direction:Vector2i=next-a.pos
+	for i:int in range(2,4):
+		var q:Vector2i=a.pos+direction*i
+		if not g._visible(seat,q) or not g._free(q) or g.map.distance(q-origin)>SURVEY_LIMIT or _visible_military(seat,q,5)>0:break
+		next=q
+	return next
 
 func _r284_authored_assault_scope(i:int)->bool:
 	var g=match_state

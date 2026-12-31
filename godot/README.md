@@ -466,3 +466,74 @@ claim of all-HD art). Strip 149×29 logical pixels, safe/no visible button
 overlap, both existing production controls remained visible. Native pause
 hid the strip while the real queue stayed unchanged. Actual native test
 exited 0 with no diagnostics. Web/phone sizing and raster not tested.
+
+### Native 1v1 original keep material auxiliaries
+
+The default exact native R83 duel keep now stages six already-included
+original 2,048-square Poly Haven CC0 normal/ARM maps for fort stone,
+dressed ashlar and timber, one texture per eligible frame after tick 40.
+The original 2K diffuse was already used; the prior auxiliary maps were
+1,024-square derivatives. Actual native title→1v1: six source maps loaded
+on frames 216–221/ticks 40–46; tick 47 all four exact material rows bound
+original 2K auxiliaries (7,232 stone, 6,702 dressed ashlar, 228 wood triangles,
+14,162 total). The same mesh, pose, UV, material objects, layers, shadows,
+8,570-triangle query, 81-cell footprint and native model stayed unchanged.
+No R67 house-cache change or iron/dark/lead upgrade claim. Higher-resolution
+resident material data increases memory; actual iPhone performance and
+raster not tested. Godot 4.6.3 parser and actual native run exited 0.
+
+### Native selected FIFO across all three match sizes
+
+The same real selected production FIFO strip now mounts for exact native
+Duel (1v1) and standard R102 (3v3), with the existing corresponding compact
+HUD adapters; prior 4P world plaques and private Web/R218 scope unchanged.
+Actual native 1v1: normal 70W barracks built at (70,-19), 229 ticks plus 65
+ordinary economy ticks; actual paid spear/bow cost 50F58W, bank187F64W→137F6W.
+Card [spear128,bow128,empty,empty], head5.9s, actual safe strip149×29 logical;
+59 ticks later real spear19 spawned, card became [bow,empty,empty,empty]
+with 6.8s remaining; Pause hid the strip without changing queue. Actual
+native 3v3: normal barracks built at (58,-137), 218 ticks, matching fees
+bank147F112W→97F54W. Card [spear128,bow512,empty,empty], head5.8s; 58 ticks
+later real spear60 spawned, same actual bow shift and pause behavior.
+Both kept original train controls visible, no overlap; both actual native
+runs exited 0. No new charges, production rule, Web/CSS/phone or raster claim.
+
+### Native physical route checks and paid deployment cost
+
+Common open construction, hypothetical preview occupancy and troop
+reachability now share an exact synchronous physical flood with current
+walkability and current blocker/extra masks, preserving directional
+insertion order and the old exceptional-start fallback. The existing
+route, contact, resource, ownership, visibility, fee and cancellation
+checks remain unchanged. Actual 2P, 4P, R102 and R218 baseline/candidate:
+all full reached dictionary SHA/order matched, including hypothetical extra
+blocker, blocked/edge starts and the same deployment cache object after
+paid changes. Hidden placement was still rejected. Eighteen paid actual
+70W barracks completed and eighteen paid 30F20W spears spawned, 530 ticks
+per mode; complete final players/people/stocks/sites/blocker/fog/ticks SHA
+exactly matched, with 20/40/60/60 actors respectively. Total paid build
+operation timings observed 2P157→87ms, 4P501→396ms, R1021158→728ms,
+R2181247→729ms. Individual deployment timings varied or regressed in some
+modes; no claim that all floods improved, nor FPS, Web or phone speed.
+Both corrected real native test runs exited 0. Earlier 190-tick fixture
+cap was insufficient for the builder's travel plus construction time;
+that initial fixture HOLD was not a product failure or candidate proof.
+
+### Native R102 center scouting within existing guarded second-haul policy
+
+The center's fixed public compass scout now extends at most three straight
+adjacent axial cells in the same chosen direction, validating each actual
+current-visible/free cell, survey radius and visible-danger bounds. The
+existing strict second-haul permission, guard requirement and 130-tick
+limit remain unchanged; the earlier proposal to bypass that admission was
+rejected after actual HOLD and is not included. Actual prepared paid R102
+scenario retained normal barracks70W and center15F25W, four living troops
+through two paid 30F20W recruits, and ordinary queued reinforcement fees
+to create a real shortage. Baseline same setup delivered only +8F at tick653.
+Candidate actual first deposit +8W node62 tick518, 135 ticks earlier; existing
+renewal kept the guard while119W<120. Existing lease expired/recalled at
+tick650 with second cargo already loaded; guard and lease false then, no
+new AI order. The native already-loaded cargo deposited +8F node60 tick653.
+This is two genuine deliveries versus one in a prepared model, without
+changing resource values, fee, lease duration or R218 behavior. No full
+candidate match or Web/phone/raster proof.

@@ -14,6 +14,13 @@ const DRESSED={
  "diff":{"file":"medieval_blocks_03_diff_2k.jpg.bin","bytes":3839924,"sha":"63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902","size":2048},
  "normal":{"file":"medieval_blocks_03_nor_gl_r82_1k.jpg.bin","bytes":1500627,"sha":"01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5","size":1024},
  "arm":{"file":"medieval_blocks_03_arm_r82_1k.jpg.bin","bytes":407000,"sha":"4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a","size":1024}}
+# Original matched 2K source auxiliaries, staged only after first actual
+# opening. Reuse existing source diffuse, no new assets or R67 cache changes.
+const FULL_AUX={"fort_wall_normal":{"path":"res://art/native-r70-hd/modular_fort_01_wall_nor_gl_2k.jpg.bin","bytes":4606374,"sha":"86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f"},"fort_wall_arm":{"path":"res://art/native-r70-hd/modular_fort_01_wall_arm_2k.jpg.bin","bytes":3485850,"sha":"41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de"},"dressed_normal":{"path":"res://art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin","bytes":5073770,"sha":"16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe"},"dressed_arm":{"path":"res://art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin","bytes":2286192,"sha":"50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c"},"wood_normal":{"path":"res://art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin","bytes":2928634,"sha":"499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56"},"wood_arm":{"path":"res://art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin","bytes":733544,"sha":"73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2"}}
+var full_aux:Dictionary={}
+var full_aux_complete:=false
+var full_aux_error:=""
+var full_aux_frame:int=-1
 var original:MeshInstance3D
 var donor:Node3D
 var original_mesh:Mesh
@@ -39,6 +46,7 @@ func reset():
  original=null;donor=null;original_mesh=null;attempted=false;reason=""
  model_id=0;sample_count=0;old_triangles=0;cache_key="";fit_scale=0.
  bindings.clear();actual_roles.clear();dressed_textures.clear()
+ full_aux.clear();full_aux_complete=false;full_aux_error="";full_aux_frame=-1
 func _fail(tree:Node,why:String)->bool:
  if is_instance_valid(tree):tree.free()
  reason=why
@@ -137,6 +145,7 @@ func refresh(v):
   if v.sim.get_instance_id()!=model_id or not is_instance_valid(original) or original.mesh!=original_mesh or not original.global_transform.is_equal_approx(original_pose) or not original.is_visible_in_tree():
    _display(false);return
   if not _active():_display(true)
+  _full_aux_tick(v)
   return
  if attempted or not v.keep_views.has(v.seat):return
  var holder:Node3D=v.keep_views[v.seat]
@@ -223,9 +232,52 @@ func refresh(v):
  original_layers=old.layers;original_shadow=old.cast_shadow
  for mesh:MeshInstance3D in info.meshes:
   mesh.layers=original_layers;mesh.cast_shadow=original_shadow
+ for row:Dictionary in accepted:
+  row["original_mesh"]=row.mesh.mesh;row["original_pose"]=row.mesh.global_transform
  fitted_bounds=fitted;fit_scale=factor;sample_count=samples;actual_roles=info.roles;bindings=accepted;model_id=v.sim.get_instance_id()
  _display(true)
  reason=""
+func _expected_aux(v,band:String,kind:String)->Texture2D:
+ if full_aux_complete:return full_aux.get(band+"_"+kind)
+ return dressed_textures.get(kind) if band=="dressed" else v.duel_product_materials.textures.get(band+"_"+kind)
+
+func _full_aux_tick(v):
+ if full_aux_complete or not full_aux_error.is_empty() or v.sim.ticks<40 or bindings.size()!=4:return
+ if not _active() or not donor.is_visible_in_tree() or v.camera.is_position_behind(donor.global_position) or not v.get_viewport().get_visible_rect().has_point(v.camera.unproject_position(donor.global_position)):return
+ var frame:int=Engine.get_process_frames()
+ if frame==full_aux_frame:return
+ full_aux_frame=frame
+ for key:String in FULL_AUX:
+  if full_aux.has(key):continue
+  var pin:Dictionary=FULL_AUX[key]
+  var bytes:=FileAccess.get_file_as_bytes(pin.path)
+  var image:=Image.new()
+  if bytes.size()!=pin.bytes or FileAccess.get_sha256(pin.path)!=pin.sha or image.load_jpg_from_buffer(bytes)!=OK or image.get_size()!=Vector2i(2048,2048) or image.generate_mipmaps(key.ends_with("_normal"))!=OK:
+   full_aux.clear();full_aux_error="exact original 2K source unavailable "+key;return
+  var texture:=ImageTexture.create_from_image(image)
+  if texture==null or texture.get_size()!=Vector2(2048,2048):
+   full_aux.clear();full_aux_error="original 2K upload held "+key;return
+  texture.resource_name="R83 exact original 2K "+key+" "+str(pin.sha)
+  full_aux[key]=texture
+  return
+ # Prevalidate all original owned material slots before any live assignment.
+ # The old complete presentation survives any unavailable source or mismatch.
+ for row:Dictionary in bindings:
+  var n:MeshInstance3D=row.mesh
+  var m:StandardMaterial3D=row.mat
+  var band:String=row.band
+  var old_n:Texture2D=_expected_aux(v,band,"normal")
+  var old_a:Texture2D=_expected_aux(v,band,"arm")
+  var d:Texture2D=dressed_textures.get("diff") if band=="dressed" else v.duel_product_materials.textures.get(band+"_diff")
+  if not is_instance_valid(n) or not n.is_visible_in_tree() or n.layers!=original_layers or n.get_active_material(0)!=m or n.mesh!=row.original_mesh or not n.global_transform.is_equal_approx(row.original_pose) or n.cast_shadow!=original_shadow or d==null or m.albedo_texture!=d or old_n==null or old_a==null or m.normal_texture!=old_n or m.ao_texture!=old_a or m.roughness_texture!=old_a or old_n.get_size()!=Vector2(1024,1024) or old_a.get_size()!=Vector2(1024,1024):
+   full_aux.clear();full_aux_error="actual original owned material mismatch";return
+ # Atomic visible update: material objects already belong only to this donor.
+ for row:Dictionary in bindings:
+  var m:StandardMaterial3D=row.mat
+  var band:String=row.band
+  m.normal_texture=full_aux[band+"_normal"];m.roughness_texture=full_aux[band+"_arm"];m.ao_texture=m.roughness_texture
+ full_aux_complete=true
+
 func receipt(v)->Dictionary:
  var current:bool=_full(v) and _active() and v.sim.get_instance_id()==model_id and original.is_visible_in_tree() and donor.is_visible_in_tree() and original.mesh==original_mesh and original.global_transform.is_equal_approx(original_pose) and old_bounds.grow(.0002).encloses(fitted_bounds)
  var roles:Array=[]
@@ -234,9 +286,9 @@ func receipt(v)->Dictionary:
    var m:StandardMaterial3D=row.mat
    var band:String=row.band
    var d:Texture2D=dressed_textures.get("diff") if band=="dressed" else v.duel_product_materials.textures.get(band+"_diff")
-   var n:Texture2D=dressed_textures.get("normal") if band=="dressed" else v.duel_product_materials.textures.get(band+"_normal")
-   var a:Texture2D=dressed_textures.get("arm") if band=="dressed" else v.duel_product_materials.textures.get(band+"_arm")
+   var n:Texture2D=_expected_aux(v,band,"normal")
+   var a:Texture2D=_expected_aux(v,band,"arm")
    if is_instance_valid(row.mesh) and row.mesh.is_visible_in_tree() and row.mesh.layers==original_layers and row.mesh.get_active_material(0)==m and d!=null and n!=null and a!=null and m.albedo_texture==d and m.normal_texture==n and m.ao_texture==a and m.roughness_texture==a:
     var sha:String=DRESSED.diff.sha if band=="dressed" else MaterialSource.PINS[band+"_diff"].sha
     roles.append({"role":row.role,"triangles":row.triangles,"old_diffuse_pixels":row.old_size,"diffuse_pixels":d.get_width(),"normal_pixels":n.get_width(),"arm_pixels":a.get_width(),"diffuse_sha256":sha,"r146_native_uv_repeats_before":row.r146_native_uv_repeats if row.r146_native_uv_repeats>=0. else null,"r146_native_uv_repeats_after":row.r146_native_uv_repeats*row.r146_uv_factor if row.r146_native_uv_repeats>=0. else null,"r146_actual_uv_scale_bound":row.r146_uv_factor<1. and m.uv1_scale.is_equal_approx(row.r146_actual_uv_scale)})
- return {"schema":"vc-r83-duel-native-detailed-keep/1","actual_visible_detail":current and roles.size()==4,"source_asset":Asset if current else null,"source_asset_sha256":AssetSHA if current else null,"source_triangles":TRIANGLES if current else 0,"actual_mesh_roles":actual_roles if current else {},"actual_materials":roles,"old_query_cache":cache_key,"old_query_triangles":old_triangles,"old_query_bounds":[old_bounds.position.x,old_bounds.position.y,old_bounds.position.z,old_bounds.size.x,old_bounds.size.y,old_bounds.size.z],"fitted_bounds":[fitted_bounds.position.x,fitted_bounds.position.y,fitted_bounds.position.z,fitted_bounds.size.x,fitted_bounds.size.y,fitted_bounds.size.z] if current else [],"fit_scale":fit_scale,"actual_current_occupied_samples":sample_count if current else 0,"original_query_retained":current,"binding_error":reason,"actual_raster_verified":false,"phone_verified":false}
+ return {"schema":"vc-r83-duel-native-detailed-keep/1","actual_visible_detail":current and roles.size()==4,"source_asset":Asset if current else null,"source_asset_sha256":AssetSHA if current else null,"source_triangles":TRIANGLES if current else 0,"actual_mesh_roles":actual_roles if current else {},"actual_materials":roles,"old_query_cache":cache_key,"old_query_triangles":old_triangles,"old_query_bounds":[old_bounds.position.x,old_bounds.position.y,old_bounds.position.z,old_bounds.size.x,old_bounds.size.y,old_bounds.size.z],"fitted_bounds":[fitted_bounds.position.x,fitted_bounds.position.y,fitted_bounds.position.z,fitted_bounds.size.x,fitted_bounds.size.y,fitted_bounds.size.z] if current else [],"fit_scale":fit_scale,"actual_current_occupied_samples":sample_count if current else 0,"original_query_retained":current,"binding_error":reason,"original_2k_aux_current":current and roles.size()==4 and full_aux_complete,"original_2k_aux_sources":FULL_AUX if current and roles.size()==4 and full_aux_complete else {},"original_2k_aux_error":full_aux_error,"actual_raster_verified":false,"phone_verified":false}

@@ -141,18 +141,7 @@ func _preview_barracks_routes_survive(origin:Vector2i,seat:int,extra:Dictionary)
 	return _satellite_placement_routes_survive(origin,seat,extra)
 
 func _satellite_placement_routes_survive(origin:Vector2i,seat:int,extra:Dictionary,required_contacts:Array=[],minimum_contacts:int=-1)->bool:
-	var seen={origin:true}
-	var paths:Array[Vector2i]=[origin]
-	var next:=0
-	var dirs=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
-	while next<paths.size():
-		var point:Vector2i=paths[next]
-		next+=1
-		for delta in dirs:
-			var cell:Vector2i=point+delta
-			if seen.has(cell) or not _free(cell) or extra.has(cell):continue
-			seen[cell]=true
-			paths.append(cell)
+	var seen:=_physical_reachable(origin,extra)
 	if not required_contacts.is_empty() and required_contacts.filter(func(c):return seen.has(c)).size()<(farm_capacity() if minimum_contacts<0 else minimum_contacts):return false
 	for player in players:
 		if player.hp>0.0 and not seen.has(player.entry):return false
