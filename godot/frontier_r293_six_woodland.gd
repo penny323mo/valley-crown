@@ -8,6 +8,11 @@ var r332_pine=R332Pine.new()
 const R338Beech=preload("res://frontier_r338_six_beech_depth.gd")
 var r338_beech=R338Beech.new()
 const R293_PROFILE="vc-r293-native-six-authored-beech-private/1"
+# Native R102 only: conservative ground shadow envelope includes an
+# additional two full cells of padding for the existing filtered sun.
+# Bounded candidate; if proof is unavailable the entire grove remains OFF.
+const NATIVE_R102_SHADOW_MARGIN_CELLS:=2.
+const NATIVE_R102_SHADOW_CELL_CAP:=256
 const R293_MAX_GROVES:=2
 const R293_TREES:=3
 const R293_ROOTS=[Vector2(-.42,-.27),Vector2(.43,-.24),Vector2(.02,.49)]
@@ -107,10 +112,15 @@ func _r299_auth_source_step()->bool:
 func _r299_source_authenticated()->bool:
 	return r299_verified_packed.size()==R299_WEB_PACKED_AUTH.size() if OS.has_feature("web") else r299_native_raw_verified
 
+func _r293_native_r102(v)->bool:
+	# This exact native six route is already admitted by the canonical
+	# router. No change to map identity, native admission, or Web flags.
+	return not OS.has_feature("web") and ParallelScope.active_view(v) and v.sim.open_identity==ParallelScope.Model.PARALLEL_MODEL_ID and v.sim.map.mirror_layout_id==ParallelScope.Geometry.CANDIDATE_ID and not v.sim.r218_identity()
+
 func _r293_scope(v)->bool:
-	# Only existing alternate R218 native or its authorized private Web
-	# route. No general model/old six R102/4P/2P behavior change.
-	return ParallelScope.active_view(v) and v.sim.r218_identity() and not v.staff_overview
+	# The original R218 (including its exact private Web route) stays
+	# separate. Native R102 now shares the same exact asset and cell gates.
+	return ParallelScope.active_view(v) and (v.sim.r218_identity() or _r293_native_r102(v)) and not v.staff_overview
 
 func _r293_restore(id:int):
 	var row:Dictionary=r293_bound[id]
@@ -381,6 +391,95 @@ func _r348_plan(v,p:Dictionary,old:Mesh,b:AABB,mature:bool,dense:bool=false)->Di
 		transforms.append(tr);heights.append(box.size.y)
 	return {"transforms":transforms,"union":union,"heights":heights,"mature":mature,"dense":dense}
 
+# Shadow projection over the *real* imported mesh AABBs is conservative
+# (all actual source triangles are contained). Include the complete ray
+# segment from each source corner down to native ground y=0: raised
+# receivers in the segment cannot escape it. The extra margin is over-
+# admitted; each touched hex must be currently visible by both native
+# view-side and simulation-side fog, including out-of-map rejection.
+func _r293_r102_shadow_cells(v,row:Dictionary,ray:Vector3)->Array[Vector2i]:
+	var empty:Array[Vector2i]=[]
+	if ray.y>=-.35 or not ray.is_finite():return empty
+	var rect:=Rect2();var first:=true
+	for n:MeshInstance3D in row.nodes:
+		var bounds:=n.get_aabb()
+		if not bounds.has_volume():return empty
+		for local:Vector3 in _corners(bounds):
+			var p:Vector3=n.global_transform*local
+			if not p.is_finite() or p.y<-.01:return empty
+			var hit:Vector3=p+ray*(-maxf(0.,p.y)/ray.y)
+			if not hit.is_finite():return empty
+			for xy:Vector2 in [Vector2(p.x,p.z),Vector2(hit.x,hit.z)]:
+				rect=Rect2(xy,Vector2.ZERO) if first else rect.expand(xy)
+				first=false
+	if first or not rect.has_area():return empty
+	rect=rect.grow(v.CELL*NATIVE_R102_SHADOW_MARGIN_CELLS)
+	var q_min:=INF;var q_max:=-INF;var r_min:=INF;var r_max:=-INF
+	for x:float in [rect.position.x,rect.end.x]:
+		for z:float in [rect.position.y,rect.end.y]:
+			var r:float=z/(v.CELL*sqrt(3.)*.5)
+			var q:float=x/v.CELL-.5*r
+			q_min=minf(q_min,q);q_max=maxf(q_max,q);r_min=minf(r_min,r);r_max=maxf(r_max,r)
+	var q0:=floori(q_min)-2;var q1:=ceili(q_max)+2
+	var r0:=floori(r_min)-2;var r1:=ceili(r_max)+2
+	if q1-q0>40 or r1-r0>40:return empty
+	var cells:Array[Vector2i]=[]
+	var half:=Vector2(v.CELL*.5,v.CELL/sqrt(3.))
+	for q:int in range(q0,q1+1):
+		for r:int in range(r0,r1+1):
+			var c:=Vector2i(q,r)
+			var centre:Vector2=v.sim.map.world_position(c,v.CELL)
+			if not rect.intersects(Rect2(centre-half,half*2.),true):continue
+			# Outside the valid hex can never be treated as current.
+			if v.sim.map.distance(c)>=v.sim.map.radius:return empty
+			cells.append(c)
+			if cells.size()>NATIVE_R102_SHADOW_CELL_CAP:return empty
+	return cells
+
+func _r293_r102_shadow_step(v,id:int)->void:
+	var row:Dictionary=r293_bound[id]
+	var status:="native_r102_final_source_not_current"
+	var cells:Array[Vector2i]=[]
+	var active:=false
+	# R218 native/Web and provisional leaf-only stages preserve OFF.
+	if _r293_native_r102(v) and r293_ready and r338_beech.ready and _r299_source_authenticated() and not row.get("r357_early",false):
+		var holder:Node3D=row.holder
+		var piece:=_r293_stock(v,id)
+		var sun:DirectionalLight3D=v.r142_light_sun
+		var geometry_ok:bool=piece!=null and piece==row.piece and piece.layers==0 and is_instance_valid(holder) and holder.get_parent()==piece and holder.transform.is_equal_approx(Transform3D.IDENTITY) and holder.is_visible_in_tree() and row.nodes.size()==row.r353_tree_count*3 and row.r348_planned_local_poses.size()==row.nodes.size()
+		if geometry_ok:
+			for i:int in row.nodes.size():
+				var n:MeshInstance3D=row.nodes[i]
+				if not is_instance_valid(n) or not n.is_visible_in_tree() or n.get_parent()!=holder or n.mesh!=species.beech.rows[posmod(i,3)].mesh or not n.transform.is_equal_approx(row.r348_planned_local_poses[i]) or n.layers!=row.layers:
+					geometry_ok=false;break
+				var current:Dictionary=r338_beech.current(self,n,0)
+				if not current.get("r338_actual_same_mesh_and_source_vertices",false) or not current.get("actual_albedo_bound",false):
+					geometry_ok=false;break
+		if geometry_ok and is_instance_valid(sun) and sun.get_parent()==v.world and v.r142_light_light_model==v.sim.get_instance_id() and sun.shadow_enabled and (sun.light_cull_mask&int(row.layers))!=0:
+			var ray:Vector3=-sun.global_transform.basis.z.normalized()
+			var prior_ray:Vector3=row.get("r102_shadow_ray",Vector3.ZERO)
+			var prior_pose:Transform3D=row.get("r102_shadow_pose",Transform3D.IDENTITY)
+			if row.has("r102_shadow_pose") and prior_ray.is_equal_approx(ray) and prior_pose.is_equal_approx(piece.global_transform):
+				cells.assign(row.get("r102_shadow_cells",[]))
+			else:
+				cells=_r293_r102_shadow_cells(v,row,ray)
+				row["r102_shadow_ray"]=ray;row["r102_shadow_pose"]=piece.global_transform;row["r102_shadow_cells"]=cells
+			status="projected_envelope_held"
+			if not cells.is_empty():
+				# Recheck on every actual frame, not cached fog. Never expose
+				# hidden-cell coordinates to UI/readback.
+				active=cells.all(func(c):return _current(v,c))
+				status="current_source_and_padded_ground_envelope" if active else "projected_ground_not_current"
+		elif geometry_ok:status="original_sun_not_current"
+	var on:int=0
+	for n:MeshInstance3D in row.nodes:
+		if not is_instance_valid(n):continue
+		var desired:=GeometryInstance3D.SHADOW_CASTING_SETTING_ON if active else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		if n.cast_shadow!=desired:n.cast_shadow=desired
+		if n.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_ON:on+=1
+	row["r102_shadow_receipt"]={"native_r102_only":true,"actual_source_and_projected_ground_current":active,"actual_shadow_parts_on":on,"actual_checked_native_tick":v.sim.ticks,"actual_checked_process_frame":Engine.get_process_frames(),"actual_limited_projected_cell_count":cells.size(),"actual_filter_margin_cells":NATIVE_R102_SHADOW_MARGIN_CELLS,"reason":status,"actual_raster_verified":false}
+	r293_bound[id]=row
+
 func _r293_mount(v,id:int,piece:MeshInstance3D,early:bool=false)->bool:
 	if piece==null:return false
 	var p:Dictionary=v.sim.stock[id]
@@ -507,6 +606,11 @@ func refresh(v):
 	for id:int in r293_bound.keys():
 		var row:Dictionary=r293_bound[id];var piece:=_r293_stock(v,id)
 		if piece!=row.piece or piece==null or piece.mesh!=row.old_mesh or piece.layers!=0:_r293_restore(id)
+	# Validate full exact source and conservative projected current ground
+	# before enabling any shadow; immediately restore OFF on fog loss.
+	# Web and R218 native retain the sealed original OFF state.
+	if _r293_native_r102(v):
+		for id:int in r293_bound.keys():_r293_r102_shadow_step(v,id)
 	# The actual R330 first-raster trees are legacy pine cards until
 	# authenticated beech arrives. Repair the exact source's dark
 	# minified alpha edges; then continue original beech loading.
@@ -591,5 +695,5 @@ func receipt(v)->Dictionary:
 				for index:int in row.nodes.size():
 					var node:MeshInstance3D=row.nodes[index]
 					if not is_instance_valid(node) or not node.transform.is_equal_approx(row.r348_planned_local_poses[index]):pose_ok=false;break
-				rows.append({"stock":id,"r338_actual_finished_leaf_parts":roles.filter(func(r):return r.get("r338_actual_source_luminance_lighting",false)).size(),"r338_actual_finished_bark_parts":roles.filter(func(r):return r.get("r338_actual_bark_photo_pbr",false)).size(),"actual_source_mesh_parts":roles,"actual_triangles":total, "actual_tree_count":count,"actual_grove_height":row.height,"old_grove_height":row.old_height,"r348_actual_mature_uniform_source_scale":row.r348_mature and not row.r353_dense and pose_ok,"r348_actual_tree_heights_m":row.r348_heights if pose_ok and not row.r353_dense else [],"r348_same_source_geometry_and_triangle_budget":pose_ok and count==R293_TREES,"r353_actual_dense_authored_grove":row.r353_dense and pose_ok and count==R353_DENSE_TREES and roles.all(func(r):return r.get("r338_actual_same_mesh_and_source_vertices",false)),"r353_actual_tree_heights_m":row.r348_heights if pose_ok and row.r353_dense else [],"r353_actual_source_triangle_budget":total if pose_ok else null,"native_resource_mesh_and_query_retained":true})
-	return {"schema":R293_PROFILE,"r357_progressive_native_beech":{"actual_auth_groups_file_counts":r357_auth_group_sizes.duplicate(),"actual_auth_groups_bytes":r357_auth_group_bytes.duplicate(),"source_auth_group_max_files":R357_AUTH_MAX_FILES,"source_auth_group_max_bytes":R357_AUTH_MAX_BYTES,"actual_provisional_current_groves":_r357_provisional_receipt(v),"actual_provisional_mount_tick":r357_early_mount_tick if r357_early_mount_tick>=0 else null,"actual_first_final_mount_tick":r357_first_final_tick if r357_first_final_tick>=0 else null,"actual_in_place_full_promotion_count":r357_promoted_count,"provisional_cap":R357_EARLY_MAX_GROVES,"r360_actual_provisional_attempted_ids":r360_early_attempted_ids.duplicate(),"r360_actual_provisional_mount_ticks":r360_early_mount_ticks.duplicate(),"r360_depth_shader_ready":r360_early_depth.ready,"r360_provisional_authored_triangles_cap":R357_EARLY_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"provisional_is_final_quality":false,"actual_operation_trace":forest_work_trace.duplicate(true),"source_Rgba_mips_byte_cap":R357_BEHIND_FRAME_SOURCE_RAW_BUDGET,"platform_memory_or_phone_FPS_claim":false,"early_hold":r357_early_hold,"actual_raster_verified":false},"r338_native_beech_depth":{"actual_source_material_ready":r338_beech.ready,"error":r338_beech.error,"actual_raster_verified":false},"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_MAX_GROVES,"r353_max_authored_trees_per_grove":R353_DENSE_TREES,"r353_max_authored_triangles_two_groves":R293_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb") if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}
+				rows.append({"stock":id,"r338_actual_finished_leaf_parts":roles.filter(func(r):return r.get("r338_actual_source_luminance_lighting",false)).size(),"r338_actual_finished_bark_parts":roles.filter(func(r):return r.get("r338_actual_bark_photo_pbr",false)).size(),"actual_source_mesh_parts":roles,"actual_triangles":total, "actual_tree_count":count,"actual_grove_height":row.height,"old_grove_height":row.old_height,"r348_actual_mature_uniform_source_scale":row.r348_mature and not row.r353_dense and pose_ok,"r348_actual_tree_heights_m":row.r348_heights if pose_ok and not row.r353_dense else [],"r348_same_source_geometry_and_triangle_budget":pose_ok and count==R293_TREES,"r353_actual_dense_authored_grove":row.r353_dense and pose_ok and count==R353_DENSE_TREES and roles.all(func(r):return r.get("r338_actual_same_mesh_and_source_vertices",false)),"r353_actual_tree_heights_m":row.r348_heights if pose_ok and row.r353_dense else [],"r353_actual_source_triangle_budget":total if pose_ok else null,"native_resource_mesh_and_query_retained":true,"native_r102_guarded_shadow":row.get("r102_shadow_receipt",{})})
+	return {"schema":R293_PROFILE,"native_r102_exact_art_scope":_r293_native_r102(v),"r357_progressive_native_beech":{"actual_auth_groups_file_counts":r357_auth_group_sizes.duplicate(),"actual_auth_groups_bytes":r357_auth_group_bytes.duplicate(),"source_auth_group_max_files":R357_AUTH_MAX_FILES,"source_auth_group_max_bytes":R357_AUTH_MAX_BYTES,"actual_provisional_current_groves":_r357_provisional_receipt(v),"actual_provisional_mount_tick":r357_early_mount_tick if r357_early_mount_tick>=0 else null,"actual_first_final_mount_tick":r357_first_final_tick if r357_first_final_tick>=0 else null,"actual_in_place_full_promotion_count":r357_promoted_count,"provisional_cap":R357_EARLY_MAX_GROVES,"r360_actual_provisional_attempted_ids":r360_early_attempted_ids.duplicate(),"r360_actual_provisional_mount_ticks":r360_early_mount_ticks.duplicate(),"r360_depth_shader_ready":r360_early_depth.ready,"r360_provisional_authored_triangles_cap":R357_EARLY_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"provisional_is_final_quality":false,"actual_operation_trace":forest_work_trace.duplicate(true),"source_Rgba_mips_byte_cap":R357_BEHIND_FRAME_SOURCE_RAW_BUDGET,"platform_memory_or_phone_FPS_claim":false,"early_hold":r357_early_hold,"actual_raster_verified":false},"r338_native_beech_depth":{"actual_source_material_ready":r338_beech.ready,"error":r338_beech.error,"actual_raster_verified":false},"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_MAX_GROVES,"r353_max_authored_trees_per_grove":R353_DENSE_TREES,"r353_max_authored_triangles_two_groves":R293_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb") if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}

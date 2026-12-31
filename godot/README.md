@@ -224,3 +224,68 @@ unchanged. The candidate actual economy ordered one eligible worker to
 repair with no immediate resource or HP grant; the native worker moved
 and the actual event healed 8 HP and debited exactly 2 wood. This is a
 prepared native combat scenario, not a full spontaneous AI match test.
+
+### Native mesh-validation cost
+
+The authored spear and horse validation helpers now ask an indexed ArrayMesh
+for its exact index count instead of repeatedly retrieving every vertex,
+normal, UV, blend weight and index array simply to divide the index count
+by three. For non-indexed or other mesh types the original fallback remains
+unchanged. The actual authored 4,981-triangle spear body produced identical
+14,943 index counts with both methods; its native mesh arrays contained
+453,564 bytes. Two orders of a 200-iteration Godot 4.6.3 microbenchmark
+measured about 33.65 ms old vs 0.087 ms new. The actual remaining 44-triangle
+board and 24-triangle horse saddle counts matched, as did the BoxMesh
+fallback and existing exact role checks. No art or rules changed. This
+is isolated helper time and array payload, not a measured frame-rate,
+memory-residency or iPhone-performance claim.
+
+### Actual private Web diagnostic (e1a0227)
+
+The optional manual range-mode diagnostic run 52910932864 succeeded on
+standard hosted Linux with Chrome 158 (SwiftShader), not a physical iPhone.
+It fetched 9,617,217 network body bytes for the verified 9,574,223-byte
+Web template member, without claiming verification of the whole TPZ.
+The actual private export PCK was 268,315,140 bytes; the direct transport
+adopted the exact same backing buffer. At an 844×390 emulated viewport,
+the native title appeared at 16.147 seconds, a single actual start touch
+was sent at 16.491 seconds, the native four-player battle with four keeps
+appeared at 32.806 seconds, and the native simulation advanced tick 1→6
+at 36.392 seconds, without a renderer crash. The actual battle screenshot
+was deliberately retained only as the digest
+`94d9eda11b4a22f1a79eb14ce3ee18b20a47d0a85597735eaa250d47a91ace4e`.
+It is not a downloadable screenshot. This is one private desktop software
+renderer smoke test, not proof of phone performance or a public build.
+
+### Native six-player woodland and fog-safe shadows
+
+The default native R102 route now uses the existing authenticated beech
+woodland art (the R218 route remains unchanged). The actual native battle
+bound five 5,708-triangle trees per grove, capped at two groves (ten trees,
+57,080 triangles), using the original 2,048-square leaf colour map, 512-square
+leaf normal map and 1,024×2,048 bark colour map; no upscaling or new asset
+bytes. In the actual six-player native scene, stock 7's 15 authored mesh
+parts initially cast no shadow while 20 of 161 conservatively projected
+hexes were hidden. An existing troop walked to scout (84,-122), tick 81,
+revealing all 161 hexes and enabling all 15 parts. A normal retreat at
+tick 87 concealed three projected hexes while the stock itself remained
+current, and the 15 parts stopped casting shadows again. No authority,
+stock footprint, collision, resource cost or fog state was altered.
+This validates real scene bindings and visibility guards, not a new
+raster screenshot or Web/iPhone rendering comparison.
+
+### Native six-player first-touch selection consistency
+
+The six-player active route now uses the same initial single-finger strict
+body hit policy as two/four players; existing bounded down-intent capture,
+selected context orders, drag boxes and two-finger navigation remain intact.
+Actual R102 native title and Start plus synthetic screen events handed to
+the real native callback (Godot 4.6.3): on an identical current-visible empty
+point 12 logical pixels from worker 1, direct hit was -1 with no captured
+intent. Previously the broad legacy halo selected worker 1 incorrectly;
+after this change selection remained empty. Exact direct worker tap still
+selected worker 1. A one-finger drag box selected exactly [1,2,4,6] without
+moving the camera; two-finger pinch changed camera size 19.5→14.48868,
+panned focus, retained the selected units and cleared all gesture state.
+Both actual native runs exited 0 with no diagnostics. This is not OS touch,
+Web or physical iPhone proof.

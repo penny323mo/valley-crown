@@ -603,6 +603,11 @@ func group_move(cell:Vector2i)->bool:
 
 func exact_open_pad_fallback_active()->bool:return _lab_scope() and not staff_overview
 func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
+# Match the existing native 2P/4P first-touch direct-body policy.
+# Only initial single-finger TAP fallback uses this temporary flag;
+# captured current worker intent and active contextual orders stay original.
+func r98_native_first_touch_strict_actor()->bool:
+	return ParallelScope.active_view(self) and preview_first_worker_tap_active()
 
 func _show_lab_menu():
 	_r272_release_route_hold();r272_route_release.clear()

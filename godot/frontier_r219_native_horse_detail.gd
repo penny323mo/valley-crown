@@ -65,6 +65,12 @@ var r366_reason:="not_started"
 func _tack_requested()->bool:return "--r259-native-horse-tack-pilot" in OS.get_cmdline_user_args()
 func enabled()->bool:return "--r219-native-authored-horse-pilot" in OS.get_cmdline_user_args()
 func _tris(mesh:Mesh,slot:int)->int:
+ # ArrayMesh exposes the exact existing index count without unpacking
+ # positions, UVs, weights, normals or index arrays on every role check.
+ # Retain the original path for any non-indexed or non-ArrayMesh source.
+ if mesh is ArrayMesh:
+  var count:int=(mesh as ArrayMesh).surface_get_array_index_len(slot)
+  if count>0:return int(count/3)
  var a:Array=mesh.surface_get_arrays(slot)
  return int(a[Mesh.ARRAY_INDEX].size()/3)
 func _restore(r:Dictionary):
