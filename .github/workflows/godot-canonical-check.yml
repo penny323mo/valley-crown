@@ -1,0 +1,179 @@
+name: Godot canonical check
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-canonical-check-main
+  cancel-in-progress: true
+
+jobs:
+  native-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out canonical Godot source only
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            /godot/
+          sparse-checkout-cone-mode: false
+
+      - name: Download and verify exact Godot 4.6.3 Linux release
+        shell: bash
+        run: |
+          set -euo pipefail
+          engine_dir="$RUNNER_TEMP/valley-crown-godot"
+          mkdir -p "$engine_dir"
+          zip="$engine_dir/godot.zip"
+          curl --fail --silent --show-error --location --connect-timeout 15 --max-time 120 \
+            'https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_linux.x86_64.zip' \
+            --output "$zip"
+          printf '%s  %s\n' d0bc2113065e481c9c2c2b2c37daa4e8be3fe9e27f0ab9ab0b6096e9a37907f3 "$zip" | sha256sum --check --strict
+          unzip -q "$zip" -d "$engine_dir"
+          binary="$engine_dir/Godot_v4.6.3-stable_linux.x86_64"
+          printf '%s  %s\n' f64d4ed19fc9df9440321653fcc80df8c6e365ba7b6de0a29e2cfa9fa71bfeb3 "$binary" | sha256sum --check --strict
+          chmod +x "$binary"
+          "$binary" --version | grep -Fx '4.6.3.stable.official.7d41c59c4'
+          printf 'GODOT_BIN=%s\n' "$binary" >> "$GITHUB_ENV"
+
+      - name: Cold import and bounded headless parser checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          project="$GITHUB_WORKSPACE/godot"
+          test -f "$project/project.godot"
+          test ! -e "$project/.godot"
+          logs="$RUNNER_TEMP/valley-crown-smoke-logs"
+          mkdir -p "$logs"
+          export HOME="$RUNNER_TEMP/valley-crown-smoke-home"
+          export XDG_CACHE_HOME="$HOME/cache"
+          export XDG_CONFIG_HOME="$HOME/config"
+          export XDG_DATA_HOME="$HOME/data"
+          mkdir -p "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME" "$XDG_DATA_HOME"
+
+          run_checked() {
+            local label="$1" limit="$2" log status
+            shift 2
+            log="$logs/$label.log"
+            if timeout --signal=TERM --kill-after=10s "${limit}s" "$GODOT_BIN" "$@" >"$log" 2>&1; then
+              status=0
+            else
+              status=$?
+            fi
+            if (( status != 0 )) || grep -Eq '(^|[[:space:]])(SCRIPT ERROR:|ERROR:|Parse Error:)' "$log"; then
+              echo "::error::Godot $label failed (exit $status); last 100 lines follow"
+              tail -n 100 "$log"
+              return 1
+            fi
+            echo "PASS: $label"
+          }
+
+          run_checked cold-import 300 --headless --path "$project" --editor --import
+          for script in \
+            frontier_r121_native_match_router.gd \
+            frontier_r135_parallel_growth.gd \
+            frontier_r142_six_materials.gd \
+            frontier_r219_native_horse_detail.gd \
+            frontier_r345_six_paid_barracks_masonry.gd \
+            frontier_r46_parallel_fronts_ai.gd \
+            frontier_r46_parallel_fronts_view.gd \
+            frontier_v45_civic_parallel_fronts_match_candidate.gd
+          do
+            run_checked "${script%.gd}" 30 --headless --path "$project" --check-only --script "res://$script"
+          done
+
+          smoke="$RUNNER_TEMP/native-main-smoke.gd"
+          cat >"$smoke" <<'GDSCRIPT'
+          extends SceneTree
+          # Read-only maintenance smoke; opens the project's configured scene and emits
+          # its actual visible Start button's existing callback, not synthetic gameplay.
+          const Scope=preload("res://frontier_r51_spacing_scope.gd")
+          var receipt:Dictionary={"scope":"actual headless native main scene / default four-player Start callback / live ticks; no rendered pixels, touch or deployment","pass":false}
+          func _initialize():call_deferred("run")
+          func finish(ok:bool,reason:String):
+          	receipt["pass"]=ok
+          	receipt["reason"]=reason
+          	print("VC_CANONICAL_NATIVE_SMOKE ",JSON.stringify(receipt))
+          	quit(0 if ok else 1)
+          func run():
+          	var main:String=ProjectSettings.get_setting("application/run/main_scene","")
+          	receipt["configured_main_scene"]=main
+          	if main!="res://frontier_r51_spacing_view.tscn":
+          		finish(false,"unexpected project main");return
+          	var err:=change_scene_to_file(main)
+          	if err!=OK:
+          		finish(false,"actual main load failed "+str(err));return
+          	await scene_changed
+          	for i:int in 3:await process_frame
+          	var g=current_scene
+          	if not is_instance_valid(g) or g.scene_file_path!=main or g.get_script().resource_path!="res://frontier_r51_spacing_view.gd":
+          		finish(false,"actual current scene identity");return
+          	var router=root.get_node_or_null("R121NativeMatchRouter")
+          	receipt["router_present"]=is_instance_valid(router) and router.get_script().resource_path=="res://frontier_r121_native_match_router.gd"
+          	if not receipt.router_present:
+          		finish(false,"actual autoload router missing");return
+          	var button:Button=g.title_new
+          	var valid_button:bool=is_instance_valid(button) and button.is_visible_in_tree() and not button.disabled and button.pressed.get_connections().size()==1
+          	receipt["title_active_before"]=g.title_active
+          	receipt["start_button_ready"]=valid_button
+          	if not g.title_active or not valid_button:
+          		finish(false,"native title/start not ready");return
+          	receipt["actual_start_label"]=button.text
+          	button.pressed.emit()
+          	var deadline:=Time.get_ticks_msec()+30000
+          	while Time.get_ticks_msec()<deadline:
+          		await process_frame
+          		if Scope.active_view(g):break
+          	if not Scope.active_view(g):
+          		receipt["last_start"]=g.last_start
+          		finish(false,"actual Start callback did not mount qualified native battle");return
+          	var model=g.sim
+          	var seats:Array=[]
+          	for s:int in range(1,4):
+          		if g.bots._selected(s):seats.append(s)
+          	var start_tick:int=model.ticks
+          	var workers:int=0
+          	var troops:int=0
+          	for player in model.players:
+          		workers+=player.worker_ids.size()
+          		troops+=player.troop_ids.size()
+          	receipt["actual_battle"]={"scene":g.scene_file_path,"model_script":model.get_script().resource_path,"model_identity":model.open_identity,"map_width":model.map.width,"player_count":model.players.size(),"keep_views":g.keep_views.size(),"worker_count":workers,"troop_count":troops,"active_ai_seats":seats,"fog_current_cells":g.sight_now.size(),"fog_explored_cells":g.sight_then.size(),"title_closed":not g.title_active,"tick_before":start_tick}
+          	deadline=Time.get_ticks_msec()+5000
+          	while Time.get_ticks_msec()<deadline and model.ticks<=start_tick:
+          		await process_frame
+          	receipt.actual_battle["tick_after"]=model.ticks
+          	receipt.actual_battle["same_live_model"]=is_same(g.sim,model)
+          	var ok:bool=Scope.active_view(g) and is_same(g.sim,model) and model.players.size()==4 and model.map.width==257 and g.keep_views.size()==4 and seats==[1,2,3] and workers>0 and troops>0 and model.ticks>start_tick
+          	finish(ok,"native Start callback mounted authoritative 4P battle and simulation tick advanced" if ok else "battle did not establish expected live state")
+          GDSCRIPT
+          run_checked actual-native-main-smoke 90 --headless --path "$project" --max-fps 60 --script "$smoke"
+          python3 - "$logs/actual-native-main-smoke.log" <<'PYTHON'
+          import json
+          import pathlib
+          import sys
+
+          prefix = "VC_CANONICAL_NATIVE_SMOKE "
+          lines = pathlib.Path(sys.argv[1]).read_text().splitlines()
+          records = [json.loads(line[len(prefix):]) for line in lines if line.startswith(prefix)]
+          if len(records) != 1 or records[0].get("pass") is not True:
+              raise SystemExit("Native smoke PASS receipt missing or ambiguous")
+          r = records[0]
+          b = r["actual_battle"]
+          if not (
+              r["router_present"] and r["title_active_before"] and r["start_button_ready"]
+              and b["player_count"] == 4 and b["keep_views"] == 4 and b["map_width"] == 257
+              and b["active_ai_seats"] == [1, 2, 3] and b["worker_count"] > 0 and b["troop_count"] > 0
+              and b["title_closed"] and b["same_live_model"] and b["tick_after"] > b["tick_before"]
+          ):
+              raise SystemExit("Native smoke did not prove a live default 4P battle")
+          print(prefix + json.dumps(r, ensure_ascii=False, sort_keys=True))
+          PYTHON
