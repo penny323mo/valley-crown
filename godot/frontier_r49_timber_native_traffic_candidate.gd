@@ -56,6 +56,23 @@ func _owned_traffic_cells(a:Dictionary,include_goals:bool=false)->Dictionary:
 		if include_goals and other.mode!="idle" and not occupied.has(other.goal):occupied[other.goal]=id
 	return occupied
 
+# Ordinary clear steps only need to know whether this one cell contains
+# another living same-seat actor. The full occupancy map chooses the first
+# lowest ID from the sorted own roster. Preserve that exact tie without
+# sorting or allocating every other occupied cell. Re-read the actual roster
+# and positions each call; no cross-step or cross-tick cache.
+func _owned_traffic_blocker(a:Dictionary,cell:Vector2i)->Variant:
+	var seat:int=a.seat
+	if seat<0 or seat>=players.size():return null
+	var best:Variant=null
+	for ids:Array in [players[seat].worker_ids,players[seat].troop_ids]:
+		for id:int in ids:
+			if id==a.id or not people.has(id):continue
+			var other:Dictionary=people[id]
+			if other.hp<=0.0 or other.seat!=seat or other.pos!=cell:continue
+			if best==null or id<int(best):best=id
+	return best
+
 func _traffic_dirs(seat:int)->Array[Vector2i]:
 	var out:Array[Vector2i]=[]
 	for d:Vector2i in Layout.SQUARE_DIRS:out.append(map.seat_local(d,seat))
@@ -229,18 +246,21 @@ func _walk(a:Dictionary,speed:float)->bool:
 	while a.pace>=1.0-0.00001 and a.cursor<a.path.size():
 		var p:Vector2i=a.path[a.cursor]
 		if not _free(p):break
-		var occupied:Dictionary=_owned_traffic_cells(a)
-		if occupied.has(p):
-			if not _traffic_blocked(a,speed,p,occupied[p],occupied):return false
+		var blocker:Variant=_owned_traffic_blocker(a,p)
+		if blocker!=null:
+			# The exact existing bounded replan still receives the complete
+			# current occupied map only when a real obstruction needs it.
+			var occupied:Dictionary=_owned_traffic_cells(a)
+			if not _traffic_blocked(a,speed,p,int(blocker),occupied):return false
 			if a.pos==a.goal:return true
 			if a.cursor>=a.path.size():return false
 			p=a.path[a.cursor]
 			# HARD fence even if replanning unexpectedly returns a blocked
 			# step. No legacy pass-through fallback; no duplicate unit cell.
-			occupied=_owned_traffic_cells(a)
-			if not _free(p) or occupied.has(p):
+			blocker=_owned_traffic_blocker(a,p)
+			if not _free(p) or blocker!=null:
 				a.pace=minf(a.pace,maxf(0.0,1.0-speed*DT))
-				_traffic_note(a,"replan_step_blocked",p,int(occupied.get(p,-1)))
+				_traffic_note(a,"replan_step_blocked",p,int(blocker) if blocker!=null else -1)
 				return false
 		var state:Dictionary=_traffic_state(a)
 		state.wait=0;state.hold=false

@@ -537,3 +537,69 @@ new AI order. The native already-loaded cargo deposited +8F node60 tick653.
 This is two genuine deliveries versus one in a prepared model, without
 changing resource values, fee, lease duration or R218 behavior. No full
 candidate match or Web/phone/raster proof.
+
+### Native Duel authenticated worker geometry and wool
+
+The exact native R62 1v1 route now admits the same authenticated Vinish
+original worker detail and 2K Fabric019 source material tranche already
+used by R102, separately scoped to real native Duel, with its existing cap,
+visibility/LOD and R83 keep-upload frame guard. Native no-flag title→1v1:
+tick2 seven ordinary workers/no texture load; tick31 actual three workers
+7/4/6 upgraded 5,150→16,816 authored body triangles each, preserving existing
+264 native tool triangles, actor/body/skin/rig/pose/selection and actual
+Walk/gather_wood clips. Original 2K colour/normal/roughness on 6,132 wool
+faces per actor, cap3 and exactly three shared cached texture objects.
+Camera away tick32 restored all original bodies; tick48 return re-bound
+three using same textures/model. Optional leather, R102, R218 and Web
+admission unchanged. Actual native test and parser exit 0; no new device
+or raster claim. Vinish CC BY 4.0 existing credit, Fabric019 CC0 original
+source-authored PBR, not full-body HD or photo claim.
+
+### Native R102 bounded tactical regroup
+
+The canonical R102 six-player AI now reuses the existing bounded
+current-visible tactical regroup only after the opening tick340 gate and
+ordinary paid army, preserving priority for home defence, protected
+expedition/supply guards and native combat. Existing R218 branch remains
+unchanged. Actual paid native scenario: 70W barracks,15F25W claim, two
+30F20W paid recruits spawned (four living troops); guard44 at owned center.
+At tick541 the six actually visible hostile troops had local strength
+6.25 vs 3.0833 for the three mobile allies (ratio2.027), no home threat.
+Baseline ordered all three to attack and moved the guard. Candidate used
+three distinct safe current-visible native rally goals (2,-4),(2,0),(-2,0),
+with 9/12/12 visible path cells. Tick559 all arrived idle, HP66/95/95
+unchanged, guard44 remained in place, same bank. Actual R218 regression
+retained prior attack goals; existing 4P ranking branch unchanged in source
+(not a new 4P runtime regression test). No full candidate match claimed.
+
+### Native four-player movement contention cost
+
+The existing same-owner traffic system now probes a single destination
+cell by exact eligible minimum actor ID rather than sorting and building
+all owned occupancy for every clear physical step. Full existing occupancy
+and bounded replan still apply when genuinely blocked; no hidden/opponent
+scan or persistent current-position cache. Actual Godot 4.6.3 baseline and
+candidate 4P paid growth: four paid barracks, twenty paid workers, twenty-eight
+paid spears; 84 actors, 1,670 ticks, all full model/traffic/throughput checkpoint
+SHA identical, 3,864 occupancy probes matched, 20,992 gather steps, 2,280
+move steps, 5,530 move blocked, 47 move HOLD and 180 move/558 gather rejoin
+counts and traces exact. Observed two untraced movement windows total
+3.020→2.777s, traced wave3.056→2.438s; growth phase5.194→5.501s (variable,
+slower). One shared-host pair, not universal improvement/FPS/device claim.
+Both actual runs exit0. No movement, collision, fog or gameplay changes.
+
+### Native contextual repeated harvest preserves earned work
+
+The exact active 4P player context click can acknowledge an already settled
+current-visible owned finite home stock gather with positive native work,
+without reissuing the native gather order. Retargeted, interrupted,
+path-blocked, delivery, depleted, other roles or other scope use the
+original native API. Actual native worker3 harvesting owned wood stock1 at
+tick12, identical real projected resource click and target cell(58,-1):
+baseline work0.8→0 and actor changed despite identical goal/job/bank/stock;
+candidate retained work0.8 and exact entire actor dict, goal/job/bank/stock.
+Natural subsequent load8 occurred tick29 and native deposit tick41, cargo
+cleared, own deposited0→8 and bank+8, stock140→132. Actual native callback
+baseline and candidate exited0 with no diagnostics; not physical phone,
+Web or raster proof. View-only idempotent acknowledgment, no reward,
+resource or native economy rule change.

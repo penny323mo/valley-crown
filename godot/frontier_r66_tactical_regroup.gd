@@ -82,6 +82,10 @@ func _ranking_distance(army:Array,at:Vector2i)->float:
 	return distance/float(army.size())
 func _canonical(seat:int,at:Vector2i)->Vector2i:
 	var map=state.map
+	# R102 uses authored reflection (self-inverse seat_local), not
+	# ring rotation. Exact old 4P ranking is preserved.
+	if state.get_script()!=null and state.get_script().resource_path=="res://frontier_v45_civic_parallel_fronts_match_candidate.gd" and state.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and map.get_script()!=null and map.get_script().resource_path=="res://frontier_v45_civic_parallel_fronts_geometry_candidate.gd" and map.mirror_layout_id=="v102_parallel_fronts_equal_neutral_geometry_v1" and map.hex and map.width==337 and map.radius==168 and state.players.size()==6:
+		return map.seat_local(at-state.players[seat].entry,seat)
 	var q:Vector2i=map.rotate(at-state.players[seat].entry,posmod(-map.seat_turns(seat),6 if map.hex else 4))
 	if map.mirrored_local_seat(seat):q=Vector2i(q.x+q.y,-q.y) if map.hex else Vector2i(q.x,-q.y)
 	return q

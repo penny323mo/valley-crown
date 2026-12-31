@@ -78,6 +78,34 @@ func _public_sector(i:int,offset:int=0)->Vector2i:
 	var anchor:Vector2i=entry+map.seat_local(Vector2i(-1,clampi(offset,-1,1)),i)
 	return anchor if anchor in map.home_muster_cells[i] else entry
 
+# Native R102 ordinary expansion can meet a numerically stronger visible
+# opposing group. Reuse the already-qualified 4P bounded tactical reform
+# (no new military rules). Keep the ordinary opening and protected
+# expedition/supply guards, home defence and castle decisions superior.
+const R102TacticalReform=preload("res://frontier_r66_tactical_regroup.gd")
+var r102_tactical_reform
+var r102_reform_visited:Dictionary={}
+func _init(state,human:int=0,seed_value:int=1):
+	super(state,human,seed_value)
+	r102_tactical_reform=R102TacticalReform.new(state)
+
+func _play(seat:int)->void:
+	if r102_tactical_reform!=null and _selected(seat) and _satellite_first_flag()==0 and _home_enemy(seat,match_state.players[seat]):
+		r102_tactical_reform.cancel(seat)
+	r102_reform_visited.erase(seat)
+	super._play(seat)
+	if r102_tactical_reform!=null and not r102_reform_visited.has(seat):
+		r102_tactical_reform.cancel(seat)
+
+func _expand(seat:int,army:Array):
+	if _selected(seat) and _satellite_first_flag()==0 and match_state.ticks>=340 and match_state.players[seat].troop_ids.size()>2 and not _home_enemy(seat,match_state.players[seat]) and r102_tactical_reform!=null:
+		r102_reform_visited[seat]=true
+		var protected_guard:int=int(retained_guards.get(seat,{}).get("guard",-1))
+		var supply_guard:int=int(supply[seat].guard)
+		var mobile:Array=army.filter(func(t):return t.hp>0. and t.seat==seat and t.kind!="worker" and t.id!=protected_guard and t.id!=supply_guard)
+		if r102_tactical_reform.tick(seat,mobile,Callable(self,"_op_record")):return
+	super._expand(seat,army)
+
 ## R165: plan one actual additional civilian payment at the normal
 ## ordinary recruitment decision, AFTER inherited mandatory civic and
 ## real counters have had first priority. A plan can reserve only the

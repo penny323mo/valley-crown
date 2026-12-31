@@ -1,7 +1,8 @@
 extends "res://frontier_r83_native_worker_detail.gd"
-## Six-only exact original authored worker body on the incumbent animated
+## Exact native six/duel original authored worker body on the incumbent animated
 ## native worker; no replacement actor, skeleton, parent, tools or query.
 const ParallelScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+const DuelScope=preload("res://frontier_r62_duel_art_scope.gd")
 const R316_CAP:=3
 const R316_MIN_PROJECTED:=12.
 const R316_KEEP_PROJECTED:=10.
@@ -55,8 +56,12 @@ var r316_last_scope:=false
 func _r316_native_r102(v)->bool:
  return not OS.has_feature("web") and ParallelScope.active_view(v) and v.sim.open_identity==ParallelScope.Model.PARALLEL_MODEL_ID and v.sim.map.mirror_layout_id==ParallelScope.Geometry.CANDIDATE_ID and not v.sim.r218_identity()
 
+func _r316_native_duel(v)->bool:
+ # No Web or legacy duel route; native title's exact admitted R62 model.
+ return not OS.has_feature("web") and DuelScope.active_view(v)
+
 func _r316_scope(v)->bool:
- return ParallelScope.active_view(v) and (v.sim.r218_identity() or _r316_native_r102(v)) and not v.staff_overview and not v.orientation_suspended
+ return ((ParallelScope.active_view(v) and (v.sim.r218_identity() or _r316_native_r102(v))) or _r316_native_duel(v)) and not v.staff_overview and not v.orientation_suspended
 
 func reset()->void:
  super.reset()
@@ -157,6 +162,11 @@ func tick(v)->void:
   var shared_frame:int=Engine.get_process_frames()
   if v.sim.ticks<26 or v.r293_woodland.forest_work_frame==shared_frame or v.r142_keep.r296_frame==shared_frame:
    r325_stage="native_r102_shared_art_stage_held";return
+ # Keep R83 duel masonry and worker source upload jobs on separate actual
+ # frames. Same exact native worker rig and subsequent input gates below.
+ if _r316_native_duel(v):
+  if v.sim.ticks<26 or v.duel_detailed_keep.full_aux_frame==Engine.get_process_frames():
+   r325_stage="native_duel_shared_art_stage_held";return
  if v.match_paused or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():
   r325_stage="input_or_modal_held";return
  var candidates:Array=[]
@@ -203,7 +213,7 @@ func tick(v)->void:
  r316_ready=true
  # Wool has completed; load at most one additional genuine leather map
  # or bind one currently owned visible authored body per process-frame.
- if _r355_current_leather_step(chosen):return
+ if not _r316_native_duel(v) and _r355_current_leather_step(chosen):return
  r316_next_tick=v.sim.ticks+13
 
 func _r355_current_leather_step(chosen:Array)->bool:
@@ -257,4 +267,4 @@ func receipt(v)->Dictionary:
    if roles.size()!=2:continue
    var anim:AnimationPlayer=row.anim
    rows.append({"id":id,"actual_original_body_triangles":16816,"old_body_triangles":5150,"native_tool_triangles":264,"actual_same_skin_and_animation_object":true,"actual_same_body_pose_and_selection_node":true,"actual_native_clip":str(anim.current_animation),"actual_native_clip_position":anim.current_animation_position,"actual_logical_projected_height":current.height,"roles":roles,"r355_actual_current_original_leather":r224_worker_leather.current(self,row,current.height)})
- return {"schema":"vc-r316-six-original-authored-worker-wool/1","native_r102_exact_worker_art_scope":_r316_native_r102(v),"actual_current_rows":rows,"source_geometry_sha256":ASSET_SHA,"source_native_rig_sha256":R316_NATIVE_RIG_SHA,"actual_source_authenticated":_r316_authenticated(),"r325_stage":r325_stage,"r325_actual_auth_process_jobs":r325_auth_frames,"r325_actual_authenticated_bytes":r325_auth_bytes,"r325_first_successful_native_bind_tick":r325_first_bound_tick,"r325_actual_uploaded_texture_count":r193_worker_wool.textures.size(),"r325_actual_source_detail_prepared":detail_mesh!=null,"actual_web_packed_files_verified":r316_verified.size(),"bound_cap":R316_CAP,"ready":r316_ready,"r355_exact_original_leather_enabled":r224_worker_leather.enabled(),"r355_exact_original_leather_uploaded":r224_worker_leather.textures.size(),"r355_exact_original_leather_error":r224_worker_leather.error,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false,"error":error}
+ return {"schema":"vc-r316-native-duel-original-authored-worker-wool/1" if _r316_native_duel(v) else "vc-r316-six-original-authored-worker-wool/1","native_duel_exact_worker_art_scope":_r316_native_duel(v),"native_r102_exact_worker_art_scope":_r316_native_r102(v),"actual_current_rows":rows,"source_geometry_sha256":ASSET_SHA,"source_native_rig_sha256":R316_NATIVE_RIG_SHA,"actual_source_authenticated":_r316_authenticated(),"r325_stage":r325_stage,"r325_actual_auth_process_jobs":r325_auth_frames,"r325_actual_authenticated_bytes":r325_auth_bytes,"r325_first_successful_native_bind_tick":r325_first_bound_tick,"r325_actual_uploaded_texture_count":r193_worker_wool.textures.size(),"r325_actual_source_detail_prepared":detail_mesh!=null,"actual_web_packed_files_verified":r316_verified.size(),"bound_cap":R316_CAP,"ready":r316_ready,"r355_exact_original_leather_enabled":not _r316_native_duel(v) and r224_worker_leather.enabled(),"r355_exact_original_leather_uploaded":r224_worker_leather.textures.size(),"r355_exact_original_leather_error":r224_worker_leather.error,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false,"error":error}

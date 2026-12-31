@@ -15,6 +15,8 @@ const R67Materials=preload("res://frontier_r67_duel_product_materials.gd")
 var duel_product_materials=R67Materials.new()
 const R83DetailedKeep=preload("res://frontier_r83_duel_detailed_keep.gd")
 var duel_detailed_keep=R83DetailedKeep.new()
+const R316Worker=preload("res://frontier_r316_six_worker_wool.gd")
+var r316_duel_worker=R316Worker.new()
 const R87DuelCamera=preload("res://frontier_r87_duel_tactical_camera.gd")
 var r87_tactical_camera_receipt:Dictionary={}
 const R146Court=preload("res://frontier_r146_duel_organic_court.gd")
@@ -486,7 +488,7 @@ func _publish_web_readback():
 		var cx:Vector2=camera.unproject_position(center+Vector3.RIGHT*CELL)-cp
 		var cz:Vector2=camera.unproject_position(center+Vector3.BACK*CELL)-cp
 		var ground:Dictionary={"origin_cell":[center.x/CELL,center.z/CELL],"origin_point":[cp.x,cp.y],"x_axis":[cx.x,cx.y],"z_axis":[cz.x,cz.y]}
-		result.merge({"tick":sim.ticks,"seats":sim.players.size(),"width":sim.map.width,"radius":sim.map.radius,"hex":sim.map.hex,"keep_nodes":keep_views.size(),"fog_size":sight_now.size(),"ground":ground,"current_b64":Marshalls.raw_to_base64(sight_now),"world_input_exclusions":exclusions,"own_current_worker_points":actors,"picked":picked_units(),"pending":pending,"bank":sim.bank(seat),"sites":sites,"paid_event":web72_paid_event,"material_bindings":duel_product_materials.receipt(self),"native_detailed_keep":duel_detailed_keep.receipt(self),"r146_native_organic_court":r146_court.receipt(self,DuelScope.active_view(self)),"r146_native_lighting":_r146_light_current_lighting_receipt(),"native_tactical_camera":r87_tactical_camera_receipt.duplicate(true),"actual_native_world_touch_trace":r84_touch_trace,"native_observed_ms":Time.get_ticks_msec(),"mount":last_start},true)
+		result.merge({"tick":sim.ticks,"seats":sim.players.size(),"width":sim.map.width,"radius":sim.map.radius,"hex":sim.map.hex,"keep_nodes":keep_views.size(),"fog_size":sight_now.size(),"ground":ground,"current_b64":Marshalls.raw_to_base64(sight_now),"world_input_exclusions":exclusions,"own_current_worker_points":actors,"picked":picked_units(),"pending":pending,"bank":sim.bank(seat),"sites":sites,"paid_event":web72_paid_event,"material_bindings":duel_product_materials.receipt(self),"native_detailed_keep":duel_detailed_keep.receipt(self),"r316_native_duel_worker_wool":r316_duel_worker.receipt(self),"r146_native_organic_court":r146_court.receipt(self,DuelScope.active_view(self)),"r146_native_lighting":_r146_light_current_lighting_receipt(),"native_tactical_camera":r87_tactical_camera_receipt.duplicate(true),"actual_native_world_touch_trace":r84_touch_trace,"native_observed_ms":Time.get_ticks_msec(),"mount":last_start},true)
 	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
 	if router!=null:result["route_epoch"]=router.r122_route_epoch
 	JavaScriptBridge.eval("window.ValleyCrownR87NativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
@@ -540,6 +542,7 @@ func draw_ground(town_court:bool=false):
 
 func _r62_release_landscape():
 	_r146_light_reset_lighting();r146_court.reset()
+	r316_duel_worker.reset()
 	duel_detailed_keep.reset()
 	if is_instance_valid(product_landscape):product_landscape.restore()
 	product_landscape=null;r62_landscape_attempted=false
@@ -565,6 +568,9 @@ func refresh(delta:float):
 		duel_product_materials.refresh(self)
 		r146_court.sync(self,DuelScope.active_view(self))
 		r84_sample_actual_pose()
+	# Always allow immediate scope-loss restoration, while upload jobs
+	# run only on the exact active duel admitted by the controller.
+	r316_duel_worker.tick(self)
 
 ## Actual touch/click still reaches the existing authoritative point handler.
 ## Just refine the visible rejection reason for this exact 2P housing route.
