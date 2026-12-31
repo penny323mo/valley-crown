@@ -1,0 +1,40 @@
+{
+  "actual_full_camera_pose_independently_measured": false,
+  "actual_manual_review_required": true,
+  "actual_no_resize_or_redraw": true,
+  "actual_prior_R346_receipt_sha256": "33064b8d280e546d39ccbee43e18d7a23504ac94842c7d1c580fa775ea4375cf",
+  "actual_r354_receipt_sha256": "5a0890ad11e0978280a9a14549a85a743f950a8b9a82949046caa0609a7a509e",
+  "phone_verified": false,
+  "schema": "vc-r354-actual-original-pixel-product-comparison/1",
+  "scopes": {
+    "beech-3-to-5": {
+      "actual_after_scope": "R354 actual 5 trees each, 28540 tris, stocks1/4; original leaf color2048 normal512, bark1024\u00d72048 normal512\u00d71024; no full 2K claim",
+      "actual_before_scope": "R346 real builder-finished current pre-observation 3 trees each; not independently immediate post-draw bracket; buildings/workers may differ",
+      "actual_matched_native_ground_projection": true,
+      "after_crop_sha256": "c5460d7c849985073ae45a271ac84bcd8e59dff30347531cc2092ab4b06ccb62",
+      "after_raw_sha256": "8448a54d694f5fa10e234bb436d362ef76821b61b9e60a1061423ac26f2390f8",
+      "before_crop_sha256": "af561d4f141e3cb55066cb9b6ae11e18d0b45b3deafc3ee192e1f2bee4e07cc5",
+      "before_raw_sha256": "742b06a7c83aef2ed34207fc2b0667aae7a333a715e366ed95a4ed9c4d8e09e6",
+      "crop_dimensions": [
+        121,
+        148
+      ],
+      "new_tick_bracket": [
+        134,
+        147
+      ],
+      "no_resize": true,
+      "old_tick": 218,
+      "original_coordinates": [
+        681,
+        473,
+        802,
+        621
+      ],
+      "source_dimensions": [
+        1280,
+        720
+      ]
+    }
+  }
+}

@@ -1,0 +1,156 @@
+--- a/frontier_r293_six_woodland.gd
++++ b/frontier_r293_six_woodland.gd
+@@ -45,11 +45,16 @@
+ const R357_AUTH_MAX_FILES:=4
+ const R357_AUTH_MAX_BYTES:=393216
+ const R357_BEHIND_FRAME_SOURCE_RAW_BUDGET:=36350636
+-const R357_EARLY_MAX_GROVES:=1
++# R360: both admitted visible groves can replace sparse fallback pine
++# immediately after the one authentic 2048 foliage asset is ready. Same
++# eventual geometry cap; never add a third interim or mature grove.
++const R357_EARLY_MAX_GROVES:=2
++var r360_early_depth=R338Beech.new()
++var r360_early_attempted_ids:Array[int]=[]
++var r360_early_mount_ticks:Dictionary={}
+ var r357_auth_group_sizes:Array[int]=[]
+ var r357_auth_group_bytes:Array[int]=[]
+ var r357_early_ready:=false
+-var r357_early_attempted:=false
+ var r357_early_hold:=""
+ var r357_original_rows:Array[Dictionary]=[]
+ var r357_early_mount_tick:int=-1
+@@ -120,11 +125,12 @@
+ 
+ func reset():
+ 	r338_beech.reset()
++	r360_early_depth.reset();r360_early_attempted_ids.clear();r360_early_mount_ticks.clear()
+ 	r332_pine.reset()
+ 	for id:int in r293_bound.keys():_r293_restore(id)
+ 	r293_bound.clear();r293_rejected.clear();r293_model=0
+ 	r293_index=0;r293_stage="species_auth";r293_ready=false;r293_error="";r293_source_hull.clear()
+-	r357_auth_group_sizes.clear();r357_auth_group_bytes.clear();r357_early_ready=false;r357_early_attempted=false;r357_early_hold=""
++	r357_auth_group_sizes.clear();r357_auth_group_bytes.clear();r357_early_ready=false;r357_early_hold=""
+ 	r357_original_rows.clear();r357_early_mount_tick=-1;r357_first_final_tick=-1;r357_promoted_count=0
+ 	r299_auth_index=0;r299_verified_packed.clear();r299_native_raw_verified=false
+ 	super.reset()
+@@ -135,7 +141,7 @@
+ 	# as finished landscape. Restore exact original native fallback first.
+ 	for id:int in r293_bound.keys():
+ 		if r293_bound[id].get("r357_early",false):_r293_restore(id)
+-	r357_early_ready=false;r357_original_rows.clear()
++	r357_early_ready=false;r357_original_rows.clear();r360_early_depth.reset()
+ 	_r113_clear_unmounted_source()
+ 
+ func _r357_work_allowed(v)->bool:
+@@ -155,6 +161,7 @@
+ 	var walked:bool=_walk(tree,Transform3D.IDENTITY,original_rows);tree.free()
+ 	if not walked or original_rows.size()!=TREES.beech.surfaces:return false
+ 	var geometry_guard=R338Beech.new()
++	if R338Beech.ShaderSource.code.sha256_text()!=R338Beech.SHADER_SHA:return false
+ 	var total:=0;var first:=true;var bounds:=AABB();var alpha_count:=0;var staged:Array[Dictionary]=[]
+ 	for row:Dictionary in original_rows:
+ 		if not geometry_guard._source(self,row):return false
+@@ -176,6 +183,22 @@
+ 			if first:bounds=AABB(q,Vector3.ZERO);first=false
+ 			else:bounds=bounds.expand(q)
+ 	if geometry_guard.source_rows.size()!=3 or total!=TREES.beech.triangles or alpha_count!=1 or bounds.size.y<10. or minf(bounds.size.x,bounds.size.z)<3.:return false
++	# Use the same exact real crown depth shader from R338 for the initial
++	# 2K leaf material. Authenticate both crown variants separately while
++	# retaining original temporary bark; the future full-bark material
++	# owner is still independent and performs its prior exact checks.
++	for row:Dictionary in staged:
++		var prior:StandardMaterial3D=row.material
++		if prior.albedo_texture!=leaf_textures.beech:continue
++		var lit:=geometry_guard._leaf(self,prior)
++		if lit==null:return false
++		geometry_guard.replacements[prior]=lit
++	var shade:=geometry_guard._leaf(self,beech_shade)
++	if shade==null:return false
++	geometry_guard.replacements[beech_shade]=shade
++	if geometry_guard.replacements.size()!=2 or geometry_guard.live_rows.size()!=2:return false
++	geometry_guard.ready=true;geometry_guard.attempted=true
++	r360_early_depth=geometry_guard
+ 	species["beech"]={"rows":staged,"bounds":bounds}
+ 	return _r293_prepare_source_hull()
+ 
+@@ -400,7 +423,7 @@
+ 				holder.add_child(mi);by_mesh[key2]=mi;actual_nodes.append(mi);planned_poses.append(mi.transform)
+ 			var prior:StandardMaterial3D=row.material
+ 			if k in [1,3] and prior.albedo_texture==leaf_textures.beech:prior=beech_shade
+-			var selected:Material=r338_beech.pick(prior)
++			var selected:Material=r360_early_depth.pick(prior) if early else r338_beech.pick(prior)
+ 			mi.set_surface_override_material(row.slot,selected)
+ 			if early:provisional_materials.append(selected)
+ 		if by_mesh.size()!=3:
+@@ -413,7 +436,9 @@
+ 	# draw layers. Existing base visual remains ready for synchronous fallback.
+ 	piece.layers=0;holder.show()
+ 	r293_bound[id]={"piece":piece,"holder":holder,"old_mesh":old,"layers":old_layers,"nodes":actual_nodes,"height":union.size.y,"old_height":old.get_aabb().end.y,"r348_mature":plan.mature,"r348_heights":plan.heights,"r348_planned_local_poses":planned_poses,"r353_dense":plan.dense,"r353_tree_count":tree_count,"r357_early":early,"r357_provisional_materials":provisional_materials}
+-	if early:r357_early_mount_tick=v.sim.ticks
++	if early:
++		if r357_early_mount_tick<0:r357_early_mount_tick=v.sim.ticks
++		r360_early_mount_ticks[id]=v.sim.ticks
+ 	elif r357_first_final_tick<0:r357_first_final_tick=v.sim.ticks
+ 	return true
+ 
+@@ -458,15 +483,19 @@
+ 		for i:int in row.nodes.size():
+ 			var node:MeshInstance3D=row.nodes[i]
+ 			if not is_instance_valid(node) or not node.is_visible_in_tree() or node.mesh!=species.beech.rows[posmod(i,3)].mesh or not node.transform.is_equal_approx(row.r348_planned_local_poses[i]) or node.get_active_material(0)!=row.r357_provisional_materials[i] or node.layers!=row.layers or node.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF:valid=false;break
+-			var m:=node.get_active_material(0) as StandardMaterial3D
+-			if m==null or m.albedo_texture==null or m.normal_texture==null:valid=false;break
+ 			var role:String=node.mesh.surface_get_material(0).resource_name
+-			if role==TREES.beech.leaf_role and m.albedo_texture==leaf_textures.beech and m.albedo_texture.get_size()==Vector2(2048,2048) and m.normal_texture.get_size()==Vector2(512,512):leaf_count+=1
+-			elif role in BARKS.beech.roles and m.albedo_texture.get_size()==Vector2(128,256) and m.normal_texture.get_size()==Vector2(128,256):bark_count+=1
++			if role==TREES.beech.leaf_role:
++				var lit:Dictionary=r360_early_depth.current(self,node,0)
++				if not lit.get("r338_actual_source_luminance_lighting",false) or not lit.get("r338_actual_same_mesh_and_source_vertices",false) or lit.get("actual_map_pixels",[])!=[2048,2048] or lit.get("actual_normal_pixels",[])!=[512,512]:valid=false;break
++				leaf_count+=1
++			elif role in BARKS.beech.roles:
++				var m:=node.get_active_material(0) as StandardMaterial3D
++				if m==null or m.albedo_texture==null or m.normal_texture==null or m.albedo_texture.get_size()!=Vector2(128,256) or m.normal_texture.get_size()!=Vector2(128,256) or m!=r357_original_rows[posmod(i,3)].material:valid=false;break
++				bark_count+=1
+ 			else:valid=false;break
+ 			triangles+=int((node.mesh as ArrayMesh).surface_get_array_index_len(0)/3)
+ 		if valid and leaf_count==5 and bark_count==10 and triangles==R353_DENSE_TREES*R353_TREE_TRIANGLES:
+-			rows.append({"stock":id,"actual_authored_tree_count":5,"actual_authored_triangles":triangles,"actual_genuine_leaf_color_pixels":[2048,2048],"actual_original_leaf_normal_pixels":[512,512],"temporary_authored_bark_color_normal_pixels":[128,256],"actual_leaf_parts":leaf_count,"temporary_bark_parts":bark_count,"actual_full_footprint_current":true,"actual_native_resource_mesh_and_query_retained":true,"finished_materials":false,"actual_raster_verified":false})
++			rows.append({"stock":id,"actual_authored_tree_count":5,"actual_authored_triangles":triangles,"actual_genuine_leaf_color_pixels":[2048,2048],"actual_original_leaf_normal_pixels":[512,512],"temporary_authored_bark_color_normal_pixels":[128,256],"actual_leaf_parts":leaf_count,"actual_original_depth_lit_leaf_parts":leaf_count,"actual_early_depth_shader_sha256":R338Beech.SHADER_SHA,"temporary_bark_parts":bark_count,"actual_full_footprint_current":true,"actual_native_resource_mesh_and_query_retained":true,"finished_materials":false,"actual_raster_verified":false})
+ 	return rows
+ 
+ func refresh(v):
+@@ -491,13 +520,16 @@
+ 	if ids.is_empty() and r293_bound.is_empty():return
+ 	var centre:Vector2=v.get_viewport().get_visible_rect().get_center()
+ 	ids.sort_custom(func(a,b):return v.camera.unproject_position(v.where(v.sim.stock[a].pos)).distance_squared_to(centre)<v.camera.unproject_position(v.where(v.sim.stock[b].pos)).distance_squared_to(centre))
+-	# One optional near-camera genuine five-tree opening before bark/normal
+-	# finish. No extra source upload or geometry copy; no repeated attempt.
+-	if r357_early_ready and not r293_ready and not r357_early_attempted and not ids.is_empty() and r293_bound.size()<R357_EARLY_MAX_GROVES:
++	# Both nearest full currently visible radius-2 stocks, one per
++	# process frame. Each id is attempted at most once, with at most two
++	# provisional attempts in total. The other grove need not wait for
++	# bark/normal to finish; genuine depth-lit 2K foliage on both.
++	var early_ids:Array=ids.filter(func(id):return id not in r360_early_attempted_ids)
++	if r357_early_ready and r360_early_depth.ready and not r293_ready and r360_early_attempted_ids.size()<R357_EARLY_MAX_GROVES and not early_ids.is_empty() and r293_bound.size()<R357_EARLY_MAX_GROVES:
+ 		var early_started:int=_r113_begin_work()
+ 		if early_started<0:return
+-		r357_early_attempted=true
+-		var early_id:int=ids[0];var early_ok:bool=_r293_mount(v,early_id,_r293_stock(v,early_id),true)
++		var early_id:int=early_ids[0];r360_early_attempted_ids.append(early_id)
++		var early_ok:bool=_r293_mount(v,early_id,_r293_stock(v,early_id),true)
+ 		if not early_ok:r357_early_hold="exact dense provisional stock fit held; original pine retained"
+ 		_r113_record_work(v,"six_beech_early_authored_mount",early_started,early_ok)
+ 		return
+@@ -514,6 +546,7 @@
+ 			# available; never leave the temporary 128px bark masquerading.
+ 			for early_id:int in r293_bound.keys():
+ 				if r293_bound[early_id].get("r357_early",false):_r293_restore(early_id)
++			r360_early_depth.reset()
+ 		return
+ 	for early_id:int in r293_bound.keys():
+ 		if not r293_bound[early_id].get("r357_early",false):continue
+@@ -559,4 +592,4 @@
+ 					var node:MeshInstance3D=row.nodes[index]
+ 					if not is_instance_valid(node) or not node.transform.is_equal_approx(row.r348_planned_local_poses[index]):pose_ok=false;break
+ 				rows.append({"stock":id,"r338_actual_finished_leaf_parts":roles.filter(func(r):return r.get("r338_actual_source_luminance_lighting",false)).size(),"r338_actual_finished_bark_parts":roles.filter(func(r):return r.get("r338_actual_bark_photo_pbr",false)).size(),"actual_source_mesh_parts":roles,"actual_triangles":total, "actual_tree_count":count,"actual_grove_height":row.height,"old_grove_height":row.old_height,"r348_actual_mature_uniform_source_scale":row.r348_mature and not row.r353_dense and pose_ok,"r348_actual_tree_heights_m":row.r348_heights if pose_ok and not row.r353_dense else [],"r348_same_source_geometry_and_triangle_budget":pose_ok and count==R293_TREES,"r353_actual_dense_authored_grove":row.r353_dense and pose_ok and count==R353_DENSE_TREES and roles.all(func(r):return r.get("r338_actual_same_mesh_and_source_vertices",false)),"r353_actual_tree_heights_m":row.r348_heights if pose_ok and row.r353_dense else [],"r353_actual_source_triangle_budget":total if pose_ok else null,"native_resource_mesh_and_query_retained":true})
+-	return {"schema":R293_PROFILE,"r357_progressive_native_beech":{"actual_auth_groups_file_counts":r357_auth_group_sizes.duplicate(),"actual_auth_groups_bytes":r357_auth_group_bytes.duplicate(),"source_auth_group_max_files":R357_AUTH_MAX_FILES,"source_auth_group_max_bytes":R357_AUTH_MAX_BYTES,"actual_provisional_current_groves":_r357_provisional_receipt(v),"actual_provisional_mount_tick":r357_early_mount_tick if r357_early_mount_tick>=0 else null,"actual_first_final_mount_tick":r357_first_final_tick if r357_first_final_tick>=0 else null,"actual_in_place_full_promotion_count":r357_promoted_count,"provisional_cap":R357_EARLY_MAX_GROVES,"provisional_is_final_quality":false,"actual_operation_trace":forest_work_trace.duplicate(true),"source_Rgba_mips_byte_cap":R357_BEHIND_FRAME_SOURCE_RAW_BUDGET,"platform_memory_or_phone_FPS_claim":false,"early_hold":r357_early_hold,"actual_raster_verified":false},"r338_native_beech_depth":{"actual_source_material_ready":r338_beech.ready,"error":r338_beech.error,"actual_raster_verified":false},"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_MAX_GROVES,"r353_max_authored_trees_per_grove":R353_DENSE_TREES,"r353_max_authored_triangles_two_groves":R293_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb") if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}
++	return {"schema":R293_PROFILE,"r357_progressive_native_beech":{"actual_auth_groups_file_counts":r357_auth_group_sizes.duplicate(),"actual_auth_groups_bytes":r357_auth_group_bytes.duplicate(),"source_auth_group_max_files":R357_AUTH_MAX_FILES,"source_auth_group_max_bytes":R357_AUTH_MAX_BYTES,"actual_provisional_current_groves":_r357_provisional_receipt(v),"actual_provisional_mount_tick":r357_early_mount_tick if r357_early_mount_tick>=0 else null,"actual_first_final_mount_tick":r357_first_final_tick if r357_first_final_tick>=0 else null,"actual_in_place_full_promotion_count":r357_promoted_count,"provisional_cap":R357_EARLY_MAX_GROVES,"r360_actual_provisional_attempted_ids":r360_early_attempted_ids.duplicate(),"r360_actual_provisional_mount_ticks":r360_early_mount_ticks.duplicate(),"r360_depth_shader_ready":r360_early_depth.ready,"r360_provisional_authored_triangles_cap":R357_EARLY_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"provisional_is_final_quality":false,"actual_operation_trace":forest_work_trace.duplicate(true),"source_Rgba_mips_byte_cap":R357_BEHIND_FRAME_SOURCE_RAW_BUDGET,"platform_memory_or_phone_FPS_claim":false,"early_hold":r357_early_hold,"actual_raster_verified":false},"r338_native_beech_depth":{"actual_source_material_ready":r338_beech.ready,"error":r338_beech.error,"actual_raster_verified":false},"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_MAX_GROVES,"r353_max_authored_trees_per_grove":R353_DENSE_TREES,"r353_max_authored_triangles_two_groves":R293_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb") if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}

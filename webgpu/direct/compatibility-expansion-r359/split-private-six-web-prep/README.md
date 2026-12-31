@@ -1,0 +1,19 @@
+# R359 conditional exact split Web export source recipe
+
+R359 is sealed source only (overlay SHA 03e85d2b978819e50d6ea46e7d5c69b798c57c6cd2e12d6428107de428495d3d). It has not been materialized, imported, exported, adopted or rendered in this task. R358 has a genuine import but no PCK; R354 remains the last actual packed predecessor. The conditional recipe intentionally skips the unexported R358 because the R359/R360 authored partition correction is needed for actual construction-art material eligibility. No intermediate engine export.
+
+The static cumulative source-ledger delta against actual R354 is nine existing compiled scripts plus two new true original CC0 roof slate normal/ARM 2048² JPEGs, 3,707,273 bytes. The original raw bytes, dimensions, licenses, direct source and sealed candidate hashes were actually verified. Expected unchanged 752 compiled path set, only nine changed GDSCs, 45 raw shaders unchanged, 151 scoped art/credits (82 binaries), 405 packed import bytes exact; 1,201 UID map, order and raw binary must be identical. Actual imported file count 2,667 source / 810 import / 3,569 full is not claimed yet. Thirteen parser checks expected. Existing direct R359 six script vs R358 and two raw paths are separately verified by the future audit.
+
+**Before any future official export:** wait for one actual R359 clean importer receipt and source receipt after materialization under the independent source guard. Provide the exact resulting hashes, not prefilled values. Exact sealed source precondition checked; without actual future frozen pins the export recipe returns HOLD exit1 before engine. Fresh output root only. Run the following once actual import receipt exists:
+
+    python vc-r359-split-private-six-web-prep/freeze_after_actual_import.py --source vc-r359-integrated-private-source --source-sha <ACTUAL_R359_SOURCE_RECEIPT_SHA> --import-sha <ACTUAL_R359_IMPORT_RECEIPT_SHA>
+    python vc-r359-split-private-six-web-prep/source_only_audit.py > vc-r359-split-private-six-web-prep/actual-source-only-audit.json
+    python vc-r359-split-private-six-web-prep/recipe.py disk-plan
+
+Future frozen-pins.json is not provided today; the freeze helper independently rehashes all actual source/import/full files, 13 checks, exact original new raw map bytes, prior actual R358 source and last actual R354 pack. Any mismatch is HOLD and reviewed once, not repeated blindly. The audit independently verifies exact retained pack resources and every prior compiled/shader hash. Fresh guards estimate workspace 242,708,772 B* and /tmp 459,575,579 B. *Actual workspace minimum must be recomputed including new import editor metadata. Only a fresh actual post-import disk-plan PASS permits one official Godot4.6.3 export:
+
+    python vc-r359-split-private-six-web-prep/recipe.py export vc-r359-split-native-only-export --artifact-root /tmp/vc-r359-native-export-artifacts
+
+After clean actual export and exact cumulative pack audit, stage once /tmp/vc-r359-native-original-stage using recipe stage command from R358 pattern, actual new export receipt, immutable prior R229 route receipt (48844e07513f7bc0991aafc7861dec9cf9afa73ab3be8c990c97d013b325e775) and actual-native-horse.log/actual-native-horse-check.log. Then exclusive adoption using known exact vc-r237-split-private-output-prep/adopt_split_stage_once.py d6a0e875fe46bc019595c864f2448d48fe8543e0ef3246a8df8019b3f1109b84 with separate actual stage/export/source/import/boot SHA pins, revision 359, output /tmp/vc-r359-native-adoption-stage. Only one next private native six-player witness, using actual R359 receipt. No repeat of incorrect R354 barracks-43 filter. The owner wants meaningful gameplay and art visible; prioritize one paid house phase sequence and original role material evidence if qualified, not proof-only loops. No phone, public, network, CI or Vercel claims; no remote writes.
+
+No historical derivative or original evidence removed here. Public Pages R15 unchanged.

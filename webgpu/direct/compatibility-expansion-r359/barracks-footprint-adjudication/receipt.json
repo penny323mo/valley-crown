@@ -1,0 +1,433 @@
+{
+  "actual_compact_settlement": "valley_compact_hall_combat",
+  "actual_current_candidate_rows": [
+    {
+      "actual_browser_filter_rejected": true,
+      "actual_candidate_locally_clear_only": true,
+      "actual_footprint_count": 19,
+      "actual_native_cells_exactly_equal_source19": true,
+      "cell": [
+        44,
+        -123
+      ],
+      "current_bank": [
+        115,
+        118,
+        24
+      ],
+      "tick": 64
+    },
+    {
+      "actual_browser_filter_rejected": true,
+      "actual_candidate_locally_clear_only": true,
+      "actual_footprint_count": 19,
+      "actual_native_cells_exactly_equal_source19": true,
+      "cell": [
+        47,
+        -123
+      ],
+      "current_bank": [
+        115,
+        118,
+        24
+      ],
+      "tick": 64
+    },
+    {
+      "actual_browser_filter_rejected": true,
+      "actual_candidate_locally_clear_only": true,
+      "actual_footprint_count": 19,
+      "actual_native_cells_exactly_equal_source19": true,
+      "cell": [
+        44,
+        -126
+      ],
+      "current_bank": [
+        115,
+        118,
+        24
+      ],
+      "tick": 64
+    },
+    {
+      "actual_browser_filter_rejected": true,
+      "actual_candidate_locally_clear_only": true,
+      "actual_footprint_count": 19,
+      "actual_native_cells_exactly_equal_source19": true,
+      "cell": [
+        41,
+        -123
+      ],
+      "current_bank": [
+        139,
+        142,
+        40
+      ],
+      "tick": 134
+    },
+    {
+      "actual_browser_filter_rejected": true,
+      "actual_candidate_locally_clear_only": true,
+      "actual_footprint_count": 19,
+      "actual_native_cells_exactly_equal_source19": true,
+      "cell": [
+        44,
+        -123
+      ],
+      "current_bank": [
+        139,
+        142,
+        40
+      ],
+      "tick": 134
+    },
+    {
+      "actual_browser_filter_rejected": true,
+      "actual_candidate_locally_clear_only": true,
+      "actual_footprint_count": 19,
+      "actual_native_cells_exactly_equal_source19": true,
+      "cell": [
+        41,
+        -126
+      ],
+      "current_bank": [
+        139,
+        142,
+        40
+      ],
+      "tick": 134
+    },
+    {
+      "actual_browser_filter_rejected": true,
+      "actual_candidate_locally_clear_only": true,
+      "actual_footprint_count": 19,
+      "actual_native_cells_exactly_equal_source19": true,
+      "cell": [
+        45,
+        -106
+      ],
+      "current_bank": [
+        147,
+        158,
+        48
+      ],
+      "tick": 149
+    },
+    {
+      "actual_browser_filter_rejected": true,
+      "actual_candidate_locally_clear_only": true,
+      "actual_footprint_count": 19,
+      "actual_native_cells_exactly_equal_source19": true,
+      "cell": [
+        45,
+        -124
+      ],
+      "current_bank": [
+        147,
+        158,
+        48
+      ],
+      "tick": 149
+    },
+    {
+      "actual_browser_filter_rejected": true,
+      "actual_candidate_locally_clear_only": true,
+      "actual_footprint_count": 19,
+      "actual_native_cells_exactly_equal_source19": true,
+      "cell": [
+        54,
+        -124
+      ],
+      "current_bank": [
+        147,
+        158,
+        48
+      ],
+      "tick": 149
+    }
+  ],
+  "actual_hold_phase": "actual_native_visible_barracks_ground_candidates",
+  "actual_native_placement_authority_result": null,
+  "actual_native_worker_selection_and_arm": true,
+  "actual_paid_build_attempted": false,
+  "actual_prior_harness_rejection_reason": "hardcoded 43 enlarged hall occupancy filters all exact current native compact19 cells; native never received placement command",
+  "actual_r354_receipt_sha256": "5a0890ad11e0978280a9a14549a85a743f950a8b9a82949046caa0609a7a509e",
+  "actual_raster_or_runtime_repeated": false,
+  "native_source_dims": [
+    3.08,
+    1.84
+  ],
+  "native_source_full_compact_hex_offsets": [
+    [
+      0,
+      -2
+    ],
+    [
+      1,
+      -2
+    ],
+    [
+      2,
+      -2
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      2,
+      -1
+    ],
+    [
+      -2,
+      0
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      -2,
+      2
+    ],
+    [
+      -1,
+      2
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "next_witness_requirement": "derive exact compact native mask from source profile, require full 19 translated cells matching each current native row and same clear/no-road/visible gates, no fixed prior candidate, only one real native touch. Re-pin observation, preflight, seal and paid event site count; do not alter native model footprint or terrain/collision authorities. No retry in completed R354 run.",
+  "old_harness_pins": {
+    "capture_once.py": "5c96c902049d47d5dc3ed6a4a8b5ea97b09090c72512862f64ece312e626c460",
+    "compact.js": "9ea142bc445ed5036680a0a2005b2a05aab7bb2f57aca783f25775c324ee7198",
+    "native-source-semantics.json": "cb27716eb758f10a83c5186e087c6b5a1f004441875492fd11129836e40b3e70",
+    "observe.js": "2db6b1ee566b3b624c5317b4ec6e3e17bdd9dd05ae700f3e590ebc912f7c0ec3",
+    "seal_witness_pins.py": "999dd4ca622ff79517f3a27d9744605b7ef31cac5c78f8a66a12c33b0e44195e"
+  },
+  "schema": "vc-r359-actual-r354-barracks-compact-footprint-hold-adjudication/1",
+  "source_sha256": {
+    "frontier_map_layout.gd": "b2a2b76e180c5dd41fa81963b1eaef6937ef21ff12ce8bb7307bdc655e36be5b",
+    "frontier_r46_parallel_fronts_view.gd": "5cf3aa9814c70827fa89efb1ac5c6856fdd1119c86236eab21c3b4651f146eb5",
+    "frontier_team_match.gd": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+    "frontier_team_role_occupancy.gd": "8bd88d3eb0caa08e61f2496b4a466c6afde976a081ea87e3abec8e37a4c1d742",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "142033f53037a401de5ebf0cad6ced94668931b8351acbb34cb9e393bef6ac35"
+  },
+  "wrong_enlarged_hall_settlement_only_dims": [
+    4.7,
+    2.5
+  ],
+  "wrong_enlarged_hex_offsets": [
+    [
+      2,
+      -4
+    ],
+    [
+      0,
+      -3
+    ],
+    [
+      1,
+      -3
+    ],
+    [
+      2,
+      -3
+    ],
+    [
+      3,
+      -3
+    ],
+    [
+      -2,
+      -2
+    ],
+    [
+      -1,
+      -2
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      1,
+      -2
+    ],
+    [
+      2,
+      -2
+    ],
+    [
+      3,
+      -2
+    ],
+    [
+      4,
+      -2
+    ],
+    [
+      -2,
+      -1
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      2,
+      -1
+    ],
+    [
+      3,
+      -1
+    ],
+    [
+      -3,
+      0
+    ],
+    [
+      -2,
+      0
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      -3,
+      1
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      -4,
+      2
+    ],
+    [
+      -3,
+      2
+    ],
+    [
+      -2,
+      2
+    ],
+    [
+      -1,
+      2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      -3,
+      3
+    ],
+    [
+      -2,
+      3
+    ],
+    [
+      -1,
+      3
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      -2,
+      4
+    ]
+  ],
+  "wrong_harness_enlarged_offset_set_exact_match": true
+}

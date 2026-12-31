@@ -1,0 +1,72 @@
+{
+  "actual_base_import_receipt_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+  "actual_native_import": false,
+  "actual_native_repair_order": false,
+  "actual_native_repair_payment": false,
+  "actual_native_runtime": false,
+  "actual_visual": false,
+  "changed_source": {
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after": "e68224d2128c383bd8ce4c13648275e7bba28a1a2b875c74d61ce20ecee99cac",
+      "after_bytes": 45914,
+      "before": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e",
+      "before_bytes": 36715
+    }
+  },
+  "mechanism": [
+    "Only after all existing civic, construction, employment, forestry and paid recruitment priorities yield. Existing maintenance can yield before/after inherited priority to protect resources and local defense.",
+    "Current own completed keep/barracks/stable/siege workshop, full exact current visible own home footprint, no visible enemy within16, keep deficit>=32 or hall deficit>=16 and <=90% HP; keep priority then most damaged building.",
+    "One native repair worker per seat, first idle/unloaded local worker, else an empty not-yet-working finite food/iron seeker with at least two other live same-resource home collectors; no timber, farm/woodlot, expedition/protected worker.",
+    "No repair if civic or counter pressure, active expedition, active civilian plan, worker/age/guild queue, <4 actual military, ordinary unit+two claim reserve not covered, or remaining repair not fully affordable. Re-check active next installment before/after original economy; yield to authoritative _stop_repair on danger or insufficient reserve, no refund.",
+    "Up to 2 real begin_repair route attempts under deterministic current ranking; native _repair_tick alone pays and heals, previously existing native save schema carries worker repair_order unchanged. No invented payment, special repair rate, new price or bank."
+  ],
+  "native_authority_guard_pins": {
+    "frontier_r135_parallel_growth.gd": "34317af2cd405a6929f5e101fb4c04bc2eecd22ddc163b4061bf7b4865ef6487",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_realm_compact_fortified_sequential_ai.gd": "ed9a5c38f90e59304f3359c2ae8be84ea8fbfd1effc907bdcca59839c1b046d7",
+    "frontier_team_ai.gd": "d3799a987654080c3f6c55a199a7f4017ed939ecfeb654fcc239ed201a984ce2",
+    "frontier_team_match.gd": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+    "frontier_v35_civic_crossroads_food_access_match.gd": "7151c1aa9cb56ab54aac88f18f0d98133063ee06ce3459913ceb6ca644845e09",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "142033f53037a401de5ebf0cad6ced94668931b8351acbb34cb9e393bef6ac35",
+    "frontier_v9_roster_preview_ai.gd": "f41b74c6e3a17ebade067883924b0207b1bd2138c043a0c987db885d3cf5001a"
+  },
+  "new_source_count": 0,
+  "new_uid_count": 0,
+  "patch_sha256": "f8f75c1cf4c5726d1152cc4c31fd719b68312f97924a0336c332991bdd842b1b",
+  "previous_policy_byte_identical_except_renamed_entry": true,
+  "r358_exact_disjoint_path": true,
+  "r358_source_receipt_sha256": "eca57b8a8e93b40231736b347dc8edad043a84204585db6e952bb087dc1160aa",
+  "release_or_remote_push": false,
+  "schema": "vc-r359-r218-native-ai-paid-repair/source-preparation-1",
+  "scope": "exact R218 six-player balanced native AI only, excludes human seat and all other map/profile variants",
+  "static_formula_examples": [
+    {
+      "actual_native_fee_formula_static_example": 15,
+      "affordability_allow": true,
+      "example_bank_wood": 85,
+      "label": "keep",
+      "reserve_wood": 70
+    },
+    {
+      "actual_native_fee_formula_static_example": 11,
+      "affordability_allow": true,
+      "example_bank_wood": 99,
+      "label": "hall",
+      "reserve_wood": 88
+    },
+    {
+      "actual_native_fee_formula_static_example": 11,
+      "affordability_allow": false,
+      "example_bank_wood": 98,
+      "label": "hall-short",
+      "reserve_wood": 88
+    },
+    {
+      "actual_native_fee_formula_static_example": 5,
+      "affordability_allow": true,
+      "example_bank_wood": 75,
+      "label": "fractional-last",
+      "reserve_wood": 70
+    }
+  ]
+}

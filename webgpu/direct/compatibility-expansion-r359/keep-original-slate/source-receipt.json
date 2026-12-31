@@ -1,0 +1,96 @@
+{
+  "R358_candidate_receipt_sha256": "eca57b8a8e93b40231736b347dc8edad043a84204585db6e952bb087dc1160aa",
+  "R358_changed_files_disjoint": true,
+  "actual_export": false,
+  "actual_import": false,
+  "actual_old_donor_maps_checked": true,
+  "actual_phone": false,
+  "actual_prior_visible_six_donor": true,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "base_actual_import_receipt_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+  "base_actual_source_ledger_sha256": "d2091137bcfe21ff37359072f88f846ba445e6164e454cb24bda41fcf7e157f7",
+  "exact_forward_inverse": true,
+  "guard_pins": {
+    "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+    "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_color.png": "2495934cf5982ad1b6e658452dc84811c396e57c5b3b7f4c31d811218ea7a552",
+    "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_color.png.import": "c07cf8b8efb5731c3690878db42ac51b29c934f0cb8db64569a78f1a03d3184e",
+    "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_normal.png": "0b26c88ac84b64dff3be7f624d4bdba66c84b5cce899d09aef56fdc1844ee939",
+    "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_normal.png.import": "ccde07100713060f062ce283ce2ba5fdfc1d11330d57ccf11e8d9e5201b9e651",
+    "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_orm.png": "fd1d027f70a34442802c2e34979c0d85435101fc6e32a1a1231458dbd83b487a",
+    "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_orm.png.import": "0e042c9550f1405faf76a5a5d098f1999c797a78cce020097355fc07a5a57ec6",
+    "art/native-r80-paid-halls/SOURCE-MAPS.json": "b217af0adfa6373845a964f720220b94cbd6c7af9608af970b4d65a72cce273f",
+    "art/native-r80-paid-halls/roof_slates_02_diff_2k.jpg.bin": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+    "frontier_r142_six_detailed_keep.gd": "b2f703a3799c8b6a201bf677247123e6d2511cec78c0d4b9dc78279c9a8bc663",
+    "frontier_r194_slate_pitched_roof.gdshader": "d87b7e8abba3f7b9dc9f754e68727624cab384264a75d1d34b4fcaa954886953",
+    "frontier_r351_six_keep_materials.gd": "38fafb17eaff033777b7781dac73e80f1aca89a89e661561a58eb7c712eb052e",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_r78_native_detailed_keep.gd": "85cca4a024a78983ce22c286f693fd314d1c71b473194234d9af59eb92491a2a",
+    "frontier_r82_native_architecture.gd": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278"
+  },
+  "new_genuine_original_maps": [
+    2048,
+    2048,
+    2048
+  ],
+  "new_immutable_raw": {
+    "art/native-r80-paid-halls/roof_slates_02_arm_2k.jpg.bin": {
+      "bytes": 788012,
+      "license": "CC0 1.0",
+      "mode": "0444",
+      "original_dimensions": [
+        2048,
+        2048
+      ],
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_02/roof_slates_02_arm_2k.jpg",
+      "sha256": "2696f42f9d3d021ce32fa7999bbb0b1e33dab673a5df2a334214526d1d456193",
+      "source": "vc-r359-keep-original-slate-prep/raw-originals/roof_slates_02_arm_2k.jpg.bin"
+    },
+    "art/native-r80-paid-halls/roof_slates_02_nor_gl_2k.jpg.bin": {
+      "bytes": 2919261,
+      "license": "CC0 1.0",
+      "mode": "0444",
+      "original_dimensions": [
+        2048,
+        2048
+      ],
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_02/roof_slates_02_nor_gl_2k.jpg",
+      "sha256": "4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e",
+      "source": "vc-r359-keep-original-slate-prep/raw-originals/roof_slates_02_nor_gl_2k.jpg.bin"
+    }
+  },
+  "new_imports": [],
+  "new_source_uid": [],
+  "no_network_or_remote": true,
+  "no_whole_keep_hd_claim": true,
+  "old_donor_maps": [
+    128,
+    128,
+    128
+  ],
+  "one_upload_per_frame_after_existing_materials": true,
+  "original_provider_license": "CC0 1.0",
+  "original_source_not_upscaled": true,
+  "patch_sha256": "56dad7df0f1f431adaf928bcf7bf9f5c7e59b9390ae1b558d32eb1fd8bd6599d",
+  "prior_actual_native_readback": "vc-r342-six-house-roof-browser-proof/receipt.json",
+  "prior_actual_native_readback_sha256": "bebc8f850eb3628eea4fb8ec8eb33fd67348285ef10b16cbfded00523e1c32d9",
+  "raw_receipt_sha256": "40fcdd11a2cf65720e906ea453adfe5c97d995b46de8bf0534701a1efa0076bb",
+  "same_original_mesh_pose_query_fog_rules": true,
+  "schema": "vc-r359-six-original-slate-roof-source-only/1",
+  "scope": "native currently visible owned Warden six player keep exact 94-triangle body_lead pitched roof role only; material replacement to original CC0 slate trio, slope-aligned UV shader retains mesh and original VCOL/normal, hides/restores from unchanged native authority; no engine, pack, actual binding/raster claim. Material source failure independent of other wood/iron roles.",
+  "source_delta": {
+    "frontier_r351_six_keep_materials.gd": {
+      "after": "eed01e685e92b290bf2870bb60b31496ed6e1ccb6a5db1a87e64eab9e09a59e6",
+      "before": "38fafb17eaff033777b7781dac73e80f1aca89a89e661561a58eb7c712eb052e",
+      "from": "vc-r359-keep-original-slate-prep/frontier_r351_six_keep_materials.gd"
+    }
+  },
+  "source_glb_role": "lead_l1 / body_lead",
+  "source_native_uniform_fit": 0.112970984769351,
+  "source_only": true,
+  "source_pitch_area_fraction_20_40": 0.9269786599079542,
+  "source_roof_fit_scale": 0.6975958524982477,
+  "source_triangles": 94,
+  "source_uv_repeats_native_world": 4.113432023312065,
+  "source_vertices": 94
+}

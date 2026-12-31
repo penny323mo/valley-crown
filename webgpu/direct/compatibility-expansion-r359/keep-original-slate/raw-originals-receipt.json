@@ -1,0 +1,56 @@
+{
+  "actual_existing_diff": {
+    "asset_page": "https://polyhaven.com/a/roof_slates_02",
+    "band": "roof",
+    "bytes": 1838933,
+    "derived": false,
+    "dimensions": [
+      2048,
+      2048
+    ],
+    "file": "architecture-r66/roof_slates_02_diff_2k.jpg",
+    "license": "CC0 1.0",
+    "license_url": "https://polyhaven.com/license",
+    "role": "diff",
+    "sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+    "source_asset": "roof_slates_02",
+    "source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_02/roof_slates_02_diff_2k.jpg"
+  },
+  "actual_import": false,
+  "actual_pair_bytes": 3707273,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "native_import_entries": [],
+  "no_network_or_remote": true,
+  "no_upscale_or_derivative": true,
+  "raw_additions": {
+    "art/native-r80-paid-halls/roof_slates_02_arm_2k.jpg.bin": {
+      "bytes": 788012,
+      "license": "CC0 1.0",
+      "mode": "0444",
+      "original_dimensions": [
+        2048,
+        2048
+      ],
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_02/roof_slates_02_arm_2k.jpg",
+      "sha256": "2696f42f9d3d021ce32fa7999bbb0b1e33dab673a5df2a334214526d1d456193",
+      "source": "vc-r359-keep-original-slate-prep/raw-originals/roof_slates_02_arm_2k.jpg.bin"
+    },
+    "art/native-r80-paid-halls/roof_slates_02_nor_gl_2k.jpg.bin": {
+      "bytes": 2919261,
+      "license": "CC0 1.0",
+      "mode": "0444",
+      "original_dimensions": [
+        2048,
+        2048
+      ],
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/roof_slates_02/roof_slates_02_nor_gl_2k.jpg",
+      "sha256": "4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e",
+      "source": "vc-r359-keep-original-slate-prep/raw-originals/roof_slates_02_nor_gl_2k.jpg.bin"
+    }
+  },
+  "schema": "vc-r359-exact-original-2k-slate-raw/1",
+  "source_manifest": "vc-r114-main-source-repo/webgpu/direct/compatibility-expansion-r66/architecture-materials/official-source-manifest.json",
+  "source_manifest_sha256": "51b263d04b8579675d8ad3f04a18b4d3dee09802fb6bdeae58c9299513e9f7e2",
+  "uid_entries": []
+}

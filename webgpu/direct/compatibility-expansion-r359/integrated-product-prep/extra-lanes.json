@@ -1,0 +1,235 @@
+{
+  "base_actual_import_sha256": "4cd3c77c60138677d0fb9155d40a92261dfc93e52622adc5e7267934ed352086",
+  "base_source_receipt_sha256": "ee43c9347c78af80d7408416eb66deed16fe5c0a49aee3d7a89eb40d2ce03940",
+  "lanes": [
+    {
+      "base_actual_import_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+      "base_r354_only": true,
+      "files": {
+        "frontier_r351_six_keep_materials.gd": {
+          "after": "eed01e685e92b290bf2870bb60b31496ed6e1ccb6a5db1a87e64eab9e09a59e6",
+          "before": "38fafb17eaff033777b7781dac73e80f1aca89a89e661561a58eb7c712eb052e",
+          "from": "vc-r359-keep-original-slate-prep/frontier_r351_six_keep_materials.gd"
+        }
+      },
+      "guard_pins": {
+        "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+        "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_color.png": "2495934cf5982ad1b6e658452dc84811c396e57c5b3b7f4c31d811218ea7a552",
+        "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_color.png.import": "c07cf8b8efb5731c3690878db42ac51b29c934f0cb8db64569a78f1a03d3184e",
+        "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_normal.png": "0b26c88ac84b64dff3be7f624d4bdba66c84b5cce899d09aef56fdc1844ee939",
+        "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_normal.png.import": "ccde07100713060f062ce283ce2ba5fdfc1d11330d57ccf11e8d9e5201b9e651",
+        "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_orm.png": "fd1d027f70a34442802c2e34979c0d85435101fc6e32a1a1231458dbd83b487a",
+        "art/native-r76-title/tevy-castle-keep-lod1-standard_lead_l1_orm.png.import": "0e042c9550f1405faf76a5a5d098f1999c797a78cce020097355fc07a5a57ec6",
+        "art/native-r80-paid-halls/SOURCE-MAPS.json": "b217af0adfa6373845a964f720220b94cbd6c7af9608af970b4d65a72cce273f",
+        "art/native-r80-paid-halls/roof_slates_02_diff_2k.jpg.bin": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+        "frontier_r142_six_detailed_keep.gd": "b2f703a3799c8b6a201bf677247123e6d2511cec78c0d4b9dc78279c9a8bc663",
+        "frontier_r194_slate_pitched_roof.gdshader": "d87b7e8abba3f7b9dc9f754e68727624cab384264a75d1d34b4fcaa954886953",
+        "frontier_r351_six_keep_materials.gd": "38fafb17eaff033777b7781dac73e80f1aca89a89e661561a58eb7c712eb052e",
+        "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+        "frontier_r78_native_detailed_keep.gd": "85cca4a024a78983ce22c286f693fd314d1c71b473194234d9af59eb92491a2a",
+        "frontier_r82_native_architecture.gd": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278"
+      },
+      "lane": "R359 genuine 2K original slate colour/normal/ARM exact current Warden keep 94-triangle visible pitched roof, old 128 maps only changed within scope; source only",
+      "patch": "vc-r359-keep-original-slate-prep/source.patch",
+      "patch_sha256": "56dad7df0f1f431adaf928bcf7bf9f5c7e59b9390ae1b558d32eb1fd8bd6599d",
+      "receipt": "vc-r359-keep-original-slate-prep/source-receipt.json",
+      "receipt_sha256": "01584b0abe88adecb554cc89ec6680a11ef88ba47ba70ae93e0ee2375abba057",
+      "source_only": true
+    },
+    {
+      "base_actual_import_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+      "base_r354_only": true,
+      "files": {
+        "frontier_r46_parallel_fronts_ai.gd": {
+          "after": "e68224d2128c383bd8ce4c13648275e7bba28a1a2b875c74d61ce20ecee99cac",
+          "before": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e",
+          "from": "vc-r359-gameplay-native-ai-maintenance-prep/frontier_r46_parallel_fronts_ai.gd"
+        }
+      },
+      "guard_pins": {
+        "frontier_r135_parallel_growth.gd": "34317af2cd405a6929f5e101fb4c04bc2eecd22ddc163b4061bf7b4865ef6487",
+        "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+        "frontier_realm_compact_fortified_sequential_ai.gd": "ed9a5c38f90e59304f3359c2ae8be84ea8fbfd1effc907bdcca59839c1b046d7",
+        "frontier_team_ai.gd": "d3799a987654080c3f6c55a199a7f4017ed939ecfeb654fcc239ed201a984ce2",
+        "frontier_team_match.gd": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+        "frontier_v35_civic_crossroads_food_access_match.gd": "7151c1aa9cb56ab54aac88f18f0d98133063ee06ce3459913ceb6ca644845e09",
+        "frontier_v45_civic_parallel_fronts_match_candidate.gd": "142033f53037a401de5ebf0cad6ced94668931b8351acbb34cb9e393bef6ac35",
+        "frontier_v9_roster_preview_ai.gd": "f41b74c6e3a17ebade067883924b0207b1bd2138c043a0c987db885d3cf5001a"
+      },
+      "lane": "R359 exact six R218 native post-battle paid AI building maintenance; inherited paid/civic/combat priorities preserved, one spare worker and normal native begin_repair, no free health, current own visible sites and sufficient surplus; source only",
+      "patch": "vc-r359-gameplay-native-ai-maintenance-prep/r359-native-ai-maintenance.patch",
+      "patch_sha256": "f8f75c1cf4c5726d1152cc4c31fd719b68312f97924a0336c332991bdd842b1b",
+      "receipt": "vc-r359-gameplay-native-ai-maintenance-prep/source-receipt.json",
+      "receipt_sha256": "cd24e0c0474813993cf739faa61851bbf4c93d1b0d86e112540131543f292c3c",
+      "source_only": true
+    },
+    {
+      "base_actual_import_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+      "files": {
+        "frontier_r130_native_armored_spear.gd": {
+          "after": "9562864a3522921f2a62806f1d96ca977158a02f0981684ed8d4a48c64f0e2f3",
+          "before": "4895f414a5b8e37c48430742b84631ce98a9a3b7e443320ef1bc25c81aa192d3",
+          "from": "vc-r359-six-authored-spear-prep/frontier_r130_native_armored_spear.gd"
+        },
+        "frontier_r46_parallel_fronts_view.gd": {
+          "after": "44f2c123275b565088d0bc695999686ba081f0f4b602fcd6bcd693a2eb5ec61a",
+          "before": "f9afaf67d590803de84116bbbf6ecb44062d02f284da2d3308d1d756e8ce98c3",
+          "from": "vc-r359-six-authored-spear-prep/frontier_r46_parallel_fronts_view.gd"
+        }
+      },
+      "guard_pins": {
+        "art/frontier_donor/man-at-arms.glb": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+        "art/frontier_donor/man-at-arms.glb.import": "fe2ab5d2ca21a8e63b1e3faee5ab5288b25ad6b6aaa7e34ae8bbad0e37d227c0",
+        "art/frontier_donor/man-at-arms_base.png": "1e7d0e33fee32b16c630f9528c965acc6ac003e43d8830c310ce5969ed13697d",
+        "art/frontier_donor/man-at-arms_base.png.import": "9352573e4574ace03992bda7e19d59c3a0de5b8ee2f94ad9ca3d95e9bbd74359",
+        "art/frontier_donor/man-at-arms_metal-rough.png": "a3c3d0b01b5e8cf57c74bd54b96d754885674232bed616ec63462496007cd792",
+        "art/frontier_donor/man-at-arms_metal-rough.png.import": "b0f1d7968f48082b7373ffc0bdd8ab9d21328ec811d7def9344db3c22116cba8",
+        "art/frontier_donor/man-at-arms_normal.png": "f40cd1b72bac836317c8b48711601b0ba0458e987c083395da8ae0d477893e4f",
+        "art/frontier_donor/man-at-arms_normal.png.import": "10ba89678c2154cf38f953dbef81dcf6ef54148c89eee35d306bdd02bd66b589",
+        "art/frontier_units/spearman.glb": "b8c3771d00fe23903a1626f3b6f07ccc32157425c8a00b4f6eceb59a0e4bddc1",
+        "art/frontier_units/spearman.glb.import": "5374c7249ddc96ad71877f2f87d892080b78831644b88d56faf023e5d605f307",
+        "art/frontier_units/spearman_spearman_atlas.png": "138cccee93845e4d50a7198ac83df872539affe3bdb226aec9b5a20b1a946d7b",
+        "art/frontier_units/spearman_spearman_atlas.png.import": "70c594dec5e3f476b469a4e2c1fa78ec718469e857b0b1275e82db09ba83c7aa",
+        "art/native-r115-worker-clothing/brown_leather_albedo_2k.jpg.bin": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+        "art/native-r130-actor-body/SOURCE-CREDITS.md": "a50e94079b4e125c17a7a4721039fe68d35265f5b5d1a1993572e0f00a5748fb",
+        "art/native-r130-actor-body/SOURCE-RECEIPT.json": "e8fe1719cf8bf7328f4eea44691f4fbf76b3395e3e45398dceaa67b99c8bdbd9",
+        "art/native-r130-actor-body/man-at-arms-skinned-body.bin": "b81c8f076dd469fee2b28d55035171651de9cf034c78a358148d62ba9a661cc6",
+        "art/native-r133-actor-leather/SOURCE-CREDITS.md": "3d7458ff39569fe553aebc1909ff8b6e57c03ae27a7ea61e59bbd02eb3f46835",
+        "art/native-r133-actor-leather/SOURCE-RECEIPT.json": "cf11bef3fafb678c788c8621217dfaf2b758c88514400adf04a1db3c9ae258e1",
+        "art/native-r133-actor-leather/brown_leather_nor_gl_2k.jpg.bin": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+        "art/native-r133-actor-leather/brown_leather_rough_2k.jpg.bin": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+        "art/native-r140-chainmail/Chainmail004_2K-JPG_Color.jpg.bin": "f655ebd708a5d06959dac95a3ff060b2b234fb881123aad111fbc939ae095b7d",
+        "art/native-r140-chainmail/Chainmail004_2K-JPG_NormalGL.jpg.bin": "193cfb9877797d92b31fe4bac045268a74f869218a399f3fec26dd8263e713ce",
+        "art/native-r140-chainmail/Chainmail004_2K_Roughness-Metalness-Opacity.png.bin": "78124decb42d09f50fb84649f5b7a6423e1e0a6ccd67018775811d02a3c8e5bb",
+        "art/native-r140-chainmail/SOURCE-CREDITS.md": "7c5cbefe0a0728ad9641890a87826015d5f9bc0786f7b4370a78ff3fcd8c7ccd",
+        "art/native-r140-chainmail/SOURCE-RECEIPT.json": "a61740af5c42f24d4c7e48c452651036d3174d74ed1dce1ce0b1080ace407162",
+        "art/native-r145-woven/Fabric019_2K-JPG_Color.jpg.bin": "03ffdd6452d75298d3df48a0e48254ca45c29b80879200a6fcc939eb0a9f1d8f",
+        "art/native-r145-woven/Fabric019_2K-JPG_NormalGL.jpg.bin": "0b74a2ddefc1c19fdb8c24abced8d3607a263a282af99bbcff9d340c67586666",
+        "art/native-r145-woven/Fabric019_2K-JPG_Roughness.jpg.bin": "da5f6b02805c5193079bcdce8d5c58ba3809259c5a7fb9e76099d7d309b0b02f",
+        "art/native-r145-woven/SOURCE-CREDITS.md": "981dcbb14810903fc3fb39b9e4e69e84fcf714c27e0a70a6ccbb50725f7d6256",
+        "art/native-r145-woven/source-files.json": "b71b9e6ceccc45ea6c5bdf62f02568c29a311d6d6811dbfebab5a27ca88c00c2",
+        "art/native-r170-helmet/Metal053A_2K-JPG_Color.jpg.bin": "60a0d63db9c2c3b47ff304d4c25e08de60081fce72357df33e89b5933d99350c",
+        "art/native-r170-helmet/Metal053A_2K-JPG_Metalness.jpg.bin": "cf972a463225331ad37419d873e5077bf0c5a9978eebd98f2bed2aacd5ee3bc4",
+        "art/native-r170-helmet/Metal053A_2K-JPG_NormalGL.jpg.bin": "9a5dcecbac6d8ff8d8f2e7f1d4f4f2d9698b75d6d2ecce22f1fcaed7df449bf7",
+        "art/native-r170-helmet/Metal053A_2K-JPG_Roughness.jpg.bin": "d6f63e5522620485f83763c900d0ebe3600fa35f52e66650c8f1d75d55122138",
+        "art/native-r170-helmet/SOURCE-CREDITS.md": "4e5bff23bfce23e97fca4126d337dc7d3e10587c18420a03ae83360202cbec7f",
+        "art/native-r170-helmet/helmet-role-uv2-tangent.bin": "6140083c31d539d932e36059a890c3d196ed6abe6eb44632f8096e27c51c3723",
+        "art/native-r170-helmet/source-files.json": "2170606658dcb5705953a76c45287b2a46207c930dc0cbed3c90cb2858a48100",
+        "frontier_guard.gd": "53e9eb14b5ad96a36713fa76bff64516d8da892046e440e5ad33d0a3f6826b6e",
+        "frontier_r133_armored_leather.gd": "90cbbed729cd4312aff8ff21fa616d1b972d2d13602bde657c706200b08c4086",
+        "frontier_r133_armored_leather_detail.gdshader": "4d638f8d997295f79c73a3651cb5f286202c1082e2e99b4d741330cbc5173060",
+        "frontier_r140_armored_chainmail.gd": "3034bf2f61ca395332727f6b4ea22c98e01e89e51c822d48863c0a80b09024e9",
+        "frontier_r140_armored_chainmail_detail.gdshader": "91fa6f4973b2edfc84c21198dfb1c5059b85c6741171678a34e80d2f8a6e18ab",
+        "frontier_r145_armored_woven.gd": "69f823eb58f96a7393c7f97539ab081b09f4ca04032684cbbbd1e40ed76852f8",
+        "frontier_r145_armored_woven_detail.gdshader": "556024611317854d7953f31d65875232a0f98bf3c5d986292b9d76ad850fc7ed",
+        "frontier_r170_helmet_detail.gdshader": "38bf39c5af2a875633d4e142a1c26149d3c3d4009c2b155b47d815659f33ccdf",
+        "frontier_r170_native_helmet.gd": "41a2f2be0e656fb307dde7b1e326f612a7028478583973f4c2ced6d6d145fe05",
+        "frontier_r193_native_worker_wool.gd": "be562656c793ecb32b4dbf7dc14f300dab7794cbd4546c2e02329482c2fa3eb3",
+        "frontier_r199_native_stitched_garment.gd": "a127c8b544d0418583e1441f11a49928ce08536c3da0d876002ead56e2f9e1c7",
+        "frontier_r199_stitched_garment.gdshader": "72eb0354317640a92c53745e2d853e9a69247274f359f4494523521bbded51bc",
+        "frontier_r224_native_worker_leather.gd": "e586b8befae18cb33d3b8c27aefaf512fd8216694f64681bce64c053a7e561aa",
+        "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+        "frontier_team_view.gd": "e4a798f85f94be66b06ce58dae74529131bde3d5c904e01b4613fddb484e93b2",
+        "frontier_units.gd": "01cc4ca2651fcfb1eb7d8d6500cbcf980ca4440b2012a59e78d166bc7792082c"
+      },
+      "import_guard_pins": {
+        ".godot/imported/man-at-arms.glb-049aa2eb5a5d1412eb5face30847ff8c.scn": "569fe9e588ece6252e06252d18ff77522dc8241ce6c758a2d939dd00f077db8d",
+        ".godot/imported/man-at-arms_base.png-96560d0c899f363a9c50d4cbb9879cdd.ctex": "e5a0c5219ffb1bd2047799e5e6df255b62aced6ab8ac2e69f935e0f4b5f6a5c3",
+        ".godot/imported/man-at-arms_metal-rough.png-b6a0befa84b68acecc6bc3ba6e67819c.ctex": "31100ddc471d114ab1cca958251434a976a982e862b2bcec9858975520828310",
+        ".godot/imported/man-at-arms_normal.png-9f6512aa6fad07e9ecb8e2208672bfc1.ctex": "8a6ee73643c653b3ac7b8241f35c304754cb744313a06d119f14c770e823ad4f",
+        ".godot/imported/spearman.glb-6d8fc654d0604964fd63a219c57e5ca5.scn": "fe3ef5f6bebd1109651a90fc0e3a2b64ec7760b7169c52103c679c62752fafc8",
+        ".godot/imported/spearman_spearman_atlas.png-97d470087cc0bf69a3e73b40fcdbc74c.ctex": "d3bc9ea26549692d58f9b7f4ba32e95bd4552318a5b58f75abff5eface0f0200"
+      },
+      "lane": "R359 six current own paid Wardens spearman upgrades exact authored native retarget 5333tri +736 native grip/weapon, 4042 role-tris authentic original 2K leather/mail/fabric/iron; old body and selection unchanged on held scope, max2, shares exact existing worker materials, source-only",
+      "patch": "vc-r359-six-authored-spear-prep/source.patch",
+      "patch_sha256": "9e3ab4e317fab7790ee8904f537e165909226d02d4069fcd7e08db1f34e605e6",
+      "receipt": "vc-r359-six-authored-spear-prep/source-receipt.json",
+      "receipt_sha256": "c5a0e961c2399e95d6164f5eeedcc0efba1b17df7e2197b62509f25ec7ffa343",
+      "source_only": true
+    },
+    {
+      "base_actual_import_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+      "files": {
+        "frontier_r293_six_woodland.gd": {
+          "after": "cf3020623c0b47d1490a885bf7a2f615b7b05bc1c44f860b11ed0e1d510b5e25",
+          "before": "33454c3f5d35763ce85330d7c425556ed8a8061e25f4df89d018bb043bdaf90b",
+          "from": "vc-r360-six-early-both-authored-groves/frontier_r293_six_woodland.gd"
+        }
+      },
+      "guard_pins": {
+        "art/native-r96-forest/R107-OFFICIAL-2K-ATLAS-PROVENANCE.json": "12e1706861e12b6704cd93666804ebb90635fe90054a90569a72b7c3cf8b3e55",
+        "art/native-r96-forest/R208-BARK-NORMAL-ORIGINAL-CC0.json": "4859a12bbedeb6be19100945570f85e219f0134cd511eebfe56f2e214eea4d91",
+        "art/native-r96-forest/beech-bark-high-source-mips.bin": "f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6",
+        "art/native-r96-forest/beech-bark-normal-original-mips.bin": "11963f45e633f98dbbe413ef0e8c5ccf61d76bb32b96a7e4105fb6c82c8b723c",
+        "art/native-r96-forest/beech-leaf-rgba8-full-mips.bin": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4",
+        "art/native-r96-forest/tevy-european-beech-lod2-standard.glb": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+        "frontier_r332_six_pine_alpha.gd": "4b16f0cebc9a3644c5cfbda1620c7eb47c72cba26b29550480f9630d8b8e19e2",
+        "frontier_r338_beech_crown.gdshader": "bde71c419dee3ae8d415f630787b2b7a7350693d5197b04777cab3d479378243",
+        "frontier_r338_six_beech_depth.gd": "c29e0a50a4aecd17f47131b77243a8bffd2422b3935b3d1102e713580823dc2c",
+        "frontier_r82_native_environment.gd": "6586a1cb42bb30531c8cc13b84af24953a991a5ca0759cb9e47ee534a783eee8"
+      },
+      "lane": "R360 two earlier native visible authored 5-tree groves 2K original leaf color with shared depth shader; actual eventual cap 57080 unchanged; interim old bark explicitly not final",
+      "patch": "vc-r360-six-early-both-authored-groves/source.patch",
+      "patch_sha256": "296ed4368dd2b934492621cef9444b4cd2163130fd51bc3821b8fcd84afa02ef",
+      "receipt": "vc-r360-six-early-both-authored-groves/source-receipt.json",
+      "receipt_sha256": "93dd555631c6b43b5ea8df59e9da439b65cce273c344b80860f0869a3a5fe99b",
+      "source_only": true
+    },
+    {
+      "base_actual_import_sha256": "4cd3c77c60138677d0fb9155d40a92261dfc93e52622adc5e7267934ed352086",
+      "files": {
+        "frontier_r301_six_native_hud.gd": {
+          "after": "f90b185621a29d8900ebc25bf18c65be10ec823b188590ceeabf8707fba95775",
+          "before": "026ec78aec49027817e6961386c3705c593d5c58068454e43e534da4768a03b7",
+          "from": "vc-r359-six-native-batch-production-prep/frontier_r301_six_native_hud.gd"
+        }
+      },
+      "guard_pins": {
+        "frontier_r126_native_field_skin.gd": "fdd19b8dbd01d762395afb4d1e24fc19049027da8cc5d17461ab932e1aa2b833",
+        "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+        "frontier_r46_parallel_fronts_view.gd": "f9afaf67d590803de84116bbbf6ecb44062d02f284da2d3308d1d756e8ce98c3",
+        "frontier_r70_native_battle_hud_layout.gd": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+        "frontier_team_match.gd": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+        "frontier_team_view.gd": "e4a798f85f94be66b06ce58dae74529131bde3d5c904e01b4613fddb484e93b2",
+        "frontier_v45_civic_parallel_fronts_match_candidate.gd": "142033f53037a401de5ebf0cad6ced94668931b8351acbb34cb9e393bef6ac35"
+      },
+      "lane": "R359 current six native paid batch training, add two/three of last explicitly queued role to current least-loaded visible compatible halls with full exact displayed cost, native train authority only and strict actual button/route/geometry/price revalidation",
+      "patch": "vc-r359-six-native-batch-production-prep/r359-six-native-batch-production.patch",
+      "patch_sha256": "f376771346a90e462170f73a4ab50c655a617dbfd0d5355d5e3eebc47896d7c5",
+      "receipt": "vc-r359-six-native-batch-production-prep/source-receipt.json",
+      "receipt_sha256": "b0d4d76c68d6a18d9da2d88627e188565d9437c6952b5f102a36be47c1916382",
+      "source_only": true
+    },
+    {
+      "base_actual_import_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+      "files": {
+        "frontier_r351_six_keep_materials.gd": {
+          "after": "e5a303fb4153e66063c2eaa29527e55b532d5979f2fd9552ac017b8103f8e275",
+          "before": "eed01e685e92b290bf2870bb60b31496ed6e1ccb6a5db1a87e64eab9e09a59e6",
+          "from": "vc-r360-keep-authored-partition-prep/frontier_r351_six_keep_materials.gd"
+        }
+      },
+      "guard_pins": {
+        "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+        "frontier_r142_six_detailed_keep.gd": "b2f703a3799c8b6a201bf677247123e6d2511cec78c0d4b9dc78279c9a8bc663",
+        "frontier_r306_six_fort_caps.gd": "69999256aa1d4ea9bd628fa08bc4f8c89a3208560bce2d6e70edd9e399bff631",
+        "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+        "frontier_r78_native_detailed_keep.gd": "85cca4a024a78983ce22c286f693fd314d1c71b473194234d9af59eb92491a2a",
+        "frontier_r82_native_architecture.gd": "7fdd1cfbbaf61466ddc72caa97894c96c82bdfcf2444ad64ebcda7338b6f9278"
+      },
+      "import_guard_pins": {},
+      "lane": "R360 actual R354 mesh-count HOLD proven: strict exact original eight + only verified R306 object-identical three authorized trim partition; retain original timber/iron material/UV gates and bounded actual first rejection; independent R359 slate unchanged",
+      "patch": "vc-r360-keep-authored-partition-prep/source.patch",
+      "patch_sha256": "b9cb99e36cdb533898594d943d013d2b415034d41b2db2f9cf169fe64a6e7735",
+      "receipt": "vc-r360-keep-authored-partition-prep/source-receipt.json",
+      "receipt_sha256": "d5ee2af563f062d429a1371c65ceb7ad753e48abe5dbd50975966db176b4dbbb",
+      "sequential_existing": true,
+      "source_only": true
+    }
+  ],
+  "raw_receipt": {
+    "path": "vc-r359-keep-original-slate-prep/raw-originals-receipt.json",
+    "sha256": "40fcdd11a2cf65720e906ea453adfe5c97d995b46de8bf0534701a1efa0076bb"
+  },
+  "semantic_compatibility": "R359 authentic authored current visible native six-player active keep 94-triangle original slate material replacement with true 2048\u00b2 maps, exact original donor geometric scope and fog preserved. R359 authored paid spearman high-detail rigged actor with source 5333 body triangles and 736 retained native hand/weapon triangles; exact 4,042 role triangles genuine original 2K materials, remaining 1291 mixed 512 and no full-HD claim. R359 post-battle paid AI maintenance uses only native existing cost/order when economy and combat yield. No actual engine, import, raster, live functionality or mobile claim. R360 provisional native own visible wood grove cap one to two with exact original 2K leaf colour shared, depth-lit early material; actual original bark final 1024\u00d72048 and normal512\u00d71024, interim bark128\u00d7256 explicit, no new upload or fake 2K leaf normal, eventual total triangle cap57080 unchanged. R359 real one-tap paid batch production adds two/three of the last explicitly chosen role across current least-loaded visible compatible native halls, displays exact cost, and relies only on existing native training calls/queue authority with first-rejection stop. Seven static examples only; no actual order, fee, button raster or phone proof yet. R360 proven previous actual R354 material-cardinality HOLD: eight authored original donor meshes plus three separately authenticated R306 cap/arch children; strict exact per-object partition source correction, unknown extras remain HOLD, all other material/UV/visibility/query gates unchanged. Prior runtime HOLD remains; no actual correction binding proven yet."
+}

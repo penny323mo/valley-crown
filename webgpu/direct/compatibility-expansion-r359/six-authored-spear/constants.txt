@@ -1,0 +1,14 @@
+# Distinct native 6P art-only adapter. Do not widen legacy 4P flag/scope.
+const R359ParallelScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+const R359_SIX_CAP:=2
+const R359_MIN_PROJECTED:=18.
+const R359_HOLD_PROJECTED:=16.
+const R359_AUTH_FRAME_FILES:=6
+const R359_AUTH_FRAME_BYTES:=256*1024
+var r359_auth_index:int=0
+var r359_verified:Dictionary={}
+var r359_last_frame:int=-1
+var r359_next_tick:int=0
+var r359_first_bound_tick:int=-1
+var r359_reason:="not_started"
+var r359_shared_maps:Dictionary={}

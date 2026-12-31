@@ -1,0 +1,154 @@
+--- a/frontier_r351_six_keep_materials.gd
++++ b/frontier_r351_six_keep_materials.gd
+@@ -69,7 +69,7 @@
+ 	_restore_roof();_restore_wood_iron()
+ 
+ func reset():
+-	restore();roof_textures.clear();roof_failure="";roof_last_frame=-1;roof_model_id=0;textures.clear();pins.clear();reason="not_attempted";last_frame=-1;failed=false;model_id=0
++	restore();roof_textures.clear();roof_failure="";roof_last_frame=-1;roof_model_id=0;textures.clear();pins.clear();reason="not_attempted";last_frame=-1;failed=false;model_id=0;r360_gate_observation.clear()
+ 
+ func _hold(why:String)->bool:
+ 	_restore_wood_iron();textures.clear();failed=true;reason=why
+@@ -112,36 +112,117 @@
+ 	var imported_name:String=path.get_file()+"-"
+ 	return t.resource_path==path or (t.resource_path.begins_with("res://.godot/imported/"+imported_name) and t.resource_path.ends_with(".ctex"))
+ 
++# R360: exact original eight mesh nodes remain under the same R78 donor,
++# while independently admitted R306 genuine trim intentionally adds three
++# descendants after initial R78 mount. Partition only the exact currently
++# owned helper objects; no unknown extra meshes or relaxed role checks.
++const R360_ORIGINAL_NODES={
++ "body_dark":["dark_l1",1260],"body_dressed":["dressed_l1",6702],
++ "body_iron":["iron_l1",24],"body_lead":["lead_l1",94],
++ "body_stone":["stone_l1",7232],"body_wood":["wood_l1",48],
++ "portcullis_iron":["iron_l1",60],"portcullis_wood":["wood_l1",180]}
++const R360_CAP_NODES={
++ "AuthenticInnerCopingLeft":574,"AuthenticInnerCopingRight":574,"AuthenticGateArchTrim":984}
++var r360_gate_observation:Dictionary={}
++
++func _r360_partition(k)->Dictionary:
++ var all:Array=k.donor.find_children("*","MeshInstance3D",true,false)
++ var count:int=all.size()
++ var approved:Array[MeshInstance3D]=[]
++ var holder:Node3D=k.r306_caps.holder
++ if is_instance_valid(holder):
++  var caps=k.r306_caps
++  if holder.get_parent()!=k.donor or holder.name!="R306AuthenticCopingAndGateTrim" or holder.get_child_count()!=3 or caps.parts.size()!=3 or not caps.r317_source_auth or caps.material==null or holder.visible!=caps.safe:
++   return {"error":"exact R306 owner/holder/source auth held","actual_recursive_count":count}
++  var names:Dictionary={}
++  for n:MeshInstance3D in caps.parts:
++   if not is_instance_valid(n) or n.get_parent()!=holder or n not in all or n in approved or n.mesh==null or n.mesh.get_surface_count()!=1:
++    return {"error":"exact R306 owned object/mesh held","actual_recursive_count":count}
++   var name:String=str(n.name)
++   if not R360_CAP_NODES.has(name) or names.has(name):
++    return {"error":"exact R306 unique named descendant held","actual_recursive_count":count}
++   var expected:Mesh=caps.gate if name=="AuthenticGateArchTrim" else caps.caps
++   var authored:=n.mesh.surface_get_material(0) as StandardMaterial3D
++   if n.mesh!=expected or authored==null or authored.resource_name!="modular_fort_01_trim_1" or n.get_active_material(0)!=caps.material or n.layers!=k.original_layers or n.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or n.is_visible_in_tree()!=caps.safe or density_probe._triangles(n.mesh,0)!=int(R360_CAP_NODES[name]):
++    return {"error":"exact R306 source geometry/material/visibility identity held","actual_recursive_count":count,"name":name}
++   approved.append(n);names[name]=true
++  if approved.size()!=3 or names.size()!=3 or not R360_CAP_NODES.keys().all(func(name):return names.has(name)):
++   return {"error":"exact R306 3 authored parts held","actual_recursive_count":count}
++ elif not k.r306_caps.parts.is_empty():
++  return {"error":"R306 holder missing with retained part records","actual_recursive_count":count}
++ if count!=8+approved.size():
++  return {"error":"unknown donor descendants; expected exactly 8 originals + independently verified R306 objects","actual_recursive_count":count,"exact_approved_R306_count":approved.size()}
++ var originals:Array[MeshInstance3D]=[];var seen:Dictionary={};var by_name:Dictionary={};var roles:Dictionary={};var triangles:int=0
++ for n:MeshInstance3D in all:
++  if n in approved:continue
++  var name:String=str(n.name)
++  if not R360_ORIGINAL_NODES.has(name) or seen.has(name) or n.mesh==null or n.mesh.get_surface_count()!=1 or not n.is_visible_in_tree() or n.layers==0:
++   return {"error":"exact original donor unique named visible mesh held","actual_recursive_count":count,"exact_approved_R306_count":approved.size(),"name":name}
++  var original:=n.mesh.surface_get_material(0) as StandardMaterial3D
++  var spec:Array=R360_ORIGINAL_NODES[name]
++  if original==null or original.resource_name!=spec[0] or density_probe._triangles(n.mesh,0)!=int(spec[1]):
++   return {"error":"exact original donor role/count held","actual_recursive_count":count,"exact_approved_R306_count":approved.size(),"name":name}
++  var role:String=original.resource_name
++  roles[role]=int(roles.get(role,0))+int(spec[1]);triangles+=int(spec[1])
++  originals.append(n);seen[name]=true;by_name[name]=n
++ if originals.size()!=8 or seen.size()!=8 or triangles!=15600 or roles!=CASTLE_ROLES or not R360_ORIGINAL_NODES.keys().all(func(name):return seen.has(name)):
++  return {"error":"exact donor 8 original names/15600 role closure held","actual_recursive_count":count,"exact_approved_R306_count":approved.size()}
++ # Preserve original authored hierarchy, not merely similar mesh names:
++ # six body siblings and exactly two portcullis children under its pivot.
++ var body_parent:Node=by_name["body_dark"].get_parent()
++ var gate_parent:Node=by_name["portcullis_iron"].get_parent()
++ if not is_instance_valid(body_parent) or not is_instance_valid(gate_parent) or gate_parent.name!="portcullis" or gate_parent.get_parent()!=body_parent or by_name["portcullis_wood"].get_parent()!=gate_parent:
++  return {"error":"exact original portcullis hierarchy held","actual_recursive_count":count,"exact_approved_R306_count":approved.size()}
++ for name:String in ["body_dressed","body_iron","body_lead","body_stone","body_wood"]:
++  if by_name[name].get_parent()!=body_parent:return {"error":"exact original body sibling hierarchy held","actual_recursive_count":count,"exact_approved_R306_count":approved.size(),"name":name}
++ return {"originals":originals,"actual_recursive_count":count,"exact_approved_R306_count":approved.size(),"exact_original_count":originals.size(),"actual_original_triangles":triangles,"actual_original_roles":roles}
++
++func _r360_held_role(gate:String,n:MeshInstance3D,src:StandardMaterial3D,repeat:float=-1.)->Array[Dictionary]:
++ # Bounded once-per-attempt observation of the exact current owned role;
++ # this records why the same strict gates reject without changing them.
++ r360_gate_observation["first_rejecting_gate"]=gate
++ r360_gate_observation["first_rejected_role"]={"name":str(n.name),"role":src.resource_name,"mesh_resource":n.mesh.resource_name,"actual_surface_count":n.mesh.get_surface_count(),"actual_triangles":density_probe._triangles(n.mesh,0),"active_source_identity":n.get_active_material(0)==src,"surface_override_null":n.get_surface_override_material(0)==null,"uv1_triplanar":src.uv1_triplanar,"uv1_scale":[src.uv1_scale.x,src.uv1_scale.y,src.uv1_scale.z],"uv1_offset":[src.uv1_offset.x,src.uv1_offset.y,src.uv1_offset.z],"actual_cull_mode":int(src.cull_mode),"transparency_mode":int(src.transparency),"normal_enabled":src.normal_enabled,"roughness_channel":int(src.roughness_texture_channel),"actual_uv_repeats":repeat if is_finite(repeat) else null}
++ var maps:Dictionary={}
++ for key:String in ["color","normal","orm"]:
++  var t:Texture2D=src.albedo_texture if key=="color" else (src.normal_texture if key=="normal" else src.roughness_texture)
++  maps[key]={"path":t.resource_path,"pixels":[t.get_width(),t.get_height()]} if t!=null else {}
++ r360_gate_observation.first_rejected_role["actual_maps"]=maps
++ return []
++
+ func _candidate(v,k)->Array[Dictionary]:
+ 	if not _scope(v,k) or not _onscreen(v,k):return []
+ 	var rows:Array[Dictionary]=[];var names:Dictionary={}
+-	var mesh_nodes:Array=k.donor.find_children("*","MeshInstance3D",true,false)
+-	if mesh_nodes.size()!=8:return []
++	var partition:=_r360_partition(k)
++	r360_gate_observation=partition.duplicate(false);r360_gate_observation.erase("originals")
++	if not partition.has("originals"):return []
++	var mesh_nodes:Array=partition.originals
+ 	for n:MeshInstance3D in mesh_nodes:
+ 		if n.mesh==null or n.mesh.get_surface_count()!=1 or not n.is_visible_in_tree() or n.layers==0:return []
+ 		var src:=n.mesh.surface_get_material(0) as StandardMaterial3D
+ 		if src==null:return []
+ 		if src.resource_name not in ["wood_l1","iron_l1"]:continue
+ 		var name:String=str(n.name)
+-		if not ROLE_COUNTS.has(name) or names.has(name):return []
++		if not ROLE_COUNTS.has(name) or names.has(name):return _r360_held_role("exact target named role",n,src)
+ 		var expected:Array=ROLE_COUNTS[name]
+ 		var role:String=expected[0];var count:int=expected[1];var size:int=expected[2]
+-		if src.resource_name!=role or n.get_active_material(0)!=src or src.uv1_triplanar or not src.uv1_scale.is_equal_approx(Vector3.ONE) or not src.uv1_offset.is_equal_approx(Vector3.ZERO) or src.cull_mode!=BaseMaterial3D.CULL_DISABLED or src.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED:return []
+-		if not _old_map(src.albedo_texture,role,"color",size) or not _old_map(src.normal_texture,role,"normal",size) or not _old_map(src.roughness_texture,role,"orm",size) or not src.normal_enabled or src.roughness_texture_channel!=BaseMaterial3D.TEXTURE_CHANNEL_GREEN:return []
+-		if n.get_surface_override_material(0)!=null or density_probe._triangles(n.mesh,0)!=count:return []
++		if src.resource_name!=role or n.get_active_material(0)!=src or src.uv1_triplanar or not src.uv1_scale.is_equal_approx(Vector3.ONE) or not src.uv1_offset.is_equal_approx(Vector3.ZERO) or src.cull_mode!=BaseMaterial3D.CULL_DISABLED or src.transparency!=BaseMaterial3D.TRANSPARENCY_DISABLED:return _r360_held_role("exact source material/UV/cull mode",n,src)
++		if not _old_map(src.albedo_texture,role,"color",size) or not _old_map(src.normal_texture,role,"normal",size) or not _old_map(src.roughness_texture,role,"orm",size) or not src.normal_enabled or src.roughness_texture_channel!=BaseMaterial3D.TEXTURE_CHANNEL_GREEN:return _r360_held_role("exact original low-resolution role map identity",n,src)
++		if n.get_surface_override_material(0)!=null or density_probe._triangles(n.mesh,0)!=count:return _r360_held_role("exact target override/count",n,src)
+ 		var repeat:float=density_probe._r93_uv_repeats(n,0)
+-		if not is_finite(repeat) or absf(repeat-float(expected[3]))>.05*float(expected[3]):return []
++		if not is_finite(repeat) or absf(repeat-float(expected[3]))>.05*float(expected[3]):return _r360_held_role("exact role physical UV density",n,src,repeat)
+ 		var arrays:Array=n.mesh.surface_get_arrays(0)
+ 		var p:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+ 		var uv:PackedVector2Array=arrays[Mesh.ARRAY_TEX_UV]
+ 		var tangents:PackedFloat32Array=arrays[Mesh.ARRAY_TANGENT]
+ 		var ids:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+-		if p.is_empty() or uv.size()!=p.size() or tangents.size()!=p.size()*4 or ids.size()!=count*3:return []
++		if p.is_empty() or uv.size()!=p.size() or tangents.size()!=p.size()*4 or ids.size()!=count*3:return _r360_held_role("exact role vertex UV tangent and index array closure",n,src,repeat)
+ 		for i:int in range(0,ids.size(),3):
+-			if absf((uv[ids[i+1]]-uv[ids[i]]).cross(uv[ids[i+2]]-uv[ids[i]]))<1.e-10:return []
++			if absf((uv[ids[i+1]]-uv[ids[i]]).cross(uv[ids[i+2]]-uv[ids[i]]))<1.e-10:return _r360_held_role("exact original nondegenerate UV triangle",n,src,repeat)
+ 		names[name]=true
+ 		rows.append({"mesh":n,"name":name,"role":role,"tris":count,"old":src,"prior":n.get_surface_override_material(0),"original_mesh":n.mesh,"pose":n.global_transform,"local_pose":n.transform,"layers":n.layers,"shadow":n.cast_shadow,"repeat":repeat})
+-	if rows.size()!=4 or names.size()!=4 or not ROLE_COUNTS.keys().all(func(key):return names.has(key)):return []
++	if rows.size()!=4 or names.size()!=4 or not ROLE_COUNTS.keys().all(func(key):return names.has(key)):
++		r360_gate_observation["first_rejecting_gate"]="exact four target role closure";return []
++	r360_gate_observation["actual_four_role_candidate_count"]=rows.size()
+ 	return rows
+ 
+ func _wood_material(src:StandardMaterial3D)->Material:
+@@ -296,7 +377,7 @@
+ 	# after seven single-frame uploads. No repeated source failure retries.
+ 	var rows:=_candidate(v,k)
+ 	last_frame=frame
+-	if rows.size()!=4:return _hold("exact current native timber/iron donor identity held")
++	if rows.size()!=4:return _hold("exact current native timber/iron donor identity held: "+str(r360_gate_observation.get("error",r360_gate_observation.get("first_rejecting_gate","scope_or_role_held"))))
+ 	if pins.is_empty() and not _initial_pins():return _hold("source shader or optional paired original timber pins held")
+ 	for role:String in MAP_ORDER:
+ 		if not textures.has(role):
+@@ -326,4 +407,4 @@
+ 			var scale:float=.18 if row.role=="wood_l1" else .28
+ 			rows.append({"name":row.name,"role":row.role,"triangles":row.tris,"original_donor_map_width":ROLE_COUNTS[row.name][2],"actual_map_widths":keys.map(func(key):return textures[key].get_width()),"actual_map_sha256":keys.map(func(key):return pins[key].sha),"old_native_uv_repeats":row.repeat,"new_native_uv_repeats":row.repeat*scale,"same_native_source_mesh_pose_layers_shadow":true})
+ 		for role:String in MAP_ORDER:expected[role]=pins[role].sha
+-	return {"schema":"vc-r351-native-six-keep-materials/1","actual_current_four_slots":rows,"actual_current_native_map_pins":expected,"actual_current_wood_triangles":228 if ok else 0,"actual_current_iron_triangles":84 if ok else 0,"actual_all_wood_aux_original_2k":ok and pins.wood_normal.size==2048 and pins.wood_arm.size==2048,"actual_iron_source_four_original_2k":ok,"unchanged_lead_roof_94_triangles":true,"r359_current_slate_roof":_roof_receipt(v,k),"reason":reason,"actual_raster_verified":false,"phone_verified":false,"full_keep_2k_claim":false}
++	return {"schema":"vc-r351-native-six-keep-materials/1","actual_current_four_slots":rows,"actual_current_native_map_pins":expected,"actual_current_wood_triangles":228 if ok else 0,"actual_current_iron_triangles":84 if ok else 0,"actual_all_wood_aux_original_2k":ok and pins.wood_normal.size==2048 and pins.wood_arm.size==2048,"actual_iron_source_four_original_2k":ok,"unchanged_lead_roof_94_triangles":true,"r359_current_slate_roof":_roof_receipt(v,k),"r360_current_original_partition_and_first_rejecting_gate":r360_gate_observation.duplicate(true) if _scope(v,k) and model_id==v.sim.get_instance_id() else {},"reason":reason,"actual_raster_verified":false,"phone_verified":false,"full_keep_2k_claim":false}

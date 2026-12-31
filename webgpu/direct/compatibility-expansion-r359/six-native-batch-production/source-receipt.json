@@ -1,0 +1,244 @@
+{
+  "actual_base_import_receipt_sha256": "4cd3c77c60138677d0fb9155d40a92261dfc93e52622adc5e7267934ed352086",
+  "actual_base_source_receipt_sha256": "ee43c9347c78af80d7408416eb66deed16fe5c0a49aee3d7a89eb40d2ce03940",
+  "actual_native_button_raster": false,
+  "actual_native_fee": false,
+  "actual_native_import": false,
+  "actual_native_queue_append": false,
+  "actual_native_runtime": false,
+  "actual_paid_batch_order": false,
+  "all_original_hud_functions_byte_equal_except_exact_new_reflow_and_receipt_hooks": true,
+  "changed_source": {
+    "frontier_r301_six_native_hud.gd": {
+      "after": "f90b185621a29d8900ebc25bf18c65be10ec823b188590ceeabf8707fba95775",
+      "after_bytes": 29673,
+      "before": "026ec78aec49027817e6961386c3705c593d5c58068454e43e534da4768a03b7",
+      "before_bytes": 17536
+    }
+  },
+  "mechanism": [
+    "One explicit native HUD button shows quantity (2 or 3 newly queued units) and full total price; original per-unit Buttons are unchanged. One existing selected visible compatible hall can batch, multiple current visible compatible halls can distribute to shortest actual paid queue; tie selected hall then stable site ID.",
+    "Exactly original native unit_spec cost, native population incl every current owned queue cap, max4 queue/site, native AgeII armour lock, own complete visible full mask+actual scene holder checks. No preview grants or alternate role; one physical click only after fresh displayed signature identical.",
+    "One native train per displayed step; stop on first rejection, no retries/substitute/refund. Exact queue append and actual same-tick bank delta readback, original existing prior queue entries retained. Existing native train tick/spawn/rally/save unaffected.",
+    "Current native clipped safe geometry and native 44 CSS check when Web measured; non-matching route/modal/pending/visibility/safe state rejects. Existing compact grid owns real layout; newly added one native signal, no modification of any original signal. No raster/phone claim."
+  ],
+  "native_authority_guard_pins": {
+    "frontier_r126_native_field_skin.gd": "fdd19b8dbd01d762395afb4d1e24fc19049027da8cc5d17461ab932e1aa2b833",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_r46_parallel_fronts_view.gd": "f9afaf67d590803de84116bbbf6ecb44062d02f284da2d3308d1d756e8ce98c3",
+    "frontier_r70_native_battle_hud_layout.gd": "b4b813151848f222586f3ad8ee34fca07f50007fb4c55f26bb9f83568749b207",
+    "frontier_team_match.gd": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+    "frontier_team_view.gd": "e4a798f85f94be66b06ce58dae74529131bde3d5c904e01b4613fddb484e93b2",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "142033f53037a401de5ebf0cad6ced94668931b8351acbb34cb9e393bef6ac35"
+  },
+  "new_source_count": 0,
+  "new_uid_count": 0,
+  "patch_sha256": "f376771346a90e462170f73a4ab50c655a617dbfd0d5355d5e3eebc47896d7c5",
+  "phone_verified": false,
+  "release_or_remote_push": false,
+  "schema": "vc-r359-six-native-batch-production/source-preparation-1",
+  "scope": "only current exact 6P R218 real native view, current visible selected own completed barracks/stable with actual last already-paid native queue role. No new button on other contexts, no hidden hall, no world gesture or modal bypass.",
+  "static_ranking_and_fee_examples": [
+    {
+      "example_bank": [
+        90,
+        60,
+        0
+      ],
+      "example_current_queues": {
+        "4": 1
+      },
+      "example_troop_cap": 8,
+      "example_troop_population": 2,
+      "example_unit_fee": [
+        30,
+        20,
+        0
+      ],
+      "expected_plan": [
+        4,
+        4,
+        4
+      ],
+      "expected_total": [
+        90,
+        60,
+        0
+      ],
+      "label": "single hall",
+      "selected_hall": 4,
+      "static_only": true
+    },
+    {
+      "example_bank": [
+        90,
+        60,
+        0
+      ],
+      "example_current_queues": {
+        "4": 2,
+        "5": 0,
+        "6": 1
+      },
+      "example_troop_cap": 8,
+      "example_troop_population": 2,
+      "example_unit_fee": [
+        30,
+        20,
+        0
+      ],
+      "expected_plan": [
+        5,
+        5,
+        6
+      ],
+      "expected_total": [
+        90,
+        60,
+        0
+      ],
+      "label": "multiple halls balance",
+      "selected_hall": 4,
+      "static_only": true
+    },
+    {
+      "example_bank": [
+        90,
+        60,
+        0
+      ],
+      "example_current_queues": {
+        "4": 1,
+        "5": 1
+      },
+      "example_troop_cap": 8,
+      "example_troop_population": 2,
+      "example_unit_fee": [
+        30,
+        20,
+        0
+      ],
+      "expected_plan": [
+        4,
+        5,
+        4
+      ],
+      "expected_total": [
+        90,
+        60,
+        0
+      ],
+      "label": "first tie selected",
+      "selected_hall": 4,
+      "static_only": true
+    },
+    {
+      "example_bank": [
+        90,
+        60,
+        0
+      ],
+      "example_current_queues": {
+        "4": 1
+      },
+      "example_troop_cap": 8,
+      "example_troop_population": 7,
+      "example_unit_fee": [
+        30,
+        20,
+        0
+      ],
+      "expected_plan": [],
+      "expected_total": [
+        0,
+        0,
+        0
+      ],
+      "label": "native population short",
+      "selected_hall": 4,
+      "static_only": true
+    },
+    {
+      "example_bank": [
+        59,
+        40,
+        0
+      ],
+      "example_current_queues": {
+        "4": 1
+      },
+      "example_troop_cap": 8,
+      "example_troop_population": 2,
+      "example_unit_fee": [
+        30,
+        20,
+        0
+      ],
+      "expected_plan": [],
+      "expected_total": [
+        0,
+        0,
+        0
+      ],
+      "label": "native treasury short",
+      "selected_hall": 4,
+      "static_only": true
+    },
+    {
+      "example_bank": [
+        90,
+        60,
+        0
+      ],
+      "example_current_queues": {
+        "4": 3
+      },
+      "example_troop_cap": 8,
+      "example_troop_population": 2,
+      "example_unit_fee": [
+        30,
+        20,
+        0
+      ],
+      "expected_plan": [],
+      "expected_total": [
+        0,
+        0,
+        0
+      ],
+      "label": "only one queue slot",
+      "selected_hall": 4,
+      "static_only": true
+    },
+    {
+      "example_bank": [
+        86,
+        24,
+        30
+      ],
+      "example_current_queues": {
+        "4": 2,
+        "5": 0
+      },
+      "example_troop_cap": 8,
+      "example_troop_population": 2,
+      "example_unit_fee": [
+        43,
+        12,
+        15
+      ],
+      "expected_plan": [
+        5,
+        5
+      ],
+      "expected_total": [
+        86,
+        24,
+        30
+      ],
+      "label": "two affordable horse",
+      "selected_hall": 4,
+      "static_only": true
+    }
+  ]
+}

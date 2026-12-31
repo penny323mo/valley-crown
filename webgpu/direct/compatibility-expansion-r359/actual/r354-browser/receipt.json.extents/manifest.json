@@ -1,0 +1,43 @@
+{
+  "original_filename": "receipt.json",
+  "sha256": "5a0890ad11e0978280a9a14549a85a743f950a8b9a82949046caa0609a7a509e",
+  "bytes": 1581434,
+  "segments": [
+    {
+      "file": "0001.txt",
+      "offset": 0,
+      "bytes": 300000,
+      "sha256": "4acabe3dc9688645df8aa84cd421a7f642e0d4ed1bf2585f6b9bf7e6a8329449"
+    },
+    {
+      "file": "0002.txt",
+      "offset": 300000,
+      "bytes": 300000,
+      "sha256": "a98ffb2c298a5a0f8ac56cdc116d9edcf231ef228d92c13f6b2769416c093b94"
+    },
+    {
+      "file": "0003.txt",
+      "offset": 600000,
+      "bytes": 300000,
+      "sha256": "1239d2d83574808189c2b5322909d8943e6776d1d65eddb4b2539f27fef75ab9"
+    },
+    {
+      "file": "0004.txt",
+      "offset": 900000,
+      "bytes": 300000,
+      "sha256": "6878b791350af0f039da68e0352ba65461b3bef0345339e81d63fa8eeee0ef4b"
+    },
+    {
+      "file": "0005.txt",
+      "offset": 1200000,
+      "bytes": 300000,
+      "sha256": "25ea62d67f5b569689e5031fd68bd9d3fa396e4f25b202e93c337d24f503ec7d"
+    },
+    {
+      "file": "0006.txt",
+      "offset": 1500000,
+      "bytes": 81434,
+      "sha256": "24011f2973d7f2d049411871970d0c5bc028bc31520e0f8a2d01c6060d96e455"
+    }
+  ]
+}

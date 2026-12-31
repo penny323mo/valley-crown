@@ -1,0 +1,105 @@
+{
+  "actual_browser": false,
+  "actual_current_native_raw_uid_binary_same_prior": true,
+  "actual_export": false,
+  "actual_pack": false,
+  "actual_prior_all_compiled_paths_sha256": "b7c3b77d18b2f8b678359f8fc91d6488127733f2742c04e26ff1a36dd34bcbbf",
+  "actual_prior_raw_timber_packed_exact": {
+    "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin": {
+      "actual_current_packed": false,
+      "actual_prior_packed": true,
+      "actual_source_pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 733544,
+      "license": "CC0 1.0",
+      "sha256": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2"
+    },
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin": {
+      "actual_current_packed": false,
+      "actual_prior_packed": true,
+      "actual_source_pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 2928634,
+      "license": "CC0 1.0",
+      "sha256": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56"
+    }
+  },
+  "actual_public": false,
+  "actual_readonly_audit_sha256": "77d0f4425b9ab45fa67257e64d841ac05c416e073f8c65b30beac85c2cd76dbe",
+  "actual_retained_roof_and_masonry_are_source_only_for_R358": true,
+  "all_prior_405_packed_imports_required_exact": true,
+  "all_prior_810_source_imports_required_exact": true,
+  "default_private_web": [
+    2,
+    4
+  ],
+  "exact_UID_cache_sha256": "7a1a6294dcb2a80948f0f8937d126332e7e49d72adecce186b59fdec9b518588",
+  "exact_UID_count": 1201,
+  "exact_actual_import_receipt_sha256": "4cd3c77c60138677d0fb9155d40a92261dfc93e52622adc5e7267934ed352086",
+  "exact_actual_source_receipt_sha256": "ee43c9347c78af80d7408416eb66deed16fe5c0a49aee3d7a89eb40d2ce03940",
+  "exact_existing_changed_scripts": {
+    "frontier_r293_six_woodland.gd": {
+      "candidate_packed_unverified": true,
+      "candidate_source_sha256": "33454c3f5d35763ce85330d7c425556ed8a8061e25f4df89d018bb043bdaf90b",
+      "prior_packed_bytes": 16427,
+      "prior_packed_path": "frontier_r293_six_woodland.gdc",
+      "prior_packed_sha256": "517d67bb8f59b239dc0d0bef1bef2cd14fcacf2170d60f125518102de8cf8dc8",
+      "prior_source_sha256": "2ca6840944cd252ee82779ce5d6a08e3c03976406e0dd015fa9eb682fe0de889"
+    },
+    "frontier_r316_six_worker_wool.gd": {
+      "candidate_packed_unverified": true,
+      "candidate_source_sha256": "0a99eae56dd04e9b3b7395892a87f4296ab2bfc81e4a3b41a7e9252e46b7836c",
+      "prior_packed_bytes": 10728,
+      "prior_packed_path": "frontier_r316_six_worker_wool.gdc",
+      "prior_packed_sha256": "ba93b8302d2a5e62f77ae9a31e4a3a9541736fe313e42d875109445c4d7c07d4",
+      "prior_source_sha256": "14db6899941419a0006160ddd8d5e7601bdde61dd838088ca1fcd33a0a586e6e"
+    },
+    "frontier_r341_six_house_thatch.gd": {
+      "candidate_packed_unverified": true,
+      "candidate_source_sha256": "cfab3f796f009fd1e48d466ff1dd0662867387e357b6fb3d3080ec6ff2c68ad9",
+      "prior_packed_bytes": 5705,
+      "prior_packed_path": "frontier_r341_six_house_thatch.gdc",
+      "prior_packed_sha256": "c3835b1b96dac1bed72223a22f2b8e200910beab938921fb727037fe37e34988",
+      "prior_source_sha256": "3381a0b463499484e660fe512cd875edb211dbaf88c6fce8965c43afd8eeff20"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "candidate_packed_unverified": true,
+      "candidate_source_sha256": "f9afaf67d590803de84116bbbf6ecb44062d02f284da2d3308d1d756e8ce98c3",
+      "prior_packed_bytes": 34872,
+      "prior_packed_path": "frontier_r46_parallel_fronts_view.gdc",
+      "prior_packed_sha256": "501fe3db5fedc416c4448d824b4b500740298aec0ba3686c331950b864823ce5",
+      "prior_source_sha256": "5cf3aa9814c70827fa89efb1ac5c6856fdd1119c86236eab21c3b4651f146eb5"
+    },
+    "frontier_realm_construction_art.gd": {
+      "candidate_packed_unverified": true,
+      "candidate_source_sha256": "c791f6832d5651726bfd6fb6e7accf5bf170c8887da9468db4b363b2e035b308",
+      "prior_packed_bytes": 4593,
+      "prior_packed_path": "frontier_realm_construction_art.gdc",
+      "prior_packed_sha256": "15a2ee11411e3609b6f342ad39dafb0ff6eaa7687a0d820631cdf912bd113bc9",
+      "prior_source_sha256": "7c54a14742f68a024bba09bbe9e9b70a012ac38f5759779d05a16fc8cfdf5e54"
+    }
+  },
+  "exact_prior_export_receipt_sha256": "f75ce1fac153d47bbc0ce0299f2a5c919e29ac004da7ec3d80d220f637f21d32",
+  "exact_prior_pack_sha256": "9bdd653326a22cb9fd838097e83e576126572ae51fb6cf33a01efe72fd485186",
+  "expected_changed_shaders": 0,
+  "expected_new_compiled": 0,
+  "expected_new_raw": 0,
+  "expected_total_compiled": 752,
+  "expected_total_scoped_raw_assets": 149,
+  "expected_total_scoped_raw_binary": 80,
+  "expected_total_shaders": 45,
+  "explicit_private_web": [
+    2,
+    4,
+    6
+  ],
+  "future_fresh_disk_guard": {
+    "minimum_tmp_bytes": 455868306,
+    "minimum_workspace_bytes": 242653474
+  },
+  "schema": "vc-r358-exact-source-only-packing-plan/1"
+}

@@ -1,0 +1,12 @@
+# Future native 6P paid compact barracks witness correction (source only)
+
+The single R354 browser witness ended with a strict HOLD **before any placement touch**. The current native V45 balanced six-player opening requires `valley_compact_hall_combat`. The actual native placement and paid-site snapshot both invoke `site_footprint`, whose underlying role mask is created from that exact settlement. The compact barracks dimensions are 3.08 × 1.84 m (half extents 1.54 × .92), not the wide production-halls dimensions 4.70 × 2.50 m. Native source rotated SAT and nine actual current R354 native preview rows independently agree on exactly the same 19 offsets. The hard-coded 43-cell larger-hall requirement was a witness bug, not evidence of a gameplay or payment failure.
+
+This directory contains three exact future **candidate** harness files. The original R354 harness and receipt are unmodified. The corrected current local observation, compact acquisition at the next real touch, native event-time clearance and actual paid-site receipt all require the same exact 19 unique offsets. Other current visible/road/origin/DOM/freshness and native authoritative placement checks, fee 70W, assigned builder, same-site completion, queued paid 30F/20W spear and new native actor movement remain unchanged. No native logic is weakened. The paid site must be nonlegacy and its cells must equal the event-time footprint.
+
+Do not replay R354. `capture_once.py.candidate` deliberately raises before any browser import or action. After the distinct future R358 paid house witness has completed and a separately authorized upcoming native compact barracks witness is needed:
+1. Inspect the actually materialized/imported source and revalidate V45 setup, occupancy SAT source, exact native placement/paid-site/queue and touch-authority functions. Bind the new actual import ledger.
+2. Create a new exact private stage seal against the current actual source/import/export and R179 exclusive adopted stage; do not copy the spent R354 pins. Rebase these three candidate logic changes into that new sealed capture harness, retaining exact model, stage, browser and native guards.
+3. Capture a single actual fresh session with original screenshots, no repeated placement or same-error retry. Record precise actual payment, completion, queue and movement results or HOLD.
+
+This is only a source correction and authentic prior-result diagnosis. No new browser runtime or phone result.

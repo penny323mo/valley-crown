@@ -1,0 +1,25 @@
+{
+  "original_filename": "export-receipt.json",
+  "sha256": "f75ce1fac153d47bbc0ce0299f2a5c919e29ac004da7ec3d80d220f637f21d32",
+  "bytes": 666788,
+  "segments": [
+    {
+      "file": "0001.txt",
+      "offset": 0,
+      "bytes": 300000,
+      "sha256": "8d633548f39dc57e951f466e02b0caa5b87d89b8401b86b2a3da0d45a15d85b4"
+    },
+    {
+      "file": "0002.txt",
+      "offset": 300000,
+      "bytes": 300000,
+      "sha256": "62b7d53376ebd8741c59aa911f450f8a0ed9919d0f1668bdbbe7da97501420a6"
+    },
+    {
+      "file": "0003.txt",
+      "offset": 600000,
+      "bytes": 66788,
+      "sha256": "7bc7a77d687e2c4b419f5eb5d54f1a70bbd39320cfefa8446499926dbb53d8b3"
+    }
+  ]
+}

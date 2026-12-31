@@ -1,0 +1,90 @@
+{
+  "actual_R346_paid_house_receipt_sha256": "33064b8d280e546d39ccbee43e18d7a23504ac94842c7d1c580fa775ea4375cf",
+  "actual_R354_prior_HOLD_sha256": "5a0890ad11e0978280a9a14549a85a743f950a8b9a82949046caa0609a7a509e",
+  "actual_R358_import_sha256": "4cd3c77c60138677d0fb9155d40a92261dfc93e52622adc5e7267934ed352086",
+  "actual_R358_source_preflight_pass": true,
+  "actual_R358_source_sha256": "ee43c9347c78af80d7408416eb66deed16fe5c0a49aee3d7a89eb40d2ce03940",
+  "actual_R360_runtime_verified": false,
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_house_exact_native_mask_offsets": [
+    [
+      -2,
+      1
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      -1,
+      2
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      -2
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      -1
+    ]
+  ],
+  "actual_raster": false,
+  "actual_stage_sealed": false,
+  "exact_R360_required_fix_sha256": "e5a303fb4153e66063c2eaa29527e55b532d5979f2fd9552ac017b8103f8e275",
+  "files": {
+    "README.md": "a359485e50a2dc38b5882d57aed3b779b41a59cce8aafdb3fce2b3be1c7d5d96",
+    "build_prep.py": "537f60de4a81fab7cd949bb81f855453bc814607f3757e58b0e67441d77d201a",
+    "capture_once.py": "44246e7d4343540a8e6e614e7caf55fdcf7de8125800dd9d9bea65d65a40ec95",
+    "compact.js": "69e9355187a7c2a5e621c56039aaf1be0af32ff5419e9b570cadbc2be7515726",
+    "house_art_gates.py": "b646e88eb7094ede62a7bbaed5da12dfa20ff25569fa1035983aac3b72038760",
+    "observe.js": "65b5e33d75a1e39251c582c58ede45a5eec5917c80a0506be0ae1ee06b662a91",
+    "proof-gates.mjs": "07a465513ea292474831bd2a2ae69655aa6dca33a0600ef4a377cadfa8a9a27c",
+    "seal_witness_pins.py": "244313211cd3c2657ccacd1925430038f9f5e0531847fe7a58e246e3e59bed09",
+    "source-preflight-result.json": "f072ab663f5f67b98f23c48666042c56a0c84a80743a2de7f7f2ccde2ad5edb2",
+    "verified-house-mask.json": "a7ad0b3d0dfa008bef754ace7fd0e8bec0b62b5d02408068cc7cf34e50641aee",
+    "webgl-actual-target-witness.js": "e230a750545d50f804c0c08c48dae18e63f53ac679df7dd263bbbf246b6337fe"
+  },
+  "future_actual_browser_max": 1,
+  "future_distinct_stage_receipt_required": true,
+  "future_exact_successor_seal_required": true,
+  "future_native_current_stage_raw_max": 3,
+  "future_native_paid_placement_touch_max": 1,
+  "no_art_readiness_wait_or_same_error_retry": true,
+  "phone_verified": false,
+  "schema": "vc-r358-based-future-corrected-six-paid-house-stages-witness-prep/1",
+  "source_dependency_hold_R358_without_R360": true,
+  "source_only": true
+}

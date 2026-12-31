@@ -1,0 +1,171 @@
+func _r359_scope(v)->bool:
+ return R359ParallelScope.active_view(v) and v.sim.r218_identity() and enabled() and r133_leather.enabled() and r140_chainmail.enabled() and r145_woven.enabled() and r170_helmet.enabled() and r199_garment.enabled()
+
+func _r359_authenticated()->bool:
+ var pins:Array=R359_WEB_AUTH if OS.has_feature("web") else R359_NATIVE_AUTH
+ return r359_auth_index==pins.size() and r359_verified.size()==pins.size()
+
+func _r359_auth_step()->bool:
+ var pins:Array=R359_WEB_AUTH if OS.has_feature("web") else R359_NATIVE_AUTH
+ var count:int=0;var bytes:int=0
+ while r359_auth_index<pins.size() and count<R359_AUTH_FRAME_FILES:
+  var pin:Dictionary=pins[r359_auth_index]
+  if count>0 and bytes+int(pin.bytes)>R359_AUTH_FRAME_BYTES:break
+  var f:=FileAccess.open(pin.path,FileAccess.READ)
+  if f==null:return false
+  var size:int=f.get_length()
+  f.close()
+  if size!=int(pin.bytes) or FileAccess.get_sha256(pin.path)!=pin.sha:return false
+  r359_verified[pin.path]=pin.sha;r359_auth_index+=1
+  count+=1;bytes+=size
+  if bytes>=R359_AUTH_FRAME_BYTES:break
+ return count>0
+
+func _r359_visible_candidate(v,id:int,hold:bool)->bool:
+ # Before touching the art/rig, require the exact current owned roster,
+ # native visibility, actual live view, viewport and projected native body.
+ if not v.units.has(id) or not v.sim.people.has(id):return false
+ var d:Dictionary=v.sim.people[id]
+ if d.seat!=v.seat or d.kind!="spear" or d.hp<=0. or not v.visible_now(d.pos) or not v.sim._visible(v.seat,d.pos):return false
+ var actor:Node3D=v.units[id]
+ if not is_instance_valid(actor) or not actor.is_visible_in_tree() or actor.get_meta("visual_faction","")!="wardens":return false
+ var rig:=actor.get_meta("rig_mesh",null) as Node3D
+ if rig==null or rig.scene_file_path!="res://art/frontier_units/spearman.glb" or not rig.scale.is_equal_approx(Vector3.ONE*.68):return false
+ var p:Vector3=actor.global_position;var head:Vector3=p+Vector3.UP*(1.8*.68)
+ if v.camera.is_position_behind(p) or v.camera.is_position_behind(head):return false
+ var a:Vector2=v.camera.unproject_position(p);var b:Vector2=v.camera.unproject_position(head)
+ return v.get_viewport().get_visible_rect().has_point((a+b)*.5) and a.distance_to(b)>=(R359_HOLD_PROJECTED if hold else R359_MIN_PROJECTED)
+
+func _r359_actor(v,id:int,hold:bool)->Dictionary:
+ if not _r359_authenticated() or not _r359_visible_candidate(v,id,hold):return {}
+ return _current(v,id)
+
+func _r359_share(worker_provider:Dictionary,our:Dictionary,pins:Array)->bool:
+ # Existing worker provider accepts exact uploaded original role images.
+ # Reuse actual texture identity, never copy/upscale. Only share absent
+ # maps; if either incumbent hash differs, fail closed without editing it.
+ for pin:Dictionary in pins:
+  var k:String=pin.key
+  var a:Texture2D=worker_provider.get(k);var b:Texture2D=our.get(k)
+  for t:Texture2D in [a,b]:
+   if t!=null and (t.get_width()!=2048 or t.get_height()!=2048 or not t.resource_name.contains(pin.sha)):return false
+  if a!=null and b!=null:
+   if a==b:r359_shared_maps[pin.sha]=true
+   continue
+  if a!=null:
+   our[k]=a;r359_shared_maps[pin.sha]=true
+  elif b!=null:
+   worker_provider[k]=b;r359_shared_maps[pin.sha]=true
+ return true
+
+func _r359_hold(why:String)->void:
+ # No partially HD body or repeated identical auth failure. Original
+ # native spear render remains (or is restored if ever mounted).
+ for row:Dictionary in bound.values():_restore(row)
+ bound.clear();error=why;r359_reason="held"
+
+func tick_six(v)->void:
+ if not _r359_scope(v):
+  if model_id!=0:reset()
+  return
+ if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
+ if v.orientation_suspended:
+  for row:Dictionary in bound.values():_restore(row)
+  bound.clear();r359_reason="orientation_held";return
+ # Restore current ownership/visibility/geometry immediately, including
+ # modal frames. Old native object remains authoritative throughout.
+ for id:int in bound.keys():
+  var row:Dictionary=bound[id]
+  var actual:=_r359_actor(v,id,true)
+  if actual.is_empty() or actual.actor!=row.actor or actual.old!=row.old or actual.sk!=row.sk or not is_instance_valid(row.new_body) or row.new_body.mesh!=detail:
+   _restore(row);bound.erase(id)
+ if not error.is_empty():return
+ if v.sim.ticks<3 or v.sim.ticks<r359_next_tick:return
+ if v.match_paused or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():
+  r359_reason="input_or_modal_held";return
+ var frame:int=Engine.get_process_frames()
+ if r359_last_frame==frame:return
+ # Do not collocate this heavy source stage with the existing actual
+ # worker stage in the same frame.
+ if v.r316_worker.r316_last_frame==frame:return
+ var candidates:Array=[];var visible_count:int=0
+ var picked:Array=v.picked_units()
+ for id:int in v.sim.players[v.seat].troop_ids:
+  if not _r359_visible_candidate(v,id,bound.has(id)):continue
+  visible_count+=1
+  var priority:float=-100000. if id in picked else (-10000. if bound.has(id) else 0.)
+  if _r359_authenticated():
+   var row:=_r359_actor(v,id,bound.has(id))
+   if not row.is_empty():row["id"]=id;row["rank"]=float(row.rank)+priority;candidates.append(row)
+  else:
+   candidates.append({"id":id,"rank":v.camera.unproject_position(v.units[id].global_position+Vector3.UP*.6).distance_to(v.get_viewport().get_visible_rect().get_center())+priority})
+ if visible_count>0 and _r359_authenticated() and candidates.is_empty():
+  _r359_hold("six actual close spear exact source skin/board/animation eligibility held");return
+ candidates.sort_custom(func(a,b):return int(a.id)<int(b.id) if is_equal_approx(a.rank,b.rank) else a.rank<b.rank)
+ var chosen:Array=candidates.slice(0,R359_SIX_CAP)
+ var ids:Array=chosen.map(func(x):return x.id)
+ for id:int in bound.keys():
+  if id not in ids:_restore(bound[id]);bound.erase(id)
+ if chosen.is_empty():
+  r359_reason="awaiting_exact_current_close_spear";r359_next_tick=v.sim.ticks+13;return
+ r359_last_frame=frame
+ if not _r359_authenticated():
+  r359_reason="exact_original_packed_donor_and_native_rig"
+  if not _r359_auth_step():_r359_hold("six exact original donor/native rig source auth held")
+  return
+ if detail==null:
+  r359_reason="exact_authored_body_source"
+  if not _load():_r359_hold(error if not error.is_empty() else "six original authored body held")
+  return
+ # Staged source; one inherited exact source decode/build per process frame.
+ # Worker materials and warrior material identity can be shared because
+ # both original role loaders bind the same bytes and check the same hash.
+ if not r133_leather.finalized:
+  r359_reason="exact_original_2k_leather"
+  var provider:Dictionary=v.r316_worker.r224_worker_leather.textures
+  if not _r359_share(provider,r133_leather.textures,R133Leather.PINS):_r359_hold("six leather shared source identity held");return
+  detail=r133_leather.step(detail,raw_material,held_material)
+  if not _r359_share(provider,r133_leather.textures,R133Leather.PINS) or not r133_leather.failure.is_empty():_r359_hold("six exact leather source held: "+r133_leather.failure)
+  return
+ if not r140_chainmail.finalized:
+  r359_reason="exact_original_2k_chainmail"
+  detail=r140_chainmail.step(detail,r133_leather)
+  if not r140_chainmail.failure.is_empty():_r359_hold("six exact chainmail source held: "+r140_chainmail.failure)
+  return
+ if not r145_woven.finalized:
+  r359_reason="exact_original_2k_woven"
+  var provider:Dictionary=v.r316_worker.r193_worker_wool.textures
+  if not _r359_share(provider,r145_woven.textures,R145Woven.PINS):_r359_hold("six woven shared source identity held");return
+  detail=r145_woven.step(detail,r133_leather,r140_chainmail)
+  if not _r359_share(provider,r145_woven.textures,R145Woven.PINS) or not r145_woven.failure.is_empty():_r359_hold("six exact woven source held: "+r145_woven.failure)
+  return
+ if not r170_helmet.finalized:
+  r359_reason="exact_original_2k_helmet"
+  detail=r170_helmet.step(detail,r145_woven,r133_leather,r140_chainmail)
+  if not r170_helmet.failure.is_empty():_r359_hold("six exact helmet source held: "+r170_helmet.failure)
+  return
+ if not r199_garment.finalized:
+  r359_reason="exact_original_2k_stitched_garment"
+  detail=r199_garment.step(detail,r170_helmet,r145_woven,r133_leather,r140_chainmail)
+  if not r199_garment.failure.is_empty():_r359_hold("six exact stitched garment source held: "+r199_garment.failure)
+  return
+ if detail!=r199_garment.actual_mesh or detail.get_surface_count()!=7:
+  _r359_hold("six final seven-slot authentic role mesh held");return
+ for actor:Dictionary in chosen:
+  if bound.has(actor.id):continue
+  r359_reason="mount_current_native_spear"
+  if not _install(actor):
+   _r359_hold(error if not error.is_empty() else "six exact live spear mount held")
+  elif r359_first_bound_tick<0:r359_first_bound_tick=v.sim.ticks
+  return
+ r359_reason="current_native_spear_art_ready";r359_next_tick=v.sim.ticks+13
+
+func six_receipt(v)->Dictionary:
+ var ready:bool=_r359_scope(v) and _r359_authenticated() and model_id==v.sim.get_instance_id()
+ var base:Dictionary=receipt(v) if ready else {}
+ var rows:Array=base.get("current_rows",[])
+ var roles:Array=[base.get("native_leather_semantic_source",{}),base.get("native_chainmail_semantic_source",{}),base.get("native_woven_semantic_source",{}),base.get("native_helmet_semantic_source",{}),base.get("native_stitched_garment_semantic_source",{})]
+ var complete:bool=not rows.is_empty()
+ for role:Dictionary in roles:
+  if not role.get("actual_current_bound",false):complete=false
+ return {"schema":"vc-r359-six-native-authored-spear/1","current_source_scope":ready,"actual_original_source_auth_files":r359_verified.size(),"actual_current_rows":rows if complete else [],"role_receipts":roles if ready else [],"original2k_role_triangles_per_current_actor":4042 if complete else 0,"original_author_body_triangles_per_current_actor":5333 if complete else 0,"retained_512_role_triangles_per_current_actor":1291 if complete else 0,"actual_shared_original_texture_objects":r359_shared_maps.size(),"actual_first_successful_native_bind_tick":r359_first_bound_tick,"max_bound":R359_SIX_CAP,"actual_source_role_complete":complete,"stage":r359_reason,"error":error,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false}

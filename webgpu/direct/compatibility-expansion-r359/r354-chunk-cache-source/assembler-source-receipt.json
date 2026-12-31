@@ -1,0 +1,22 @@
+{
+  "actual_chunks_written": false,
+  "actual_full_copy_written": false,
+  "actual_game_network": false,
+  "actual_public": false,
+  "actual_source_receipt_sha256": "3c5b9f619d4828fb112576d516a5542803019b8d597c0d50889658a0a27e1d47",
+  "actual_stream_reconstruction_receipt_sha256": "b6c287c22118fb8bc32a0b2b5fc63989285943ff23241927de47d8764cb6f41b",
+  "actual_verify_source_pass": {
+    "actual_no_chunks_written": true,
+    "actual_required_release_files": 15,
+    "candidate_small_source_files": 13,
+    "current_manifest": "3d05f3b76979ba91a4c8e6477a179a612dc968872a7e24a8a38ddc4f5fc248de",
+    "exact_source_and_current_pack_reverified": true
+  },
+  "actual_verify_source_sha256": "4f05eb4db17196bce56308f36518f6feb087367cf37175577da44ecf2bb60073",
+  "assembler_source_sha256": "3979e4f10e7b92643f0fa5f64e29d5d48f1f93397387d1312c70c5ef44564059",
+  "identical_non_pack_stage_bytes": 38077412,
+  "identical_non_pack_stage_file_count": 10,
+  "note": "Read-only exact current stream reconstruction. No cache, host, storage billing, phone or remote publication measurement.",
+  "reconstruction_source_sha256": "f81f63506d1532f7aed8cd225245870b32d03eecd4f3a80a6e9a8abe2dcace42",
+  "schema": "vc-r359-r354-local-chunk-assembler-source/1"
+}

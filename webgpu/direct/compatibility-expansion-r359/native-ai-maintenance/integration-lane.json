@@ -1,0 +1,26 @@
+{
+  "base_actual_import_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+  "files": {
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after": "e68224d2128c383bd8ce4c13648275e7bba28a1a2b875c74d61ce20ecee99cac",
+      "before": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e",
+      "from": "vc-r359-gameplay-native-ai-maintenance-prep/frontier_r46_parallel_fronts_ai.gd"
+    }
+  },
+  "guard_pins": {
+    "frontier_r135_parallel_growth.gd": "34317af2cd405a6929f5e101fb4c04bc2eecd22ddc163b4061bf7b4865ef6487",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_realm_compact_fortified_sequential_ai.gd": "ed9a5c38f90e59304f3359c2ae8be84ea8fbfd1effc907bdcca59839c1b046d7",
+    "frontier_team_ai.gd": "d3799a987654080c3f6c55a199a7f4017ed939ecfeb654fcc239ed201a984ce2",
+    "frontier_team_match.gd": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+    "frontier_v35_civic_crossroads_food_access_match.gd": "7151c1aa9cb56ab54aac88f18f0d98133063ee06ce3459913ceb6ca644845e09",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "142033f53037a401de5ebf0cad6ced94668931b8351acbb34cb9e393bef6ac35",
+    "frontier_v9_roster_preview_ai.gd": "f41b74c6e3a17ebade067883924b0207b1bd2138c043a0c987db885d3cf5001a"
+  },
+  "lane": "R359 exact six R218 native post-battle paid AI building maintenance; inherited paid/civic/combat priorities preserved, one spare worker and normal native begin_repair, no free health, current own visible sites and sufficient surplus; source only",
+  "patch": "vc-r359-gameplay-native-ai-maintenance-prep/r359-native-ai-maintenance.patch",
+  "patch_sha256": "f8f75c1cf4c5726d1152cc4c31fd719b68312f97924a0336c332991bdd842b1b",
+  "receipt": "vc-r359-gameplay-native-ai-maintenance-prep/source-receipt.json",
+  "receipt_sha256": "cd24e0c0474813993cf739faa61851bbf4c93d1b0d86e112540131543f292c3c",
+  "source_only": true
+}
