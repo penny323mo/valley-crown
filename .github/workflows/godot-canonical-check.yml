@@ -177,3 +177,114 @@ jobs:
               raise SystemExit("Native smoke did not prove a live default 4P battle")
           print(prefix + json.dumps(r, ensure_ascii=False, sort_keys=True))
           PYTHON
+          six_smoke="$RUNNER_TEMP/native-six-smoke.gd"
+          cat >"$six_smoke" <<'SIX_GDSCRIPT'
+          extends SceneTree
+          # Exercise the actual native title selector and Start callback, never direct model setup.
+          const Scope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+          const HUB="res://frontier_r51_spacing_view.tscn"
+          const SIX="res://frontier_r46_parallel_fronts_view.tscn"
+          const IDENTITY="v102_parallel_fronts_equal_neutral_model_v1"
+          const GEOMETRY="v102_parallel_fronts_equal_neutral_geometry_v1"
+          var receipt:Dictionary={"scope":"native title 3v3 selection / actual Start callback / six-seat live ticks; no rendered pixels, touch, Web or deployment","pass":false}
+          func _initialize():call_deferred("run")
+          func finish(ok:bool,reason:String):
+          	receipt["pass"]=ok
+          	receipt["reason"]=reason
+          	print("VC_CANONICAL_NATIVE_SIX_SMOKE ",JSON.stringify(receipt))
+          	quit(0 if ok else 1)
+          func run():
+          	var main:String=ProjectSettings.get_setting("application/run/main_scene","")
+          	receipt["configured_main_scene"]=main
+          	if main!=HUB:
+          		finish(false,"unexpected configured main");return
+          	var err:=change_scene_to_file(main)
+          	if err!=OK:
+          		finish(false,"actual main load failed "+str(err));return
+          	await scene_changed
+          	for i:int in 3:await process_frame
+          	var hub=current_scene
+          	if not is_instance_valid(hub) or hub.scene_file_path!=main or hub.get_script().resource_path!="res://frontier_r51_spacing_view.gd" or not hub.title_active:
+          		finish(false,"actual title hub identity");return
+          	var router=root.get_node_or_null("R121NativeMatchRouter")
+          	receipt["router_present"]=is_instance_valid(router) and router.get_script().resource_path=="res://frontier_r121_native_match_router.gd"
+          	if not receipt.router_present or not is_instance_valid(hub.r118_title_records):
+          		finish(false,"native router/title records missing");return
+          	var title=hub.r118_title_records.get_parent()
+          	var modes=title.r158_modes
+          	if not is_instance_valid(title) or modes==null or not modes.buttons.has(6):
+          		finish(false,"six-player title control missing");return
+          	var six:Button=modes.buttons[6]
+          	var valid_six:bool=is_instance_valid(six) and six.is_visible_in_tree() and not six.disabled and six.pressed.get_connections().size()==1
+          	receipt["default_four_before"]=modes.chosen==4
+          	receipt["six_control_ready"]=valid_six
+          	if not valid_six or not receipt.default_four_before:
+          		finish(false,"six-player control unavailable");return
+          	receipt["actual_mode_label"]=six.text
+          	var hub_id:int=hub.get_instance_id()
+          	six.pressed.emit()
+          	await process_frame
+          	var button:Button=hub.title_new
+          	var selected:bool=modes.chosen==6 and six.button_pressed and is_instance_valid(button) and button.is_visible_in_tree() and not button.disabled and button.pressed.get_connections().size()==1 and String(button.name)=="R158StartNativeMatch6"
+          	receipt["actual_six_selected"]=selected
+          	if not selected:
+          		finish(false,"actual six mode callback did not select 3v3");return
+          	receipt["actual_start_label"]=button.text
+          	button.pressed.emit()
+          	var deadline:=Time.get_ticks_msec()+48000
+          	var v=current_scene
+          	while Time.get_ticks_msec()<deadline:
+          		await process_frame
+          		v=current_scene
+          		if Scope.active_view(v) and router.current_count==6 and not router.pending:break
+          	if not Scope.active_view(v) or router.current_count!=6 or router.pending or v.scene_file_path!=SIX or v.get_instance_id()==hub_id:
+          		finish(false,"actual Start did not switch to qualified six-player native scene");return
+          	var model=v.sim
+          	var seats:Array=[]
+          	var teams:Dictionary={}
+          	for s:int in range(1,6):
+          		if v.bots._selected(s):seats.append(s)
+          	var workers:int=0
+          	var troops:int=0
+          	for player in model.players:
+          		workers+=player.worker_ids.size()
+          		troops+=player.troop_ids.size()
+          		teams[player.team]=int(teams.get(player.team,0))+1
+          	var start_tick:int=model.ticks
+          	receipt["actual_battle"]={"scene":v.scene_file_path,"view_script":v.get_script().resource_path,"model_script":model.get_script().resource_path,"model_identity":model.open_identity,"geometry_identity":model.map.mirror_layout_id,"map_width":model.map.width,"map_hex":model.map.hex,"map_radius":model.map.radius,"player_count":model.players.size(),"keep_views":v.keep_views.size(),"team_counts":teams,"worker_count":workers,"troop_count":troops,"active_ai_seats":seats,"fog_current_cells":v.sight_now.size(),"fog_explored_cells":v.sight_then.size(),"title_closed":not v.title_active,"router_confirmed_count":router.current_count,"router_pending":router.pending,"tick_before":start_tick}
+          	deadline=Time.get_ticks_msec()+5000
+          	while Time.get_ticks_msec()<deadline and model.ticks<=start_tick:
+          		await process_frame
+          	receipt.actual_battle["tick_after"]=model.ticks
+          	receipt.actual_battle["same_live_model"]=is_same(v.sim,model)
+          	var ok:bool=Scope.active_view(v) and is_same(v.sim,model) and model.players.size()==6 and model.open_identity==IDENTITY and model.map.mirror_layout_id==GEOMETRY and model.map.width==337 and model.map.hex and v.keep_views.size()==6 and teams.get(0,0)==3 and teams.get(1,0)==3 and seats==[1,2,3,4,5] and workers>0 and troops>0 and model.ticks>start_tick
+          	finish(ok,"native 3v3 title Start mounted the authoritative six-player battle and simulation tick advanced" if ok else "six-player live state did not match canonical expectations")
+          SIX_GDSCRIPT
+          run_checked actual-native-six-smoke 90 --headless --path "$project" --max-fps 60 --script "$six_smoke"
+          python3 - "$logs/actual-native-six-smoke.log" <<'SIX_PYTHON'
+          import json
+          import pathlib
+          import sys
+
+          prefix = "VC_CANONICAL_NATIVE_SIX_SMOKE "
+          lines = pathlib.Path(sys.argv[1]).read_text().splitlines()
+          records = [json.loads(line[len(prefix):]) for line in lines if line.startswith(prefix)]
+          if len(records) != 1 or records[0].get("pass") is not True:
+              raise SystemExit("Six-player native smoke PASS receipt missing or ambiguous")
+          r = records[0]
+          b = r["actual_battle"]
+          if not (
+              r["router_present"] and r["default_four_before"] and r["six_control_ready"] and r["actual_six_selected"]
+              and b["player_count"] == 6 and b["keep_views"] == 6 and b["map_width"] == 337 and b["map_hex"]
+              and b["map_radius"] == 168 and b["team_counts"] == {"0": 3, "1": 3}
+              and b["active_ai_seats"] == [1, 2, 3, 4, 5] and b["worker_count"] > 0 and b["troop_count"] > 0
+              and b["fog_current_cells"] == 337 * 337 and b["fog_explored_cells"] == 337 * 337
+              and b["title_closed"] and b["same_live_model"] and b["router_confirmed_count"] == 6 and not b["router_pending"]
+              and b["model_identity"] == "v102_parallel_fronts_equal_neutral_model_v1"
+              and b["geometry_identity"] == "v102_parallel_fronts_equal_neutral_geometry_v1"
+              and b["scene"] == "res://frontier_r46_parallel_fronts_view.tscn"
+              and b["tick_after"] > b["tick_before"]
+          ):
+              raise SystemExit("Native six-player smoke did not prove a live canonical 3v3 battle")
+          print(prefix + json.dumps(r, ensure_ascii=False, sort_keys=True))
+          SIX_PYTHON
