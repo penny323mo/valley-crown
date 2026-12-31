@@ -23,6 +23,16 @@ const OLD_SLATE_NORMAL="res://art/strongholds/castle-keep-lod_slate_normal.jpg"
 const HOLDER="CompactAuthenticProductionArchitecture"
 const PINS:Dictionary={"thatch_diff":{"file":"thatch_roof_angled_diff_2k.jpg.bin","sha":"dd544436986e9be6ae80996fbd132c67b38c81e8ed1b7c4384a961efe87460b7","bytes":3225496,"size":2048},"thatch_normal":{"file":"thatch_roof_angled_nor_gl_2k.jpg.bin","sha":"e7b71772b830fb1a45f82cb796ace9233e5c331f4c3410aba142d8c69a8710e0","bytes":5097746,"size":2048},"thatch_arm":{"file":"thatch_roof_angled_arm_2k.jpg.bin","sha":"1d843bd2cf4476d1ae00c55a5d43a8a29a2dbc6e2215779bb51cee957f5893e7","bytes":3201145,"size":2048},"timber_diff":{"file":"medieval_wood_diff_2k.jpg.bin","sha":"90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413","bytes":3034644,"size":2048},"timber_normal":{"file":"medieval_wood_nor_gl_r66_1k.jpg.bin","sha":"2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99","bytes":911787,"size":1024},"timber_arm":{"file":"medieval_wood_arm_r66_1k.jpg.bin","sha":"24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095","bytes":569729,"size":1024},"roof_diff":{"file":"roof_slates_02_diff_2k.jpg.bin","sha":"5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4","bytes":1838933,"size":2048},"roof_normal":{"file":"roof_slates_02_nor_gl_r66_1k.jpg.bin","sha":"aa776f439d73918958eb7e33700fb8423232d56272edfe14508b97ceb3a23b5b","bytes":1021304,"size":1024},"roof_arm":{"file":"roof_slates_02_arm_r66_1k.jpg.bin","sha":"057f0be2136690ea9cc141829a56f144021f004337662bd877a636e1434d0568","bytes":681275,"size":1024},"clay_diff":{"file":"clay_roof_tiles_02_diff_2k.jpg.bin","sha":"570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731","bytes":3459427,"size":2048,"runtime_rotate_cw90":true},"clay_normal":{"file":"clay_roof_tiles_02_nor_gl_r82_cw90_1k.jpg.bin","sha":"c1a0398d0b93eb7e5572ca154d867924d1f5da044467e307d72b796cf2a0dbd7","bytes":901123,"size":1024,"runtime_rotate_cw90":false},"clay_arm":{"file":"clay_roof_tiles_02_arm_r82_cw90_1k.jpg.bin","sha":"731d534a5d1a92c2f8b63c7a3726f042c5c401e118cf92d85b23a4958a0b74a5","bytes":444109,"size":1024,"runtime_rotate_cw90":false},"dressed_diff":{"file":"medieval_blocks_03_diff_2k.jpg.bin","sha":"63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902","bytes":3839924,"size":2048,"runtime_rotate_cw90":false},"dressed_normal":{"file":"medieval_blocks_03_nor_gl_r82_1k.jpg.bin","sha":"01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5","bytes":1500627,"size":1024,"runtime_rotate_cw90":false},"dressed_arm":{"file":"medieval_blocks_03_arm_r82_1k.jpg.bin","sha":"4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a","bytes":407000,"size":1024,"runtime_rotate_cw90":false}}
 const R198_CASTLE_MAP_PINS:Dictionary={"r198_dressed_normal":{"file":"medieval_blocks_03_nor_gl_2k.jpg.bin","sha":"16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe","bytes":5073770,"size":2048,"runtime_rotate_cw90":false},"r198_dressed_arm":{"file":"medieval_blocks_03_arm_2k.jpg.bin","sha":"50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c","bytes":2286192,"size":2048,"runtime_rotate_cw90":false}}
+# Existing original full-resolution auxiliary sources. No new asset or
+# shared base-material mutation. Only exact current own 4P paid barracks.
+const BARRACKS_AUX_PINS={"barracks_original_stone_normal":{"path":"res://art/native-r70-hd/modular_fort_01_wall_nor_gl_2k.jpg.bin","bytes":4606374,"sha":"86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f","size":2048},"barracks_original_stone_arm":{"path":"res://art/native-r70-hd/modular_fort_01_wall_arm_2k.jpg.bin","bytes":3485850,"sha":"41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de","size":2048},"r198_dressed_normal":{"path":"res://art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin","bytes":5073770,"sha":"16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe","size":2048},"r198_dressed_arm":{"path":"res://art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin","bytes":2286192,"sha":"50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c","size":2048},"barracks_original_timber_normal":{"path":"res://art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin","bytes":2928634,"sha":"499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56","size":2048},"barracks_original_timber_arm":{"path":"res://art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin","bytes":733544,"sha":"73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2","size":2048},"barracks_original_roof_normal":{"path":"res://art/native-r80-paid-halls/roof_slates_02_nor_gl_2k.jpg.bin","bytes":2919261,"sha":"4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e","size":2048},"barracks_original_roof_arm":{"path":"res://art/native-r80-paid-halls/roof_slates_02_arm_2k.jpg.bin","bytes":788012,"sha":"2696f42f9d3d021ce32fa7999bbb0b1e33dab673a5df2a334214526d1d456193","size":2048}}
+const BARRACKS_EXACT_ROLES={"Stone":[0,"stone",592],"Stone_Trim":[1,"dressed",408],"Door_Wood":[2,"timber",202],"Tile_Red":[3,"roof",62]}
+const BARRACKS_AUX_CAP=2
+var barracks_aux_live:Dictionary={}
+var barracks_aux_error:=""
+var barracks_aux_shared:Dictionary={}
+var barracks_aux_uploads:int=0
+var barracks_aux_uploaded_keys:Dictionary={}
 const ROLES:Array[String]=["diff","normal","arm"]
 var textures:Dictionary={}
 var material_cache:Dictionary={}
@@ -40,6 +50,7 @@ func reset()->void:
 			if is_instance_valid(row.mesh) and row.mesh.get_active_material(row.slot)==row.material:
 				row.mesh.set_surface_override_material(row.slot,row.old_override)
 	bound.clear();material_cache.clear();textures.clear();failed.clear();errors.clear()
+	barracks_aux_live.clear();barracks_aux_error="";barracks_aux_shared.clear();barracks_aux_uploads=0;barracks_aux_uploaded_keys.clear()
 	model_id=0;next_probe=0;last_upload_frame=-1;r109_house_source_state=0
 
 func _texture(key:String)->bool:
@@ -306,7 +317,7 @@ func _r198_castle_load(band:String)->bool:
 	return true
 
 func _r198_receipt_pin(key:String,band:String,role:String)->Dictionary:
-	return R198_CASTLE_MAP_PINS[key] if R198_CASTLE_MAP_PINS.has(key) else _r107_pin(band,role)
+	return BARRACKS_AUX_PINS[key] if BARRACKS_AUX_PINS.has(key) else R198_CASTLE_MAP_PINS[key] if R198_CASTLE_MAP_PINS.has(key) else _r107_pin(band,role)
 
 func _apply(i:int,rows:Array)->bool:
 	for row:Dictionary in rows:
@@ -384,7 +395,118 @@ func _apply(i:int,rows:Array)->bool:
 	bound[i]=rows
 	return true
 
+func _barracks_aux_key(band:String,role:String)->String:
+	return ("r198_" if band=="dressed" else "barracks_original_")+band+"_"+role
+
+func _barracks_aux_texture_exact(key:String,t:Texture2D)->bool:
+	return t!=null and t.get_size()==Vector2(2048,2048) and t.resource_name.contains(BARRACKS_AUX_PINS[key].sha)
+
+func _barracks_aux_source(v,key:String)->bool:
+	if textures.has(key):return _barracks_aux_texture_exact(key,textures[key])
+	var pin:Dictionary=BARRACKS_AUX_PINS[key]
+	# R263 already verifies both exact stone original sources. Borrow the
+	# actual shared texture object, even when its own keep is off camera.
+	if key.begins_with("barracks_original_stone_"):
+		var role:String=key.get_slice("_",3)
+		var shared:Texture2D=v.r78_detailed_keep.r263_textures.get(role)
+		if shared!=null:
+			if not _barracks_aux_texture_exact(key,shared):return false
+			textures[key]=shared;barracks_aux_shared[key]=true;return true
+	# R198 dressed source is an existing cache key; do not duplicate it.
+	var raw:=FileAccess.get_file_as_bytes(pin.path)
+	var image:=Image.new()
+	if raw.size()!=pin.bytes or FileAccess.get_sha256(pin.path)!=pin.sha or image.load_jpg_from_buffer(raw)!=OK or image.get_size()!=Vector2i(2048,2048) or image.generate_mipmaps(key.ends_with("_normal"))!=OK:return false
+	var tex:=ImageTexture.create_from_image(image)
+	if tex==null or tex.get_size()!=Vector2(2048,2048):return false
+	tex.resource_name="R82 exact original 2K paid barracks "+key+" "+str(pin.sha)
+	textures[key]=tex;barracks_aux_uploads+=1;barracks_aux_uploaded_keys[key]=true
+	return true
+
+func _barracks_aux_rows(v,i:int)->Array:
+	if i<0 or not bound.has(i) or i>=v.sim.sites.size() or barracks_aux_live.has(i):return []
+	var s:Dictionary=v.sim.sites[i]
+	if s.kind!="barracks" or s.owner!=v.seat or s.get("legacy_pad",false) or v.sim.site_footprint(s.kind,s.pos,false).size()!=21:return []
+	var holder:=_eligible(v,i)
+	if holder==null:return []
+	var node:=holder.get_node_or_null("AuthenticStoneDrillHall") as MeshInstance3D
+	if node==null or not node.is_visible_in_tree() or node.mesh==null or node.mesh.get_surface_count()!=6:return []
+	var rows:Array=bound[i]
+	if rows.size()!=4:return []
+	var seen:Dictionary={}
+	for row:Dictionary in rows:
+		var role:String=row.role
+		if not BARRACKS_EXACT_ROLES.has(role) or seen.has(role):return []
+		var spec:Array=BARRACKS_EXACT_ROLES[role]
+		var m:StandardMaterial3D=row.material
+		var band:String=row.band
+		if row.mesh!=node or node.mesh!=row.old_mesh or node.transform!=row.old_transform or row.slot!=spec[0] or band!=spec[1] or row.triangles!=spec[2] or node.get_active_material(row.slot)!=m or m==null or m.normal_texture==null or m.ao_texture==null or m.albedo_texture!=textures.get(band+"_diff") or m.normal_texture!=textures.get(band+"_normal") or m.ao_texture!=textures.get(band+"_arm") or m.roughness_texture!=m.ao_texture or m.normal_texture.get_size()!=Vector2(1024,1024) or m.ao_texture.get_size()!=Vector2(1024,1024):return []
+		seen[role]=true
+	return rows if seen.size()==4 else []
+
+func _barracks_aux_retire(i:int):
+	if not barracks_aux_live.has(i):return
+	for rec:Dictionary in barracks_aux_live[i]:
+		var row:Dictionary=rec.row
+		var node:MeshInstance3D=row.mesh
+		if is_instance_valid(node) and row.slot<node.get_surface_override_material_count() and node.get_surface_override_material(row.slot)==row.material:
+			# Never carry our full-detail override to a newly supplied mesh. On
+			# exact old mesh restore previous base; otherwise clear only our slot.
+			node.set_surface_override_material(row.slot,rec.prior if node.mesh==row.old_mesh else null)
+		row.material=rec.prior;row.r198_texture_keys=rec.prior_keys
+	barracks_aux_live.erase(i)
+
+func _barracks_aux_retire_invalid(v):
+	for i:int in barracks_aux_live.keys():
+		var holder:Node3D=_eligible(v,i) if Scope.active_view(v) and not v.orientation_suspended and model_id==v.sim.get_instance_id() else null
+		if holder==null or v.sim.sites[i].owner!=v.seat or v.sim.sites[i].kind!="barracks":
+			_barracks_aux_retire(i);continue
+		for rec:Dictionary in barracks_aux_live[i]:
+			var row:Dictionary=rec.row
+			var n:MeshInstance3D=row.mesh
+			if not is_instance_valid(n) or not n.is_visible_in_tree() or n.mesh!=row.old_mesh or n.transform!=row.old_transform or n.get_active_material(row.slot)!=row.material or n.layers!=rec.layers or n.cast_shadow!=rec.cast_shadow:
+				_barracks_aux_retire(i);break
+
+func _barracks_aux_step(v)->bool:
+	if not barracks_aux_error.is_empty() or barracks_aux_live.size()>=BARRACKS_AUX_CAP or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return false
+	if Engine.get_process_frames()==last_upload_frame or v.r82_environment.forest_work_frame==Engine.get_process_frames():return false
+	for i:int in bound.keys():
+		var rows:=_barracks_aux_rows(v,i)
+		if rows.is_empty():continue
+		for key:String in BARRACKS_AUX_PINS:
+			if textures.has(key):
+				if not _barracks_aux_texture_exact(key,textures[key]):
+					barracks_aux_error="existing source identity mismatch "+key;return false
+				if key.begins_with("r198_") and not barracks_aux_uploaded_keys.has(key):barracks_aux_shared[key]=true
+				continue
+			last_upload_frame=Engine.get_process_frames()
+			if not _barracks_aux_source(v,key):barracks_aux_error="original 2K source held "+key
+			return true
+		# Qualify all four exact current roles first; per-site clones keep every
+		# incumbent shared base-material/cache entry byte-for-byte untouched.
+		var staged:Array=[]
+		for row:Dictionary in rows:
+			var m:StandardMaterial3D=row.material.duplicate()
+			var band:String=row.band
+			var nkey:String=_barracks_aux_key(band,"normal")
+			var akey:String=_barracks_aux_key(band,"arm")
+			if m==null:barracks_aux_error="paid material clone held";return false
+			m.normal_texture=textures[nkey];m.ao_texture=textures[akey];m.roughness_texture=m.ao_texture
+			var keys:Array[String]=[band+"_diff",nkey,akey]
+			staged.append({"row":row,"prior":row.material,"prior_keys":row.r198_texture_keys,"new":m,"keys":keys,"layers":row.mesh.layers,"cast_shadow":row.mesh.cast_shadow})
+		for rec:Dictionary in staged:rec.row.mesh.set_surface_override_material(rec.row.slot,rec.new)
+		for rec:Dictionary in staged:
+			if rec.row.mesh.get_active_material(rec.row.slot)!=rec.new:
+				for old:Dictionary in staged:old.row.mesh.set_surface_override_material(old.row.slot,old.prior)
+				barracks_aux_error="actual paid role assignment held";return false
+		for rec:Dictionary in staged:
+			rec.row.material=rec.new;rec.row.r198_texture_keys=rec.keys
+		barracks_aux_live[i]=staged
+		last_upload_frame=Engine.get_process_frames()
+		return true
+	return false
+
 func tick(v)->void:
+	_barracks_aux_retire_invalid(v)
 	if not Scope.active_view(v) or v.staff_overview:return
 	if model_id!=v.sim.get_instance_id():
 		reset();model_id=v.sim.get_instance_id()
@@ -406,6 +528,7 @@ func tick(v)->void:
 				return
 	# Private original 2K main masonry, one existing architecture operation.
 	if v.r78_detailed_keep.r263_tick(v):return
+	if _barracks_aux_step(v):return
 	# A single candidate per refresh. Old scene stays rendered until all
 	# candidate-band assets match and native material assignment is atomic.
 	for key in v.facilities.keys():
@@ -486,7 +609,7 @@ func receipt(v)->Dictionary:
 			if int(key)==-1:
 				if _castle_eligible(v)!=null:visible_errors.append({"site":"own_detailed_castle","reason":errors[key]})
 			elif _eligible(v,int(key))!=null:visible_errors.append({"site":int(key),"reason":errors[key]})
-	return {"schema":"vc-r82-native-architecture-material/1","current_onscreen_paid_halls":visible,"current_onscreen_castle_roles":castle_rows,"current_onscreen_errors":visible_errors,"loaded_exact_maps":textures.keys(),"source_errors":failed.duplicate(),"actual_raster_verified":false,"phone_verified":false}
+	return {"schema":"vc-r82-native-architecture-material/1","current_onscreen_paid_halls":visible,"current_onscreen_castle_roles":castle_rows,"current_onscreen_errors":visible_errors,"loaded_exact_maps":textures.keys(),"barracks_original_aux":{"current_sites":barracks_aux_live.keys(),"actual_new_texture_uploads":barracks_aux_uploads,"actual_shared_source_keys":barracks_aux_shared.keys(),"error":barracks_aux_error,"cap":BARRACKS_AUX_CAP},"source_errors":failed.duplicate(),"actual_raster_verified":false,"phone_verified":false}
 
 
 func _castle_eligible(v)->Node3D:

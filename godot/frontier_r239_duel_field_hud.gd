@@ -1,6 +1,6 @@
 extends "res://frontier_r70_native_battle_hud_layout.gd"
 ## Reuse the qualified native 4P instrument and actual action containers
-## in the exact fresh duel only. No 4P worker bridge or selection feature.
+## in the exact fresh duel only. No 4P worker bridge or Web selection feature.
 const Duel=preload("res://frontier_r62_duel_art_scope.gd")
 const PROFILE="vc-r239-duel-native-field-instrument/1"
 var studio:Dictionary={}
@@ -15,15 +15,36 @@ func mount(v)->bool:
 	# its existing no-fold action-grid path, not a duplicate city button.
 	v.grand_controls._restore_unified_header()
 	if not super.mount(v):return false
-	worker_button.hide()
-	worker_button.disabled=true
+	if OS.has_feature("web"):
+		worker_button.hide()
+		worker_button.disabled=true
 	reflow(v)
 	return true
-func _worker_scope()->bool:return false
+# R70 supplies the exact existing local-only selection callback and
+# current visible owned worker query. In the duel, do not depend on the
+# nonexistent 4P external renderer/bridge; Web remains hidden/unadmitted.
+func _worker_scope()->bool:
+	var mounted:bool=is_instance_valid(worker_button) and is_instance_valid(view) and active(view) and worker_button.is_visible_in_tree()
+	worker_scope_diagnostic={"mounted_visible_button":mounted,"native_local":not OS.has_feature("web")}
+	if not mounted or OS.has_feature("web"):return false
+	var v=view
+	var g:Dictionary={"exact_active_native_duel_model":Duel.active_view(v),"actual_native_3d":not v.get_viewport().disable_3d,"actual_native_route":v.exact_open_pad_fallback_active(),"orientation_current":not v.orientation_suspended,"transition_clear":not v.transition_pending,"unpaused":not v.match_paused,"no_debrief":v.debrief==null,"no_match_menu":not v.match_menu_open(),"no_expanded_map":not v.expanded_map_open(),"match_active":v.sim.winner<0,"no_rally":not v.rally_mode,"no_pending":v.pending.is_empty(),"no_construction_retreat":v.construction_retreat_actor<0,"no_world_gesture":v.touch.positions.is_empty(),"no_realm_lobby":not is_instance_valid(v.realm_lobby.layer),"native_input_live":v.get_tree().current_scene==v and v.is_processing() and v.is_processing_unhandled_input() and not v.get_viewport().gui_disable_input}
+	worker_scope_diagnostic.merge(g,true)
+	var ok:bool=g.values().all(func(x):return bool(x))
+	worker_scope_diagnostic["eligible_scope"]=ok
+	return ok
+
+func _current_workers()->Array:
+	var rows:Array=super._current_workers()
+	if not is_instance_valid(view):return []
+	# Require the same current native direct actor and clear world point
+	# used by ordinary actual worker selection, never hidden/offscreen IDs.
+	return rows.filter(func(r):return view.preview_worker_tap_direct_id(r.screen)==r.id and view.preview_worker_tap_clear_ground(r.screen))
+
 func _r126_actual_command_held(v)->bool:
 	# No four-player r123_command_trace access in this duel. Keep native
 	# actual GUI pressed buttons and any real ongoing world touch stationary.
-	if not v.touch.positions.is_empty():return true
+	if not v.touch.positions.is_empty() or (is_instance_valid(worker_button) and worker_button.visible and worker_button.is_pressed()):return true
 	for group in [v.compact_action_grid,v.compact_grid_target_row,v.compact_grid_tabs]:
 		if not is_instance_valid(group):continue
 		for child:Node in group.get_children():
@@ -120,7 +141,7 @@ func reflow(v):
 		label.add_theme_font_size_override("font_size",24 if label.text.length()<=4 else 20)
 	super.reflow(v)
 	var committed_safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
-	settled={"schema":PROFILE,"actual_4p_layout_reused":true,"actual_duel_route":Duel.active_view(v),"actual_safe_rect":[committed_safe.position.x,committed_safe.position.y,committed_safe.size.x,committed_safe.size.y],"actual_geometry_hold":root.get_meta("r70_hud_geometry_hold",true),"actual_css_measured":cached_css_measured,"actual_scale":cached_css_scale,"actual_touch_min":touch_min,"actual_unsupported_worker_control_hidden":not worker_button.visible,"actual_studio_roles":studio.keys(),"actual_raster_verified":false}
+	settled={"schema":PROFILE,"actual_4p_layout_reused":true,"actual_duel_route":Duel.active_view(v),"actual_safe_rect":[committed_safe.position.x,committed_safe.position.y,committed_safe.size.x,committed_safe.size.y],"actual_geometry_hold":root.get_meta("r70_hud_geometry_hold",true),"actual_css_measured":cached_css_measured,"actual_scale":cached_css_scale,"actual_touch_min":touch_min,"actual_unsupported_worker_control_hidden":not worker_button.visible,"actual_worker_control_supported_native":not OS.has_feature("web") and worker_button.visible,"actual_studio_roles":studio.keys(),"actual_raster_verified":false}
 
 func receipt(v)->Dictionary:
 	if not active(v):return {"schema":PROFILE,"actual_mounted":false}

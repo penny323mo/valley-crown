@@ -904,6 +904,16 @@ var expanded_map:Control
 var map_expand_button:Button
 var map_pixels:=PackedInt32Array()
 var realm_map_terrain:=PackedByteArray()
+# Exact current minimap bytes, not a second fog/terrain authority. The
+# reverse mapping belongs only to the actual live map pixel projection.
+var map_bitmap_reverse_heads:=PackedInt32Array()
+var map_bitmap_reverse_next:=PackedInt32Array()
+var map_bitmap_cache:=PackedByteArray()
+var map_bitmap_cache_revision:=-1
+var map_bitmap_cache_realm:=false
+var map_bitmap_last_delta_pixels:=0
+var map_bitmap_last_full:=true
+var map_bitmap_last_upload:=false
 var seen_flags:Dictionary={}
 var seen_stocks:Dictionary={}
 var seen_sites:Dictionary={}
@@ -2877,6 +2887,7 @@ func make_ui():
 		var ground:Vector2=map_panel.bounds.position+uv*map_panel.bounds.size
 		var cell:=cell_at(Vector3(ground.x,0,ground.y))
 		map_pixels[k]=sim.map.index(cell) if sim.map.distance(cell)<sim.map.radius else -1
+	_reset_map_bitmap_cache()
 	selection_box=Panel.new()
 	selection_box.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	var casing=StyleBoxFlat.new()
@@ -4373,9 +4384,71 @@ func map_bitmap_bytes()->PackedByteArray:
 			rgb[k*3+2]=[27,45,66][tone]
 	return rgb
 
+func _map_bitmap_delta_scope()->bool:
+	if not is_instance_valid(map_panel) or not map_panel.realm_style or sim==null or sim.map==null or get_script()==null:return false
+	# Only the current default 4P/R102 native product scene geometries.
+	# Old/classic/duel/alternate six routes retain full original generation.
+	var path:String=get_script().resource_path
+	return (path=="res://frontier_r51_spacing_view.gd" and sim.map.width==257 and not sim.map.hex and sim.get("open_identity")=="v17_civic_crossroads_timber_model_4p_v1") or (path=="res://frontier_r46_parallel_fronts_view.gd" and sim.map.width==337 and sim.map.hex and sim.get("open_identity")=="v102_parallel_fronts_equal_neutral_model_v1")
+
+func _reset_map_bitmap_cache():
+	map_bitmap_cache.clear()
+	map_bitmap_cache_revision=-1
+	map_bitmap_reverse_heads.clear()
+	map_bitmap_reverse_next.clear()
+	if not _map_bitmap_delta_scope():return
+	map_bitmap_reverse_heads.resize(sight_now.size())
+	map_bitmap_reverse_heads.fill(-1)
+	map_bitmap_reverse_next.resize(map_pixels.size())
+	map_bitmap_reverse_next.fill(-1)
+	for k:int in map_pixels.size():
+		var idx:int=map_pixels[k]
+		if idx<0 or idx>=map_bitmap_reverse_heads.size():continue
+		map_bitmap_reverse_next[k]=map_bitmap_reverse_heads[idx]
+		map_bitmap_reverse_heads[idx]=k
+
+func _map_bitmap_delta_pixel(k:int)->bool:
+	# Exact same existing palette/feature authority as the full oracle.
+	var idx:int=map_pixels[k]
+	var tone:int=0 if idx<0 else (2 if sight_now[idx]>0 else (1 if sight_then[idx]>0 else 0))
+	var color:Array=RealmMapPalette.color_bytes(idx>=0,tone,realm_map_feature(k)) if map_panel.realm_style else [[16,26,27],[43,52,45],[78,96,66]][tone]
+	var at:int=k*3
+	var changed:bool=map_bitmap_cache[at]!=color[0] or map_bitmap_cache[at+1]!=color[1] or map_bitmap_cache[at+2]!=color[2]
+	if changed:
+		map_bitmap_cache[at]=color[0];map_bitmap_cache[at+1]=color[1];map_bitmap_cache[at+2]=color[2]
+	return changed
+
 func update_map_bitmap():
 	var raster:int=map_panel.raster_size()
-	map_panel.set_bitmap(Image.create_from_data(raster,raster,false,Image.FORMAT_RGB8,map_bitmap_bytes()))
+	var revision:int=dirty_sight.revision
+	map_bitmap_last_full=true
+	map_bitmap_last_delta_pixels=0
+	map_bitmap_last_upload=false
+	if not _map_bitmap_delta_scope():
+		map_bitmap_cache.clear();map_bitmap_cache_revision=-1
+		map_bitmap_last_upload=true
+		map_panel.set_bitmap(Image.create_from_data(raster,raster,false,Image.FORMAT_RGB8,map_bitmap_bytes()))
+		return
+	# Only an exact consecutive current union delta can use the prior
+	# presentation. Reload/resize/repeated external requests take full path.
+	if map_bitmap_cache.size()==map_pixels.size()*3 and map_bitmap_cache_realm==map_panel.realm_style and map_bitmap_cache_revision+1==revision and not dirty_sight.changed_indices.is_empty() and map_bitmap_reverse_heads.size()==sight_now.size() and map_bitmap_reverse_next.size()==map_pixels.size() and map_panel.texture_map!=null and map_panel.texture_map.get_size()==Vector2(raster,raster):
+		map_bitmap_last_full=false
+		for idx:int in dirty_sight.changed_indices:
+			var k:int=map_bitmap_reverse_heads[idx]
+			while k>=0:
+				if _map_bitmap_delta_pixel(k):map_bitmap_last_delta_pixels+=1
+				k=map_bitmap_reverse_next[k]
+		map_bitmap_cache_revision=revision
+		# No sampled RGB change means the existing texture and its exact
+		# palette statistics are still current. Marker/camera refresh is
+		# independent and retains its existing ordinary update.
+		if map_bitmap_last_delta_pixels==0:return
+	else:
+		map_bitmap_cache=map_bitmap_bytes()
+		map_bitmap_cache_revision=revision
+		map_bitmap_cache_realm=map_panel.realm_style
+	map_bitmap_last_upload=true
+	map_panel.set_bitmap(Image.create_from_data(raster,raster,false,Image.FORMAT_RGB8,map_bitmap_cache))
 
 func map_point(p:Vector2i)->Vector2:
 	return sim.map.world_position(p,CELL)

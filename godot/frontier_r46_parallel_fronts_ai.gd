@@ -990,6 +990,68 @@ func _r102_second_farm(seat:int,p:Dictionary)->bool:
 # counters, siege/civic investment, repair, housing and civilian
 # growth retain first priority; native cap/FIFO/fees still authoritative.
 const R102_ESTABLISHED_FIELD_CAP:=12
+func _r102_established_food(seat:int,p:Dictionary,growth:Dictionary)->bool:
+	var g=match_state
+	if growth.material_slots[0]<4 or p.crop_delivered<=0:return false
+	var farms:=0
+	for site:Dictionary in g.sites:
+		if site.owner!=seat or site.kind!="farm" or site.hp<=0.:continue
+		if not site.done or not g.site_footprint("farm",site.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return false
+		var crop:int=site.get("crop",-1)
+		if crop<0 or crop>=g.stock.size() or not g._visible(seat,g.stock[crop].pos) or g.stock[crop].owner!=seat or int(g.stock[crop].get("produced",0))<=0:return false
+		if p.worker_ids.filter(func(id):var a:Dictionary=g.people[id];return a.hp>0. and a.mode=="gather" and a.job==crop and g._visible(seat,a.pos)).size()!=g.farm_capacity():return false
+		farms+=1
+	return farms==2
+
+# For an established R102 field of nine or more, the old emergency
+# timber transition intentionally stopped before market recovery.
+# A real completed market can still refill the ordinary/civilian
+# budget when visibly depleted local timber offers no current supply.
+# Use only one native paid quote/FIFO; never invent sustainable slots
+# or bypass the existing stricter late-force admission.
+var r102_late_wood_due:Dictionary={}
+func _r102_late_wood(seat:int,p:Dictionary)->bool:
+	var g=match_state
+	if _satellite_first_flag()!=0 or not _selected(seat) or p.age!=3 or p.age_ready>0 or p.guild_ready>0 or g.worker_population(seat)<8 or p.worker_ready>0:return false
+	if _home_enemy(seat,p) or satellite_expeditions.has(seat) or retained_guards.has(seat) or r165_plan.has(seat):return false
+	if g.ticks<int(r102_late_wood_due.get(seat,0)):return false
+	var ordinary:Dictionary=_ordinary_goal(seat,p)
+	if ordinary.field<9 or ordinary.field>=R102_ESTABLISHED_FIELD_CAP or g.bank(seat)[1]>=ordinary.goal[1]:return false
+	r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_CHECK_TICKS
+	if _reserve_need(seat,p,ordinary.field,_farm(p),g.siege_workshop(seat)).kind!="" or budget.get(seat,[0,0,0])!=[0,0,0]:return false
+	var enemy:Dictionary=_visible_force(seat);var own:Dictionary=_current_force(seat,p)
+	if enemy.siege_crew>0 or enemy.horse*2>own.spear or enemy.spear*2>own.bow or (enemy.bow>=2 and own.armour<2 and own.spear+own.bow+own.horse>=3) or enemy.spear+enemy.bow+enemy.horse+enemy.armour>ordinary.field:return false
+	var growth:Dictionary=parallel_growth._stock(g,seat,p)
+	if growth.material_slots[1]!=0 or not _r102_established_food(seat,p,growth):return false
+	var timber:Dictionary=_r186_visible_timber(seat,p)
+	if not timber.get("known",false) or timber.home_finite!=0 or timber.accessible_visible_neutral!=0 or timber.actual_wood_cargo!=0:return false
+	# Do not speculate about an existing managed plantation's future
+	# output or repurpose an already paid forestry plan.
+	if g.woodlot_site(seat)>=0:return false
+	var hall:int=_owned_facility(seat,"barracks")
+	if hall<0 or not g.sites[hall].done or g.sites[hall].hp<=0. or not g._visible(seat,g.sites[hall].pos) or not g.sites[hall].queue.is_empty():return false
+	var market:int=_owned_facility(seat,"market")
+	if market<0:return false
+	var site:Dictionary=g.sites[market]
+	if site.owner!=seat or site.kind!="market" or not site.done or site.hp<=0. or not site.market_order.is_empty() or not g.site_footprint("market",site.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return false
+	var reserve:Array=_sum(ordinary.goal,g.WORKER_COST)
+	# Trade surplus iron first, or genuine food surplus after retaining
+	# the next ordinary/claim/civilian food and iron budget. Never spend
+	# wood or pre-credit a future market delivery.
+	for kind:int in [2,0]:
+		var quote:Dictionary=g.market_quote(kind,1)
+		if quote.is_empty() or g.bank(seat)[kind]<reserve[kind]+quote.paid or g.bank(seat)[1]+quote.amount<ordinary.goal[1]:continue
+		var other:int=0 if kind==2 else 2
+		if g.bank(seat)[other]<reserve[other]:continue
+		var before:Array=g.bank(seat)
+		r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
+		if not g.market_trade(seat,market,kind,1):return false
+		_civic(seat,"realm_market_trade",market)
+		_op_record(seat,"r102_established_paid_wood_exchange",market,-1)
+		market_receipts.append({"tick":g.ticks,"seat":seat,"kind":"exchange","site":market,"before":before,"after":g.bank(seat),"quote":site.market_order.duplicate(true),"r102_established":true,"reserve":reserve.duplicate()})
+		return true
+	return false
+
 func _r102_late_force(seat:int,p:Dictionary)->bool:
 	var g=match_state
 	if _satellite_first_flag()!=0 or not _selected(seat) or p.age!=3 or p.age_ready>0 or p.guild_ready>0 or g.worker_population(seat)<8 or p.worker_ready>0:return false
@@ -1000,16 +1062,7 @@ func _r102_late_force(seat:int,p:Dictionary)->bool:
 	var enemy:Dictionary=_visible_force(seat);var own:Dictionary=_current_force(seat,p)
 	if enemy.siege_crew>0 or enemy.horse*2>own.spear or enemy.spear*2>own.bow or (enemy.bow>=2 and own.armour<2 and own.spear+own.bow+own.horse>=3) or enemy.spear+enemy.bow+enemy.horse+enemy.armour>ordinary.field:return false
 	var growth:Dictionary=parallel_growth._stock(g,seat,p)
-	if growth.material_slots[0]<4 or growth.material_slots[1]<2 or p.crop_delivered<=0:return false
-	var farms:=0
-	for site:Dictionary in g.sites:
-		if site.owner!=seat or site.kind!="farm" or site.hp<=0.:continue
-		if not site.done or not g.site_footprint("farm",site.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return false
-		var crop:int=site.get("crop",-1)
-		if crop<0 or crop>=g.stock.size() or not g._visible(seat,g.stock[crop].pos) or g.stock[crop].owner!=seat or int(g.stock[crop].get("produced",0))<=0:return false
-		if p.worker_ids.filter(func(id):var a:Dictionary=g.people[id];return a.hp>0. and a.mode=="gather" and a.job==crop and g._visible(seat,a.pos)).size()!=g.farm_capacity():return false
-		farms+=1
-	if farms!=2:return false
+	if growth.material_slots[1]<2 or not _r102_established_food(seat,p,growth):return false
 	var hall:int=_owned_facility(seat,"barracks")
 	if hall<0:return false
 	var s:Dictionary=g.sites[hall]
@@ -1055,4 +1108,5 @@ func _economy(seat:int,p:Dictionary)->void:
 	# a still-unused ordinary native decision.
 	if workers==_r186_worker_state(p) and _r359_active_repairs(seat,p).is_empty():
 		if _r102_second_farm(seat,p):return
+		if _r102_late_wood(seat,p):return
 		_r102_late_force(seat,p)

@@ -808,3 +808,81 @@ All four actual baseline/candidate native runs exit0/no diagnostics,
 selection/bank/tick same at click, original model/combat/formation rules
 unchanged. Unknown/occluded/other cases retain the old forgiving behavior.
 No physical touch, raster, Web, or phone proof.
+
+### Exact current tactical-map delta updates
+
+The compact realm-style minimap in the exact default four-player and native
+R102 six-player scene geometries can use the current DirtySight union's
+changed cell list for the same consecutive revision only. A reverse
+current-map cell-to-sampled-pixel index updates exact prior RGB bytes using
+the original palette and static feature authority; unchanged sampled RGB
+skips the texture upload, while marker/camera updates remain ordinary.
+Fresh map, initialization, repeated/skipped revision or style mismatch
+uses the original full raster. Other modes retain full update path.
+Actual Godot 4.6.3 native 3v3 title Start→240 ticks and ordinary scout/retreat
+→actual pause/return confirmation→fresh title/4P Start→same real scouting.
+Across 108 six and 96 four fog revisions, all actual raw CPU map image bytes
+and converted image bytes passed to existing texture upload, current and
+explored masks, marker outputs and palette stats exactly matched baseline
+and full oracle, including actual new map reset. Total full pixel visits
+3,342,336 versus 1,165 changed sampled RGB pixels; 21 unchanged texture
+uploads skipped. Observed changed-refresh time 6P4.452→1.569s,
+4P3.220→1.222s; all refresh5.254→2.195s and4.257→1.845s. Same native ticks/scout
+steps, one shared-host pair. Actual CPU image/texture input, not a new
+GPU raster, Web or iPhone FPS result. Both actual native processes exit0,
+no diagnostics. No simulation visibility or hidden terrain authority change.
+
+### Native Duel visible idle-worker shortcut
+
+The exact native 1v1 compact HUD now enables its already wired R119 worker
+shortcut (previously hidden and disabled) using the existing direct current
+visible ownership/screen eligibility, idle-first cycle and modal gates.
+Original Web hidden behavior and 4P/6P controls unchanged. Actual native
+Duel title: baseline button had one callback but hidden/disabled. Candidate
+same real button visible/enabled 54×71 logical pixels at (513,16), enclosed
+safe932×932, no overlap with other main controls or layout HOLD. Real ordinary
+moves placed workers3/4 at(58,-7)/(56,-5), actually idle; eligible idle[3,4],
+busy[5,6,7]. Three actual button presses selected3,4,3; entire actor dicts,
+bank and tick unchanged. Actual pause blocked scope and eligible count0,
+selection unchanged. Both actual native runs exit0, no diagnostics; not
+physical iPhone/CSS/raster proof, no payment or world order changed.
+
+### R102 late timber shortage native market recovery
+
+The existing early forestry planner rejects field≥9 before market recovery;
+exact R102 late ordinary reinforcement can now use the same real native
+market FIFO to recover wood only when the established two productive farms,
+current visible actual timber/cargo deficit, earlier mandatory/civic/repair/
+siege/counter/expedition priorities and ordinary+claim+hire reserve allow.
+No broad expansion of old forestry and no new stock/capacity/fee rule.
+Actual prepared normal paid field9/eight-worker army, two productive farms
+(crop1096, second produced288), all six finite home woods naturally
+exhausted[0,0,0,0,0,0], actual timber home/neutral/cargo zero; seven normal
+paid wood→iron trades prepared real shortage, bank1576F41W274I. Baseline
+400-tick actual economy field9 left41W and empty FIFO. Candidate inherited
+gate logged ordinary cap/visible counter at tick6097; lower-priority exact
+native action queued40I→60W, iron274→234 and wood41 unchanged initially.
+Reserve target70F78W, busy duplicate transaction rejected; tick6176 after
+79 ticks still41W, tick6177 native actual deposit60W→101 and FIFO empty.
+R218 actual same prepared old result41W/empty FIFO. Three model tests exit0;
+no new timber employment slots or extra troop/whole spontaneous match claim.
+
+### Exact paid native four-player barracks original material auxiliaries
+
+The actual default native R82 paid barracks already binds original 2K
+colour maps on the four authenticated authored roles. It can now stage
+all eight matching already-canonical original 2K normal/ARM maps for
+stone, dressed ashlar, timber and roof slate instead of 1K derivatives.
+Only exact current in-camera visible/free-standing paid sites with the
+existing 21-cell footprint gate; isolated per-site material clones retain
+the original shared cache, same mesh/pose/UV/layers/shadow and old fallback.
+Reuse exact existing castle/dressed source texture objects for four maps;
+only four new uploads across frames141–144/ticks307–311, cap2 current sites.
+Real 4P worker1 paid70W at(72,-21), barracks site3 completed239 ticks;
+actual tick312 four role materials across1,264 triangles bound all eight
+original 2K auxiliaries, same original mesh/pose/material base cache in
+all four. Real camera away tick314 restored all four base materials with
+zero current detailed site; return tick326 rebound using same four-upload
+cache and model. Source maps CC0 original, no new asset files or upscale.
+Native dependent parser and actual proof exit0; no raster/GPU/Web/phone
+performance claim, no claim all building materials are 2K.
