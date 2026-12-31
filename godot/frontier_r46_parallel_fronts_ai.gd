@@ -114,6 +114,61 @@ func _crew_immediate_danger(seat:int,t:Dictionary)->bool:
 	if not _selected(seat) or _satellite_first_flag()!=0:return super._crew_immediate_danger(seat,t)
 	return _visible_military(seat,t.pos,2)>0
 
+# Native R102 may legally build paid home facilities beyond the old
+# entry-radius defence circle. Treat a CURRENT visible hostile military
+# already in the real native attack range of such a facility as home
+# danger too. Never infer a hidden enemy's order or health, and preserve
+# the original entry-defence response whenever it already applies.
+func _r102_threatened_home_facility(seat:int,p:Dictionary)->Dictionary:
+	var g=match_state
+	var enemies:Array=[]
+	for a:Dictionary in g.people.values():
+		if not g._visible(seat,a.pos):continue
+		if a.hp>0. and a.kind!="worker" and not g.allied(seat,a.seat):enemies.append(a)
+	if enemies.is_empty():return {}
+	var choice:Dictionary={}
+	var best:=INF
+	for i:int in g.sites.size():
+		var s:Dictionary=g.sites[i]
+		if s.owner!=seat or not s.done or s.hp<=0. or not g._visible(seat,s.pos):continue
+		if not g.site_footprint(s.kind,s.pos,s.get("legacy_pad",false)).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):continue
+		var target:Dictionary=g._target("facility",i)
+		if target.is_empty():continue
+		for enemy:Dictionary in enemies:
+			var spec:Dictionary=g.unit_spec(enemy.kind)
+			if spec.is_empty() or not g._attack_in_range("facility",target,spec,enemy.pos):continue
+			var rank:float=float(g.map.distance(enemy.pos-p.entry))
+			if rank<best or (is_equal_approx(rank,best) and (choice.is_empty() or enemy.id<int(choice.enemy))):
+				best=rank;choice={"site":i,"enemy":enemy.id,"at":s.pos}
+	return choice
+
+func _home_enemy(seat:int,p:Dictionary)->bool:
+	if super._home_enemy(seat,p):return true
+	if not _selected(seat) or _satellite_first_flag()!=0:return false
+	return not _r102_threatened_home_facility(seat,p).is_empty()
+
+func _defend_home(seat:int,army:Array)->int:
+	var g=match_state
+	var p:Dictionary=g.players[seat]
+	if not _selected(seat) or _satellite_first_flag()!=0 or super._home_enemy(seat,p):return super._defend_home(seat,army)
+	var threat:Dictionary=_r102_threatened_home_facility(seat,p)
+	if threat.is_empty():return -1
+	var protected_guard:int=int(retained_guards.get(seat,{}).get("guard",-1))
+	var supply_guard:int=int(supply[seat].guard)
+	# Same existing native home response radius of 18, now measured
+	# from the actual threatened paid home facility, not a guessed
+	# building/entry. Keep both existing field reserve roles intact.
+	var candidates:Array=army.filter(func(t):return t.seat==seat and t.hp>0. and t.kind not in ["worker","siege_crew"] and t.id!=protected_guard and t.id!=supply_guard and g._visible(seat,t.pos) and g.map.distance(t.pos-threat.at)<=18)
+	candidates.sort_custom(func(x,y):
+		var a:int=g.map.distance(x.pos-threat.at);var b:int=g.map.distance(y.pos-threat.at)
+		return a<b if a!=b else x.id<y.id)
+	for t:Dictionary in candidates:
+		if t.mode=="attack" and t.attack.get("kind","")=="unit" and t.attack.get("id",-1)==threat.enemy:return t.id
+		if g.attack(seat,t.id,"unit",threat.enemy):
+			_op_record(seat,"r102_paid_facility_defend",threat.enemy,t.id)
+			return t.id
+	return -1
+
 ## R165: plan one actual additional civilian payment at the normal
 ## ordinary recruitment decision, AFTER inherited mandatory civic and
 ## real counters have had first priority. A plan can reserve only the

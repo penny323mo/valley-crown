@@ -33,6 +33,15 @@ var barracks_aux_error:=""
 var barracks_aux_shared:Dictionary={}
 var barracks_aux_uploads:int=0
 var barracks_aux_uploaded_keys:Dictionary={}
+# Same existing original stone/wood source textures, six exact house
+# roles only. Thatch and plaster are not changed by this lane.
+const HOUSE_AUX_KEYS=["r198_dressed_normal","r198_dressed_arm","barracks_original_timber_normal","barracks_original_timber_arm"]
+const HOUSE_AUX_CAP=2
+var house_aux_live:Dictionary={}
+var house_aux_error:=""
+var house_aux_shared:Dictionary={}
+var house_aux_uploads:int=0
+var house_aux_uploaded_keys:Dictionary={}
 const ROLES:Array[String]=["diff","normal","arm"]
 var textures:Dictionary={}
 var material_cache:Dictionary={}
@@ -51,6 +60,7 @@ func reset()->void:
 				row.mesh.set_surface_override_material(row.slot,row.old_override)
 	bound.clear();material_cache.clear();textures.clear();failed.clear();errors.clear()
 	barracks_aux_live.clear();barracks_aux_error="";barracks_aux_shared.clear();barracks_aux_uploads=0;barracks_aux_uploaded_keys.clear()
+	house_aux_live.clear();house_aux_error="";house_aux_shared.clear();house_aux_uploads=0;house_aux_uploaded_keys.clear()
 	model_id=0;next_probe=0;last_upload_frame=-1;r109_house_source_state=0
 
 func _texture(key:String)->bool:
@@ -401,7 +411,7 @@ func _barracks_aux_key(band:String,role:String)->String:
 func _barracks_aux_texture_exact(key:String,t:Texture2D)->bool:
 	return t!=null and t.get_size()==Vector2(2048,2048) and t.resource_name.contains(BARRACKS_AUX_PINS[key].sha)
 
-func _barracks_aux_source(v,key:String)->bool:
+func _barracks_aux_source(v,key:String,consumer:String="barracks")->bool:
 	if textures.has(key):return _barracks_aux_texture_exact(key,textures[key])
 	var pin:Dictionary=BARRACKS_AUX_PINS[key]
 	# R263 already verifies both exact stone original sources. Borrow the
@@ -418,8 +428,12 @@ func _barracks_aux_source(v,key:String)->bool:
 	if raw.size()!=pin.bytes or FileAccess.get_sha256(pin.path)!=pin.sha or image.load_jpg_from_buffer(raw)!=OK or image.get_size()!=Vector2i(2048,2048) or image.generate_mipmaps(key.ends_with("_normal"))!=OK:return false
 	var tex:=ImageTexture.create_from_image(image)
 	if tex==null or tex.get_size()!=Vector2(2048,2048):return false
-	tex.resource_name="R82 exact original 2K paid barracks "+key+" "+str(pin.sha)
-	textures[key]=tex;barracks_aux_uploads+=1;barracks_aux_uploaded_keys[key]=true
+	tex.resource_name="R82 exact original 2K paid "+consumer+" "+key+" "+str(pin.sha)
+	textures[key]=tex
+	if consumer=="housing":
+		house_aux_uploads+=1;house_aux_uploaded_keys[key]=true
+	else:
+		barracks_aux_uploads+=1;barracks_aux_uploaded_keys[key]=true
 	return true
 
 func _barracks_aux_rows(v,i:int)->Array:
@@ -505,8 +519,93 @@ func _barracks_aux_step(v)->bool:
 		return true
 	return false
 
+func _house_aux_rows(v,i:int)->Array:
+	if i<0 or not bound.has(i) or i>=v.sim.sites.size() or house_aux_live.has(i):return []
+	var s:Dictionary=v.sim.sites[i]
+	if s.kind!="housing" or s.owner!=v.seat or s.get("legacy_pad",false) or v.sim.site_footprint(s.kind,s.pos,false).size()!=9:return []
+	var holder:=_eligible(v,i)
+	if holder==null or r109_house_source_state!=1:return []
+	var body:=holder.get_node_or_null("StrongholdHouseBody") as Node3D
+	if body==null or body.scene_file_path!=R109_HOUSE_SOURCE:return []
+	var rows:Array=bound[i]
+	if rows.size()!=8:return []
+	var seen:Dictionary={};var chosen:Array=[]
+	for row:Dictionary in rows:
+		var key:String=str(row.get("r109_house_source_node",""))+"#"+str(row.slot)
+		if seen.has(key) or not R109_HOUSE_ROLES.has(key):return []
+		var p:Dictionary=R109_HOUSE_ROLES[key]
+		var node:=body.get_node_or_null(NodePath(p.node)) as MeshInstance3D
+		var m:StandardMaterial3D=row.material
+		var band:String=row.band
+		if node==null or node!=row.mesh or not node.is_visible_in_tree() or node.layers==0 or node.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY or node.mesh!=row.old_mesh or node.mesh.resource_path!=p.mesh_path or node.transform!=row.old_transform or row.slot!=p.slot or row.role!=p.role or row.triangles!=p.triangles or band!=p.band or m==null or node.get_active_material(row.slot)!=m or not m.normal_enabled or m.normal_texture==null or m.ao_texture==null or m.roughness_texture!=m.ao_texture:return []
+		seen[key]=true
+		if band not in ["timber","dressed"]:continue
+		if m.albedo_texture!=textures.get(band+"_diff") or m.normal_texture!=textures.get(band+"_normal") or m.ao_texture!=textures.get(band+"_arm") or m.normal_texture.get_size()!=Vector2(1024,1024) or m.ao_texture.get_size()!=Vector2(1024,1024):return []
+		chosen.append(row)
+	return chosen if seen.size()==8 and chosen.size()==6 else []
+
+func _house_aux_retire(i:int):
+	if not house_aux_live.has(i):return
+	for rec:Dictionary in house_aux_live[i]:
+		var row:Dictionary=rec.row
+		var node:MeshInstance3D=row.mesh
+		if is_instance_valid(node) and row.slot<node.get_surface_override_material_count() and node.get_surface_override_material(row.slot)==row.material:
+			node.set_surface_override_material(row.slot,rec.prior if node.mesh==row.old_mesh else null)
+		row.material=rec.prior;row.r198_texture_keys=rec.prior_keys
+	house_aux_live.erase(i)
+
+func _house_aux_retire_invalid(v):
+	for i:int in house_aux_live.keys():
+		var holder:Node3D=_eligible(v,i) if Scope.active_view(v) and not v.orientation_suspended and model_id==v.sim.get_instance_id() else null
+		if holder==null or v.sim.sites[i].owner!=v.seat or v.sim.sites[i].kind!="housing":
+			_house_aux_retire(i);continue
+		for rec:Dictionary in house_aux_live[i]:
+			var row:Dictionary=rec.row
+			var n:MeshInstance3D=row.mesh
+			if not is_instance_valid(n) or not n.is_visible_in_tree() or n.mesh!=row.old_mesh or n.transform!=row.old_transform or n.get_active_material(row.slot)!=row.material or n.layers!=rec.layers or n.cast_shadow!=rec.cast_shadow:
+				_house_aux_retire(i);break
+
+func _house_aux_step(v)->bool:
+	if not house_aux_error.is_empty() or house_aux_live.size()>=HOUSE_AUX_CAP or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return false
+	if Engine.get_process_frames()==last_upload_frame or v.r82_environment.forest_work_frame==Engine.get_process_frames():return false
+	for i:int in bound.keys():
+		var rows:=_house_aux_rows(v,i)
+		if rows.is_empty():continue
+		for key:String in HOUSE_AUX_KEYS:
+			if textures.has(key):
+				if not _barracks_aux_texture_exact(key,textures[key]):
+					house_aux_error="existing source identity mismatch "+key;return false
+				if not house_aux_uploaded_keys.has(key):house_aux_shared[key]=true
+				continue
+			last_upload_frame=Engine.get_process_frames()
+			if not _barracks_aux_source(v,key,"housing"):house_aux_error="original 2K source held "+key
+			return true
+		# Six role clones: never alter prior shared base materials.
+		var staged:Array=[]
+		for row:Dictionary in rows:
+			var m:StandardMaterial3D=row.material.duplicate()
+			var band:String=row.band
+			var nkey:String=_barracks_aux_key(band,"normal")
+			var akey:String=_barracks_aux_key(band,"arm")
+			if m==null:house_aux_error="paid housing material clone held";return false
+			m.normal_texture=textures[nkey];m.ao_texture=textures[akey];m.roughness_texture=m.ao_texture
+			var keys:Array[String]=[band+"_diff",nkey,akey]
+			staged.append({"row":row,"prior":row.material,"prior_keys":row.r198_texture_keys,"new":m,"keys":keys,"layers":row.mesh.layers,"cast_shadow":row.mesh.cast_shadow})
+		for rec:Dictionary in staged:rec.row.mesh.set_surface_override_material(rec.row.slot,rec.new)
+		for rec:Dictionary in staged:
+			if rec.row.mesh.get_active_material(rec.row.slot)!=rec.new:
+				for old:Dictionary in staged:old.row.mesh.set_surface_override_material(old.row.slot,old.prior)
+				house_aux_error="actual paid housing role assignment held";return false
+		for rec:Dictionary in staged:
+			rec.row.material=rec.new;rec.row.r198_texture_keys=rec.keys
+		house_aux_live[i]=staged
+		last_upload_frame=Engine.get_process_frames()
+		return true
+	return false
+
 func tick(v)->void:
 	_barracks_aux_retire_invalid(v)
+	_house_aux_retire_invalid(v)
 	if not Scope.active_view(v) or v.staff_overview:return
 	if model_id!=v.sim.get_instance_id():
 		reset();model_id=v.sim.get_instance_id()
@@ -529,6 +628,7 @@ func tick(v)->void:
 	# Private original 2K main masonry, one existing architecture operation.
 	if v.r78_detailed_keep.r263_tick(v):return
 	if _barracks_aux_step(v):return
+	if _house_aux_step(v):return
 	# A single candidate per refresh. Old scene stays rendered until all
 	# candidate-band assets match and native material assignment is atomic.
 	for key in v.facilities.keys():
@@ -609,7 +709,7 @@ func receipt(v)->Dictionary:
 			if int(key)==-1:
 				if _castle_eligible(v)!=null:visible_errors.append({"site":"own_detailed_castle","reason":errors[key]})
 			elif _eligible(v,int(key))!=null:visible_errors.append({"site":int(key),"reason":errors[key]})
-	return {"schema":"vc-r82-native-architecture-material/1","current_onscreen_paid_halls":visible,"current_onscreen_castle_roles":castle_rows,"current_onscreen_errors":visible_errors,"loaded_exact_maps":textures.keys(),"barracks_original_aux":{"current_sites":barracks_aux_live.keys(),"actual_new_texture_uploads":barracks_aux_uploads,"actual_shared_source_keys":barracks_aux_shared.keys(),"error":barracks_aux_error,"cap":BARRACKS_AUX_CAP},"source_errors":failed.duplicate(),"actual_raster_verified":false,"phone_verified":false}
+	return {"schema":"vc-r82-native-architecture-material/1","current_onscreen_paid_halls":visible,"current_onscreen_castle_roles":castle_rows,"current_onscreen_errors":visible_errors,"loaded_exact_maps":textures.keys(),"barracks_original_aux":{"current_sites":barracks_aux_live.keys(),"actual_new_texture_uploads":barracks_aux_uploads,"actual_shared_source_keys":barracks_aux_shared.keys(),"error":barracks_aux_error,"cap":BARRACKS_AUX_CAP},"house_original_aux":{"current_sites":house_aux_live.keys(),"actual_new_texture_uploads":house_aux_uploads,"actual_shared_source_keys":house_aux_shared.keys(),"error":house_aux_error,"cap":HOUSE_AUX_CAP},"source_errors":failed.duplicate(),"actual_raster_verified":false,"phone_verified":false}
 
 
 func _castle_eligible(v)->Node3D:

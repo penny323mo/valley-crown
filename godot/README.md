@@ -886,3 +886,59 @@ zero current detailed site; return tick326 rebound using same four-upload
 cache and model. Source maps CC0 original, no new asset files or upscale.
 Native dependent parser and actual proof exit0; no raster/GPU/Web/phone
 performance claim, no claim all building materials are 2K.
+
+### Native current-visibility stamp update processing
+
+DirtySight now computes each exact ordered radius offset template once per
+synchronous `apply`, preserving original edge clipping and source ordering.
+A cleared packed scratch mark array retains exact first-touched index order
+rather than repeatedly hashing the same cells; it is cleared before every
+return/reset and stores no persistent sight or path answer. Real native
+R102 title Start→240 normal scout/retreat ticks→actual pause/Return→fresh 4P
+Start→240 ticks. Across both, 460 actual changed-source applies, 204 genuine
+union revisions, 6,264 actual changed cells; a test-only original shadow
+ran on the same actual source sequence. Every return/coverage/stamp/current/
+explored/pixels/revision/ordered changed_indices and scratch-clear state
+exact, zero mismatch. Full raw and converted minimap CPU oracle, marker and
+palette stats also exact to prior actual run. Same-sequence observed per-call
+aggregate original/candidate 6P1,022→635ms,4P927→594ms; max113,569-byte marks.
+Corrected private-env actual run exit0/no diagnostics; earlier pre-title
+launch failed because runtime HOME/XDG were not writable, not product proof.
+No iPhone/FPS or GPU raster claim; no hidden visibility or gameplay change.
+
+### Native R102 paid home facility defense outside entry circle
+
+A genuinely completed paid owned home facility can lie outside the old
+native AI entry-threat radius14. Exact standard R102 now also recognizes a
+current-visible hostile military actor actually in native attack range of
+such a current-visible owned home facility, with original entry-threat
+priority and protected expedition/supply guard exclusion unchanged.
+Actual normal paid native barracks70W at(-72,46), entry distance27,
+full home footprint visible; paid center flag15F25W guard44. Tick442 real
+visible enemy17 at(-69,43), entry distance24, native barracks damage220→208.
+Old home danger=false/defender=-1; candidate detects danger and real defender45
+issues native attack, tick443 enemy95→70.3HP, bank/guard44 at center unchanged.
+Actual raider later moved to(-69,35), still live/visible outside actual
+facility range; tick455 threat cleared. Actual near-entry regression:
+raider walked to distance4, tick497 original castle_home_defend invoked,
+defender45 attacks17, guard44 unchanged. Actual R218 old remote behavior
+preserved. Four native fixture runs exit0; no model/combat/fee/fog change,
+no hidden target mode read or full match claim.
+
+### Native four-player paid houses original timber and ashlar detail
+
+The existing exact paid R109 Warden Tevy house now shares the already
+verified matching original 2K timber/ashlar normal and ARM maps on six
+role materials (1,088 timber +114 dressed stone =1,202 triangles); prior
+2K diffuse retained, old auxiliary derivatives replaced only in the exact
+current visible paid 9-cell site. Existing thatch and daub/plaster remain
+unchanged, the latter with no matching full original available; no full
+house 2K claim or upscale. True 4P paid45W house worker1 at(70,-22) site3
+completed169 ticks. Actual tick242 six exact material rows original2K
+aux on same mesh/pose/UV/layers/shadow/base cache, two new texture uploads
+frames126–127/ticks240–241; existing shared actual source retained. Real
+camera leave tick243 restored all six base materials, zero bound site;
+return256 re-bound from same two-upload cache/model. Thatch/daub remained
+same existing material. Actual native parser/paid proof exit0, no raster,
+Web/phone or whole house HD performance claim. Cap2 current house sites,
+no new asset bytes or license change.
