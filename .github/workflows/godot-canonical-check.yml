@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       private_web_diagnostic:
-        description: 'One private loopback diagnostic: narrow range or complete official TPZ'
+        description: 'Private 4P and 6P browser check: narrow range or complete official TPZ'
         required: true
         type: choice
         default: range
@@ -25,7 +25,7 @@ concurrency:
 jobs:
   native-smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: ${{ github.event_name == 'workflow_dispatch' && 17 || 10 }}
     steps:
       - name: Check out canonical Godot source only
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -370,9 +370,9 @@ jobs:
           print(prefix + json.dumps(records[0], ensure_ascii=False, sort_keys=True))
           PYTHON
 
-      - name: Manual-only private Web renderer diagnostic
+      - name: Manual-only private Web browser checks (4P and 6P)
         if: ${{ github.event_name == 'workflow_dispatch' }}
-        timeout-minutes: 7
+        timeout-minutes: 12
         shell: bash
         env:
           VC_TEMPLATE_MODE: ${{ inputs.private_web_diagnostic }}
@@ -387,7 +387,62 @@ jobs:
           web="$project/web"
           scratch="$RUNNER_TEMP/valley-crown-manual-web"
           test ! -e "$scratch"
-          mkdir -p "$scratch/output"
+          mkdir -p "$scratch/output" "$scratch/artifact"
+          # Always retain a concise HOLD report, even if export or either
+          # browser process fails before emitting its own result. No game
+          # file or raw log ever enters this exact artifact directory.
+          stage="preflight"
+          write_report() {
+            local rc="$1"
+            set +e
+            python3 - "$scratch" "$GITHUB_SHA" "$stage" "$rc" <<'PYTHON'
+          import hashlib,json,pathlib,re,sys
+          root=pathlib.Path(sys.argv[1]); commit,stage,rc=sys.argv[2],sys.argv[3],int(sys.argv[4])
+          def safe(text):
+              text=re.sub(r"https?://[^\s)\]\"']+", '[url]', text)
+              text=re.sub(r"(?:file://)?/(?:home|tmp|opt|runner|workspace|__w)/[^\s)\]\"']+", '[local-path]', text)
+              text=re.sub(r'(?i)\b(?:Bearer|token|password|secret|authorization)\s*[:= ]\s*[^\s,;]+','[redacted]',text)
+              return re.sub(r'[A-Za-z0-9_+/-]{100,}={0,2}','[long-value]',text)[:400]
+          modes=[]
+          for mode in (4,6):
+              p=root/f"browser-{mode}p"/"mode-report.json"; exit_file=root/f"browser-{mode}p.exit"
+              try: r=json.loads(p.read_text())
+              except (OSError,ValueError): r={"mode":mode,"status":"HOLD","reason":"Mode report unavailable; browser not started or timed out.","screenshots":{}}
+              try: mode_exit=int(exit_file.read_text())
+              except (OSError,ValueError): mode_exit=None
+              valid=True
+              if r.get("mode")!=mode or (r.get("status")=="PASS" and r.get("commit")!=commit) or r.get("commit") not in (None,commit):
+                  r={"mode":mode,"status":"HOLD","reason":"Mode or commit mismatch.","screenshots":{}}
+              if r.get("status")=="PASS":
+                  valid=mode_exit==0 and r.get("fresh_chrome_profile") is True and r.get("start_taps")==1 and r.get("error_count")==0 and (r.get("battle") or {}).get("tick_advanced") is True
+                  for label in ("title","battle"):
+                      shot=(r.get("screenshots") or {}).get(label,{})
+                      name=f"{label}-{mode}p.png"; f=root/"artifact"/name
+                      try:
+                          raw=f.read_bytes()
+                          valid=valid and shot.get("file")==name and shot.get("actual_cdp_capture") is True and shot.get("bytes")==len(raw) and raw.startswith(bytes.fromhex("89504e470d0a1a0a")) and shot.get("sha256")==hashlib.sha256(raw).hexdigest()
+                      except OSError: valid=False
+                  if not valid: r["reason"]="Browser exit, tick, commit, error or actual screenshot verification failed."
+              if r.get("status")!="PASS" or not valid: r["status"]="HOLD"
+              r["process_exit"]=mode_exit
+              modes.append(r)
+          out={"schema":"vc-private-browser-report/2","commit":commit,"status":"PASS" if rc==0 and all(r.get("status")=="PASS" for r in modes) else "HOLD","last_step":stage,"manual_exit":rc,"modes":modes,"public":False,"physical_iPhone_tested":False}
+          try:
+              files=json.loads((root/"official-export-pins.json").read_text())["files"]
+              out["official_export"]={"total_bytes":sum(x["bytes"] for x in files.values()),"files":files}
+          except (OSError,ValueError,KeyError,TypeError): pass
+          try:
+              errors=[safe(line) for line in (root/"export.log").read_text(errors="replace").splitlines() if re.search(r'(?:SCRIPT ERROR:|ERROR:|Parse Error:|Fatal:|Failed to )',line)]
+              out["export_error_excerpt_count"]=len(errors);out["export_error_excerpts"]=errors[:20]
+          except OSError: pass
+          dest=root/"artifact"/"report.json";temp=dest.with_suffix(".tmp")
+          temp.write_text(json.dumps(out,indent=2,ensure_ascii=False)+"\n");temp.replace(dest)
+          raise SystemExit(0 if out["status"]=="PASS" else 1)
+          PYTHON
+            local report_rc=$?
+            if [[ "$rc" == 0 && "$report_rc" != 0 ]]; then exit 1; fi
+          }
+          trap 'write_report "$?"' EXIT
           export HOME="$RUNNER_TEMP/valley-crown-smoke-home"
           export XDG_CACHE_HOME="$HOME/cache"
           export XDG_CONFIG_HOME="$HOME/config"
@@ -404,9 +459,11 @@ jobs:
           if test "$VC_TEMPLATE_MODE" = full; then disk_min=3221225472; acquire_limit=150; else disk_min=1073741824; acquire_limit=55; fi
           test "$disk" -ge "$disk_min" || { echo "VC_MANUAL_WEB HOLD disk-preflight"; exit 1; }
           template="$XDG_DATA_HOME/godot/export_templates/4.6.3.stable/web_nothreads_release.zip"
+          stage="template_acquisition"
           timeout --signal=TERM --kill-after=3s "${acquire_limit}s" python3 "$web/get_official_web_template.py" "$VC_TEMPLATE_MODE" "$template" "$scratch"
           printf '%s  %s\n' 1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9 "$template" | sha256sum --check --strict
-          if ! timeout --signal=TERM --kill-after=5s 70s "$GODOT_BIN" --headless --path "$project" --export-release Web "$scratch/output/index.html" > "$scratch/export.log" 2>&1; then
+          stage="web_export"
+          if ! timeout --signal=TERM --kill-after=5s 90s "$GODOT_BIN" --headless --path "$project" --export-release Web "$scratch/output/index.html" > "$scratch/export.log" 2>&1; then
             echo "VC_MANUAL_WEB HOLD export_failed (private log not uploaded)"
             exit 1
           fi
@@ -425,5 +482,55 @@ jobs:
           pathlib.Path(sys.argv[2]).write_text(json.dumps({'files':rows},indent=2))
           print('VC_MANUAL_WEB OFFICIAL_EXPORT '+json.dumps({'files':rows}))
           PYTHON
-          timeout --signal=TERM --kill-after=3s 20s python3 "$web/prepare_private_pack_adoption.py" "$scratch/output" "$scratch/official-export-pins.json" "$scratch/private-stage" --custom-template "$web/private_loader.html"
-          timeout --signal=TERM --kill-after=5s 165s node "$web/manual_web_cdp.mjs" "$scratch/private-stage" "$scratch/private-stage-receipt.json" "$scratch" "$chrome"
+          stage="private_staging"
+          timeout --signal=TERM --kill-after=3s 25s python3 "$web/prepare_private_pack_adoption.py" "$scratch/output" "$scratch/official-export-pins.json" "$scratch/private-stage-4p" --custom-template "$web/private_loader.html"
+          timeout --signal=TERM --kill-after=3s 25s python3 "$web/prepare_private_pack_adoption.py" "$scratch/output" "$scratch/official-export-pins.json" "$scratch/private-stage-6p" --custom-template "$web/private_loader.html" --private-six
+          # One export, two independent cold Chrome profiles, no retries.
+          # Continue to the other mode on failure; never report overall PASS
+          # unless both actual browser tests complete successfully.
+          failed=0
+          for mode in 4 6; do
+            stage="browser_${mode}p"
+            set +e
+            timeout --signal=TERM --kill-after=5s 205s node "$web/manual_web_cdp.mjs" "$scratch/private-stage-${mode}p" "$scratch/private-stage-${mode}p-receipt.json" "$scratch/browser-${mode}p" "$chrome" "$mode" "$scratch/artifact"
+            mode_rc=$?
+            set -e
+            printf '%s\n' "$mode_rc" > "$scratch/browser-${mode}p.exit"
+            if [[ "$mode_rc" != 0 ]]; then failed=1; fi
+          done
+          stage="browser_checks_complete"
+          exit "$failed"
+
+      - name: Preserve concise manual HOLD report if browser step was interrupted
+        if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'penny323mo' && github.triggering_actor == 'penny323mo' && github.run_attempt == 1 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/valley-crown-manual-web" "$GITHUB_SHA" <<'PYTHON'
+          import json,pathlib,sys
+          root=pathlib.Path(sys.argv[1]);commit=sys.argv[2]; dest=root/"artifact"/"report.json"
+          if dest.exists(): raise SystemExit(0)
+          dest.parent.mkdir(parents=True,exist_ok=True)
+          modes=[]
+          for mode in (4,6):
+              try: r=json.loads((root/f"browser-{mode}p"/"mode-report.json").read_text())
+              except (OSError,ValueError): r={"mode":mode,"status":"HOLD","reason":"Browser test was not completed.","screenshots":{}}
+              if r.get("mode")!=mode or r.get("commit")!=commit: r={"mode":mode,"status":"HOLD","reason":"Mode or commit unavailable/mismatch.","screenshots":{}}
+              if r.get("status")!="PASS": r["status"]="HOLD"
+              modes.append(r)
+          dest.write_text(json.dumps({"schema":"vc-private-browser-report/2","commit":commit,"status":"HOLD","reason":"Manual browser step never reached final report.","modes":modes,"public":False,"physical_iPhone_tested":False},indent=2,ensure_ascii=False)+"\n")
+          PYTHON
+
+      - name: Retain only private browser screenshots and report (7 days)
+        if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'penny323mo' && github.triggering_actor == 'penny323mo' && github.run_attempt == 1 }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: private-browser-4p-6p-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/valley-crown-manual-web/artifact/report.json
+            ${{ runner.temp }}/valley-crown-manual-web/artifact/title-4p.png
+            ${{ runner.temp }}/valley-crown-manual-web/artifact/battle-4p.png
+            ${{ runner.temp }}/valley-crown-manual-web/artifact/title-6p.png
+            ${{ runner.temp }}/valley-crown-manual-web/artifact/battle-6p.png
+          retention-days: 7
+          if-no-files-found: warn

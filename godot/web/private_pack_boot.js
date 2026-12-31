@@ -4,6 +4,7 @@
 'use strict';
 const PINS=__EXACT_PRIVATE_PINS__;
 const CONFIG=__EXACT_OFFICIAL_CONFIG__;
+const PRIVATE_USER_ARGS=__EXACT_PRIVATE_USER_ARGS__;
 const ck=(v,m)=>{if(!v)throw Error('Private R179 HOLD: '+m);};
 const canvas=document.getElementById('canvas');
 const custom=!!document.getElementById('loading');
@@ -24,6 +25,7 @@ try {
  ck(canvas&&status&&bar&&notice&&(!custom||title&&count&&detail&&retry),'matched native loading UI');
  if(retry)retry.addEventListener('click',()=>location.reload(),{once:true});
  ck(CONFIG.args.length===0&&CONFIG.gdextensionLibs.length===0&&!CONFIG.serviceWorker&&CONFIG.experimentalVK===false,'exact default config');
+ ck(Array.isArray(PRIVATE_USER_ARGS)&&(JSON.stringify(PRIVATE_USER_ARGS)===JSON.stringify(['--vc-four-startup-memory-probe'])||JSON.stringify(PRIVATE_USER_ARGS)===JSON.stringify(['--vc-four-startup-memory-probe','--r272-private-six-balanced-web'])),'exact private diagnostic args');
  ck(CONFIG.executable===PINS.stem&&CONFIG.fileSizes[PINS.pack.path]===PINS.pack.bytes&&CONFIG.fileSizes[PINS.wasm.path]===PINS.wasm.bytes,'exact official byte count');
  ck(typeof Engine==='function'&&Engine.getMissingFeatures({threads:false}).length===0,'actual native web requirements');
  status.style.visibility='visible';bar.hidden=false;bar.style.display='block';bar.removeAttribute('value');notice.hidden=true;notice.style.display='none';if(retry)retry.hidden=true;
@@ -52,9 +54,9 @@ try {
  pack=null;
  proof.actualPackAdoption={...adopted,actualExternalRefDropped:true,actualPackPreloadQueueUsed:false,actualWasmVerifiedBeforePack:true,actualHeapOrRSSMeasured:false,originalHttpPath:PINS.pack.path};
  phase('pack_adopted');
- // Manual start, not startGame; exactly one private opt-in user arg after
+ // Manual start, not startGame; exact private diagnostic user args after
  // separator, no public/default args or native gameplay authority changed.
- await e.start({args:['--main-pack',alias,'--','--vc-four-startup-memory-probe'],mainPack:alias});
+ await e.start({args:['--main-pack',alias,'--',...PRIVATE_USER_ARGS],mainPack:alias});
  phase('native_ready');status.remove();canvas.focus({preventScroll:true});
 } catch(err){displayHold(err);}
 })();

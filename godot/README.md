@@ -196,19 +196,16 @@ remains unchanged.
 
 Normal Main pushes still run the existing 12 native checks only, with the
 same single workflow, 10-minute job cap and concurrency cancellation.
-For a specifically authorized one-time private renderer diagnosis, the
+For a specifically authorized one-time private browser check, the
 owner `penny323mo` may manually run that same workflow on main, first
 attempt only, selecting `range` (strict bounded HTTP 206 exact verified
 official template member) or `full` (explicitly elected complete official
 TPZ download with pinned hash). A failed range request will not silently
-download the full package. The step exports locally on the runner, verifies
-all nine exported files, stages the loopback-only pinned direct-adoption
-transport separately, opens one actual Chromium viewport and attempts one
-real native Start. It prints only compact metrics, phase/state evidence
-and digest-only screenshot results. No artifacts, game files or screenshot
-pixels are uploaded, no new release/Pages/Vercel deployment, no automatic
-retry, and no involvement on normal push runs. A diagnostic HOLD is not
-a browser gameplay pass, nor an actual iPhone test.
+download the full package. See the instruction 3 section at the end of
+this file: the manual run now checks 4P and 6P separately, with actual
+screenshots and a seven-day report artifact. No game files, release,
+Pages/Vercel deployment, automatic retry or involvement on normal push
+runs. A diagnostic HOLD is not a gameplay pass or actual iPhone test.
 
 ### Native six-player AI paid repair after combat
 
@@ -1970,3 +1967,23 @@ Earlier real insufficient wood fixture bank141/36/64 correctly hid
 unaffordable batch; HOLD retained, no bank injection. Existing cross-hall
 priority and 4P/Web source scope remain unchanged (not rerun).
 No cost or production changes, physical phone/Web/raster unverified.
+
+### Owner-requested private browser validation (instruction 3)
+
+The existing `Godot canonical check` workflow remains the single automatic
+main push check. Its owner-dispatched private Web diagnostic is now intended
+to exercise both 4P and 6P against the same freshly exported canonical source,
+with isolated cold browser sessions and real native title controls. The 6P
+private Web route uses the already-admitted R218 balanced geometry/model
+and exact manifest gate (not the default R102 native route). No public
+admission, default launcher, publishing workflow or production setting
+is changed by this diagnostic.
+
+The manual workflow will report the exact commit, download bytes, time
+to title and battle, whether the real simulation advances, and observed
+errors. Only actual title and battlefield PNGs plus the short report
+are eligible for the seven-day diagnostic artifact; the game package
+is not an artifact. This change is test infrastructure, not proof of a
+new successful browser run. The prior hosted 4P smoke at e1a0227 and the
+clean export/native-package checks are distinct. Actual latest 4P/6P
+browser and iPhone device results remain unverified pending the run.
