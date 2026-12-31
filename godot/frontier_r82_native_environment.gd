@@ -97,9 +97,13 @@ func reset():
 func _normal(role:String)->Texture2D:
 	var source:Dictionary=NORMALS[role]
 	var path:String=ROOT+source.file;var bytes:=FileAccess.get_file_as_bytes(path)
-	if bytes.size()!=source.bytes or FileAccess.get_sha256(path)!=source.sha:return null
+	if bytes.size()!=source.bytes:return null
+	var hash_ctx:=HashingContext.new();hash_ctx.start(HashingContext.HASH_SHA256);hash_ctx.update(bytes)
+	if hash_ctx.finish().hex_encode()!=source.sha:return null
 	var im:=Image.new()
 	if im.load_jpg_from_buffer(bytes)!=OK or im.get_width()!=2048 or im.get_height()!=2048:return null
+	# Release exact encoded input before building/uploading normal mipmaps.
+	bytes.clear()
 	if im.generate_mipmaps(true)!=OK:return null
 	return ImageTexture.create_from_image(im)
 

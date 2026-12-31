@@ -756,7 +756,9 @@ func _show_lab_menu():
 func start_lab(count:int,wide:bool)->bool:
 	if count!=4 or not wide or not title_active or transition_pending or r148_continue_busy:return false
 	r118_last_manual.clear();r148_last_restore.clear()
+	_vc_startup_memory_probe("model_before")
 	var r:=SpacingEntry.start(SpacingScope.PRESET,count,session_seed)
+	_vc_startup_memory_probe("model_after")
 	last_start={"entry":r.get("ok",false),"error":r.get("error",""),"controller":SpacingScope.controller(r.get("model"),r.get("bot")),"precinct":Precinct.ready(),"grand_controls":GrandControls.assets_ready(),"storehouse":StorehouseArt.prepare()}
 	if not last_start.entry or not last_start.controller or not last_start.precinct or not last_start.grand_controls or not last_start.storehouse:
 		if is_instance_valid(lab_status):lab_status.text="四人地圖未能建立｜未修改存檔"
@@ -767,6 +769,7 @@ func start_lab(count:int,wide:bool)->bool:
 	# Build real view with old controller selection and old save UI disabled.
 	enable_bots=false
 	var ok:=rebuild_map_view("grand_estates_realm","stronghold")
+	_vc_startup_memory_probe("rebuild_return")
 	last_start["rebuild"]=ok
 	if not ok:
 		_show_lab_menu();lab_status.text="未能重建四人戰場";return false
@@ -1195,8 +1198,11 @@ func draw_ground(town_court:bool=false):
 		super.draw_ground(town_court);return
 	terrain_art=R53RegionalTerrain.new()
 	world.add_child(terrain_art.build(sim.map,CELL,sight_texture,true,true,true,true,true,false,true,true))
+	_vc_startup_memory_probe("terrain_base_after")
 	r70_native_hd.bind_ground(self)
+	_vc_startup_memory_probe("ground_diffuse_after")
 	r82_environment.bind_ground(self)
+	_vc_startup_memory_probe("ground_normals_after")
 
 const R249BattleCues=preload("res://frontier_r249_native_battle_cues.gd")
 var r249_battle_cues=R249BattleCues.new()

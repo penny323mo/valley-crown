@@ -101,3 +101,39 @@ settings, or change the public R15 trial. Do not publish without owner approval.
   no Web battle/tick was confirmed and the cause is not established. Native
   headless 4P and 6P start/tick checks passed. No physical iPhone test or new
   public release.
+
+### Six-player AI and private startup diagnostic
+
+The canonical R102 six-player AI now uses the same authenticated authored
+scenario coordinates as the already gated R218 route. Previously its inherited
+ring treated all six keeps as (0,0) and could treat a hidden enemy keep as
+visible when a scout saw the map centre. A native model reproduction confirmed
+that failure; the candidate verified all six unique keeps and 18 valid
+shoulders, kept hidden enemies unknown, issued an actual AI scout order,
+moved a real spearman along a 52-cell route and identified the enemy only
+when the actual keep became visible. The same bounded test passed R218.
+No new attack, movement, fog, economy or save rules were added.
+
+Same-byte texture decode now clears encoded input before mip processing/upload
+and hashes the already-read bytes for the two terrain helpers. No resolution,
+digest, source art or mip rule changes. Actual integrated private Web export
+succeeded: 268,313,572-byte PCK, 306,464,339-byte total. The private startup
+transport tooling in `web/` is opt-in, loopback-only and cannot change default
+Web admission. It verifies all original exported files and the exact Godot
+4.6.3 engine JS, creates a separate direct-adoption stage without modifying
+the original PCK/WASM, and records private startup phase diagnostics.
+An actual stage was prepared from the actual export; browser execution was
+held before opening because available memory (2,180,956,160 bytes; no swap)
+was below the conservative 3 GiB diagnostic guard. No renderer crash cause,
+Web battle fix, actual runtime adoption, GPU-memory savings or iPhone support
+has been established by this step. Do not deploy the private stage.
+
+Example (private output and a locally recorded JSON receipt with exact
+`files` names, byte sizes and SHA-256 for all nine export files):
+
+```sh
+python3 godot/web/prepare_private_pack_adoption.py private-web export-receipt.json private-adoption --custom-template godot/web/private_loader.html
+```
+
+Only run the resulting `private-adoption.html` via local loopback for
+diagnostics; do not upload the stage or modify the official export.

@@ -26,10 +26,14 @@ func exact_texture(role:String)->Texture2D:
  if textures.has(role):return textures[role]
  var pin:Dictionary=PINS[role];var path:String=FOLDER+pin.file
  var raw:=FileAccess.get_file_as_bytes(path)
- if raw.size()!=pin.bytes or FileAccess.get_sha256(path)!=pin.sha:return null
+ if raw.size()!=pin.bytes:return null
+ var hash_ctx:=HashingContext.new();hash_ctx.start(HashingContext.HASH_SHA256);hash_ctx.update(raw)
+ if hash_ctx.finish().hex_encode()!=pin.sha:return null
  var image:=Image.new()
  var decoded:Error=image.load_png_from_buffer(raw) if pin.png else image.load_jpg_from_buffer(raw)
  if decoded!=OK or image.get_width()!=pin.size or image.get_height()!=pin.size:return null
+ # Exact decode is complete; do not retain encoded bytes across mip/upload.
+ raw.clear()
  if image.generate_mipmaps(role.ends_with("_normal"))!=OK:return null
  var result:=ImageTexture.create_from_image(image)
  if result==null or result.get_width()!=pin.size or result.get_height()!=pin.size:return null

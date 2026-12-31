@@ -1517,7 +1517,14 @@ func _apply_realm_session(r:Dictionary)->bool:
 	realm_difficulty="recovery" if r.kind=="recovery" else ("practice" if r.kind.ends_with("easy") else "normal")
 	return rebuild_map_view(sim.economy_profile,"stronghold",r)
 
+# Explicit private diagnostic only. Release-template counters may be zero.
+# No memory estimate is treated as an actual GPU/browser allocation sample.
+func _vc_startup_memory_probe(phase:String)->void:
+	if not OS.has_feature("web") or "--vc-four-startup-memory-probe" not in OS.get_cmdline_user_args() or get_script()==null or get_script().resource_path!="res://frontier_r51_spacing_view.gd":return
+	print("VC_FOUR_STARTUP_MEMORY ",JSON.stringify({"phase":phase,"ms":Time.get_ticks_msec(),"frame":Engine.get_process_frames(),"godot_static_bytes":Performance.get_monitor(Performance.MEMORY_STATIC),"godot_object_count":Performance.get_monitor(Performance.OBJECT_COUNT),"godot_resource_count":Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT),"counters_may_be_unavailable_in_release":true}))
+
 func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->bool:
+	_vc_startup_memory_probe("rebuild_enter")
 	placement_ui_feedback.clear()
 	if title_active and not title_stage_probe.is_empty():
 		title_stage_probe["build_frame"]=Engine.get_process_frames()
@@ -1644,7 +1651,9 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 		focus=Vector3(restored.memory.focus[0],0.,restored.memory.focus[1])
 		camera.size=restored.memory.zoom
 	pan(Vector3.ZERO)
+	_vc_startup_memory_probe("flora_before")
 	flora.load_assets()
+	_vc_startup_memory_probe("flora_after")
 	var town_match:=compact_town_court_enabled() and realm_masonry_art and stronghold_dev and realm_difficulty=="normal" and (CompactV2Layout.valid_model(sim) or compact_unified_mechanics_active())
 	var town_budget_mode:String=PRODUCT_TOWN_BUDGET_MODE if town_match and compact_unified_city_art_enabled() else "off"
 	if town_match and not TownCourt.all_footprints(sim.map,CELL,town_budget_mode):
@@ -1654,7 +1663,9 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 		if not TownCourt.all_footprints(sim.map,CELL,town_budget_mode):
 			push_warning("Optional authentic town court kept closed: "+TownCourt.failure)
 			town_match=false
+	_vc_startup_memory_probe("terrain_before")
 	draw_ground(town_match)
+	_vc_startup_memory_probe("terrain_after")
 	if town_match and not terrain_art.town_court_ground_enabled:town_match=false
 	var curtain_match:=compact_curtain_art_enabled() and stronghold_dev and realm_difficulty=="normal" and (CompactV2Layout.valid_model(sim) or compact_unified_mechanics_active())
 	# Fail closed for the whole match, not whichever seat happens to fail:
@@ -1662,6 +1673,7 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 	if curtain_match and not CurtainCompound.all_footprints(sim.map,CELL):
 		push_warning("Optional curtain art kept closed: "+CurtainCompound.failure)
 		curtain_match=false
+	_vc_startup_memory_probe("keeps_before")
 	for player in sim.players:
 		var base=Node3D.new()
 		world.add_child(base)
@@ -1685,6 +1697,8 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 		label.position.y=4.0 if stronghold_dev else 3.25
 		base.add_child(label)
 		keep_views[player.seat]=base
+		_vc_startup_memory_probe("keep_"+str(player.seat)+"_after")
+	_vc_startup_memory_probe("stocks_before")
 	var stock_art:=StockArt.new()
 	var grove_material:ShaderMaterial=terrain_art._material(false,true)
 	for pile in sim.stock:
@@ -1747,6 +1761,7 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 				2:
 					mount_realm_stock(stock_art,pile,p,2)
 		resource_views[pile.id]=world.get_children().slice(first)
+	_vc_startup_memory_probe("stocks_after")
 	for i in sim.outposts.size():
 		var p=where(sim.outposts[i].pos)
 		var marker:=landmarks.create(i==0,Vector2(p.x,p.z).normalized())
@@ -1779,7 +1794,9 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 	var rally_ink:StandardMaterial3D=rally_marker.material_override
 	rally_ink.albedo_color=Color("#a9e1c7")
 	rally_marker.hide()
+	_vc_startup_memory_probe("ui_before")
 	make_ui()
+	_vc_startup_memory_probe("ui_after")
 	if not restored.is_empty():
 		for index:int in restored.memory.towers:update_enemy_tower_memory(index,true)
 		if practice_guide!=null:
@@ -1795,7 +1812,9 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 	# Opt-in changes only existing fog emission and never visibility authority.
 	if r95_realm_visuals() and not terrain_art.set_cloud_shroud(true):
 		push_error("R95 cloud asset unavailable; retaining prior atmosphere")
+	_vc_startup_memory_probe("initial_refresh_before")
 	refresh(0.0)
+	_vc_startup_memory_probe("initial_refresh_after")
 	if not restored.is_empty():set_match_paused(true)
 	return true
 

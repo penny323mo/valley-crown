@@ -11,6 +11,8 @@ static func _asset(path:String,expected:String,w:int,h:int,jpeg:bool)->Texture2D
  var img:=Image.new()
  var error:int=img.load_jpg_from_buffer(bytes) if jpeg else img.load_png_from_buffer(bytes)
  if error!=OK or img.get_width()!=w or img.get_height()!=h:return null
+ # Decode completed synchronously; encoded source need not overlap mips/upload.
+ bytes.clear()
  img.generate_mipmaps()
  var result:=ImageTexture.create_from_image(img)
  cache[path]=result

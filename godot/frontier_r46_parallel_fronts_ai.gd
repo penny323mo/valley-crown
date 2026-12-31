@@ -7,15 +7,16 @@ var parallel_growth=ParallelGrowth.new()
 func _lab_model(g)->bool:
 	return g!=null and g.get_script()==ParallelModel and g.players.size()==6 and g.parallel_identity_matches() and g.openlands_enabled() and g.roster_enabled() and g.satellite_enabled()
 
-# Balanced axial R218 uses authored reflected rows, not the inherited ring.
-# The legacy ring helper resolves every keep to (0,0) because base_ring=0;
+# Both canonical R102 and balanced axial R218 use authored reflected rows,
+# not the inherited ring. Both have base_ring=0, so the legacy helper
+# resolves every keep to (0,0);
 # its scout points also cluster in the centre. Return only STATIC public
 # scenario anchors from the authenticated map. Inherited visibility checks
 # must still reveal the actual keep before reading its live health or issuing
 # an attack; native order_move remains the sole legal path authority.
 func _r284_authored_assault_scope(i:int)->bool:
 	var g=match_state
-	return i>=0 and i<6 and _lab_model(g) and g.r218_identity() and g.map.get_script()==ParallelModel.ParallelMap and g.map.seats.size()==6 and g.map.home_muster_cells.size()==6
+	return i>=0 and i<6 and _lab_model(g) and (g.r218_identity() or (g.open_identity==ParallelModel.PARALLEL_MODEL_ID and g.map.mirror_layout_id==ParallelModel.ParallelMap.CANDIDATE_ID and g.map.base_ring==0 and g.map.hex and g.map.width==337 and g.map.radius==168)) and g.map.get_script()==ParallelModel.ParallelMap and g.map.seats.size()==6 and g.map.home_muster_cells.size()==6
 
 func _known_keep_cell(i:int)->Vector2i:
 	if not _r284_authored_assault_scope(i):return super._known_keep_cell(i)
