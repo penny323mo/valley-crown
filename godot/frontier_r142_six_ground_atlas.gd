@@ -121,16 +121,31 @@ func routes_build()->bool:
 	return primary_count==18
 
 
+# R102 is already the exact canonical 3v3 native geometry. Its road
+# raster may reuse the original R218 presentation, but never the R218
+# manifest or Web admission. The rest of static_masks validates the
+# real selected map's 109 exact resource masks.
+func native_r102_road_profile(map_layout)->bool:
+	return not OS.has_feature("web") and map_layout!=null and map_layout.get_script()==ParallelMap and map_layout.candidate_ready and map_layout.mirror_layout_id==ParallelMap.CANDIDATE_ID and map_layout.width==337 and map_layout.hex
+
+func exact_road_profile(map_layout)->bool:
+	if map_layout==null or map_layout.get_script()!=ParallelMap or not map_layout.candidate_ready or map_layout.width!=337 or not map_layout.hex:return false
+	return native_r102_road_profile(map_layout) or (map_layout.mirror_layout_id==ParallelMap.R218_ID and ParallelMap.r218_variant_requested())
+
 func build(map_layout,scale_unit:float)->bool:
 	r289_road_image=null;r289_road_atlas=null;r289_road_width=0
 	r331_track_valid=false;r331_primary_writes=0;r331_feeder_writes=0
-	# Exact alternate R218 (native or private R272 Web); legacy six remains
-	# byte-identical in raster resolution and its original shader profile.
-	if map_layout.get_script()==ParallelMap and map_layout.mirror_layout_id==ParallelMap.R218_ID and ParallelMap.r218_variant_requested() and map_layout.width==337 and map_layout.hex:
+	# Exact native R102 + pre-existing alternate R218. No new Web route,
+	# new source image or change to the ordinary 337² native legal mask.
+	if exact_road_profile(map_layout):
 		r289_road_width=map_layout.width*R289_ROAD_SUBDIVISION
 		r289_road_image=Image.create(r289_road_width,r289_road_width,false,Image.FORMAT_RGBA8)
-		if r289_road_image==null:return false
-		r289_road_image.fill(Color(0.,0.,0.,0.))
+		if r289_road_image==null:
+			r289_road_width=0
+			# Optional new R102 atlas allocation must not forfeit its
+			# original native 2K material or coarse legal road fallback.
+			if not native_r102_road_profile(map_layout):return false
+		else:r289_road_image.fill(Color(0.,0.,0.,0.))
 	if not super.build(map_layout,scale_unit):
 		r289_road_image=null;r289_road_width=0;return false
 	if r289_road_image!=null:

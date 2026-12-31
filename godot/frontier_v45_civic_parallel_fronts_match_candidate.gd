@@ -218,8 +218,52 @@ func _r218_verify_actual_service()->bool:
 # The target must remain live and currently visible; never seek its
 # hidden location, HP, or hidden blockers. Existing structure attacks,
 # native counter/hit/cooldown rules and other models stay inherited.
+func _r341_r102_unit_pursuit()->bool:
+	return open_identity==PARALLEL_MODEL_ID and map!=null and map.get_script()==ParallelMap and map.mirror_layout_id==ParallelMap.CANDIDATE_ID and map.hex and map.width==337 and map.radius==168 and parallel_identity_matches()
+
 func _r341_unit_pursuit_active()->bool:
-	return r218_identity() and openlands_enabled()
+	# Keep the exact prior R218 behavior. R102 uses a separately bounded
+	# current-visible approach that preserves the pursuer's actual sight.
+	return (r218_identity() or _r341_r102_unit_pursuit()) and openlands_enabled()
+
+func _r341_sighted_approach(a:Dictionary,target:Dictionary,spec:Dictionary)->Dictionary:
+	var start:Vector2i=a.pos
+	var enemy:Vector2i=target.pos
+	# A distant actor may have sight supplied by another current team
+	# observer. Its ordinary current-visible full route is unchanged.
+	# For the R102 near pursuit, do not choose a detour which will itself
+	# remove direct sight. R218 retains its existing native route logic.
+	if not _r341_r102_unit_pursuit() or map.distance(start-enemy)>8:
+		return _repair_path(a.seat,start,_attack_land("unit",target,spec))
+	var known:=_repair_visible_cells(a.seat)
+	var previous:Dictionary={start:start}
+	var q:Array[Vector2i]=[start]
+	var cursor:int=0
+	var best:Vector2i=start
+	var best_distance:int=map.distance(start-enemy)
+	# At most the native radius-eight hex disk, 217 cells. No hidden path
+	# probes. Choose the shortest fully valid attack approach where possible;
+	# otherwise move only toward a strictly closer already-visible point.
+	# Actual movement can reveal the remaining route on subsequent ticks.
+	while cursor<q.size():
+		var at:Vector2i=q[cursor];cursor+=1
+		if _free(at) and _attack_in_range("unit",target,spec,at):
+			best=at;break
+		var distance:int=map.distance(at-enemy)
+		if distance<best_distance:
+			best=at;best_distance=distance
+		for direction:Vector2i in Layout.HEX_DIRS:
+			var next:Vector2i=at+direction
+			if previous.has(next) or map.distance(next-enemy)>8 or not known.has(next) or not _free(next):continue
+			previous[next]=at;q.append(next)
+	if best==start:
+		return {"goal":start,"cells":[]} if _free(start) and _attack_in_range("unit",target,spec,start) else {}
+	var path:Array[Vector2i]=[]
+	var cur:Vector2i=best
+	while cur!=start:
+		path.append(cur);cur=previous[cur]
+	path.reverse()
+	return {"goal":best,"cells":path}
 
 func _r341_current_hostile_unit(seat:int,target_id:int)->Dictionary:
 	var target:Dictionary=_target("unit",target_id)
@@ -237,7 +281,7 @@ func attack(seat:int,id:int,kind:String,target_id:int)->bool:
 	if target.is_empty():return false
 	var spec:Dictionary=unit_spec(String(a.kind))
 	if spec.is_empty():return false
-	var route:Dictionary=_repair_path(seat,a.pos,_attack_land("unit",target,spec))
+	var route:Dictionary=_r341_sighted_approach(a,target,spec)
 	if not _keep_path(a,route):return false
 	a.attack={"kind":"unit","id":target_id};a.mode="attack"
 	return true
@@ -246,7 +290,12 @@ func _r341_unit_route_current(a:Dictionary,target:Dictionary,spec:Dictionary)->b
 	var path:Array=a.path
 	var cursor:int=int(a.cursor)
 	if a.goal==a.pos or cursor<0 or cursor>=path.size():return false
-	if not _visible(a.seat,a.goal) or not _free(a.goal) or not _attack_in_range("unit",target,spec,a.goal):return false
+	if not _visible(a.seat,a.goal) or not _free(a.goal):return false
+	var local_sight:bool=_r341_r102_unit_pursuit() and map.distance(a.pos-target.pos)<=8
+	if not _attack_in_range("unit",target,spec,a.goal):
+		# A partial visible approach is valid only while it can still make
+		# strict progress on the actual visible target, never a stale route.
+		if not local_sight or map.distance(a.goal-target.pos)>=map.distance(a.pos-target.pos):return false
 	# Same native walking clock. Validate the next physical step even if
 	# no step completes this tick, plus every step that could complete
 	# from retained pace. This avoids _walk's global repair fallback and
@@ -255,7 +304,7 @@ func _r341_unit_route_current(a:Dictionary,target:Dictionary,spec:Dictionary)->b
 	var previous:Vector2i=a.pos
 	for k:int in range(cursor,mini(path.size(),cursor+step_budget)):
 		var cell:Vector2i=path[k]
-		if map.distance(cell-previous)!=1 or not _visible(a.seat,cell) or not _free(cell):return false
+		if map.distance(cell-previous)!=1 or not _visible(a.seat,cell) or not _free(cell) or (local_sight and map.distance(cell-target.pos)>8):return false
 		previous=cell
 	return true
 
@@ -285,7 +334,7 @@ func _attack_tick(a:Dictionary):
 		super._attack_tick(a)
 		return
 	if not _r341_unit_route_current(a,target,spec):
-		var route:Dictionary=_repair_path(a.seat,a.pos,_attack_land("unit",target,spec))
+		var route:Dictionary=_r341_sighted_approach(a,target,spec)
 		if not _keep_path(a,route,false) or not _r341_unit_route_current(a,target,spec):
 			_r341_halt_unit_pursuit(a)
 			return

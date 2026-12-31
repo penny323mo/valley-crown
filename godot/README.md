@@ -289,3 +289,54 @@ moving the camera; two-finger pinch changed camera size 19.5→14.48868,
 panned focus, retained the selected units and cleared all gesture state.
 Both actual native runs exited 0 with no diagnostics. This is not OS touch,
 Web or physical iPhone proof.
+
+### Native six-player higher-detail road terrain
+
+The default R102 native six-player battlefield now admits the existing
+physical 674×674 road coverage and cart-track mask (0.425 m texel instead
+of the legacy 337×337, 0.85 m macro mask), using the original four
+2,048-square grass/path colour and normal maps and existing scan relief.
+The real native R102 battle bound the higher-resolution mask, while the
+same live model rebuilt with the original baseline retained identical
+legacy macro/legal image bytes, geometry, routes, bank, stock and fog.
+The exhaustive CPU scan of the actual mask found 13,966 nonzero pixels,
+9,519 primary bed pixels, 5,378 minor bed, 7,101 paired cart wear and 3,658
+foot wear (overlapping classes); zero nonzero pixels outside legal coverage.
+The 18 arterial roads and 60 feeders remained unchanged. No shaders,
+source asset bytes or model geometry changed; R218 is unchanged. Exact
+tested candidate bytes were recovered after the cloud workspace reset;
+original local evidence was not recovered, and this was not a new rerun.
+No native raster comparison was captured (private display could not start).
+
+### Native six-player moving-target combat and current-sight approach
+
+The native R102 six-player model previously planned an omniscient global
+route for a real currently visible enemy, including two hidden cells
+(8,-14) and (9,-15). It now searches a bounded radius-eight disk (at most
+217 cells) for a currently visible, free, sight-preserving attack approach;
+when no complete approach is visible it may choose a strictly closer
+current-visible partial goal, then replan only as actual sight reveals
+remaining cells. Existing R218 behavior and native damage/cooldown/fees
+remain unchanged. In the actual prepared native obstacle scenario, actor
+44 at (6,-21), enemy 17 at (10,-17), tick 63, the candidate chose a visible
+5-cell partial route ending (7,-17) rather than the previous 10-cell hidden
+route. Real movement revealed the approach, a native spear hit reduced HP
+95→83 at tick 81, and a normal enemy move to (10,-22) triggered replan
+and another real hit 83→71 at tick 92. Initial hidden target rejection
+remained transactional. Real unobstructed moving-target tests also passed
+for both R102 and unchanged R218; this is native model verification,
+not a full AI match, Web or iPhone combat test.
+
+### Current clean private Web export (92fede2)
+
+After the cloud workspace reset, a new sparse clone at exact Main 92fede2
+was imported without a prior cache (21 historical warnings, exit 0, no
+errors), and exported privately with the pinned official Godot 4.6.3
+Web template (range acquisition verified exact template SHA-256). The
+nine files totalled 306,471,091 bytes, PCK 268,320,324 bytes, SHA-256
+`40c5c0b4e6e0f67192bb4a7095a7361db5db0def4d7392e6d58e9d2b9b235e7c`.
+Private staging verified all export pins. Local browser startup was blocked
+by the new execution environment's Unix socket restriction, before native
+Start or capture, even with a verified browser runtime. No new raster or
+phone result is claimed. The earlier e1a0227 hosted manual Web test is
+separate and remains the actual positive 4P browser result.
