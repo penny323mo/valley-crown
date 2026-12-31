@@ -87,6 +87,18 @@ func _r195_receipt(v)->Dictionary:
  return {"schema":"vc-r195-native-source-stage-cadence/1","same_current_model":live,"last_native_candidate_scan_tick":r195_last_scan_tick if live else -1,"last_native_eligible_actor_count":r195_last_eligible_count if live else 0,"pending_exact_source":_r195_pending() if live else false,"actual_distinct_process_frame_action":r195_last_action_frame if live else -1,"last_stage_reason":r195_reason if live else "unmounted","decoded_exact_source_texture_objects":{"leather":r133_leather.textures.size(),"mail":r140_chainmail.textures.size(),"woven":r145_woven.textures.size(),"helmet":r170_helmet.textures.size()} if live else {},"actual_gpu_completion_verified":false}
 
 func enabled()->bool:return "--r130-armored-spear-pilot" in OS.get_cmdline_user_args()
+func _default_native_four(v)->bool:
+ if OS.has_feature("web") or not Scope.active_view(v):return false
+ for flag:String in ["--r130-armored-spear-pilot","--r133-armored-leather-pilot","--r140-armored-chainmail-pilot","--r145-armored-woven-pilot","--r170-armored-helmet-pilot","--r199-armored-stitched-garment-pilot"]:
+  if flag in OS.get_cmdline_user_args():return false
+ return true
+
+func _r359_pins(default_four:bool)->Array:
+ if not default_four:return R359_WEB_AUTH if OS.has_feature("web") else R359_NATIVE_AUTH
+ var pins:=R359_NATIVE_AUTH.duplicate()
+ pins[0]={"path":"res://art/frontier_units/spearman-role-art.glb","sha":"3fcaa584746aab8b6819324c23cd0cf63d6e4f85dd03a3d32f3d3b6492ae59ef","bytes":998968}
+ pins[1]={"path":"res://art/frontier_units/spearman-role-art_spearman_atlas.png","sha":"138cccee93845e4d50a7198ac83df872539affe3bdb226aec9b5a20b1a946d7b","bytes":545176}
+ return pins
 func _tris(mesh:Mesh,slot:int)->int:
  # ArrayMesh exposes the exact existing index count without unpacking
  # positions, UVs, weights, normals or index arrays on every role check.
@@ -303,8 +315,10 @@ func _install(r:Dictionary)->bool:
  bound[r.id]=r
  return true
 func tick(v):
+ if _default_native_four(v):
+  _tick_original_exact(v,true);return
  if not enabled() or not Scope.active_view(v) or v.staff_overview:
-  if not bound.is_empty():reset()
+  if not bound.is_empty() or (not enabled() and model_id!=0):reset()
   return
  if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
  if not error.is_empty() or v.sim.ticks<26:return
@@ -364,12 +378,12 @@ func tick(v):
 func _r359_scope(v)->bool:
  return R359ParallelScope.active_view(v) and v.sim.r218_identity() and enabled() and r133_leather.enabled() and r140_chainmail.enabled() and r145_woven.enabled() and r170_helmet.enabled() and r199_garment.enabled()
 
-func _r359_authenticated()->bool:
- var pins:Array=R359_WEB_AUTH if OS.has_feature("web") else R359_NATIVE_AUTH
+func _r359_authenticated(default_four:bool=false)->bool:
+ var pins:Array=_r359_pins(default_four)
  return r359_auth_index==pins.size() and r359_verified.size()==pins.size()
 
-func _r359_auth_step()->bool:
- var pins:Array=R359_WEB_AUTH if OS.has_feature("web") else R359_NATIVE_AUTH
+func _r359_auth_step(default_four:bool=false)->bool:
+ var pins:Array=_r359_pins(default_four)
  var count:int=0;var bytes:int=0
  while r359_auth_index<pins.size() and count<R359_AUTH_FRAME_FILES:
   var pin:Dictionary=pins[r359_auth_index]
@@ -384,7 +398,7 @@ func _r359_auth_step()->bool:
   if bytes>=R359_AUTH_FRAME_BYTES:break
  return count>0
 
-func _r359_visible_candidate(v,id:int,hold:bool)->bool:
+func _r359_visible_candidate(v,id:int,hold:bool,default_four:bool=false)->bool:
  # Before touching the art/rig, require the exact current owned roster,
  # native visibility, actual live view, viewport and projected native body.
  if not v.units.has(id) or not v.sim.people.has(id):return false
@@ -393,14 +407,14 @@ func _r359_visible_candidate(v,id:int,hold:bool)->bool:
  var actor:Node3D=v.units[id]
  if not is_instance_valid(actor) or not actor.is_visible_in_tree() or actor.get_meta("visual_faction","")!="wardens":return false
  var rig:=actor.get_meta("rig_mesh",null) as Node3D
- if rig==null or rig.scene_file_path!="res://art/frontier_units/spearman.glb" or not rig.scale.is_equal_approx(Vector3.ONE*.68):return false
+ if rig==null or rig.scene_file_path!=("res://art/frontier_units/spearman-role-art.glb" if default_four else "res://art/frontier_units/spearman.glb") or not rig.scale.is_equal_approx(Vector3.ONE*.68):return false
  var p:Vector3=actor.global_position;var head:Vector3=p+Vector3.UP*(1.8*.68)
  if v.camera.is_position_behind(p) or v.camera.is_position_behind(head):return false
  var a:Vector2=v.camera.unproject_position(p);var b:Vector2=v.camera.unproject_position(head)
  return v.get_viewport().get_visible_rect().has_point((a+b)*.5) and a.distance_to(b)>=(R359_HOLD_PROJECTED if hold else R359_MIN_PROJECTED)
 
-func _r359_actor(v,id:int,hold:bool)->Dictionary:
- if not _r359_authenticated() or not _r359_visible_candidate(v,id,hold):return {}
+func _r359_actor(v,id:int,hold:bool,default_four:bool=false)->Dictionary:
+ if not _r359_authenticated(default_four) or not _r359_visible_candidate(v,id,hold,default_four):return {}
  return _current(v,id)
 
 func _r359_share(worker_provider:Dictionary,our:Dictionary,pins:Array)->bool:
@@ -428,10 +442,15 @@ func _r359_hold(why:String)->void:
  bound.clear();error=why;r359_reason="held"
 
 func tick_six(v)->void:
- if not _r359_scope(v):
+ _tick_original_exact(v,false)
+
+func _tick_original_exact(v,default_four:bool)->void:
+ if not (_default_native_four(v) if default_four else _r359_scope(v)):
   if model_id!=0:reset()
   return
  if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
+ if default_four:
+  for stage in [r133_leather,r140_chainmail,r145_woven,r170_helmet,r199_garment]:stage.default_four_admitted=true
  if v.orientation_suspended:
   for row:Dictionary in bound.values():_restore(row)
   bound.clear();r359_reason="orientation_held";return
@@ -439,7 +458,7 @@ func tick_six(v)->void:
  # modal frames. Old native object remains authoritative throughout.
  for id:int in bound.keys():
   var row:Dictionary=bound[id]
-  var actual:=_r359_actor(v,id,true)
+  var actual:=_r359_actor(v,id,true,default_four)
   if actual.is_empty() or actual.actor!=row.actor or actual.old!=row.old or actual.sk!=row.sk or not is_instance_valid(row.new_body) or row.new_body.mesh!=detail:
    _restore(row);bound.erase(id)
  if not error.is_empty():return
@@ -450,19 +469,21 @@ func tick_six(v)->void:
  if r359_last_frame==frame:return
  # Do not collocate this heavy source stage with the existing actual
  # worker stage in the same frame.
- if v.r316_worker.r316_last_frame==frame:return
+ if default_four:
+  if v.r82_environment.forest_work_frame==frame or v.r82_native_architecture.last_upload_frame==frame or v.r83_worker_detail.last_load_frame==frame:return
+ elif v.r316_worker.r316_last_frame==frame:return
  var candidates:Array=[];var visible_count:int=0
  var picked:Array=v.picked_units()
  for id:int in v.sim.players[v.seat].troop_ids:
-  if not _r359_visible_candidate(v,id,bound.has(id)):continue
+  if not _r359_visible_candidate(v,id,bound.has(id),default_four):continue
   visible_count+=1
   var priority:float=-100000. if id in picked else (-10000. if bound.has(id) else 0.)
-  if _r359_authenticated():
-   var row:=_r359_actor(v,id,bound.has(id))
+  if _r359_authenticated(default_four):
+   var row:=_r359_actor(v,id,bound.has(id),default_four)
    if not row.is_empty():row["id"]=id;row["rank"]=float(row.rank)+priority;candidates.append(row)
   else:
    candidates.append({"id":id,"rank":v.camera.unproject_position(v.units[id].global_position+Vector3.UP*.6).distance_to(v.get_viewport().get_visible_rect().get_center())+priority})
- if visible_count>0 and _r359_authenticated() and candidates.is_empty():
+ if visible_count>0 and _r359_authenticated(default_four) and candidates.is_empty():
   _r359_hold("six actual close spear exact source skin/board/animation eligibility held");return
  candidates.sort_custom(func(a,b):return int(a.id)<int(b.id) if is_equal_approx(a.rank,b.rank) else a.rank<b.rank)
  var chosen:Array=candidates.slice(0,R359_SIX_CAP)
@@ -472,9 +493,10 @@ func tick_six(v)->void:
  if chosen.is_empty():
   r359_reason="awaiting_exact_current_close_spear";r359_next_tick=v.sim.ticks+13;return
  r359_last_frame=frame
- if not _r359_authenticated():
+ if default_four:r195_last_action_frame=frame
+ if not _r359_authenticated(default_four):
   r359_reason="exact_original_packed_donor_and_native_rig"
-  if not _r359_auth_step():_r359_hold("six exact original donor/native rig source auth held")
+  if not _r359_auth_step(default_four):_r359_hold("six exact original donor/native rig source auth held")
   return
  if detail==null:
   r359_reason="exact_authored_body_source"
@@ -485,7 +507,7 @@ func tick_six(v)->void:
  # both original role loaders bind the same bytes and check the same hash.
  if not r133_leather.finalized:
   r359_reason="exact_original_2k_leather"
-  var provider:Dictionary=v.r316_worker.r224_worker_leather.textures
+  var provider:Dictionary=v.r83_worker_detail.r224_worker_leather.textures if default_four else v.r316_worker.r224_worker_leather.textures
   if not _r359_share(provider,r133_leather.textures,R133Leather.PINS):_r359_hold("six leather shared source identity held");return
   detail=r133_leather.step(detail,raw_material,held_material)
   if not _r359_share(provider,r133_leather.textures,R133Leather.PINS) or not r133_leather.failure.is_empty():_r359_hold("six exact leather source held: "+r133_leather.failure)
@@ -497,7 +519,7 @@ func tick_six(v)->void:
   return
  if not r145_woven.finalized:
   r359_reason="exact_original_2k_woven"
-  var provider:Dictionary=v.r316_worker.r193_worker_wool.textures
+  var provider:Dictionary=v.r83_worker_detail.r193_worker_wool.textures if default_four else v.r316_worker.r193_worker_wool.textures
   if not _r359_share(provider,r145_woven.textures,R145Woven.PINS):_r359_hold("six woven shared source identity held");return
   detail=r145_woven.step(detail,r133_leather,r140_chainmail)
   if not _r359_share(provider,r145_woven.textures,R145Woven.PINS) or not r145_woven.failure.is_empty():_r359_hold("six exact woven source held: "+r145_woven.failure)
@@ -538,10 +560,11 @@ func receipt(v)->Dictionary:
  var current_six_receipt_mesh:ArrayMesh=r199_garment.prior_for_receipt(detail)
  var prior_receipt_mesh:ArrayMesh=r170_helmet.prior_for_receipt(current_six_receipt_mesh)
  var helmet_active:bool=current_six_receipt_mesh!=null and current_six_receipt_mesh==r170_helmet.actual_mesh and prior_receipt_mesh!=current_six_receipt_mesh
- if (Scope.active_view(v) or (_r359_scope(v) and _r359_authenticated())) and enabled() and model_id==v.sim.get_instance_id():
+ var native_four:bool=_default_native_four(v) and _r359_authenticated(true)
+ if ((Scope.active_view(v) and enabled()) or (_r359_scope(v) and _r359_authenticated()) or native_four) and model_id==v.sim.get_instance_id():
   for id:int in bound:
-   var r:Dictionary=bound[id];var n:=_r359_actor(v,id,true) if _r359_scope(v) else _current(v,id)
+   var r:Dictionary=bound[id];var n:=_r359_actor(v,id,true,native_four) if native_four or _r359_scope(v) else _current(v,id)
    if n.is_empty() or n.actor!=r.actor or n.old!=r.old or n.anim!=r.anim or n.sk!=r.sk or n.selection!=r.selection or n.shield!=r.shield:continue
    if not r.new_body.is_visible_in_tree() or not r.preserved.is_visible_in_tree() or r.old.visible or r.old.mesh!=r.old_mesh or r.new_body.mesh!=detail or r.new_body.skin!=r.old.skin or r.preserved.skin!=r.old.skin:continue
    rows.append({"id":id,"actual_author_body_triangles":TEXTURED+CONSTANT_UV,"actual_source_uv_normal_triangles":TEXTURED,"actual_constant_uv_no_normal_triangles":544 if helmet_active else CONSTANT_UV,"original_constant_uv_source_triangles":CONSTANT_UV,"actual_new_geometric_helmet_uv2_triangles":1840 if helmet_active else 0,"actual_native_hand_and_prop_triangles":736,"actual_same_native_skin_animation_selection_shield":true,"actual_old_mesh_preserved_hidden":true,"actual_clip":str(r.anim.current_animation),"actual_clip_phase":r.anim.current_animation_position,"original_512_pbr_atlas":true,"full_hd_body_texture_claim":false})
- return {"schema":"vc-r130-private-authored-body-retarget/1","private_enabled":enabled(),"current_rows":rows,"error":error,"actual_runtime_visual_qualified":false,"actual_raster_verified":false,"native_leather_semantic_source":r133_leather.receipt(prior_receipt_mesh,rows.size()),"native_chainmail_semantic_source":r140_chainmail.receipt(prior_receipt_mesh,rows.size()),"native_woven_semantic_source":r145_woven.receipt(prior_receipt_mesh,rows.size()),"native_helmet_semantic_source":r170_helmet.receipt(current_six_receipt_mesh,rows.size()),"native_stitched_garment_semantic_source":r199_garment.receipt(detail,rows.size()),"r195_native_stage_cadence":_r195_receipt(v)}
+ return {"schema":"vc-r130-private-authored-body-retarget/1","private_enabled":enabled(),"actual_default_native_four_admission":native_four,"actual_default_auth_files":r359_verified.size() if native_four else 0,"actual_default_stage":r359_reason if _default_native_four(v) else "unmounted","actual_default_shared_original_texture_objects":r359_shared_maps.size() if native_four else 0,"current_rows":rows,"error":error,"actual_runtime_visual_qualified":false,"actual_raster_verified":false,"native_leather_semantic_source":r133_leather.receipt(prior_receipt_mesh,rows.size()),"native_chainmail_semantic_source":r140_chainmail.receipt(prior_receipt_mesh,rows.size()),"native_woven_semantic_source":r145_woven.receipt(prior_receipt_mesh,rows.size()),"native_helmet_semantic_source":r170_helmet.receipt(current_six_receipt_mesh,rows.size()),"native_stitched_garment_semantic_source":r199_garment.receipt(detail,rows.size()),"r195_native_stage_cadence":_r195_receipt(v)}

@@ -1026,3 +1026,56 @@ was hidden tick1794 establishes valid ally flag5/guard44; later real own
 stock revelation and shortage tick1942 does not switch that secure guard.
 Actual R218 unchanged ally flag5/old assault. Four native tests exit0;
 no new prices/rules/hidden target or full spontaneous match claim.
+
+### Native Duel on-screen military shortcut
+
+Exact native 1v1 now uses the previously verified shared R70 visible own
+military selection shortcut and a held-button no-reflow guard. Prior 1v1
+had worker shortcut but no army button; candidate actual safe54×71 logical
+rect(572,16), original512 archer portrait, no main-control overlap. Real
+initial troops8/9 both selected; camera pan offscreen8 excludes it and selects
+only9, actor/bank/tick/camera unchanged by selection. Normal full group
+restore and blank point(70,-19) sends real distinct formation goals(70,-20)
+and(70,-19), 34 steps each, both actually moved in ten ticks. Actual worker
+shortcut retained, worker4 selected, true original barracks control armed
+placement, army button disabled with zero eligible, same bank/sites/selection;
+normal cancel unpaid, real pause blocks. Both baseline/candidate native
+callback tests exit0/no diagnostics. 4P/R102/Web/R218 unchanged, no phone,
+CSS/physical touch or raster claim.
+
+### Native R102 actual escort readiness before siege infrastructure
+
+The inherited fictional siege infrastructure policy considered a visible
+nearby supply guard ready even while that guard had a genuine native order
+to leave. Exact R102 now uses the existing authenticated guard-eligibility
+predicate before that optional workshop reserve/purchase, preserving other
+military/economic priorities and native fees/caps. Real normal paid AgeIII
+five mixed troops/eight workers, owned center, tick1423 guard45 at(0,0) had
+actual accepted move to(0,-10) and guard eligibility false. Old still paid
+100W30I workshop (193F106W154I→193F6W124I); candidate deferred false escort
+and retained actual ordinary paid bow20F38W (173F68W154I), no workshop.
+Real guard arrived(0,-10), center no longer visible; after actual return to
+(0,0), tick1558 candidate normal economy paid workshop100W30I
+(205F100W170I→205F0W140I), completed tick1844 at210HP. R218 actual retained
+old payment. Three native model tests exit0; no resource grant, prices,
+combat, mixed army or full-match claim.
+
+### Default native 4P authentic spear body semantic roles
+
+The exact default no-flag native R51 route now admits the already licensed
+Vinish CC BY4 authored spear body source role stages, with existing source
+pins, exact geometry/UV/rig/material gates, staged uploads and per-instance
+admission. No broader Web/R218/other six private flags. Actual normal
+native title→70W barracks completion239 ticks, real spear30F20W bank
+155/112/56→125/92/56, actual actor40 born after60 ticks. At tick311 the
+current old two-slot body was selected through native point; tick376 seven
+actual authored material roles with5,333 body triangles matched
+747/544/349/672/454/1840/727. Exactly4,042 semantic faces use genuine original
+2K material maps: leather349, chainmail672, woven454, helmet1840, stitched727.
+Remaining1,291 original512 and native736 hands/props preserved, not entire
+body HD. Thirteen unique 2K textures (3 leather,3 mail,3 wool,4 helmet,
+stitched reuses wool), six exact native raw source authorizations; no upscale,
+new assets or license change. Same actor/rig/skin/animation/shield/selection;
+real camera away378 restored original mesh, back390 re-bound cached source,
+same model. Actual paid native test exit0 no diagnostics; source role
+material binding, not a GPU screenshot, Web/phone test or FPS claim.

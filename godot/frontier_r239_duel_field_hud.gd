@@ -23,6 +23,11 @@ func mount(v)->bool:
 # R70 supplies the exact existing local-only selection callback and
 # current visible owned worker query. In the duel, do not depend on the
 # nonexistent 4P external renderer/bridge; Web remains hidden/unadmitted.
+# Reuse the already proven R70 current on-screen military selection
+# exactly for local Duel. Web remains unadmitted as for worker selection.
+func _army_shortcut_admitted(v)->bool:
+	return not OS.has_feature("web") and Duel.active_view(v)
+
 func _worker_scope()->bool:
 	var mounted:bool=is_instance_valid(worker_button) and is_instance_valid(view) and active(view) and worker_button.is_visible_in_tree()
 	worker_scope_diagnostic={"mounted_visible_button":mounted,"native_local":not OS.has_feature("web")}
@@ -44,7 +49,7 @@ func _current_workers()->Array:
 func _r126_actual_command_held(v)->bool:
 	# No four-player r123_command_trace access in this duel. Keep native
 	# actual GUI pressed buttons and any real ongoing world touch stationary.
-	if not v.touch.positions.is_empty() or (is_instance_valid(worker_button) and worker_button.visible and worker_button.is_pressed()):return true
+	if not v.touch.positions.is_empty() or (is_instance_valid(worker_button) and worker_button.visible and worker_button.is_pressed()) or (is_instance_valid(army_button) and army_button.visible and army_button.is_pressed()):return true
 	for group in [v.compact_action_grid,v.compact_grid_target_row,v.compact_grid_tabs]:
 		if not is_instance_valid(group):continue
 		for child:Node in group.get_children():

@@ -208,6 +208,18 @@ func _supply_guard(seat:int,army:Array)->int:
 		plan.flag=selected.flag;plan.guard=selected.guard;plan.reported=false
 	return super._supply_guard(seat,army)
 
+# A physical supply guard already marching out of the protected collar
+# is not a secure siege escort. Reuse the exact current guard authority
+# already used by actual worker expeditions; do not spend scarce workshop
+# or crew funds on a departing, wounded or actively attacking guard.
+# Native fees/queues, allied flag ownership and the old mixed force
+# requirements remain unchanged. No historical layout is changed.
+func _secure_escort(seat:int,p:Dictionary)->Dictionary:
+	var proof:Dictionary=super._secure_escort(seat,p)
+	if proof.is_empty() or not _selected(seat) or _satellite_first_flag()!=0:return proof
+	if not _guard_actor(seat,int(proof.flag),int(proof.guard)):return {}
+	return proof
+
 ## R165: plan one actual additional civilian payment at the normal
 ## ordinary recruitment decision, AFTER inherited mandatory civic and
 ## real counters have had first priority. A plan can reserve only the

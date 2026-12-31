@@ -23,8 +23,10 @@ var constant_material:StandardMaterial3D
 var finalized:=false
 var failure:=""
 var last_frame:=-1
-func enabled()->bool:return "--r133-armored-leather-pilot" in OS.get_cmdline_user_args()
+var default_four_admitted:bool=false
+func enabled()->bool:return default_four_admitted or "--r133-armored-leather-pilot" in OS.get_cmdline_user_args()
 func reset():
+ default_four_admitted=false
  textures.clear();source_mesh=null;actual_mesh=null;exact_chainmail_downstream=null;exact_woven_downstream=null;actual_material=null;base_material=null;constant_material=null
  finalized=false;failure="";last_frame=-1
 func _hold(why:String)->ArrayMesh:

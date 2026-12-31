@@ -17,10 +17,13 @@ var actual_material:ShaderMaterial
 var finalized:=false
 var failure:=""
 var last_frame:=-1
+var default_four_admitted:bool=false
 func enabled()->bool:
+ if default_four_admitted:return true
  var args:=OS.get_cmdline_user_args()
  return "--r130-armored-spear-pilot" in args and "--r133-armored-leather-pilot" in args and "--r140-armored-chainmail-pilot" in args and "--r145-armored-woven-pilot" in args and "--r170-armored-helmet-pilot" in args
 func reset():
+ default_four_admitted=false
  textures.clear();prior_mesh=null;actual_mesh=null;actual_material=null;finalized=false;failure="";last_frame=-1
 func _hold(why:String)->ArrayMesh:
  failure=why;finalized=true
