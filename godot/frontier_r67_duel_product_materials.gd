@@ -28,7 +28,9 @@ var duel_horse:=DuelHorse.new()
 const DuelArcher=preload("res://frontier_r159_native_archer_wool.gd")
 var duel_archer:=DuelArcher.new()
 var duel_barracks:=DuelBarracks.new()
+var duel_stable:=DuelStable.new()
 func reset()->void:
+	duel_stable.reset()
 	duel_barracks.reset()
 	duel_archer.reset()
 	duel_horse.reset()
@@ -223,11 +225,12 @@ func _native_deferred_art(v,house_job:bool)->void:
 	# Refresh can schedule more than once per process frame. Give each
 	# stage its own retirement check, but no second heavy art operation.
 	var frame:int=Engine.get_process_frames()
-	duel_ore.tick(v,house_job or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
-	duel_spear.tick_duel(v,house_job or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
-	duel_horse.tick_duel(v,house_job or duel_archer.frame==frame)
-	duel_archer.tick_duel(v,house_job)
-	duel_barracks.tick(v,house_job or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
+	duel_ore.tick(v,house_job or duel_stable.frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
+	duel_spear.tick_duel(v,house_job or duel_stable.frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
+	duel_horse.tick_duel(v,house_job or duel_stable.frame==frame or duel_archer.frame==frame)
+	duel_archer.tick_duel(v,house_job or duel_stable.frame==frame)
+	duel_barracks.tick(v,house_job or duel_stable.frame==frame or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
+	duel_stable.tick(v,house_job or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame or duel_barracks.frame==frame)
 func receipt(v)->Dictionary:
 	var ground_now:bool=false
 	if Scope.active_view(v) and is_instance_valid(v.product_landscape) and ground_bound and textures.has("meadow_diff") and textures.has("earth_diff"):
@@ -482,4 +485,115 @@ class DuelBarracks extends RefCounted:
 						rows.append({"node":str(r.mesh.name),"role":r.role,"triangles":r.triangles,"portal":r.portal,"actual_original_2k_map_sizes":[r.material.albedo_texture.get_width(),r.material.normal_texture.get_width(),r.material.roughness_texture.get_width()],"original_512_source":r.old.albedo_texture.get_width()==512,"exact_pose_mesh_layers_shadow":true})
 				if rows.size()==8:
 					current.append({"site":id,"roles":rows,"triangles":3252,"actual_shared_existing_r83_originals":true})
+		return {"actual_current":current,"held":blocked.duplicate(),"frame":frame,"cap":CAP,"actual_new_texture_uploads":0,"actual_raster_verified":false,"phone_verified":false}
+
+
+## Native Duel completed stable timber, boards and doors. Keep authored
+## refined body/stall panel geometry, native logical footprint and roof.
+## Only reuse the three authenticated R83 original wood texture objects.
+class DuelStable extends RefCounted:
+	const Scope=preload("res://frontier_r62_duel_art_scope.gd")
+	const Architecture=preload("res://frontier_r82_native_architecture.gd")
+	const Compact=preload("res://frontier_compact_production_architecture.gd")
+	const Refinement=preload("res://frontier_compact_production_refinement.gd")
+	const CAP:int=2
+	const COUNTS={"AuthenticShelteredStable:Timber":350,"AuthenticShelteredStable:Boards":181,"AuthenticShelteredStable:Door_Wood":196,"AuthenticThreeStallFrontPanels:Boards":20}
+	var arch=Architecture.new()
+	var bound:Dictionary={}
+	var blocked:Dictionary={}
+	var frame:int=-1
+	var model_id:int=0
+	func _scope(v)->bool:
+		return not OS.has_feature("web") and Scope.active_view(v)
+	func _holder(v,id:int)->Node3D:
+		if id<0 or id>=v.sim.sites.size() or not v.facilities.has(id):return null
+		var s:Dictionary=v.sim.sites[id]
+		if s.kind!="stable" or s.owner!=v.seat or v.sim.players[s.owner].team!=0 or s.get("legacy_pad",false):return null
+		var h:Node3D=arch._eligible(v,id,true)
+		if h==null or h.name!=Compact.NODE_NAME or h==v.facilities[id].foundation or not h.global_position.is_equal_approx(v.where(s.pos)):return null
+		var body:=h.get_node_or_null("AuthenticShelteredStable") as MeshInstance3D
+		var key:String=Compact.SRC+"stable.glbStable"
+		if body==null or body.get_parent()!=h or body.mesh==null or body.mesh!=Refinement.stable_mesh or Compact.original.get(key)==null:return null
+		var panels:=body.get_node_or_null("AuthenticThreeStallFrontPanels") as MeshInstance3D
+		if panels==null or panels.mesh!=Refinement.board_panels:return null
+		return h
+	func _maps(v)->Array:
+		var k=v.duel_detailed_keep
+		if not k.full_aux_complete:return []
+		var result:Array=[v.duel_product_materials.textures.get("wood_diff"),k.full_aux.get("wood_normal"),k.full_aux.get("wood_arm")]
+		var expected:Array=[v.duel_product_materials.PINS.wood_diff.sha,k.FULL_AUX.wood_normal.sha,k.FULL_AUX.wood_arm.sha]
+		for i:int in 3:
+			var t:Texture2D=result[i]
+			if t==null or t.get_size()!=Vector2(2048,2048) or not t.resource_name.contains(expected[i]):return []
+		return result
+	func _restore(id:int)->void:
+		for r:Dictionary in bound[id]:
+			var n:MeshInstance3D=r.mesh
+			if is_instance_valid(n) and n.mesh==r.old_mesh and n.get_active_material(r.slot)==r.material:n.set_surface_override_material(r.slot,r.old_override)
+		bound.erase(id)
+	func reset()->void:
+		for id:int in bound.keys():_restore(id)
+		blocked.clear();frame=-1;model_id=0
+	func _same(r:Dictionary,maps:Array)->bool:
+		var n:MeshInstance3D=r.mesh
+		var m:StandardMaterial3D=r.material
+		return is_instance_valid(n) and n.mesh==r.old_mesh and n.transform.is_equal_approx(r.old_transform) and n.global_transform.is_equal_approx(r.world_pose) and n.layers==r.layers and n.cast_shadow==r.shadow and n.get_active_material(r.slot)==m and m.albedo_texture==maps[0] and m.normal_texture==maps[1] and m.roughness_texture==maps[2] and m.ao_texture==maps[2] and m.albedo_color==r.old.albedo_color and m.uv1_scale==r.old.uv1_scale and m.uv1_offset==r.old.uv1_offset and m.normal_enabled and m.ao_enabled and not m.uv1_triplanar
+	func _assign(v,id:int,h:Node3D,maps:Array)->bool:
+		var rows:Array=[]
+		var seen:Dictionary={}
+		for r:Dictionary in arch._candidate(v,id,h):
+			if r.band!="timber":continue
+			var n:MeshInstance3D=r.mesh
+			var key:String=str(n.name)+":"+r.role
+			if not COUNTS.has(key) or seen.has(key) or r.triangles!=COUNTS[key] or n.layers==0 or n.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY or r.old.uv1_triplanar:return false
+			seen[key]=true
+			var m:StandardMaterial3D=r.old.duplicate() as StandardMaterial3D
+			if m==null:return false
+			m.albedo_texture=maps[0];m.normal_texture=maps[1];m.roughness_texture=maps[2];m.ao_texture=maps[2]
+			m.normal_enabled=true;m.ao_enabled=true
+			m.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN;m.ao_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
+			m.metallic=0.;m.metallic_texture=null;m.roughness=1.
+			m.normal_scale=.35
+			m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+			r["material"]=m;r["world_pose"]=n.global_transform;r["layers"]=n.layers;r["shadow"]=n.cast_shadow
+			rows.append(r)
+		if seen.size()!=COUNTS.size():return false
+		for r:Dictionary in rows:r.mesh.set_surface_override_material(r.slot,r.material)
+		if not rows.all(func(r):return _same(r,maps)):
+			for r:Dictionary in rows:r.mesh.set_surface_override_material(r.slot,r.old_override)
+			return false
+		bound[id]=rows
+		return true
+	func tick(v,busy:bool)->void:
+		if not _scope(v):
+			if not bound.is_empty():reset()
+			return
+		if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
+		var maps:Array=_maps(v)
+		for id:int in bound.keys():
+			if _holder(v,id)==null or maps.is_empty() or not bound[id].all(func(r):return _same(r,maps)):_restore(id)
+		var now:int=Engine.get_process_frames()
+		if busy or frame==now or v.duel_detailed_keep.full_aux_frame==now or v.r316_duel_worker.r316_last_frame==now or bound.size()>=CAP or maps.is_empty() or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return
+		var candidates:Array=[]
+		var center:Vector2=v.get_viewport().get_visible_rect().get_center()
+		for key:Variant in v.facilities:
+			var id:int=int(key)
+			if bound.has(id) or blocked.has(id):continue
+			var h:Node3D=_holder(v,id)
+			if h!=null:candidates.append({"id":id,"holder":h,"rank":v.camera.unproject_position(h.global_position).distance_squared_to(center)})
+		if candidates.is_empty():return
+		candidates.sort_custom(func(a,b):return a.rank<b.rank)
+		var selected:Dictionary=candidates[0]
+		frame=now
+		if not _assign(v,selected.id,selected.holder,maps):blocked[selected.id]="exact authored paid stable wood role admission held"
+	func receipt(v)->Dictionary:
+		var current:Array=[]
+		var maps:Array=_maps(v) if _scope(v) else []
+		if not maps.is_empty():
+			for id:int in bound:
+				if _holder(v,id)==null:continue
+				var roles:Array=[]
+				for r:Dictionary in bound[id]:
+					if _same(r,maps):roles.append({"node":str(r.mesh.name),"role":r.role,"triangles":r.triangles,"old_color_normal":[r.old.albedo_texture.get_width(),r.old.normal_texture.get_width()],"actual_original_2k_map_sizes":[r.material.albedo_texture.get_width(),r.material.normal_texture.get_width(),r.material.roughness_texture.get_width()],"exact_native_source_geometry_pose_layers_shadow_uv":true})
+				if roles.size()==COUNTS.size():current.append({"site":id,"roles":roles,"triangles":747,"actual_shared_existing_r83_originals":true})
 		return {"actual_current":current,"held":blocked.duplicate(),"frame":frame,"cap":CAP,"actual_new_texture_uploads":0,"actual_raster_verified":false,"phone_verified":false}

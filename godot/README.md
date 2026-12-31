@@ -1893,3 +1893,80 @@ pinch hide unpaid; ordinary release72,-21 one native70W,
 Engine-generated new UID unique in project. Full exact private cold
 Web export verification pending after native CI; until then Web export
 still HOLD, browser/iPhone/GPU/raster/public not claimed.
+
+### Clean private Web export on 5cb544e (export diagnostic resolved)
+
+Exact 2,692 tracked Git blobs before and after, no old .godot cache,
+private fresh HOME/XDG, verified Godot4.6.3 engine/template unchanged.
+Cold import70s exit0 zero errors/21 historical warnings (UID13, glTF8);
+full private Web export51s exit0 zero errors and13 historic duplicate
+UID warnings only. All six previous exporter diagnostics disappeared.
+Nine files306,595,915B; PCK268,445,148B SHA
+1facab15f7d12f1a1a59e3edb305c686226bf0ee1dcad0f2e4f10df33fe651db;
+WASM37,700,666B SHA
+26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6.
+All2629 PCK entries embedded MD5 and SHA audit, new helper gdc/remap
+present. All2692 tracked source unchanged after export. Actual
+prior error resolved in complete package export, not browser/phone
+gameplay or GPU raster validation. No publication.
+
+### Default R102 native inactive enemy AI contacts
+
+Exact default R102 native uses same authenticated live-owner predicate as
+the already verified 4P strategic filters, plus direct paid facility
+current attack scan. Actual normal70W hall,30F20W spear,20F38W bow and
+15F25W flag claim, visible real enemy military17 and18 threaten home,
+actual paid production hall and owned flag. Genuine native assault
+destroys enemy820HP keep tick1181, other enemy keep820 alive,
+historical actors retain95/66HP but inactive. Old reports false home
+emergency/unsafe flag/military1 and pays unnecessary30F20W spear.
+Candidate home danger false, own flag secure, military0, paid facility
+threat id17→-1; actual bank242/233/256→162/173/226 pays ordinary native
+80F60W30I AgeII at1181, actual completes1362 while guard remains own flag.
+Actual 8/8 native model tests clean; R218 actual entry and hall pairs
+byte-identical baseline. Existing model history/fees/fog preserved,
+not full natural match, Web/raster/phone claim.
+
+### Default native R102 central pitched slate roof
+
+Actual no-flag six-player title, exact body_lead 94 authored broad
+roof triangles (92.7% actual area slope), originally all 128x128 maps,
+logical projection97.1x81.3 bounds. Tick58 original CC0 Poly Haven
+Roof Slates02 2048 color/normal/ARM, authored slope projection
+0.55 repeats/native m vs original4.113, mipmaps; unchanged same imported
+source mesh array/pose/layers/shadows. Camera away old restore, return
+same three cached objects. Existing true2K courtyard/facade/core retain
+quality; wood/iron optional stage deliberately not admitted. Actual
+keep frames57–71 distinct from forest26/worker50/spear56, other stages
+inactive. Four parsers + real native exit0 clean. No new asset, full
+castle HD, GPU/Web/iPhone or public deployment claim.
+
+### Default native Duel paid stable original timber roles
+
+Exact no-flag native title, genuine84W stable site1(70,-19) builder3
+271 normal ticks and21 footprint cells. Tick293 actual authentic
+747tris = timber350+boards181+door196+stall panels20, old512 color/
+normal maps now actual original2048 Color/Normal/ARM. Three exact
+already-authenticated R83 shared texture objects (zero new uploads),
+unchanged model/pose/layers/shadow/UV/tint and native authority.
+Actual frame30 vs ore29/worker25/keep17/spear10, camera off294 all
+original overrides restored, return295 same meshes/maps. Roof128
+retained, not entire stable HD. Inherited raw harness label
+original_three_map_512_roles measured original C/N only (not old ARM).
+New all3 exact2K verified. Three parsers + native actual exit0;
+first harness type annotation HOLD preserved. No Web/raster/iPhone.
+
+### Default native Duel optional same-hall batch
+
+Existing R168 exact default native Duel may offer two ordinary paid
+orders when no other compatible visible eligible hall is available,
+after original cross-hall plan priority. Actual 70W barracks229ticks,
+62 normal economy ticks, normal first spear head5.6 and bank157/44/80.
+Old one selected hall with no other hall has no button; new safe182x64
+button one signal plan[1,1] ordinary60F40W, two actual appends same
+tick306, bank97/4/80, original head5.6 unchanged; 3 genuine paid native
+births and empty FIFO tick482. Both actual paired exit0 no diagnostics.
+Earlier real insufficient wood fixture bank141/36/64 correctly hid
+unaffordable batch; HOLD retained, no bank injection. Existing cross-hall
+priority and 4P/Web source scope remain unchanged (not rerun).
+No cost or production changes, physical phone/Web/raster unverified.

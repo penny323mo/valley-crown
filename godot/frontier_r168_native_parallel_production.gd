@@ -92,15 +92,27 @@ func offer(v)->Dictionary:
  # Stable ascending site identity; no hidden terrain or route probing.
  for id:int in g.sites.size():
   if id!=source and _hall(v,id,s.kind) and g.sites[id].queue.size()<4:eligible.append(id)
- if eligible.is_empty():return _no_offer("no_other_current_own_completed_compatible_hall")
- var count:int=mini(eligible.size(),mini(CAP,mini(capacity,affordable)))
+ # In the exactly scoped local Duel, one production hall should still
+ # support a real paid batch. Prefer existing cross-hall copy whenever
+ # another valid hall exists; never turn a copy into unstated source work.
+ var same_hall:bool=eligible.is_empty() and not OS.has_feature("web") and Duel.active_view(v)
+ if eligible.is_empty() and not same_hall:return _no_offer("no_other_current_own_completed_compatible_hall")
  var targets:Array[int]=[]
- for i:int in range(count):targets.append(eligible[i])
+ var count:int=0
+ if same_hall:
+  count=mini(3,mini(4-s.queue.size(),mini(capacity,affordable)))
+  if count<2:return _no_offer("native_same_hall_batch_requires_two_slots_and_fees")
+  for i:int in range(count):targets.append(source)
+  eligible.append(source)
+ else:
+  count=mini(eligible.size(),mini(CAP,mini(capacity,affordable)))
+  for i:int in range(count):targets.append(eligible[i])
  var total:Array=[]
  for k:int in 3:total.append(int(cost[k])*count)
  var key:String=JSON.stringify([g.get_instance_id(),source,s.kind,role,eligible,targets,cost,total]).sha256_text()
+ if same_hall:key=JSON.stringify([key,"same_hall",s.queue.size()]).sha256_text()
  offer_reason="ready" if count>0 else ("native_population_capacity" if capacity<=0 else "native_resources_insufficient")
- return {"key":key,"source":source,"source_kind":s.kind,"role":role,"targets":targets,"eligible":eligible,"unit_cost":cost.duplicate(),"total":total,"planned_count":count,"population":population,"capacity":cap,"bank":bank.duplicate(),"model":g.get_instance_id()}
+ return {"key":key,"source":source,"source_kind":s.kind,"role":role,"targets":targets,"eligible":eligible,"unit_cost":cost.duplicate(),"total":total,"planned_count":count,"same_hall_batch":same_hall,"population":population,"capacity":cap,"bank":bank.duplicate(),"model":g.get_instance_id()}
 func _clear_actual_rect(v,r:Rect2)->bool:
  # Existing native world input exclusion predicate, exact clipped
  # rectangles. The independent new button is excluded only from its own
@@ -207,9 +219,11 @@ func refresh(v)->void:
  if button.get_theme_constant("icon_max_width")!=icon_width:button.add_theme_constant_override("icon_max_width",icon_width)
  var role_name:String=v.unit_name(plan.role)
  var n:int=plan.planned_count
- var title:String="聯訓 "+role_name+"×"+str(n)+"\n"+_cost_text(plan.total) if n>0 else "聯訓 "+role_name+"\n資源／人口不足"
+ var verb:String="加訓 " if plan.same_hall_batch else "聯訓 "
+ var title:String=verb+role_name+"×"+str(n)+"\n"+_cost_text(plan.total) if n>0 else verb+role_name+"\n資源／人口不足"
  if button.text!=title:button.text=title
  var tip:String="複製所選建築最後一個已付款兵種，到其他同類可見建築；每座排一名，最多4座。"+(" 今次 "+str(n)+"/"+str(plan.eligible.size())+"座，合計 "+_cost_text(plan.total)+"。" if n>0 else " 未付款。")
+ if plan.same_hall_batch:tip="喺目前所選軍事建築追加 "+str(n)+" 個同款兵種，正常逐項付款，合計 "+_cost_text(plan.total)+"。原隊列保留。"
  if button.tooltip_text!=tip:button.tooltip_text=tip
  # Layout changes apply only when the actual momentary target is not held.
  var box:=_layout(v)
@@ -251,12 +265,14 @@ func _issue(v,key:String,instance:int)->void:
   if not exact:failed=id;break
  var after_bank:Array=g.bank(v.seat).duplicate();var total_delta:Array=[]
  for i:int in 3:total_delta.append(int(after_bank[i])-int(before[i]));audit_ok=audit_ok and total_delta[i]==-int(fresh.unit_cost[i])*accepted.size()
- audit_ok=audit_ok and g.sites[fresh.source].queue==source_before and g.ticks==tick_before and v.selected_facility==selected_before
+ var source_queue:Array=g.sites[fresh.source].queue
+ var source_ok:bool=source_queue==source_before if not fresh.same_hall_batch else source_queue.size()==source_before.size()+accepted.size() and source_queue.slice(0,source_before.size())==source_before
+ audit_ok=audit_ok and source_ok and g.ticks==tick_before and v.selected_facility==selected_before
  observed_serial+=1
- last_order={"serial":observed_serial,"actual_button_instance":instance,"source_site":fresh.source,"role":fresh.role,"actual_planned_ids":fresh.targets.duplicate(),"actual_accepted_ids":accepted,"actual_failed_site":failed,"actual_target_rows":actual_rows,"actual_total_bank_delta":total_delta,"actual_native_tick":g.ticks,"actual_source_queue_unchanged":g.sites[fresh.source].queue==source_before,"actual_selection_unchanged":v.selected_facility==selected_before,"actual_same_tick":g.ticks==tick_before,"actual_authority_receipt_consistent":audit_ok}
+ last_order={"serial":observed_serial,"actual_button_instance":instance,"source_site":fresh.source,"role":fresh.role,"actual_planned_ids":fresh.targets.duplicate(),"actual_accepted_ids":accepted,"actual_failed_site":failed,"actual_target_rows":actual_rows,"actual_total_bank_delta":total_delta,"actual_native_tick":g.ticks,"actual_same_hall_batch":fresh.same_hall_batch,"actual_source_queue_prefix_preserved":source_ok,"actual_source_queue_unchanged":g.sites[fresh.source].queue==source_before,"actual_selection_unchanged":v.selected_facility==selected_before,"actual_same_tick":g.ticks==tick_before,"actual_authority_receipt_consistent":audit_ok}
  if accepted.is_empty():v.status="聯訓未成功，未新增訓練。"
- elif accepted.size()==fresh.planned_count and audit_ok:v.status="已聯訓 "+v.unit_name(fresh.role)+" ×"+str(accepted.size())+"，每座一名。"
- else:v.status="已聯訓 "+v.unit_name(fresh.role)+" ×"+str(accepted.size())+"；其餘未新增。"
+ elif accepted.size()==fresh.planned_count and audit_ok:v.status=("已加訓 " if fresh.same_hall_batch else "已聯訓 ")+v.unit_name(fresh.role)+" ×"+str(accepted.size())+("，原隊列保留。" if fresh.same_hall_batch else "，每座一名。")
+ else:v.status=("已加訓 " if fresh.same_hall_batch else "已聯訓 ")+v.unit_name(fresh.role)+" ×"+str(accepted.size())+"；其餘未新增。"
  v.refresh(0.)
 func receipt(v)->Dictionary:
  # Always evaluate the actual offer even if the native Button never
@@ -266,5 +282,5 @@ func receipt(v)->Dictionary:
  var row:Dictionary={}
  if actual:
   var box:=button.get_global_rect()
-  row={"source_site":displayed.source,"role":displayed.role,"target_ids":displayed.targets.duplicate(),"eligible_count":displayed.eligible.size(),"unit_cost":displayed.unit_cost.duplicate(),"actual_displayed_total_cost":displayed.total.duplicate(),"actual_planned_count":displayed.planned_count,"actual_button_instance":button.get_instance_id(),"actual_rect":[box.position.x,box.position.y,box.size.x,box.size.y],"actual_disabled":button.disabled,"actual_one_pressed_connection":button.pressed.get_connections().size()==1,"actual_native_safe_touch":_safe(v)}
+  row={"source_site":displayed.source,"role":displayed.role,"target_ids":displayed.targets.duplicate(),"eligible_count":displayed.eligible.size(),"unit_cost":displayed.unit_cost.duplicate(),"actual_displayed_total_cost":displayed.total.duplicate(),"actual_planned_count":displayed.planned_count,"actual_same_hall_batch":displayed.same_hall_batch,"actual_button_instance":button.get_instance_id(),"actual_rect":[box.position.x,box.position.y,box.size.x,box.size.y],"actual_disabled":button.disabled,"actual_one_pressed_connection":button.pressed.get_connections().size()==1,"actual_native_safe_touch":_safe(v)}
  return {"schema":"vc-r168-native-parallel-paid-production/1","actual_current_button":actual,"offer":row,"actual_offer_reason":offer_reason,"actual_presentation_reason":presentation_reason,"actual_scope_diagnostic":scope_diagnostic.duplicate(true),"actual_eligible_count":fresh.get("eligible",[]).size(),"actual_affordable_planned_count":fresh.get("planned_count",0),"actual_button_exists":is_instance_valid(button),"last_order":last_order.duplicate(true) if v.sim!=null and v.sim.get_instance_id()==model_id else {},"native_train_only":true,"max_additional_halls":CAP,"native_model_save_economy_unchanged":true,"actual_raster_verified":false}

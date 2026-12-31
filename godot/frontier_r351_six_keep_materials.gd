@@ -78,6 +78,15 @@ func _hold(why:String)->bool:
 func _scope(v,k)->bool:
 	return Scope.active_view(v) and v.sim.r218_identity() and v.seat==0 and v.sim.players[v.seat].team==0 and k.current_expected_detail(v,CASTLE_SHA,15600) and k.actual_roles==CASTLE_ROLES
 
+# Default native R102 may admit only the authenticated pitched roof.
+# Keep the broader timber/iron/trim candidate's R218 gate unchanged.
+func _roof_scope(v,k)->bool:
+	return _scope(v,k) or (k._r102_default_dressed(v) and v.seat==0 and v.sim.players[v.seat].team==0 and k.current_expected_detail(v,CASTLE_SHA,15600) and k.actual_roles==CASTLE_ROLES)
+
+func tick_default_roof(v,k,frame:int)->bool:
+	if not k._r102_default_dressed(v) or not _roof_scope(v,k) or not _onscreen(v,k):_restore_roof();return false
+	return _roof_tick(v,k,frame)
+
 func _onscreen(v,k)->bool:
 	return is_instance_valid(v.camera) and is_instance_valid(k.donor) and not v.camera.is_position_behind(k.donor.global_position) and v.get_viewport().get_visible_rect().has_point(v.camera.unproject_position(k.donor.global_position))
 
@@ -263,7 +272,7 @@ func _roof_hold(why:String)->bool:
 	return true
 
 func _roof_candidate(v,k)->Dictionary:
-	if not _scope(v,k) or not _onscreen(v,k):return {}
+	if not _roof_scope(v,k) or not _onscreen(v,k):return {}
 	var n:=k.donor.find_child("body_lead",true,false) as MeshInstance3D
 	if n==null or not n.is_visible_in_tree() or n.layers==0 or not n.mesh is ArrayMesh:return {}
 	if v.camera.is_position_behind(n.global_position) or not v.get_viewport().get_visible_rect().has_point(v.camera.unproject_position(n.global_position)):return {}
@@ -324,7 +333,7 @@ func _roof_current()->bool:
 	return is_equal_approx(float(mat.get_shader_parameter("source_native_scale")),roof_row.native_scale) and is_equal_approx(float(mat.get_shader_parameter("repeats_per_native_metre")),ROOF_REPEAT) and mat.get_shader_parameter("retain_vertex_color")==roof_row.old.vertex_color_use_as_albedo
 
 func _roof_tick(v,k,frame:int)->bool:
-	if not roof_failure.is_empty() or not _scope(v,k) or not _onscreen(v,k):return false
+	if not roof_failure.is_empty() or not _roof_scope(v,k) or not _onscreen(v,k):return false
 	if roof_model_id==0:roof_model_id=v.sim.get_instance_id()
 	if roof_model_id!=v.sim.get_instance_id():return _roof_hold("native model identity changed")
 	if not roof_row.is_empty():
@@ -351,7 +360,7 @@ func _roof_tick(v,k,frame:int)->bool:
 	return true
 
 func _roof_receipt(v,k)->Dictionary:
-	var ready:bool=_scope(v,k) and _onscreen(v,k) and roof_model_id==v.sim.get_instance_id() and _roof_current()
+	var ready:bool=_roof_scope(v,k) and _onscreen(v,k) and roof_model_id==v.sim.get_instance_id() and _roof_current()
 	var pins_now:Dictionary={}
 	if ready:
 		var n:MeshInstance3D=roof_row.mesh

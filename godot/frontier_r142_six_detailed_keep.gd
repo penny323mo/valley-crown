@@ -188,6 +188,7 @@ func _r102_court_stage(v,frame:int)->bool:
 func r263_tick(v)->bool:
 	if _r102_default_dressed(v):
 		if not _r102_dressed_current_screen(v):
+			r351_materials._restore_roof()
 			_r296_restore_court()
 			_r102_restore_core()
 			_r296_restore_dressed()
@@ -205,7 +206,9 @@ func r263_tick(v)->bool:
 		elif _r263_native_core_stage(v,frame):
 			r102_core_owned=r263_committed
 			return true
-		return _r102_court_stage(v,frame)
+		if _r102_court_stage(v,frame):return true
+		if r351_materials.tick_default_roof(v,self,frame):r296_frame=frame;return true
+		return false
 	_r102_restore_core()
 	if not _r296_scope(v):r351_materials.restore();r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false
 	if not current_visible_detail(v):r351_materials.restore();r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false

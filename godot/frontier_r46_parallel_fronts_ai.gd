@@ -183,12 +183,19 @@ func _crew_immediate_danger(seat:int,t:Dictionary)->bool:
 # already in the real native attack range of such a facility as home
 # danger too. Never infer a hidden enemy's order or health, and preserve
 # the original entry-defence response whenever it already applies.
+# Elimination retains actor records, but their seat can no longer issue
+# orders or advance. Reuse the exact qualified R50 visible-contact rule
+# in canonical R102 only; keep the historical R218 behavior unchanged.
+func _r50_defeated_contact(a:Dictionary)->bool:
+	if _satellite_first_flag()==0 and not match_state._live(int(a.seat)):return true
+	return super._r50_defeated_contact(a)
+
 func _r102_threatened_home_facility(seat:int,p:Dictionary)->Dictionary:
 	var g=match_state
 	var enemies:Array=[]
 	for a:Dictionary in g.people.values():
 		if not g._visible(seat,a.pos):continue
-		if a.hp>0. and a.kind!="worker" and not g.allied(seat,a.seat):enemies.append(a)
+		if a.hp>0. and a.kind!="worker" and not g.allied(seat,a.seat) and not _r50_defeated_contact(a):enemies.append(a)
 	if enemies.is_empty():return {}
 	var choice:Dictionary={}
 	var best:=INF
