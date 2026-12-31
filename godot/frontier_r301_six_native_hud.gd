@@ -1,6 +1,6 @@
 extends "res://frontier_r70_native_battle_hud_layout.gd"
 ## Port the existing proven 4P native instrument rail and actual bottom
-## tactical atlas to exact six R218, with independently scoped actual
+## tactical atlas to exact native six routes (R218 private Web unchanged), with independently scoped actual
 ## touch/worker/command geometry. No synthetic pointer or order.
 const ParallelScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
 const SixSkin=preload("res://frontier_r301_six_field_skin.gd")
@@ -20,11 +20,16 @@ var r359_batch_model:=0
 func _init():
 	r126_field_skin=SixSkin.new()
 
+# Both exact native six identities use the same real hierarchy. The
+# existing private Web route and its R218-specific batch stay unchanged.
+static func route_scope(v)->bool:
+	return ParallelScope.active_view(v) and (v.sim.r218_identity() or not OS.has_feature("web"))
+
 func active(v)->bool:
-	return ParallelScope.active_view(v) and v.sim.r218_identity() and super.active(v)
+	return route_scope(v) and super.active(v)
 
 func mount(v)->bool:
-	if not ParallelScope.active_view(v) or not v.sim.r218_identity() or v.grand_controls==null or not v.grand_controls.compact_grid_mode:return false
+	if not route_scope(v) or v.grand_controls==null or not v.grand_controls.compact_grid_mode:return false
 	# Old two-line GrandContextToggle is solely presentation. Its actual
 	# city commands already belong to the real compact native grid.
 	# Restore the old unified label container before the R70 reparenting:
@@ -48,7 +53,7 @@ func _worker_scope()->bool:
 	if not mounted:return false
 	var v=view
 	var route:bool=v._r289_current_aim_ready() if OS.has_feature("web") else v.exact_open_pad_fallback_active()
-	var g:Dictionary={"exact_active_native_six_model":ParallelScope.active_view(v) and v.sim.r218_identity(),"actual_native_3d":not v.get_viewport().disable_3d,"actual_native_route":route,"orientation_current":not v.orientation_suspended,"transition_clear":not v.transition_pending,"unpaused":not v.match_paused,"no_debrief":v.debrief==null,"no_match_menu":not v.match_menu_open(),"no_expanded_map":not v.expanded_map_open(),"match_active":v.sim.winner<0,"no_rally":not v.rally_mode,"no_pending":v.pending.is_empty(),"no_construction_retreat":v.construction_retreat_actor<0,"no_world_gesture":v.touch.positions.is_empty(),"no_realm_lobby":not is_instance_valid(v.realm_lobby.layer),"native_input_live":v.is_processing() and v.is_processing_unhandled_input() and not v.get_viewport().gui_disable_input}
+	var g:Dictionary={"exact_active_native_six_model":route_scope(v),"actual_native_3d":not v.get_viewport().disable_3d,"actual_native_route":route,"orientation_current":not v.orientation_suspended,"transition_clear":not v.transition_pending,"unpaused":not v.match_paused,"no_debrief":v.debrief==null,"no_match_menu":not v.match_menu_open(),"no_expanded_map":not v.expanded_map_open(),"match_active":v.sim.winner<0,"no_rally":not v.rally_mode,"no_pending":v.pending.is_empty(),"no_construction_retreat":v.construction_retreat_actor<0,"no_world_gesture":v.touch.positions.is_empty(),"no_realm_lobby":not is_instance_valid(v.realm_lobby.layer),"native_input_live":v.is_processing() and v.is_processing_unhandled_input() and not v.get_viewport().gui_disable_input}
 	worker_scope_diagnostic.merge(g,true)
 	var ok:bool=g.values().all(func(x):return bool(x))
 	worker_scope_diagnostic["eligible_scope"]=ok
@@ -267,6 +272,8 @@ func receipt(v)->Dictionary:
 	return {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":true,"r338_real_command_dock_rect":[command_rect.position.x,command_rect.position.y,command_rect.size.x,command_rect.size.y],"r338_actual_visible_viewport_area_share":share,"r338_actual_command_dock_css_size":[clipped.size.x*cached_css_scale,clipped.size.y*cached_css_scale] if cached_css_measured else [],"r338_actual_close_native_icon_only":is_instance_valid(v.compact_grid_close) and v.compact_grid_close.text.is_empty() and v.compact_grid_close.icon!=null,"r338_actual_layout_variant":"side_portrait_measured_native_command_rail","actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"actual_css_measurement":cached_css_measured,"actual_css_scale":cached_css_scale if cached_css_measured else null,"actual_all_visible_44css_targets":cached_css_measured and geometry_ok,"actual_geometry_hold":root.get_meta("r70_hud_geometry_hold",true) or not geometry_ok,"actual_all_native_pressed_signals_unchanged":signals_ok,"actual_visible_icon_buttons":visible_art,"actual_native_buttons":rows,"r341_native_worker_shortcut":_r341_worker_shortcut_observation(v),"r341_native_house_thatch":v.r341_house_thatch_receipt() if v.has_method("r341_house_thatch_receipt") else {},"r345_native_paid_barracks_masonry":v.r345_barracks_masonry_receipt() if v.has_method("r345_barracks_masonry_receipt") else {},"r359_paid_batch_training":_r359_batch_receipt(v),"actual_original_command_grid":commands==v.r102_command,"actual_original_minimap":map==v.map_panel,"actual_original_pause":pause==v.pause_ui.open_button,"actual_city_actions_remain_native":v.grand_controls.compact_grid_mode and v.grand_controls.buttons.all(func(b):return b.get_parent()==v.compact_action_grid),"actual_instrument_skin":r126_field_skin_receipt(),"actual_raster_verified":false,"phone_verified":false}
 
 func _r359_batch_scope(v)->bool:
+	# Paid batch remains restricted to the already-qualified R218 variant.
+	if not route_scope(v) or not v.sim.r218_identity():return false
 	if not r301_layout_ready or not active(v) or not is_instance_valid(root) or not is_instance_valid(v.compact_action_grid) or not v.compact_action_grid.is_visible_in_tree() or not v.compact_grid_retract_enabled():return false
 	var native_route:bool=v._r289_current_aim_ready() if OS.has_feature("web") else v.exact_open_pad_fallback_active()
 	return native_route and v.deck_category=="train" and not v.get_viewport().disable_3d and not v.get_viewport().gui_disable_input and v.is_processing() and v.is_processing_unhandled_input() and not v.orientation_suspended and not v.match_paused and not v.transition_pending and not v.title_active and v.debrief==null and not v.match_menu_open() and not v.expanded_map_open() and not v.staff_overview and v.pending.is_empty() and not v.rally_mode and v.construction_retreat_actor<0 and not is_instance_valid(v.realm_lobby.layer) and v.sim.winner<0 and v.sim._can_order(v.seat)

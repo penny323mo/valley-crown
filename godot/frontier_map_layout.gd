@@ -595,7 +595,55 @@ func can_walk(p:Vector2i,flank_only:bool=false)->bool:
 	if distance(p)>radius-1 or (flank_only and distance(p)<=inner_ring+2):return false
 	return solid[index(p)]==0
 
+# Capture actual current walkability exactly once. Every perimeter cell is
+# outside the original radius-1 domain (also on the axial hex grid), so
+# only an interior index can enter the flat queue; its neighbours never wrap
+# rows or step outside the allocation. No persistent map or fog cache.
+func _distance_passability(flank_only:bool)->PackedByteArray:
+	if radius<1 or width!=2*radius+1 or solid.size()!=width*width:return PackedByteArray()
+	var walkable:=PackedByteArray()
+	walkable.resize(width*width)
+	walkable.fill(0)
+	for y:int in range(1,width-1):
+		for x:int in range(1,width-1):
+			var i:int=y*width+x
+			if solid[i]!=0:continue
+			if can_walk(Vector2i(x-radius,y-radius),flank_only):walkable[i]=1
+	return walkable
+
+func _distances_with_passability(origin:Vector2i,flank_only:bool,walkable:PackedByteArray)->PackedInt32Array:
+	if walkable.size()!=width*width or walkable.is_empty():return _distances_from_legacy(origin,flank_only)
+	var steps:=PackedInt32Array()
+	steps.resize(width*width)
+	steps.fill(-1)
+	if not can_walk(origin,flank_only):return steps
+	var start:=index(origin)
+	if walkable[start]==0:return steps
+	var offsets:=PackedInt32Array([1,width,width-1,-1,-width,1-width] if hex else [1,width,-1,-width])
+	var queue:=PackedInt32Array()
+	queue.resize(width*width)
+	queue[0]=start
+	steps[start]=0
+	var cursor:=0
+	var tail:=1
+	while cursor<tail:
+		var here:int=queue[cursor]
+		cursor+=1
+		var next_step:int=steps[here]+1
+		for offset:int in offsets:
+			var neighbour:int=here+offset
+			if steps[neighbour]>=0 or walkable[neighbour]==0:continue
+			steps[neighbour]=next_step
+			queue[tail]=neighbour
+			tail+=1
+	return steps
+
 func distances_from(origin:Vector2i,flank_only:bool=false)->PackedInt32Array:
+	# Immediate snapshot from actual current solid state, also after any
+	# exhausted resource is released. The synchronous call cannot go stale.
+	return _distances_with_passability(origin,flank_only,_distance_passability(flank_only))
+
+func _distances_from_legacy(origin:Vector2i,flank_only:bool=false)->PackedInt32Array:
 	var steps=PackedInt32Array()
 	steps.resize(width*width)
 	steps.fill(-1)
@@ -663,9 +711,14 @@ func describe_teams(assignment:Array=[])->Dictionary:
 	var half_turn=3 if hex else 2
 	var normal:Array[PackedInt32Array]=[]
 	var outside:Array[PackedInt32Array]=[]
+	# Both exact passability sets are identical for all seats within this
+	# synchronous report. Reuse only these local snapshots, never a saved
+	# path or a cached answer across a map/stock/blocker change.
+	var normal_walk:=_distance_passability(false)
+	var outer_walk:=_distance_passability(true)
 	for seat in seats:
-		normal.append(distances_from(seat.entry))
-		outside.append(distances_from(seat.entry,true))
+		normal.append(_distances_with_passability(seat.entry,false,normal_walk))
+		outside.append(_distances_with_passability(seat.entry,true,outer_walk))
 	var report_seats:Array=[]
 	for i in player_count:
 		var allies:Array=[]

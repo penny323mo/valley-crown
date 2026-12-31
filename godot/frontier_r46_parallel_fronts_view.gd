@@ -663,7 +663,7 @@ func start_lab(count:int,wide:bool)->bool:
 	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="平行前線｜本次不儲存"
 	# Reuse existing native field-console hierarchy only after six route
 	# controller + real no-save pause UI are bound. Old UI survives HOLD.
-	if sim.r218_identity():
+	if ParallelScope.active_view(self) and (sim.r218_identity() or not OS.has_feature("web")):
 		r301_battle_hud=R301HUD.new()
 		if not r301_battle_hud.mount(self):r301_battle_hud=null
 		last_start["r301_native_hud_mounted"]=r301_battle_hud!=null
@@ -787,10 +787,11 @@ func _exit_tree():
 # Existing native Home button still pans first; zoom only after explicit
 # Home from broad view. Pinch/wheel, map jumps and manual closer zoom stay.
 # Exact source-rendered 512px portraits already admitted on native 4P.
-# The same source-role art applies only to actual R218 6P controls here.
+# The same source-role art applies to exact native six-player controls;
+# the existing private Web R218 route remains separately gated.
 const R301_PORTRAITS={"villager":{"path":"res://ui/portraits/r93/villager.png","sha":"e8e3df4b51be0e3c61ceb0531d1153ce2527a4aa3a5b389928cc72cd64beee45"},"archer":{"path":"res://ui/portraits/r93/archer.png","sha":"3e1bb84b89ec9b2cd4ba4f0bf3c63cd56516b7a6988aa59b706b13477d769afe"},"barracks":{"path":"res://ui/portraits/r104/barracks.png","sha":"bcf6ef672dfc29720e538027de8d15d8d030a37fb1eaf65a3c02728cb7abbd30"},"stable":{"path":"res://ui/portraits/r104/stable.png","sha":"4049070117a066b0984ab0c7bad5e93be7f6c77fd9e66d65cced2ebef0b20aec"},"house":{"path":"res://ui/portraits/r104/house.png","sha":"bce446013e6eb3ffff9e4787e799138b77425c45df3684b3dadee63145d8d8ac"},"farm":{"path":"res://ui/portraits/r104/farm.png","sha":"0bc6925311eb01849d3a4375a9de00d0553ee8aa83f0d576c29483356687b2df"},"storehouse":{"path":"res://ui/portraits/r104/storehouse.png","sha":"b4e55a9b8a33b03e694c0e9b50afbdbcc5960adca3fd0d9cc346eaf21fc05691"}}
 func command_portrait(kind:String)->Texture2D:
-	if _lab_scope() and sim.r218_identity() and seat==0 and enable_art_portraits and R301_PORTRAITS.has(kind):
+	if _lab_scope() and (sim.r218_identity() or (not OS.has_feature("web") and not staff_overview)) and seat==0 and enable_art_portraits and R301_PORTRAITS.has(kind):
 		var pin:Dictionary=R301_PORTRAITS[kind]
 		var key:String="r301:"+kind
 		if not portrait_textures.has(key):

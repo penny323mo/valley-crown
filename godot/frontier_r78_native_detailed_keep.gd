@@ -168,6 +168,14 @@ func _bind_curtain(holder:Node3D,diffuse:Texture2D,normal:Texture2D,arm:Texture2
 func _r263_requested()->bool:
 	return "--r126-native-quality-private" in OS.get_cmdline_user_args() and R263_FLAG in OS.get_cmdline_user_args()
 
+# The exact default four-player controller already uses this native keep
+# and the same legal current footprint in desktop and Web builds. The
+# original two-map material upgrade must not require legacy CLI flags.
+# Do NOT change _r263_requested(): that private flag gate is independently
+# consumed by six-player lanes and the optional shoulder geometry.
+func _r263_default_four_material(v)->bool:
+	return Scope.active_view(v) and current_expected_detail(v,AssetSHA,SOURCE_TRIANGLES)
+
 func _r263_masonry(v)->Array[Dictionary]:
 	if not current_visible_detail(v) or actual_stone.size()!=1 or curtain_rows.size()!=2:return []
 	if v.camera==null or v.camera.is_position_behind(donor.global_position) or not v.get_viewport().get_visible_rect().has_point(v.camera.unproject_position(donor.global_position)):return []
@@ -390,7 +398,10 @@ func _r278_receipt(v)->Dictionary:
 
 func r263_tick(v)->bool:
 	if _r278_tick(v):return true
-	if not _r263_requested() or r263_committed or not r263_failed.is_empty() or v.sim.ticks<40:return false
+	# Already settled, failed or not due: no expensive live keep/footprint
+	# qualification. Preserve the separate optional geometry tick above.
+	if r263_committed or not r263_failed.is_empty() or v.sim.ticks<40:return false
+	if not (_r263_requested() or _r263_default_four_material(v)):return false
 	var rows:=_r263_masonry(v)
 	if rows.size()!=3:return false
 	var frame:int=Engine.get_process_frames()
@@ -451,7 +462,7 @@ func _r263_receipt(v)->Dictionary:
 	var rows:Array=[]
 	if ready:
 		for r:Dictionary in r263_rows:rows.append({"role":r.role,"triangles":r.triangles,"diffuse_pixels":2048,"normal_pixels":2048,"arm_pixels":2048,"same_original_mesh_pose_layers_shadows":true})
-	return {"schema":"vc-r263-native-original-fort-masonry-private/1","actual_requested":_r263_requested(),"actual_current_bound":ready,"actual_roles":rows,"actual_source_aux_sha256":[R263_MAPS.normal.sha,R263_MAPS.arm.sha] if ready else [],"prior_derived_aux_pixels":1024,"actual_existing_diffuse_reused":ready,"error":r263_failed,"actual_raster":false,"phone_verified":false}
+	return {"schema":"vc-r263-native-original-fort-masonry-private/1","actual_requested":_r263_requested() or _r263_default_four_material(v),"actual_private_flags_requested":_r263_requested(),"actual_default_four_material_admitted":_r263_default_four_material(v),"actual_current_bound":ready,"actual_roles":rows,"actual_source_aux_sha256":[R263_MAPS.normal.sha,R263_MAPS.arm.sha] if ready else [],"prior_derived_aux_pixels":1024,"actual_existing_diffuse_reused":ready,"error":r263_failed,"actual_raster":false,"phone_verified":false}
 
 func _curtain_receipt(v,current:bool)->Array:
 	var out:Array=[]

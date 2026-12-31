@@ -340,3 +340,56 @@ by the new execution environment's Unix socket restriction, before native
 Start or capture, even with a verified browser runtime. No new raster or
 phone result is claimed. The earlier e1a0227 hosted manual Web test is
 separate and remains the actual positive 4P browser result.
+
+### Default four-player authentic keep masonry detail
+
+The exact default R51 native four-player keep no longer needs optional
+legacy private CLI flags to use the existing original 2,048-square normal
+and ARM maps. The original 2K diffuse was already used; only the previous
+1,024-square derivative auxiliary maps are replaced, after tick 40 with
+existing current-visible role/footprint/pose and one-upload-per-frame
+checks. Actual default native 2v2 Start with no user flags: tick 48 bound
+both exact original 2K maps on the 7,232 structural stone, 400 wall and
+2,134 curtain cap triangles (9,766 total). All three original mesh, pose,
+layers and shadow states matched; the actual 8,570-triangle query, original
+native model and 81-cell footprint remained unchanged. The optional
+shoulder/crown geometry was not enabled. The original settled/failure/tick
+guards run before the new default scope check, avoiding repeated checks
+after binding. Final reordered patch repeated the same actual native test
+with identical result. Existing four-player Web route uses the same source
+scope and included asset bytes; actual new Web raster and iPhone not tested.
+
+### Map startup distance calculation (exact model results)
+
+The common distance-only BFS now takes a local current walkability bitmap
+once, then traverses exact flat neighbours using a bounded queue. The
+normal and flank bitmaps are reused only within a synchronous team report,
+never after a resource/blocker/map change; unusual shapes retain the legacy
+fallback. Actual Godot 4.6.3 baseline/candidate model runs across 2P, 4P,
+standard 6P and R218: all 44 full distance-array digests matched, including
+blocked/out-of-map starts, and complete initial model state, reports and
+post-stock-exhaustion/released-cell distances matched exactly. Observed
+headless model setup 2P 2.412→1.490 s, 4P 8.874→5.393 s, standard 6P
+10.767→1.209 s, R218 10.998→1.673 s. Team reports 4P 2.997→0.334 s,
+standard 6P 8.370→0.713 s, R218 8.308→0.572 s. These are the one-time
+observations on a shared cloud host, not a controlled device benchmark or
+measured Web/iPhone launch, network latency or FPS. Both actual runs exit 0.
+
+### Default six-player native command interface and role art
+
+The exact native R102 route now mounts the existing compact R301 instrument
+rail and current-visible worker shortcut rather than the legacy command
+layout. The prior R218 private Web route and its paid batch gate remain
+separate. Existing seven role icons resolve to their original pinned
+512-square PNGs (villager, archer, barracks, stable, house, farm, storehouse).
+In actual headless native 3v3 Start, the real barracks icon upgraded from
+128×128 to 512×512; 13 visible icon buttons and all original command grid,
+minimap, pause and pressed-signal bindings were retained. The shortcut
+was enabled at 54×71 logical pixels for seven eligible currently visible
+workers; its actual press selected worker 1 with actor, bank and tick
+unchanged. The real native barracks button showed fee 70 wood, armed the
+command without charging, and on a visible legal plot (58,-137) actually
+charged 70 wood (110→40) and added site 5→6 with builder 1. The R218-only
+batch button remained absent. Both baseline and candidate native tests
+exited 0, no diagnostics; these are actual engine UI bindings and logical
+geometry, not CSS/phone touch sizing or a new raster screenshot.
