@@ -603,3 +603,75 @@ cleared, own deposited0→8 and bank+8, stock140→132. Actual native callback
 baseline and candidate exited0 with no diagnostics; not physical phone,
 Web or raster proof. View-only idempotent acknowledgment, no reward,
 resource or native economy rule change.
+
+### Native R102 fictional siege unit role-aware danger
+
+The canonical six-player AI previously treated an unarmed opposing worker
+as immediate siege-crew military danger despite the native handler denying
+workers attack commands. Only exact R102's existing close crew-danger hook
+now counts current-visible hostile military, not a worker; the actual
+native attack, retreat, flag-safety, cost, hit and cooldown mechanics remain.
+In a real prepared paid model, ordinary barracks70W, flag15F25W, two ordinary
+30F20W recruits, AgeII80F60W30I, farm100W with actual128 crop, AgeIII40I,
+workshop100W30I and siege crew45F65W30I produced five living troops.
+Tick2033 actual currently-visible enemy keep820HP, crew57(45,-24), enemy
+worker10(45,-26) whose native attack was rejected, no visible military within
+the immediate radius, secure owned center. Baseline ordered crew retreat.
+Candidate issued actual native keep attack, tick2034 HP820→790, cooldown1.5.
+When a genuine hostile troop moved to(46,-26), actual tick2064 crew retreated
+to center under the unchanged military-danger rule. R218 actual paid test
+retained old worker retreat. Original 4P default hook unchanged in source
+(not separately retested). Actual baseline/candidate/R218 exit0, not a full
+new match or Web/phone/raster result.
+
+### Native 1v1 and standard six-player repeated harvest consistency
+
+The same exact scoped native settled owned visible finite-home-stock
+acknowledgment now applies in local Duel and R102 six-player only; original
+4P, Web and alternate R218 admissions unchanged. Actual native Duel iron
+worker7/stock3 tick29, identical repeat point: old work0.5→0, fixed0.5→0.5
+whole actor identical, normal cargo8 tick49 and bank+8 iron deposit tick74.
+Actual native R102 wood worker3/stock1 tick9 similarly old work0.5→0,
+fixed0.5→0.5 entire actor unchanged, load8 tick29 and real bank+8 wood tick39.
+No immediate bank/stock change; original retarget/cancel, ownership,
+visibility, fees and AI/model rules remain. All four native paired runs
+exit0, no physical phone or raster claim.
+
+### Four-player original pine fallback material refinement
+
+The exact default four-player existing pine fallback now uses the existing
+authenticated Poly Haven CC0 pine_tree_01 original 4K-source crop at native
+836×1708 pixels and the existing 11-level alpha-aware derived mip chain.
+This is a source crop, not a complete 2K/4K texture or enlarged old image.
+Independent decode verified all 1,427,888 top-level alpha bytes and 459,281
+nonzero-alpha RGBA texels exact; only transparent-edge RGB bleed changed.
+Native 4P default title Start tick0 had six own pine originals. Tick1 two
+eligible in-camera stocks1/4 (25-cell visible mask, source within native
+stock/AABB) bound the mip chain on the same native node/mesh/pose/layers/
+shadow; their per-instance non-emissive clone reduced emission0.18→0,
+retaining unchanged shared original, 0.19 alpha threshold, filtering and
+other shading properties. Cap2, one texture cache. Real camera-away tick3
+cleared both overrides; re-entry re-bound, and tick47 one stock promoted
+to its existing authored near grove with fallback override cleared first,
+the other remaining corrected fallback. Same model/resources and old
+R82 authored raster-admission HOLD unchanged. Actual native/parser exit0;
+no new raster, GPU mip or iPhone proof, no claim jagged edges are resolved.
+
+### Native current-visible route union cost
+
+The common current-visible repair/approach union now creates each exact
+ordered radius offset set once per synchronous call and stamps it from
+actual authorized living allied actor/home/active tower centers in the
+same prior order. Nothing persists across a call; current and hidden
+visibility, model, tower/flag/source gates and order rules unchanged.
+Actual 4P77 actors and 6P119 actors after ordinary paid growth and completed
+paid watchtower, actual paid outer flag capture plus real scouting changed
+current sight. Across opening/developed/explored, 270 actual union queries
+per process matched complete dictionary SHA/order/count, actual `_visible`
+samples, normal and remote hidden path results, costs and full model SHA.
+Observed developed 4P48 queries423→281ms, explored412→214ms; developed
+6P72 queries1080→534ms, explored1144→509ms. Initial 4P65→46ms and 6P179→111ms.
+One actual shared-host baseline/candidate pair, not measured phone FPS or
+universal game performance. Both corrected native processes exit0; initial
+harness guessed an outpost `id` field not present and stopped, corrected
+index enumeration only, not a game failure or candidate change.

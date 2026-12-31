@@ -355,6 +355,9 @@ func _compact_hall_raid(seat:int,t:Dictionary)->bool:
 	if not match_state.attack(seat,t.id,"facility",chosen):return false
 	_op_record(seat,"compact_hall_raid",chosen,t.id)
 	return true
+func _crew_immediate_danger(seat:int,t:Dictionary)->bool:
+	return _enemy_near(seat,t,t.pos,2)>=0
+
 func _castle_pressure(seat:int,army:Array):
 	var keep:=_visible_keep(seat,army[0].pos)
 	if keep<0:_assault(seat,army);return
@@ -384,8 +387,7 @@ func _castle_pressure(seat:int,army:Array):
 			if _threat_order(seat,t,t.pos,9):continue
 			if not compact_raid_sent and _compact_hall_raid(seat,t):compact_raid_sent=true;continue
 		else:
-			var danger:=_enemy_near(seat,t,t.pos,2)
-			if danger>=0 and _flag_secure(seat,flag):
+			if _crew_immediate_danger(seat,t) and _flag_secure(seat,flag):
 				var home:Vector2i=match_state.outposts[flag].pos
 				if match_state.order_move(seat,t.id,home):_op_record(seat,"realm_crew_regroup",flag,t.id);continue
 			if t.mode=="attack" and t.attack.kind=="keep" and t.attack.id==keep:continue

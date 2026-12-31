@@ -106,6 +106,14 @@ func _expand(seat:int,army:Array):
 		if r102_tactical_reform.tick(seat,mobile,Callable(self,"_op_record")):return
 	super._expand(seat,army)
 
+# Unlike ordinary attack selection, siege retreat means immediate
+# military danger. Native worker actors cannot attack. A currently
+# visible worker alone must not abandon a legitimate keep assault.
+# Keep all historical modes and the same two-cell radius.
+func _crew_immediate_danger(seat:int,t:Dictionary)->bool:
+	if not _selected(seat) or _satellite_first_flag()!=0:return super._crew_immediate_danger(seat,t)
+	return _visible_military(seat,t.pos,2)>0
+
 ## R165: plan one actual additional civilian payment at the normal
 ## ordinary recruitment decision, AFTER inherited mandatory civic and
 ## real counters have had first priority. A plan can reserve only the

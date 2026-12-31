@@ -591,7 +591,36 @@ func r242_manual_loaded_ground_move(screen:Vector2,cell:Vector2i)->bool:
 	if practice_guide!=null:practice_guide.note_move(id)
 	return true
 
+# Idempotent contextual harvesting only after an actual same-source
+# settled native worker is already earning load time. Retargeting,
+# interrupted/path-blocked work, cargo delivery and other roles retain
+# the original model gather API. No AI/model/resource rule is changed.
+var repeated_home_work:int=0
+var newly_issued_gather:int=0
+func _preserve_repeated_home_work(id:int,node:int)->bool:
+	if not DuelScope.active_view(self) or match_paused or orientation_suspended or transition_pending or match_menu_open() or expanded_map_open() or debrief!=null or staff_overview or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or not sim._can_order(seat):return false
+	if get_viewport().disable_3d or get_viewport().gui_disable_input:return false
+	if OS.has_feature("web") or get_tree().current_scene!=self or not is_processing_unhandled_input():return false
+	var a:Dictionary=sim._actor(seat,id,true)
+	if a.is_empty() or a.mode!="gather" or a.job!=node or a.phase!="seek" or a.cargo!=0 or a.pos!=a.goal or not is_finite(float(a.work)) or a.work<=0.:return false
+	if node<0 or node>=sim.stock.size() or node not in sim.players[seat].stocks:return false
+	var target:Dictionary=sim.stock[node]
+	if target.id!=node or target.owner!=seat or target.source>=0 or target.kind not in [0,1,2] or target.left<=0 or target.has("farm_site") or target.has("woodlot_site"):return false
+	if not sim.home_survey[seat].has(target.pos) or not sim.home_survey[seat].has(a.pos) or not sim._free(a.pos):return false
+	if not visible_now(target.pos) or not sim._visible(seat,target.pos) or not visible_now(a.pos) or not sim._visible(seat,a.pos):return false
+	return true
+func player_gather(id:int,node:int)->bool:
+	if _preserve_repeated_home_work(id,node):
+		repeated_home_work+=1
+		# Current task acknowledged; native work/path/cargo stays byte-for-byte.
+		show_order_feedback("gather",sim.stock[node].pos)
+		return true
+	var accepted:bool=super.player_gather(id,node)
+	if accepted:newly_issued_gather+=1
+	return accepted
+
 func point(screen:Vector2):
+	repeated_home_work=0;newly_issued_gather=0
 	# Preserve the dedicated existing housing diagnostic/payment witness.
 	# Other open-ground roles get the same local denial explanation as
 	# six-player, only after an actual rejected native placement.
@@ -613,6 +642,8 @@ func point(screen:Vector2):
 	var before:int=sim.sites.size() if inspect_house else -1
 	var bank_before:Array=sim.bank(seat) if inspect_house and OS.has_feature("web") else []
 	super.point(screen)
+	if repeated_home_work>0 and newly_issued_gather==0:
+		status="村民繼續採集；原有工作進度保留。"
 	if inspect_other and DuelScope.active_view(self) and sim.sites.size()==other_sites and sim.bank(seat)==other_bank and pending==build_kind and placement_ui_feedback.get("state","")=="rejected":
 		var other_reason:Dictionary=_r305_open_build_reason(build_kind,other_cell,other_workers)
 		if not other_reason.is_empty():

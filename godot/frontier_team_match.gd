@@ -512,15 +512,25 @@ func _repair_target(seat:int,kind:String,index:int)->Dictionary:
 
 func _repair_visible_cells(seat:int)->Dictionary:
 	var visible:Dictionary={}
+	# map.area(center,radius) translates the same ordered grid offsets for
+	# each center. Compute each geometry template once per synchronous
+	# query, then stamp only the exact current authorized sources below.
+	# No cross-query map, actor, tower, visibility or order cache.
+	var home_offsets:Array[Vector2i]=[]
+	var actor_offsets:Array[Vector2i]=[]
+	var tower_offsets:Array[Vector2i]=[]
 	for ally:Dictionary in players:
 		if ally.hp<=0.0 or not allied(seat,ally.seat):continue
 		for c:Vector2i in home_survey[ally.seat]:visible[c]=true
-		for c:Vector2i in map.area(ally.entry,10):visible[c]=true
+		if home_offsets.is_empty():home_offsets=map.area(Vector2i.ZERO,10)
+		for offset:Vector2i in home_offsets:visible[ally.entry+offset]=true
 	for a:Dictionary in people.values():
 		if a.hp<=0.0 or not _live(a.seat) or not allied(seat,a.seat):continue
-		for c:Vector2i in map.area(a.pos,8):visible[c]=true
+		if actor_offsets.is_empty():actor_offsets=map.area(Vector2i.ZERO,8)
+		for offset:Vector2i in actor_offsets:visible[a.pos+offset]=true
 	for center:Vector2i in tower_sight_sources(seat):
-		for c:Vector2i in map.area(center,WATCHTOWER_SIGHT):visible[c]=true
+		if tower_offsets.is_empty():tower_offsets=map.area(Vector2i.ZERO,WATCHTOWER_SIGHT)
+		for offset:Vector2i in tower_offsets:visible[center+offset]=true
 	return visible
 
 func _repair_path(seat:int,start:Vector2i,contacts:Array)->Dictionary:
