@@ -59,13 +59,20 @@ func rebuild_map_view(profile:String,dev_map:String,restored:Dictionary={})->boo
 func _r305_six_paid_context()->bool:
 	return get_script()!=null and get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and _lab_scope() and sim!=null and sim.has_method("r218_identity") and sim.r218_identity() and sim.players.size()==6 and seat==0 and not staff_overview and not title_active and not transition_pending and not orientation_suspended and not match_paused and debrief==null and not match_menu_open() and not expanded_map_open() and sim.winner<0 and is_instance_valid(camera)
 
+# Product feedback only: both exact native six identities share paid
+# open-ground authority. Keep R218-only queue/card behavior scoped.
+func _open_placement_feedback_context()->bool:
+	if _r305_six_paid_context():return true
+	return get_script()!=null and get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and _lab_scope() and sim!=null and sim.has_method("parallel_identity_matches") and sim.parallel_identity_matches() and sim.players.size()==6 and seat==0 and not staff_overview and not title_active and not transition_pending and not orientation_suspended and not match_paused and debrief==null and not match_menu_open() and not expanded_map_open() and sim.winner<0 and is_instance_valid(camera)
+
 func _r305_rejection(short:String,detail:String)->Dictionary:
 	return {"short":short,"detail":detail}
 
 func _r305_open_build_reason(kind:String,cell:Vector2i,workers:Array)->Dictionary:
-	# ONLY after a real rejected exact open-ground native attempt with no
-	# bank/site change. Never call a mutating validation, path search or pay.
+	# Used for a genuinely rejected exact open-ground command (no fee/site
+	# change) or an existing local preview; no legal acceptance claim. Never call a mutating validation, path search or pay.
 	if not visible_now(cell) or not sim._visible(seat,cell):return _r305_rejection("先開視野","地點目前不可見")
+	if not sim.role_masks.has(kind):return _r305_rejection("未解鎖","該建築尚未解鎖")
 	var footprint:Array[Vector2i]=sim.site_footprint(kind,cell)
 	if footprint.is_empty() or not footprint.all(func(q):return sim.map.distance(q)<sim.map.radius and visible_now(q) and sim._visible(seat,q)):
 		return _r305_rejection("先開視野","地基未完全可見或超出地圖")
@@ -107,7 +114,7 @@ func _r305_open_build_reason(kind:String,cell:Vector2i,workers:Array)->Dictionar
 
 func point(screen:Vector2):
 	var kind:String=str(pending)
-	var inspect:bool=_r305_six_paid_context() and placement_ui_kind(kind) and not rally_mode and construction_retreat_actor<0
+	var inspect:bool=_open_placement_feedback_context() and placement_ui_kind(kind) and not rally_mode and construction_retreat_actor<0
 	var cell:=Vector2i.ZERO;var workers:Array=[];var count:int=0;var bank:Array=[]
 	if inspect:
 		cell=cell_at(ground_on_screen(screen))
@@ -115,7 +122,7 @@ func point(screen:Vector2):
 		# Reserved pad route has separate native semantics and feedback.
 		if kind in ["barracks","stable"] and cell in sim.map.seats[seat].yards:inspect=false
 	super.point(screen)
-	if not inspect or not _r305_six_paid_context() or sim.sites.size()!=count or sim.bank(seat)!=bank or pending!=kind or placement_ui_feedback.get("state","")!="rejected":return
+	if not inspect or not _open_placement_feedback_context() or sim.sites.size()!=count or sim.bank(seat)!=bank or pending!=kind or placement_ui_feedback.get("state","")!="rejected":return
 	var reason:Dictionary=_r305_open_build_reason(kind,cell,workers)
 	if reason.is_empty():return
 	status=reason.detail+"。未付款。"

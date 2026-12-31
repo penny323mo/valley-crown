@@ -7,9 +7,9 @@ var studio:Dictionary={}
 var settled:Dictionary={}
 
 func active(v)->bool:
-	return super.active(v) and Duel.active_view(v) and not v.console_active
+	return Duel.active_view(v) and super.active(v)
 func mount(v)->bool:
-	if not Duel.active_view(v) or v.console_active or v.grand_controls==null:return false
+	if not Duel.active_view(v) or v.grand_controls==null:return false
 	# Release the old reversible fold before reusing its real live status
 	# labels. R70 moves the real status column; GrandControls then uses
 	# its existing no-fold action-grid path, not a duplicate city button.

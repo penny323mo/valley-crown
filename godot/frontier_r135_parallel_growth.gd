@@ -16,13 +16,21 @@ const R135_AXIAL_HOUSE_OFFSETS:Array[Vector2i]=[
 # Count only authenticated CURRENT native farm assignments, not a
 # virtual crop sentinel amount, forecast yield, new worker or new bank.
 # Keep inherited total slots, active/assigned, nodes and wood/iron
-# material slots byte-for-byte; R102 and all other modes are untouched.
+# material slots byte-for-byte. Exact canonical R102 and R218 only.
 # R366: authenticate ONE already-paid and actually producing native
 # timber plantation worker. The native plantation is single-worker;
 # neither its 32-unit batch nor hypothetical reseed creates new slots.
 # No second worker, virtual harvest, distant or invisible job is counted.
+func _r366_current_managed_scope(g)->bool:
+	# Preserve the exact previous admitted R218 branch. The standard native
+	# six-player title opens a separate exact R102 model on the same authored
+	# reflected geometry and uses identical paid farm/plantation authority.
+	if g==null or not g.has_method("r218_identity"):return false
+	if g.r218_identity():return true
+	return g.get_script()!=null and g.get_script().resource_path=="res://frontier_v45_civic_parallel_fronts_match_candidate.gd" and g.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and g.map!=null and g.map.get_script()!=null and g.map.get_script().resource_path=="res://frontier_v45_civic_parallel_fronts_geometry_candidate.gd" and g.map.mirror_layout_id=="v102_parallel_fronts_equal_neutral_geometry_v1" and g.map.hex and g.map.width==337 and g.map.radius==168 and g.players.size()==6 and g.has_method("parallel_identity_matches") and g.parallel_identity_matches() and g.openlands_enabled() and g.roster_enabled() and g.satellite_enabled()
+
 func r366_managed_timber(g,seat:int,p:Dictionary)->Dictionary:
-	if not g.has_method("r218_identity") or not g.r218_identity() or not g.realm_forestry_enabled() or seat<0 or seat>=6 or p.seat!=seat:return {}
+	if not _r366_current_managed_scope(g) or not g.realm_forestry_enabled() or seat<0 or seat>=6 or p.seat!=seat:return {}
 	if int(p.get("managed_wood_delivered",0))<=0:return {}
 	var index:int=g.woodlot_site(seat)
 	if index<0 or index>=g.sites.size():return {}
@@ -59,7 +67,7 @@ func _stock(g,seat:int,p:Dictionary)->Dictionary:
 	var managed_timber:Dictionary=r366_managed_timber(g,seat,p)
 	var timber_slots:int=1 if not managed_timber.is_empty() and int(result.managed)>0 else 0
 	result.material_slots[1]+=timber_slots
-	if not g.has_method("r218_identity") or not g.r218_identity() or not g.estate_enabled() or seat<0 or seat>=6 or p.seat!=seat:return result
+	if not _r366_current_managed_scope(g) or not g.estate_enabled() or seat<0 or seat>=6 or p.seat!=seat:return result
 	var capacity:int=g.farm_capacity()
 	if capacity!=2 or p.crop_delivered<=0:return result
 	var per_farm:Dictionary={}

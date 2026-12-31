@@ -581,12 +581,33 @@ func r242_manual_loaded_ground_move(screen:Vector2,cell:Vector2i)->bool:
 	return true
 
 func point(screen:Vector2):
+	# Preserve the dedicated existing housing diagnostic/payment witness.
+	# Other open-ground roles get the same local denial explanation as
+	# six-player, only after an actual rejected native placement.
+	var build_kind:String=str(pending)
+	var inspect_other:bool=DuelScope.active_view(self) and not orientation_suspended and not match_paused and debrief==null and not match_menu_open() and not expanded_map_open() and sim.winner<0 and build_kind!="housing" and placement_ui_kind(build_kind) and not rally_mode and construction_retreat_actor<0
+	var other_cell:=Vector2i.ZERO
+	var other_workers:Array=[]
+	var other_sites:int=-1
+	var other_bank:Array=[]
+	if inspect_other:
+		other_cell=cell_at(ground_on_screen(screen))
+		other_workers=picked_units().duplicate()
+		other_sites=sim.sites.size()
+		other_bank=sim.bank(seat)
+		if build_kind in ["barracks","stable"] and other_cell in sim.map.seats[seat].yards:inspect_other=false
 	var inspect_house:bool=DuelScope.active_view(self) and not match_paused and debrief==null and pending=="housing" and not rally_mode and construction_retreat_actor<0
 	var center:Vector2i=cell_at(ground_on_screen(screen)) if inspect_house else Vector2i.ZERO
 	var workers:Array=picked_units().duplicate() if inspect_house else []
 	var before:int=sim.sites.size() if inspect_house else -1
 	var bank_before:Array=sim.bank(seat) if inspect_house and OS.has_feature("web") else []
 	super.point(screen)
+	if inspect_other and DuelScope.active_view(self) and sim.sites.size()==other_sites and sim.bank(seat)==other_bank and pending==build_kind and placement_ui_feedback.get("state","")=="rejected":
+		var other_reason:Dictionary=_r305_open_build_reason(build_kind,other_cell,other_workers)
+		if not other_reason.is_empty():
+			status=other_reason.detail+"。未付款。"
+			placement_ui_feedback["short"]="未付款｜"+other_reason.short
+			placement_ui_feedback["detail"]=status
 	if inspect_house and OS.has_feature("web") and pending.is_empty() and sim.sites.size()==before+1:
 		var site:Dictionary=sim.sites[before]
 		if site.owner==seat and site.kind=="housing" and not site.done:

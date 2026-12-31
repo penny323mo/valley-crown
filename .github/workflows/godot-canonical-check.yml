@@ -288,3 +288,73 @@ jobs:
               raise SystemExit("Native six-player smoke did not prove a live canonical 3v3 battle")
           print(prefix + json.dumps(r, ensure_ascii=False, sort_keys=True))
           SIX_PYTHON
+
+
+          duel_smoke="$RUNNER_TEMP/native-duel-smoke.gd"
+          cat >"$duel_smoke" <<'GDSCRIPT'
+          extends SceneTree
+          # Actual native 1v1 title selection, field HUD and running model, no Web/render proof.
+          const Duel=preload("res://frontier_r62_duel_art_scope.gd")
+          var receipt:Dictionary={"pass":false,"scope":"native title 1v1 / real Start / field HUD / live tick"}
+          func _initialize():call_deferred("run")
+          func finish(ok:bool,reason:String):
+          	receipt["pass"]=ok
+          	receipt["reason"]=reason
+          	print("VC_CANONICAL_NATIVE_DUEL_SMOKE ",JSON.stringify(receipt))
+          	quit(0 if ok else 1)
+          func button_ready(b)->bool:
+          	return is_instance_valid(b) and b is Button and b.is_visible_in_tree() and not b.disabled and b.pressed.get_connections().size()==1
+          func run():
+          	var main:String=ProjectSettings.get_setting("application/run/main_scene","")
+          	if main!="res://frontier_r51_spacing_view.tscn" or change_scene_to_file(main)!=OK:
+          		finish(false,"configured main scene");return
+          	await scene_changed
+          	for i:int in 3:await process_frame
+          	var hub=current_scene
+          	var mode=hub.find_child("R158NativeMode2",true,false)
+          	if not hub.title_active or not button_ready(mode):
+          		finish(false,"actual 1v1 selector unavailable");return
+          	mode.pressed.emit()
+          	await process_frame
+          	var button=hub.find_child("R158StartNativeMatch2",true,false)
+          	if not button_ready(button):
+          		finish(false,"actual 1v1 Start unavailable");return
+          	receipt["actual_start_label"]=button.text
+          	button.pressed.emit()
+          	var deadline:=Time.get_ticks_msec()+35000
+          	var g=current_scene
+          	while Time.get_ticks_msec()<deadline:
+          		await process_frame
+          		g=current_scene
+          		if Duel.active_view(g):break
+          	if not Duel.active_view(g):
+          		finish(false,"actual title did not mount duel");return
+          	var model=g.sim
+          	var start_tick:int=model.ticks
+          	var hud:bool=g.r239_duel_hud!=null and is_instance_valid(g.r239_duel_hud.root) and g.r239_duel_hud.active(g) and g.last_start.get("r239_duel_field_hud",false)
+          	receipt["actual_battle"]={"model_identity":model.open_identity,"player_count":model.players.size(),"map_width":model.map.width,"keep_views":g.keep_views.size(),"field_hud_mounted":hud,"tick_before":start_tick}
+          	deadline=Time.get_ticks_msec()+5000
+          	while Time.get_ticks_msec()<deadline and model.ticks<=start_tick:
+          		await process_frame
+          	receipt.actual_battle["tick_after"]=model.ticks
+          	receipt.actual_battle["same_live_model"]=is_same(g.sim,model)
+          	var ok:bool=Duel.active_view(g) and hud and model.players.size()==2 and model.map.width==197 and g.keep_views.size()==2 and is_same(g.sim,model) and model.ticks>start_tick
+          	finish(ok,"actual native 1v1 field HUD mounted and tick advanced" if ok else "duel HUD or native live state failed")
+          GDSCRIPT
+          run_checked actual-native-duel-smoke 75 --headless --path "$project" --max-fps 60 --script "$duel_smoke"
+          python3 - "$logs/actual-native-duel-smoke.log" <<'PYTHON'
+          import json
+          import pathlib
+          import sys
+
+          prefix = "VC_CANONICAL_NATIVE_DUEL_SMOKE "
+          lines = pathlib.Path(sys.argv[1]).read_text().splitlines()
+          records = [json.loads(line[len(prefix):]) for line in lines if line.startswith(prefix)]
+          if len(records) != 1 or records[0].get("pass") is not True:
+              raise SystemExit("Native duel smoke PASS receipt missing or ambiguous")
+          b = records[0]["actual_battle"]
+          if not (b["player_count"] == 2 and b["map_width"] == 197 and b["keep_views"] == 2
+                  and b["field_hud_mounted"] and b["same_live_model"] and b["tick_after"] > b["tick_before"]):
+              raise SystemExit("Native duel smoke did not prove actual HUD and running native duel")
+          print(prefix + json.dumps(records[0], ensure_ascii=False, sort_keys=True))
+          PYTHON

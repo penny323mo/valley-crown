@@ -137,3 +137,39 @@ python3 godot/web/prepare_private_pack_adoption.py private-web export-receipt.js
 
 Only run the resulting `private-adoption.html` via local loopback for
 diagnostics; do not upload the stage or modify the official export.
+
+### Native six-player AI managed economy and open-ground construction
+
+The standard R102 six-player AI previously excluded already-paid, actually
+producing farm and forestry workers from its material-slot census, because
+the existing managed-production qualification was restricted to R218.
+Actual native same-model tests now count two productive farm workers and one
+productive woodlot worker; active worker totals, assigned jobs, resource banks,
+fees and saved fields remain unchanged. The R102 test paid normal barracks,
+Age II, farm, guild, Age III and woodlot costs, naturally depleted finite
+berries and observed 192 crop delivered and then real managed timber delivery.
+The native material-growth gate changed from false to true; the full AI
+recruitment scheduler was not claimed to pass (the observed field army was
+below its existing deliberate defense gate). R218 opening census regression
+passed unchanged.
+
+Actual 2-, 4- and 6-player native model tests also verified that housing
+can be built at a legitimate visible plot 52 native cells from entry,
+outside the home zone. Hidden footprint rejected without cost; the worker
+walked normally to reveal the foundation, paid exactly 45 wood and completed
+construction. No construction-authority restrictions were loosened. Extend
+existing local, visibility-safe placement denial feedback to non-housing
+2P and default R102 6P. Actual reasons are reported only after the original
+native rejected command, unchanged site/bank, and current visibility of the
+footprint; no hidden enemy information or second placement/payment. 4P and
+the existing reserved-pad native route are unchanged.
+
+Native 2P and R102 6P interface tests exercised the real title route, worker
+point selection, barracks command and a visible reserved road footprint.
+Both rejected without any payment or new site and displayed the actionable
+"avoid road" reason. An actual 2P HUD initialization error from a reference
+to the absent legacy `console_active` field was reproduced and fixed; the
+same 2P route then mounted its real field HUD with no script errors or
+warnings. Add a bounded 1v1 native boot/HUD/tick check to the same canonical
+job alongside its existing 2v2 and 3v3 checks. These headless results do not
+establish raster or physical iPhone touch behavior.
