@@ -3,6 +3,17 @@ name: Godot canonical check
 on:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      private_web_diagnostic:
+        description: 'One private loopback diagnostic: narrow range or complete official TPZ'
+        required: true
+        type: choice
+        default: range
+        options:
+          - range
+          - full
+
 
 permissions:
   contents: read
@@ -358,3 +369,61 @@ jobs:
               raise SystemExit("Native duel smoke did not prove actual HUD and running native duel")
           print(prefix + json.dumps(records[0], ensure_ascii=False, sort_keys=True))
           PYTHON
+
+      - name: Manual-only private Web renderer diagnostic
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        timeout-minutes: 7
+        shell: bash
+        env:
+          VC_TEMPLATE_MODE: ${{ inputs.private_web_diagnostic }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF" != refs/heads/main || "$GITHUB_ACTOR" != penny323mo || "$GITHUB_TRIGGERING_ACTOR" != penny323mo || "$GITHUB_RUN_ATTEMPT" != 1 ]]; then
+            echo "VC_MANUAL_WEB HOLD owner-main-first-attempt-required"
+            exit 1
+          fi
+          case "$VC_TEMPLATE_MODE" in range|full) ;; *) echo "VC_MANUAL_WEB HOLD invalid-mode"; exit 1 ;; esac
+          project="$GITHUB_WORKSPACE/godot"
+          web="$project/web"
+          scratch="$RUNNER_TEMP/valley-crown-manual-web"
+          test ! -e "$scratch"
+          mkdir -p "$scratch/output"
+          export HOME="$RUNNER_TEMP/valley-crown-smoke-home"
+          export XDG_CACHE_HOME="$HOME/cache"
+          export XDG_CONFIG_HOME="$HOME/config"
+          export XDG_DATA_HOME="$HOME/data"
+          test -d "$project/.godot"
+          chrome="$(command -v google-chrome || command -v google-chrome-stable)"
+          test -n "$chrome"
+          node -e 'if (typeof WebSocket !== "function") process.exit(1)'
+          mem="$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)"
+          test "$mem" -ge 3145728 || { echo "VC_MANUAL_WEB HOLD memory-preflight"; exit 1; }
+          shm="$(df -B1 --output=avail /dev/shm | tail -1)"
+          test "$shm" -ge 536870912 || { echo "VC_MANUAL_WEB HOLD shared-memory-preflight"; exit 1; }
+          disk="$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1)"
+          if test "$VC_TEMPLATE_MODE" = full; then disk_min=3221225472; acquire_limit=150; else disk_min=1073741824; acquire_limit=55; fi
+          test "$disk" -ge "$disk_min" || { echo "VC_MANUAL_WEB HOLD disk-preflight"; exit 1; }
+          template="$XDG_DATA_HOME/godot/export_templates/4.6.3.stable/web_nothreads_release.zip"
+          timeout --signal=TERM --kill-after=3s "${acquire_limit}s" python3 "$web/get_official_web_template.py" "$VC_TEMPLATE_MODE" "$template" "$scratch"
+          printf '%s  %s\n' 1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9 "$template" | sha256sum --check --strict
+          if ! timeout --signal=TERM --kill-after=5s 70s "$GODOT_BIN" --headless --path "$project" --export-release Web "$scratch/output/index.html" > "$scratch/export.log" 2>&1; then
+            echo "VC_MANUAL_WEB HOLD export_failed (private log not uploaded)"
+            exit 1
+          fi
+          if grep -Eq '(^|[[:space:]])(SCRIPT ERROR:|ERROR:|Parse Error:)' "$scratch/export.log"; then
+            echo "VC_MANUAL_WEB HOLD export_error (private log not uploaded)"
+            exit 1
+          fi
+          python3 - "$scratch/output" "$scratch/official-export-pins.json" <<'PYTHON'
+          import hashlib,json,pathlib,sys
+          d=pathlib.Path(sys.argv[1]); rows={}
+          for p in d.iterdir():
+              if p.is_file():
+                  with p.open('rb') as f: sha=hashlib.file_digest(f,'sha256').hexdigest()
+                  rows[p.name]={'bytes':p.stat().st_size,'sha256':sha}
+          assert len(rows)==9 and rows['index.js']['sha256']=='e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981'
+          pathlib.Path(sys.argv[2]).write_text(json.dumps({'files':rows},indent=2))
+          print('VC_MANUAL_WEB OFFICIAL_EXPORT '+json.dumps({'files':rows}))
+          PYTHON
+          timeout --signal=TERM --kill-after=3s 20s python3 "$web/prepare_private_pack_adoption.py" "$scratch/output" "$scratch/official-export-pins.json" "$scratch/private-stage" --custom-template "$web/private_loader.html"
+          timeout --signal=TERM --kill-after=5s 165s node "$web/manual_web_cdp.mjs" "$scratch/private-stage" "$scratch/private-stage-receipt.json" "$scratch" "$chrome"

@@ -191,3 +191,36 @@ visibility, home ownership, fees, queue, cadence and reserve checks stay
 unchanged. This is an actual prepared native stress test, not a natural
 full-match AI win or subsequent troop spawn claim; R218's existing branch
 remains unchanged.
+
+### Optional private Web diagnostic on the existing standard runner
+
+Normal Main pushes still run the existing 12 native checks only, with the
+same single workflow, 10-minute job cap and concurrency cancellation.
+For a specifically authorized one-time private renderer diagnosis, the
+owner `penny323mo` may manually run that same workflow on main, first
+attempt only, selecting `range` (strict bounded HTTP 206 exact verified
+official template member) or `full` (explicitly elected complete official
+TPZ download with pinned hash). A failed range request will not silently
+download the full package. The step exports locally on the runner, verifies
+all nine exported files, stages the loopback-only pinned direct-adoption
+transport separately, opens one actual Chromium viewport and attempts one
+real native Start. It prints only compact metrics, phase/state evidence
+and digest-only screenshot results. No artifacts, game files or screenshot
+pixels are uploaded, no new release/Pages/Vercel deployment, no automatic
+retry, and no involvement on normal push runs. A diagnostic HOLD is not
+a browser gameplay pass, nor an actual iPhone test.
+
+### Native six-player AI paid repair after combat
+
+The standard R102 AI can now call its existing native paid repair workflow
+after danger has genuinely passed; this scope fixes the previous R218-only
+gate without altering repair fees, safety, visibility or army reserves.
+An actual prepared native combat test used a paid Age III economy, four
+living field troops, eight workers and normal occupied troop production.
+An opposing spear physically attacked the AI keep, reducing HP 820→786.4,
+and the visible-danger gate rejected repair. After the enemy withdrew
+naturally to distance 18, the unchanged prior economy left the model
+unchanged. The candidate actual economy ordered one eligible worker to
+repair with no immediate resource or HP grant; the native worker moved
+and the actual event healed 8 HP and debited exactly 2 wood. This is a
+prepared native combat scenario, not a full spontaneous AI match test.

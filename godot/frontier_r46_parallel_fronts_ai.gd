@@ -652,7 +652,9 @@ const R359_REPAIR_MAX_NATIVE_TRIES:=2
 
 func _r359_repair_scope(seat:int)->bool:
 	var g=match_state
-	return seat>=0 and seat<6 and _selected(seat) and _lab_model(g) and g.r218_identity() and g.map.get_script()==ParallelModel.ParallelMap and g.map.hex and g.map.width==337 and g.repair_enabled()
+	# Standard canonical R102 uses the same native paid repair authority.
+	# Keep the prior R218 admission and the exact nonhuman/model/map gates.
+	return seat>=0 and seat<6 and _selected(seat) and _lab_model(g) and (g.r218_identity() or (g.open_identity==ParallelModel.PARALLEL_MODEL_ID and g.map.mirror_layout_id==ParallelModel.ParallelMap.CANDIDATE_ID and g.map.radius==168)) and g.map.get_script()==ParallelModel.ParallelMap and g.map.hex and g.map.width==337 and g.repair_enabled()
 
 func _r359_active_repairs(seat:int,p:Dictionary)->Array[int]:
 	var g=match_state
