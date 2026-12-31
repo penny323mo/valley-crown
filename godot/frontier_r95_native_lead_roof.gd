@@ -12,6 +12,13 @@ const PINS={
  "diff":{"sha":"5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4","size":2048},
  "normal":{"sha":"aa776f439d73918958eb7e33700fb8423232d56272edfe14508b97ceb3a23b5b","size":1024},
  "arm":{"sha":"057f0be2136690ea9cc141829a56f144021f004337662bd877a636e1434d0568","size":1024}}
+# The same original photo maps are already licensed/tracked by R82 paid
+# architecture. Keep historical 1K fallback and share exact 2K objects.
+const ORIGINAL_AUX_KEYS={"normal":"barracks_original_roof_normal","arm":"barracks_original_roof_arm"}
+var roof_aux:Dictionary={}
+var roof_aux_bound:=false
+var roof_aux_uploads:=0
+var roof_aux_error:=""
 var textures:Dictionary={}
 var model_id:int=0
 var last_frame:int=-1
@@ -34,6 +41,7 @@ func reset():
  if is_instance_valid(node) and node.mesh==mesh and node.get_active_material(0)==replacement:
   node.set_surface_override_material(0,original_override)
  node=null;original=null;original_override=null;replacement=null;mesh=null;actual_original_shadow_mesh=null;actual_original_format=0;actual_native_scale=0.
+ roof_aux.clear();roof_aux_bound=false;roof_aux_uploads=0;roof_aux_error=""
  textures.clear();model_id=0;last_frame=-1;failure="";uv_repeat=0.;committed_geometry_equal=false;actual_slope_area_fraction=0.;actual_uv_vertices=0
 
 func _eligible(v)->MeshInstance3D:
@@ -135,10 +143,54 @@ func _bind(v,n:MeshInstance3D)->bool:
  committed_geometry_equal=true
  return true
 
+func _promote_original_aux(v):
+ if roof_aux_bound or not roof_aux_error.is_empty() or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return
+ var current:=_eligible(v)
+ if current==null or current!=node or not is_instance_valid(node) or node.mesh!=mesh or node.global_transform!=pose or node.get_active_material(0)!=replacement or replacement.shader!=Slate:return
+ if replacement.get_shader_parameter("slate_diff")!=textures.diff or replacement.get_shader_parameter("slate_normal")!=textures.normal or replacement.get_shader_parameter("slate_arm")!=textures.arm:return
+ var owner=v.r82_native_architecture
+ var frame:int=Engine.get_process_frames()
+ if frame==owner.last_upload_frame or frame==v.r82_environment.forest_work_frame:return
+ for role:String in ORIGINAL_AUX_KEYS:
+  var key:String=ORIGINAL_AUX_KEYS[role]
+  if not Architecture.BARRACKS_AUX_PINS.has(key):roof_aux_error="exact original roof source missing";return
+  var pin:Dictionary=Architecture.BARRACKS_AUX_PINS[key]
+  var tex:Texture2D=owner.textures.get(key)
+  if tex==null:
+   owner.last_upload_frame=frame
+   var raw:=FileAccess.get_file_as_bytes(pin.path)
+   var image:=Image.new()
+   if raw.size()!=pin.bytes or FileAccess.get_sha256(pin.path)!=pin.sha or image.load_jpg_from_buffer(raw)!=OK or image.get_size()!=Vector2i(2048,2048) or image.generate_mipmaps(role=="normal")!=OK:
+    roof_aux_error="exact original roof auxiliary held: "+key;return
+   raw.clear()
+   tex=ImageTexture.create_from_image(image)
+   if tex==null or tex.get_size()!=Vector2(2048,2048):roof_aux_error="original roof auxiliary upload held";return
+   tex.resource_name="R95 exact original 2K central roof "+key+" "+str(pin.sha)
+   owner.textures[key]=tex
+   roof_aux_uploads+=1
+   roof_aux[role]=tex
+   return
+  if not owner._barracks_aux_texture_exact(key,tex):
+   roof_aux_error="shared original roof auxiliary mismatch "+key;return
+  roof_aux[role]=tex
+ if roof_aux.size()!=2:return
+ # Both maps ready and current visible. Change only these shader uniforms;
+ # retain the same shader object, geometry, UV projection and fallback.
+ replacement.set_shader_parameter("slate_normal",roof_aux.normal)
+ replacement.set_shader_parameter("slate_arm",roof_aux.arm)
+ if replacement.get_shader_parameter("slate_normal")!=roof_aux.normal or replacement.get_shader_parameter("slate_arm")!=roof_aux.arm or node.get_active_material(0)!=replacement or node.mesh!=mesh or node.global_transform!=pose:
+  replacement.set_shader_parameter("slate_normal",textures.normal)
+  replacement.set_shader_parameter("slate_arm",textures.arm)
+  roof_aux_error="actual original roof auxiliary assignment held";return
+ roof_aux_bound=true
+
 func tick(v):
  if not Scope.active_view(v) or v.staff_overview or v.sim.ticks<40:return
  if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
- if not failure.is_empty() or replacement!=null:return
+ if not failure.is_empty():return
+ if replacement!=null:
+  _promote_original_aux(v)
+  return
  var prior:Dictionary=v.r82_native_architecture.receipt(v)
  if prior.get("current_onscreen_castle_roles",[]).size()!=3:return
  var n:=_eligible(v)
@@ -156,5 +208,5 @@ func receipt(v)->Dictionary:
  var ready:bool=n!=null and n==node and is_instance_valid(node) and model_id==v.sim.get_instance_id() and replacement!=null and node.mesh==mesh and node.global_transform==pose and node.get_active_material(0)==replacement and committed_geometry_equal and (node.mesh as ArrayMesh).shadow_mesh==actual_original_shadow_mesh and int((node.mesh as ArrayMesh).surface_get_format(0))==actual_original_format
  if ready:
   var owner=v.r82_native_architecture
-  ready=replacement.shader==Slate and replacement.get_shader_parameter("slate_diff")==owner.textures.get("roof_diff") and replacement.get_shader_parameter("slate_normal")==owner.textures.get("roof_normal") and replacement.get_shader_parameter("slate_arm")==owner.textures.get("roof_arm") and is_equal_approx(float(replacement.get_shader_parameter("repeats_per_native_metre")),REPEAT_PER_NATIVE_METRE) and is_equal_approx(float(replacement.get_shader_parameter("source_native_scale")),actual_native_scale)
- return {"schema":PROFILE,"actual_bound":ready,"actual_role":"lead_l1" if ready else "","actual_surface_finish":"cc0_roof_slates_02" if ready else "","triangles":94 if ready else 0,"old_map_dimensions":[128,128,128] if ready else [],"actual_diffuse_normal_arm_dims":[2048,1024,1024] if ready else [],"source_photo_sha256":PINS.diff.sha if ready else "","same_original_metal_roughness":false,"actual_exact_surface_positions_normals_colors_retained":ready,"actual_same_original_imported_mesh":ready,"actual_same_original_shadow_mesh":ready,"actual_original_compressed_format":actual_original_format if ready else null,"actual_native_source_scale":actual_native_scale if ready else null,"actual_original_query_retained":ready and v.r78_detailed_keep.current_visible_detail(v),"actual_original_mesh_retained_for_restore":ready,"actual_slope_fraction_20_40_deg":actual_slope_area_fraction if ready else null,"actual_uv_vertex_count":actual_uv_vertices if ready else null,"actual_uv_repeats_before":uv_repeat if ready else null,"actual_uv_repeats_after":REPEAT_PER_NATIVE_METRE if ready else null,"actual_projected_uv_shader_bound":ready,"actual_render_mesh_rebuilt":false,"photo_license":"CC0-1.0","aux_license":"CC0-1.0","error":failure,"actual_raster":false,"phone_verified":false}
+  ready=replacement.shader==Slate and replacement.get_shader_parameter("slate_diff")==owner.textures.get("roof_diff") and replacement.get_shader_parameter("slate_normal")==owner.textures.get(ORIGINAL_AUX_KEYS.normal if roof_aux_bound else "roof_normal") and replacement.get_shader_parameter("slate_arm")==owner.textures.get(ORIGINAL_AUX_KEYS.arm if roof_aux_bound else "roof_arm") and is_equal_approx(float(replacement.get_shader_parameter("repeats_per_native_metre")),REPEAT_PER_NATIVE_METRE) and is_equal_approx(float(replacement.get_shader_parameter("source_native_scale")),actual_native_scale)
+ return {"schema":PROFILE,"actual_bound":ready,"actual_role":"lead_l1" if ready else "","actual_surface_finish":"cc0_roof_slates_02" if ready else "","triangles":94 if ready else 0,"old_map_dimensions":[128,128,128] if ready else [],"actual_diffuse_normal_arm_dims":([2048,2048,2048] if roof_aux_bound else [2048,1024,1024]) if ready else [],"actual_original_2k_aux_bound":ready and roof_aux_bound,"actual_original_2k_aux_pins":{"normal":Architecture.BARRACKS_AUX_PINS[ORIGINAL_AUX_KEYS.normal],"arm":Architecture.BARRACKS_AUX_PINS[ORIGINAL_AUX_KEYS.arm]} if ready and roof_aux_bound else {},"actual_roof_new_aux_uploads":roof_aux_uploads,"roof_aux_error":roof_aux_error,"source_photo_sha256":PINS.diff.sha if ready else "","same_original_metal_roughness":false,"actual_exact_surface_positions_normals_colors_retained":ready,"actual_same_original_imported_mesh":ready,"actual_same_original_shadow_mesh":ready,"actual_original_compressed_format":actual_original_format if ready else null,"actual_native_source_scale":actual_native_scale if ready else null,"actual_original_query_retained":ready and v.r78_detailed_keep.current_visible_detail(v),"actual_original_mesh_retained_for_restore":ready,"actual_slope_fraction_20_40_deg":actual_slope_area_fraction if ready else null,"actual_uv_vertex_count":actual_uv_vertices if ready else null,"actual_uv_repeats_before":uv_repeat if ready else null,"actual_uv_repeats_after":REPEAT_PER_NATIVE_METRE if ready else null,"actual_projected_uv_shader_bound":ready,"actual_render_mesh_rebuilt":false,"photo_license":"CC0-1.0","aux_license":"CC0-1.0","error":failure,"actual_raster":false,"phone_verified":false}

@@ -309,3 +309,57 @@ func _r242_finish_manual_move(a:Dictionary)->bool:
 	a.mode="gather"
 	_go_home(a)
 	return true
+
+# Exact current fresh-only 1v1 home stock approaches. The old nearest
+# approach can be shared indefinitely by several workers harvesting the
+# same pile. Reserve only a live working/seeking peer's actual goal and
+# select an ordinary equally/next closest physical contact. No new actor
+# field, occupancy rule, fee, stock, movement speed or save identity.
+func _duel_home_contact_scope()->bool:
+	return get_script().resource_path=="res://frontier_v17_civic_crossroads_timber_match.gd" and map!=null and map.get_script()==OpenMap and map.player_count==2 and map.radius==98 and map.width==197 and map.mirror_layout_id==OpenMap.OPENLANDS_IDS[2] and not map.hex and (_roster_boot or (open_ready and open_identity==OPEN_MODEL_IDS[2]))
+
+func gather(seat:int,id:int,node:int)->bool:
+	if not _duel_home_contact_scope() or seat<0 or seat>=players.size() or node<0 or node>=stock.size() or node not in players[seat].stocks:
+		return super.gather(seat,id,node)
+	var a:Dictionary=_actor(seat,id,true)
+	var target:Dictionary=stock[node]
+	if a.is_empty() or a.mode=="build" or a.cargo>0 or target.owner!=seat or target.source>=0 or target.left<=0 or target.has("farm_site") or target.has("woodlot_site") or satellite_fields.has(node):
+		return super.gather(seat,id,node)
+	var claimed:Dictionary={}
+	for other_id:int in players[seat].worker_ids:
+		if other_id==id:continue
+		var peer:Dictionary=people[other_id]
+		if peer.hp>0. and peer.mode=="gather" and peer.phase=="seek" and peer.job==node:
+			claimed[peer.goal]=true
+	if claimed.is_empty():
+		return super.gather(seat,id,node)
+	var contacts:Array=map.area(target.pos,3)
+	var original:Dictionary=_search(a.pos,contacts)
+	if original.is_empty():return false
+	if not claimed.has(original.goal):
+		return _duel_install_home_contact(a,node,original)
+	var alternate:Dictionary={}
+	var local_goal:=Vector2i.ZERO
+	# Only on an actual conflict: compare true legal path lengths to free
+	# unreserved approaches. Resolve equal lengths in the same local frame
+	# for both 180-degree mirrored opening seats.
+	for cell:Vector2i in contacts:
+		if claimed.has(cell) or not _free(cell):continue
+		var route:Dictionary=_search(a.pos,[cell])
+		if route.is_empty():continue
+		var local:Vector2i=cell-target.pos if seat==0 else target.pos-cell
+		if alternate.is_empty() or route.cells.size()<alternate.cells.size() or (route.cells.size()==alternate.cells.size() and (local.y<local_goal.y or (local.y==local_goal.y and local.x<local_goal.x))):
+			alternate=route
+			local_goal=local
+	# Saturated or newly blocked pile retains its old availability.
+	return _duel_install_home_contact(a,node,original if alternate.is_empty() else alternate)
+
+func _duel_install_home_contact(a:Dictionary,node:int,route:Dictionary)->bool:
+	# Same native ordinary gather transaction fields, only the legal goal
+	# differs. Normal loading, finite stock depletion and return unchanged.
+	if not _keep_path(a,route):return false
+	a.mode="gather"
+	a.job=node
+	a.phase="seek"
+	a.work=0.0
+	return true

@@ -524,10 +524,11 @@ func _lab_scope()->bool:
 # R337: the inherited final blank-ground dispatch already protects all
 # actual actor/facility/keep/tower/resource/flag target picks. R46 lacked
 # an override and deselected a production hall on a legitimate empty tap.
-# Exact current R218 only; retain old explicit rally mode and every original
+# Exact admitted R218 and native standard R102; retain explicit mode and
 # input/placement/formation/paid training rule. No new model or saved state.
 func _r337_direct_rally_eligible()->bool:
-	if not ParallelScope.active_view(self) or not sim.r218_identity() or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:return false
+	if not ParallelScope.active_view(self) or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:return false
+	if not sim.r218_identity() and (OS.has_feature("web") or sim.open_identity!="v102_parallel_fronts_equal_neutral_model_v1"):return false
 	if OS.has_feature("web") and not r272_web_route_gate_valid(false):return false
 	if match_paused or orientation_suspended or transition_pending or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0:return false
 	if selected>=0 or not selected_group.is_empty() or not picked_units().is_empty() or selected_resource>=0 or selected_facility<0 or selected_facility>=sim.sites.size():return false

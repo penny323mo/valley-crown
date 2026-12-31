@@ -3555,8 +3555,17 @@ func _unhandled_input(event:InputEvent):
 		var result:Dictionary=touch.drag(event.index,event.position,gesture_pixel_scale())
 		if result.kind=="camera":
 			selection_box.hide()
-			camera.size=clampf(camera.size*result.scale,12.0,145.0)
-			pan_pixels(-result.center_delta)
+			# Keep the actual ground under the two-finger centroid anchored
+			# through both zoom and pan in the current canonical native modes.
+			# Existing pan() retains map-boundary clipping; legacy views retain
+			# their original center-based zoom and gesture discriminator.
+			if get_script()!=null and get_script().resource_path in ["res://frontier_r51_spacing_view.gd","res://frontier_r62_duel_art_view.gd","res://frontier_r46_parallel_fronts_view.gd"]:
+				var prior_ground:Vector3=ground_on_screen(result.previous_center)
+				camera.size=clampf(camera.size*result.scale,12.0,145.0)
+				pan(prior_ground-ground_on_screen(result.current_center))
+			else:
+				camera.size=clampf(camera.size*result.scale,12.0,145.0)
+				pan_pixels(-result.center_delta)
 		elif result.kind=="box_preview" and pending.is_empty():
 			selection_box.position=result.rect.position
 			selection_box.size=result.rect.size

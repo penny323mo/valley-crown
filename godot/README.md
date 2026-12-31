@@ -1079,3 +1079,123 @@ new assets or license change. Same actor/rig/skin/animation/shield/selection;
 real camera away378 restored original mesh, back390 re-bound cached source,
 same model. Actual paid native test exit0 no diagnostics; source role
 material binding, not a GPU screenshot, Web/phone test or FPS claim.
+
+### Native R102 local paid production-hall siege
+
+Exact R102 previously sent a paid ram crew to pursue an enemy worker
+instead of attacking an already visible production hall in native attack
+range. Optional stationary hall siege now requires real current-visible
+completed hostile barracks/stable footprint, mixed local safe escort, secure
+owned/allied supply guard, no visible keep, nearby tower/counter or military
+danger, with no route movement. A tracked exact hall order is stopped on
+loss of eligibility; ordinary priorities resume. Native damage, visibility,
+payment and unit rules are not changed.
+Actual normal paid crew57 plus mixed escort3 and enemy paid70W barracks
+site3(68,-21), completed220HP; tick2298 crew(68,-18), hostile keep hidden
+22 tiles from hall. Baseline attacked builder10, hall stayed220 after10
+ticks; candidate tick2299 native hit220→190HP then subsequent hits to130HP.
+At tick2339 actual visible hostile17 enters danger; candidate cancels only
+tracked hall attack, further20 ticks hall remains130, own guard44 still
+at center. Corrected baseline, candidate and R218 actual exit0. Initial
+baseline fixture expected scout but observed builder attack, original HOLD
+retained. Transient order state like existing counters; save/restore, complete
+natural match, hall destruction, Web/iPhone not tested.
+
+### Native 4P central slate roof original auxiliary maps
+
+Exact default R51/R95/R194 central 94-triangle pitched roof uses the
+existing licensed Poly Haven CC0 Roof Slates02 photograph and shared R82
+original 2048 normal and ARM maps in place of 1024 derivatives.
+Actual native Start tick43 original 2048 diffuse/1024 normal/1024 ARM;
+two original auxiliary uploads in separate frames61/62 (ticks56/57),
+tick58 exact same original shader, diffuse, mesh/pose/shadow/geometry and
+projected UV repeat .55 now bind 2048/2048/2048 with native mipmaps.
+Original normal SHA 4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e;
+ARM SHA 2696f42f9d3d021ce32fa7999bbb0b1e33dab673a5df2a334214526d1d456193.
+Camera away current receipt false; camera back same shader/mesh, cached
+two uploads, tick/bank unchanged. Existing main geometry and query retained,
+unchanged paid hall counters, no added asset. Corrected real native harness
+exit0 with no diagnostics; initial fixture typed parse error retained.
+Not entire castle HD, GPU raster, Web or mobile performance proof.
+
+### Native 4P actual paid forge original 2K auxiliaries
+
+Existing licensed Tevy CC0 Smithy mesh keeps all original model and gameplay
+authority. True original CC0 timber/dressed/stone 2048 normal/ARM (six
+uploads, shared R82 exact keys) replace five visible original role groups
+with 1K derived auxiliaries, while existing 2K diffuse remains. Native
+opening: normal paid barracks70W tick0, AgeII80F60W30I tick208, farm100W
+tick388, real crop24 delivery, guild40I tick880, forge100W30I tick1120
+from203F216W114I to203F116W84I, site2(59,-18), builder3, 329 ticks and
+21 footprint cells. Tick1450 visible original ten material slots; tick1480
+21-node genuine author mesh9334 tris, 5934 wood/dressed/stone tris
+(4708oak+356plank+520wood+96dressed+254stone) exact original2048 color,
+normal and ARM. Actual uploads frames25,26,28,29,31,32 shared; daub280 and
+shingle352 kept their 1K auxiliaries, other props retained. Original hidden
+mesh, site/model/query/fit unchanged. No new assets or prices. Native
+actual exit0/no diagnostics and12 dependent parsers PASS; not all forge
+HD, no GPU raster/Web/iPhone or FPS claim. R82 counts only each actual
+paid architecture consumer; roof and forge have distinct receipts.
+
+### Native 1v1 / standard 6P direct production rally
+
+Exact native Duel and default R102 now use the existing guarded blank
+visible/legal-ground dispatch after selecting a completed owned production
+hall. No extra command selection, no payment/set-rally rule changes.
+Duel actual70W hall1(70,-19), paid30F20W spear: tick305 direct ground
+(63,-12) formerly deselected hall, no rally, paid spear20 idle. New selected
+hall1 and exact queue/site/bank/actors/tick remain unchanged except rally;
+existing actual marker bound, paid spawn follows native11-step path and
+arrives(63,-12) in16ticks. R102 actual70W hall5(58,-137), paid spear60,
+direct visible blank(65,-142) formerly deselects and paid spear idles;
+candidate keeps hall5 and rally, native10-step move arrives in15ticks.
+This is a fog-edge rally with two of four projection corners hidden,
+so the existing full-marker fog rule correctly hides the marker. All four
+final actual native logs exit0/no diagnostics; initial six fixture assumed
+marker visible, corrected assertion only and preserved original log.
+No cross-run identical tick assertion (ordinary frames differ by one).
+Web/R218/4P explicit rally/model payments/fog unchanged; no device or
+rendered pixels claim.
+
+### Native 2/4/6P two-finger zoom anchor
+
+The shared real gesture camera result now includes previous and current
+two-finger centroids. Exact R51/R62/R46 view routes preserve ground under
+the old centroid at the new centroid after native scale and bounded pan.
+Matched actual native 4P title Start and ScreenTouch/ScreenDrag callbacks
+in 1168x540 logical landscape: identical start camera/focus/world/finger
+positions, zoom25→15.217391, stationary off-center centroid735.84,216,
+old final ground drift2.919253m → corrected0.00001014m
+(midpoint1.9140005→0.00001775m). Native 1v1 and default R102 six corrected
+final error exactly zero. Pure two-finger pan held zoom and moved focus
+~1.3764m, 4P anchor error0.00000286m, 2/6 zero. Minimum zoom clamp12.0
+4P error0.00000954m, 2/6 zero. Real actor/site/bank/tick/fog/selection
+unchanged; gestures clear, selection rectangle hidden. Five actual native
+tests exit0. These are actual native callback inputs, not physical iPhone
+or OS/browser events; matching script routes also include admitted Web
+and R218, whose runtime is unverified. Other script paths retain original
+center-based zoom. No map boundary clipping or gameplay authority change.
+
+### 1v1 home gather approach reservation and map-family audit
+
+Actual exact Duel opening had two food workers targeting the same
+persistent home stock cell. Reserve only live own working/seeking peer
+goals for a conflicting ordinary home stock gather; choose true free
+native approaches by path length and mirrored local-frame tie-break.
+No extra search if no peers; no stock/fee/occupancy/speed/save identity
+change. Only fresh exact 197x197 Duel scope (not 4/6P, farm, woodlot or
+satellite fields). Actual 250 ticks: identical paired deposit events
+and cumulative64F48W48I per side, one first full food deposit +4 ticks;
+stationary same-stock overlap72 ticks/seat→0, total overlapping
+cell-ticks257/266→45/82. Not universal hard traffic.
+2/4/6 and legacy R218 static deterministic actual map audit byte-identical:
+each seat start115F110W24I, home660F840W240I; nearest enemy entry124/132/90
+cells, nearest neutral food/wood/iron 58/62/58,48/52/62,35/35/35.
+Per-seat home free cells2482/2546/3065; raw footprint-legal house centers
+over15 cells away1305/1375/1687 (not all actual placement checked).
+Duel native scout/worker paths79/72 cells, paid claim15F25W,
+finite primary wood depleted16 in90 ticks, satellite wood and food
+ordinary deposits3x8W/2x8F; real forward house(-7,20) outside original
+survey paid45W and finished tick590. Actual expansion and neutral gather
+records identical before/after. Native controlled model, no bot orders
+injected; no browser/phone/GPU raster or all-match claim.

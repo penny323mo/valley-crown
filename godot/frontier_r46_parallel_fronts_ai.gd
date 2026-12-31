@@ -89,13 +89,17 @@ func _init(state,human:int=0,seed_value:int=1):
 	super(state,human,seed_value)
 	r102_tactical_reform=R102TacticalReform.new(state)
 
+var r102_local_siege_orders:Dictionary={}
+var r102_local_siege_visited:Dictionary={}
 func _play(seat:int)->void:
+	r102_local_siege_visited.erase(seat)
 	if r102_tactical_reform!=null and _selected(seat) and _satellite_first_flag()==0 and _home_enemy(seat,match_state.players[seat]):
 		r102_tactical_reform.cancel(seat)
 	r102_reform_visited.erase(seat)
 	super._play(seat)
 	if r102_tactical_reform!=null and not r102_reform_visited.has(seat):
 		r102_tactical_reform.cancel(seat)
+	if not r102_local_siege_visited.has(seat):_r102_stop_local_siege(seat)
 
 func _expand(seat:int,army:Array):
 	if _selected(seat) and _satellite_first_flag()==0 and match_state.ticks>=340 and match_state.players[seat].troop_ids.size()>2 and not _home_enemy(seat,match_state.players[seat]) and r102_tactical_reform!=null:
@@ -105,6 +109,66 @@ func _expand(seat:int,army:Array):
 		var mobile:Array=army.filter(func(t):return t.hp>0. and t.seat==seat and t.kind!="worker" and t.id!=protected_guard and t.id!=supply_guard)
 		if r102_tactical_reform.tick(seat,mobile,Callable(self,"_op_record")):return
 	super._expand(seat,army)
+
+# Exact R102 local production-hall opportunity. No visible keep or
+# watchtower priority is displaced. An actual paid siege crew already
+# stationary in native range and with a physically safe mixed escort
+# may attack a fully current-visible completed hostile production hall
+# rather than chase its unarmed builder or scout past it. This branch
+# never issues a new movement path, reads hidden hall state, or changes
+# native combat/fees. Stop ONLY our exact order if this local gate closes.
+func _r102_stop_local_siege(seat:int):
+	if not r102_local_siege_orders.has(seat):return
+	var g=match_state
+	var row:Dictionary=r102_local_siege_orders[seat]
+	var a:Dictionary=g._actor(seat,int(row.crew))
+	if a.is_empty() or a.mode!="attack" or a.attack.get("kind","")!="facility" or a.attack.get("id",-1)!=row.site or _stop_counter(seat,a):
+		r102_local_siege_orders.erase(seat)
+
+func _r102_local_siege(seat:int,army:Array)->bool:
+	var g=match_state
+	if army.is_empty() or not _selected(seat) or _satellite_first_flag()!=0 or g.players[seat].age!=3 or _home_enemy(seat,g.players[seat]):return false
+	if _visible_keep(seat,army[0].pos)>=0:return false
+	var supply_row:Dictionary=supply[seat]
+	var flag:int=int(supply_row.flag)
+	if not _flag_secure(seat,flag) or not _guard_actor(seat,flag,int(supply_row.guard)):return false
+	if satellite_expeditions.has(seat) or retained_guards.has(seat):return false
+	for a:Dictionary in army:
+		if counter_active.has(a.id):return false
+	var old:Dictionary=r102_local_siege_orders.get(seat,{})
+	for crew:Dictionary in army:
+		if crew.seat!=seat or crew.kind!="siege_crew" or crew.hp<=0. or not g._visible(seat,crew.pos) or _visible_tower(seat,crew)>=0 or _visible_military(seat,crew.pos,8)>0:continue
+		if not old.is_empty() and old.crew!=crew.id:continue
+		if crew.mode!="idle" and not (not old.is_empty() and crew.mode=="attack" and crew.attack.get("kind","")=="facility" and crew.attack.get("id",-1)==old.site and crew.goal==crew.pos):continue
+		var escort:Array=army.filter(func(a):return a.id!=crew.id and a.id!=int(supply_row.guard))
+		if not _mixed(_safe_escort(seat,crew,escort,crew.pos)):continue
+		var best:int=-1;var distance:int=999
+		for i:int in g.sites.size():
+			var site:Dictionary=g.sites[i]
+			if not g._visible(seat,site.pos):continue
+			if not g._combat_hall(site.kind) or not site.done or site.hp<=0. or g.allied(seat,site.owner):continue
+			if not g.site_footprint(site.kind,site.pos,site.get("legacy_pad",false)).all(func(c):return g._visible(seat,c)):continue
+			var target:Dictionary=g._target("facility",i)
+			if target.is_empty() or not g._attack_in_range("facility",target,g.unit_spec(crew.kind),crew.pos):continue
+			var rank:int=g.map.distance(crew.pos-site.pos)
+			if rank<distance or (rank==distance and i<best):best=i;distance=rank
+		if best<0:continue
+		if not old.is_empty() and best!=int(old.site):continue
+		if crew.mode=="attack":
+			r102_local_siege_visited[seat]=true;return true
+		if not g.attack(seat,crew.id,"facility",best):continue
+		if crew.goal!=crew.pos:
+			_stop_counter(seat,crew);return false
+		r102_local_siege_orders[seat]={"crew":crew.id,"site":best}
+		r102_local_siege_visited[seat]=true
+		_op_record(seat,"r102_local_paid_hall_siege",best,crew.id)
+		return true
+	return false
+
+func _castle_pressure(seat:int,army:Array):
+	if _r102_local_siege(seat,army):return
+	_r102_stop_local_siege(seat)
+	super._castle_pressure(seat,army)
 
 # Unlike ordinary attack selection, siege retreat means immediate
 # military danger. Native worker actors cannot attack. A currently

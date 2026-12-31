@@ -36,6 +36,7 @@ func drag(id:int,p:Vector2,pixels_per_unit:float=1.0)->Dictionary:
 		for k in positions:
 			if k!=id:other=positions[k]
 		return {"kind":"camera","center_delta":(p-old)*0.5,
+			"previous_center":(old+other)*0.5,"current_center":(p+other)*0.5,
 			"scale":maxf(1.0,old.distance_to(other))/maxf(1.0,p.distance_to(other))}
 	if cancel_until_clear:return {"kind":"none"}
 	if start.distance_to(p)*maxf(0.01,pixels_per_unit)>=DRAG_MIN_SCREEN_PIXELS:boxing=true

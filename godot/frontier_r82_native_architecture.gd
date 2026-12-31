@@ -432,7 +432,7 @@ func _barracks_aux_source(v,key:String,consumer:String="barracks")->bool:
 	textures[key]=tex
 	if consumer=="housing":
 		house_aux_uploads+=1;house_aux_uploaded_keys[key]=true
-	else:
+	elif consumer=="barracks":
 		barracks_aux_uploads+=1;barracks_aux_uploaded_keys[key]=true
 	return true
 

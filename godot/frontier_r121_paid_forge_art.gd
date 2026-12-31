@@ -14,6 +14,15 @@ const OLD_BOX:=AABB(Vector3(-1.629,0.,-.972),Vector3(3.258,1.90346751,1.944))
 const OLD_ROLES={"Stone":324,"Stone_Trim":676,"Timber":358,"Boards":44,"Door_Wood":29,"Tile_Red":74,"Iron":340,"Glass_Lead":120,"Water":44,"Ember":44}
 const ROLES={"bellows_iron":{"role":"iron","tri":64,"band":""},"bellows_leather":{"role":"leather","tri":32,"band":""},"bellows_plank":{"role":"plank","tri":40,"band":""},"body_coal":{"role":"coal","tri":712,"band":""},"body_dark":{"role":"dark","tri":12,"band":""},"body_daub":{"role":"daub","tri":280,"band":"daub","repeat":1.9955586638327265,"target":1.0},"body_dressed":{"role":"dressed","tri":96,"band":"dressed","repeat":2.0001540651696463,"target":0.95},"body_earth":{"role":"earth","tri":320,"band":""},"body_ember":{"role":"ember","tri":168,"band":""},"body_iron":{"role":"iron","tri":764,"band":""},"body_oak":{"role":"oak","tri":4708,"band":"timber","repeat":3.2713574717497256,"target":1.2},"body_plank":{"role":"plank","tri":356,"band":"timber","repeat":3.5226106896776774,"target":1.2},"body_rope":{"role":"rope","tri":24,"band":""},"body_sack":{"role":"sack","tri":392,"band":""},"body_shingle":{"role":"shingle","tri":352,"band":"shingle","repeat":3.966737794433992,"target":1.8},"body_stone":{"role":"stone","tri":254,"band":"stone","repeat":1.3261984481631994,"target":0.9},"body_water":{"role":"water","tri":24,"band":""},"body_wood":{"role":"wood","tri":520,"band":"timber","repeat":3.0321288213815976,"target":1.2},"grindstone_dressed":{"role":"dressed","tri":108,"band":""},"grindstone_iron":{"role":"iron","tri":32,"band":""},"grindstone_wood":{"role":"wood","tri":76,"band":""}}
 const MAP_PINS={"timber_diff":["architecture","timber_diff","90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",2048],"timber_normal":["architecture","timber_normal","2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",1024],"timber_arm":["architecture","timber_arm","24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",1024],"dressed_diff":["architecture","dressed_diff","63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",2048],"dressed_normal":["architecture","dressed_normal","01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",1024],"dressed_arm":["architecture","dressed_arm","4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",1024],"stone_diff":["stone","fort_wall_diff","de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",2048],"stone_normal":["stone","fort_wall_normal","080194537d44e4a262f95483ee2cf4914c7b6da99859021b318a4d98ce2f13c2",1024],"stone_arm":["stone","fort_wall_arm","b111d00447fb85811441d0c573a1c8df261f8c574f5b99984f92a017b0ebf3fe",1024],"daub_diff":["daub","daub_diff","194545715b5c03e8715cbedf2f3ae9de164789ad7eb6c7a74a640f6483b0a89d",2048],"daub_normal":["daub","daub_normal","f9d15f0adb27a3cbcffe11bea7a14d486d036b0251e01ec24c3ca0ae05aef54b",1024],"daub_arm":["daub","daub_arm","a9097eddee7fa503f8baa0f19406a67796d1b9ef6ca4e33d5f4d49298ae48c5f",1024],"shingle_diff":["roof","WoodSiding012_2K-JPG_Color.jpg.bin","393a45ea5048dfa3812482c6f65004713485ae7fc8f78dd1afffacb492402bf1",2048,4437524],"shingle_normal":["roof","WoodSiding012_2K-JPG_NormalGL_r121_1k.png.bin","338ad277dafc4ce488101132c40f2dbd5b5afef20079452f60ee0399310f7f45",1024,2075360],"shingle_arm":["roof","WoodSiding012_2K-JPG_ARM_r121_1k.png.bin","0b2b26e6baf5d9728df5fbcf9e61179570791f145616453e2f3f7d177858c315",1024,1660867]}
+# Existing original genuine 2K auxiliary maps for the same exact colour
+# sources. Desktop/native only; keep old Web material staging unchanged.
+const NATIVE_AUX={
+ "timber_normal":["barracks_original_timber_normal","499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56"],
+ "timber_arm":["barracks_original_timber_arm","73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2"],
+ "dressed_normal":["r198_dressed_normal","16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe"],
+ "dressed_arm":["r198_dressed_arm","50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c"],
+ "stone_normal":["barracks_original_stone_normal","86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f"],
+ "stone_arm":["barracks_original_stone_arm","41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de"]}
 const MAP_ORDER=["timber_diff","timber_normal","timber_arm","dressed_diff","dressed_normal","dressed_arm","stone_diff","stone_normal","stone_arm","daub_diff","daub_normal","daub_arm","shingle_diff","shingle_normal","shingle_arm"]
 var pack:PackedScene
 var textures:Dictionary={}
@@ -23,6 +32,8 @@ var holds:Dictionary={}
 var source_hold:=""
 var model_id:=0
 var last_frame:=-1
+var native_aux_acquired:Dictionary={}
+var native_aux_new_uploads:Dictionary={}
 
 func reset():
  for r:Dictionary in rows.values():
@@ -31,7 +42,7 @@ func reset():
    if r.group.get_parent()!=null:r.group.get_parent().remove_child(r.group)
    r.group.queue_free()
  rows.clear();attempted.clear();holds.clear();textures.clear();pack=null
- source_hold="";model_id=0;last_frame=-1
+ source_hold="";model_id=0;last_frame=-1;native_aux_acquired.clear();native_aux_new_uploads.clear()
 
 func _eligible(v,id:int,onscreen:bool)->Dictionary:
  if not v.sim.siege_enabled() or id<0 or id>=v.sim.sites.size() or not v.facilities.has(id):return {}
@@ -68,10 +79,29 @@ func _eligible(v,id:int,onscreen:bool)->Dictionary:
  if bounds.position.distance_to(OLD_BOX.position)>.025 or bounds.end.distance_to(OLD_BOX.end)>.025:return {}
  return {"holder":h,"old_body":body,"old_node":mesh,"old_mesh":mesh.mesh,"old_bounds":bounds,"cells":cells.duplicate(),"pos":s.pos,"owner":s.owner}
 
+func _map_pin(key:String)->Array:
+ if not OS.has_feature("web") and NATIVE_AUX.has(key):
+  var p:Array=NATIVE_AUX[key]
+  return ["native_aux",p[0],p[1],2048]
+ return MAP_PINS[key]
+
 func _load_map(v,key:String,frame:int)->bool:
- var p:Array=MAP_PINS[key]
+ var p:Array=_map_pin(key)
  var tex:Texture2D
- if p[0]=="architecture":
+ if p[0]=="native_aux":
+  var owner=v.r82_native_architecture
+  var present:bool=owner.textures.has(p[1])
+  var r263_role:String="normal" if key.ends_with("_normal") else "arm"
+  var source_keep:Texture2D=v.r78_detailed_keep.r263_textures.get(r263_role) if key.begins_with("stone_") else null
+  if not present:
+   if owner.last_upload_frame==frame:return true
+   owner.last_upload_frame=frame
+   if not owner._barracks_aux_source(v,p[1],"forge"):return false
+  tex=owner.textures.get(p[1])
+  if tex==null or not owner._barracks_aux_texture_exact(p[1],tex):return false
+  native_aux_acquired[key]=tex
+  if not present and tex!=source_keep:native_aux_new_uploads[key]=frame
+ elif p[0]=="architecture":
   var owner=v.r82_native_architecture
   if not owner.textures.has(p[1]):
    if owner.last_upload_frame==frame:return true
@@ -225,7 +255,7 @@ func receipt(v)->Dictionary:
     var detail:Dictionary={}
     if not role.band.is_empty():
      mapped+=1;var band:String=role.band
-     detail={"diffuse_pixels":[textures[band+"_diff"].get_width(),textures[band+"_diff"].get_height()],"diffuse_source_sha256":MAP_PINS[band+"_diff"][2],"normal_pixels":[textures[band+"_normal"].get_width(),textures[band+"_normal"].get_height()],"normal_source_sha256":MAP_PINS[band+"_normal"][2],"arm_pixels":[textures[band+"_arm"].get_width(),textures[band+"_arm"].get_height()],"arm_source_sha256":MAP_PINS[band+"_arm"][2],"actual_original_uv_repeats":role.uv_before,"actual_material_uv_scale":role.uv_scale}
+     detail={"diffuse_pixels":[textures[band+"_diff"].get_width(),textures[band+"_diff"].get_height()],"diffuse_source_sha256":_map_pin(band+"_diff")[2],"normal_pixels":[textures[band+"_normal"].get_width(),textures[band+"_normal"].get_height()],"normal_source_sha256":_map_pin(band+"_normal")[2],"arm_pixels":[textures[band+"_arm"].get_width(),textures[band+"_arm"].get_height()],"arm_source_sha256":_map_pin(band+"_arm")[2],"actual_original_uv_repeats":role.uv_before,"actual_material_uv_scale":role.uv_scale}
     out.append({"node":String(node.name),"role":role.role,"triangles":role.tri,"band":role.band,"original_source_material_retained":role.band.is_empty(),"actual_detail":detail})
    if out.size()==21 and mapped==7:actual.append({"site":id,"owner":r.owner,"actual_native_cells":r.cells.size(),"actual_original_smithy_mesh_preserved":true,"native_query_source_unchanged":true,"actual_forge_source_sha256":SOURCE_SHA,"actual_old_smithy_source_sha256":OLD_SHA,"actual_new_fit_bounds":[[r.new_bounds.position.x,r.new_bounds.position.y,r.new_bounds.position.z],[r.new_bounds.size.x,r.new_bounds.size.y,r.new_bounds.size.z]],"actual_roles":out})
- return {"schema":"vc-r121-paid-forge-authored/1","actual_forges":actual,"actual_authored_forge_current":not actual.is_empty(),"actual_seven_broad_2k_materials":not actual.is_empty(),"source_hold":source_hold,"site_holds":holds.duplicate(),"loaded_maps":textures.keys(),"hd_quality_ready":false,"quality_hold":"actual source bind not raster/phone; accents/earth original source, no extra gameplay","actual_raster":false,"physical_phone":false}
+ return {"schema":"vc-r121-paid-forge-authored/1","actual_forges":actual,"actual_authored_forge_current":not actual.is_empty(),"actual_seven_broad_2k_materials":not actual.is_empty(),"source_hold":source_hold,"site_holds":holds.duplicate(),"loaded_maps":textures.keys(),"actual_native_original_aux_maps":native_aux_acquired.keys(),"actual_native_new_aux_upload_frames":native_aux_new_uploads.duplicate(),"hd_quality_ready":false,"quality_hold":"actual source bind not raster/phone; accents/earth original source, no extra gameplay","actual_raster":false,"physical_phone":false}
