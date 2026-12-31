@@ -116,6 +116,10 @@ static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable,duel:bool=f
 	for other:Dictionary in g.people.values():
 		# Check authorized cell before live health and selected occupancy.
 		if not known.has(other.pos):continue
+		# Exact 4P historical actors from a defeated seat stay in the
+		# checkpoint roster, but are no longer live occupancy. Preserve
+		# the separately admitted Duel policy and every live blocker.
+		if not duel and not g._live(other.seat):continue
 		if other.hp>0. and not chosen.has(other.id):
 			occupied[other.pos]=true
 			# Exact Duel additionally reserves another owned moving actor's

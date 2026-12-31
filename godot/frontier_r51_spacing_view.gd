@@ -1133,7 +1133,7 @@ func r281_open_build_reason(kind:String,cell:Vector2i,workers:Array)->String:
 	if footprint.any(func(q):return not sim._free(q) or sim.live_flag_stock_at(q)):
 		return "地基與現有障礙重疊"
 	for person:Dictionary in sim.people.values():
-		if person.hp>0.0 and person.pos in footprint:
+		if person.pos in footprint and sim.construction_actor_blocks(kind,person):
 			if person.seat==seat:return "村民或己方單位擋住地基"
 			return "地基有單位佔用"
 	return ""
@@ -1240,7 +1240,15 @@ func draw_ground(town_court:bool=false):
 
 const R249BattleCues=preload("res://frontier_r249_native_battle_cues.gd")
 var r249_battle_cues=R249BattleCues.new()
+# Native exact four-view retirement uses existing visual node lifecycle.
+# Cache the route admission once per synchronous refresh, not per actor.
+# The historical model record/HP/orders are untouched.
+var native_defeated_actor_visual_scope:bool=false
+func actor_view_presentable(actor:Dictionary)->bool:
+	return not native_defeated_actor_visual_scope or sim._live(actor.seat)
+
 func refresh(delta:float):
+	native_defeated_actor_visual_scope=not OS.has_feature("web") and SpacingScope.active_view(self)
 	super.refresh(delta)
 	_native_foundation_touch_update()
 	# The actual base refresh already commits native actor transforms, fog and
@@ -1343,7 +1351,7 @@ func _native_foundation_touch_update():
 		if not sim.map.can_walk(c):causes.append("terrain_or_stock")
 		elif not sim._free(c) or sim.live_flag_stock_at(c):causes.append("fixture")
 		for a:Dictionary in sim.people.values():
-			if a.pos==c and a.hp>0.:causes.append("occupied");break
+			if a.pos==c and sim.construction_actor_blocks(pending,a):causes.append("occupied");break
 		if not causes.is_empty():blocked_count+=1
 		var polygon:=PackedVector2Array()
 		for vertex:Vector2 in tile:polygon.append(camera.unproject_position(where(c)+Vector3(vertex.x,.03,vertex.y)))

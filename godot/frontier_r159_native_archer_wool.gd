@@ -1,6 +1,7 @@
 extends RefCounted
 ## Exact authored archer role material. No new rig, no reskinned spear, no gameplay.
 const Scope=preload("res://frontier_r51_spacing_scope.gd")
+const SixScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
 const Data=preload("res://frontier_archer_lod_data.gd")
 const LodRestore=preload("res://frontier_archer_lod_restore.gd")
 const AshArcher=preload("res://frontier_ash_archer.gd")
@@ -27,11 +28,15 @@ var session:=0
 var frame:=-1
 var next_tick:=0
 var error:=""
+var six_shared_original:Dictionary={}
 func enabled()->bool:return "--r159-archer-wool-private" in OS.get_cmdline_user_args()
 func _default_native_four(v)->bool:
  # Raw original source checks in _build are available on exact canonical
  # native R51. Do not claim imported Web auth or enable old CLI prototype.
  return not OS.has_feature("web") and Scope.active_view(v) and not enabled()
+func _default_native_r102(v)->bool:
+ return not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty() and SixScope.active_view(v) and not v.sim.r218_identity() and v.sim.open_identity==SixScope.Model.PARALLEL_MODEL_ID
+
 func _default_current(v,id:int,hold:bool=false)->Dictionary:
  var row:=_actor(v,id)
  if row.is_empty():return {}
@@ -49,7 +54,7 @@ func _restore(r:Dictionary):
   r.body.set_surface_override_material(1,r.override1)
 func reset():
  for r:Dictionary in bound.values():_restore(r)
- bound.clear();textures.clear();cached.clear();session=0;frame=-1;next_tick=0;error=""
+ bound.clear();textures.clear();cached.clear();six_shared_original.clear();session=0;frame=-1;next_tick=0;error=""
 func _load(pin:Dictionary)->bool:
  var path:String="res://art/native-r145-woven/"+pin.file
  var bytes:=FileAccess.get_file_as_bytes(path)
@@ -204,12 +209,17 @@ func _build(r:Dictionary)->Dictionary:
  var data={"mesh":result,"material":material,"role_counts":role.role_counts,"lod_counts":lod_counts}
  cached[key]=data
  return data
-func tick(v):
- var default_native:bool=_default_native_four(v)
+func tick(v,native_six:bool=false):
+ var default_native:bool=_default_native_r102(v) if native_six else _default_native_four(v)
+ # Six uses its own instance, after the incumbent worker/spear/horse
+ # stages. Existing inherited 4P tick and explicit CLI remain unchanged.
+ if native_six and not default_native:
+  if session!=0:reset()
+  return
  if not enabled() and not default_native:
   if session!=0:reset()
   return
- if not Scope.active_view(v) or v.staff_overview:return
+ if not (SixScope.active_view(v) if native_six else Scope.active_view(v)) or v.staff_overview:return
  if default_native:
   # Retire actual scope/visibility/LOD immediately, even in modal frames.
   for id:int in bound.keys():
@@ -221,7 +231,10 @@ func tick(v):
   # Do not allocate another exact source texture on incumbent art stage
   # frames; normal title/first-frame loading remains independent.
   var work_frame:int=Engine.get_process_frames()
-  if v.r82_environment.forest_work_frame==work_frame or v.r82_native_architecture.last_upload_frame==work_frame or v.r83_worker_detail.last_load_frame==work_frame or v.r130_armored_spear.r195_last_action_frame==work_frame:return
+  if native_six:
+   if v.r293_woodland.forest_work_frame==work_frame or v.r142_keep.r296_frame==work_frame or v.r316_worker.r316_last_frame==work_frame or v.r359_spear.r359_last_frame==work_frame or v.r366_horse.r366_last_frame==work_frame or v.r356_last_frame==work_frame:return
+   if v.r350_six_ore!=null and v.r350_six_ore.last_frame==work_frame:return
+  elif v.r82_environment.forest_work_frame==work_frame or v.r82_native_architecture.last_upload_frame==work_frame or v.r83_worker_detail.last_load_frame==work_frame or v.r130_armored_spear.r195_last_action_frame==work_frame:return
  if session!=v.sim.get_instance_id():reset();session=v.sim.get_instance_id()
  if not error.is_empty() or v.sim.ticks<40 or v.sim.ticks<next_tick:return
  next_tick=v.sim.ticks+13
@@ -238,7 +251,17 @@ func tick(v):
  frame=Engine.get_process_frames()
  for pin:Dictionary in PINS:
   if textures.has(pin.key):continue
-  if not _load(pin):error="exact genuine original wool texture unavailable "+pin.key
+  if native_six:
+   var provider:Dictionary=v.r316_worker.r193_worker_wool.textures
+   var shared:Texture2D=provider.get(pin.key)
+   if shared!=null:
+    if shared.get_size()!=Vector2(2048,2048) or not shared.resource_name.contains(pin.sha):
+     error="six exact original wool shared identity held "+pin.key;return
+    textures[pin.key]=shared;six_shared_original[pin.key]=true
+   else:
+    if not _load(pin):error="exact genuine original wool texture unavailable "+pin.key;return
+    provider[pin.key]=textures[pin.key]
+  elif not _load(pin):error="exact genuine original wool texture unavailable "+pin.key
   return
  for r:Dictionary in chosen:
   if bound.has(r.id):continue
@@ -250,14 +273,16 @@ func tick(v):
   if b.skin!=r.skin or b.get_node_or_null(b.skeleton)!=r.sk or b.transform!=r.pose or b.get_active_material(2)!=data.material:
    _restore(r);error="actual same live native binding guard held";return
   bound[r.id]=r;return
-func receipt(v)->Dictionary:
+func receipt(v,native_six:bool=false)->Dictionary:
  var rows:Array=[]
- if (enabled() or _default_native_four(v)) and Scope.active_view(v) and session==v.sim.get_instance_id():
+ var default_native:bool=_default_native_r102(v) if native_six else _default_native_four(v)
+ var active:bool=default_native if native_six else (enabled() or default_native) and Scope.active_view(v)
+ if active and session==v.sim.get_instance_id():
   for id:int in bound:
-   var r:Dictionary=bound[id];var a:=_default_current(v,id,true) if _default_native_four(v) else _actor(v,id)
+   var r:Dictionary=bound[id];var a:=_default_current(v,id,true) if default_native else _actor(v,id)
    if a.is_empty() or a.actor!=r.actor or a.body!=r.body or a.sk!=r.sk or a.anim!=r.anim or a.selection!=r.selection or r.body.mesh!=r.mesh or r.body.skin!=r.skin or r.body.transform!=r.pose or r.body.get_active_material(2)!=r.material:continue
    var good:=true
    for pin:Dictionary in PINS:
     if r.material.get_shader_parameter("weave_"+pin.key)!=textures.get(pin.key):good=false
    if good:rows.append({"id":id,"actual_current_2k_color_normal_rough":[2048,2048,2048],"actual_role_counts":r.role_counts,"actual_exact_lod_partition":r.lod_counts,"actual_same_skin_animation_selection_object":true,"actual_query_tested":false,"actual_original_atlas_pixels":1024,"full_archer_hd_claim":false})
- return {"schema":"vc-r159-native-archer-wool/1","private_enabled":enabled(),"actual_default_native_four_admission":_default_native_four(v),"actual_current_rows":rows,"actual_raster":false,"phone_verified":false,"error":error}
+ return {"schema":"vc-r159-native-archer-wool/1","private_enabled":enabled(),"actual_default_native_four_admission":not native_six and default_native,"actual_default_native_r102_admission":native_six and default_native,"actual_six_shared_original_wool_objects":six_shared_original.size() if native_six else 0,"actual_current_rows":rows,"actual_raster":false,"phone_verified":false,"error":error}

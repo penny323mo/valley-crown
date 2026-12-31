@@ -1487,6 +1487,12 @@ func foundation_size(kind:String,legacy_pad:bool=false)->Vector2:
 	if legacy_pad and not _large_hall(kind):return Vector2(3.5,3.4)
 	return Footprint.profile_dims(kind,estate_enabled(),settlement_profile)
 
+# Existing construction occupancy predicate; legacy models retain exact
+# positive-HP behavior unless an exact model explicitly handles defeated
+# historical actors. No change to movement, damage, resources or records.
+func construction_actor_blocks(kind:String,actor:Dictionary)->bool:
+	return actor.hp>0.0
+
 func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
 	var seat:int=a.seat
 	var worker:int=a.id
@@ -1494,7 +1500,7 @@ func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
 	for p in blocked:
 		if not _free(p) or live_flag_stock_at(p):return false
 	for b in people.values():
-		if b.hp>0.0 and b.pos in blocked:return false
+		if b.pos in blocked and construction_actor_blocks(kind,b):return false
 	# Find work positions around the now-reserved footprint. Failure rolls
 	# back provisional blockers and never transfers any of the build cost.
 	for p in blocked:blockers[p]=true

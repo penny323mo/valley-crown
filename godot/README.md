@@ -1349,3 +1349,152 @@ current view, authentic 2048/1024/1024 binding. Observed ore frames
 operations verified, not every possible contention. Combined candidate
 horse source was present but no horse paid/staged in this particular
 fixture. Native actual exit0/no diagnostics, no raster/device.
+
+### Orientation change cancels old world touch
+
+Canonical direct scenes do not suspend portrait by default. Actual 4P
+root viewport resize844x390→390x844→844x390, logical1168x540→960x2077
+→1168x540, while selected gather worker map touch is held: old release
+after resize unexpectedly issues native 23-cell move to(78,5).
+Corrected exact R51/R62/R46 raw handler installs viewport size callback
+on first actual raw touch, clears world gesture/preview/selection box
+on resize, retains physical raw IDs until UP. Ordinary model and camera
+policy unchanged. Actual old stale UP leaves actor1 gather(57,7),
+all native model/bank/site/fog/tick/selection state exact, new single
+tap correctly moves to(78,5). Combined actual same R51 21-cell unpaid
+barracks ink at(71,-21) vanishes on resize/return; raw1/world0 until
+stale release, no payment, fresh same site single release exactly70W
+(bank115/110/24→115/40/24; site3→4 builder1). All corrected actual native
+exit0. First viewport connection in inherited base _ready unreachable,
+held fixture replaced by correct first touch hook. Route-specific
+including reachable Web/R218, actual corrected and composed 4P only,
+other modes/physical iPhone/CSS/GPU raster unverified.
+
+### Default native R102 original authored horse
+
+Exact no-flag R102 six-player native cavalry admits existing licensed
+Mesh2Motion CC0 genuine continuous horse, exact source and per-frame
+gates including reciprocal ore/spear staging. Actual title Start,
+paid84W stable site5(58,-137) builder1 completes256ticks; ordinary
+43F12W15I horse bank155/106/72→112/94/57, actor64 after90ticks.
+Tick356 original16 visible procedural parts/coat774 tris. Tick372
+4 exact source auth, 10,444 author mesh triangles, 56 bone binds,
+8,808 coat faces true original2K color/normal/rough-metal. Same native
+actor/body/rider/grip/lance/selection; original16 hidden same original
+mesh and pose, source Idle saddle gap0. Native move56,-133→55,-137,
+next actual cell55,-133, source Walk, native rider/socket gap0.00364876m
+under0.055m. Camera away373 original16 restored, return374 cached
+same model and four auth. Actual native exit0, five direct parser
+checks clean, same combined R130/R350 source. No claim for human rider,
+tack, all unit HD, Web/raster/phone performance.
+
+### Native 4P inactive enemy strategic contacts
+
+Exact R50 native AI now excludes historical positive-HP actors from
+defeated factions in strategic threat/supply checks after current
+visibility, consistent with native ordinary live-owner military logic.
+Actual normal paid70W barracks, paid spear/bow, owned flag1;
+enemy seat2 troop26/27 in visible home/flag were live threats before
+elimination. Actual attackers destroy keep2 820→0 tick1408, enemy3
+remains alive820 HP, match winner=-1, historical troop HP95/66 persists
+and ordinary native visible force0. Old home emergency true,
+secure flag false and military1, spends30F20W unnecessary spear.
+Candidate home false, flag true, military0; actual AI seat1 normal
+AgeII fee80F60W30I bank298/237/224→218/177/194, actual age2 tick1589,
+guard stays(36,36). Both actual native tests exit0; shared extra
+armour/siege force/keep-defender filter static not separately exercised.
+Exact R50 only, legacy/six excluded in source but not retested. No
+historical actor deletion, fee/cost/combat or full natural match claim.
+
+### Duel AI assault frontage and actual full-match convergence
+
+Exact fresh 1v1 bot post-native accepted attack on a currently visible
+hostile keep: while approaching and not in native attack range, reuse
+existing bounded R351 current-visible alternate frontage to avoid
+duplicate approach contacts. Preserve target, actor, range, damage,
+cooldown, fee and existing active hits; no general route collision claim.
+Actual identical full seed2 idle-human native match audit: samples every
+300ticks through1800 byte-identical, bot claims all3 flags by300, AgeII
+600, paid farm1200, AgeIII1800, siege workshop by end. Old tick2100 four
+spears overlap(59,5) and two bows(57,3); candidate six actual separate
+positions(60,5),(61,5),(62,5),(59,5),(57,4),(57,3). Active keep-attack
+overlap actor-ticks1103→14 (-98.7%), four actual legal route detours
+tick1912. Native bot conquest win tick2187→2189, +0.2 simulation sec,
+same final bank220F9W134I/deposits440F520W240I, 8 workers/7 troops,
+three flags and ages/farm/workshop. Peak transient approach overlap
+still4; complete observed idle-human seed only, not general match
+balance, device or visual render.
+
+### Default native R102 authentic archer cloth
+
+Exact no-flag six-player R102 uses new separate existing R159 stage
+after earlier six art without changing legacy/Web flags. True native70W
+barracks site5(58,-137) builder1, 218 ticks, ordinary20F38W archer
+bank147/112/64→127/74/64 actor60 after70ticks. Tick299 exact original
+role-art GLB two slots with24 binds; tick355 authenticated original
+mesh5376 textured triangles with793 cloth faces (522 hood/95 torso/
+176 trouser), 3 existing exact LOD partitions bind original 2048²
+Fabric019 Color/NormalGL/Roughness. All three actual exact R316 original
+wool texture objects reused (zero new archer texture uploads), unchanged
+actor/body/rig/skin/animation/selection/UV0. Original 1024 atlas for
+noncloth roles retained. Actual stage frame150 vs worker149, forest26,
+ore12, spear/horse absent; reciprocal ore guard prevents same frame
+when active. Camera off357 original restore, return368 cache same model.
+13/13 dependencies plus actual exit0 clean. Proof with exact staged
+R219 horse source present, not paid horse in this fixture. No new asset,
+not full unit HD, GPU/raster/iPhone/Web unverified.
+
+### Exact native 4P ordinary construction after enemy elimination
+
+Native keeps defeated historical actor IDs/HP/positions in model records
+but old ordinary construction treated their positive HP as occupied ground.
+New shared predicate default unchanged, exact R50 ordinary non-storehouse
+build only excludes inactive owners. Exact R51 preview uses same predicate;
+its native current-visible lazy actor lifecycle retires eliminated actor
+views (other models/Web unchanged), no record deletion or hidden read.
+Actual controlled native movement: living enemy troop26 HP95 on visible
+house plot(53,-22) rejects placement unpaid. Our actual spear8/9 walked
+to keep(-72,0), native attack tick427→1248 destroyed820→0, match continues.
+Old historical actor remains actual visible Node3D at same plot; real
+housing button/9 polygons show1 red occupied, release rejects unpaid.
+Candidate retains same HP95/pos, current sight true, no actual unit node.
+Actual live own worker1 still blocks after defeat; then moves to(46,-29).
+New housing button/down on53,-22 yields nine locally-clear polys,
+zero blockers/no model mutation; genuine release only45W bank491/430/232
+→491/385/232, sites2→3, builder1, same center, completes138ticks.
+Both mounted and model paired tests exit0/no errors, exact four source
+parsers clean. Combined shared base has independently tested orientation
+fix plus disjoint visual hunk; combined parser required. Storehouse
+separate path intentionally unchanged; no full match/save/Web/raster
+or physical phone claim.
+
+### Native default Duel home iron original material
+
+Actual default native title→1v1 Start no flags, both owned iron2(46,11)
+and3(71,-8) exact 25-current square stock masks. Same authored
+2040-triangle CC0 Boulder01 original mesh and array geometry SHA
+f8d9749133e18b2377b4a87ddd6430c37bbdabe57302b94309110705271e87cf,
+source maps from512/512/512 to genuine2048 diffuse/1024 normal and ARM,
+mipmaps present, no upscale/new geometry. Actual projected bounds
+76.96x84.29 and97.94x97.16 logical px. Tick43/55 bound, camera away old
+material restore, back cached source; stock/collision/bank/tick exact.
+Shared deferred ore stage after native keep/worker, actual ore48/62
+vs keep-1/57 and worker39/61, no general contention proof. Original
+fallback and full visibility gates retained, fog loss not exercised.
+Actual native exit0/no diagnostics, exact default native Duel only; no
+all-2K, Web/raster/iPhone claim or new source asset.
+
+### Native 4P formation after actual enemy elimination
+
+Exact existing four-player visible R66 planner no longer reserves
+historical positive-HP inactive owner cells, while visible live occupants
+and Duel scope retain original behavior. Actual native defeat at tick1632
+of enemy keep while other enemy remains, visible enemy26 retained HP95
+at(-4,62). Both baseline/candidate reject live occupant before defeat.
+Old after actual defeat still rejects occupied_anchor and issues no
+movement. Candidate actual human troop8/9 native distinct formation
+orders7/4 steps, cross former enemy cell, arrive(-4,63)/(-4,61) tick1651,
+bank565/462/264 unchanged at command. Actual live ally17 anchor(36,36)
+remains rejected, hidden(100,100) preserves original fallback and actors.
+Two actual native model logs exit0. No separate Duel regression for
+this exact new hunk, explicit not-Duel scope, no UI/raster/Web/phone claim.

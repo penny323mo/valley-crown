@@ -3514,9 +3514,21 @@ var r_touch_raw_ids:Dictionary={}
 func _r_touch_lifecycle_scope()->bool:
 	return get_script()!=null and get_script().resource_path in ["res://frontier_r51_spacing_view.gd","res://frontier_r62_duel_art_view.gd","res://frontier_r46_parallel_fronts_view.gd"]
 
+# A rotation/window resize may change the logical coordinate projection
+# while a finger is held. Never interpret such a release as a world tap.
+# Keep raw IDs until physical UP, so a second finger cannot evade the
+# mixed HUD/world suppression after a resize. New taps are not blocked.
+func _r_touch_viewport_changed():
+	if touch.positions.is_empty():return
+	preview_worker_tap.clear()
+	touch.reset()
+	if is_instance_valid(selection_box):selection_box.hide()
+
 func _input(event:InputEvent):
 	if not _r_touch_lifecycle_scope() or not event is InputEventScreenTouch or event.device==InputEvent.DEVICE_ID_EMULATION:return
 	var e:=event as InputEventScreenTouch
+	if not get_viewport().size_changed.is_connected(_r_touch_viewport_changed):
+		get_viewport().size_changed.connect(_r_touch_viewport_changed)
 	if e.pressed:
 		r_touch_raw_ids[e.index]=true
 		if r_touch_raw_ids.size()>1 and not touch.positions.is_empty():
@@ -4585,6 +4597,10 @@ func restrict_enemy_tower(index:int)->bool:
 		if facilities[index].model!=null:facilities[index].model.hide()
 	return true
 
+# Exact child view may retire historical positive-HP actor visuals after
+# their faction loses its keep. Default legacy presentation is unchanged.
+func actor_view_presentable(_actor:Dictionary)->bool:return true
+
 func realm_actor_lifecycle_enabled()->bool:
 	return REALM_ACTOR_LIFECYCLE_READY and not staff_overview and realm_difficulty in ["normal","practice"] and sim.economy_profile in ["grand_estates_realm","grand_estates_realm_charter"] and sim.map.profile_id=="stronghold" and sim.map.resource_profile=="belt" and sim.map.landscape_profile!="highlands" and sim.map.resource_pattern==0 and (sim.settlement_profile=="classic" or sim.valley_compact_hall_combat_enabled()) and (sim.development_profile=="standard" or compact_unified_mechanics_active())
 
@@ -4643,7 +4659,7 @@ func refresh(delta:float):
 	# rule. Evaluate sight/ownership first, so no hidden HP/pose drives a new
 	# visual decision. Re-entry creates at actual current authorized position.
 	for a in sim.people.values():
-		if lazy_actors and (not (sim.allied(seat,a.seat) or visible_now(a.pos)) or a.hp<=0.0):
+		if lazy_actors and (not (sim.allied(seat,a.seat) or visible_now(a.pos)) or a.hp<=0.0 or not actor_view_presentable(a)):
 			retire_realm_actor_view(a.id)
 			continue
 		var target=where(a.pos)
@@ -4671,7 +4687,7 @@ func refresh(delta:float):
 			look.position=target
 			units[a.id]=look
 		var view:Node3D=units[a.id]
-		view.visible=a.hp>0.0 and (sim.allied(seat,a.seat) or visible_now(a.pos))
+		view.visible=a.hp>0.0 and (sim.allied(seat,a.seat) or visible_now(a.pos)) and actor_view_presentable(a)
 		var shift=target-view.position
 		if shift.length_squared()>0.0001 and delta>0.0:
 			view.rotation.y=lerp_angle(view.rotation.y,atan2(shift.x,shift.z),minf(1.0,delta*13.0))

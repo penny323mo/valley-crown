@@ -116,6 +116,14 @@ func setup_candidate()->bool:
 func throughput_scope()->bool:
 	return throughput_requested and traffic_scope()
 
+# Historical HP/cargo/IDs remain recorded when a keep is defeated.
+# The owner cannot act, so those actors must not block new ordinary
+# construction in exact R50. Storehouse has separate authority and is
+# deliberately unchanged until independently qualified.
+func construction_actor_blocks(kind:String,actor:Dictionary)->bool:
+	if not r76_research_scope() or kind=="storehouse":return super.construction_actor_blocks(kind,actor)
+	return actor.hp>0.0 and _live(actor.seat)
+
 # R257: exact 4P human single-loaded-worker ground detour. Preserve the
 # ordinary native cargo/source job throughout, including compatible managed
 # origins. The existing satellite codec requires gather/deliver at the

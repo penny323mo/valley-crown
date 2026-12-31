@@ -116,7 +116,7 @@ func tick(v):
 	# The current default R102 invokes this optional ore stage deferred
 	# after the native actor-art stages. Do not share an upload/binding
 	# frame with either exact original role stage. Legacy R218 untouched.
-	if not v.sim.r218_identity() and ((is_instance_valid(v.r359_spear) and v.r359_spear.r359_last_frame==frame) or (is_instance_valid(v.r366_horse) and v.r366_horse.r366_last_frame==frame)):return
+	if not v.sim.r218_identity() and ((is_instance_valid(v.r359_spear) and v.r359_spear.r359_last_frame==frame) or (is_instance_valid(v.r366_horse) and v.r366_horse.r366_last_frame==frame) or (is_instance_valid(v.r159_six_archer) and v.r159_six_archer.frame==frame)):return
 	var candidates:Array=[]
 	for id:int in EXPECTED:
 		if bound.has(id):continue

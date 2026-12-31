@@ -362,6 +362,9 @@ func receipt(v)->Dictionary:
 func _r366_scope(v)->bool:
  return enabled() and R366ParallelScope.active_view(v) and v.sim.r218_identity() and not v.orientation_suspended
 
+func _default_native_r102(v)->bool:
+ return not OS.has_feature("web") and R366ParallelScope.active_view(v) and not v.sim.r218_identity() and v.sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and not enabled() and not _tack_requested() and not v.orientation_suspended
+
 func _r366_auth_pins()->Array:
  return R366_WEB_AUTH if OS.has_feature("web") else R366_NATIVE_AUTH
 
@@ -401,13 +404,14 @@ func tick_six(v):
  _tick_original_exact(v,false)
 
 func _tick_original_exact(v,default_four:bool):
- if not (_default_native_four(v) if default_four else _r366_scope(v)):
+ var default_r102:bool=not default_four and _default_native_r102(v)
+ if not (_default_native_four(v) if default_four else (_r366_scope(v) or default_r102)):
   if session!=0:reset()
   return
  if session!=v.sim.get_instance_id():reset();session=v.sim.get_instance_id()
  if v.sim.ticks<26 or not error.is_empty():return
  var candidates:Array=[]
- for id:int in (v.sim.players[v.seat].troop_ids if default_four else v.units.keys()):
+ for id:int in (v.sim.players[v.seat].troop_ids if (default_four or default_r102) else v.units.keys()):
   var row:=_r366_actor(v,id)
   if not row.is_empty():candidates.append(row)
  candidates.sort_custom(func(x,y):return x.id<y.id if is_equal_approx(x.rank,y.rank) else x.rank<y.rank)
@@ -429,6 +433,10 @@ func _tick_original_exact(v,default_four:bool):
  if default_four:
   if not v.touch.positions.is_empty() or not v.pending.is_empty():return
   if v.r82_environment.forest_work_frame==frame or v.r82_native_architecture.last_upload_frame==frame or v.r83_worker_detail.last_load_frame==frame or v.r159_archer_wool.frame==frame or v.r130_armored_spear.r195_last_action_frame==frame:return
+ if default_r102:
+  if not v.touch.positions.is_empty() or not v.pending.is_empty():return
+  if v.r293_woodland.forest_work_frame==frame or v.r142_keep.r296_frame==frame or v.r316_worker.r316_last_frame==frame or v.r359_spear.r359_last_frame==frame:return
+  if v.r350_six_ore!=null and v.r350_six_ore.last_frame==frame:return
  if not _r366_authenticated():
   r366_last_frame=frame;r366_reason="exact_original_source_or_actual_prior_packed_import"
   if not _r366_auth_step():_r366_hold("exact six mounted source/import bytes held")
@@ -448,9 +456,10 @@ func _tick_original_exact(v,default_four:bool):
 
 func six_receipt(v)->Dictionary:
  var rows:Array=[]
- if _r366_scope(v) and v.sim.get_instance_id()==session and _r366_authenticated():
+ var native_r102:bool=_default_native_r102(v)
+ if (_r366_scope(v) or native_r102) and v.sim.get_instance_id()==session and _r366_authenticated():
   for id:int in bound:
    var r:Dictionary=bound[id]
    if not _r366_row_current(r,_r366_actor(v,id)):continue
    rows.append({"id":id,"current_exact_authored_roles":ROLES.duplicate(),"actual_source_triangles":10444,"actual_original_coat_role_triangles":8808,"actual_original_coat_map_pixels":[2048,2048,2048],"actual_original_coat_texture_paths_exact":true,"actual_source_clip":str(r.anim.assigned_animation),"actual_source_phase":r.anim.current_animation_position,"actual_source_socket_native_rider_distance":r.actual_saddle_native_rider_distance,"actual_same_native_rider_body_lance_grip_selection_objects":true,"offline_source_ground_estimate_only":r.source_ground_estimate_only,"actual_native_gameplay_mutation":false,"full_cavalry_hd_claim":false,"human_rider_art_upgraded":false,"tack_high_resolution_claim":false})
- return {"schema":"vc-r366-six-exact-original-authored-cavalry/1","current_rows":rows,"actual_original_auth_verified":_r366_authenticated(),"actual_original_raw_source_verified":source_raw_verified,"actual_packed_import_verified":OS.has_feature("web") and _r366_authenticated(),"actual_source_auth_count":r366_auth_index,"first_bound_tick":r366_first_bound_tick,"reason":r366_reason,"error":error,"current_cap":CAP,"actual_raster_verified":false,"actual_phone_verified":false}
+ return {"schema":"vc-r366-six-exact-original-authored-cavalry/1","current_rows":rows,"actual_default_native_r102":native_r102 and session==v.sim.get_instance_id() and _r366_authenticated(),"actual_original_auth_verified":_r366_authenticated(),"actual_original_raw_source_verified":source_raw_verified,"actual_packed_import_verified":OS.has_feature("web") and _r366_authenticated(),"actual_source_auth_count":r366_auth_index,"first_bound_tick":r366_first_bound_tick,"reason":r366_reason,"error":error,"current_cap":CAP,"actual_raster_verified":false,"actual_phone_verified":false}

@@ -28,6 +28,8 @@ const R359Spear=preload("res://frontier_r130_native_armored_spear.gd")
 var r359_spear=R359Spear.new()
 const R366Horse=preload("res://frontier_r219_native_horse_detail.gd")
 var r366_horse=R366Horse.new()
+const R159SixArcher=preload("res://frontier_r159_native_archer_wool.gd")
+var r159_six_archer=R159SixArcher.new()
 # R130 private native light rig. Change only the existing physical
 # directional sun/environment after exact fresh native battle mount.
 # No light, caster, contact geometry, postprocess or terrain shader added.
@@ -141,6 +143,7 @@ func _process(delta:float):
 	r359_spear.tick_six(self)
 	r366_horse.tick_six(self)
 	_r356_tick()
+	r159_six_archer.tick(self,true)
 
 # R356 source-authenticated own paid house work presentation. Original
 # native site remains sole authority. Cap three current unfinished houses;
@@ -691,7 +694,7 @@ func r98_native_first_touch_strict_actor()->bool:
 func _show_lab_menu():
 	selected_paid_queue.reset()
 	_r272_release_route_hold();r272_route_release.clear()
-	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
 	r86_tactical_camera_receipt.clear()
 	set_process(false)
 	lab_ready=false;title_active=true;lab_count=0;lab_wide=false;lab_new_pending=false;transition_pending=false
@@ -825,6 +828,7 @@ func _publish_web_readback():
 		result["r316_native_worker_wool"]=r316_worker.receipt(self)
 		result["r359_native_six_authored_spear"]=r359_spear.six_receipt(self)
 		result["r366_native_six_authored_cavalry"]=r366_horse.six_receipt(self)
+		result["r159_native_six_archer_wool"]=r159_six_archer.receipt(self,true)
 		result["r350_native_home_ore"]=r350_six_ore_receipt()
 		result["r356_native_paid_house_progress"]=r356_construction_receipt()
 	JavaScriptBridge.eval("window.ValleyCrownR122SixNativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
@@ -860,7 +864,7 @@ func external_viewport_resume_from_bridge()->bool:return false
 func _exit_tree():
 	selected_paid_queue.reset()
 	_r272_release_route_hold()
-	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
 	if six_render_bridge!=null:
 		six_render_bridge.dispose();six_render_bridge=null
 	super._exit_tree()

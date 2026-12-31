@@ -47,3 +47,36 @@ func _economy(seat:int,p:Dictionary)->void:
 	_record(seat,"train",barracks)
 	if secure_composition_receipts.size()>=256:secure_composition_receipts.pop_front()
 	secure_composition_receipts.append({"tick":g.ticks,"seat":seat,"site":barracks,"before":before,"after":g.bank(seat),"fee":fee.duplicate(),"claim_reserve":claim.duplicate(),"guard":guard,"guard_distance":guard_distance,"flag":flag,"all_visible_secure_flags":secure_flags,"actual_force_ids":army.map(func(a):return a.id),"actual_force_count":field,"actual_all_spear":true,"actual_queue":site.queue.duplicate(true)})
+
+# Exact 1v1 bot's already admitted native keep pressure can choose the
+# same physical attack contact for every spear or bow. Reuse the native
+# bounded current-visible frontage helper while they are still approaching.
+# No new target, pursuit rule, damage, range, cooldown, actor, fee or fog.
+var duel_frontage_receipts:Array=[] # observational only
+func _castle_pressure(seat:int,army:Array):
+	super._castle_pressure(seat,army)
+	var g=match_state
+	if not _selected(seat) or seat==human_seat or g.get_script()!=TimberMatch or g.players.size()!=2 or g.open_identity!=TimberMatch.OPEN_MODEL_IDS[2] or army.size()<2:return
+	var candidates:Array=[]
+	for t:Dictionary in army:
+		if t.hp<=0. or t.seat!=seat or t.mode!="attack" or t.attack.get("kind","")!="keep":continue
+		var target:Dictionary=g._target("keep",t.attack.id)
+		if target.is_empty() or target.owner==seat or not g._visible(seat,target.pos):continue
+		# Already legally striking: do not interrupt a paid/committed hit.
+		if g._attack_in_range("keep",target,g.unit_spec(t.kind),t.pos):continue
+		candidates.append(t)
+	if candidates.is_empty():return
+	candidates.sort_custom(func(a:Dictionary,b:Dictionary):return a.id<b.id)
+	var known:Dictionary=g._repair_visible_cells(seat)
+	var work:Dictionary={"left":1600}
+	var shown:Callable=func(c):return known.has(c) and g._visible(seat,c)
+	for t:Dictionary in candidates:
+		if work.left<=0:break
+		var target:Dictionary=g._target("keep",t.attack.id)
+		var spec:Dictionary=g.unit_spec(t.kind)
+		var old_goal:Vector2i=t.goal
+		var route:Dictionary=g._r351_assault_alt(t,target,"keep",spec,shown,known,work)
+		if route.is_empty() or route.goal==old_goal:continue
+		if not g._keep_path(t,route,false):continue
+		if duel_frontage_receipts.size()>=128:duel_frontage_receipts.pop_front()
+		duel_frontage_receipts.append({"tick":g.ticks,"id":t.id,"old_goal":old_goal,"new_goal":t.goal,"target":t.attack.id,"remaining":t.path.size()})

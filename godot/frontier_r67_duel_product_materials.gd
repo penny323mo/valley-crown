@@ -20,7 +20,9 @@ var ground_normal_error:String=""
 var house_attempted:Dictionary={}
 var house_error:Dictionary={}
 var house_packed:PackedScene
+var duel_ore:=DuelOre.new()
 func reset()->void:
+	duel_ore.reset()
 	textures.clear()
 	ground_bound=false
 	ground_attempted=false
@@ -161,6 +163,7 @@ func _enabled(holder:Node3D,art:Node3D,active:bool)->void:
 func refresh(v)->void:
 	if not Scope.active_view(v):return
 	_ground(v)
+	var house_job:=false
 	for id:Variant in v.facilities:
 		if id<0 or id>=v.sim.sites.size():continue
 		var site:Dictionary=v.sim.sites[id]
@@ -172,8 +175,11 @@ func refresh(v)->void:
 		var active:bool=_eligible(v,site,holder)
 		var art:=holder.get_node_or_null(HOUSE) as Node3D
 		if active and art==null and not house_attempted.has(holder.get_instance_id()):
+			house_job=true
 			house_attempted[holder.get_instance_id()]=true;art=_bind_house(v,id,site,holder)
 		if is_instance_valid(art) and art.visible!=active:_enabled(holder,art,active)
+	# Material stage waits until the same frame's synchronous native art work.
+	if not OS.has_feature("web"):duel_ore.tick.call_deferred(v,house_job)
 func receipt(v)->Dictionary:
 	var ground_now:bool=false
 	if Scope.active_view(v) and is_instance_valid(v.product_landscape) and ground_bound and textures.has("meadow_diff") and textures.has("earth_diff"):
@@ -200,4 +206,156 @@ func receipt(v)->Dictionary:
 					roles.append({"role":role,"diff_sha256":PINS[r.band+"_diff"].sha,"normal_sha256":PINS[r.band+"_normal"].sha,"arm_sha256":PINS[r.band+"_arm"].sha,"diff_size":m.albedo_texture.get_width(),"normal_size":m.normal_texture.get_width(),"arm_size":m.roughness_texture.get_width()})
 			if roles.size()==3:
 				houses.append({"site":id,"actual_footprint_cells":9,"actual_source":DONOR,"native_geometry_triangles":1779,"roles":roles,"actual_query_body_swapped":holder.get_meta("town_body_meshes",[])==holder.get_meta("r67_new_body",[])})
-	return {"schema":"vc-r67-duel-native-material-binding/1","actual_ground_bound":ground_now,"ground_sizes":[2048,2048] if ground_now else [],"ground_source_shas":[PINS.meadow_diff.sha,PINS.earth_diff.sha] if ground_now else [],"ground_error":ground_error,"actual_ground_normals_bound":normal_now,"ground_normal_sizes":[2048,2048] if normal_now else [],"ground_normal_source_shas":[PINS.meadow_normal.sha,PINS.earth_normal.sha] if normal_now else [],"ground_normal_error":ground_normal_error,"paid_houses":houses,"house_errors":house_error.duplicate(),"actual_raster_verified":false}
+	return {"schema":"vc-r67-duel-native-material-binding/1","actual_ground_bound":ground_now,"ground_sizes":[2048,2048] if ground_now else [],"ground_source_shas":[PINS.meadow_diff.sha,PINS.earth_diff.sha] if ground_now else [],"ground_error":ground_error,"actual_ground_normals_bound":normal_now,"ground_normal_sizes":[2048,2048] if normal_now else [],"ground_normal_source_shas":[PINS.meadow_normal.sha,PINS.earth_normal.sha] if normal_now else [],"ground_normal_error":ground_normal_error,"paid_houses":houses,"duel_original_ore":duel_ore.receipt(v),"house_errors":house_error.duplicate(),"actual_raster_verified":false}
+
+## Native 1v1 same-Boulder01 original photo binding only; exact current square mask, original mesh/pose/query retained.
+class DuelOre extends RefCounted:
+	const Scope=preload("res://frontier_r62_duel_art_scope.gd")
+	const Photo=preload("res://frontier_realm_photo_ore.gd")
+	const R122Source=preload("res://frontier_r122_native_ore_detail.gd")
+	const EXPECTED={2:{"cell":Vector2i(46,11),"radius":2},3:{"cell":Vector2i(71,-8),"radius":2}}
+	var loader=R122Source.new()
+	var bound:Dictionary={}
+	var model_id:int=0
+	var last_frame:int=-1
+	var verified_mesh:Mesh
+	var reason:="not_attempted"
+
+	func _scope(v)->bool:
+		return not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty() and is_instance_valid(v) and Scope.active_view(v) and v.get_tree().current_scene==v
+
+	func _current(v,c:Vector2i)->bool:
+		return v.visible_now(c) and v.sim._visible(v.seat,c)
+
+	func _restore(id:int):
+		var row:Dictionary=bound[id]
+		var n:MeshInstance3D=row.node
+		if is_instance_valid(n) and n.mesh==row.mesh and n.material_override==loader.source_material:
+			n.material_override=row.old
+		bound.erase(id)
+
+	func reset():
+		for id:int in bound.keys():_restore(id)
+		loader.reset();model_id=0;last_frame=-1;verified_mesh=null;reason="not_attempted"
+
+	func _original_pose(mesh:Mesh,id:int)->Transform3D:
+		# Match the exact original Photo.make transform, without a 4P square
+		# visual enlargement or metadata override of the inspection hitbox.
+		var box:=mesh.get_aabb()
+		var scale_by:=Vector3(1.48,.78,1.39)/box.size
+		var basis:=Basis(Vector3.UP,.17+(id%3)*.37)*Basis.from_scale(scale_by)
+		var center:=Vector3(box.get_center().x,box.position.y,box.get_center().z)
+		return Transform3D(basis,-(basis*center))
+
+	func _candidate(v,id:int)->Dictionary:
+		if not EXPECTED.has(id) or id<0 or id>=v.sim.stock.size() or id not in v.sim.players[v.seat].stocks or not v.resource_views.has(id):return {}
+		var expected:Dictionary=EXPECTED[id]
+		var stock:Dictionary=v.sim.stock[id]
+		# Validate current sight before actual remaining/ownership values.
+		if stock.pos!=expected.cell or not _current(v,stock.pos):return {}
+		if stock.id!=id or stock.owner!=v.seat or stock.kind!=2 or stock.left<=0 or stock.source>=0 or stock.has("farm_site") or stock.has("woodlot_site"):return {}
+		var mask:Array=v.sim.map.stock_mask.get(stock.pos,[])
+		var authored:Array[Vector2i]=v.sim.map.area(stock.pos,int(expected.radius))
+		if mask.size()!=25 or mask.size()!=authored.size() or not authored.all(func(c):return c in mask):return {}
+		for c:Vector2i in mask:
+			if not _current(v,c) or int(v.sim.map.stock_cover.get(v.sim.map.index(c),0))!=1:return {}
+		var holders:Array=v.resource_views[id]
+		if holders.size()!=1:return {}
+		var h:=holders[0] as Node3D
+		if h==null or h.get_parent()!=v.world or not h.is_visible_in_tree() or not h.position.is_equal_approx(v.where(stock.pos)) or not h.has_meta("realm_stock_photo") or not h.has_meta("realm_stock_original"):return {}
+		var n:=h.get_meta("realm_stock_photo") as MeshInstance3D
+		var old:=h.get_meta("realm_stock_original") as MeshInstance3D
+		if n==null or old==null or n.get_parent()!=h or old.get_parent()!=h or not n.is_visible_in_tree() or old.is_visible_in_tree() or n.name!="PhotogrammetryIronOutcrop" or not n.has_meta("realm_photo_ore") or n.has_meta(R122Source.QUERY_META) or n.mesh==null or n.mesh!=Photo.mesh or n.mesh.get_surface_count()!=1 or n.layers==0 or n.cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY:return {}
+		var source:=n.mesh.surface_get_material(0) as StandardMaterial3D
+		if source==null or source.resource_name!="boulder_01" or source.albedo_texture==null or source.albedo_texture.get_size()!=Vector2(512,512) or source.normal_texture==null or source.normal_texture.get_size()!=Vector2(512,512) or source.roughness_texture==null or source.roughness_texture.get_size()!=Vector2(512,512) or source.uv1_triplanar or not source.uv1_scale.is_equal_approx(Vector3.ONE):return {}
+		if n.mesh!=verified_mesh:
+			var arrays:Array=n.mesh.surface_get_arrays(0)
+			if arrays[Mesh.ARRAY_VERTEX].size()!=2520 or arrays[Mesh.ARRAY_INDEX].size()!=6120 or arrays[Mesh.ARRAY_TEX_UV].size()!=2520:return {}
+			var box:=n.mesh.get_aabb()
+			if not box.position.is_equal_approx(Vector3(-.5581485,0.,-.526)) or not box.size.is_equal_approx(Vector3(1.116297,.5447273,1.052)):return {}
+			verified_mesh=n.mesh
+		var original:=_original_pose(n.mesh,id)
+		if not n.transform.is_equal_approx(original):return {}
+		if bound.has(id):
+			var row:Dictionary=bound[id]
+			if n!=row.node or n.mesh!=row.mesh or n.transform!=row.local_pose or n.global_transform!=row.world_pose or n.layers!=row.layers or n.cast_shadow!=row.shadow or n.material_override!=loader.source_material:return {}
+		elif n.material_override!=Photo.finish:return {}
+		var center:=h.global_position
+		if v.camera.is_position_behind(center):return {}
+		var screen:Vector2=v.camera.unproject_position(center+Vector3.UP*.4)
+		if not v.get_viewport().get_visible_rect().has_point(screen):return {}
+		return {"id":id,"node":n,"holder":h,"fallback":old,"mask":mask.duplicate(),"cell":stock.pos,"rank":screen.distance_to(v.get_viewport().get_visible_rect().get_center())}
+
+	func _project(v,n:MeshInstance3D)->Dictionary:
+		var rect:=Rect2()
+		var box:=n.mesh.get_aabb()
+		for i:int in range(8):
+			var p:Vector3=n.global_transform*box.get_endpoint(i)
+			if v.camera.is_position_behind(p):return {}
+			var screen:Vector2=v.camera.unproject_position(p)
+			if not screen.is_finite():return {}
+			rect=Rect2(screen,Vector2.ZERO) if i==0 else rect.expand(screen)
+		if not rect.has_area():return {}
+		return {"rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"fully_inside_viewport":v.get_viewport().get_visible_rect().encloses(rect),"projection_space":"actual_native_logical_view_not_raster"}
+
+	func tick(v,house_job:bool):
+		if not _scope(v):
+			if model_id!=0:reset()
+			return
+		if model_id!=v.sim.get_instance_id():
+			reset();model_id=v.sim.get_instance_id()
+		# Removal only restores this lane's original material, never a pose,
+		# hidden resource render or other subsystem's override.
+		for id:int in bound.keys():
+			if _candidate(v,id).is_empty():_restore(id)
+		if reason.begins_with("HOLD"):return
+		if v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or v.sim.winner>=0 or not v.pending.is_empty() or not v.touch.positions.is_empty() or v.sim.ticks<40:return
+		var frame:int=Engine.get_process_frames()
+		# The Duel view invokes this after its synchronous keep and worker stages.
+		if house_job or frame==last_frame or v.duel_detailed_keep.full_aux_frame==frame or v.r316_duel_worker.r316_last_frame==frame:return
+		var candidates:Array=[]
+		for id:int in EXPECTED:
+			if bound.has(id):continue
+			var row:=_candidate(v,id)
+			if not row.is_empty():candidates.append(row)
+		if candidates.is_empty():return
+		candidates.sort_custom(func(x,y):return x.id<y.id if is_equal_approx(x.rank,y.rank) else x.rank<y.rank)
+		# Reuse exact existing pack paths and original pinned byte identities;
+		# one decode/mipmap/upload or one material binding per free frame,
+		# only after native input/readback and older visual work.
+		for role:String in ["diff","normal","arm"]:
+			if not loader.textures.has(role):
+				last_frame=frame
+				if not loader._read(role):
+					loader.textures.clear();reason="HOLD original same-donor byte/image gate: "+role
+				return
+		var material:StandardMaterial3D=loader._material()
+		if material==null:reason="HOLD original R151 material constructor";return
+		var rec:Dictionary=candidates[0]
+		var n:MeshInstance3D=rec.node
+		var old:Material=n.material_override
+		var local_pose:Transform3D=n.transform
+		var world_pose:Transform3D=n.global_transform
+		var layers:int=n.layers
+		var shadow:int=n.cast_shadow
+		var mesh:Mesh=n.mesh
+		last_frame=frame
+		n.material_override=material
+		if n.mesh!=mesh or n.transform!=local_pose or n.global_transform!=world_pose or n.layers!=layers or n.cast_shadow!=shadow or n.material_override!=material:
+			n.material_override=old;reason="HOLD material-only native binding postcondition";return
+		bound[rec.id]={"node":n,"mesh":mesh,"old":old,"local_pose":local_pose,"world_pose":world_pose,"layers":layers,"shadow":shadow}
+		reason=""
+
+	func receipt(v)->Dictionary:
+		var rows:Array=[]
+		if _scope(v) and model_id==v.sim.get_instance_id() and loader.source_material!=null:
+			var m:StandardMaterial3D=loader.source_material
+			if m.albedo_texture==loader.textures.get("diff") and m.normal_texture==loader.textures.get("normal") and m.ao_texture==loader.textures.get("arm") and m.roughness_texture==loader.textures.get("arm") and m.normal_enabled and m.ao_enabled and not m.uv1_triplanar and m.uv1_scale.is_equal_approx(Photo.finish.uv1_scale) and m.uv1_offset.is_equal_approx(Photo.finish.uv1_offset) and m.albedo_texture.get_size()==Vector2(2048,2048) and m.normal_texture.get_size()==Vector2(1024,1024) and m.ao_texture.get_size()==Vector2(1024,1024):
+				for id:int in bound:
+					var row:=_candidate(v,id)
+					if row.is_empty():continue
+					var projected:=_project(v,row.node)
+					var cells:Array=[]
+					for c:Vector2i in row.mask:cells.append([c.x,c.y])
+					rows.append({"actual_own_stock":id,"actual_current_cell":[row.cell.x,row.cell.y],"actual_current_mask":cells,"actual_source_triangles":2040,"actual_original_512_maps":[512,512,512],"actual_original_source_pixels":[2048,1024,1024],"actual_source_pins":R122Source.PINS.duplicate(true),"actual_original_mesh_pose_shadow_layers":true,"actual_original_authored_uvs":true,"actual_native_projection":projected,"actual_original_query_pose_unchanged":not row.node.has_meta(R122Source.QUERY_META),"actual_retained_fog_fallback":is_instance_valid(row.fallback),"actual_native_material_profile":R122Source.R151_MATERIAL_PROFILE,"actual_no_resize":true})
+		return {"schema":"vc-native-duel-original-ore/1","actual_scope":_scope(v),"actual_model_identity":v.sim.open_identity if _scope(v) else "","actual_current_own_ore":rows,"actual_loaded_maps":loader.textures.size(),"source_error":reason,"all_2k_claim":false,"geometry_query_authority_changed":false,"actual_raster_verified":false,"phone_verified":false}

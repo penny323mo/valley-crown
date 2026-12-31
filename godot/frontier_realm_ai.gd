@@ -30,12 +30,21 @@ func _civic(seat:int,action:String,target:int):
 	_record(seat,action,target);civic_orders.append([match_state.ticks,seat,action,target,match_state.bank(seat)])
 func _afford(p:Dictionary,cost:Array,reserve:Array=[0,0,0])->bool:
 	return range(3).all(func(k):return p.bank[k]>=cost[k]+reserve[k])
+# The current 4P native model deliberately retains defeated seat actors
+# for exact checkpoint history. They no longer advance, are not genuine
+# threats and must not block a living bot's economy or supply. Match
+# the original ordinary visible-force/enemy selector's existing liveness
+# test, only on exact R50. Other historical model behavior is preserved.
+func _r50_defeated_contact(a:Dictionary)->bool:
+	var g=match_state
+	return not g._live(int(a.seat)) and g.get_script()!=null and g.get_script().resource_path=="res://frontier_r50_timber_reserved_contacts_candidate.gd" and g.has_method("r76_research_scope") and g.r76_research_scope()
+
 func _visible_force(seat:int)->Dictionary:
 	var counts:Dictionary=super._visible_force(seat)
 	if not _enabled():return counts
 	counts["armour"]=0;counts["siege_crew"]=0
 	for u:Dictionary in match_state.people.values():
-		if match_state.allied(seat,u.seat) or not match_state._visible(seat,u.pos):continue
+		if match_state.allied(seat,u.seat) or not match_state._visible(seat,u.pos) or _r50_defeated_contact(u):continue
 		if u.hp>0 and u.kind in ["armour","siege_crew"]:counts[u.kind]+=1
 	return counts
 func _current_force(seat:int,p:Dictionary)->Dictionary:
@@ -65,7 +74,7 @@ func _paid_civic(seat:int,kind:String,target:int,before:Array,cost:Array):
 	civic_receipts.append({"tick":match_state.ticks,"seat":seat,"kind":kind,"target":target,"before":before,"after":match_state.bank(seat),"cost":cost})
 func _home_enemy(seat:int,p:Dictionary)->bool:
 	for e:Dictionary in match_state.people.values():
-		if e.hp<=0.0 or e.kind=="worker" or match_state.allied(seat,e.seat) or not match_state._visible(seat,e.pos):continue
+		if e.hp<=0.0 or e.kind=="worker" or match_state.allied(seat,e.seat) or not match_state._visible(seat,e.pos) or _r50_defeated_contact(e):continue
 		if match_state.map.distance(e.pos-p.entry)<=14:return true
 	return false
 func _workers(seat:int,p:Dictionary)->Array:
@@ -289,7 +298,7 @@ func _flag_secure(seat:int,j:int)->bool:
 	var f:Dictionary=match_state.outposts[j]
 	if not match_state._visible(seat,f.pos) or f.owner<0 or not match_state.allied(seat,f.owner):return false
 	for e:Dictionary in match_state.people.values():
-		if e.hp<=0 or e.kind=="worker" or match_state.allied(seat,e.seat) or not match_state._visible(seat,e.pos):continue
+		if e.hp<=0 or e.kind=="worker" or match_state.allied(seat,e.seat) or not match_state._visible(seat,e.pos) or _r50_defeated_contact(e):continue
 		if match_state.map.distance(e.pos-f.pos)<=4:return false
 	return true
 func _supply_guard(seat:int,army:Array)->int:
@@ -363,7 +372,7 @@ func _castle_pressure(seat:int,army:Array):
 	if keep<0:_assault(seat,army);return
 	var pos:=_known_keep_cell(keep);var defenders:=0
 	for e:Dictionary in match_state.people.values():
-		if match_state.allied(seat,e.seat) or not match_state._visible(seat,e.pos):continue
+		if match_state.allied(seat,e.seat) or not match_state._visible(seat,e.pos) or _r50_defeated_contact(e):continue
 		if e.hp>0 and e.kind!="worker" and match_state.map.distance(e.pos-pos)<=10:defenders+=1
 	var flag:int=supply[seat].flag
 	if defenders>army.size()+1 and _flag_secure(seat,flag):
