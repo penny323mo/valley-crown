@@ -93,6 +93,13 @@ func _default_native_four(v)->bool:
   if flag in OS.get_cmdline_user_args():return false
  return true
 
+func _default_native_r102(v)->bool:
+ # Only current default native six; no Web or R218 flag admission change.
+ if OS.has_feature("web") or not R359ParallelScope.active_view(v) or v.sim.r218_identity() or v.sim.open_identity!="v102_parallel_fronts_equal_neutral_model_v1":return false
+ for flag:String in ["--r130-armored-spear-pilot","--r133-armored-leather-pilot","--r140-armored-chainmail-pilot","--r145-armored-woven-pilot","--r170-armored-helmet-pilot","--r199-armored-stitched-garment-pilot"]:
+  if flag in OS.get_cmdline_user_args():return false
+ return true
+
 func _r359_pins(default_four:bool)->Array:
  if not default_four:return R359_WEB_AUTH if OS.has_feature("web") else R359_NATIVE_AUTH
  var pins:=R359_NATIVE_AUTH.duplicate()
@@ -445,11 +452,15 @@ func tick_six(v)->void:
  _tick_original_exact(v,false)
 
 func _tick_original_exact(v,default_four:bool)->void:
- if not (_default_native_four(v) if default_four else _r359_scope(v)):
+ var default_r102:bool=not default_four and _default_native_r102(v)
+ var role_art:bool=default_four or default_r102
+ if not (_default_native_four(v) if default_four else (_r359_scope(v) or default_r102)):
   if model_id!=0:reset()
   return
  if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
- if default_four:
+ if default_four or default_r102:
+  # Historical helper member name, per-instance native-only admission.
+  # This instance is separate from the inherited R51 and explicit R218.
   for stage in [r133_leather,r140_chainmail,r145_woven,r170_helmet,r199_garment]:stage.default_four_admitted=true
  if v.orientation_suspended:
   for row:Dictionary in bound.values():_restore(row)
@@ -458,7 +469,7 @@ func _tick_original_exact(v,default_four:bool)->void:
  # modal frames. Old native object remains authoritative throughout.
  for id:int in bound.keys():
   var row:Dictionary=bound[id]
-  var actual:=_r359_actor(v,id,true,default_four)
+  var actual:=_r359_actor(v,id,true,role_art)
   if actual.is_empty() or actual.actor!=row.actor or actual.old!=row.old or actual.sk!=row.sk or not is_instance_valid(row.new_body) or row.new_body.mesh!=detail:
    _restore(row);bound.erase(id)
  if not error.is_empty():return
@@ -472,18 +483,20 @@ func _tick_original_exact(v,default_four:bool)->void:
  if default_four:
   if v.r82_environment.forest_work_frame==frame or v.r82_native_architecture.last_upload_frame==frame or v.r83_worker_detail.last_load_frame==frame:return
  elif v.r316_worker.r316_last_frame==frame:return
+ if default_r102 and (v.r293_woodland.forest_work_frame==frame or v.r142_keep.r296_frame==frame):return
+ if default_r102 and v.r350_six_ore!=null and v.r350_six_ore.last_frame==frame:return
  var candidates:Array=[];var visible_count:int=0
  var picked:Array=v.picked_units()
  for id:int in v.sim.players[v.seat].troop_ids:
-  if not _r359_visible_candidate(v,id,bound.has(id),default_four):continue
+  if not _r359_visible_candidate(v,id,bound.has(id),role_art):continue
   visible_count+=1
   var priority:float=-100000. if id in picked else (-10000. if bound.has(id) else 0.)
-  if _r359_authenticated(default_four):
-   var row:=_r359_actor(v,id,bound.has(id),default_four)
+  if _r359_authenticated(role_art):
+   var row:=_r359_actor(v,id,bound.has(id),role_art)
    if not row.is_empty():row["id"]=id;row["rank"]=float(row.rank)+priority;candidates.append(row)
   else:
    candidates.append({"id":id,"rank":v.camera.unproject_position(v.units[id].global_position+Vector3.UP*.6).distance_to(v.get_viewport().get_visible_rect().get_center())+priority})
- if visible_count>0 and _r359_authenticated(default_four) and candidates.is_empty():
+ if visible_count>0 and _r359_authenticated(role_art) and candidates.is_empty():
   _r359_hold("six actual close spear exact source skin/board/animation eligibility held");return
  candidates.sort_custom(func(a,b):return int(a.id)<int(b.id) if is_equal_approx(a.rank,b.rank) else a.rank<b.rank)
  var chosen:Array=candidates.slice(0,R359_SIX_CAP)
@@ -494,9 +507,9 @@ func _tick_original_exact(v,default_four:bool)->void:
   r359_reason="awaiting_exact_current_close_spear";r359_next_tick=v.sim.ticks+13;return
  r359_last_frame=frame
  if default_four:r195_last_action_frame=frame
- if not _r359_authenticated(default_four):
+ if not _r359_authenticated(role_art):
   r359_reason="exact_original_packed_donor_and_native_rig"
-  if not _r359_auth_step(default_four):_r359_hold("six exact original donor/native rig source auth held")
+  if not _r359_auth_step(role_art):_r359_hold("six exact original donor/native rig source auth held")
   return
  if detail==null:
   r359_reason="exact_authored_body_source"
@@ -546,14 +559,15 @@ func _tick_original_exact(v,default_four:bool)->void:
  r359_reason="current_native_spear_art_ready";r359_next_tick=v.sim.ticks+13
 
 func six_receipt(v)->Dictionary:
- var ready:bool=_r359_scope(v) and _r359_authenticated() and model_id==v.sim.get_instance_id()
+ var is_r102:bool=_default_native_r102(v)
+ var ready:bool=(_r359_scope(v) or is_r102) and _r359_authenticated(is_r102) and model_id==v.sim.get_instance_id()
  var base:Dictionary=receipt(v) if ready else {}
  var rows:Array=base.get("current_rows",[])
  var roles:Array=[base.get("native_leather_semantic_source",{}),base.get("native_chainmail_semantic_source",{}),base.get("native_woven_semantic_source",{}),base.get("native_helmet_semantic_source",{}),base.get("native_stitched_garment_semantic_source",{})]
  var complete:bool=not rows.is_empty()
  for role:Dictionary in roles:
   if not role.get("actual_current_bound",false):complete=false
- return {"schema":"vc-r359-six-native-authored-spear/1","current_source_scope":ready,"actual_original_source_auth_files":r359_verified.size(),"actual_current_rows":rows if complete else [],"role_receipts":roles if ready else [],"original2k_role_triangles_per_current_actor":4042 if complete else 0,"original_author_body_triangles_per_current_actor":5333 if complete else 0,"retained_512_role_triangles_per_current_actor":1291 if complete else 0,"actual_shared_original_texture_objects":r359_shared_maps.size(),"actual_first_successful_native_bind_tick":r359_first_bound_tick,"max_bound":R359_SIX_CAP,"actual_source_role_complete":complete,"stage":r359_reason,"error":error,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false}
+ return {"schema":"vc-r359-six-native-authored-spear/1","current_source_scope":ready,"actual_default_native_r102":ready and is_r102,"actual_original_source_auth_files":r359_verified.size(),"actual_current_rows":rows if complete else [],"role_receipts":roles if ready else [],"original2k_role_triangles_per_current_actor":4042 if complete else 0,"original_author_body_triangles_per_current_actor":5333 if complete else 0,"retained_512_role_triangles_per_current_actor":1291 if complete else 0,"actual_shared_original_texture_objects":r359_shared_maps.size(),"actual_first_successful_native_bind_tick":r359_first_bound_tick,"max_bound":R359_SIX_CAP,"actual_source_role_complete":complete,"stage":r359_reason,"error":error,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false}
 
 func receipt(v)->Dictionary:
  var rows:Array=[]
@@ -561,9 +575,10 @@ func receipt(v)->Dictionary:
  var prior_receipt_mesh:ArrayMesh=r170_helmet.prior_for_receipt(current_six_receipt_mesh)
  var helmet_active:bool=current_six_receipt_mesh!=null and current_six_receipt_mesh==r170_helmet.actual_mesh and prior_receipt_mesh!=current_six_receipt_mesh
  var native_four:bool=_default_native_four(v) and _r359_authenticated(true)
- if ((Scope.active_view(v) and enabled()) or (_r359_scope(v) and _r359_authenticated()) or native_four) and model_id==v.sim.get_instance_id():
+ var native_r102:bool=_default_native_r102(v) and _r359_authenticated(true)
+ if ((Scope.active_view(v) and enabled()) or (_r359_scope(v) and _r359_authenticated()) or native_four or native_r102) and model_id==v.sim.get_instance_id():
   for id:int in bound:
-   var r:Dictionary=bound[id];var n:=_r359_actor(v,id,true,native_four) if native_four or _r359_scope(v) else _current(v,id)
+   var r:Dictionary=bound[id];var n:=_r359_actor(v,id,true,native_four or native_r102) if native_four or native_r102 or _r359_scope(v) else _current(v,id)
    if n.is_empty() or n.actor!=r.actor or n.old!=r.old or n.anim!=r.anim or n.sk!=r.sk or n.selection!=r.selection or n.shield!=r.shield:continue
    if not r.new_body.is_visible_in_tree() or not r.preserved.is_visible_in_tree() or r.old.visible or r.old.mesh!=r.old_mesh or r.new_body.mesh!=detail or r.new_body.skin!=r.old.skin or r.preserved.skin!=r.old.skin:continue
    rows.append({"id":id,"actual_author_body_triangles":TEXTURED+CONSTANT_UV,"actual_source_uv_normal_triangles":TEXTURED,"actual_constant_uv_no_normal_triangles":544 if helmet_active else CONSTANT_UV,"original_constant_uv_source_triangles":CONSTANT_UV,"actual_new_geometric_helmet_uv2_triangles":1840 if helmet_active else 0,"actual_native_hand_and_prop_triangles":736,"actual_same_native_skin_animation_selection_shield":true,"actual_old_mesh_preserved_hidden":true,"actual_clip":str(r.anim.current_animation),"actual_clip_phase":r.anim.current_animation_position,"original_512_pbr_atlas":true,"full_hd_body_texture_claim":false})

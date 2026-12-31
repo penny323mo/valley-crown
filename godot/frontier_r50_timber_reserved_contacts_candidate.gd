@@ -352,6 +352,41 @@ func _r104_retarget_paid_crop_contact(a:Dictionary,state:Dictionary,occupied:Dic
 	_traffic_note(a,"same_paid_crop_contact",a.goal,blocker,{"crop":a.job,"farm":farm,"previous_goal":_traffic_cell_json(old_goal),"new_path_steps":found.cells.size(),"bounded_path_limit":bound})
 	return true
 
+# A paid native repair may target a perimeter contact occupied by an
+# own stationary troop. R49's hard traffic fence correctly blocks the
+# overlap, but the old repair mode never retargets a different exterior
+# contact. Reuse the existing bounded own-roster, current-visible
+# repair target and path authority; do not move the blocker or change
+# the paid repair interval, HP, fee or repair reservation.
+func _r1020_retarget_repair_contact(a:Dictionary,state:Dictionary,occupied:Dictionary)->bool:
+	if not r76_research_scope() or a.kind!="worker" or a.mode!="repair" or a.cargo!=0 or a.hp<=0. or not _can_order(a.seat) or not occupied.has(a.goal):return false
+	var job:Dictionary=a.get("repair_order",{})
+	if job.get("kind","")!="facility":return false
+	var index:int=int(job.get("target",-1))
+	var target:Dictionary=_repair_target(a.seat,"facility",index)
+	if target.is_empty() or a.goal not in target.contacts or not _visible(a.seat,a.goal) or not _visible(a.seat,a.pos) or not _free(a.pos):return false
+	var site:Dictionary=sites[index]
+	if site.owner!=a.seat or not site.done or site.hp<=0. or not site_footprint(site.kind,site.pos,site.get("legacy_pad",false)).all(func(c):return _visible(a.seat,c)):return false
+	var blocker:int=int(occupied[a.goal])
+	var own:Dictionary=people.get(blocker,{})
+	if own.is_empty() or own.seat!=a.seat or own.hp<=0. or own.pos!=a.goal:return false
+	var reserved:Dictionary=_owned_traffic_cells(a,true)
+	var limits:Dictionary={}
+	var bound:int=mini(CONTACT_SEARCH,a.path.size()-a.cursor+REJOIN_EXTRA)
+	if bound<=0:return false
+	for c:Vector2i in target.contacts:
+		if c==a.goal or reserved.has(c) or not _visible(a.seat,c) or not _free(c):continue
+		limits[c]=bound
+	var found:Dictionary=_traffic_find(a,reserved,limits,bound)
+	if found.is_empty() or not limits.has(found.goal):return false
+	var old_goal:Vector2i=a.goal
+	var pace:float=a.pace
+	if not _keep_path(a,found,false):return false
+	a.pace=pace
+	state.goal=a.goal
+	_traffic_note(a,"same_native_repair_contact",a.goal,blocker,{"site":index,"previous_goal":_traffic_cell_json(old_goal),"new_path_steps":found.cells.size(),"bounded_path_limit":bound})
+	return true
+
 # R88: a real paid builder may choose another legal perimeter contact
 # when its original paid work contact is occupied by an own stationary
 # guard or another own actor. Reuse R49's bounded same-seat visible BFS,
@@ -359,6 +394,7 @@ func _r104_retarget_paid_crop_contact(a:Dictionary,state:Dictionary,occupied:Dic
 func _traffic_retarget_contact(a:Dictionary,state:Dictionary,occupied:Dictionary)->bool:
 	if super._traffic_retarget_contact(a,state,occupied):return true
 	if _r104_retarget_paid_crop_contact(a,state,occupied):return true
+	if _r1020_retarget_repair_contact(a,state,occupied):return true
 	if not throughput_scope() or a.kind!="worker" or a.mode!="build" or a.cargo!=0 or a.hp<=0. or not _can_order(a.seat):return false
 	if a.job<0 or a.job>=sites.size() or not occupied.has(a.goal):return false
 	var site:Dictionary=sites[a.job]

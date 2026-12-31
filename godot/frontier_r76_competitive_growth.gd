@@ -24,6 +24,38 @@ func _record(g,seat:int,action:String,extra:Dictionary)->void:
 func _afford(bank:Array,cost:Array,reserve:Array)->bool:
 	return range(3).all(func(i):return bank[i]>=cost[i]+reserve[i])
 
+# Exact canonical R50 four-player AI already counts managed farm
+# workers in active/total slots. Count only authenticated, currently
+# producing paid farm workers in the food MATERIAL category too, after
+# finite home berries no longer supply it. Never increase total slots,
+# speculate about unassigned contacts, or affect R135's six-seat rules.
+func _r76_four_paid_food_slots(g,seat:int,p:Dictionary,managed:int)->int:
+	if g==null or g.get_script()==null or g.get_script().resource_path!="res://frontier_r50_timber_reserved_contacts_candidate.gd" or not g.has_method("r76_research_scope") or not g.r76_research_scope() or g.players.size()!=4 or seat<0 or seat>=4 or p.seat!=seat:return 0
+	if not g.estate_enabled() or g.farm_capacity()!=2 or p.crop_delivered<=0:return 0
+	var per_farm:Dictionary={}
+	var contacts:Dictionary={}
+	var count:int=0
+	for id:int in p.worker_ids:
+		var a:Dictionary=g.people.get(id,{})
+		if a.is_empty() or a.seat!=seat or a.kind!="worker" or a.hp<=0. or a.mode!="gather" or a.job<0 or a.job>=g.stock.size() or not g._visible(seat,a.pos):continue
+		var n:Dictionary=g.stock[a.job]
+		if not g._visible(seat,n.pos) or n.id!=a.job or n.kind!=0 or n.owner!=seat or n.source>=0 or n.left<=0 or not n.has("farm_site") or n.get("farm_owner",-1)!=seat or n.get("produced",0)<=0:continue
+		var index:int=n.farm_site
+		if index<0 or index>=g.sites.size():continue
+		var site:Dictionary=g.sites[index]
+		if not g._visible(seat,site.pos) or site.kind!="farm" or site.owner!=seat or not site.done or site.hp<=0. or site.get("crop",-1)!=n.id or site.pos!=n.pos:continue
+		if int(per_farm.get(index,0))>=g.farm_capacity() or not a.has("farm_contact"):continue
+		var contact:Vector2i=a.farm_contact
+		if contacts.has(contact) or not g.home_survey[seat].has(contact) or not g._visible(seat,contact) or not g._free(contact) or not contact in g.site_contact("farm",site.pos):continue
+		if not g.site_footprint("farm",site.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):continue
+		if a.phase=="seek":
+			if a.cargo!=0 or a.goal!=contact:continue
+		elif a.phase=="deliver":
+			if a.cargo<=0 or a.material!=0 or a.get("crop_origin",-1)!=n.id:continue
+		else:continue
+		per_farm[index]=int(per_farm.get(index,0))+1;contacts[contact]=true;count+=1
+	return mini(count,managed)
+
 func _stock(g,seat:int,p:Dictionary)->Dictionary:
 	var nodes:Array=[]
 	var assigned:Dictionary={}
@@ -51,6 +83,7 @@ func _stock(g,seat:int,p:Dictionary)->Dictionary:
 		var count:int=assigned.get(id,0)
 		total+=slots;material_slots[n.kind]+=slots
 		if count<slots:nodes.append({"id":id,"at":n.pos,"material":n.kind,"slots":slots,"assigned":count})
+	material_slots[0]+=_r76_four_paid_food_slots(g,seat,p,managed)
 	return {"nodes":nodes,"slots":total+managed,"managed":managed,"active":active,"assigned":assigned,"material_slots":material_slots}
 
 func _house_workers(g,seat:int,ids:Array,work:Dictionary)->Array:

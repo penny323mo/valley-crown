@@ -989,6 +989,7 @@ func _exit_tree():
 
 func _notification(what:int):
 	if what==NOTIFICATION_APPLICATION_PAUSED or what==NOTIFICATION_APPLICATION_FOCUS_OUT:
+		r_touch_raw_ids.clear()
 		if DisplayServer.get_name()!="headless":
 			pause_for_background()
 
@@ -1002,6 +1003,7 @@ func browser_visibility_changed(_args:Array):
 func set_match_paused(paused:bool,background:bool=false):
 	if not is_instance_valid(pause_ui) or sim.winner>=0 or match_paused==paused:return
 	match_paused=paused
+	r_touch_raw_ids.clear()
 	construction_retreat_actor=-1
 	preview_worker_tap.clear();touch.reset()
 	if is_instance_valid(selection_box):selection_box.hide()
@@ -3505,6 +3507,26 @@ func preview_worker_tap_release(index:int,screen:Vector2)->bool:
 	return true
 
 
+# Raw touch IDs are observed before GUI dispatch, so a finger on the
+# consuming HUD cannot be invisible to the world gesture discriminator.
+# No GUI events are consumed or retargeted here.
+var r_touch_raw_ids:Dictionary={}
+func _r_touch_lifecycle_scope()->bool:
+	return get_script()!=null and get_script().resource_path in ["res://frontier_r51_spacing_view.gd","res://frontier_r62_duel_art_view.gd","res://frontier_r46_parallel_fronts_view.gd"]
+
+func _input(event:InputEvent):
+	if not _r_touch_lifecycle_scope() or not event is InputEventScreenTouch or event.device==InputEvent.DEVICE_ID_EMULATION:return
+	var e:=event as InputEventScreenTouch
+	if e.pressed:
+		r_touch_raw_ids[e.index]=true
+		if r_touch_raw_ids.size()>1 and not touch.positions.is_empty():
+			touch.cancel_until_clear=true
+			touch.boxing=false
+			preview_worker_tap.clear()
+			if is_instance_valid(selection_box):selection_box.hide()
+	else:
+		r_touch_raw_ids.erase(e.index)
+
 func _unhandled_input(event:InputEvent):
 	if orientation_suspended or transition_pending or debrief!=null:return
 	if title_active:
@@ -3537,7 +3559,11 @@ func _unhandled_input(event:InputEvent):
 		if event.pressed:
 			if preview_worker_tap_scope():preview_worker_tap_begin(event.index,event.position)
 			touch.begin(event.index,event.position)
-			if touch.positions.size()>1:selection_box.hide()
+			if _r_touch_lifecycle_scope() and r_touch_raw_ids.size()>1:
+				touch.cancel_until_clear=true
+				touch.boxing=false
+				preview_worker_tap.clear()
+			if touch.positions.size()>1 or touch.cancel_until_clear:selection_box.hide()
 		else:
 			var result:Dictionary=touch.finish(event.index,event.position,gesture_pixel_scale(),event.canceled)
 			selection_box.hide()

@@ -1,5 +1,5 @@
 extends RefCounted
-## Exact R218 private six home iron visual: reused publisher-authenticated
+## Exact R218 private and default native R102 six home iron visual: reused publisher-authenticated
 ## R122/R151 same-Boulder01 photo UVs. Genuine original 2048 diffuse and
 ## 1024 normal/ARM replace former 512 maps. This is NOT all-2K quality.
 ## No UV, mesh, position, size, collider, query, stock or gameplay writes.
@@ -15,7 +15,15 @@ var verified_mesh:Mesh
 var reason:="not_attempted"
 
 func _scope(v)->bool:
-	return Scope.active_view(v) and v.sim.r218_identity() and "--r126-native-quality-private" in OS.get_cmdline_user_args()
+	if not Scope.active_view(v):return false
+	# Default native R102 retains the same two exact owned stock cells,
+	# physical masks and original donor poses as the private R218 lane.
+	# All current-visible, original-material, ownership, pose and release
+	# gates below remain mandatory. Do not open any other Web/legacy route.
+	var args:=OS.get_cmdline_user_args()
+	if not OS.has_feature("web") and args.is_empty() and v.sim.open_identity==Scope.Model.PARALLEL_MODEL_ID and not v.sim.r218_identity():
+		return v.get_tree().current_scene==v
+	return v.sim.r218_identity() and "--r126-native-quality-private" in args
 
 func _current(v,c:Vector2i)->bool:
 	return v.visible_now(c) and v.sim._visible(v.seat,c)
@@ -105,6 +113,10 @@ func tick(v):
 	if v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or v.sim.winner>=0 or not v.pending.is_empty() or not v.touch.positions.is_empty() or v.sim.ticks<40:return
 	var frame:int=Engine.get_process_frames()
 	if frame==last_frame or v.r142_keep.r296_frame==frame or v.r293_woodland.forest_work_frame==frame or v.r316_worker.r316_last_frame==frame or (v.r341_house_thatch!=null and v.r341_house_thatch.last_frame==frame) or (v.r345_barracks_masonry!=null and v.r345_barracks_masonry.last_frame==frame):return
+	# The current default R102 invokes this optional ore stage deferred
+	# after the native actor-art stages. Do not share an upload/binding
+	# frame with either exact original role stage. Legacy R218 untouched.
+	if not v.sim.r218_identity() and ((is_instance_valid(v.r359_spear) and v.r359_spear.r359_last_frame==frame) or (is_instance_valid(v.r366_horse) and v.r366_horse.r366_last_frame==frame)):return
 	var candidates:Array=[]
 	for id:int in EXPECTED:
 		if bound.has(id):continue
@@ -150,4 +162,4 @@ func receipt(v)->Dictionary:
 				var cells:Array=[]
 				for c:Vector2i in row.mask:cells.append([c.x,c.y])
 				rows.append({"actual_own_stock":id,"actual_current_cell":[row.cell.x,row.cell.y],"actual_current_mask":cells,"actual_source_triangles":2040,"actual_original_512_maps":[512,512,512],"actual_original_source_pixels":[2048,1024,1024],"actual_source_pins":R122Source.PINS.duplicate(true),"actual_original_mesh_pose_shadow_layers":true,"actual_original_authored_uvs":true,"actual_native_projection":projected,"actual_original_query_pose_unchanged":not row.node.has_meta(R122Source.QUERY_META),"actual_retained_fog_fallback":is_instance_valid(row.fallback),"actual_native_material_profile":R122Source.R151_MATERIAL_PROFILE,"actual_no_resize":true})
-	return {"schema":"vc-r350-six-native-original-ore/1","actual_scope":_scope(v),"actual_current_own_ore":rows,"actual_loaded_maps":loader.textures.size(),"source_error":reason,"all_2k_claim":false,"geometry_query_authority_changed":false,"actual_raster_verified":false,"phone_verified":false}
+	return {"schema":"vc-r350-six-native-original-ore/1","actual_scope":_scope(v),"actual_model_identity":v.sim.open_identity if _scope(v) else "","actual_current_own_ore":rows,"actual_loaded_maps":loader.textures.size(),"source_error":reason,"all_2k_claim":false,"geometry_query_authority_changed":false,"actual_raster_verified":false,"phone_verified":false}

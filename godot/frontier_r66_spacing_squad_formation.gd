@@ -3,6 +3,7 @@ extends RefCounted
 ## Full pure military groups arrange distinct known reachable formation cells.
 ## Ordinary single/mixed/unknown exploration commands remain with caller.
 const Scope=preload("res://frontier_r51_spacing_scope.gd")
+const DuelScope=preload("res://frontier_r62_duel_art_scope.gd")
 const Layout=preload("res://frontier_map_layout.gd")
 const MAX_GROUP:=64
 const MAX_RADIUS:=10
@@ -82,10 +83,10 @@ class KnownBoard:
 		for i:int in tail:parents[queue[i]]=-1
 		return result
 
-static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionary:
-	# Exact fresh-only R50 model. The caller additionally gates the live R51
-	# view/controller and original contextual ground dispatch.
-	if not Scope.model(g) or seat!=0 or ids.size()<2:return {}
+static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable,duel:bool=false)->Dictionary:
+	# Explicit opt-in only from exact current Duel view. Default existing
+	# R50/R51 scope and command behavior remain byte-for-byte old algorithm.
+	if not (DuelScope.model(g) if duel else Scope.model(g)) or seat!=0 or ids.size()<2:return {}
 	var actors:Array=[];var chosen:Dictionary={};var origin:=Vector2.ZERO
 	for id:int in ids:
 		var a:Dictionary=g._actor(seat,id)
@@ -115,7 +116,11 @@ static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionar
 	for other:Dictionary in g.people.values():
 		# Check authorized cell before live health and selected occupancy.
 		if not known.has(other.pos):continue
-		if other.hp>0. and not chosen.has(other.id):occupied[other.pos]=true
+		if other.hp>0. and not chosen.has(other.id):
+			occupied[other.pos]=true
+			# Exact Duel additionally reserves another owned moving actor's
+			# current-visible destination. No hostile future goal is queried.
+			if duel and other.seat==seat and other.mode=="move" and known.has(other.goal):occupied[other.goal]=true
 	if occupied.has(anchor):return {"mode":"known_formation","orders":[],"reason":"occupied_anchor"}
 	var radius:=clampi(ceili(sqrt(float(actors.size()))*1.05)+2,3,MAX_RADIUS)
 	var choices:Array[Vector2i]=[]
@@ -179,8 +184,8 @@ static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionar
 	result.reason="complete known plan"
 	return result
 
-static func issue(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionary:
-	var result:=plan(g,seat,ids,anchor,shown)
+static func issue(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable,duel:bool=false)->Dictionary:
+	var result:=plan(g,seat,ids,anchor,shown,duel)
 	if result.is_empty():return {}
 	result.ordered=[]
 	if result.orders.is_empty():return result

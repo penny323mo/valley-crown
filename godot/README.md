@@ -1199,3 +1199,153 @@ ordinary deposits3x8W/2x8F; real forward house(-7,20) outside original
 survey paid45W and finished tick590. Actual expansion and neutral gather
 records identical before/after. Native controlled model, no bot orders
 injected; no browser/phone/GPU raster or all-match claim.
+
+### Default native R102 six home iron stock art
+
+Existing same-authored Boulder01 authenticated CC0 material role was
+previously available only in flagged R218. Exact no-flag native default
+R102 now admits the original iron appearance for its two exact owned
+stocks, preserving all placement/ownership/current visibility gates.
+Actual title 6P Start, stocks2(27,-107)19 cells and3(66,-127)7 cells:
+original 512 diffuse/normal/ARM replaced at ticks43/44 using three shared
+mipmapped objects (original2048 diffuse,1024 normal/ARM; not all2K).
+Same 2040-triangle authored UV mesh, pose, collision, layer, shadows,
+stock endpoints. Actual full geometry array SHA
+f8d9749133e18b2377b4a87ddd6430c37bbdabe57302b94309110705271e87cf
+same; 76.96x84.29 /97.94x97.16 logical pixel projected bounds.
+Both camera-away restores original material, camera return same cached
+replacement, no new source read, model tick, resource or collision change.
+Actual native exit0, no diagnostics; existing R218 flag and Web gate
+unchanged in source, not retested. No new assets, upscale, GPU screenshot,
+Web or physical phone performance claim.
+
+### Native 4P blocked facility repair contact
+
+When the chosen repair contact is actually occupied by a living own actor,
+the existing hard traffic fence correctly prevents overlap, but repair
+previously held this original contact indefinitely. Exact R76/R50 now
+retargets another native current-visible free perimeter contact through
+the existing bounded traffic search, without moving the blocker or
+changing costs, reservation, repair interval, target HP or route authority.
+Actual normal70W barracks site0(64,10), enemy26 native hit220→208HP then
+withdrew, worker1 repair at tick473 chose(63,6) occupied by own troop8.
+32 valid visible contacts; old after240ticks held at(63,5), attempts4,
+209wait and no payment/heal. Candidate original same native paid scenario
+alternate(64,6), tick532 native2W→8HP (208→216). Real R106 save_model
+217,668B at tick532 restored actual worker/building; original and restored
+model both advanced30ticks, actual final1W→4HP at562, HP220, worker idle,
+same bank and guard8 still(63,6). Three bounded actual model runs exit0.
+No new fee/HP/time rule, no graphical session/save UI or Web/iPhone claim.
+
+### Duel formation free-ground destination reservation
+
+Exact fresh-only native 1v1 pure military known-ground dispatch opts into
+the existing R66 atomic visible formation planner; reserved own actor
+cells cannot become destination slots. Real paid45W house(53,-6)
+completed and nonselected worker physically moved to(51,-14); actual
+group move to free(51,-13) original spear goal(51,-14), bow(51,-13),
+one arrival overlap. Same native paid model candidate helper chooses
+(51,-13) and(51,-12), path lengths15/25→14/24, both arrived, overlap0.
+Blocked paid house anchor rejected atomically with prior orders preserved,
+unknown/mixed/no-opt-in fallback original. Existing actual 4P default
+two-soldier plan/path/arrival log byte-identical. Actual baseline Duel
+view group_move against real model; candidate native planner real model
+and parsed exact view integration, not mounted view UI regression.
+No universal path collision avoidance, Web/iPhone or screenshots claim.
+
+### Cross-HUD multitouch command cancellation
+
+Actual native full viewport GUI dispatch exposed a command leak: world
+finger starts on map(78,5), second finger down on consuming real resource
+HUD ledger, then both release. Old world gesture never sees second press,
+actor1 unexpectedly abandons gather and receives a23-cell native move.
+Exact R51/R62/R46 raw touch lifecycle now observes real finger IDs before
+GUI dispatch (does not consume GUI events). More than one raw finger cancels
+single world command and clears preview/box, while two-world camera gestures
+still work. Raw state clears on app focus-out/background and explicit pause;
+physical platform focus events not tested.
+Actual 4/2/R1026 full root.push_input world-first and HUD-first sequences
+keep real gather goal and actor/people/sites/bank/fog/tick/selection
+unchanged; raw and world IDs clear. Pure two-world pinch19.5→15.042
+works, 4P ordinary single tap actual native move(79,5). Actual armed
+barracks ordinary control: mixed touch no order/payment, pending remains;
+same free(56,-21) one normal touch creates site0/builder1 and charges
+115F110W24I→115F40W24I exactly once, raw/world empty and pending clears.
+All four candidate native tests exit0; no actual OS/device event, GPU
+raster or Web/iPhone. Matching view scripts all OS including reachable
+Web/R218 untested; other view paths retain original gesture behavior.
+
+### Default native six-player authentic spear role art
+
+Exact R102 no-flag native source admission uses the six existing
+authenticated 4P role-art GLB/atlas sources, not R218's distinct old
+base model; provider remains six-specific. Actual strict first attempt
+verified paid unit but held when source differed, preserved; corrected
+exact source proof exit0. Genuine70W barracks site5(58,-137) builder1,
+218ticks; 30F20W spear bank147/112/64→117/92/64, actor60 after60ticks.
+Tick290 original visible two-slot role-art, selected actor60 via actual
+point. Tick330 seven material groups5333 original authored triangles,
+4042 genuine2K role faces (349 leather/672 chainmail/454 woven/1840 helmet/
+727 stitched), remaining1291 original512 and736 native props/hands.
+13 distinct original source maps, six exact source auth, same rig,
+skin, animation, shield, selection, per-role cap2. Camera off331 restores
+old source, return347 cached same model. 5 direct dependencies parser
+clean and native actual no diagnostics. No new art/license, existing
+4P/R218/private flag/Web admissions retained in source, not all rerun.
+No raster, Web/iPhone, FPS or entire unit HD claim.
+
+### 4P native on-hold construction footprint preview
+
+Exact native default R51 actual armed single raw/world finger preview projects
+the native known-current footprint cells. Amber means locally clear only,
+not a legal or paid commitment; red only known visible obstacles/road.
+Full current footprint gate; no hidden information, no fee/order on down.
+Composed with exact cross-HUD cancellation. Matched actual native title,
+worker1 and armed barracks bank115/110/24: same road cell(69,-21) old
+no ink, new21 projected Node2D cells and exactly3 red road cells, no
+model/actor/tick mutation; actual release rejected unpaid. Same free
+(72,-21) old none, new21 amber local only polygons, zero known blockers.
+Drag, pinch21→16.15385, raw world+HUD second touch, partial fog(71,-22),
+canceled and paused states all hide footprint unpaid. Final same legitimate
+release actual site3→4 builder1 at72,-21, bank115/110/24→115/40/24,
+one native70W charge only, preview disappears. Both baseline & composed
+actual exit0/no diagnostics; native geometry proof, not GPU/iPhone/Web.
+
+Follow-up mounted Duel formation: actual default title→1v1 Start, real
+worker 32-cell route to(44,-19) tick182, native projected box selected
+exactly[8,9]; click ground(44,-18), mounted group_move installs the exact
+expected R66 shared-march goals(45,-18)/(43,-18), both actually arrive
+tick382 with guard unchanged. First mounted fixture did not complete the
+extra paid-house prerequisite (already tested in native model); lean
+actual mounted fixture passes, no source change or physical phone claim.
+
+### 4P native actual productive estate and paid population growth
+
+Exact R50 4P census already counts managed farm workers as active/total
+slots but not in food material classification. Authenticated productive
+owned paid farm and distinct present/current-visible legal contacts now
+contribute only allocated material food slots, capped by managed count
+and actual farm capacity; no additional total/population cap, economy
+or fees. Actual ordinary paid barracks70W, AgeII and farm100W,
+eighth worker35F15W and two ordinary military; home berries250/290→0/26
+(below native32 stock slot threshold), delivered crop152, eight active
+workers including two genuine paid farm workers. At tick2219 legacy
+material slots[0,8,2] total12, bank712/159/162, reserve45/45/0,
+no normal hire. Candidate just food slots[2,8,2], all other census
+fields identical, genuine growth callback pays35F15W to677/144/162,
+native ninth worker40 appears tick2340; reserve retained. Actual R102
+and R218 model census at ticks0/100, all six seats, old/base candidate
+and inherited R135 all equal (24 cases). Four actual model runs exit0.
+Controlled normal paid preparation of seat0, not whole natural AI match,
+no new Web/raster/phone/save test.
+
+Combined exact R102 ore/spear material source-cadence coordination: both
+stages now consult each other's actual frame mark (ore also checks horse
+mark), only default native R102 branch. Actual paid spear with the two
+reciprocal guards: tick287 original,319 all seven authored role materials,
+321 restore,333 cached rebind; real map pan brings own iron3 into exact
+current view, authentic 2048/1024/1024 binding. Observed ore frames
+12,85,86,87 and spear frames37–50,53–60,83 had zero overlap; both actual
+operations verified, not every possible contention. Combined candidate
+horse source was present but no horse paid/staged in this particular
+fixture. Native actual exit0/no diagnostics, no raster/device.

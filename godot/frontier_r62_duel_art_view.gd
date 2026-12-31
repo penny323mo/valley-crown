@@ -767,3 +767,21 @@ func focus_home():
 func _r122_return_to_shared_title()->bool:
 	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
 	return router!=null and router.return_from_confirmed_match(self)
+
+
+# Exact current fresh-only Duel military formation. Keep single, mixed,
+# loaded, unknown ground exploration and context/build/rally dispatch
+# unchanged. Known pure military groups use existing native slot planner
+# with complete current-visible paths and occupied destination protection.
+const DuelSquadFormation=preload("res://frontier_r66_spacing_squad_formation.gd")
+func group_move(cell:Vector2i)->bool:
+	if not DuelScope.active_view(self) or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:
+		return super.group_move(cell)
+	if match_paused or orientation_suspended or transition_pending or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_group.size()<2:
+		return super.group_move(cell)
+	var planned:Dictionary=DuelSquadFormation.issue(sim,seat,picked_units(),cell,visible_now,true)
+	if planned.is_empty():return super.group_move(cell)
+	if planned.ordered.is_empty():
+		status="未能完整排列部隊｜原有指令保留，請揀另一片可見空地。"
+		return false
+	return true
