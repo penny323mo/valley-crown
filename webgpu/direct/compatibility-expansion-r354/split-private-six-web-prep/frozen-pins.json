@@ -1,0 +1,352 @@
+{
+  "actual_changed_shader_pins": {
+    "frontier_r296_six_forecourt.gdshader": {
+      "after": "b710a8ca3a9df4c00d74a1b26976136f0ad6a82f3e856328c31197b589184cb8",
+      "before": "7672abece1aea7126086099fa243eac4f7d9cf56034f95de93ae11d8e8aa51c7",
+      "bytes": 3323,
+      "exact_forward_inverse": true,
+      "from": "vc-r347-six-opening-natural-apron-prep/project/frontier_r296_six_forecourt.gdshader",
+      "lane": "R347 original 366-triangle natural apron early existing 2K path/later actual 2K center",
+      "patch": "vc-r349-integrated-apron-beech-military-stop-prep/frontier_r296_six_forecourt.gdshader.patch",
+      "patch_sha256": "12a3be6185fddca8aa637f03b66284d5babacc2f3733979559a2122eaae8165b"
+    },
+    "frontier_r351_six_keep_iron.gdshader": {
+      "after": "a9af3cf59e6b2068d6cd12da74934a6be31da15505018422eaad90934bc38cf1",
+      "before": null,
+      "bytes": 1284,
+      "exact_forward_inverse": true,
+      "from": "vc-r351-six-keep-original-material-prep/frontier_r351_six_keep_iron.gdshader",
+      "lane": "R351 keep original visual lane merged with preserved R349 natural apron where applicable",
+      "patch": "vc-r352-integrated-product-prep/frontier_r351_six_keep_iron.gdshader.patch",
+      "patch_sha256": "3801ae2c95b06f5ab1b36dfbcd38df1bd242a63d9677b43c20c815d98f48492d"
+    }
+  },
+  "actual_changed_source_pins": {
+    "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin": {
+      "after": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2",
+      "before": null,
+      "bytes": 733544,
+      "exact_forward_inverse": true,
+      "from": "vc-r353-six-original-timber-aux-prep/raw-originals/medieval_wood_arm_2k.jpg.bin",
+      "lane": "original CC0 2048\u00b2 timber auxiliary map; immutable raw .bin packed explicitly, no Godot import or UID",
+      "patch": null,
+      "patch_sha256": null
+    },
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin": {
+      "after": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56",
+      "before": null,
+      "bytes": 2928634,
+      "exact_forward_inverse": true,
+      "from": "vc-r353-six-original-timber-aux-prep/raw-originals/medieval_wood_nor_gl_2k.jpg.bin",
+      "lane": "original CC0 2048\u00b2 timber auxiliary map; immutable raw .bin packed explicitly, no Godot import or UID",
+      "patch": null,
+      "patch_sha256": null
+    },
+    "frontier_grand_controls.gd": {
+      "after": "ed748357bac2f5148c34c4fad652528c0b69037fdd50ee7e49316463d44273a8",
+      "before": "1b4e2c7f6a012e4ec2262b733b35bfec0a9d5c6e04d51761d8a3b525dabb27cf",
+      "bytes": 32060,
+      "exact_forward_inverse": true,
+      "from": "vc-r348-native-military-stop-context-prep/frontier_grand_controls.gd",
+      "lane": "R348 native verified-only military Stop and context command UI; no workers or queues",
+      "patch": "vc-r349-integrated-apron-beech-military-stop-prep/frontier_grand_controls.gd.patch",
+      "patch_sha256": "d080c7230cadb35f6e22b20c9787b4992e13e6c21dad8b92a921c9dc9fea12da"
+    },
+    "frontier_r142_six_detailed_keep.gd": {
+      "after": "b2f703a3799c8b6a201bf677247123e6d2511cec78c0d4b9dc78279c9a8bc663",
+      "before": "0b1f6e5930008fa886caf1a0a324cb9cfe39235cdc509e56f214ea1a281f426e",
+      "bytes": 28476,
+      "exact_forward_inverse": true,
+      "from": "vc-r352-integrated-product-prep/frontier_r142_six_detailed_keep.gd",
+      "lane": "R351 keep original visual lane merged with preserved R349 natural apron where applicable",
+      "patch": "vc-r352-integrated-product-prep/frontier_r142_six_detailed_keep.gd.patch",
+      "patch_sha256": "72c9a48906e61e51581bf3636353a0ef4ad047d8f2097aae0a3b9ac85b6c76e7"
+    },
+    "frontier_r293_six_woodland.gd": {
+      "after": "2ca6840944cd252ee82779ce5d6a08e3c03976406e0dd015fa9eb682fe0de889",
+      "before": "ee32d1e9d4de4329154dfcc5b710946f2cca47151dc77e9ecd0ec8d0161cb7f3",
+      "bytes": 22985,
+      "exact_forward_inverse": true,
+      "from": "vc-r353-six-authored-dense-grove-prep/frontier_r293_six_woodland.gd",
+      "lane": "R348 mature authentic beech preserved as exact fallback, R353 5 genuine same-source trees per qualified native stock (3 fallback)",
+      "patch": "vc-r353-integrated-product-prep/frontier_r293_six_woodland.gd.patch",
+      "patch_sha256": "3a2cd5e52b41d31a3fa2ea636dd88908ea723e5f6193f59ef080e42a92768a16"
+    },
+    "frontier_r296_six_forecourt.gdshader": {
+      "after": "b710a8ca3a9df4c00d74a1b26976136f0ad6a82f3e856328c31197b589184cb8",
+      "before": "7672abece1aea7126086099fa243eac4f7d9cf56034f95de93ae11d8e8aa51c7",
+      "bytes": 3323,
+      "exact_forward_inverse": true,
+      "from": "vc-r347-six-opening-natural-apron-prep/project/frontier_r296_six_forecourt.gdshader",
+      "lane": "R347 original 366-triangle natural apron early existing 2K path/later actual 2K center",
+      "patch": "vc-r349-integrated-apron-beech-military-stop-prep/frontier_r296_six_forecourt.gdshader.patch",
+      "patch_sha256": "12a3be6185fddca8aa637f03b66284d5babacc2f3733979559a2122eaae8165b"
+    },
+    "frontier_r301_six_native_hud.gd": {
+      "after": "026ec78aec49027817e6961386c3705c593d5c58068454e43e534da4768a03b7",
+      "before": "bffe4e6482a22404e786a51225d212600edca3784d9a24162486c213391a3187",
+      "bytes": 17536,
+      "exact_forward_inverse": true,
+      "from": "vc-r346-alternate-six-live-barracks-witness-prep/frontier_r301_six_native_hud.gd",
+      "lane": "R301 native current paid barracks masonry additive passive observer only",
+      "patch": "vc-r346-alternate-six-live-barracks-witness-prep/native-masonry-observer.patch",
+      "patch_sha256": "77fc7b5618aa0ee43b838965c0e30f9ffdf5efbf0a31641b2d51960024233eed"
+    },
+    "frontier_r350_six_native_ore.gd": {
+      "after": "344dd3801fd83b510ae5698cfa68f7242a0a19748617567525ca081889143e04",
+      "before": null,
+      "bytes": 10244,
+      "exact_forward_inverse": true,
+      "from": "vc-r350-six-native-original-ore-prep/frontier_r350_six_native_ore.gd",
+      "lane": "R350 exact original 2048 diffuse +1024 normal/ARM on current own native ore, unchanged native geometry/stock",
+      "patch": "vc-r350-six-native-original-ore-prep/r350-six-original-ore.patch",
+      "patch_sha256": "636457dd628796e82715dd6e63983953b0032eaf306e51e4a439d2d0a99bfa90"
+    },
+    "frontier_r351_six_keep_iron.gdshader": {
+      "after": "a9af3cf59e6b2068d6cd12da74934a6be31da15505018422eaad90934bc38cf1",
+      "before": null,
+      "bytes": 1284,
+      "exact_forward_inverse": true,
+      "from": "vc-r351-six-keep-original-material-prep/frontier_r351_six_keep_iron.gdshader",
+      "lane": "R351 keep original visual lane merged with preserved R349 natural apron where applicable",
+      "patch": "vc-r352-integrated-product-prep/frontier_r351_six_keep_iron.gdshader.patch",
+      "patch_sha256": "3801ae2c95b06f5ab1b36dfbcd38df1bd242a63d9677b43c20c815d98f48492d"
+    },
+    "frontier_r351_six_keep_materials.gd": {
+      "after": "38fafb17eaff033777b7781dac73e80f1aca89a89e661561a58eb7c712eb052e",
+      "before": null,
+      "bytes": 14166,
+      "exact_forward_inverse": true,
+      "from": "vc-r351-six-keep-original-material-prep/frontier_r351_six_keep_materials.gd",
+      "lane": "R351 keep original visual lane merged with preserved R349 natural apron where applicable",
+      "patch": "vc-r352-integrated-product-prep/frontier_r351_six_keep_materials.gd.patch",
+      "patch_sha256": "16128c0d498f33790b0a6624f2a6ed75a0b2355afe149150ec77349c6bab55cd"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "5cf3aa9814c70827fa89efb1ac5c6856fdd1119c86236eab21c3b4651f146eb5",
+      "before": "f398a46fcc10f9769dd1224ed5b993cff49051afb07604ce5c6987b0f3bedd96",
+      "bytes": 57140,
+      "exact_forward_inverse": true,
+      "from": "vc-r350-six-native-original-ore-prep/frontier_r46_parallel_fronts_view.gd",
+      "lane": "R350 exact original 2048 diffuse +1024 normal/ARM on current own native ore, unchanged native geometry/stock",
+      "patch": "vc-r350-six-native-original-ore-prep/r350-six-original-ore.patch",
+      "patch_sha256": "636457dd628796e82715dd6e63983953b0032eaf306e51e4a439d2d0a99bfa90"
+    },
+    "frontier_team_match.gd": {
+      "after": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+      "before": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+      "bytes": 102730,
+      "exact_forward_inverse": true,
+      "from": "vc-r351-native-assault-frontage-prep/frontier_team_match.gd",
+      "lane": "R348 military Stop preserved exactly, then R351 native two/six group assault frontage",
+      "patch": "vc-r352-integrated-product-prep/frontier_team_match.gd.patch",
+      "patch_sha256": "d35512a2b2b21a7c41453b196bf7c5d9e70ef46fa5614667e8802e42d3266d47"
+    },
+    "frontier_team_view.gd": {
+      "after": "e4a798f85f94be66b06ce58dae74529131bde3d5c904e01b4613fddb484e93b2",
+      "before": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+      "bytes": 304092,
+      "exact_forward_inverse": true,
+      "from": "vc-r351-native-assault-frontage-prep/frontier_team_view.gd",
+      "lane": "R348 military Stop preserved exactly, then R351 native two/six group assault frontage",
+      "patch": "vc-r352-integrated-product-prep/frontier_team_view.gd.patch",
+      "patch_sha256": "4f8828a1088b1a3dcdc7516dafa6d10929dae8f79d1eadca2a7b438f9ff9a6b9"
+    },
+    "frontier_v15_civic_crossroads_product_preview_view.gd": {
+      "after": "58eaa2aaa16fa9fa6b851178907541c79759c259e14098e649d59b13c2b7a9c0",
+      "before": "475872cca1ef2153159d322a0c4d958e70c80de8d7260581c7976b31cee66d47",
+      "bytes": 10748,
+      "exact_forward_inverse": true,
+      "from": "vc-r350-six-native-original-ore-prep/frontier_v15_civic_crossroads_product_preview_view.gd",
+      "lane": "R350 exact original 2048 diffuse +1024 normal/ARM on current own native ore, unchanged native geometry/stock",
+      "patch": "vc-r350-six-native-original-ore-prep/r350-six-original-ore.patch",
+      "patch_sha256": "636457dd628796e82715dd6e63983953b0032eaf306e51e4a439d2d0a99bfa90"
+    }
+  },
+  "actual_native_horse_proof_sha256": "48844e07513f7bc0991aafc7861dec9cf9afa73ab3be8c990c97d013b325e775",
+  "actual_native_masonry_sha256": "6b59f1028e4cf487548ed155a0b57d7808a5e4714176ab9b68d4c26772e92295",
+  "actual_new_font_import_closure": {
+    "ui/fonts/r316_title_body_hk_fallback.otf": {
+      "actual_imported_type": "FontFile",
+      "actual_original_otf_embedded_exact_once": true,
+      "actual_resource_format": "RSCC Zstd",
+      "actual_uncompressed_bytes": 23387,
+      "actual_uncompressed_sha256": "4d4bb2f3cdd2c0e2868f9d5c61b1154ef3343eb6e6fd1a4c9b02b6c0d5ce6bf5",
+      "imported_md5_path": ".godot/imported/r316_title_body_hk_fallback.otf-dc198a2850a5138053e3312b4089d324.md5",
+      "imported_md5_sha256": "71555c13cbcfa0c7d900acaa7a0a2f525715af2a9318ecea6794fa7036ce80f1",
+      "imported_resource_path": ".godot/imported/r316_title_body_hk_fallback.otf-dc198a2850a5138053e3312b4089d324.fontdata",
+      "imported_resource_sha256": "eff9f35559e34f6b1a0a519cc13a9b8210982a3cdcf96d24aa24232ed14c0f7d",
+      "sidecar_sha256": "9c61820d37fc6d2d602699341549b500d7774a57a7b98135e9d643e971b0aed8",
+      "source_sha256": "679d239c766f59930d114e96ca3da4594d119abe194c33b44065b8c1fab76050"
+    },
+    "ui/fonts/r316_title_display_hk_fallback.otf": {
+      "actual_imported_type": "FontFile",
+      "actual_original_otf_embedded_exact_once": true,
+      "actual_resource_format": "RSCC Zstd",
+      "actual_uncompressed_bytes": 31890,
+      "actual_uncompressed_sha256": "d63954e4a19e9101f774c374efb4ce3384d7068a74c7e09626b4105557249e0a",
+      "imported_md5_path": ".godot/imported/r316_title_display_hk_fallback.otf-3197ae1fe79112c7a0103d1c963fd601.md5",
+      "imported_md5_sha256": "ca6f31ca963b1804cda451ac0a7de0b6ba048df2601a7082c1ab90323b1f3005",
+      "imported_resource_path": ".godot/imported/r316_title_display_hk_fallback.otf-3197ae1fe79112c7a0103d1c963fd601.fontdata",
+      "imported_resource_sha256": "065dd0b1bdc456ff7778e54e41bb2b2ac82716e85da621cbbd2615c62c9a9948",
+      "sidecar_sha256": "3800e1bfb39cd7150d0dc97eddb021274701389c7fdf889e308a5290e5e2f2c9",
+      "source_sha256": "a39ac71a44975039853bbcd191d0aa0e3d891660c143af15adfa44814726c1b6"
+    }
+  },
+  "actual_new_imports": {},
+  "actual_new_raw_asset_pins": {
+    "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2",
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56"
+  },
+  "actual_new_raw_assets": {
+    "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin": {
+      "actual_staged": true,
+      "adapter_input": "vc-r353-six-original-timber-aux-prep/raw-originals/medieval_wood_arm_2k.jpg.bin",
+      "bytes": 733544,
+      "license": "CC0 1.0",
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_arm_2k.jpg",
+      "sha256": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2",
+      "source_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin": {
+      "actual_staged": true,
+      "adapter_input": "vc-r353-six-original-timber-aux-prep/raw-originals/medieval_wood_nor_gl_2k.jpg.bin",
+      "bytes": 2928634,
+      "license": "CC0 1.0",
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_nor_gl_2k.jpg",
+      "sha256": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56",
+      "source_dimensions": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "actual_new_raw_receipt_sha256": "dc46715442b3d4fdffbe5ce23ca0f023a07c82e1f9e798840f9279d6274ca16a",
+  "actual_new_uid_cache_rows": {
+    "res://frontier_r350_six_native_ore.gd": 3944779794454819934,
+    "res://frontier_r351_six_keep_iron.gdshader": 7584630358243883756,
+    "res://frontier_r351_six_keep_materials.gd": 2629364153284339358
+  },
+  "actual_preimport_check_receipt_sha256": "a9a99613fbaea19e57089774bd8481e99c46fe3c5afc28c951904a68f7f49a3a",
+  "actual_prior_export_boot_template_sha256": "f8ab3d3455fae97b362d7f7ef4e5e2c73ba2bcc01fd59a94a1e53a35869cd78e",
+  "actual_uid_semantic_map_sha256": "847b9a2f96e034deea957bc44f20bbc1618e02fbef661af8627342f24ebf7174",
+  "atlas_receipt_sha256": "85afeac86a03422ef49d866d07c806cb7b7000015f52100274cce6c979d6e2b6",
+  "base_semantic_import_receipt_sha256": "7930706671769f84317e937cce53907e6f75030fd6aacf08637e70877b78d415",
+  "fort_caps_receipt_sha256": "0f2228279c9ec9f8344ef01315c6bbfe173a5a403b451b23b0eee0fad375f36f",
+  "fort_packed_closure": {
+    ".godot/imported/fort.gltf-10b00b4f73055382be6b469ca63b1565.scn": "4bb64f2c5c2973733e3d0ab814ca52bf68b8980c39eb15b23dca0d46b00235a0",
+    ".godot/imported/tevy-castle-keep-lod1-standard.glb-8443dbc6ab78a33c3fb3f0f47560f1e0.scn": "cab304079bc9c2727a58250541651c4da03a59f27b38f0069b39c94aa0d81ffc",
+    "art/fort/fort.gltf.import": "a4619e32e4c43e415ce15d7068ff912f686c32bb79394b28cd0c578cca514fce",
+    "art/native-r76-title/tevy-castle-keep-lod1-standard.glb.import": "8246dd5e1edecab0197962fcec62cdac45c3e7da3a22a5b1a9df8ec77efac0dc",
+    "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+    "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+    "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe"
+  },
+  "fort_raw_donor_packed_status": {
+    "art/fort/fort.gltf": false,
+    "art/fort/modular_fort_01.bin": false,
+    "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": false
+  },
+  "fort_source_closure": {
+    "art/fort/fort.gltf": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e",
+    "art/fort/modular_fort_01.bin": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57",
+    "art/native-r76-title/tevy-castle-keep-lod1-standard.glb": "111aa8bbca34c97157c9ced3a20016c4b58b5660a9f19c00556c99958df6ad42",
+    "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+    "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+    "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe"
+  },
+  "full_files_sha256": "ab1f149d79540c58fa21a42e66f7139509bdbc2c789a36e5c6897bbc9ee4d663",
+  "hud_receipt_sha256": "2016afdacf46eab4bc19c589c1283815ace8d18196e313849f650f5f57b0ea68",
+  "import_files_sha256": "d98e491c274cb36d5252573116f5f383751832594845eb97d543038d19bbdffb",
+  "import_log_sha256": "a76df80e783c608799ba4debb2abcc085cb9e394e2538f446c090f34207feb01",
+  "import_receipt_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+  "import_schema": "vc-r354-integrated-product-actual-semantic-uid-import/1",
+  "new_pine_raw_pins": {
+    "art/native-r82-environment/R332-PINE-ALPHA-MIP-PROVENANCE.json": "8aff7d9f752ab0ed1c7d88ce81e0509bb366c98705a57f726733dfb91c356a7e",
+    "art/native-r82-environment/r332-pine-4k-crop-alpha-aware-full-mips.bin": "a597c33c593fff8aa2233e60ff4ac59909c9e18c34ede9165051eb0c9cfb5b11"
+  },
+  "new_source_sidecar_pins": {
+    "frontier_r350_six_native_ore.gd.uid": "a113941eddb5ebf1f478a54a906cfa4092bd66cebd1f7973676a3556c1470fbf",
+    "frontier_r351_six_keep_iron.gdshader.uid": "48a4dc7c3e07e0393f2cbd359639a4b3ec3273b552904d74400600ab18bfdc10",
+    "frontier_r351_six_keep_materials.gd.uid": "3dd238d0119b77185cd13f4a73475a7bd9d834f398f1bdd59f004399c5498f4d"
+  },
+  "prior_actual_adoption_stage_sha256": "4d2dfe7432b1a7f618a891190c69a8b1ecf5d1b5ad231b115ad85cec0a450440",
+  "prior_actual_original_stage_sha256": "77669db48c22f9cc6b307549fc6319fb23bd81aa9958f6b52cebfc455fb9aad5",
+  "prior_export_receipt_sha256": "d3b1f9bf1211129a9f4fea45b7b403c327d2d6b0a4c542477fd2378309f4fbed",
+  "prior_native_worker_leather_proof_sha256": "e2300b0ff4ba36eb6f29a34ea096dec7ef91abf01a42c87f246e77cb0dc2bd71",
+  "prior_pack_sha256": "c268a485cd888c894f5e5d6407e3983bcb99c662d66a5d18ee5d1661f5f76e40",
+  "r316_worker_packed_pins": {
+    ".godot/imported/vinish-farmer-detail-body.glb-f061b2ca673c83b23f1ee5930a59fc3a.scn": "373f0bfceac8416aa7e76a01804de73aa4514f30370269f310112dcb892bd4ce",
+    ".godot/imported/vinish-farmer-detail-body_face_g.jpg-797923d2ae18ed9f67c58dee367dbe5b.ctex": "a5d9709f65729cc10f6beaa8d9b9582864400ee5f7dada9635f0d01990e60bfc",
+    ".godot/imported/vinish-farmer-detail-body_hair.jpg-7ff7cd8226df0680664196bef0a24de6.ctex": "5da00c7099c0a8665552faad301b771319e0017b02396de0d1e8089f93f7b9bd",
+    ".godot/imported/vinish-farmer-detail-body_hair_normal.jpg-1ee15e788960079640ccefcb1127a92e.ctex": "98f14104cd7c64719ba75ce9eefec7f34ec54f9c4e9b9f709119de176c9745cd",
+    ".godot/imported/vinish-farmer-detail-body_leather.jpg-10b349df8c8818e5093d49a42cce76fc.ctex": "fb54907005c6119d72167f684daba7e1ad3febe569e6899342182f20da49f5ad",
+    ".godot/imported/vinish-farmer-detail-body_leather_normal.jpg-c8d98a6c47dfad7e623a0fd3e9495649.ctex": "80d56abfec60e618447906382b3b1970049a2ba0a1609ea9795f4d34c432ab98",
+    ".godot/imported/vinish-farmer-detail-body_woodh.jpg-0d50f7b86fcbecd242619b5c82d9f256.ctex": "2586f8318e7078fa3d7fdc11c55779d34d2193224fb689d49b06c2d24a9a7540",
+    ".godot/imported/vinish-farmer-detail-body_woodh_normal.jpg-5b96aab91870dca11a7e9afb576014b4.ctex": "bb6cf930494ae5c27aa977590916ca2cc31e1dc38e9aab127cca2d053dc24fe3",
+    ".godot/imported/vinish-farmer-detail-body_wool.jpg-ec7c9e631de5fa554d9e32bc7933c80e.ctex": "0f16c1a418669e4968492c51768d4657a5cb6e6d3637920de7937f35d6905355",
+    ".godot/imported/vinish-farmer-detail-body_wool_normal.jpg-9dc41069ba5f26ef483b31dfbc9d8c10.ctex": "1983d5eb4cd637d533a56aad38af70208afdfad1ce415cb096eee58076394876",
+    ".godot/imported/vinish-farmer-detail-body_wrap.jpg-9a53b2f67155b57a045a9debe6dc2928.ctex": "818d35043005ae280c00bf4860e8b127191092421838b551ef1eb0a86e3eb806",
+    ".godot/imported/vinish-farmer-detail-body_wrap_normal.jpg-205de5891aa2e67e1186ba1ee734451b.ctex": "9a0bae8c907b0a6f021ad9ba896a50e37c9514e852ebf29d93c074c75b2ef4ba",
+    "art/frontier_donor/vinish-farmer-work-native.scn": "771eaf071bb0f1b24004383fb05d6aef3a82f33ad277dabf1e768b5bfc341798",
+    "art/native-r83-workers/vinish-farmer-detail-body.glb.import": "70bbbe3592860454a5e433413a5cbc17271787220df485975c11ff9f13b6fa0b",
+    "art/native-r83-workers/vinish-farmer-detail-body_face_g.jpg.import": "b2bcb16e9ef076ca8db0194b7f5da5496e44468efba5204199ac245a56658bb9",
+    "art/native-r83-workers/vinish-farmer-detail-body_hair.jpg.import": "f54b1a89c6217fa77227ee1e5ed2095e4d4a450beee9ccd645e64122748c5123",
+    "art/native-r83-workers/vinish-farmer-detail-body_hair_normal.jpg.import": "8376a6e07448e83b95b77455764aacb79fe3ca9f18195547c8dee644d46225b5",
+    "art/native-r83-workers/vinish-farmer-detail-body_leather.jpg.import": "24644351989342096a33ff0507fb9aeb043f627fcecc7bbf328bfd6e08386856",
+    "art/native-r83-workers/vinish-farmer-detail-body_leather_normal.jpg.import": "3f1b343c0e11bd4d9e51c73ae5777bbf861bf6364342fe73ea0be4d9ff06faa3",
+    "art/native-r83-workers/vinish-farmer-detail-body_woodh.jpg.import": "1a222b324afa6d98fd752ad2478835c11d712054ad0669c7d34fbcce2e9eb9b6",
+    "art/native-r83-workers/vinish-farmer-detail-body_woodh_normal.jpg.import": "f9312a2bc2bd2da395f2c7bdab7b26933c5e55c77de43a1c28d39211c6b3ccf2",
+    "art/native-r83-workers/vinish-farmer-detail-body_wool.jpg.import": "58fe7dfaa08212761187eba42205a06c4c9b16ef4cb08aa5076651cdd0f23ef4",
+    "art/native-r83-workers/vinish-farmer-detail-body_wool_normal.jpg.import": "346f1c63a0ac3b89bfe03d18a8453bb302a57f1e3d62975f9d903aa33ae3cefd",
+    "art/native-r83-workers/vinish-farmer-detail-body_wrap.jpg.import": "76b53f91e5633727ab54eaa4f187810fe7af91ece52e6b298e663ef4579f21b0",
+    "art/native-r83-workers/vinish-farmer-detail-body_wrap_normal.jpg.import": "8729f23d0bfa51a690931f1813107ca9126a87e6a7fd3d6dbc511191278d49dd"
+  },
+  "r317_packed_pins": {
+    ".godot/imported/fort.gltf-10b00b4f73055382be6b469ca63b1565.scn": "4bb64f2c5c2973733e3d0ab814ca52bf68b8980c39eb15b23dca0d46b00235a0",
+    ".godot/imported/fort_curtain.gltf-1e09bb48b6fc0b45091111b92ae75af8.scn": "a64b4f6180101e79cee2b7e05ca957ea579230e4ae1e2612f1642c12f5f6b568",
+    "art/fort/fort.gltf.import": "a4619e32e4c43e415ce15d7068ff912f686c32bb79394b28cd0c578cca514fce",
+    "art/fort/fort_curtain.gltf.import": "c7c18161793eae0fd5235a80d7f5b60bd7bf61559209a2598c83e7b3fc06a48b"
+  },
+  "r317_source_pins": {
+    "art/fort/fort.gltf": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e",
+    "art/fort/fort_curtain.gltf": "4f371cb63a571edcf1dadd658b91f99ff511e7cd7f23554af387f9166ef133df",
+    "art/fort/modular_fort_01.bin": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57"
+  },
+  "r338_beech_shader_sha256": "bde71c419dee3ae8d415f630787b2b7a7350693d5197b04777cab3d479378243",
+  "r341_roof_original_asset_pins": {
+    "art/native-r110-thatch/SOURCE-CREDITS.md": "37c392bf625fd4c94f800340ca7860a914cd229a7904e6cfdce1a5e72f6aa871",
+    "art/native-r110-thatch/SOURCE-RECEIPT.json": "b25776cc4a21845efa584f40ee90f2e3fc9c1c9de8bcd149ffa7b27d12fb2182",
+    "art/native-r110-thatch/thatch_roof_angled_arm_2k.jpg.bin": "1d843bd2cf4476d1ae00c55a5d43a8a29a2dbc6e2215779bb51cee957f5893e7",
+    "art/native-r110-thatch/thatch_roof_angled_diff_2k.jpg.bin": "dd544436986e9be6ae80996fbd132c67b38c81e8ed1b7c4384a961efe87460b7",
+    "art/native-r110-thatch/thatch_roof_angled_nor_gl_2k.jpg.bin": "e7b71772b830fb1a45f82cb796ace9233e5c331f4c3410aba142d8c69a8710e0",
+    "art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn": "fc8f0ca643739df53fa870f1ea8c6e630d7a688bf9dc7bfade6603472bb5813e"
+  },
+  "r345_masonry_source_pins": {
+    "art/fort/fort.gltf": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e",
+    "art/fort/fort_curtain_bastion.gltf": "1611f9ab086942d0b2a97533e02a76a9c4b6423339cfc3534d41422515d061a2",
+    "art/native-r70-hd/SOURCE-CREDITS.json": "a13898652d7a7aafff608186dd15055f4a80b174135ce932a0ae8cb244addbb8",
+    "art/native-r70-hd/modular_fort_01_wall_arm_2k.jpg.bin": "41b149fc7f1668a4e98d2bcd508c4fff445b64dc6a2681a7e61b5bb6fd9239de",
+    "art/native-r70-hd/modular_fort_01_wall_diff_2k.jpg.bin": "de442faf434b186b2008d55dbeaee9c5cb2c46c472e40e58c5e4907854462041",
+    "art/native-r70-hd/modular_fort_01_wall_nor_gl_2k.jpg.bin": "86fbbf2cbac7dd3975860ed6a7805d6fcaddaa214de5336821e36f67b36bec0f",
+    "art/native-r82-architecture/R198-ORIGINAL-DRESSED-STONE-CC0.json": "dd8cb3c5f563b3601e8ce968e4265da53a67bf1430d40cffab59d7131c290bfd",
+    "art/native-r82-architecture/SOURCE-MAPS.json": "5c10332cc094fede836823826c2b2428cee856f6a0dfa0ab458d30078150a5ee",
+    "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+    "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+    "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe",
+    "art/settlement/barracks.glb": "9ca9d9bcae9351937a7b13a0ea2ed5a0255fdd22712eb1e0a24b1b396f624fcf"
+  },
+  "r345_masonry_source_receipt_sha256": "c951a9ec355beb030313b7e324d4edf9908b936c2b55e379ebee5141ecc2c10c",
+  "source_directory": "vc-r354-integrated-private-source",
+  "source_files_sha256": "d2091137bcfe21ff37359072f88f846ba445e6164e454cb24bda41fcf7e157f7",
+  "source_overlay_receipt_sha256": "bdb002ea9e9047726b42fc7f216a9d5c6ff6b7aa5b188b945898a95f48118682",
+  "source_receipt_name": "source-receipt.json",
+  "source_receipt_sha256": "5e8476dfdbf6af4d96f19f2c5b0995b1705d797bd3e5b9b44db8d370b02fe85e",
+  "source_schema": "vc-r354-integrated-private-source/1",
+  "uid_cache_sha256": "7a1a6294dcb2a80948f0f8937d126332e7e49d72adecce186b59fdec9b518588",
+  "uid_count": 1201,
+  "woodland_auth_receipt_sha256": "c9a5cf569d701b1018f08a3915d00274293b1519691a36344ec107476d78b439"
+}

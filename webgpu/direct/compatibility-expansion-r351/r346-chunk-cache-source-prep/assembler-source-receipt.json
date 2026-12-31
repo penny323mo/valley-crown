@@ -1,0 +1,62 @@
+{
+  "actual_chunks_written": false,
+  "actual_game_network": false,
+  "actual_local_assembly": false,
+  "actual_public": false,
+  "actual_source_receipt_sha256": "53c783649a356dd676e07fffbb38aea42c0743044d1964c5f1fa0bb71aef89fc",
+  "actual_verify_source_pass": {
+    "actual_no_chunks_written": true,
+    "actual_required_release_files": 15,
+    "candidate_small_source_files": 13,
+    "current_manifest": "dd83f3cade5c2bbd6690a992f354275bb5587ee422ed0ba5c10e61c0dcebfd33",
+    "exact_source_and_current_pack_reverified": true
+  },
+  "actual_verify_source_sha256": "6284c69f6e4774871956a278c7dc92f6f1dc775f426777820f5123735a6a2ccf",
+  "assembler_source_sha256": "bdcc802ee9f915f27d6364fc60e9647cfbde6a0e5e3cb3ab2f42d4b0e27829ba",
+  "identical_non_pack_stage_byte_receipts": {
+    "frontier-r346-native-playable-private.apple-touch-icon.png": {
+      "bytes": 11952,
+      "sha256": "9b374ecbc8558f480421e646f38aaa8a69d5b1d65ff7b48d0735da214c46773a"
+    },
+    "frontier-r346-native-playable-private.audio.position.worklet.js": {
+      "bytes": 2973,
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    "frontier-r346-native-playable-private.audio.worklet.js": {
+      "bytes": 7298,
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    "frontier-r346-native-playable-private.icon.png": {
+      "bytes": 5702,
+      "sha256": "08808dd5397e9a502cb3624944151f87a9705b5b66b5c365c5ca4c6ab51525f5"
+    },
+    "frontier-r346-native-playable-private.js": {
+      "bytes": 317036,
+      "sha256": "d80a790382fc2318058decd3c04413a2b310f430c28fdff3a5d5ffdd70159de3"
+    },
+    "frontier-r346-native-playable-private.png": {
+      "bytes": 21443,
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    "frontier-r346-native-playable-private.wasm": {
+      "bytes": 37700666,
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    },
+    "runtime/r161-canvas-budget.mjs": {
+      "bytes": 3994,
+      "sha256": "99d2f6d1af1efbf50d8b9b44ef03fbc3064f16e54a4e545aab963c001c3ba454"
+    },
+    "runtime/r65-frame-attest.mjs": {
+      "bytes": 2736,
+      "sha256": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf"
+    },
+    "runtime/wait-current-four-native-aim-r90.mjs": {
+      "bytes": 3612,
+      "sha256": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f"
+    }
+  },
+  "identical_non_pack_stage_bytes": 38077412,
+  "identical_non_pack_stage_file_count": 10,
+  "note": "Same bytes do not imply HTTP cache reuse: current release manifest-specific paths differ. Current chunk candidate deduplicates only PCK chunks.",
+  "schema": "vc-r351-r346-local-chunk-assembler-source/1"
+}

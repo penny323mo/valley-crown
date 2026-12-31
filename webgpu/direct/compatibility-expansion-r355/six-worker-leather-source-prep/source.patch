@@ -1,0 +1,73 @@
+--- a/frontier_r316_six_worker_wool.gd
++++ b/frontier_r316_six_worker_wool.gd
+@@ -135,8 +135,11 @@
+  # Remove immediately on loss of current visibility, actor, scope or zoom;
+  # no detail row is left resident on a hidden/retired actor.
+  for id:int in bound.keys():
+-  if _r316_current(v,id,true).is_empty():
++  var current:=_r316_current(v,id,true)
++  if current.is_empty():
+    _restore(bound[id]);bound.erase(id)
++  elif current.height<R224WorkerLeather.MIN_PROJECTED:
++   r224_worker_leather.restore(bound[id])
+  if not error.is_empty():r325_stage="held";return
+  # Do not hold real opening art until arbitrary simulation tick 26.
+  # The actual own current actor and rig predicates still gate every
+@@ -185,7 +188,48 @@
+   elif r325_first_bound_tick<0:r325_first_bound_tick=v.sim.ticks
+   return
+  r325_stage="current_worker_art_ready"
+- r316_ready=true;r316_next_tick=v.sim.ticks+13
++ r316_ready=true
++ # Wool has completed; load at most one additional genuine leather map
++ # or bind one currently owned visible authored body per process-frame.
++ if _r355_current_leather_step(chosen):return
++ r316_next_tick=v.sim.ticks+13
++
++func _r355_current_leather_step(chosen:Array)->bool:
++ var leather=r224_worker_leather
++ if not leather.owns_role():return false
++ var eligible:Array=[]
++ for a:Dictionary in chosen:
++  if not bound.has(a.id) or a.height<R224WorkerLeather.MIN_PROJECTED:continue
++  var row:Dictionary=bound[a.id]
++  if a.body==row.body and _r115_current_body(row,row.body):eligible.append(a)
++ if eligible.is_empty():return false
++ # The six view derives directly from V15, not R51. Do not invoke the
++ # inherited four-worker step, which dereferences a four-only provider.
++ # This controller is reset per native model, sharing one exact texture
++ # set over at most three current workers (no per-worker GPU copy).
++ leather.cache_mode="standalone_exact_six_worker"
++ for pin:Dictionary in R224WorkerLeather.PINS:
++  if leather.textures.has(pin.key):
++   if not leather._same_texture(leather.textures[pin.key],pin):
++    leather._hold(self,"six exact leather cached source identity held");return false
++   continue
++  if not leather._load(pin):leather._hold(self,"six exact original leather 2K load held "+pin.key)
++  return true
++ var slot:int=body_material_slots.find(R224WorkerLeather.ROLE)
++ if not leather._prepare(self,slot):
++  leather._hold(self,"six actual authored leather role/UV closure held");return false
++ for a:Dictionary in eligible:
++  var row:Dictionary=bound[a.id]
++  if not leather.current(self,row,a.height).is_empty():continue
++  var body:MeshInstance3D=row.body
++  if body.get_active_material(slot)!=leather.source_material:
++   leather._hold(self,"six actual original leather slot identity held");return false
++  row["r224_leather"]={"slot":slot,"material":leather.material,"original_override":body.get_surface_override_material(slot)}
++  body.set_surface_override_material(slot,leather.material)
++  if leather.current(self,row,a.height).is_empty():
++   leather.restore(row);leather._hold(self,"six native leather assignment held")
++  return true
++ return false
+ 
+ func receipt(v)->Dictionary:
+  var rows:Array=[]
+@@ -200,5 +244,5 @@
+     roles.append({"role":role,"actual_original_2k_color_normal_rough":[2048,2048,2048],"triangles":R193WorkerWool.ROLES[role].triangles,"actual_physical_design_uv_scale":R193WorkerWool.ROLES[role].scale,"actual_original_uv_degenerate_normal_gated":R193WorkerWool.ROLES[role].degenerate})
+    if roles.size()!=2:continue
+    var anim:AnimationPlayer=row.anim
+-   rows.append({"id":id,"actual_original_body_triangles":16816,"old_body_triangles":5150,"native_tool_triangles":264,"actual_same_skin_and_animation_object":true,"actual_same_body_pose_and_selection_node":true,"actual_native_clip":str(anim.current_animation),"actual_native_clip_position":anim.current_animation_position,"actual_logical_projected_height":current.height,"roles":roles})
+- return {"schema":"vc-r316-six-original-authored-worker-wool/1","actual_current_rows":rows,"source_geometry_sha256":ASSET_SHA,"source_native_rig_sha256":R316_NATIVE_RIG_SHA,"actual_source_authenticated":_r316_authenticated(),"r325_stage":r325_stage,"r325_actual_auth_process_jobs":r325_auth_frames,"r325_actual_authenticated_bytes":r325_auth_bytes,"r325_first_successful_native_bind_tick":r325_first_bound_tick,"r325_actual_uploaded_texture_count":r193_worker_wool.textures.size(),"r325_actual_source_detail_prepared":detail_mesh!=null,"actual_web_packed_files_verified":r316_verified.size(),"bound_cap":R316_CAP,"ready":r316_ready,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false,"error":error}
++   rows.append({"id":id,"actual_original_body_triangles":16816,"old_body_triangles":5150,"native_tool_triangles":264,"actual_same_skin_and_animation_object":true,"actual_same_body_pose_and_selection_node":true,"actual_native_clip":str(anim.current_animation),"actual_native_clip_position":anim.current_animation_position,"actual_logical_projected_height":current.height,"roles":roles,"r355_actual_current_original_leather":r224_worker_leather.current(self,row,current.height)})
++ return {"schema":"vc-r316-six-original-authored-worker-wool/1","actual_current_rows":rows,"source_geometry_sha256":ASSET_SHA,"source_native_rig_sha256":R316_NATIVE_RIG_SHA,"actual_source_authenticated":_r316_authenticated(),"r325_stage":r325_stage,"r325_actual_auth_process_jobs":r325_auth_frames,"r325_actual_authenticated_bytes":r325_auth_bytes,"r325_first_successful_native_bind_tick":r325_first_bound_tick,"r325_actual_uploaded_texture_count":r193_worker_wool.textures.size(),"r325_actual_source_detail_prepared":detail_mesh!=null,"actual_web_packed_files_verified":r316_verified.size(),"bound_cap":R316_CAP,"ready":r316_ready,"r355_exact_original_leather_enabled":r224_worker_leather.enabled(),"r355_exact_original_leather_uploaded":r224_worker_leather.textures.size(),"r355_exact_original_leather_error":r224_worker_leather.error,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false,"error":error}

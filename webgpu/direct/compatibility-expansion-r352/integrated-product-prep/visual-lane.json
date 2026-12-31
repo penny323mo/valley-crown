@@ -1,0 +1,54 @@
+{
+  "base_actual_import_sha256": "7930706671769f84317e937cce53907e6f75030fd6aacf08637e70877b78d415",
+  "expected_merged_r142_sha256": "b2f703a3799c8b6a201bf677247123e6d2511cec78c0d4b9dc78279c9a8bc663",
+  "files": {
+    "frontier_r142_six_detailed_keep.gd": {
+      "after": "e8d436a25d745d100bde7a27048d16797569143817a0f4d1220203ca4d6c376d",
+      "before": "0b1f6e5930008fa886caf1a0a324cb9cfe39235cdc509e56f214ea1a281f426e",
+      "source": "vc-r351-six-keep-original-material-prep/frontier_r142_six_detailed_keep.gd"
+    },
+    "frontier_r351_six_keep_iron.gdshader": {
+      "after": "a9af3cf59e6b2068d6cd12da74934a6be31da15505018422eaad90934bc38cf1",
+      "before": null,
+      "source": "vc-r351-six-keep-original-material-prep/frontier_r351_six_keep_iron.gdshader"
+    },
+    "frontier_r351_six_keep_materials.gd": {
+      "after": "38fafb17eaff033777b7781dac73e80f1aca89a89e661561a58eb7c712eb052e",
+      "before": null,
+      "source": "vc-r351-six-keep-original-material-prep/frontier_r351_six_keep_materials.gd"
+    }
+  },
+  "known_optional_originals_absent": [
+    "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin",
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin"
+  ],
+  "new_shader_locks": {
+    "frontier_r351_six_keep_iron.gdshader": [
+      "frontier_r351_six_keep_materials.gd"
+    ]
+  },
+  "old_donor_imports": {
+    ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_color.png-0a03be7797238955be00a68b8d7dccbe.ctex": "4847648d070f8a22479af216b855c2af09789ecaea35ac23ebe2c5b6063da5fb",
+    ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_normal.png-013b374aec2ed964ae96a904767040f6.ctex": "0578c88101dc451f468b81f10ea17b774772d60520a0fe229bca81b15b83b819",
+    ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_orm.png-8bb37533d4169f85c57bea1e3620ecf1.ctex": "429f43605a6f0ecb9af8ba628521f694cf27ce771adcc1096166c90800b1e25c",
+    ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_color.png-1eeb61d7ca173f1d1ebcd8e19fcf29fb.ctex": "b58ee3c4061716298324d1b141b561ce2c307222df9cfa4c31578885f704b21f",
+    ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_normal.png-daaf98ecd060e98370419a660571dcdf.ctex": "3d5e9ca70a49158daf322dc287e3a38f27c53f2430b015222b97d6a5541c3504",
+    ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_orm.png-5c3e8273de095823f0579a5b775ae5f4.ctex": "fa305f4012831ecc7ad908811f9360e808bb33be432209a5cd4534a1e8db5f74"
+  },
+  "original_source_assets": {
+    "art/native-r170-helmet/Metal053A_2K-JPG_Color.jpg.bin": "60a0d63db9c2c3b47ff304d4c25e08de60081fce72357df33e89b5933d99350c",
+    "art/native-r170-helmet/Metal053A_2K-JPG_Metalness.jpg.bin": "cf972a463225331ad37419d873e5077bf0c5a9978eebd98f2bed2aacd5ee3bc4",
+    "art/native-r170-helmet/Metal053A_2K-JPG_NormalGL.jpg.bin": "9a5dcecbac6d8ff8d8f2e7f1d4f4f2d9698b75d6d2ecce22f1fcaed7df449bf7",
+    "art/native-r170-helmet/Metal053A_2K-JPG_Roughness.jpg.bin": "d6f63e5522620485f83763c900d0ebe3600fa35f52e66650c8f1d75d55122138",
+    "art/native-r80-paid-halls/medieval_wood_arm_r66_1k.jpg.bin": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+    "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99"
+  },
+  "patch": "vc-r352-integrated-product-prep/visual-combined.patch",
+  "patch_sha256": "47d2f72921b8329af3439431d92f1278d4a1dd869b5d00aee4c7940cd74c323f",
+  "receipt": "vc-r351-six-keep-original-material-prep/source-receipt.json",
+  "receipt_sha256": "5d9aa20b849a2e387f93812d51ba8704123c09bf1c8aeb8fecf79c1e75b64873",
+  "separate_r349_keep_patch": "vc-r351-six-keep-original-material-prep/r349-frontier_r142_six_detailed_keep.gd.patch",
+  "separate_r349_keep_patch_sha256": "390a582ec6e40bbc3d07ec19442d802570271c3169b92c46d63ccc45f0cecf36",
+  "source_only": true
+}

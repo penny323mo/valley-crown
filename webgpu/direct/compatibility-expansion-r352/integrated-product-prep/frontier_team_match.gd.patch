@@ -1,0 +1,146 @@
+--- a/frontier_team_match.gd
++++ b/frontier_team_match.gd
+@@ -633,6 +633,51 @@
+ 	a.job=-1
+ 	return true
+ 
++# R348: explicit human stop, only exact current native 2/4/6 product
++# models. Existing model command APIs own this validated new idle order.
++# No AI, stance, automatic counter, cost or persistent field is added.
++func r348_military_stop_scope(seat:int)->bool:
++	if seat!=0 or not _can_order(seat) or home_food_handoff_seat!=seat or map==null or get_script()==null:return false
++	if economy_profile!="grand_estates_realm" or victory_profile!="conquest" or not has_method("openlands_enabled") or not bool(call("openlands_enabled")) or not has_method("roster_enabled") or not bool(call("roster_enabled")) or not has_method("satellite_enabled") or not bool(call("satellite_enabled")):return false
++	match get_script().resource_path:
++		"res://frontier_v17_civic_crossroads_timber_match.gd":
++			return players.size()==2 and get("open_identity")=="v17_civic_crossroads_timber_model_2p_v1" and not map.hex and map.width==197 and map.radius==98 and map.mirror_layout_id=="v15_civic_crossroads_2p_geometry_v1"
++		"res://frontier_r50_timber_reserved_contacts_candidate.gd":
++			return players.size()==4 and get("open_identity")=="v17_civic_crossroads_timber_model_4p_v1" and not map.hex and map.width==257 and map.radius==128 and map.mirror_layout_id=="v15_civic_crossroads_4p_geometry_v1" and has_method("traffic_scope") and bool(call("traffic_scope")) and has_method("throughput_scope") and bool(call("throughput_scope"))
++		"res://frontier_v45_civic_parallel_fronts_match_candidate.gd":
++			return players.size()==6 and map.hex and map.width==337 and map.radius==168 and has_method("r218_identity") and bool(call("r218_identity"))
++	return false
++
++func r348_military_stop_offer(seat:int,ids:Array)->Dictionary:
++	if not r348_military_stop_scope(seat) or ids.is_empty() or ids.size()>64:return {}
++	var roster:Dictionary={};var active:Array[int]=[];var chosen:Array[int]=[]
++	# All selected actors must be live, owned human military, not workers
++	# or other players. Validate the complete selection before any mutation.
++	for id:Variant in ids:
++		if not id is int or roster.has(id) or id not in players[seat].troop_ids:return {}
++		var a:Dictionary=_actor(seat,int(id))
++		if a.is_empty() or a.kind not in ["spear","bow","horse","armour","siege_crew"] or a.cargo!=0 or a.mode not in ["move","attack","idle"] or not _visible(seat,a.pos):return {}
++		chosen.append(id);roster[id]=true
++		if a.mode in ["move","attack"]:active.append(id)
++	return {"ids":chosen,"active":active}
++
++func r348_stop_military(seat:int,ids:Array)->Array[int]:
++	var offer:=r348_military_stop_offer(seat,ids)
++	if offer.is_empty() or offer.active.is_empty():return []
++	var stopped:Array[int]=[]
++	# There is no yield between full authorization and ordinary path
++	# installation. A nonempty {goal,cells} always accepts in the exact
++	# parent installer; R49 also drops cached traffic state on a new order.
++	# Stopping does not move the actor, spend/refund stock, change health,
++	# reset attack cooldown, toggle fog, cancel a paid production queue,
++	# or detach other members of its former move-only cohort.
++	for id:int in offer.active:
++		var a:Dictionary=_actor(seat,id)
++		_keep_path(a,{"goal":a.pos,"cells":[]})
++		a.mode="idle";a.attack={};a.job=-1
++		stopped.append(id)
++	return stopped
++
+ func _deposit_target(a:Dictionary)->Vector2i:
+ 	var seat:int=a.seat
+ 	if a.job>=0 and a.job<stock.size():
+@@ -1630,6 +1675,91 @@
+ 	_keep_path(a,path)
+ 	return true
+ 
++# R351: bring the existing four-seat assault-frontage behavior to the
++# exact human two/six native routes. Never alter damage, range, target
++# selection or normal acceptance. The extra courtesy routing is local,
++# bounded, current-visible and only used after an ordinary accepted order.
++func _r351_assault_alt(a:Dictionary,target:Dictionary,kind:String,spec:Dictionary,shown:Callable,known:Dictionary,budget:Dictionary)->Dictionary:
++	var steps:int=a.path.size()-a.cursor
++	if steps<0 or steps>50 or int(budget.left)<=0:return {}
++	var reserved:Dictionary={}
++	# Own roster only. Never reserve hostile or hidden actor goals.
++	for id:int in players[a.seat].worker_ids+players[a.seat].troop_ids:
++		if id==a.id:continue
++		var other:Dictionary=_actor(a.seat,id)
++		if other.is_empty():continue
++		if known.has(other.pos):reserved[other.pos]=true
++		if other.mode!="idle" and known.has(other.goal):reserved[other.goal]=true
++	if not reserved.has(a.goal):return {}
++	var goals:Dictionary={}
++	for p:Vector2i in _attack_land(kind,target,spec):
++		if not known.has(p) or reserved.has(p) or not bool(shown.call(p)) or not _free(p):continue
++		if _attack_in_range(kind,target,spec,p):goals[p]=true
++	if goals.is_empty() or not known.has(a.pos):return {}
++	# Native geometry chooses square or axial hex adjacency; bound each
++	# detour to six extra cells and total work across this one group tap.
++	var bound:int=mini(56,steps+6)
++	var dirs:Array=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
++	var q:Array[Vector2i]=[a.pos]
++	var previous:Dictionary={a.pos:a.pos};var depth:Dictionary={a.pos:0}
++	var head:=0
++	while head<q.size() and int(budget.left)>0:
++		var at:Vector2i=q[head];head+=1;budget.left=int(budget.left)-1
++		var length:int=int(depth[at])+1
++		if length>bound:continue
++		for d:Vector2i in dirs:
++			var cell:Vector2i=at+d
++			if previous.has(cell) or reserved.has(cell) or not known.has(cell) or not bool(shown.call(cell)) or not _free(cell):continue
++			previous[cell]=at;depth[cell]=length
++			if goals.has(cell):
++				var route:Array[Vector2i]=[]
++				var p:Vector2i=cell
++				while p!=a.pos:
++					route.append(p);p=previous[p]
++				route.reverse()
++				return {"goal":cell,"cells":route}
++			q.append(cell)
++	return {}
++
++func r351_structure_group_attack(seat:int,ids:Array,kind:String,target_id:int,shown:Callable)->Dictionary:
++	# The four-seat R232 path remains exactly as before. Single military,
++	# workers/mixed cohorts, unit pursuit and old modes use old dispatch.
++	if players.size() not in [2,6] or ids.size()<2 or kind not in ["keep","facility","outpost"] or not shown.is_valid():return {}
++	var offer:=r348_military_stop_offer(seat,ids)
++	if offer.is_empty():return {}
++	for id:int in offer.ids:
++		if not bool(shown.call(people[id].pos)):return {}
++	var target:=_target(kind,target_id)
++	if target.is_empty() or not _visible(seat,target.pos) or not bool(shown.call(target.pos)):return {}
++	if allied(seat,target.owner) or target.data.hp<=0.0:return {}
++	var ordered:Array=offer.ids.duplicate()
++	# Short-range troops pick the contested close frontage before archers.
++	# Normal attack() retains each actual role, cost, reach and cooldown.
++	ordered.sort_custom(func(x:int,y:int):
++		var xr:int=int(unit_spec(people[x].kind).range);var yr:int=int(unit_spec(people[y].kind).range)
++		return xr<yr or (xr==yr and x<y))
++	var result:Dictionary={"accepted":[],"spread":[]}
++	var known:Dictionary={}
++	var known_ready:=false
++	var budget:Dictionary={"left":18000}
++	for id:int in ordered:
++		if not attack(seat,id,kind,target_id):continue
++		result.accepted.append(id)
++		var a:=_actor(seat,id)
++		if a.is_empty() or a.mode!="attack" or a.attack!={"kind":kind,"id":target_id}:continue
++		var spec:=unit_spec(a.kind)
++		# Already in actual range: keep current physical position and firing.
++		if _attack_in_range(kind,target,spec,a.pos):continue
++		if not known_ready:
++			known=_repair_visible_cells(seat);known_ready=true
++		var route:=_r351_assault_alt(a,target,kind,spec,shown,known,budget)
++		# No extra route? Keep ordinary accepted attack and its original path.
++		if route.is_empty():continue
++		var pace:float=a.pace
++		if _keep_path(a,route,false):
++			a.pace=pace;result.spread.append(id)
++	return result
++
+ func _lose_outpost(j:int):
+ 	var s:Dictionary=outposts[j]
+ 	if forward_depot_enabled() and forward_depots.has(s.owner) and forward_depots[s.owner].flag==j:

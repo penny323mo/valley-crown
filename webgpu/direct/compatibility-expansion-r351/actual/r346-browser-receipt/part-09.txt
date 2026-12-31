@@ -1,0 +1,1898 @@
+            ],
+                "id": 1,
+                "kind": "worker",
+                "mode": "build",
+                "path_count": 10,
+                "path_cursor": 0
+              }
+            ],
+            "bank": [
+              131,
+              89,
+              32
+            ],
+            "captured_worker_id": -1,
+            "current_visible_own_sites": [
+              {
+                "actual_current_visible_assigned_builder": {
+                  "cargo": 0,
+                  "cell": [
+                    41,
+                    -115
+                  ],
+                  "goal": [
+                    44,
+                    -108
+                  ],
+                  "id": 1,
+                  "kind": "worker",
+                  "mode": "build",
+                  "path_count": 10,
+                  "path_cursor": 0
+                },
+                "cell": [
+                  45,
+                  -106
+                ],
+                "done": false,
+                "footprint": [
+                  [
+                    46,
+                    -108
+                  ],
+                  [
+                    44,
+                    -107
+                  ],
+                  [
+                    45,
+                    -107
+                  ],
+                  [
+                    46,
+                    -107
+                  ],
+                  [
+                    47,
+                    -107
+                  ],
+                  [
+                    44,
+                    -106
+                  ],
+                  [
+                    45,
+                    -106
+                  ],
+                  [
+                    46,
+                    -106
+                  ],
+                  [
+                    43,
+                    -105
+                  ],
+                  [
+                    44,
+                    -105
+                  ],
+                  [
+                    45,
+                    -105
+                  ],
+                  [
+                    46,
+                    -105
+                  ],
+                  [
+                    44,
+                    -104
+                  ]
+                ],
+                "footprint_count": 13,
+                "id": 5,
+                "kind": "housing",
+                "legacy_pad": false,
+                "native_cost_spec": [
+                  0,
+                  45,
+                  0
+                ],
+                "native_work_duration_spec": 12,
+                "owner": 0,
+                "queue": [],
+                "queue_count": 0,
+                "rally_current_visible_cell": [],
+                "rally_set": false,
+                "work_remaining": 12
+              }
+            ],
+            "pending": "",
+            "picked": [
+              1
+            ],
+            "placement_kind": "housing",
+            "placement_state": "paid",
+            "requested_detail_count": 1,
+            "selected_facility": -1,
+            "site_detail_limit": 4,
+            "tick": 82,
+            "touch_count": 0
+          },
+          "before": {
+            "actor_detail_limit": 12,
+            "actor_rows": [
+              {
+                "cargo": 0,
+                "cell": [
+                  41,
+                  -115
+                ],
+                "goal": [
+                  35,
+                  -120
+                ],
+                "id": 1,
+                "kind": "worker",
+                "mode": "gather",
+                "path_count": 15,
+                "path_cursor": 4
+              }
+            ],
+            "bank": [
+              131,
+              134,
+              32
+            ],
+            "captured_worker_id": -1,
+            "current_visible_own_sites": [],
+            "pending": "housing",
+            "picked": [
+              1
+            ],
+            "placement_kind": "housing",
+            "placement_state": "armed",
+            "requested_detail_count": 1,
+            "selected_facility": -1,
+            "site_detail_limit": 4,
+            "tick": 82,
+            "touch_count": 1
+          },
+          "canceled": false,
+          "device": 0,
+          "index": 0,
+          "logical_point": [
+            791.532104492188,
+            397.477203369141
+          ],
+          "model": "-9223371805345970834",
+          "native_current_visible_ground_cell": [
+            45,
+            -106
+          ],
+          "native_direct_own_actor": {},
+          "native_direct_own_id": -1,
+          "native_entered_ms": 93517,
+          "native_event_instance": "-9223371706981151007",
+          "native_finished_ms": 93962,
+          "pressed": false,
+          "r312_native_paid_transition": {
+            "actual_new_owned_site_append": true,
+            "actual_pay_function_traced": false,
+            "actual_placement_feedback_paid": true,
+            "native_paid_placement_ack": true,
+            "native_payment_contract": "native _build_site appends this site only after _pay succeeds",
+            "native_site": {
+              "actual_current_visible_assigned_builder": {
+                "cargo": 0,
+                "cell": [
+                  41,
+                  -115
+                ],
+                "goal": [
+                  44,
+                  -108
+                ],
+                "id": 1,
+                "kind": "worker",
+                "mode": "build",
+                "path_count": 10,
+                "path_cursor": 0
+              },
+              "cell": [
+                45,
+                -106
+              ],
+              "done": false,
+              "footprint": [
+                [
+                  46,
+                  -108
+                ],
+                [
+                  44,
+                  -107
+                ],
+                [
+                  45,
+                  -107
+                ],
+                [
+                  46,
+                  -107
+                ],
+                [
+                  47,
+                  -107
+                ],
+                [
+                  44,
+                  -106
+                ],
+                [
+                  45,
+                  -106
+                ],
+                [
+                  46,
+                  -106
+                ],
+                [
+                  43,
+                  -105
+                ],
+                [
+                  44,
+                  -105
+                ],
+                [
+                  45,
+                  -105
+                ],
+                [
+                  46,
+                  -105
+                ],
+                [
+                  44,
+                  -104
+                ]
+              ],
+              "footprint_count": 13,
+              "id": 5,
+              "kind": "housing",
+              "legacy_pad": false,
+              "native_cost_spec": [
+                0,
+                45,
+                0
+              ],
+              "native_work_duration_spec": 12,
+              "owner": 0,
+              "queue": [],
+              "queue_count": 0,
+              "rally_current_visible_cell": [],
+              "rally_set": false,
+              "work_remaining": 12
+            },
+            "observed_bank_after": [
+              131,
+              89,
+              32
+            ],
+            "observed_bank_before": [
+              131,
+              134,
+              32
+            ],
+            "observed_bank_delta": [
+              0,
+              45,
+              0
+            ],
+            "observed_bank_delta_matches_cost_spec": true,
+            "payment_inferred_from_bank_delta": false,
+            "requested_cell_equals_actual_site": true,
+            "requested_current_visible_cell": [
+              45,
+              -106
+            ]
+          },
+          "r316_actual_native_placement_feedback_detail": "\u5df2\u4ed8\u6b3e\uff0c\u6751\u6c11\u51fa\u767c\u5efa\u9020\u6c11\u5c45\u3002",
+          "r316_native_visible_placement_footprint": {
+            "actual_native_footprint": [
+              {
+                "blockers": [],
+                "cell": [
+                  46,
+                  -108
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  44,
+                  -107
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  45,
+                  -107
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  46,
+                  -107
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  47,
+                  -107
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  44,
+                  -106
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  45,
+                  -106
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  46,
+                  -106
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  43,
+                  -105
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  44,
+                  -105
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  45,
+                  -105
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  46,
+                  -105
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  44,
+                  -104
+                ]
+              }
+            ],
+            "actual_static_road_cells": [],
+            "cell": [
+              45,
+              -106
+            ],
+            "footprint_count": 13,
+            "full_current_visible": true,
+            "kind": "housing",
+            "known_blocked_cells": 0,
+            "known_reason_detail": "",
+            "known_reason_short": "",
+            "native_legal_permission_claimed": false,
+            "native_local_clear_only": true,
+            "point": [
+              791.532165527344,
+              397.477264404297
+            ]
+          },
+          "route_epoch": 1,
+          "same_native_tick": true,
+          "serial": 2,
+          "viewport": [
+            0,
+            0,
+            960,
+            540
+          ]
+        }
+      ],
+      "actual_no_intervening_action": true,
+      "events": [
+        {
+          "at": 97118.5,
+          "compactAge": 49.5,
+          "compactEpoch": 1,
+          "compactModel": "-9223371805345970834",
+          "compactPicked": [
+            1
+          ],
+          "compactRows": [
+            {
+              "cargo": 0,
+              "cell": [
+                41,
+                -115
+              ],
+              "id": 1,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 1,
+              "point": [
+                520.327697753906,
+                395.601440429688
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                42,
+                -115
+              ],
+              "id": 2,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 2,
+              "point": [
+                536.971984863281,
+                383.832183837891
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                42,
+                -112
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 3,
+              "point": [
+                605.18115234375,
+                396.755706787109
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                37,
+                -107
+              ],
+              "id": 4,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 4,
+              "point": [
+                635.64208984375,
+                477.140991210938
+              ],
+              "stationary_across_ticks": false
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                41,
+                -111
+              ],
+              "id": 5,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 5,
+              "point": [
+                611.273193359375,
+                412.832702636719
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 8,
+              "cell": [
+                47,
+                -117
+              ],
+              "id": 7,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 7,
+              "point": [
+                574.720092773438,
+                316.370330810547
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                38,
+                -114
+              ],
+              "id": 8,
+              "kind": "spear",
+              "mode": "idle",
+              "native_classifier_direct_id": 8,
+              "point": [
+                493.131408691406,
+                435.216827392578
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                39,
+                -106
+              ],
+              "id": 9,
+              "kind": "bow",
+              "mode": "idle",
+              "native_classifier_direct_id": 9,
+              "point": [
+                691.666870117188,
+                457.910369873047
+              ],
+              "stationary_across_ticks": true
+            }
+          ],
+          "compactSequence": 62,
+          "compactTick": 82,
+          "compactViewport": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "domHit": true,
+          "model": "-9223371805345970834",
+          "picked": [
+            1
+          ],
+          "point": [
+            1055.376220703125,
+            529.9696655273438
+          ],
+          "pointerType": "touch",
+          "routeAge": 346.90000000596046,
+          "routeEpoch": 1,
+          "sixAge": 625.2999999970198,
+          "sixModel": "-9223371805345970834",
+          "sixTick": 79,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 97145,
+          "compactAge": 76,
+          "compactEpoch": 1,
+          "compactModel": "-9223371805345970834",
+          "compactPicked": [
+            1
+          ],
+          "compactRows": [
+            {
+              "cargo": 0,
+              "cell": [
+                41,
+                -115
+              ],
+              "id": 1,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 1,
+              "point": [
+                520.327697753906,
+                395.601440429688
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                42,
+                -115
+              ],
+              "id": 2,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 2,
+              "point": [
+                536.971984863281,
+                383.832183837891
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                42,
+                -112
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 3,
+              "point": [
+                605.18115234375,
+                396.755706787109
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                37,
+                -107
+              ],
+              "id": 4,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 4,
+              "point": [
+                635.64208984375,
+                477.140991210938
+              ],
+              "stationary_across_ticks": false
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                41,
+                -111
+              ],
+              "id": 5,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 5,
+              "point": [
+                611.273193359375,
+                412.832702636719
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 8,
+              "cell": [
+                47,
+                -117
+              ],
+              "id": 7,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 7,
+              "point": [
+                574.720092773438,
+                316.370330810547
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                38,
+                -114
+              ],
+              "id": 8,
+              "kind": "spear",
+              "mode": "idle",
+              "native_classifier_direct_id": 8,
+              "point": [
+                493.131408691406,
+                435.216827392578
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                39,
+                -106
+              ],
+              "id": 9,
+              "kind": "bow",
+              "mode": "idle",
+              "native_classifier_direct_id": 9,
+              "point": [
+                691.666870117188,
+                457.910369873047
+              ],
+              "stationary_across_ticks": true
+            }
+          ],
+          "compactSequence": 62,
+          "compactTick": 82,
+          "compactViewport": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "domHit": true,
+          "model": "-9223371805345970834",
+          "picked": [
+            1
+          ],
+          "point": [
+            1055.376220703125,
+            529.9696655273438
+          ],
+          "pointerType": "touch",
+          "routeAge": 373.40000000596046,
+          "routeEpoch": 1,
+          "sixAge": 651.7999999970198,
+          "sixModel": "-9223371805345970834",
+          "sixTick": 79,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "point": [
+        1055.3762207031252,
+        529.969685872396
+      ],
+      "target": {
+        "actor": {
+          "cargo": 0,
+          "cell": [
+            44,
+            -115
+          ],
+          "id": 1,
+          "kind": "worker",
+          "mode": "gather",
+          "native_classifier_direct_id": 1,
+          "point": [
+            570.260314941406,
+            360.293701171875
+          ],
+          "stationary_across_ticks": false
+        },
+        "actual_chosen_ground_goal": {
+          "actualModelTick": 74,
+          "actualSelectedId": 1,
+          "actual_native_local_clear_footprint": {
+            "actual_native_footprint": [
+              {
+                "blockers": [],
+                "cell": [
+                  46,
+                  -108
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  44,
+                  -107
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  45,
+                  -107
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  46,
+                  -107
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  47,
+                  -107
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  44,
+                  -106
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  45,
+                  -106
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  46,
+                  -106
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  43,
+                  -105
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  44,
+                  -105
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  45,
+                  -105
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  46,
+                  -105
+                ]
+              },
+              {
+                "blockers": [],
+                "cell": [
+                  44,
+                  -104
+                ]
+              }
+            ],
+            "actual_static_road_cells": [],
+            "cell": [
+              45,
+              -106
+            ],
+            "footprint_count": 13,
+            "full_current_visible": true,
+            "kind": "housing",
+            "known_blocked_cells": 0,
+            "known_reason_detail": "",
+            "known_reason_short": "",
+            "native_legal_permission_claimed": false,
+            "native_local_clear_only": true,
+            "point": [
+              791.532165527344,
+              397.477264404297
+            ]
+          },
+          "cell": [
+            45,
+            -106
+          ],
+          "css": [
+            1055.3762207031252,
+            529.969685872396
+          ],
+          "logical": [
+            791.532165527344,
+            397.477264404297
+          ],
+          "native_legal_permission_claimed": false
+        },
+        "actual_compact_age_ms": 26.799999997019768,
+        "actual_current_native_local_placement": {
+          "actual_native_footprint": [
+            {
+              "blockers": [],
+              "cell": [
+                46,
+                -108
+              ]
+            },
+            {
+              "blockers": [],
+              "cell": [
+                44,
+                -107
+              ]
+            },
+            {
+              "blockers": [],
+              "cell": [
+                45,
+                -107
+              ]
+            },
+            {
+              "blockers": [],
+              "cell": [
+                46,
+                -107
+              ]
+            },
+            {
+              "blockers": [],
+              "cell": [
+                47,
+                -107
+              ]
+            },
+            {
+              "blockers": [],
+              "cell": [
+                44,
+                -106
+              ]
+            },
+            {
+              "blockers": [],
+              "cell": [
+                45,
+                -106
+              ]
+            },
+            {
+              "blockers": [],
+              "cell": [
+                46,
+                -106
+              ]
+            },
+            {
+              "blockers": [],
+              "cell": [
+                43,
+                -105
+              ]
+            },
+            {
+              "blockers": [],
+              "cell": [
+                44,
+                -105
+              ]
+            },
+            {
+              "blockers": [],
+              "cell": [
+                45,
+                -105
+              ]
+            },
+            {
+              "blockers": [],
+              "cell": [
+                46,
+                -105
+              ]
+            },
+            {
+              "blockers": [],
+              "cell": [
+                44,
+                -104
+              ]
+            }
+          ],
+          "actual_static_road_cells": [],
+          "cell": [
+            45,
+            -106
+          ],
+          "footprint_count": 13,
+          "full_current_visible": true,
+          "kind": "housing",
+          "known_blocked_cells": 0,
+          "known_reason_detail": "",
+          "known_reason_short": "",
+          "native_legal_permission_claimed": false,
+          "native_local_clear_only": true,
+          "point": [
+            791.532165527344,
+            397.477264404297
+          ]
+        },
+        "actual_dom_hit": true,
+        "actual_ground_projection": {
+          "origin_cell": [
+            50,
+            -123
+          ],
+          "origin_point": [
+            488.234161376953,
+            265.397888183594
+          ],
+          "q_axis": [
+            16.6442565917969,
+            -11.7692565917969
+          ],
+          "r_axis": [
+            22.7364501953125,
+            4.30783081054688
+          ]
+        },
+        "actual_local_preview_tick": 74,
+        "aim": {
+          "model": "-9223371805345970834",
+          "native_ms": 91814,
+          "pending": "housing",
+          "picked": [
+            1
+          ],
+          "published_browser_ms": 95449,
+          "route_epoch": 1,
+          "rows": [
+            {
+              "cargo": 0,
+              "cell": [
+                44,
+                -115
+              ],
+              "id": 1,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 1,
+              "point": [
+                570.260314941406,
+                360.293701171875
+              ],
+              "stationary_across_ticks": false
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                45,
+                -115
+              ],
+              "id": 2,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 2,
+              "point": [
+                597.512451171875,
+                360.462127685547
+              ],
+              "stationary_across_ticks": false
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                43,
+                -113
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 3,
+              "point": [
+                599.088989257812,
+                380.678619384766
+              ],
+              "stationary_across_ticks": false
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                40,
+                -110
+              ],
+              "id": 4,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 4,
+              "point": [
+                617.365478515625,
+                428.909759521484
+              ],
+              "stationary_across_ticks": false
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                44,
+                -114
+              ],
+              "id": 5,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 5,
+              "point": [
+                592.996643066406,
+                364.601440429688
+              ],
+              "stationary_across_ticks": false
+            },
+            {
+              "cargo": 8,
+              "cell": [
+                50,
+                -120
+              ],
+              "id": 7,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 7,
+              "point": [
+                556.443481445312,
+                268.139099121094
+              ],
+              "stationary_across_ticks": false
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                38,
+                -114
+              ],
+              "id": 8,
+              "kind": "spear",
+              "mode": "idle",
+              "native_classifier_direct_id": 8,
+              "point": [
+                493.131408691406,
+                435.216827392578
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                39,
+                -106
+              ],
+              "id": 9,
+              "kind": "bow",
+              "mode": "idle",
+              "native_classifier_direct_id": 9,
+              "point": [
+                691.666870117188,
+                457.910369873047
+              ],
+              "stationary_across_ticks": true
+            }
+          ],
+          "schema": "vc-r289-native-current-touch-aim/1",
+          "sequence": 58,
+          "tick": 77,
+          "viewport": [
+            0,
+            0,
+            960,
+            540
+          ]
+        },
+        "dispatch_baseline": {
+          "actual_global_present": false,
+          "last_serial": 0,
+          "model": "-9223371805345970834",
+          "route_epoch": 1
+        },
+        "observed_browser_ms": 95475.79999999702,
+        "point": [
+          1055.3762207031252,
+          529.969685872396
+        ],
+        "route": {
+          "epoch": 1,
+          "model": "-9223371805345970834",
+          "own_selected": [
+            {
+              "cargo": 0,
+              "cell": [
+                45,
+                -115
+              ],
+              "id": 1,
+              "kind": "worker",
+              "mode": "gather",
+              "own": true,
+              "visible_goal": [
+                35,
+                -120
+              ]
+            }
+          ],
+          "sequence": 54
+        }
+      }
+    },
+    "reopen_native_commands": {
+      "before_route_sequence": 24,
+      "events": [
+        {
+          "at": 61017,
+          "compactAge": 168.1000000089407,
+          "compactEpoch": 1,
+          "compactModel": "-9223371805345970834",
+          "compactPicked": [
+            1
+          ],
+          "compactRows": [
+            {
+              "cargo": 0,
+              "cell": [
+                35,
+                -120
+              ],
+              "id": 1,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 1,
+              "point": [
+                306.780426025391,
+                444.677581787109
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                34,
+                -120
+              ],
+              "id": 2,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 2,
+              "point": [
+                290.13623046875,
+                456.446807861328
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 8,
+              "cell": [
+                43,
+                -113
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 3,
+              "point": [
+                599.088989257812,
+                380.678619384766
+              ],
+              "stationary_across_ticks": false
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                59,
+                -109
+              ],
+              "id": 6,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 6,
+              "point": [
+                956.341918945312,
+                209.602279663086
+              ],
+              "stationary_across_ticks": false
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                63,
+                -124
+              ],
+              "id": 7,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 7,
+              "point": [
+                681.872436523438,
+                97.9077529907227
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                38,
+                -114
+              ],
+              "id": 8,
+              "kind": "spear",
+              "mode": "idle",
+              "native_classifier_direct_id": 8,
+              "point": [
+                493.131408691406,
+                435.216827392578
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                39,
+                -106
+              ],
+              "id": 9,
+              "kind": "bow",
+              "mode": "idle",
+              "native_classifier_direct_id": 9,
+              "point": [
+                691.666870117188,
+                457.910369873047
+              ],
+              "stationary_across_ticks": true
+            }
+          ],
+          "compactSequence": 27,
+          "compactTick": 36,
+          "compactViewport": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "domHit": true,
+          "model": "-9223371805345970834",
+          "picked": [
+            1
+          ],
+          "point": [
+            1214.6666259765625,
+            665.3333129882812
+          ],
+          "pointerType": "touch",
+          "routeAge": 172.5,
+          "routeEpoch": 1,
+          "sixAge": 871.4000000059605,
+          "sixModel": "-9223371805345970834",
+          "sixTick": 34,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 61018.20000000298,
+          "compactAge": 169.30000001192093,
+          "compactEpoch": 1,
+          "compactModel": "-9223371805345970834",
+          "compactPicked": [
+            1
+          ],
+          "compactRows": [
+            {
+              "cargo": 0,
+              "cell": [
+                35,
+                -120
+              ],
+              "id": 1,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 1,
+              "point": [
+                306.780426025391,
+                444.677581787109
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                34,
+                -120
+              ],
+              "id": 2,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 2,
+              "point": [
+                290.13623046875,
+                456.446807861328
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 8,
+              "cell": [
+                43,
+                -113
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 3,
+              "point": [
+                599.088989257812,
+                380.678619384766
+              ],
+              "stationary_across_ticks": false
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                59,
+                -109
+              ],
+              "id": 6,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 6,
+              "point": [
+                956.341918945312,
+                209.602279663086
+              ],
+              "stationary_across_ticks": false
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                63,
+                -124
+              ],
+              "id": 7,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 7,
+              "point": [
+                681.872436523438,
+                97.9077529907227
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                38,
+                -114
+              ],
+              "id": 8,
+              "kind": "spear",
+              "mode": "idle",
+              "native_classifier_direct_id": 8,
+              "point": [
+                493.131408691406,
+                435.216827392578
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                39,
+                -106
+              ],
+              "id": 9,
+              "kind": "bow",
+              "mode": "idle",
+              "native_classifier_direct_id": 9,
+              "point": [
+                691.666870117188,
+                457.910369873047
+              ],
+              "stationary_across_ticks": true
+            }
+          ],
+          "compactSequence": 27,
+          "compactTick": 36,
+          "compactViewport": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "domHit": true,
+          "model": "-9223371805345970834",
+          "picked": [
+            1
+          ],
+          "point": [
+            1214.6666259765625,
+            665.3333129882812
+          ],
+          "pointerType": "touch",
+          "routeAge": 173.70000000298023,
+          "routeEpoch": 1,
+          "sixAge": 872.6000000089407,
+          "sixModel": "-9223371805345970834",
+          "sixTick": 34,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "point": [
+        1214.6666666666667,
+        665.3333333333334
+      ],
+      "screenshot_not_input": true
+    },
+    "select_worker_via_native_hud": {
+      "before_route_sequence": 19,
+      "events": [
+        {
+          "at": 55450.09999999404,
+          "compactAge": 48.8999999910593,
+          "compactEpoch": 1,
+          "compactModel": "-9223371805345970834",
+          "compactPicked": [],
+          "compactRows": [
+            {
+              "cargo": 0,
+              "cell": [
+                35,
+                -120
+              ],
+              "id": 1,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 1,
+              "point": [
+                306.780426025391,
+                444.677581787109
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                34,
+                -120
+              ],
+              "id": 2,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 2,
+              "point": [
+                290.13623046875,
+                456.446807861328
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                39,
+                -109
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 3,
+              "point": [
+                623.457885742188,
+                444.986938476562
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                53,
+                -109
+              ],
+              "id": 6,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 6,
+              "point": [
+                856.476684570312,
+                280.217681884766
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                60,
+                -121
+              ],
+              "id": 7,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 7,
+              "point": [
+                700.149291992188,
+                146.139022827148
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                38,
+                -114
+              ],
+              "id": 8,
+              "kind": "spear",
+              "mode": "idle",
+              "native_classifier_direct_id": 8,
+              "point": [
+                493.131408691406,
+                435.216827392578
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                39,
+                -106
+              ],
+              "id": 9,
+              "kind": "bow",
+              "mode": "idle",
+              "native_classifier_direct_id": 9,
+              "point": [
+                691.666870117188,
+                457.910369873047
+              ],
+              "stationary_across_ticks": true
+            }
+          ],
+          "compactSequence": 20,
+          "compactTick": 26,
+          "compactViewport": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "domHit": true,
+          "model": "-9223371805345970834",
+          "picked": [],
+          "point": [
+            752,
+            66
+          ],
+          "pointerType": "touch",
+          "routeAge": 409.3999999910593,
+          "routeEpoch": 1,
+          "sixAge": 850.2000000029802,
+          "sixModel": "-9223371805345970834",
+          "sixTick": 23,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 55452.59999999404,
+          "compactAge": 51.3999999910593,
+          "compactEpoch": 1,
+          "compactModel": "-9223371805345970834",
+          "compactPicked": [],
+          "compactRows": [
+            {
+              "cargo": 0,
+              "cell": [
+                35,
+                -120
+              ],
+              "id": 1,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 1,
+              "point": [
+                306.780426025391,
+                444.677581787109
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                34,
+                -120
+              ],
+              "id": 2,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 2,
+              "point": [
+                290.13623046875,
+                456.446807861328
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                39,
+                -109
+              ],
+              "id": 3,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 3,
+              "point": [
+                623.457885742188,
+                444.986938476562
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                53,
+                -109
+              ],
+              "id": 6,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 6,
+              "point": [
+                856.476684570312,
+                280.217681884766
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                60,
+                -121
+              ],
+              "id": 7,
+              "kind": "worker",
+              "mode": "gather",
+              "native_classifier_direct_id": 7,
+              "point": [
+                700.149291992188,
+                146.139022827148
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                38,
+                -114
+              ],
+              "id": 8,
+              "kind": "spear",
+              "mode": "idle",
+              "native_classifier_direct_id": 8,
+              "point": [
+                493.131408691406,
+                435.216827392578
+              ],
+              "stationary_across_ticks": true
+            },
+            {
+              "cargo": 0,
+              "cell": [
+                39,
+                -106
+              ],
+              "id": 9,
+              "kind": "bow",
+              "mode": "idle",
+              "native_classifier_direct_id": 9,
+              "point": [
+                691.666870117188,
+                457.910369873047
+              ],
+              "stationary_across_ticks": true
+            }
+          ],
+          "compactSequence": 20,
+          "compactTick": 26,
+          "compactViewport": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "domHit": true,
+          "model": "-9223371805345970834",
+          "picked": [],
+          "point": [
+            752,
+            66
+          ],
+          "pointerType": "touch",
+          "routeAge": 411.8999999910593,
+          "routeEpoch": 1,
+          "sixAge": 852.7000000029802,
+          "sixModel": "-9223371805345970834",
+          "sixTick": 23,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "point": [
+        752.0,
+        66.0
+      ],
+      "screenshot_not_input": true
+    },
+    "start_six": {
+      "before_route_sequence": 6,
+      "events": [
+        {
+          "at": 12489.70000000298,
+          "compactAge": null,
+          "compactEpoch": null,
+          "compactModel": null,
+          "compactPicked": null,
+          "compactRows": null,
+          "compactSequence": null,
+          "compactTick": null,
+          "compactViewport": null,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            441.6666564941406,
+            614.1546630859375
+          ],
+          "pointerType": "touch",
+          "routeAge": 413.30000001192093,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerdown"
+        },
+        {
+          "at": 12491.09999999404,
+          "compactAge": null,
+          "compactEpoch": null,
+          "compactModel": null,
+          "compactPicked": null,
+          "compactRows": null,
+          "compactSequence": null,
+          "compactTick": null,
+          "compactViewport": null,
+          "domHit": true,
+          "model": null,
+          "picked": null,
+          "point": [
+            441.6666564941406,
+            614.1546630859375
+          ],
+          "pointerType": "touch",
+          "routeAge": 414.70000000298023,
+          "routeEpoch": 0,
+          "sixAge": null,
+          "sixModel": null,
+          "sixTick": null,
+          "target": "canvas",
+          "trusted": true,
+          "type": "pointerup"
+        }
+      ],
+      "point": [
+        441.6666666666667,
+        614.1546630859374
+      ],
+      "screenshot_not_input": true
+    }
+  }
+}

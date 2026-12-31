@@ -1,0 +1,47 @@
+{
+  "actual_PCK": false,
+  "actual_import": false,
+  "actual_pair_bytes": 3662178,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_workspace_free_after": 238161920,
+  "actual_workspace_free_before": 241836032,
+  "binary_staging_only": true,
+  "both_original_2048x2048": true,
+  "copy_mode": "copy",
+  "future_integration_note": "Both raw map files must be admitted as explicit new exact raw export entries, not .import or UID records; bind only after actual R351 pair admission. Current source, PCK and runtime unchanged.",
+  "new_explicit_raw_export_entries": {
+    "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin": {
+      "actual_staged": true,
+      "adapter_input": "vc-r353-six-original-timber-aux-prep/raw-originals/medieval_wood_arm_2k.jpg.bin",
+      "bytes": 733544,
+      "license": "CC0 1.0",
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_arm_2k.jpg",
+      "sha256": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2",
+      "source_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin": {
+      "actual_staged": true,
+      "adapter_input": "vc-r353-six-original-timber-aux-prep/raw-originals/medieval_wood_nor_gl_2k.jpg.bin",
+      "bytes": 2928634,
+      "license": "CC0 1.0",
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_nor_gl_2k.jpg",
+      "sha256": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56",
+      "source_dimensions": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "new_import_entries": [],
+  "new_uid_entries": [],
+  "no_network_or_remote": true,
+  "same_workspace_device_for_future_immutable_hardlinks": true,
+  "schema": "vc-r353-optional-original-2k-timber/1",
+  "source_files_verified": true,
+  "source_hardlink_across_tmp_workspace_not_possible": true,
+  "source_parent_receipt_sha256": "5d9aa20b849a2e387f93812d51ba8704123c09bf1c8aeb8fecf79c1e75b64873"
+}

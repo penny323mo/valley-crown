@@ -1,0 +1,48 @@
+--- a/frontier_r142_six_detailed_keep.gd
++++ b/frontier_r142_six_detailed_keep.gd
+@@ -8,6 +8,8 @@
+ const Architecture=preload("res://frontier_r82_native_architecture.gd")
+ const R296Court=preload("res://frontier_r296_six_forecourt.gdshader")
+ const R306Caps=preload("res://frontier_r306_six_fort_caps.gd")
++const R351Materials=preload("res://frontier_r351_six_keep_materials.gd")
++var r351_materials=R351Materials.new()
+ var r306_caps=R306Caps.new()
+ const R296_PATH_NORMAL={"path":"res://art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin","bytes":2506245,"sha":"e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"}
+ var r296_view
+@@ -25,6 +27,7 @@
+ var r296_dressed_error:=""
+ 
+ func reset():
++	r351_materials.reset()
+ 	r306_caps.reset()
+ 	_r296_restore_court();_r296_restore_dressed()
+ 	r296_ashlar.reset();r296_dressed_error=""
+@@ -135,8 +138,8 @@
+ 	return is_instance_valid(m) and m.is_visible_in_tree() and m.get_active_material(r.slot)==mat and m.mesh==r.original_mesh and m.global_transform.is_equal_approx(r.original_pose) and m.layers==r.original_layers and m.cast_shadow==r.original_shadow and mat.albedo_texture==v.r70_native_hd.textures.get("fort_wall_diff") and mat.normal_texture==r263_textures.normal and mat.roughness_texture==r263_textures.arm and mat.ao_texture==mat.roughness_texture
+ 
+ func r263_tick(v)->bool:
+-	if not _r296_scope(v):r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false
+-	if not current_visible_detail(v):r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false
++	if not _r296_scope(v):r351_materials.restore();r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false
++	if not current_visible_detail(v):r351_materials.restore();r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false
+ 	var frame:int=Engine.get_process_frames()
+ 	if frame==r296_frame or v.sim.ticks<40:return false
+ 	if not r263_committed and r263_failed.is_empty():
+@@ -173,7 +176,10 @@
+ 	# texture jobs must not delay that visible structural art.
+ 	# One cap job still exclusively owns this lane's process frame.
+ 	if r306_caps.tick(v,self):r296_frame=frame;return true
+-	return _r296_court_tick(v,frame)
++	if _r296_court_tick(v,frame):return true
++	# Existing keep art, paid construction, and native query remain authoritative.
++	if r351_materials.tick(v,self,frame):r296_frame=frame;return true
++	return false
+ 
+ # The inherited V15 six route does not mount the optional compound in its
+ # normal profile. Its actually visible Tevy donor dressed_l1 carries the
+@@ -294,4 +300,5 @@
+ 		dressed_ok=is_instance_valid(node) and node.is_visible_in_tree() and node.mesh==r296_dressed.original_mesh and node.global_transform.is_equal_approx(r296_dressed.pose) and node.layers==r296_dressed.layers and node.cast_shadow==r296_dressed.shadow and node.get_active_material(0)==m and m.albedo_texture==r296_ashlar.textures.get("dressed_diff") and m.normal_texture==r296_ashlar.textures.get("r198_dressed_normal") and m.roughness_texture==r296_ashlar.textures.get("r198_dressed_arm") and m.ao_texture==m.roughness_texture
+ 	result["r296_native_six_masonry_forecourt"]={"actual_dressed_donor_6702_triangles":6702 if dressed_ok else 0,"actual_dressed_original_2k_diffuse_normal_arm":[2048,2048,2048] if dressed_ok else [],"actual_dressed_world_repeats":[r296_dressed.native_repeat,r296_dressed.native_repeat*.20] if dressed_ok else [],"actual_dressed_source_mesh_unchanged":dressed_ok,"dressed_error":r296_dressed_error,"actual_same_curtain_material_slots":curtain_rows.size() if _r263_current(v) and curtain_rows.size()==2 else 0,"actual_original_masonry_2k_slots":r263_rows.size() if _r263_current(v) else 0,"actual_existing_court_bound":ready,"actual_same_paving_mesh_pose":ready,"actual_cobble_diffuse_normal_arm_pixels":[2048,2048,2048] if ready else [],"actual_path_diffuse_normal_pixels":[2048,2048] if ready else [],"actual_existing_terrain_blend":ready,"new_ground_or_query_geometry":false,"actual_raster_verified":false,"reason":r296_error}
+ 	result["r306_six_authentic_coping_gate"]=r306_caps.receipt(v,self)
++	result["r351_native_six_keep_wood_iron"]=r351_materials.receipt(v,self)
+ 	return result

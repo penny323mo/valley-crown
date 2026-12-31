@@ -1,0 +1,25 @@
+{
+  "original_path": "export-receipt.json",
+  "bytes": 664450,
+  "sha256": "d3b1f9bf1211129a9f4fea45b7b403c327d2d6b0a4c542477fd2378309f4fbed",
+  "parts": [
+    {
+      "name": "part-01.txt",
+      "offset": 0,
+      "bytes": 300000,
+      "sha256": "067f83601cd3269355bba8dc618080dc321278ce84f518acee2a0886404436d5"
+    },
+    {
+      "name": "part-02.txt",
+      "offset": 300000,
+      "bytes": 300000,
+      "sha256": "7dc974103e165bf42204f5e37b62482ab543f778d4d7f5117d35e8640fbf4c3e"
+    },
+    {
+      "name": "part-03.txt",
+      "offset": 600000,
+      "bytes": 64450,
+      "sha256": "4bb2f37f90426de46c66c4ac981a7b66a5234f9a5c46b8a8bb82c640fc59c26c"
+    }
+  ]
+}

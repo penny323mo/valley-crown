@@ -1,0 +1,257 @@
+{
+  "R346_prior_actual_browser_receipt_sha256": "33064b8d280e546d39ccbee43e18d7a23504ac94842c7d1c580fa775ea4375cf",
+  "R346_prior_actual_opening_raster": {
+    "actual_pixels": true,
+    "actual_post_route_not_yet_bracketed": false,
+    "actual_pre_draw_age_ms": 22.599999994039536,
+    "actual_pre_route_age_ms": 302.20000000298023,
+    "actual_pre_route_tick": 2,
+    "actual_pre_six_age_ms": 50.70000000298023,
+    "path": "actual-next-six-opening-1280x720.png",
+    "raster": [
+      1280,
+      720
+    ],
+    "sha256": "16789cff4e013cbf920b86d85f11f203a5941fe1993e3cddacaafabd98c5c6a8"
+  },
+  "R353_exact_source_receipt_sha256": "689436b3311e6eb0e044e9011b79849a2f545314c77fda44a5fc9e29c45a5041",
+  "actual_exact_inherited_raw_source_pins": {
+    "art/native-r96-forest/beech-bark-high-source-mips.bin": {
+      "authored_RGBA_mip_raw_bytes": 11184812,
+      "bytes": 2695592,
+      "sha256": "f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6",
+      "source_dimensions": [
+        1024,
+        2048
+      ]
+    },
+    "art/native-r96-forest/beech-bark-normal-original-mips.bin": {
+      "authored_RGBA_mip_raw_bytes": 2796204,
+      "bytes": 708001,
+      "sha256": "11963f45e633f98dbbe413ef0e8c5ccf61d76bb32b96a7e4105fb6c82c8b723c",
+      "source_dimensions": [
+        512,
+        1024
+      ]
+    },
+    "art/native-r96-forest/beech-leaf-rgba8-full-mips.bin": {
+      "authored_RGBA_mip_raw_bytes": 22369620,
+      "bytes": 1747971,
+      "sha256": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4",
+      "source_dimensions": [
+        2048,
+        2048
+      ]
+    }
+  },
+  "actual_exact_packed_auth_total_bytes": 725074,
+  "actual_existing_high_texture_raw_mip_total_bytes": 36350636,
+  "actual_new_import_or_export": false,
+  "actual_prior_R346_pack_sha256": "c268a485cd888c894f5e5d6407e3983bcb99c662d66a5d18ee5d1661f5f76e40",
+  "actual_prior_R346_woodland_progress": {
+    "actual_immediate_six_opening_raster_bracket": {
+      "actual_current_groves": 0,
+      "native_tick": 19,
+      "packed_paths_verified": 0,
+      "pine_state": "ready",
+      "state": "species_auth"
+    },
+    "actual_native_command_reopen": {
+      "actual_current_groves": 0,
+      "native_tick": 29,
+      "packed_paths_verified": 7,
+      "pine_state": "ready",
+      "state": "species_auth"
+    },
+    "actual_native_house_armed": {
+      "actual_current_groves": 2,
+      "native_tick": 54,
+      "packed_paths_verified": 10,
+      "pine_state": "ready",
+      "state": "species"
+    },
+    "actual_native_paid_house_button": {
+      "actual_current_groves": 2,
+      "native_tick": 38,
+      "packed_paths_verified": 10,
+      "pine_state": "ready",
+      "state": "species"
+    },
+    "actual_six_native_active": {
+      "actual_current_groves": 0,
+      "native_tick": 4,
+      "packed_paths_verified": 0,
+      "pine_state": "ready",
+      "state": "decompress"
+    },
+    "reopen_native_commands_events": {
+      "actual_current_groves": 0,
+      "native_tick": 34,
+      "packed_paths_verified": 10,
+      "pine_state": "ready",
+      "state": "species"
+    }
+  },
+  "actual_runtime_or_raster": false,
+  "actual_static_group_plan": [
+    {
+      "bytes": 324766,
+      "count": 4,
+      "paths": [
+        "art/native-r96-forest/tevy-european-beech-lod2-standard.glb.import",
+        ".godot/imported/tevy-european-beech-lod2-standard.glb-ceecf4cc67f6faab70b01e17a67e06db.scn",
+        "art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_color_128.png.import",
+        ".godot/imported/tevy-european-beech-lod2-standard_beech_bark_color_128.png-316768b24708c3f44cbed058ca500902.ctex"
+      ]
+    },
+    {
+      "bytes": 173643,
+      "count": 4,
+      "paths": [
+        "art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png.import",
+        ".godot/imported/tevy-european-beech-lod2-standard_beech_bark_normal_128.png-ac54c91b8468c79af4a96d69c7d4ec14.ctex",
+        "art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_color_512.png.import",
+        ".godot/imported/tevy-european-beech-lod2-standard_beech_leaves_color_512.png-4a46f0a4c0b0226ac8a089929b6ee1fb.ctex"
+      ]
+    },
+    {
+      "bytes": 226665,
+      "count": 2,
+      "paths": [
+        "art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png.import",
+        ".godot/imported/tevy-european-beech-lod2-standard_beech_leaves_normal.png-2c4f7c55eab347c3849a4bfbede57524.ctex"
+      ]
+    }
+  ],
+  "after_sha256": "33454c3f5d35763ce85330d7c425556ed8a8061e25f4df89d018bb043bdaf90b",
+  "auth_group_cap_bytes": 393216,
+  "auth_group_cap_files": 4,
+  "base_actual_import_receipt_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+  "base_actual_source_sha256": "d2091137bcfe21ff37359072f88f846ba445e6164e454cb24bda41fcf7e157f7",
+  "base_existing_file": "frontier_r293_six_woodland.gd",
+  "before_sha256": "2ca6840944cd252ee82779ce5d6a08e3c03976406e0dd015fa9eb682fe0de889",
+  "bounded_one_heavy_work_per_frame": true,
+  "exact_actual_packed_auth_pin_rows": [
+    {
+      "bytes": 195,
+      "kind": "actual_packed_runtime_remap_not_editor_import",
+      "path": "art/native-r96-forest/tevy-european-beech-lod2-standard.glb.import",
+      "sha256": "b4d83e8b2960cc14bc081328e15e82ae840cd034568de7c5864470ee24dc6306"
+    },
+    {
+      "bytes": 284387,
+      "kind": "actual_packed_import",
+      "path": ".godot/imported/tevy-european-beech-lod2-standard.glb-ceecf4cc67f6faab70b01e17a67e06db.scn",
+      "sha256": "93bb967c676c85450694c99b265ee5f2f0837e6659427901c8eeea1846775bd2"
+    },
+    {
+      "bytes": 310,
+      "kind": "actual_packed_runtime_remap_not_editor_import",
+      "path": "art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_color_128.png.import",
+      "sha256": "c879df62a113273dc5f1bc3a7d363c82212bbc00cc07ea6a21b86e90a1d0c26a"
+    },
+    {
+      "bytes": 39874,
+      "kind": "actual_packed_import",
+      "path": ".godot/imported/tevy-european-beech-lod2-standard_beech_bark_color_128.png-316768b24708c3f44cbed058ca500902.ctex",
+      "sha256": "1ee951cb19cde5b38359c18a16807577e2649b9d97d2a3fa64df7fbe8429c52e"
+    },
+    {
+      "bytes": 311,
+      "kind": "actual_packed_runtime_remap_not_editor_import",
+      "path": "art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png.import",
+      "sha256": "b4d6445ed3c47d3de07bd49ad507e79822d2ad6aa999ff074a2a610bdd8a822a"
+    },
+    {
+      "bytes": 25150,
+      "kind": "actual_packed_import",
+      "path": ".godot/imported/tevy-european-beech-lod2-standard_beech_bark_normal_128.png-ac54c91b8468c79af4a96d69c7d4ec14.ctex",
+      "sha256": "2421a9d6ab56aab7152d6d19f22402ac6665e8f31a624f0c2d35afeed5e7b2b6"
+    },
+    {
+      "bytes": 312,
+      "kind": "actual_packed_runtime_remap_not_editor_import",
+      "path": "art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_color_512.png.import",
+      "sha256": "24e51700f3dcd46eefc23aab17a004eb8ea5f25c4469f1e456196ac6b2ab6bcd"
+    },
+    {
+      "bytes": 147870,
+      "kind": "actual_packed_import",
+      "path": ".godot/imported/tevy-european-beech-lod2-standard_beech_leaves_color_512.png-4a46f0a4c0b0226ac8a089929b6ee1fb.ctex",
+      "sha256": "8c9dcb03d3097ff186f4522bd23996ddac1018b9de8018b44ee65e509fda9ddd"
+    },
+    {
+      "bytes": 309,
+      "kind": "actual_packed_runtime_remap_not_editor_import",
+      "path": "art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png.import",
+      "sha256": "186c799bd4378e9414c889191b45cb3c5e1e41ba90ecea449666ae24b3eb5ed9"
+    },
+    {
+      "bytes": 226356,
+      "kind": "actual_packed_import",
+      "path": ".godot/imported/tevy-european-beech-lod2-standard_beech_leaves_normal.png-2c4f7c55eab347c3849a4bfbede57524.ctex",
+      "sha256": "72226f64d891209c321ebe8d2cfbe800205c5445689ae4b9663538346d750af0"
+    }
+  ],
+  "exact_forward_inverse": true,
+  "full_quality_not_claimed_until_actual_R338_binding_and_raster": true,
+  "no_native_gameplay_or_query_change": true,
+  "no_new_assets_downloads_copies": true,
+  "patch": "frontier_r293_six_woodland.gd.patch",
+  "patch_sha256": "ae3379118ef706e6c4a17b50f8a6adc4287a9fdf2a8d414114ba34fd288bdf09",
+  "phone_verified": false,
+  "planned_early_authored_tree_count": 5,
+  "planned_early_authored_triangles": 28540,
+  "planned_early_grove_cap": 1,
+  "planned_early_leaf_original_color_pixels": [
+    2048,
+    2048
+  ],
+  "planned_early_leaf_original_normal_pixels": [
+    512,
+    512
+  ],
+  "planned_early_not_final_HD": true,
+  "planned_final_bark_color_pixels": [
+    1024,
+    2048
+  ],
+  "planned_final_bark_normal_pixels": [
+    512,
+    1024
+  ],
+  "planned_final_grove_cap": 2,
+  "planned_final_max_authored_triangles": 57080,
+  "planned_high_texture_raw_budget_unchanged": true,
+  "planned_provisional_bark_original_fallback_pixels": [
+    128,
+    256
+  ],
+  "planned_same_native_mesh_material_promotion_only": true,
+  "release": false,
+  "schema": "vc-r357-native-six-progressive-authored-beech/1",
+  "source_failure_restores_exact_existing_pine_no_repeat": true,
+  "source_new_files_or_uid": [],
+  "source_only": true,
+  "source_schedule_job_counts_not_time_or_runtime": {
+    "new_first_final_promotion": 23,
+    "new_provisional_first_grove": 12,
+    "new_second_final": 24,
+    "prior_first_final_grove": 28,
+    "prior_second_final": 29
+  },
+  "unchanged_native_scope_fog_footprint_geometry_source_pins": {
+    "R293_MAX_GROVES": "489af42beddbe1156bf76d14a6433b0fcd7221e17718d7639182bf7520a4b0a1",
+    "R353_DENSE_HEIGHTS": "9ca9d36f83e63e898d2f5a8201df6ec5a68c7232b0611134f9b67efccf2ab490",
+    "R353_DENSE_ROOTS": "f643e66821a7666177d46245e11fa01f9478910d62e88cfa96c9445a104d5eaf",
+    "R353_DENSE_TREES": "7adf9e3c7503e91f18e550e6f9b2f50be9b19070adc49db2cf1b7af3c80b3b78",
+    "R353_TREE_TRIANGLES": "505e99c528287c0d451fb59124d9b30ee68eed72092bdffaba5032d0afc764a7",
+    "_r293_fit": "01d6286d20b8609b3083c8d4bb0affab5e053b4ef37f0969cfc68ea880cdf9d3",
+    "_r293_prepare_source_hull": "240194d4053b0f62d2ae36aa58bc878d7e066951a8925c21711e9741836ff691",
+    "_r293_restore": "a5f31f8c796cbd9c453517624dda3837b3ccd1dd62e8c52d393fc137e73e42e2",
+    "_r293_scope": "f05951d5b823873da885982a7fc0a8b0adeb59890d56724e8628fbdf760ce8f3",
+    "_r293_stock": "6dd2b2365bcf4e3bf5c44951e7a1a447d2611e6510eac46f12983b2ac4cef39f",
+    "_r348_plan": "e960a7b78307b014042c7326403750f320d4e889bf34f1a30a24c51526739d96"
+  },
+  "work_paused_during_game_menu_touch_pending_or_orientation_suspension": true
+}

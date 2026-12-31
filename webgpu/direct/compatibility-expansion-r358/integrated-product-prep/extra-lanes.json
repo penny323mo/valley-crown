@@ -1,0 +1,65 @@
+{
+  "lanes": [
+    {
+      "base_actual_import_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+      "files": {
+        "frontier_r293_six_woodland.gd": {
+          "after": "33454c3f5d35763ce85330d7c425556ed8a8061e25f4df89d018bb043bdaf90b",
+          "before": "2ca6840944cd252ee82779ce5d6a08e3c03976406e0dd015fa9eb682fe0de889",
+          "from": "vc-r357-six-progressive-authored-woodland-prep/frontier_r293_six_woodland.gd"
+        }
+      },
+      "guard_pins": {
+        "art/native-r96-forest/beech-bark-high-source-mips.bin": "f2ac7d7c8bf88037e5fc9d4a83cba48cba9a13abb52a854d7b3e00b5af9e90f6",
+        "art/native-r96-forest/beech-bark-normal-original-mips.bin": "11963f45e633f98dbbe413ef0e8c5ccf61d76bb32b96a7e4105fb6c82c8b723c",
+        "art/native-r96-forest/beech-leaf-rgba8-full-mips.bin": "e3fbf3b5880c1029de3518ad7d412f3a8ee096f7b1f1d3f0462eebcb936278d4"
+      },
+      "import_guard_pins": {
+        ".godot/imported/tevy-european-beech-lod2-standard.glb-ceecf4cc67f6faab70b01e17a67e06db.scn": "93bb967c676c85450694c99b265ee5f2f0837e6659427901c8eeea1846775bd2",
+        ".godot/imported/tevy-european-beech-lod2-standard_beech_bark_color_128.png-316768b24708c3f44cbed058ca500902.ctex": "1ee951cb19cde5b38359c18a16807577e2649b9d97d2a3fa64df7fbe8429c52e",
+        ".godot/imported/tevy-european-beech-lod2-standard_beech_bark_normal_128.png-ac54c91b8468c79af4a96d69c7d4ec14.ctex": "2421a9d6ab56aab7152d6d19f22402ac6665e8f31a624f0c2d35afeed5e7b2b6",
+        ".godot/imported/tevy-european-beech-lod2-standard_beech_leaves_color_512.png-4a46f0a4c0b0226ac8a089929b6ee1fb.ctex": "8c9dcb03d3097ff186f4522bd23996ddac1018b9de8018b44ee65e509fda9ddd",
+        ".godot/imported/tevy-european-beech-lod2-standard_beech_leaves_normal.png-2c4f7c55eab347c3849a4bfbede57524.ctex": "72226f64d891209c321ebe8d2cfbe800205c5445689ae4b9663538346d750af0"
+      },
+      "lane": "R357 one provisional genuine 5-tree beech grove only after exact packed auth and original 2048 leaf, original low-res bark fallback explicitly not final; same mesh/pose later genuine material promotion, unchanged geometry/fog/stock",
+      "patch": "vc-r357-six-progressive-authored-woodland-prep/frontier_r293_six_woodland.gd.patch",
+      "patch_sha256": "ae3379118ef706e6c4a17b50f8a6adc4287a9fdf2a8d414114ba34fd288bdf09",
+      "receipt": "vc-r357-six-progressive-authored-woodland-prep/source-receipt.json",
+      "receipt_sha256": "a860426026137c481fef5ef6a17f09b29ef8be69585125cd15e4268581cc2b72",
+      "source_only": true
+    },
+    {
+      "base_actual_import_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+      "files": {
+        "frontier_r46_parallel_fronts_view.gd": {
+          "after": "f9afaf67d590803de84116bbbf6ecb44062d02f284da2d3308d1d756e8ce98c3",
+          "before": "5cf3aa9814c70827fa89efb1ac5c6856fdd1119c86236eab21c3b4651f146eb5",
+          "from": "vc-r356-six-house-construction-stages-prep/frontier_r46_parallel_fronts_view.gd"
+        },
+        "frontier_realm_construction_art.gd": {
+          "after": "c791f6832d5651726bfd6fb6e7accf5bf170c8887da9468db4b363b2e035b308",
+          "before": "7c54a14742f68a024bba09bbe9e9b70a012ac38f5759779d05a16fc8cfdf5e54",
+          "from": "vc-r356-six-house-construction-stages-prep/frontier_realm_construction_art.gd"
+        }
+      },
+      "guard_pins": {
+        "art/native-r102-civic/white_plaster_rough_01_arm_1k.jpg.bin": "a9097eddee7fa503f8baa0f19406a67796d1b9ef6ca4e33d5f4d49298ae48c5f",
+        "art/native-r102-civic/white_plaster_rough_01_diff_2k.jpg.bin": "194545715b5c03e8715cbedf2f3ae9de164789ad7eb6c7a74a640f6483b0a89d",
+        "art/native-r102-civic/white_plaster_rough_01_nor_gl_1k.jpg.bin": "f9d15f0adb27a3cbcffe11bea7a14d486d036b0251e01ec24c3ca0ae05aef54b",
+        "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2",
+        "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+        "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56",
+        "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+        "art/native-r82-architecture/medieval_blocks_03_diff_2k.jpg.bin": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+        "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe"
+      },
+      "lane": "R356 exact paid current native 45W/13-cell/12s house stages visual-only from actual progress: original donor wood/stone/daub roles and source geometry, authentic 2K wood/stone, mixed 2K/1K plaster, no roof until native done",
+      "patch": "vc-r356-six-house-construction-stages-prep/r356-construction-stages.patch",
+      "patch_sha256": "496151f5831f2dda01129a3017d7fee28955050d57afb5abe3c948ecab15237f",
+      "receipt": "vc-r356-six-house-construction-stages-prep/source-receipt.json",
+      "receipt_sha256": "19040963c0f712e375930cc284ea3392f456cb896ed44d557d88e30ca335c18c",
+      "source_only": true
+    }
+  ],
+  "semantic_compatibility": "R357 exact bounded progressive source schedule and one provisional grove (original 2048 leaf, original low-resolution bark explicitly non-final), later same mesh/pose material promotion and two mature grove cap57080 tris; source job count is not measured latency or actual raster. No new assets or texture budget. R356 source-only native paid housing construction stages from exact actual remaining (not wall-clock); 13 current visible cells, actual 45W/12s native spec and builder state unchanged; staged geometry original donor parts, existing 2K wood/stone and mixed plaster maps, no native authority change or actual raster. All five existing modified source paths distinct."
+}

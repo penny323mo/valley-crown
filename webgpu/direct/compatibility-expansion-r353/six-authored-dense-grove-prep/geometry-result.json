@@ -1,0 +1,168 @@
+{
+  "schema": "vc-r353-original-mesh-grove-geometric-analysis/1",
+  "actual_original_glb_sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+  "actual_source_mesh_parts": [
+    {
+      "node": "branches_lod2",
+      "vertices": 1496,
+      "triangles": 1470,
+      "bounds": [
+        [
+          -4.6948989330271615,
+          8.891990661621094,
+          -6.0090954682641495
+        ],
+        [
+          5.4698880611399545,
+          23.165992736816406,
+          6.630455293398427
+        ]
+      ]
+    },
+    {
+      "node": "leaves_lod2",
+      "vertices": 5109,
+      "triangles": 3930,
+      "bounds": [
+        [
+          -6.452722127792697,
+          8.251555442810059,
+          -7.259529629855621
+        ],
+        [
+          7.825581128952365,
+          24.62909507751465,
+          8.206341305881011
+        ]
+      ]
+    },
+    {
+      "node": "trunk_lod2",
+      "vertices": 232,
+      "triangles": 308,
+      "bounds": [
+        [
+          -0.5527792991313651,
+          -0.20000000298023224,
+          -0.6242914156186121
+        ],
+        [
+          0.7609326661739066,
+          17.5,
+          0.6354028538929957
+        ]
+      ]
+    }
+  ],
+  "actual_reference_old_grove_height_m": 3.75808954238892,
+  "radius2_native_cell_count": 19,
+  "native_cell_width_m": 0.85,
+  "stock_cell_union_area_m2": 11.888363730450878,
+  "source_mature_prior_tree_heights_m": [
+    3.701718199253086,
+    3.344699692726139,
+    3.0816334247589143
+  ],
+  "source_candidate_tree_heights_m": [
+    3.701718199253086,
+    3.344699692726139,
+    3.0816334247589143,
+    2.7434053659439117,
+    2.630662679672244
+  ],
+  "candidate_roots_m": [
+    [
+      0,
+      -0.12
+    ],
+    [
+      -0.6,
+      -0.34
+    ],
+    [
+      0.59,
+      -0.36
+    ],
+    [
+      0.61,
+      0.57
+    ],
+    [
+      -0.56,
+      0.61
+    ]
+  ],
+  "prior_trees": 3,
+  "candidate_trees": 5,
+  "prior_triangles_each_grove": 17124,
+  "candidate_triangles_each_grove": 28540,
+  "two_grove_cap_total_triangles": 57080,
+  "max_additional_triangles_two_groves": 22832,
+  "fit_rows": [
+    {
+      "key": 0,
+      "prior_convex_mesh_envelope_union_m2": 5.661955307508449,
+      "candidate_convex_mesh_envelope_union_m2": 6.825946078601423,
+      "relative_growth_pct": 20.55810595236207,
+      "candidate_mask_area_pct": 57.41703596364091,
+      "minimum_outside_cell_separating_axis_m": 0.04980016190395653,
+      "minimum_transformed_trunk_bounds_center_spacing_m": 0.5004886002202051,
+      "fit_each_tree": [
+        0.4414075525880008,
+        0.04980016190395653,
+        0.14815343403302883,
+        0.08522952929060734,
+        0.11415425909708876
+      ]
+    },
+    {
+      "key": 1,
+      "prior_convex_mesh_envelope_union_m2": 5.811610200406073,
+      "candidate_convex_mesh_envelope_union_m2": 6.6739878993921256,
+      "relative_growth_pct": 14.838877165674248,
+      "candidate_mask_area_pct": 56.13882659307739,
+      "minimum_outside_cell_separating_axis_m": 0.10929210503773623,
+      "minimum_transformed_trunk_bounds_center_spacing_m": 0.5776473730460873,
+      "fit_each_tree": [
+        0.5406179995046676,
+        0.10929210503773623,
+        0.2288887500801926,
+        0.1816309549200099,
+        0.2758211136327122
+      ]
+    },
+    {
+      "key": 2,
+      "prior_convex_mesh_envelope_union_m2": 5.750035098967214,
+      "candidate_convex_mesh_envelope_union_m2": 6.818737772088481,
+      "relative_growth_pct": 18.58601999339482,
+      "candidate_mask_area_pct": 57.3564026698052,
+      "minimum_outside_cell_separating_axis_m": 0.12580776832774587,
+      "minimum_transformed_trunk_bounds_center_spacing_m": 0.4990428267061941,
+      "fit_each_tree": [
+        0.5233643404037656,
+        0.15880193284670807,
+        0.12580776832774587,
+        0.14992578128760448,
+        0.18871811215767087
+      ]
+    },
+    {
+      "key": 3,
+      "prior_convex_mesh_envelope_union_m2": 5.71944534909179,
+      "candidate_convex_mesh_envelope_union_m2": 6.92598268395455,
+      "relative_growth_pct": 21.095355602171306,
+      "candidate_mask_area_pct": 58.25850252389506,
+      "minimum_outside_cell_separating_axis_m": 0.13456519462315564,
+      "minimum_transformed_trunk_bounds_center_spacing_m": 0.6780808988500077,
+      "fit_each_tree": [
+        0.46185495710383995,
+        0.13456519462315564,
+        0.23274449962369936,
+        0.23650776794986061,
+        0.1433273750625763
+      ]
+    }
+  ],
+  "limitation": "Convex hull source mesh envelopes, not true opaque coverage, shadows or raster. Runtime refits actual imported hull per tree against actual native current stock mask. No asset or native authority change."
+}

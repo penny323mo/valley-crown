@@ -1,0 +1,32 @@
+{
+  "schema": "vc-r351-native-assault-frontage-source/1",
+  "state": "SOURCE_ONLY",
+  "actual_base_import": "7930706671769f84317e937cce53907e6f75030fd6aacf08637e70877b78d415",
+  "exact_r349_source_receipt_sha256": "5979e7a528fc3affbf050f874ccc73e25a67d30ba13795293f549972e60661d3",
+  "files": {
+    "frontier_team_match.gd": {
+      "before": "8e79fb35a725cadc535e8bfacba4b6ee136127f9e116cde9bf956434c344409e",
+      "after": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+      "bytes": 102730
+    },
+    "frontier_team_view.gd": {
+      "before": "c9efb38c7c0a14a07efcd9886fd2f3f81363f298275eb58cfb09c1d268b39ec3",
+      "after": "e4a798f85f94be66b06ce58dae74529131bde3d5c904e01b4613fddb484e93b2",
+      "bytes": 304092
+    }
+  },
+  "patch_sha256": "9865dbf4342631c713c2fa2a69d96fccaf36b34f7808c2ef5bb3988a138b90d2",
+  "new_uid": false,
+  "static_zero_fuzz_forward_reverse": "PASS",
+  "actual_parse": false,
+  "actual_runtime": false,
+  "actual_capture": false,
+  "change": [
+    "Current two/six native groups attacking visible hostile structures: ordinary attack admission and existing physical role ranges first, shortest-range troops first, stable ID tie.",
+    "Only when accepted approach goal is reserved by an owned current position/goal, seek a distinct current-visible free contact with native square/axial hex topology; per-actor detour at most accepted route + 6 cells, total 18000 BFS expansions per tap.",
+    "If no legal alternative, leave accepted normal path untouched. Actor already in physical attack range remains in position; no new damage, HP, cooldown, charge, resource, fog, save fields, artificial attack mode or target.",
+    "4P existing R232 unchanged; units use existing R341 moving-enemy pursuit; mixed/single/old route selection retains original dispatch."
+  ],
+  "limitation": "Source-only, no claim all alternate contacts always exist, no actual engine parse or proof. This is bounded improvement of contested approach, not a new damage rule or full path collision fix.",
+  "future_witness": "One actual 2P or 6P battle, select >=2 owned military, tap current visible enemy keep/building. Compare native order goals/paths (distinct where free current legal alternate exists), actual HP/cooldowns and paid economy, old route unchanged if no alternate. Inspect raw current screenshot of actual approach. No iPhone or release claim."
+}

@@ -1,0 +1,211 @@
+{
+  "actual_browser": false,
+  "actual_export": false,
+  "actual_import_receipt_sha256": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+  "actual_new_uid_cache_rows": {
+    "res://frontier_r350_six_native_ore.gd": 3944779794454819934,
+    "res://frontier_r351_six_keep_iron.gdshader": 7584630358243883756,
+    "res://frontier_r351_six_keep_materials.gd": 2629364153284339358
+  },
+  "all_prior_405_packed_imports_required_exact": true,
+  "all_prior_810_source_imports_required_exact": true,
+  "changed_shader_pins": {
+    "frontier_r296_six_forecourt.gdshader": {
+      "after": "b710a8ca3a9df4c00d74a1b26976136f0ad6a82f3e856328c31197b589184cb8",
+      "before": "7672abece1aea7126086099fa243eac4f7d9cf56034f95de93ae11d8e8aa51c7",
+      "bytes": 3323,
+      "exact_forward_inverse": true,
+      "from": "vc-r347-six-opening-natural-apron-prep/project/frontier_r296_six_forecourt.gdshader",
+      "lane": "R347 original 366-triangle natural apron early existing 2K path/later actual 2K center",
+      "patch": "vc-r349-integrated-apron-beech-military-stop-prep/frontier_r296_six_forecourt.gdshader.patch",
+      "patch_sha256": "12a3be6185fddca8aa637f03b66284d5babacc2f3733979559a2122eaae8165b"
+    },
+    "frontier_r351_six_keep_iron.gdshader": {
+      "after": "a9af3cf59e6b2068d6cd12da74934a6be31da15505018422eaad90934bc38cf1",
+      "before": null,
+      "bytes": 1284,
+      "exact_forward_inverse": true,
+      "from": "vc-r351-six-keep-original-material-prep/frontier_r351_six_keep_iron.gdshader",
+      "lane": "R351 keep original visual lane merged with preserved R349 natural apron where applicable",
+      "patch": "vc-r352-integrated-product-prep/frontier_r351_six_keep_iron.gdshader.patch",
+      "patch_sha256": "3801ae2c95b06f5ab1b36dfbcd38df1bd242a63d9677b43c20c815d98f48492d"
+    }
+  },
+  "changed_source_pins": {
+    "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin": {
+      "after": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2",
+      "before": null,
+      "bytes": 733544,
+      "exact_forward_inverse": true,
+      "from": "vc-r353-six-original-timber-aux-prep/raw-originals/medieval_wood_arm_2k.jpg.bin",
+      "lane": "original CC0 2048\u00b2 timber auxiliary map; immutable raw .bin packed explicitly, no Godot import or UID",
+      "patch": null,
+      "patch_sha256": null
+    },
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin": {
+      "after": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56",
+      "before": null,
+      "bytes": 2928634,
+      "exact_forward_inverse": true,
+      "from": "vc-r353-six-original-timber-aux-prep/raw-originals/medieval_wood_nor_gl_2k.jpg.bin",
+      "lane": "original CC0 2048\u00b2 timber auxiliary map; immutable raw .bin packed explicitly, no Godot import or UID",
+      "patch": null,
+      "patch_sha256": null
+    },
+    "frontier_grand_controls.gd": {
+      "after": "ed748357bac2f5148c34c4fad652528c0b69037fdd50ee7e49316463d44273a8",
+      "before": "1b4e2c7f6a012e4ec2262b733b35bfec0a9d5c6e04d51761d8a3b525dabb27cf",
+      "bytes": 32060,
+      "exact_forward_inverse": true,
+      "from": "vc-r348-native-military-stop-context-prep/frontier_grand_controls.gd",
+      "lane": "R348 native verified-only military Stop and context command UI; no workers or queues",
+      "patch": "vc-r349-integrated-apron-beech-military-stop-prep/frontier_grand_controls.gd.patch",
+      "patch_sha256": "d080c7230cadb35f6e22b20c9787b4992e13e6c21dad8b92a921c9dc9fea12da"
+    },
+    "frontier_r142_six_detailed_keep.gd": {
+      "after": "b2f703a3799c8b6a201bf677247123e6d2511cec78c0d4b9dc78279c9a8bc663",
+      "before": "0b1f6e5930008fa886caf1a0a324cb9cfe39235cdc509e56f214ea1a281f426e",
+      "bytes": 28476,
+      "exact_forward_inverse": true,
+      "from": "vc-r352-integrated-product-prep/frontier_r142_six_detailed_keep.gd",
+      "lane": "R351 keep original visual lane merged with preserved R349 natural apron where applicable",
+      "patch": "vc-r352-integrated-product-prep/frontier_r142_six_detailed_keep.gd.patch",
+      "patch_sha256": "72c9a48906e61e51581bf3636353a0ef4ad047d8f2097aae0a3b9ac85b6c76e7"
+    },
+    "frontier_r293_six_woodland.gd": {
+      "after": "2ca6840944cd252ee82779ce5d6a08e3c03976406e0dd015fa9eb682fe0de889",
+      "before": "ee32d1e9d4de4329154dfcc5b710946f2cca47151dc77e9ecd0ec8d0161cb7f3",
+      "bytes": 22985,
+      "exact_forward_inverse": true,
+      "from": "vc-r353-six-authored-dense-grove-prep/frontier_r293_six_woodland.gd",
+      "lane": "R348 mature authentic beech preserved as exact fallback, R353 5 genuine same-source trees per qualified native stock (3 fallback)",
+      "patch": "vc-r353-integrated-product-prep/frontier_r293_six_woodland.gd.patch",
+      "patch_sha256": "3a2cd5e52b41d31a3fa2ea636dd88908ea723e5f6193f59ef080e42a92768a16"
+    },
+    "frontier_r296_six_forecourt.gdshader": {
+      "after": "b710a8ca3a9df4c00d74a1b26976136f0ad6a82f3e856328c31197b589184cb8",
+      "before": "7672abece1aea7126086099fa243eac4f7d9cf56034f95de93ae11d8e8aa51c7",
+      "bytes": 3323,
+      "exact_forward_inverse": true,
+      "from": "vc-r347-six-opening-natural-apron-prep/project/frontier_r296_six_forecourt.gdshader",
+      "lane": "R347 original 366-triangle natural apron early existing 2K path/later actual 2K center",
+      "patch": "vc-r349-integrated-apron-beech-military-stop-prep/frontier_r296_six_forecourt.gdshader.patch",
+      "patch_sha256": "12a3be6185fddca8aa637f03b66284d5babacc2f3733979559a2122eaae8165b"
+    },
+    "frontier_r301_six_native_hud.gd": {
+      "after": "026ec78aec49027817e6961386c3705c593d5c58068454e43e534da4768a03b7",
+      "before": "bffe4e6482a22404e786a51225d212600edca3784d9a24162486c213391a3187",
+      "bytes": 17536,
+      "exact_forward_inverse": true,
+      "from": "vc-r346-alternate-six-live-barracks-witness-prep/frontier_r301_six_native_hud.gd",
+      "lane": "R301 native current paid barracks masonry additive passive observer only",
+      "patch": "vc-r346-alternate-six-live-barracks-witness-prep/native-masonry-observer.patch",
+      "patch_sha256": "77fc7b5618aa0ee43b838965c0e30f9ffdf5efbf0a31641b2d51960024233eed"
+    },
+    "frontier_r350_six_native_ore.gd": {
+      "after": "344dd3801fd83b510ae5698cfa68f7242a0a19748617567525ca081889143e04",
+      "before": null,
+      "bytes": 10244,
+      "exact_forward_inverse": true,
+      "from": "vc-r350-six-native-original-ore-prep/frontier_r350_six_native_ore.gd",
+      "lane": "R350 exact original 2048 diffuse +1024 normal/ARM on current own native ore, unchanged native geometry/stock",
+      "patch": "vc-r350-six-native-original-ore-prep/r350-six-original-ore.patch",
+      "patch_sha256": "636457dd628796e82715dd6e63983953b0032eaf306e51e4a439d2d0a99bfa90"
+    },
+    "frontier_r351_six_keep_iron.gdshader": {
+      "after": "a9af3cf59e6b2068d6cd12da74934a6be31da15505018422eaad90934bc38cf1",
+      "before": null,
+      "bytes": 1284,
+      "exact_forward_inverse": true,
+      "from": "vc-r351-six-keep-original-material-prep/frontier_r351_six_keep_iron.gdshader",
+      "lane": "R351 keep original visual lane merged with preserved R349 natural apron where applicable",
+      "patch": "vc-r352-integrated-product-prep/frontier_r351_six_keep_iron.gdshader.patch",
+      "patch_sha256": "3801ae2c95b06f5ab1b36dfbcd38df1bd242a63d9677b43c20c815d98f48492d"
+    },
+    "frontier_r351_six_keep_materials.gd": {
+      "after": "38fafb17eaff033777b7781dac73e80f1aca89a89e661561a58eb7c712eb052e",
+      "before": null,
+      "bytes": 14166,
+      "exact_forward_inverse": true,
+      "from": "vc-r351-six-keep-original-material-prep/frontier_r351_six_keep_materials.gd",
+      "lane": "R351 keep original visual lane merged with preserved R349 natural apron where applicable",
+      "patch": "vc-r352-integrated-product-prep/frontier_r351_six_keep_materials.gd.patch",
+      "patch_sha256": "16128c0d498f33790b0a6624f2a6ed75a0b2355afe149150ec77349c6bab55cd"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "5cf3aa9814c70827fa89efb1ac5c6856fdd1119c86236eab21c3b4651f146eb5",
+      "before": "f398a46fcc10f9769dd1224ed5b993cff49051afb07604ce5c6987b0f3bedd96",
+      "bytes": 57140,
+      "exact_forward_inverse": true,
+      "from": "vc-r350-six-native-original-ore-prep/frontier_r46_parallel_fronts_view.gd",
+      "lane": "R350 exact original 2048 diffuse +1024 normal/ARM on current own native ore, unchanged native geometry/stock",
+      "patch": "vc-r350-six-native-original-ore-prep/r350-six-original-ore.patch",
+      "patch_sha256": "636457dd628796e82715dd6e63983953b0032eaf306e51e4a439d2d0a99bfa90"
+    },
+    "frontier_team_match.gd": {
+      "after": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+      "before": "6bec547938fafc9765d2bd3593e901fce97705789f6b7abce6a0f624deaa5500",
+      "bytes": 102730,
+      "exact_forward_inverse": true,
+      "from": "vc-r351-native-assault-frontage-prep/frontier_team_match.gd",
+      "lane": "R348 military Stop preserved exactly, then R351 native two/six group assault frontage",
+      "patch": "vc-r352-integrated-product-prep/frontier_team_match.gd.patch",
+      "patch_sha256": "d35512a2b2b21a7c41453b196bf7c5d9e70ef46fa5614667e8802e42d3266d47"
+    },
+    "frontier_team_view.gd": {
+      "after": "e4a798f85f94be66b06ce58dae74529131bde3d5c904e01b4613fddb484e93b2",
+      "before": "9a2d7da589c2bcd9126bb4facf21d3dbb333d2aee3976e15a17c71bbf440147c",
+      "bytes": 304092,
+      "exact_forward_inverse": true,
+      "from": "vc-r351-native-assault-frontage-prep/frontier_team_view.gd",
+      "lane": "R348 military Stop preserved exactly, then R351 native two/six group assault frontage",
+      "patch": "vc-r352-integrated-product-prep/frontier_team_view.gd.patch",
+      "patch_sha256": "4f8828a1088b1a3dcdc7516dafa6d10929dae8f79d1eadca2a7b438f9ff9a6b9"
+    },
+    "frontier_v15_civic_crossroads_product_preview_view.gd": {
+      "after": "58eaa2aaa16fa9fa6b851178907541c79759c259e14098e649d59b13c2b7a9c0",
+      "before": "475872cca1ef2153159d322a0c4d958e70c80de8d7260581c7976b31cee66d47",
+      "bytes": 10748,
+      "exact_forward_inverse": true,
+      "from": "vc-r350-six-native-original-ore-prep/frontier_v15_civic_crossroads_product_preview_view.gd",
+      "lane": "R350 exact original 2048 diffuse +1024 normal/ARM on current own native ore, unchanged native geometry/stock",
+      "patch": "vc-r350-six-native-original-ore-prep/r350-six-original-ore.patch",
+      "patch_sha256": "636457dd628796e82715dd6e63983953b0032eaf306e51e4a439d2d0a99bfa90"
+    }
+  },
+  "default_web": [
+    2,
+    4
+  ],
+  "expected_changed_compiled_existing_count": 8,
+  "expected_changed_raw_shader_count": 1,
+  "expected_compiled_count": 752,
+  "expected_new_compiled_helpers_count": 2,
+  "expected_new_raw_asset_count": 2,
+  "expected_new_raw_shader_count": 1,
+  "expected_raw_art_binary_count": 80,
+  "expected_raw_art_count": 149,
+  "expected_raw_shader_count": 45,
+  "expected_uid_count": 1201,
+  "explicit_private_web": [
+    2,
+    4,
+    6
+  ],
+  "new_original_raw_asset_pins": {
+    "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2",
+    "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56"
+  },
+  "new_original_raw_receipt_sha256": "dc46715442b3d4fdffbe5ce23ca0f023a07c82e1f9e798840f9279d6274ca16a",
+  "no_new_launch_flags": true,
+  "old_uid_count": 1198,
+  "previous_compiled_count": 750,
+  "previous_raw_art_binary_count": 78,
+  "previous_raw_art_count": 147,
+  "previous_raw_shader_count": 44,
+  "prior_actual_export_receipt_sha256": "d3b1f9bf1211129a9f4fea45b7b403c327d2d6b0a4c542477fd2378309f4fbed",
+  "prior_actual_pack_sha256": "c268a485cd888c894f5e5d6407e3983bcb99c662d66a5d18ee5d1661f5f76e40",
+  "public": false,
+  "schema": "vc-r354-private-next-pck-source-only-plan/1",
+  "source_overlay_receipt_sha256": "bdb002ea9e9047726b42fc7f216a9d5c6ff6b7aa5b188b945898a95f48118682"
+}

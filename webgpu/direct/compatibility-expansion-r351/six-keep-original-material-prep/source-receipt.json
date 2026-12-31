@@ -1,0 +1,370 @@
+{
+  "actual_full_keep_2k": false,
+  "actual_import": false,
+  "actual_phone": false,
+  "actual_render_or_screenshot": false,
+  "actual_runtime": false,
+  "base_actual_export_receipt_sha256": "d3b1f9bf1211129a9f4fea45b7b403c327d2d6b0a4c542477fd2378309f4fbed",
+  "base_actual_import_receipt_sha256": "7930706671769f84317e937cce53907e6f75030fd6aacf08637e70877b78d415",
+  "base_actual_pck_sha256": "c268a485cd888c894f5e5d6407e3983bcb99c662d66a5d18ee5d1661f5f76e40",
+  "base_actual_source_files_sha256": "49b4ffb42fe68acd0d6a181e505706df0cedb86d4f630e3d0b73aa68b7be5889",
+  "candidate_exact_current_R346_packed_raw_maps": {
+    "iron_color": {
+      "actual_r346_raw_packed": true,
+      "bytes": 2474375,
+      "license": "ambientCG CC0",
+      "original_source_not_upscaled": true,
+      "path": "art/native-r170-helmet/Metal053A_2K-JPG_Color.jpg.bin",
+      "publisher_archive_member_crc32": "7acaf397",
+      "sample_mean": [
+        194.64442,
+        198.38293,
+        199.15586
+      ],
+      "sha256": "60a0d63db9c2c3b47ff304d4c25e08de60081fce72357df33e89b5933d99350c",
+      "source_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "iron_metalness": {
+      "actual_r346_raw_packed": true,
+      "bytes": 123834,
+      "license": "ambientCG CC0",
+      "original_source_not_upscaled": true,
+      "path": "art/native-r170-helmet/Metal053A_2K-JPG_Metalness.jpg.bin",
+      "publisher_archive_member_crc32": "ba369fac",
+      "sample_mean": [
+        254.88434
+      ],
+      "sha256": "cf972a463225331ad37419d873e5077bf0c5a9978eebd98f2bed2aacd5ee3bc4",
+      "source_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "iron_normalgl": {
+      "actual_r346_raw_packed": true,
+      "bytes": 1195811,
+      "license": "ambientCG CC0",
+      "original_source_not_upscaled": true,
+      "path": "art/native-r170-helmet/Metal053A_2K-JPG_NormalGL.jpg.bin",
+      "publisher_archive_member_crc32": "fc430491",
+      "sample_mean": [
+        127.72789,
+        127.26996,
+        254.7176
+      ],
+      "sha256": "9a5dcecbac6d8ff8d8f2e7f1d4f4f2d9698b75d6d2ecce22f1fcaed7df449bf7",
+      "source_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "iron_roughness": {
+      "actual_r346_raw_packed": true,
+      "bytes": 1451017,
+      "license": "ambientCG CC0",
+      "original_source_not_upscaled": true,
+      "path": "art/native-r170-helmet/Metal053A_2K-JPG_Roughness.jpg.bin",
+      "publisher_archive_member_crc32": "d5995062",
+      "sample_mean": [
+        25.5468
+      ],
+      "sha256": "d6f63e5522620485f83763c900d0ebe3600fa35f52e66650c8f1d75d55122138",
+      "source_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "wood_arm": {
+      "actual_r346_raw_packed": true,
+      "bytes": 569729,
+      "license": "CC0 1.0",
+      "original_source_not_upscaled": false,
+      "path": "art/native-r80-paid-halls/medieval_wood_arm_r66_1k.jpg.bin",
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_arm_2k.jpg",
+      "sample_mean": [
+        185.95207,
+        136.5361,
+        2.33807
+      ],
+      "sha256": "24c4fe3f0089cc554763e730ba74dd859708524d2fb5fdc7ed6b5b8f67c55095",
+      "source_dimensions": [
+        1024,
+        1024
+      ]
+    },
+    "wood_diff": {
+      "actual_r346_raw_packed": true,
+      "bytes": 3034644,
+      "license": "CC0 1.0",
+      "original_source_not_upscaled": true,
+      "path": "art/native-r80-paid-halls/medieval_wood_diff_2k.jpg.bin",
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_diff_2k.jpg",
+      "sample_mean": [
+        114.88788,
+        103.50859,
+        92.36204
+      ],
+      "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "source_dimensions": [
+        2048,
+        2048
+      ]
+    },
+    "wood_normal": {
+      "actual_r346_raw_packed": true,
+      "bytes": 911787,
+      "license": "CC0 1.0",
+      "original_source_not_upscaled": false,
+      "path": "art/native-r80-paid-halls/medieval_wood_nor_gl_r66_1k.jpg.bin",
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_nor_gl_2k.jpg",
+      "sample_mean": [
+        107.32125,
+        98.4964,
+        244.43191
+      ],
+      "sha256": "2e030a3d124249ba6e5a9f7bd4b44c59dd612e33502597dbb5452cfb3e1d9d99",
+      "source_dimensions": [
+        1024,
+        1024
+      ]
+    }
+  },
+  "changes_affect_native_geometry_or_rules": false,
+  "exact_authored_roles_and_decoded_uv": {
+    "body_iron": {
+      "actual_fit_from_r342_native": 0.112970984769351,
+      "material": "iron_l1",
+      "planned_uv_scale": 0.28,
+      "source_fit_estimated_repeats_per_world_m": 17.694513275783773,
+      "source_geometry_area": 1.3654195450460822,
+      "source_uv_area": 5.45603548431427,
+      "source_vertex_colors_present": true,
+      "target_repeats_per_world_m": 4.954463717219457,
+      "triangles": 24,
+      "uv_non_degenerate_triangles": 24
+    },
+    "body_wood": {
+      "actual_fit_from_r342_native": 0.112970984769351,
+      "material": "wood_l1",
+      "planned_uv_scale": 0.18,
+      "source_fit_estimated_repeats_per_world_m": 8.853749432899853,
+      "source_geometry_area": 24.319452970302493,
+      "source_uv_area": 24.32999865531906,
+      "source_vertex_colors_present": true,
+      "target_repeats_per_world_m": 1.5936748979219735,
+      "triangles": 48,
+      "uv_non_degenerate_triangles": 48
+    },
+    "portcullis_iron": {
+      "actual_fit_from_r342_native": 0.112970984769351,
+      "material": "iron_l1",
+      "planned_uv_scale": 0.28,
+      "source_fit_estimated_repeats_per_world_m": 17.59734776715515,
+      "source_geometry_area": 0.336876292083287,
+      "source_uv_area": 1.3313698293265759,
+      "source_vertex_colors_present": true,
+      "target_repeats_per_world_m": 4.9272573748034425,
+      "triangles": 60,
+      "uv_non_degenerate_triangles": 60
+    },
+    "portcullis_wood": {
+      "actual_fit_from_r342_native": 0.112970984769351,
+      "material": "wood_l1",
+      "planned_uv_scale": 0.18,
+      "source_fit_estimated_repeats_per_world_m": 8.853784543190136,
+      "source_geometry_area": 18.391891765946955,
+      "source_uv_area": 18.40001300543618,
+      "source_vertex_colors_present": true,
+      "target_repeats_per_world_m": 1.5936812177742243,
+      "triangles": 180,
+      "uv_non_degenerate_triangles": 180
+    }
+  },
+  "frame_policy": "R142 existing court/caps first; one 2K/1K upload per free frame; exact role guard before any decode; all four overrides atomic; restore on authority loss; no identical failure retries",
+  "hardlink_possible": false,
+  "immutable_existing_pack_map_inputs_reused": true,
+  "new_source_files": {
+    "frontier_r351_six_keep_iron.gdshader": "a9af3cf59e6b2068d6cd12da74934a6be31da15505018422eaad90934bc38cf1",
+    "frontier_r351_six_keep_materials.gd": "38fafb17eaff033777b7781dac73e80f1aca89a89e661561a58eb7c712eb052e"
+  },
+  "new_uid_sidecars_pending_actual_Godot_import": [
+    "frontier_r351_six_keep_materials.gd",
+    "frontier_r351_six_keep_iron.gdshader"
+  ],
+  "old_packed_donor_textures_without_per_role_live_binding": {
+    "iron_l1": {
+      "color": {
+        "actual_import_dimensions": [
+          64,
+          64
+        ],
+        "packed_import_path": ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_color.png-0a03be7797238955be00a68b8d7dccbe.ctex",
+        "packed_import_sha256": "4847648d070f8a22479af216b855c2af09789ecaea35ac23ebe2c5b6063da5fb",
+        "source_color_mean": [
+          38.74609,
+          35.75781,
+          31.89453,
+          255.0
+        ],
+        "source_image_sha256": "a385cc680076462af322a7b8bf8ed7299ea0317d80a3e97b656bb7365a59d759"
+      },
+      "normal": {
+        "actual_import_dimensions": [
+          64,
+          64
+        ],
+        "packed_import_path": ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_normal.png-013b374aec2ed964ae96a904767040f6.ctex",
+        "packed_import_sha256": "0578c88101dc451f468b81f10ea17b774772d60520a0fe229bca81b15b83b819",
+        "source_color_mean": [
+          127.52002,
+          127.51001,
+          255.0,
+          255.0
+        ],
+        "source_image_sha256": "d191557b9198a16344f30d322046531496c8b57be74dccc2730849f51a54664e"
+      },
+      "orm": {
+        "actual_import_dimensions": [
+          64,
+          64
+        ],
+        "packed_import_path": ".godot/imported/tevy-castle-keep-lod1-standard_iron_l1_orm.png-8bb37533d4169f85c57bea1e3620ecf1.ctex",
+        "packed_import_sha256": "429f43605a6f0ecb9af8ba628521f694cf27ce771adcc1096166c90800b1e25c",
+        "source_color_mean": [
+          255.0,
+          156.88257,
+          146.00903,
+          255.0
+        ],
+        "source_image_sha256": "c8e6daa64c8937b6dc7659beaa5c0e13716a52d18653e307fd8977a724167a90"
+      }
+    },
+    "wood_l1": {
+      "color": {
+        "actual_import_dimensions": [
+          128,
+          128
+        ],
+        "packed_import_path": ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_color.png-1eeb61d7ca173f1d1ebcd8e19fcf29fb.ctex",
+        "packed_import_sha256": "b58ee3c4061716298324d1b141b561ce2c307222df9cfa4c31578885f704b21f",
+        "source_color_mean": [
+          66.07874,
+          49.34827,
+          33.44788,
+          255.0
+        ],
+        "source_image_sha256": "d707b79710961dc557dcb57479c5423cd413b58780fb94ae149fee56841242b0"
+      },
+      "normal": {
+        "actual_import_dimensions": [
+          128,
+          128
+        ],
+        "packed_import_path": ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_normal.png-daaf98ecd060e98370419a660571dcdf.ctex",
+        "packed_import_sha256": "3d5e9ca70a49158daf322dc287e3a38f27c53f2430b015222b97d6a5541c3504",
+        "source_color_mean": [
+          127.42682,
+          127.44666,
+          254.83722,
+          255.0
+        ],
+        "source_image_sha256": "fed6e8a4758a4d5fc6100c9188d1a053326257bf56329dc8b0a6ea820a647bb2"
+      },
+      "orm": {
+        "actual_import_dimensions": [
+          128,
+          128
+        ],
+        "packed_import_path": ".godot/imported/tevy-castle-keep-lod1-standard_wood_l1_orm.png-5c3e8273de095823f0579a5b775ae5f4.ctex",
+        "packed_import_sha256": "fa305f4012831ecc7ad908811f9360e808bb33be432209a5cd4534a1e8db5f74",
+        "source_color_mean": [
+          255.0,
+          198.98627,
+          0.0,
+          255.0
+        ],
+        "source_image_sha256": "182937128b2d3062c336c6444416e110f89cb370ff61b10ec5651efe2142a300"
+      }
+    }
+  },
+  "optional_future_binary_bytes": 3662178,
+  "optional_future_unpacked_original_2k_wood_aux": {
+    "arm": {
+      "actual_r346_packed": false,
+      "actual_source_dimensions": [
+        2048,
+        2048
+      ],
+      "bytes": 733544,
+      "existing_original_cloud_file": "/tmp/vc-r66-prep/architecture-materials/official-2k/medieval_wood_arm_2k.jpg",
+      "future_native_path": "art/native-r80-paid-halls/medieval_wood_arm_2k.jpg.bin",
+      "license": "CC0 1.0",
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_arm_2k.jpg",
+      "same_device_as_workspace": false,
+      "sha256": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2"
+    },
+    "normal": {
+      "actual_r346_packed": false,
+      "actual_source_dimensions": [
+        2048,
+        2048
+      ],
+      "bytes": 2928634,
+      "existing_original_cloud_file": "/tmp/vc-r66-prep/architecture-materials/official-2k/medieval_wood_nor_gl_2k.jpg",
+      "future_native_path": "art/native-r80-paid-halls/medieval_wood_nor_gl_2k.jpg.bin",
+      "license": "CC0 1.0",
+      "provider_source_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_wood/medieval_wood_nor_gl_2k.jpg",
+      "same_device_as_workspace": false,
+      "sha256": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56"
+    }
+  },
+  "planned_bands": {
+    "iron_packed_originals": [
+      2048,
+      2048,
+      2048,
+      2048
+    ],
+    "metallic_base_remapped": 0.57,
+    "raw_iron_mean_diffuse_calibration_note": "authentic Metal053A color source bright; calibrated linear pigment keeps authored dark forged iron, not mirror polish",
+    "roughness_calibration_midpoint": 0.62,
+    "timber_packed_maps": [
+      2048,
+      1024,
+      1024
+    ],
+    "wood_aux_original_2k_available_outside_pack": true
+  },
+  "prior_actual_R342_native_current_model_role_counts": {
+    "dark_l1": 1260,
+    "dressed_l1": 6702,
+    "iron_l1": 84,
+    "lead_l1": 94,
+    "stone_l1": 7232,
+    "wood_l1": 228
+  },
+  "prior_actual_R342_source_fit": 0.112970984769351,
+  "release": false,
+  "schema": "vc-r351-native-six-keep-source-only/1",
+  "secret_or_external_io": false,
+  "source_changes": {
+    "R346": {
+      "after": "e8d436a25d745d100bde7a27048d16797569143817a0f4d1220203ca4d6c376d",
+      "before": "0b1f6e5930008fa886caf1a0a324cb9cfe39235cdc509e56f214ea1a281f426e",
+      "patch": "frontier_r142_six_detailed_keep.gd.patch",
+      "patch_sha256": "f237d56aee5cb9e330801038207f6aaccff7874a40926a90db223f3ef1afde39"
+    },
+    "R349": {
+      "after": "b2f703a3799c8b6a201bf677247123e6d2511cec78c0d4b9dc78279c9a8bc663",
+      "before": "2f6383e24714e26f5a83b6ad0a3eea05195216bbc76de7c6b15f361574e2a185",
+      "exact_forward_inverse": true,
+      "patch": "r349-frontier_r142_six_detailed_keep.gd.patch",
+      "patch_sha256": "390a582ec6e40bbc3d07ec19442d802570271c3169b92c46d63ccc45f0cecf36"
+    }
+  },
+  "source_only": true,
+  "strict_scope": "existing R142 current own 6P visible native Warden keep only, existing query unchanged; four exact roles separate from dressed/stone/lead/dark"
+}

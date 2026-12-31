@@ -1,0 +1,131 @@
+{
+  "schema": "vc-r356-original-paid-house-stage-geometry-source/1",
+  "actual_R109_source_introspection_sha256": "393807f784a88018547d75c61f7a71d116271aa4be3b5d455ab2f896546b259d",
+  "actual_source_scene_sha256": "fc8f0ca643739df53fa870f1ea8c6e630d7a688bf9dc7bfade6603472bb5813e",
+  "actual_R346_paid_house_receipt_sha256": "33064b8d280e546d39ccbee43e18d7a23504ac94842c7d1c580fa775ea4375cf",
+  "actual_native_paid_cell": [
+    45,
+    -106
+  ],
+  "actual_native_paid_relative_13_cells": [
+    [
+      1,
+      -2
+    ],
+    [
+      -1,
+      -1
+    ],
+    [
+      0,
+      -1
+    ],
+    [
+      1,
+      -1
+    ],
+    [
+      2,
+      -1
+    ],
+    [
+      -1,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      -2,
+      1
+    ],
+    [
+      -1,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      -1,
+      2
+    ]
+  ],
+  "candidate_authored_stage_scale": 0.2,
+  "completed_house_scale_reference": 0.2688,
+  "source_role_fit": [
+    {
+      "source": "body_daub",
+      "actual_native_source_triangles": 520,
+      "all_source_aabb_corners_inside_actual_paid_mask": true,
+      "min_outside_cell_separating_axis_m": 0.2389967924253018
+    },
+    {
+      "source": "body_dressed",
+      "actual_native_source_triangles": 24,
+      "all_source_aabb_corners_inside_actual_paid_mask": true,
+      "min_outside_cell_separating_axis_m": 0.05105533446377075
+    },
+    {
+      "source": "body_oak",
+      "actual_native_source_triangles": 964,
+      "all_source_aabb_corners_inside_actual_paid_mask": true,
+      "min_outside_cell_separating_axis_m": 0.05070795954308194
+    },
+    {
+      "source": "body_plank",
+      "actual_native_source_triangles": 32,
+      "all_source_aabb_corners_inside_actual_paid_mask": true,
+      "min_outside_cell_separating_axis_m": 0.23599681912818316
+    },
+    {
+      "source": "body_stone",
+      "actual_native_source_triangles": 90,
+      "all_source_aabb_corners_inside_actual_paid_mask": true,
+      "min_outside_cell_separating_axis_m": 0.03499679624000018
+    },
+    {
+      "source": "R94StaticWoodCombined",
+      "actual_native_source_triangles": 92,
+      "all_source_aabb_corners_inside_actual_paid_mask": true,
+      "min_outside_cell_separating_axis_m": 0.3084262914314695
+    }
+  ],
+  "generated_staged_prop_geometry_fit": [
+    {
+      "role": "wood_stock",
+      "boxes": 9,
+      "triangles": 108,
+      "actual_geometry_bounds_fit": true,
+      "min_outside_cell_separating_axis_m": 0.39374640661738314
+    },
+    {
+      "role": "stone_stock",
+      "boxes": 6,
+      "triangles": 72,
+      "actual_geometry_bounds_fit": true,
+      "min_outside_cell_separating_axis_m": 0.37068116257337236
+    },
+    {
+      "role": "plinth",
+      "boxes": 32,
+      "triangles": 384,
+      "actual_geometry_bounds_fit": true,
+      "min_outside_cell_separating_axis_m": 0.32149545762236387
+    }
+  ],
+  "source_authored_visible_triangle_max": 1722,
+  "maximum_mounted_triangles": 2286,
+  "max_current_houses": 3,
+  "limitation": "Conservative source mesh AABB/actual paid footprint geometry math only. Runtime refits each exact immutable mesh; no raster or actual scene admission."
+}

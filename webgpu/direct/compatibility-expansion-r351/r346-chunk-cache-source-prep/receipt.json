@@ -1,0 +1,99 @@
+{
+  "actual_browser": false,
+  "actual_ci": false,
+  "actual_cold_pack_bytes": 275687148,
+  "actual_cold_pack_wasm_bytes": 313387814,
+  "actual_current_chunks": 38,
+  "actual_materialized_chunks": false,
+  "actual_network_reuse": false,
+  "actual_phone": false,
+  "actual_prior_anchor_plan_reproduced": true,
+  "actual_prior_anchor_plan_sha256": "a78582187ed6faea14e7daaa0d027657992933831f31c608434d79e05ef37ceb",
+  "actual_prior_chunks": 38,
+  "actual_public": false,
+  "actual_r342_adopted_manifest_sha256": "e169366a5d0d4d85e1a2f49540019b62e9dbdcb12c00e03b2b770ae67dbfb170",
+  "actual_r342_pack_sha256": "953265a92cf2b2102150fe7881de06757d7dfba755b38b6f57d1d9738f6ea560",
+  "actual_r342_stage_sha256": "47fcaa6198324dd6d33a390650a20b1e782309f6bc1f71147276f7ed5e32e661",
+  "actual_r346_adopted_manifest_sha256": "1e5806010688eba7639e267279858200b528c69a665a7d3ccf15bf59f24a9579",
+  "actual_r346_pack_sha256": "c268a485cd888c894f5e5d6407e3983bcb99c662d66a5d18ee5d1661f5f76e40",
+  "actual_r346_stage_sha256": "4d2dfe7432b1a7f618a891190c69a8b1ecf5d1b5ad231b115ad85cec0a450440",
+  "actual_readonly_extent_hashes_verified": true,
+  "actual_synthetic_cache_witness_sha256": "e5f5e1dd687717a7013d2458173b1cbbf8c5b3710725e878f188fe715c9a1e26",
+  "actual_wasm_bytes": 37700666,
+  "anchor_comparison": {
+    "actual_network_reuse": false,
+    "current_cold_pack_bytes": 275687148,
+    "potential_warm_new_pack_bytes": 2745292,
+    "shared_bytes": 272941856,
+    "shared_fraction": 0.9900420022481425,
+    "shared_hash_and_size_count": 32
+  },
+  "candidate_local_boot_syntax_pass": true,
+  "candidate_manifest_sha256": "dd83f3cade5c2bbd6690a992f354275bb5587ee422ed0ba5c10e61c0dcebfd33",
+  "exact_plan_sha256": "fa73b87ba580f0248bc23a99256924f22c20fe27f1e6efc3f7c2ff93883afe69",
+  "files": {
+    "candidate/frontier-four-r346-native-playable-private.html": {
+      "bytes": 2995,
+      "sha256": "fd1163bc8fd78cd062f8272c082069bb913b1367b103c1acfcdaa9382650a64d"
+    },
+    "candidate/latest-index.html": {
+      "bytes": 534,
+      "sha256": "fe908749a4863d202e3893854ae154d9a6919cd02a350b92ea06d3edd095b097"
+    },
+    "candidate/latest.mjs": {
+      "bytes": 3305,
+      "sha256": "6bb65ece4f40d9d9291401fbe43b73edf70c3c3c09a86621718d31b3147a7e36"
+    },
+    "candidate/native-only-manifest.json": {
+      "bytes": 19163,
+      "sha256": "dd83f3cade5c2bbd6690a992f354275bb5587ee422ed0ba5c10e61c0dcebfd33"
+    },
+    "candidate/passive-host-source.json": {
+      "bytes": 578,
+      "sha256": "eae31af3cdb3d1213389eb6fedd9e546aec8eff205a1e1defe6b034328e9dbcc"
+    },
+    "candidate/release-files-required.json": {
+      "bytes": 1587,
+      "sha256": "5b3c049c3332cb3287a23bcdfa890ed128e419e4b2232e4373e1a7deb3471a53"
+    },
+    "candidate/runtime/native-only-boot.mjs": {
+      "bytes": 13275,
+      "sha256": "0e517f20cc3581c4db289fcac5998bb3ea77aa648b3dc1e5f8f5d7e8d9350421"
+    },
+    "candidate/runtime/r83-startup-admission.mjs": {
+      "bytes": 26113,
+      "sha256": "29ed118334e1c6033b7ec10eda44b8bde12195ae476d116f82753e403658ed02"
+    },
+    "chunk-assembly.mjs": {
+      "bytes": 4246,
+      "sha256": "7e15355b3509152f8e3f9e9c6310ad8d2e5162324a349be8c8807a02fcfbb513"
+    },
+    "chunk-plan.json": {
+      "bytes": 10258,
+      "sha256": "fa73b87ba580f0248bc23a99256924f22c20fe27f1e6efc3f7c2ff93883afe69"
+    },
+    "latest-selector.candidate.json": {
+      "bytes": 487,
+      "sha256": "d2bad51c53b7fb475278b1a2977c657df76fdd7c872e3d4ec93bbece880bc18f"
+    },
+    "plan.py": {
+      "bytes": 13733,
+      "sha256": "87577f3bf7562deb62ffe13b0939107cd40e40c482fade077d33ec33818ab52f"
+    },
+    "prior-r342-chunk-plan.json": {
+      "bytes": 10258,
+      "sha256": "a78582187ed6faea14e7daaa0d027657992933831f31c608434d79e05ef37ceb"
+    }
+  },
+  "fixed64_comparison": {
+    "actual_network_reuse": false,
+    "current_cold_pack_bytes": 275687148,
+    "potential_warm_new_pack_bytes": 275687148,
+    "shared_bytes": 0,
+    "shared_fraction": 0.0,
+    "shared_hash_and_size_count": 0
+  },
+  "same_adopted_engine_sha256": "d80a790382fc2318058decd3c04413a2b310f430c28fdff3a5d5ffdd70159de3",
+  "schema": "vc-r351-r346-anchor-release-cache-readonly/1",
+  "synthetic_witness_not_game": true
+}

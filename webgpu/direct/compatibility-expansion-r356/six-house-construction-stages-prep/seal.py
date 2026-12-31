@@ -1,0 +1,28 @@
+from pathlib import Path
+from PIL import Image
+import hashlib,json
+r=Path.cwd();o=r/'vc-r356-six-house-construction-stages-prep';b=r/'vc-r354-integrated-private-source/project';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+base_receipt=b.parent/'actual-import-receipt.json'
+g=o/'geometry-result.json';geometry=json.loads(g.read_text())
+source=b/'art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn'
+assert sha(source)==geometry['actual_source_scene_sha256']
+art_files=['frontier_realm_construction_art.gd','frontier_r46_parallel_fronts_view.gd']
+p=o/'r356-construction-stages.patch'
+refs=r/'vc-r346-six-live-house-roof-browser-proof'
+actual_refs={k:{'path':str(refs/f),'sha256':sha(refs/f)} for k,f in [('paid_foundation','actual-next-six-house-paid-foundation-1280x720.png'),('work_progress','actual-next-six-house-progress-1280x720.png'),('finished','actual-next-six-house-builder-finished-1280x720.png')]}
+materials={}
+for band,folder,files in [
+ ('wood','native-r80-paid-halls',['medieval_wood_diff_2k.jpg.bin','medieval_wood_nor_gl_2k.jpg.bin','medieval_wood_arm_2k.jpg.bin']),
+ ('dressed_stone','native-r82-architecture',['medieval_blocks_03_diff_2k.jpg.bin','medieval_blocks_03_nor_gl_2k.jpg.bin','medieval_blocks_03_arm_2k.jpg.bin']),
+ ('plaster','native-r102-civic',['white_plaster_rough_01_diff_2k.jpg.bin','white_plaster_rough_01_nor_gl_1k.jpg.bin','white_plaster_rough_01_arm_1k.jpg.bin'])]:
+ materials[band]=[]
+ for f in files:
+  a=b/'art'/folder/f
+  with Image.open(a) as im: dims=list(im.size)
+  materials[band].append({'path':str(a.relative_to(b)),'sha256':sha(a),'actual_source_dimensions':dims,'bytes':a.stat().st_size})
+result={'schema':'vc-r356-six-native-paid-house-graduated-construction-source/1','state':'SOURCE_ONLY','exact_actual_R354_import_sha256':sha(base_receipt),'files':{a:{'before_sha256':sha(b/a),'after_sha256':sha(o/a),'bytes':(o/a).stat().st_size} for a in art_files},'patch_sha256':sha(p),'geometry_result_sha256':sha(g),'actual_prior_browser_receipt_sha256':sha(refs/'receipt.json'),'actual_prior_screenshots':actual_refs,'actual_prior_native_paid_cost':[0,45,0],'actual_prior_native_duration_seconds':12,'actual_prior_native_footprint_cells':13,'actual_original_house_source_sha256':sha(source),'dedicated_authored_construction_model_found':False,'authored_source_note':'No exact preauthored scaffold asset found; reuse the genuine final donor separate native source components (plank, combined wood, oak frame, dressed stone, chimney/stone, daub; 1722 total triangles), with new deliberately modeled small stacked construction materials and two-course inset plinth. No final roof prior to native completion; no fake separate gameplay building.','source_material_provenance':materials,
+'phases':{'paid_zero':'Original reserved ground plus 9 timber planks and 6 stone blocks as delivered supplies, no completed work asserted.','actual_progress_0_to_12_percent':'Inset staggered two-course masonry footing and exact authored plank.','actual_progress_12_to_55_percent':'Exact authored 964-triangle oak frame, 92-triangle combined wood and plank rise above inset masonry footing.','actual_progress_55_to_82_percent':'Exact authored stone/dressed structure and open frame.','actual_progress_82_to_100_percent':'Exact authored 520-triangle daub infill only after actual authenticated plaster PBR, otherwise open frame remains; no roof until native done.','done':'Remove staged root, leave original real completed model and its existing roof/selection path untouched.'},
+'constraints':['Exact active R218 6P owned Warden finished=False house only, actual 13 paid current-visible native footprint, 45W and12s native spec; phase derived exclusively from actual remaining, builder delivery/approach/working/halted state read only.','Exact original source scene SHA and each actual mesh/path/material/count, authored source UV geometry preserved at uniform inset .20 versus completed .2688, conservative all actual native footprint cells checked with live visibility; no cast shadows beyond authorized cells.','Material maps use R354 already authenticated keep wood and dressed stone original 2K textures, otherwise remain original paid scene; optional existing plaster source true2K diffuse and 1K aux staged one upload in free art frame, old low-res plaster never revealed. No binary added.','At most three house stage holders; exact 1722 max visible authored triangles plus geometric prop layers, 2286 total mounted triangles per site; no collisions or query object. No new source UID. No altered site model, fees, time, construction progress, placement, HP, repair, fog, save, AI, camera or native selection. Guard fail keeps original source; no repeated mount for same failed holder.'],
+'static_patch_forward_reverse':'PASS zero fuzz','actual_engine_parse':False,'actual_import':False,'actual_runtime':False,'actual_raster':False,'phone_verified':False,'deployment':False,'future_witness':'One actual matching private six session: current paid native 45W exact debit & 13 cells, actual builder approach phase, >0.12 material frame, later >.55 masonry and >.82 plaster if loaded. Native current readback r356_native_paid_house_progress has exact source roles, actual PBR dimensions, current fraction, builder mode and original site. Actual same-camera screenshots each phase; no fabricated image or completed work inferred from elapsed time.'}
+(o/'source-receipt.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps(result['files'],indent=2));print('receipt SHA',sha(o/'source-receipt.json'));print('patch SHA',sha(p));print('geometry SHA',sha(g))

@@ -1,0 +1,334 @@
+{
+  "actual_import": false,
+  "actual_local_candidate_face_hair_inventory": [
+    {
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_face_g.jpg",
+      "pixels": [
+        1024,
+        512
+      ],
+      "sha256": "35349aa4bcc5182327c96046059c6104060fe1163fb2adb58910d702e1325aab"
+    },
+    {
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_hair.jpg",
+      "pixels": [
+        256,
+        256
+      ],
+      "sha256": "78d497f6df809037bf8d2829b874293661e906ebba69d0fdf17da08f7986be8a"
+    },
+    {
+      "path": "art/native-r83-workers/vinish-farmer-detail-body_hair_normal.jpg",
+      "pixels": [
+        256,
+        256
+      ],
+      "sha256": "6e66659b8cb592d34aae3a470ff5a900467268032ba1811be8867e9f6d5a7d74"
+    }
+  ],
+  "actual_original_donor_roles": [
+    {
+      "name": "Skin_2",
+      "native_skin_attributes": true,
+      "source_material": {
+        "name": "Skin_2",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.7454042095403874,
+            0.39675523072562685,
+            0.22696587351009836,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.62
+        }
+      },
+      "triangles": 1308,
+      "uv_degenerate_triangles": null,
+      "uv_vertices": 0
+    },
+    {
+      "name": "Hair_Brown",
+      "native_skin_attributes": true,
+      "source_material": {
+        "doubleSided": true,
+        "name": "Hair_Brown",
+        "normalTexture": {
+          "index": 1
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1946178304415758,
+            0.08437621154414882,
+            0.03688945040110004,
+            1
+          ],
+          "baseColorTexture": {
+            "index": 0
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.55
+        }
+      },
+      "triangles": 2240,
+      "uv_degenerate_triangles": 0,
+      "uv_vertices": 3423
+    },
+    {
+      "name": "Leather_Brown",
+      "native_skin_attributes": true,
+      "source_material": {
+        "name": "Leather_Brown",
+        "normalTexture": {
+          "index": 3
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.25415209433082675,
+            0.12743768043564743,
+            0.06124605423161761,
+            1
+          ],
+          "baseColorTexture": {
+            "index": 2
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.55
+        }
+      },
+      "triangles": 1128,
+      "uv_degenerate_triangles": 8,
+      "uv_vertices": 803
+    },
+    {
+      "name": "Sole_Black",
+      "native_skin_attributes": true,
+      "source_material": {
+        "name": "Sole_Black",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.012286488356915872,
+            0.012286488356915872,
+            0.013702083047289686,
+            1
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.85
+        }
+      },
+      "triangles": 200,
+      "uv_degenerate_triangles": null,
+      "uv_vertices": 0
+    },
+    {
+      "name": "Face_G",
+      "native_skin_attributes": true,
+      "source_material": {
+        "name": "Face_G",
+        "pbrMetallicRoughness": {
+          "baseColorTexture": {
+            "index": 4
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.62
+        }
+      },
+      "triangles": 3072,
+      "uv_degenerate_triangles": 0,
+      "uv_vertices": 1617
+    },
+    {
+      "name": "Wool_Brown",
+      "native_skin_attributes": true,
+      "source_material": {
+        "name": "Wool_Brown",
+        "normalTexture": {
+          "index": 6
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.1119324278369056,
+            0.06124605423161761,
+            0.0295568344378088,
+            1
+          ],
+          "baseColorTexture": {
+            "index": 5
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.95
+        }
+      },
+      "triangles": 1476,
+      "uv_degenerate_triangles": 36,
+      "uv_vertices": 800
+    },
+    {
+      "name": "Wool_Green",
+      "native_skin_attributes": true,
+      "source_material": {
+        "name": "Wool_Green",
+        "normalTexture": {
+          "index": 6
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.07618538148130785,
+            0.10224173308810132,
+            0.042311410620809675,
+            1
+          ],
+          "baseColorTexture": {
+            "index": 5
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.95
+        }
+      },
+      "triangles": 1304,
+      "uv_degenerate_triangles": 0,
+      "uv_vertices": 3912
+    },
+    {
+      "name": "Wool_Cream",
+      "native_skin_attributes": true,
+      "source_material": {
+        "name": "Wool_Cream",
+        "normalTexture": {
+          "index": 6
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.6239603916750761,
+            0.5520114015120001,
+            0.39157247774972326,
+            1
+          ],
+          "baseColorTexture": {
+            "index": 5
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.95
+        }
+      },
+      "triangles": 4828,
+      "uv_degenerate_triangles": 228,
+      "uv_vertices": 2766
+    },
+    {
+      "name": "Wrap_Wool",
+      "native_skin_attributes": true,
+      "source_material": {
+        "name": "Wrap_Wool",
+        "normalTexture": {
+          "index": 8
+        },
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.26225065752969623,
+            0.20155625379439707,
+            0.12213877222960187,
+            1
+          ],
+          "baseColorTexture": {
+            "index": 7
+          },
+          "metallicFactor": 0,
+          "roughnessFactor": 0.95
+        }
+      },
+      "triangles": 1260,
+      "uv_degenerate_triangles": 36,
+      "uv_vertices": 686
+    }
+  ],
+  "actual_public": false,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "authentic_original_maps": {
+    "art/native-r115-worker-clothing/brown_leather_albedo_2k.jpg.bin": {
+      "bytes": 2137518,
+      "encoded_size": [
+        2048,
+        2048
+      ],
+      "sha256": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8"
+    },
+    "art/native-r133-actor-leather/brown_leather_nor_gl_2k.jpg.bin": {
+      "bytes": 3030702,
+      "encoded_size": [
+        2048,
+        2048
+      ],
+      "sha256": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98"
+    },
+    "art/native-r133-actor-leather/brown_leather_rough_2k.jpg.bin": {
+      "bytes": 2801956,
+      "encoded_size": [
+        2048,
+        2048
+      ],
+      "sha256": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83"
+    }
+  },
+  "exact_r354_actual_import": "63e223d93545d4bb0520a15793bc95e06fc46b87ab5d41a6c3489e819e9b73b6",
+  "exact_r354_actual_source_ledger": "d2091137bcfe21ff37359072f88f846ba445e6164e454cb24bda41fcf7e157f7",
+  "face_hair_hold": "no suitable original 2K unique authored UV-aligned face/hair; no leather on skin, no generic hair diffuse on atlas; acquire author-original 2K+ channels or compatible professionally rigged role mesh with verified topology+animation and rights",
+  "guard_pins": {
+    "art/native-r115-worker-clothing/brown_leather_albedo_2k.jpg.bin": "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8",
+    "art/native-r133-actor-leather/brown_leather_nor_gl_2k.jpg.bin": "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98",
+    "art/native-r133-actor-leather/brown_leather_rough_2k.jpg.bin": "8a47afca2630310849034fe40ca9497db0956c67c0d933e6efd49d3cd2befe83",
+    "art/native-r83-workers/vinish-farmer-detail-body.glb": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca",
+    "frontier_r224_native_worker_leather.gd": "e586b8befae18cb33d3b8c27aefaf512fd8216694f64681bce64c053a7e561aa",
+    "frontier_r224_worker_leather.gdshader": "f1a25dd88b66f95bc7d30a1a8ac84512dbc5fa45f606596e75fed1027010ebc3"
+  },
+  "new_uid": false,
+  "no_new_binary": true,
+  "old_original_worker_maps": {
+    "face_g": {
+      "sha256": "35349aa4bcc5182327c96046059c6104060fe1163fb2adb58910d702e1325aab",
+      "size": [
+        1024,
+        512
+      ]
+    },
+    "hair": {
+      "sha256": "78d497f6df809037bf8d2829b874293661e906ebba69d0fdf17da08f7986be8a",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "hair_normal": {
+      "sha256": "6e66659b8cb592d34aae3a470ff5a900467268032ba1811be8867e9f6d5a7d74",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "leather": {
+      "sha256": "9886a3bf8eb5f7b6b03d5ce9cd9c90886289a45a2e1d4df7822860d1d5bfa3d5",
+      "size": [
+        256,
+        256
+      ]
+    },
+    "leather_normal": {
+      "sha256": "d6f44ea07f46a0aff449d730b86209ae90b66d186ea0f6df09e2a9972dd80832",
+      "size": [
+        256,
+        256
+      ]
+    }
+  },
+  "patch_sha256": "af8a3bac0017e2b82d35aef3e8f9a082021da09cb2745ce7826ca65acc5961bb",
+  "prior_r224_source_receipt": "0999c92c0386b250c56824877895be2cb48f3595856096e2c3a2aa13fd5ec650",
+  "schema": "vc-r355-six-worker-original-leather-source-candidate/1",
+  "scope": "private six, current owned visible authored native worker above 18 logical px, max 3 same body/rig/bind/animation/tools, one texture set; R224 genuine original photographic 2K PBR grain only, retains authored 256 color and normal seams; not whole body HD or replaced original atlas",
+  "source_delta": {
+    "frontier_r316_six_worker_wool.gd": {
+      "after": "0a99eae56dd04e9b3b7395892a87f4296ab2bfc81e4a3b41a7e9252e46b7836c",
+      "before": "14db6899941419a0006160ddd8d5e7601bdde61dd838088ca1fcd33a0a586e6e"
+    }
+  }
+}

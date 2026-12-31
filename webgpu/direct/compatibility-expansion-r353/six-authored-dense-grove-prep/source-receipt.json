@@ -1,0 +1,46 @@
+{
+  "schema": "vc-r353-six-authored-dense-grove-source/1",
+  "state": "SOURCE_ONLY",
+  "exact_r349_source_receipt_sha256": "5979e7a528fc3affbf050f874ccc73e25a67d30ba13795293f549972e60661d3",
+  "file": "frontier_r293_six_woodland.gd",
+  "before_sha256": "67be8e7d81ad77154390d3966cdeaa19b87852a06d6327221fddd6ba342add34",
+  "after_sha256": "2ca6840944cd252ee82779ce5d6a08e3c03976406e0dd015fa9eb682fe0de889",
+  "bytes": 22985,
+  "patch_sha256": "8a4477a1a637a9b4f39ccf7d59ae39fec3ad434409efd20ba0280d9b91ef071e",
+  "geometry_result_sha256": "19d6f1ef46b6e6b7c355ee4e9b2ccacad5822b40b7a07a7433000c05b6142c58",
+  "source_asset_sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+  "actual_R346_browser_receipt_sha256": "a8a2701ae5aedd6e983909f717deb5e81284860c2f148199e7fe36b7525aaa85",
+  "actual_R346_opening_raw_sha256": "16789cff4e013cbf920b86d85f11f203a5941fe1993e3cddacaafabd98c5c6a8",
+  "actual_R346_foundation_raw_sha256": "f95921533c6a89fbfb7e97144e0e2d14711e3724c91ac86634c23f69b8e9039d",
+  "actual_R346_prior_native_groves": [
+    {
+      "stock": 1,
+      "actual_tree_count": 3,
+      "actual_triangles": 17124,
+      "actual_grove_height": 3.31650018692017,
+      "old_grove_height": 3.75808954238892
+    },
+    {
+      "stock": 4,
+      "actual_tree_count": 3,
+      "actual_triangles": 17124,
+      "actual_grove_height": 3.31650018692017,
+      "old_grove_height": 3.75808954238892
+    }
+  ],
+  "actual_opening_fallback": "Actual R346 opening shows sparse pine fallback, later paid-foundation capture shows 3 narrower authentic beeches; native receipts actually report stock1 and4 as 3 trees each. Woodland before/after bracket was not qualified. New density only applies after authentic material stages, does not promise first-frame pine replacement.",
+  "source_only_change": [
+    "5 genuine same source beech trees instead of 3 on qualified full current 19-cell wood stock; 2 peripheral smaller trees, staggered heights/root/yaw, alternate existing material for 2 trees; no geometry fabrication or new texture.",
+    "Exact actual imported full hull fits every current mask; if 5 fails, retains mature 3 then legacy 3. Same staged loader, original resource piece, collision/fog/query/stock ID/mask/pool/owner and no new game objects.",
+    "Runtime receipt dynamically validates exact 3/5 counts, expected imported triangles and per-node poses, finished roles and source mesh. Never labels dense as prior unchanged triangle budget.",
+    "2 grove cap unchanged, at most 57,080 render triangles (+22,832 maximum vs two prior 3-tree groves), no new texture bytes. Original CC0 LOD2 authentic leaf 2048 square, normal512; bark1024x2048 and normal512x1024, not full 2K."
+  ],
+  "new_uid": false,
+  "static_patch_forward_reverse": "PASS zero fuzz",
+  "actual_import": false,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "phone_verified": false,
+  "integration_note": "Exact R349/R352 original woodland file before hash 67be8e7d...; optional separate R349 LOD0 trunk patch has overlapping file and procedure must be rebased with tree-count-aware receipt, not merged blindly.",
+  "future_actual_witness": "Capture one actual native post-source woodland at same camera as R346 foundation with stock1/4, 5 trees each if fit passes. Native get receipt proves 15 source mesh roles/28,540 triangles, actual source materials, poses, and unchanged stock occupancy. Distinguish initial fallback raster from authenticated late canopy; no synthetic comparison."
+}

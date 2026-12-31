@@ -1,0 +1,363 @@
+extends "res://frontier_r82_native_environment.gd"
+## Six-only authentic beech canopy, using the already qualified native
+## R82 leaf/bark/mip source stages; never a merged mesh or new game object.
+const ParallelScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+const Occupancy=preload("res://frontier_team_role_occupancy.gd")
+const R332Pine=preload("res://frontier_r332_six_pine_alpha.gd")
+var r332_pine=R332Pine.new()
+const R338Beech=preload("res://frontier_r338_six_beech_depth.gd")
+var r338_beech=R338Beech.new()
+const R293_PROFILE="vc-r293-native-six-authored-beech-private/1"
+const R293_MAX_GROVES:=2
+const R293_TREES:=3
+const R293_ROOTS=[Vector2(-.42,-.27),Vector2(.43,-.24),Vector2(.02,.49)]
+const R293_HEIGHTS=[.99,.82,.72]
+const R293_LOAD_ORDER=["leaf","bark","normal"]
+const R293_MIN_PROJECTED:=22.
+const R293_MAX_HEIGHT:=3.35
+# R348 current genuine authored beech already fits its original native
+# radius-2 wood stock footprint. Avoid the prior unnecessary 3.35m cap
+# on the actual 3.758m native grove. No individual axial distortion.
+const R348_MATURE_HEIGHT_LIMIT:=3.76
+const R348_MATURE_HEIGHTS=[.985,.89,.82]
+const R348_MATURE_ROOTS=[Vector2(-.41,-.25),Vector2(.43,-.25),Vector2(.02,.50)]
+# R353: five genuinely authored, individually transformed beech trees
+# over the existing full radius-2 stock, with two younger peripheral
+# trees and staggered canopy height. No new assets or native blockers.
+# Maximum two near-camera groves stays fixed (57,080 mesh triangles).
+const R353_DENSE_TREES:=5
+const R353_DENSE_HEIGHTS=[.985,.89,.82,.73,.70]
+const R353_DENSE_ROOTS=[Vector2(0.,-.12),Vector2(-.60,-.34),Vector2(.59,-.36),Vector2(.61,.57),Vector2(-.56,.61)]
+const R353_TREE_TRIANGLES:=5708
+var r293_bound:Dictionary={}
+var r293_rejected:Dictionary={}
+var r293_model:int=0
+var r293_index:int=0
+var r293_stage:="compressed"
+var r293_ready:=false
+var r293_error:=""
+var r293_source_hull:PackedVector2Array=PackedVector2Array()
+
+# R299: Godot Web exports imported GLB as an exact PackedScene + remap,
+# not an original GLB byte stream. Actual R294 packed audit pins include
+# the four original imported material dependencies. Native still requires
+# the original authored GLB SHA. No raw alias or new asset.
+const R299_WEB_PACKED_AUTH:Array[Dictionary]=[
+	{"path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard.glb.import","sha":"b4d83e8b2960cc14bc081328e15e82ae840cd034568de7c5864470ee24dc6306"},
+	{"path":"res://.godot/imported/tevy-european-beech-lod2-standard.glb-ceecf4cc67f6faab70b01e17a67e06db.scn","sha":"93bb967c676c85450694c99b265ee5f2f0837e6659427901c8eeea1846775bd2"},
+	{"path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_color_128.png.import","sha":"c879df62a113273dc5f1bc3a7d363c82212bbc00cc07ea6a21b86e90a1d0c26a"},
+	{"path":"res://.godot/imported/tevy-european-beech-lod2-standard_beech_bark_color_128.png-316768b24708c3f44cbed058ca500902.ctex","sha":"1ee951cb19cde5b38359c18a16807577e2649b9d97d2a3fa64df7fbe8429c52e"},
+	{"path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png.import","sha":"b4d6445ed3c47d3de07bd49ad507e79822d2ad6aa999ff074a2a610bdd8a822a"},
+	{"path":"res://.godot/imported/tevy-european-beech-lod2-standard_beech_bark_normal_128.png-ac54c91b8468c79af4a96d69c7d4ec14.ctex","sha":"2421a9d6ab56aab7152d6d19f22402ac6665e8f31a624f0c2d35afeed5e7b2b6"},
+	{"path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_color_512.png.import","sha":"24e51700f3dcd46eefc23aab17a004eb8ea5f25c4469f1e456196ac6b2ab6bcd"},
+	{"path":"res://.godot/imported/tevy-european-beech-lod2-standard_beech_leaves_color_512.png-4a46f0a4c0b0226ac8a089929b6ee1fb.ctex","sha":"8c9dcb03d3097ff186f4522bd23996ddac1018b9de8018b44ee65e509fda9ddd"},
+	{"path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png.import","sha":"186c799bd4378e9414c889191b45cb3c5e1e41ba90ecea449666ae24b3eb5ed9"},
+	{"path":"res://.godot/imported/tevy-european-beech-lod2-standard_beech_leaves_normal.png-2c4f7c55eab347c3849a4bfbede57524.ctex","sha":"72226f64d891209c321ebe8d2cfbe800205c5445689ae4b9663538346d750af0"},
+]
+var r299_auth_index:int=0
+var r299_verified_packed:Dictionary={}
+var r299_native_raw_verified:=false
+
+func _r299_auth_source_step()->bool:
+	# One authenticated file per staged frame; only exact packed paths.
+	if not OS.has_feature("web"):
+		r299_native_raw_verified=FileAccess.file_exists(TREES.beech.path) and FileAccess.get_sha256(TREES.beech.path)==TREES.beech.sha
+		return r299_native_raw_verified
+	if r299_auth_index>=R299_WEB_PACKED_AUTH.size():return false
+	var pin:Dictionary=R299_WEB_PACKED_AUTH[r299_auth_index]
+	if not FileAccess.file_exists(pin.path) or FileAccess.get_sha256(pin.path)!=pin.sha:return false
+	r299_verified_packed[pin.path]=pin.sha
+	r299_auth_index+=1
+	return true
+
+func _r299_source_authenticated()->bool:
+	return r299_verified_packed.size()==R299_WEB_PACKED_AUTH.size() if OS.has_feature("web") else r299_native_raw_verified
+
+func _r293_scope(v)->bool:
+	# Only existing alternate R218 native or its authorized private Web
+	# route. No general model/old six R102/4P/2P behavior change.
+	return ParallelScope.active_view(v) and v.sim.r218_identity() and not v.staff_overview
+
+func _r293_restore(id:int):
+	var row:Dictionary=r293_bound[id]
+	var piece:MeshInstance3D=row.piece
+	if is_instance_valid(piece) and piece.layers==0:piece.layers=row.layers
+	var holder:Node3D=row.holder
+	if is_instance_valid(holder):
+		holder.hide()
+		if holder.get_parent()!=null:holder.get_parent().remove_child(holder)
+		holder.queue_free()
+	r293_bound.erase(id)
+
+func reset():
+	r338_beech.reset()
+	r332_pine.reset()
+	for id:int in r293_bound.keys():_r293_restore(id)
+	r293_bound.clear();r293_rejected.clear();r293_model=0
+	r293_index=0;r293_stage="compressed";r293_ready=false;r293_error="";r293_source_hull.clear()
+	r299_auth_index=0;r299_verified_packed.clear();r299_native_raw_verified=false
+	super.reset()
+
+func _r293_hold(message:String):
+	r293_error=message
+	_r113_clear_unmounted_source()
+
+# Only the beech lane; do not load spruce or create a whole new native
+# forest cache. One authenticated decompression/hash/upload per real frame.
+func _r293_load(v)->bool:
+	if r293_ready:return true
+	if not r293_error.is_empty():return false
+	var started:int=_r113_begin_work()
+	if started<0:return false
+	var ok:=true
+	var label:String=r293_stage
+	if r293_stage=="species_auth":
+		label="species_auth:"+R299_WEB_PACKED_AUTH[r299_auth_index].path if OS.has_feature("web") and r299_auth_index<R299_WEB_PACKED_AUTH.size() else "species_auth:native_raw"
+		ok=_r299_auth_source_step()
+		if ok and _r299_source_authenticated():r293_stage="species"
+	elif r293_stage=="species":
+		ok=_r299_source_authenticated() and _r113_load_one_species("beech")
+		if not ok:label="species_material:"+forest_error
+		if ok:
+			ok=_r293_prepare_source_hull()
+			if not ok:label="species_source_hull"
+		if ok:r293_ready=true
+	else:
+		var item:String=R293_LOAD_ORDER[r293_index]
+		var pin:Dictionary=TREES.beech if item=="leaf" else BARKS.beech if item=="bark" else R208_BARK_NORMALS.beech
+		var path:String=FOREST_ROOT+String(pin.leaf_mips if item=="leaf" else pin.file)
+		label=item+":"+r293_stage
+		match r293_stage:
+			"compressed":
+				forest_load_compressed=FileAccess.get_file_as_bytes(path)
+				ok=forest_load_compressed.size()==pin.mip_bytes and _r113_hash_matches(forest_load_compressed,pin.mip_sha)
+				if ok:r293_stage="decompress"
+			"decompress":
+				forest_load_raw=forest_load_compressed.decompress(int(pin.raw_bytes),FileAccess.COMPRESSION_ZSTD)
+				forest_load_compressed.clear()
+				ok=forest_load_raw.size()==pin.raw_bytes
+				if ok:r293_stage="raw_sha"
+			"raw_sha":
+				ok=_r113_hash_matches(forest_load_raw,pin.raw_sha)
+				if ok:r293_stage="coverage" if item=="leaf" else "upload"
+			"coverage":
+				# Existing 4P-compatible four corrected nonzero tiny-mip alpha
+				# bytes; authored 2048 top mip and all RGB bytes remain unchanged.
+				var cp:Dictionary=R114_COVERAGE_PINS.beech
+				ok=pin.raw_sha==cp.source_sha
+				for edit:Array in cp.changes:
+					var at:int=edit[0]
+					if at<0 or at>=forest_load_raw.size() or posmod(at,4)!=3 or forest_load_raw[at]!=edit[1] or int(edit[2])!=92 or int(edit[1])<=0 or int(edit[1])>=92:ok=false;break
+					forest_load_raw[at]=edit[2]
+				ok=ok and _r113_hash_matches(forest_load_raw,cp.derived_sha)
+				if ok:
+					forest_coverage_verified["beech"]={"actual_original_raw_sha_verified":cp.source_sha,"actual_derived_raw_sha_verified":cp.derived_sha,"actual_corrected_alpha_bytes":cp.changes.size()}
+					r293_stage="upload"
+			"upload":
+				var im:=Image.create_from_data(int(pin.width),int(pin.height),true,Image.FORMAT_RGBA8,forest_load_raw)
+				ok=im!=null and im.has_mipmaps() and im.get_mipmap_count()==pin.mip_count
+				var tex:ImageTexture=ImageTexture.create_from_image(im) if ok else null
+				ok=ok and tex!=null and tex.get_size()==Vector2(pin.width,pin.height)
+				if ok:
+					if item=="leaf":leaf_textures["beech"]=tex
+					elif item=="bark":bark_textures["beech"]=tex
+					else:r208_bark_normals["beech"]=tex
+					forest_load_raw.clear();r293_index+=1
+					r293_stage="species_auth" if r293_index==R293_LOAD_ORDER.size() else "compressed"
+			_:ok=false
+	_r113_record_work(v,"six_beech:"+label,started,ok)
+	if not ok:_r293_hold("exact existing beech source held "+label)
+	return r293_ready
+
+func _r293_stock(v,id:int)->MeshInstance3D:
+	if id<0 or id>=v.sim.stock.size() or not v.resource_views.has(id):return null
+	var p:Dictionary=v.sim.stock[id]
+	if p.kind!=1 or p.owner!=v.seat or p.source>=0 or p.left<=0 or id not in v.sim.players[v.seat].stocks or Field.is_field(v,id):return null
+	if not v.sim.map.stock_mask.has(p.pos):return null
+	var mask:Array=v.sim.map.stock_mask[p.pos]
+	# Full authored radius-2 hex masks only. Radius-1 and fog edges retain
+	# the original small landscape; no stock ownership/location inferred.
+	if mask.size()!=19 or not mask.all(func(c):return _current(v,c)):return null
+	if not _in_camera(v,p):return null
+	var pieces:Array=v.resource_views[id]
+	if pieces.size()!=1 or not pieces[0] is MeshInstance3D:return null
+	var piece:MeshInstance3D=pieces[0]
+	if not piece.is_visible_in_tree() or not piece.has_meta("belt_photo_mesh") or not piece.has_meta("belt_original_mesh") or piece.mesh!=piece.get_meta("belt_photo_mesh") or piece.global_position.distance_to(v.where(p.pos))>.001 or not piece.global_transform.basis.is_equal_approx(Basis.IDENTITY):return null
+	var h:float=piece.mesh.get_aabb().end.y
+	var at:Vector3=v.where(p.pos)
+	if h<1.8 or v.camera.unproject_position(at).distance_to(v.camera.unproject_position(at+Vector3.UP*h))<R293_MIN_PROJECTED:return null
+	return piece
+
+func _r293_prepare_source_hull()->bool:
+	# Source vertex envelope computed from actual imported positions and
+	# actual donor hierarchy transforms once, not a guessed bounding box.
+	var points:=PackedVector2Array()
+	for row:Dictionary in species.beech.rows:
+		var arrays:Array=row.mesh.surface_get_arrays(row.slot)
+		var positions:PackedVector3Array=arrays[Mesh.ARRAY_VERTEX]
+		for local:Vector3 in positions:
+			var p:Vector3=row.transform*local
+			points.append(Vector2(p.x,p.z))
+	r293_source_hull=Geometry2D.convex_hull(points)
+	if r293_source_hull.size()>1 and r293_source_hull[0].is_equal_approx(r293_source_hull[-1]):r293_source_hull.remove_at(r293_source_hull.size()-1)
+	return r293_source_hull.size()>=3 and r293_source_hull.size()<=128
+
+func _r293_fit(v,p:Dictionary,placement:Transform3D)->bool:
+	var mask:Array=v.sim.map.stock_mask[p.pos]
+	var polygon:Array[Vector2]=[];var farthest:float=0.
+	# The full convex envelope over-admits holes between leaves, while
+	# every actual source triangle is inside it. Uniform Y rotation means
+	# source Y cannot change any projected XZ location.
+	for q:Vector2 in r293_source_hull:
+		var local:Vector3=placement*Vector3(q.x,0.,q.y)
+		var projected:=Vector2(local.x,local.z)
+		polygon.append(projected);farthest=maxf(farthest,projected.length())
+	var reach:int=ceili(farthest/(v.CELL*.5))+3
+	if reach>9:return false
+	var tile:=Occupancy.vertices(v.sim.map)
+	var origin:Vector3=v.where(p.pos)
+	for c:Vector2i in v.sim.map.area(p.pos,reach):
+		if c in mask and _current(v,c):continue
+		var w:Vector3=v.where(c)-origin
+		var cell_poly:Array[Vector2]=[]
+		for corner:Vector2 in tile:cell_poly.append(Vector2(w.x,w.z)+corner)
+		if Occupancy.convex_overlap(polygon,cell_poly):return false
+	return true
+
+func _r348_plan(v,p:Dictionary,old:Mesh,b:AABB,mature:bool,dense:bool=false)->Dictionary:
+	var height:float=minf(old.get_aabb().end.y,R348_MATURE_HEIGHT_LIMIT if mature else R293_MAX_HEIGHT)
+	if height<=0. or b.size.y<=0.:return {}
+	var key:int=posmod(hash(p.pos),4)
+	var source_center:=Vector3(b.get_center().x,b.position.y,b.get_center().z)
+	var transforms:Array=[];var heights:Array=[];var union:=AABB();var first:=true
+	for k:int in (R353_DENSE_TREES if dense else R293_TREES):
+		# Real source mesh uniform scale only; no expanded paid footprint,
+		# doubled trunk axis, opacity trick or new fabricated source.
+		var ratio:float=float(R353_DENSE_HEIGHTS[k] if dense else (R348_MATURE_HEIGHTS[k] if mature else R293_HEIGHTS[k]))
+		var root:Vector2=R353_DENSE_ROOTS[k] if dense else (R348_MATURE_ROOTS[k] if mature else R293_ROOTS[k])
+		var scale_by:float=height*ratio/b.size.y
+		var root_xy:Vector2=root.rotated(float(key)*.61)
+		var basis:=Basis(Vector3.UP,float(key)*1.17+float(k)*2.39996)*Basis.from_scale(Vector3.ONE*scale_by)
+		var tr:=Transform3D(basis,Vector3(root_xy.x,0.,root_xy.y)-basis*source_center)
+		var box:AABB=tr*b
+		# Existing actual imported source convex envelope must fit wholly
+		# inside native visible wood-stock cells, not merely an AABB.
+		if box.end.y>old.get_aabb().end.y+.001 or not _r293_fit(v,p,tr):return {}
+		union=box if first else union.merge(box);first=false
+		transforms.append(tr);heights.append(box.size.y)
+	return {"transforms":transforms,"union":union,"heights":heights,"mature":mature,"dense":dense}
+
+func _r293_mount(v,id:int,piece:MeshInstance3D)->bool:
+	if piece==null:return false
+	var p:Dictionary=v.sim.stock[id]
+	var old:Mesh=piece.mesh;var data:Dictionary=species.beech
+	var b:AABB=data.bounds
+	var plan:Dictionary={}
+	# Only after genuine R338 source-authenticated finish and a native
+	# wood grove at least 3.5m tall. Conservative stock test first, then
+	# retain the original smaller authored profile if any point fails.
+	if r338_beech.ready and _r299_source_authenticated() and old.get_aabb().end.y>=3.5:
+		# First attempt authentic five-tree geometry; if ANY source
+		# envelope fails the existing actual current cell mask, retain
+		# the previous mature three-tree group. Never expand stock mask.
+		plan=_r348_plan(v,p,old,b,true,true)
+		if plan.is_empty():plan=_r348_plan(v,p,old,b,true)
+	if plan.is_empty():plan=_r348_plan(v,p,old,b,false)
+	if plan.is_empty():return false
+	var transforms:Array=plan.transforms;var union:AABB=plan.union
+	var holder:=Node3D.new();holder.name="R293AuthenticBeechGrove";holder.hide();piece.add_child(holder)
+	var actual_nodes:Array=[];var planned_poses:Array=[]
+	var tree_count:int=transforms.size()
+	if tree_count not in [R293_TREES,R353_DENSE_TREES]:
+		piece.remove_child(holder);holder.queue_free();return false
+	for k:int in tree_count:
+		var by_mesh:Dictionary={}
+		for row:Dictionary in data.rows:
+			# Imported authored source Mesh resources are reused directly;
+			# no SurfaceTool, MultiMesh, GPU merger or substitute geometry.
+			var key2:Array=[row.mesh.get_instance_id(),row.transform]
+			var mi:MeshInstance3D
+			if by_mesh.has(key2):mi=by_mesh[key2]
+			else:
+				mi=MeshInstance3D.new();mi.name="AuthenticatedBeechPart"+str(k)+"_"+str(by_mesh.size());mi.mesh=row.mesh
+				mi.transform=transforms[k]*row.transform;mi.layers=piece.layers
+				# No shadows leaking beyond legal stock or into hidden cells.
+				mi.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				holder.add_child(mi);by_mesh[key2]=mi;actual_nodes.append(mi);planned_poses.append(mi.transform)
+			var prior:StandardMaterial3D=row.material
+			if k in [1,3] and prior.albedo_texture==leaf_textures.beech:prior=beech_shade
+			mi.set_surface_override_material(row.slot,r338_beech.pick(prior))
+		if by_mesh.size()!=3:
+			piece.remove_child(holder);holder.queue_free();return false
+	if actual_nodes.size()!=tree_count*3 or piece.layers==0:
+		piece.remove_child(holder);holder.queue_free();return false
+	var old_layers:int=piece.layers
+	# Suppress only the original render layer, never piece visibility, mesh,
+	# native query metadata or resource_views. Child nodes retain their own
+	# draw layers. Existing base visual remains ready for synchronous fallback.
+	piece.layers=0;holder.show()
+	r293_bound[id]={"piece":piece,"holder":holder,"old_mesh":old,"layers":old_layers,"nodes":actual_nodes,"height":union.size.y,"old_height":old.get_aabb().end.y,"r348_mature":plan.mature,"r348_heights":plan.heights,"r348_planned_local_poses":planned_poses,"r353_dense":plan.dense,"r353_tree_count":tree_count}
+	return true
+
+func refresh(v):
+	if not _r293_scope(v):
+		if not r293_bound.is_empty() or r293_model!=0:reset()
+		return
+	if r293_model!=v.sim.get_instance_id():
+		reset();r293_model=v.sim.get_instance_id()
+	for id:int in r293_bound.keys():
+		var row:Dictionary=r293_bound[id];var piece:=_r293_stock(v,id)
+		if piece!=row.piece or piece==null or piece.mesh!=row.old_mesh or piece.layers!=0:_r293_restore(id)
+	# The actual R330 first-raster trees are legacy pine cards until
+	# authenticated beech arrives. Repair the exact source's dark
+	# minified alpha edges; then continue original beech loading.
+	if r332_pine.step(self,v):return
+	if r293_bound.size()>=R293_MAX_GROVES:return
+	var ids:Array=[]
+	for id:int in v.resource_views:
+		if r293_bound.has(id) or r293_rejected.has(id):continue
+		var piece:=_r293_stock(v,id)
+		if piece!=null and piece.layers!=0:ids.append(id)
+	if ids.is_empty():return
+	var centre:Vector2=v.get_viewport().get_visible_rect().get_center()
+	ids.sort_custom(func(a,b):return v.camera.unproject_position(v.where(v.sim.stock[a].pos)).distance_squared_to(centre)<v.camera.unproject_position(v.where(v.sim.stock[b].pos)).distance_squared_to(centre))
+	if not _r293_load(v):return
+	var started:int=_r113_begin_work()
+	if started<0:return
+	# One real process-lane preparation; a failed optional source guard
+	# leaves the existing authentic beech mesh/material path unchanged.
+	if not r338_beech.attempted:
+		var prepared:bool=r338_beech.prepare(self)
+		_r113_record_work(v,"six_beech_authored_depth_material",started,prepared)
+		return
+	var id:int=ids[0];var ok:bool=_r293_mount(v,id,_r293_stock(v,id))
+	if not ok:r293_rejected[id]="exact stock full current axial fit held"
+	_r113_record_work(v,"six_beech_mount",started,ok)
+
+func receipt(v)->Dictionary:
+	var rows:Array=[]
+	if _r293_scope(v) and r293_model==v.sim.get_instance_id():
+		for id:int in r293_bound:
+			var row:Dictionary=r293_bound[id];var piece:=_r293_stock(v,id)
+			if piece!=row.piece or piece==null or piece.mesh!=row.old_mesh or piece.layers!=0 or not is_instance_valid(row.holder) or not row.holder.is_visible_in_tree():continue
+			var roles:Array=[]
+			for node:MeshInstance3D in row.nodes:
+				if not is_instance_valid(node) or not node.is_visible_in_tree():continue
+				for slot:int in node.mesh.get_surface_count():
+					var finished:Dictionary=r338_beech.current(self,node,slot)
+					if not finished.is_empty():
+						roles.append(finished);continue
+					var m:=node.get_active_material(slot) as StandardMaterial3D
+					if m==null or m.albedo_texture==null:continue
+					var a:Array=node.mesh.surface_get_arrays(slot)
+					roles.append({"triangles":int(a[Mesh.ARRAY_INDEX].size()/3),"actual_source_role":node.mesh.surface_get_material(slot).resource_name,"actual_map_pixels":[m.albedo_texture.get_width(),m.albedo_texture.get_height()],"actual_normal_pixels":[m.normal_texture.get_width(),m.normal_texture.get_height()] if m.normal_texture!=null else [],"actual_albedo_bound":m.albedo_texture==leaf_textures.get("beech") or m.albedo_texture==bark_textures.get("beech"),"actual_alpha_scissor":m.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR})
+			var total:int=0
+			for role:Dictionary in roles:total+=int(role.triangles)
+			var count:int=int(row.r353_tree_count)
+			if count in [R293_TREES,R353_DENSE_TREES] and roles.size()==count*3 and total==count*R353_TREE_TRIANGLES and roles.all(func(r):return r.actual_albedo_bound):
+				var pose_ok:bool=row.nodes.size()==count*3 and row.r348_planned_local_poses.size()==count*3
+				for index:int in row.nodes.size():
+					var node:MeshInstance3D=row.nodes[index]
+					if not is_instance_valid(node) or not node.transform.is_equal_approx(row.r348_planned_local_poses[index]):pose_ok=false;break
+				rows.append({"stock":id,"r338_actual_finished_leaf_parts":roles.filter(func(r):return r.get("r338_actual_source_luminance_lighting",false)).size(),"r338_actual_finished_bark_parts":roles.filter(func(r):return r.get("r338_actual_bark_photo_pbr",false)).size(),"actual_source_mesh_parts":roles,"actual_triangles":total, "actual_tree_count":count,"actual_grove_height":row.height,"old_grove_height":row.old_height,"r348_actual_mature_uniform_source_scale":row.r348_mature and not row.r353_dense and pose_ok,"r348_actual_tree_heights_m":row.r348_heights if pose_ok and not row.r353_dense else [],"r348_same_source_geometry_and_triangle_budget":pose_ok and count==R293_TREES,"r353_actual_dense_authored_grove":row.r353_dense and pose_ok and count==R353_DENSE_TREES and roles.all(func(r):return r.get("r338_actual_same_mesh_and_source_vertices",false)),"r353_actual_tree_heights_m":row.r348_heights if pose_ok and row.r353_dense else [],"r353_actual_source_triangle_budget":total if pose_ok else null,"native_resource_mesh_and_query_retained":true})
+	return {"schema":R293_PROFILE,"r338_native_beech_depth":{"actual_source_material_ready":r338_beech.ready,"error":r338_beech.error,"actual_raster_verified":false},"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_MAX_GROVES,"r353_max_authored_trees_per_grove":R353_DENSE_TREES,"r353_max_authored_triangles_two_groves":R293_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb") if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}

@@ -1,0 +1,62 @@
+
+# R356 source-authenticated own paid house work presentation. Original
+# native site remains sole authority. Cap three current unfinished houses;
+# one mount OR one existing map load in a frame, never a second building.
+var r356_construction:Dictionary={}
+var r356_held:Dictionary={}
+var r356_model_id:=0
+var r356_daub=ConstructionArt.R356Civic.new()
+var r356_daub_held:=false
+var r356_last_frame:=-1
+
+func _r356_clear(id:int):
+	var row:Dictionary=r356_construction[id]
+	if is_instance_valid(row.root):row.root.hide();row.root.queue_free()
+	r356_construction.erase(id)
+
+func _r356_reset():
+	for id:int in r356_construction.keys():_r356_clear(id)
+	r356_held.clear();r356_model_id=0;r356_daub.reset();r356_daub_held=false;r356_last_frame=-1
+
+func _r356_tick():
+	if not ParallelScope.active_view(self) or not ConstructionArt.r356_scope(self):
+		if r356_model_id!=0:_r356_reset()
+		return
+	if r356_model_id!=sim.get_instance_id():_r356_reset();r356_model_id=sim.get_instance_id()
+	var current:Dictionary={}
+	for id:int in sim.sites.size():
+		var d:Dictionary=ConstructionArt.r356_current(self,id)
+		if not d.is_empty():current[id]=d
+	for id:int in r356_construction.keys():
+		if not current.has(id) or not is_instance_valid(r356_construction[id].root) or r356_construction[id].parent!=current[id].holder:_r356_clear(id)
+	for id:int in r356_held.keys():
+		if current.has(id) and current[id].holder.get_instance_id()!=r356_held[id]:r356_held.erase(id)
+	var daub:Array=ConstructionArt.r356_daub_maps(r356_daub)
+	for id:int in r356_construction:ConstructionArt.r356_present(r356_construction[id],current[id],daub)
+	if match_paused or orientation_suspended or debrief!=null or match_menu_open() or expanded_map_open() or not touch.positions.is_empty():return
+	var frame:int=Engine.get_process_frames()
+	if frame==r356_last_frame or r142_keep.r296_frame==frame or r293_woodland.forest_work_frame==frame or r316_worker.r316_last_frame==frame:return
+	var ids:Array=current.keys();ids.sort()
+	if r356_construction.size()<3:
+		for id:int in ids:
+			if r356_construction.has(id) or r356_held.has(id):continue
+			var maps:Dictionary=ConstructionArt.r356_existing_maps(self)
+			if maps.is_empty():break
+			r356_last_frame=frame
+			var row:=ConstructionArt.r356_mount(self,current[id],maps)
+			if row.is_empty():r356_held[id]=current[id].holder.get_instance_id()
+			else:
+				r356_construction[id]=row;ConstructionArt.r356_present(row,current[id],daub)
+			return
+	# Reuse the existing exact packed plaster diffuse/normal/ARM sources,
+	# strictly one checked upload in a free art frame, and only for a real
+	# current paid house with existing genuine frame underway.
+	if not r356_daub_held and daub.is_empty() and ids.any(func(id):return r356_construction.has(id) and current[id].phase>=2):
+		for key:String in ["daub_diff","daub_normal","daub_arm"]:
+			if r356_daub.new_assets.has(key):continue
+			r356_last_frame=frame
+			if not r356_daub._load_one(key):r356_daub_held=true
+			return
+
+func r356_construction_receipt()->Dictionary:
+	return {"schema":"vc-r356-six-current-paid-house-progress/1","actual_current_rows":ConstructionArt.r356_actual_rows(self,r356_construction) if ParallelScope.active_view(self) and ConstructionArt.r356_scope(self) else [],"held_mounts":r356_held.size(),"existing_authored_daub_ready":ConstructionArt.r356_daub_maps(r356_daub).size()==3,"existing_authored_daub_held":r356_daub_held,"max_current_houses":3,"native_cost_time_footprint_and_query_unchanged":true,"actual_raster_verified":false}
