@@ -1,0 +1,106 @@
+{
+  "schema": "vc-r114-authored-market-model-conversion/1",
+  "inputs": {
+    "bakers-awning-stall-lod0.glb": {
+      "sha256": "1dbdcbc776118681e4d2ba5df0413b7228817d5fbeb0bd409996ec737fdefbad",
+      "bytes": 246552
+    },
+    "tevy-decoders/meshopt_decoder.module.js": {
+      "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47",
+      "bytes": 28989
+    },
+    "tevy-decoders/basis_transcoder.js": {
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "bytes": 57529
+    },
+    "tevy-decoders/basis_transcoder.wasm": {
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "bytes": 527333
+    },
+    "tevy-decoders/LICENSE": {
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "bytes": 1081
+    }
+  },
+  "sourceTriangles": 4546,
+  "sourceMeshCount": 1,
+  "sourceNodeCount": 2,
+  "compressedViewsDecoded": 5,
+  "normalizedPositionNormalAccessorsConverted": [
+    {
+      "accessor": 1,
+      "role": "NORMAL",
+      "count": 3214,
+      "sourceType": 5120,
+      "floatSha256": "843f31eeb3c48b9c6c77a78e358540b2bee03c608ea6c537f68d03da269ca037",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 2,
+      "role": "POSITION",
+      "count": 3214,
+      "sourceType": 5122,
+      "floatSha256": "32091fb6b57e83fcd338f69e9867bef66edc72e5d11e515a616a81a12869572c",
+      "min": [
+        -0.9971923232078552,
+        -1,
+        -0.5371868014335632
+      ],
+      "max": [
+        0.9971923232078552,
+        1,
+        0.5371868014335632
+      ]
+    }
+  ],
+  "textureTopMipDecode": [
+    {
+      "name": "awning_stall0_normal",
+      "width": 512,
+      "height": 512,
+      "decodedRgbaSha256": "3812864903bb9e9162de81acc57c917d8d8b25607bb1924c41c5a12c8f9322f1",
+      "pngSha256": "fa0fd01669f6e54940564d71e9f35f6cfc0c7ffe3a6130325d87c1d85c1a6bd6",
+      "pngBytes": 74477
+    },
+    {
+      "name": "awning_stall0_orm",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "8336e064aeb22fba8d293559e5da7b68373d68d7d44531bd0ac5953164589d81",
+      "pngSha256": "4c209f61b3d69056dad2795585355cf1b9a54af0d07e21fc031d99408e3762c4",
+      "pngBytes": 11227
+    },
+    {
+      "name": "awning_stall0_color",
+      "width": 1024,
+      "height": 1024,
+      "decodedRgbaSha256": "506c2faec1c9f98a553ac215fd58edb829eed0f0f6a64395cdd939a0b3ced89d",
+      "pngSha256": "612972f475d748c6e19e1511151fa9695f257659fb183fd5a411ef8a43c2acee",
+      "pngBytes": 191480
+    }
+  ],
+  "noGeometryOrTopologyGeneration": true,
+  "nodeMeshMaterialSceneArraysUnchanged": true,
+  "noUpscaling": true,
+  "standardGlbNoMeshoptBasisOrQuantization": true,
+  "remainingExtensions": [
+    "KHR_materials_specular"
+  ],
+  "output": {
+    "file": "tevy-bakers-awning-stall-lod0-standard.glb",
+    "sha256": "b57853d577b3cef1a48f156a9587b6a55520136fd1c04114bf64a49abe6c02f1",
+    "bytes": 448432
+  },
+  "browser": false,
+  "gameRuntime": false,
+  "gameExport": false
+}

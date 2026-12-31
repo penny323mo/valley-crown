@@ -1,0 +1,9 @@
+# R93 private source-derived studio command portraits
+New genuine 512×512 RGBA studio asset renders from exact existing project source models; not native gameplay captures or user-provided music/images. No old portrait raster enlarged. Actual renderer Blender 4.3.2 Cycles CPU, authentic authored Idle pose sampled; studio framing/lighting and cloth treatment are independent illustration, not a claim of exact current native actor pose, scene lighting or GPU.
+
+- Villager: Vinish.Dev Viking Farmer (CC BY 4.0), https://vinish.dev/free-3d-models/vikings, original https://vinish-models.pages.dev/vikings/viking-farmer.glb, source SHA d3f06f10f877dd30cfe9b13f7204e4e9da1db4dd046f42e212f4fa14d2646a62. Same authored original detailed body source as current native R83, but original studio idle and original tool, not exact live native retarget/tool state. Original Poly Haven Rough Linen, Rico Cilliers / colormass, CC0, https://polyhaven.com/a/rough_linen, original 2048×2052 derived neutral diffuse with native-inspired faction tint, original 1024×1026 derived GL normal on two textured wool roles; retain original UV geometry.
+- Archer: existing project exact role-art GLB archer-role-art.glb SHA 07762832df37b57452e878fb9759849ef2806943e82a9e9d59e034b9035bb66e. Existing Quaternius base/outfits/Universal Animation Library and KayKit animation notices under art/frontier_units/licenses/ (CC0); exact existing role material atlas and authored idle. Studio uses source bow/hood/role geometry, not all native-time fitted prop overlays.
+- Old command portraits, foil atlas, native model/skin/tool assets and all original project credits retained. No endorsement by asset creators.
+- Spearman render deliberately excluded: source board shield differs from current native authentic curved shield. Never use as actual new in-game icon.
+- CC BY 4.0 license: https://creativecommons.org/licenses/by/4.0/
+- Poly Haven license: https://polyhaven.com/license

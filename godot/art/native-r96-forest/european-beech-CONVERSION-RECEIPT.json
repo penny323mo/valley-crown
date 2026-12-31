@@ -1,0 +1,183 @@
+{
+  "schema": "vc-r86-authentic-woodland-asset-conversion/1",
+  "inputs": {
+    "woodland/european-beech-lod2.glb": {
+      "sha256": "f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00",
+      "bytes": 450368
+    },
+    "woodland/european-beech.metadata.json": {
+      "sha256": "169703434cb2784e44de5a85b1476db350e038ba29cb8346a97fb33d905a9227",
+      "bytes": 2355
+    },
+    "tevy-decoders/meshopt_decoder.module.js": {
+      "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47",
+      "bytes": 28989
+    },
+    "tevy-decoders/basis_transcoder.js": {
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "bytes": 57529
+    },
+    "tevy-decoders/basis_transcoder.wasm": {
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "bytes": 527333
+    },
+    "tevy-decoders/LICENSE": {
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "bytes": 1081
+    }
+  },
+  "sourceTriangles": 5708,
+  "sourceMeshCount": 3,
+  "sourceNodeCount": 3,
+  "compressedViewsDecoded": 16,
+  "normalizedPositionNormalAccessorsConverted": [
+    {
+      "accessor": 4,
+      "role": "NORMAL",
+      "count": 1496,
+      "sourceType": 5120,
+      "floatSha256": "e83c45445f9f41b9e69e4b8971fe2a0812f9743b9411aeca64191c1bf80a7cb6",
+      "min": [
+        -1,
+        -0.8818897604942322,
+        -1
+      ],
+      "max": [
+        1,
+        0.9370078444480896,
+        0.9842519760131836
+      ]
+    },
+    {
+      "accessor": 6,
+      "role": "POSITION",
+      "count": 1496,
+      "sourceType": 5122,
+      "floatSha256": "abbc40f24b76a946ffd87efcf1943ca6be187daea36bcfb2a0f3003c7ae41370",
+      "min": [
+        -0.712118923664093,
+        -1,
+        -0.8854945302009583
+      ],
+      "max": [
+        0.712118923664093,
+        1,
+        0.8854945302009583
+      ]
+    },
+    {
+      "accessor": 9,
+      "role": "NORMAL",
+      "count": 5109,
+      "sourceType": 5120,
+      "floatSha256": "a8041406f0d34862c715885267dc9a012e1859a341a9d977e19e1ce09d7f9d87",
+      "min": [
+        -1,
+        -0.8897637724876404,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 10,
+      "role": "POSITION",
+      "count": 5109,
+      "sourceType": 5122,
+      "floatSha256": "29d5625863c078bbcd17692095a1ec8ca0da0f26a85a47e634eb3d78dc8b0029",
+      "min": [
+        -0.8718222379684448,
+        -1,
+        -0.9443342089653015
+      ],
+      "max": [
+        0.8718222379684448,
+        1,
+        0.9443342089653015
+      ]
+    },
+    {
+      "accessor": 14,
+      "role": "NORMAL",
+      "count": 232,
+      "sourceType": 5120,
+      "floatSha256": "91e29370fd870c402ff7f4f63f5b4a03860a76e1b9729d62a7194c93ed32e0e2",
+      "min": [
+        -0.913385808467865,
+        -0.007874015718698502,
+        -0.9763779640197754
+      ],
+      "max": [
+        1,
+        0.5118110179901123,
+        0.9763779640197754
+      ]
+    },
+    {
+      "accessor": 16,
+      "role": "POSITION",
+      "count": 232,
+      "sourceType": 5122,
+      "floatSha256": "a3df4520dfa24818ffd853aa3450cd07133439d9940c811904a99391a1baf5bb",
+      "min": [
+        -0.07422101497650146,
+        -1,
+        -0.0711691677570343
+      ],
+      "max": [
+        0.07422101497650146,
+        1,
+        0.0711691677570343
+      ]
+    }
+  ],
+  "textureTopMipDecode": [
+    {
+      "name": "beech_bark_normal_128",
+      "width": 128,
+      "height": 256,
+      "decodedRgbaSha256": "f60d348e8f1779e553cd4a13152af54db3316126d89448216c3f7ab37ed2a672",
+      "pngSha256": "7e7ed1a99b871a2fa8f9e286f70e9e84875f917904eb45740792a8a1b48cf754",
+      "pngBytes": 24063
+    },
+    {
+      "name": "beech_bark_color_128",
+      "width": 128,
+      "height": 256,
+      "decodedRgbaSha256": "36a098a11f8edf3fe6dedceb6f9a5d256e644d3f19e2072fa3841c8db299e9f6",
+      "pngSha256": "8db7dadc63c7ec979ca3e8e436d52018efe7ebf6d0f3e92c1edc717920b0ffec",
+      "pngBytes": 42769
+    },
+    {
+      "name": "beech_leaves_normal",
+      "width": 512,
+      "height": 512,
+      "decodedRgbaSha256": "46f806f5553593316729810abfac14ddda2c09cf2f3e44d501a79d20aa95d8e1",
+      "pngSha256": "66f94976892fc9c3ac58ad220238a4672f8b511c101d8bedde438b0524c199bd",
+      "pngBytes": 192067
+    },
+    {
+      "name": "beech_leaves_color_512",
+      "width": 512,
+      "height": 512,
+      "decodedRgbaSha256": "a79b6f095eee242382648f78644a7e811786c9d183dbee8539e978bf56a401cc",
+      "pngSha256": "8a19e24259aeb1d78a2ca8fd87bdd0fe107ff11efee97acdc90acca83c836902",
+      "pngBytes": 112701
+    }
+  ],
+  "noGeometryOrTopologyGeneration": true,
+  "nodeMeshMaterialSceneArraysUnchanged": true,
+  "noUpscaling": true,
+  "standardGlbNoRequiredExtensions": true,
+  "output": {
+    "file": "tevy-european-beech-lod2-standard.glb",
+    "sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+    "bytes": 829176
+  },
+  "browser": false,
+  "gameRuntime": false,
+  "gameExport": false
+}

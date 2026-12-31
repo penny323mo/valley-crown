@@ -1,0 +1,34 @@
+extends "res://frontier_realm_save_slot.gd"
+const Valley=preload("res://frontier_realm_valley_layout.gd")
+const ValleyViewCodec=preload("res://frontier_realm_view_checkpoint.gd")
+var count:=0
+func _init(expected_count:int=0):count=expected_count
+func slot_key()->String:return "valley-crown.realm.session.city-expansion.v1.%d"%count
+func slot_path()->String:return "user://realm-session-city-expansion-v1-%d.json"%count
+func slot_tmp()->String:return "user://realm-session-city-expansion-v1-%d.tmp"%count
+func _header(text:String)->bool:
+	if count not in [2,4,6] or not valid_text(text) or not ValleyViewCodec.new().codec._json_safe(text,4):return false
+	var env:Variant=JSON.parse_string(text)
+	return env is Dictionary and env.size()==4 and env.has("format") and env.has("build") and env.has("body") and env.has("sha256") and env.format==ValleyViewCodec.VALLEY_FORMAT and env.build==ValleyViewCodec.VALLEY_VIEW_BUILD and env.body is String and env.sha256 is String and env.body.sha256_text()==env.sha256 and JSON.stringify(env)==text
+func read_slot()->Dictionary:
+	if count not in [2,4,6]:return {"ok":false,"text":"","error":"valley_slot_count"}
+	var raw:Dictionary=super.read_slot()
+	if not raw.ok or raw.text.is_empty():return raw
+	return raw if _header(raw.text) else {"ok":false,"text":"","error":"valley_slot_header"}
+func _valid_payload(checked:Dictionary)->bool:
+	return checked.get("ok",false) and checked.kind=="normal" and checked.model.players.size()==count and Valley.valid_identity(checked.model.map.mirror_layout_id,count) and Valley.valid_model(checked.model)
+func read_verified()->Dictionary:
+	var raw:Dictionary=read_slot()
+	if not raw.ok or raw.text.is_empty():return raw
+	var checked:Dictionary=ValleyViewCodec.new().decode(raw.text)
+	if not _valid_payload(checked):return {"ok":false,"text":"","error":"valley_slot_payload"}
+	return {"ok":true,"text":raw.text,"sha":raw.text.sha256_text(),"count":count,"identity":checked.model.map.mirror_layout_id,"landscape":"plain","kind":"normal"}
+func write_slot(text:String)->Dictionary:
+	return _write_slot(text,null)
+
+func _write_slot(text:String,tx)->Dictionary:
+	if tx!=null and (not tx.open or tx.scope!="city" or tx.count!=count):return {"ok":false,"error":"transaction_slot_scope"}
+	if not _header(text):return {"ok":false,"error":"valley_slot_header"}
+	var checked:Dictionary=ValleyViewCodec.new()._decode(text,tx)
+	if not _valid_payload(checked):return {"ok":false,"error":"valley_slot_payload"}
+	return super.write_slot(text)

@@ -1,0 +1,14 @@
+{
+  "source_credits": "Vinish.Dev CC BY 4.0 existing Stable original source texture derivative",
+  "diff": {
+    "source_sha": "9c0724cb2c7e5694affd88d75c2dbe36d328e75157381f664598d865211fe1a0",
+    "candidate_sha": "1737e788962f57fbcd2e843c8d3e844b683ca882746a31cc0042329d5b1cf910",
+    "method": "linear-light Lanczos 512\u2192128, preserve local luminance with restrained natural clay median sRGB [116,91,69]"
+  },
+  "normal": {
+    "source_sha": "eec7fec748fa822a3bda8006889fbe1f2546de371c57ca8248b703ee679f647a",
+    "candidate_sha": "b32f69eff37bbd90ad9a77018d1f5651f1b61d647a48e4f78a02825ccbefc50f",
+    "method": "linear vector box 512\u2192128, renormalized OpenGL normals"
+  },
+  "explicit_import": "lossless mipmaps true, no VRAM recompression; root verify actual imported mips"
+}

@@ -1,0 +1,72 @@
+{
+  "actual_authoring_reproduction_sources": {
+    "attach_exact_hair_creator_clips.mjs": "97231fbcbd04d187e10f80a9720d35093241a4c3f23b0bdbaa9b975c34b619f4",
+    "audit_creator_clip_decode.mjs": "69b9eed87f71f6ed0d2b49940313c7979ef8603ee8bf853e425e98ec2f5ce75d",
+    "audit_hair_refinement_export.py": "bb31b723cc8ce02a2079f7677deb2aa86157696cc48396cd800887d99d72d04f",
+    "author_hair_pbr_atlas.py": "a742c0bd39307384dfc84c91ca26c22b0596d79ade45f59412fdaf1c1cda7162",
+    "author_hair_refinement_source.py": "433299f1d4d1508046966da6afa4acf13b0f5a25d2a74ef978f6981bae593927",
+    "export_hair_refinement_lods.py": "f78a37540178e925c42875f3b9ec327b4a9f7da269238024ed4d9be021ae964c"
+  },
+  "actual_browser_gameplay_rendered": false,
+  "actual_cc0_and_existing_cc_by_only": true,
+  "actual_current_native_role_source_qualified": true,
+  "actual_no_private_licensed_warhorse_source_or_package_included": true,
+  "actual_source_assets": {
+    "ash_rider": {
+      "bytes": 1255272,
+      "creator": "Vinish.dev",
+      "creator_url": "https://vinish.dev/free-3d-models/knights",
+      "exact_current_role_credit_sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+      "git_blob_if_added_as_binary": "76f07a80d9add7a71982aca99d5977a37c6b2157",
+      "local_source_path": "private-r268d-safe-guarded-current-timber-complete-runtime-source/runtime/extended-roles/armour-team1.glb",
+      "modifications": "Exact existing game role material/scale team derivative, runtime source-only removal of original disconnected weapon triangles and reassignment of actual native lance, mounted seated pose.",
+      "original_creator_model_url": "https://vinish-models.pages.dev/knights/man-at-arms.glb",
+      "original_source_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+      "sha256": "26d9cf1dd0ae3024d9fcf727d8a97cc1df4560c9560ca6ea8b515a2b9577e758",
+      "source_license": "CC BY 4.0",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "original_cc0_mature_horse": {
+      "bytes": 3813704,
+      "creator": "Mesh2Motion project contributors",
+      "creator_url": "https://github.com/Mesh2Motion/mesh2motion-app/tree/342da14956893dab0d2a4687588c2ce09f423e01",
+      "git_blob_if_added_as_binary": "a158ef6f0677e3a700918ec1d2a4c251b6f1c3b0",
+      "local_source_path": "recovery-public-safe-cc0-horse-alternative-source/original-mature-hair-refinement/original-mature-horse-lod1-actual-cc0-clips.glb",
+      "modifications": "Original source-authored continuous surface sculpt, fitted leather/cloth/steel tack, UV PBR hair and coat, LOD; original 56-bone source rig and six actual CC0 gait clips retained.",
+      "sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+      "source_creator_actual_audit_sha256": "fcd7795fef8ec6d499ea8d61f00ef4dcefd8f1d7bc42ac16c1278b07ad44870f",
+      "source_license": "CC0 1.0 Universal",
+      "source_license_sha256": "52fec1c484df708c16b4c27b2bf0d7f0d3994105c57adc4b9e6f95bcfd9de65f",
+      "source_license_url": "https://github.com/Mesh2Motion/mesh2motion-app/blob/342da14956893dab0d2a4687588c2ce09f423e01/LICENSE-CC0.MD"
+    },
+    "original_current_native_factory_core_and_lance": {
+      "actual_native_lance_triangle_count": 280,
+      "actual_original_factory_source_artifact": 17901939561,
+      "bytes": 218608,
+      "git_blob_if_added_as_binary": "3f00f17b0afea50aa555615a0936ce539efcbbea",
+      "independent_actual_source_audit_sha256": "60b9e18269652dd9c6696eb3c9aeaa3b6a2ee458f17e76be090032d39dd5a2b1",
+      "local_source_path": "private-r268d-safe-guarded-current-timber-complete-runtime-source/runtime/extended-roles/original-horse-team0.glb",
+      "sha256": "735936a7d7ce50a045ed75326330ab0f1a32228ee50c3a3f1d31e5b97409b084",
+      "source_triangle_count": 4178,
+      "source_type": "Existing project-authored original native procedural factory source, not third-party licensed horse"
+    },
+    "warden_rider": {
+      "bytes": 1492360,
+      "creator": "Vinish.dev",
+      "creator_url": "https://vinish.dev/free-3d-models/knights",
+      "exact_current_role_credit_sha256": "398149b273785e110cbc38ea8afd1e0d83d01c6d4832056fd0b1005c3a7eddd3",
+      "git_blob_if_added_as_binary": "34d9fd6364eaeb11f8cd131b5528f229f33d64f7",
+      "local_source_path": "private-r268d-safe-guarded-current-timber-complete-runtime-source/runtime/extended-roles/armour-team0.glb",
+      "modifications": "Exact existing game role material/scale team derivative, runtime source-only removal of original disconnected weapon triangles and reassignment of actual native lance, mounted seated pose.",
+      "original_creator_model_url": "https://vinish-models.pages.dev/knights/man-at-arms.glb",
+      "original_source_sha256": "bfb7b378f58570a6fc6cbc8c41f45e7937f88dff9e734e25a84f53def3a97468",
+      "sha256": "2af196b0bd7775c2480ba8a768876b9707c07766a9638fa2649224ae64078c7a",
+      "source_license": "CC BY 4.0",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "exact_existing_native_art_credit_sha256": "270242e07a57e983c1ad24ec01bd2589bf240b2b14811afd45de7285645e615e",
+  "private_candidate": true,
+  "public": false,
+  "schema": "vc-public-safe-original-current-mounted-source-license-closure/1"
+}

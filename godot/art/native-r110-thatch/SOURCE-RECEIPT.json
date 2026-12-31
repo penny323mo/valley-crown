@@ -1,0 +1,324 @@
+{
+  "schema": "vc-r110-photographic-thatch-source-plan/1",
+  "asset": "Thatch Roof Angled",
+  "license": "CC0-1.0",
+  "license_url": "https://polyhaven.com/license",
+  "source_url": "https://polyhaven.com/a/thatch_roof_angled",
+  "photography": "Dimitrios Savva",
+  "processing": "Rob Tuytel",
+  "official_dimensions_mm": [
+    539.9999618530273,
+    539.9999618530273
+  ],
+  "download_bytes": 11524387,
+  "assets": [
+    {
+      "role": "Diffuse",
+      "size": 3225496,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_diff_2k.jpg",
+      "md5": "d043c7e632bb9560138ccb13a036a02f",
+      "sha256": "dd544436986e9be6ae80996fbd132c67b38c81e8ed1b7c4384a961efe87460b7",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "file": "assets/thatch_roof_angled_diff_2k.jpg"
+    },
+    {
+      "role": "nor_gl",
+      "size": 5097746,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_nor_gl_2k.jpg",
+      "md5": "cda9c9e08f034d725194a7bf49f791be",
+      "sha256": "e7b71772b830fb1a45f82cb796ace9233e5c331f4c3410aba142d8c69a8710e0",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "file": "assets/thatch_roof_angled_nor_gl_2k.jpg"
+    },
+    {
+      "role": "arm",
+      "size": 3201145,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/thatch_roof_angled/thatch_roof_angled_arm_2k.jpg",
+      "md5": "99e517dffeefee419b19aeeea09deb8e",
+      "sha256": "1d843bd2cf4476d1ae00c55a5d43a8a29a2dbc6e2215779bb51cee957f5893e7",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "mode": "RGB",
+      "file": "assets/thatch_roof_angled_arm_2k.jpg"
+    }
+  ],
+  "official_files_sha256": "e70941999115c2578ba57d353e8874f1413db212e478bb184e511782e3e361e5",
+  "official_info_sha256": "eb8fd09c8e06528c315c01611f86446e43014627c85178d8f5be446156ede43e",
+  "native_actual_source_receipt_sha256": "393807f784a88018547d75c61f7a71d116271aa4be3b5d455ab2f896546b259d",
+  "native_scene_sha256": "fc8f0ca643739df53fa870f1ea8c6e630d7a688bf9dc7bfade6603472bb5813e",
+  "native_original_world_scale": 0.2688,
+  "native_roles": {
+    "body_shingle": {
+      "actual_off_tree_asset_node": true,
+      "cast_shadow": 0,
+      "layers": 1,
+      "node_name": "body_shingle",
+      "relative_node": "house-thatch-and-masonry-derived512/timber-frame-house/body_shingle",
+      "slots": [
+        {
+          "active_material_name": "shingle_l2",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_wkbav",
+          "albedo": {
+            "image_byte_sha256": "ee91d2be3e6b2a960c082423cfa36b9de6afd10929a079ba9b33a6581b4bc18e",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              128,
+              128
+            ],
+            "resource_name": "shingle_l2_color",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_sdtgs"
+          },
+          "albedo_color": "ffffffff",
+          "ao": {},
+          "ao_enabled": false,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "6a6aca884dea3fc67883037c147c94d5d53561ac7a32c7076340eb92c1f60196",
+          "local_aabb": [
+            [
+              -0.421063870191574,
+              -0.17188024520874,
+              -1.0
+            ],
+            [
+              0.842127740383148,
+              0.34376049041748,
+              2.0
+            ]
+          ],
+          "mesh_resource_name": "house-thatch-and-masonry-derived512_body_shingle",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_pf6xt",
+          "metallic": {
+            "image_byte_sha256": "489be5826fc47bf7ce65410248188694c166af6b887ddc35cf1ac25d060f7ec6",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "shingle_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_klx56"
+          },
+          "metallic_scalar": 1.0,
+          "normal": {},
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "shingle_l2",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_wkbav",
+          "position_bytes_sha256": "1b3ed6a5822018753ebe053f49b118945399fb7470210844be8afdad8f28b5c4",
+          "raw_uv_world_repeats_per_m": 3.6660057889582,
+          "roughness": {
+            "image_byte_sha256": "489be5826fc47bf7ce65410248188694c166af6b887ddc35cf1ac25d060f7ec6",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "shingle_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_klx56"
+          },
+          "roughness_scalar": 1.0,
+          "roughness_texture_channel": 1,
+          "slot": 0,
+          "surface_world_area_m2": 2.19602538086474,
+          "texture_filter": 3,
+          "triangles": 12,
+          "uv_area": 29.5136992931366,
+          "uv_bytes_sha256": "51b01b60ed7136068215a9907fc330bd4c923a8ad5cfd8a8d9f3e18a4a700fa5",
+          "uv_count": 24,
+          "uv_max": [
+            2.84999990463257,
+            6.8590292930603
+          ],
+          "uv_min": [
+            -2.84999990463257,
+            4.27010822296143
+          ],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 24
+        }
+      ],
+      "transform_basis": [
+        [
+          2.84999990463257,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2.84999990463257,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2.84999990463257
+        ]
+      ],
+      "transform_origin": [
+        5.69999980926514,
+        2.48000001907349,
+        0.0
+      ],
+      "visible": true
+    },
+    "body_thatch": {
+      "actual_off_tree_asset_node": true,
+      "cast_shadow": 0,
+      "layers": 1,
+      "node_name": "body_thatch",
+      "relative_node": "house-thatch-and-masonry-derived512/timber-frame-house/body_thatch",
+      "slots": [
+        {
+          "active_material_name": "thatch_l2",
+          "active_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_e48qq",
+          "albedo": {
+            "image_byte_sha256": "d8ac534d8c856275bf5fbc54dad6773565d96155fa9f513849590a7dd80a6bd3",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              128,
+              128
+            ],
+            "resource_name": "thatch_l2_color",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_oj1uq"
+          },
+          "albedo_color": "ffffffff",
+          "ao": {},
+          "ao_enabled": false,
+          "ao_texture_channel": 0,
+          "index_bytes_sha256": "7870a03df13d3c69c29144f5d25781bd20fa93bcdb70aa5f851e40d6dfb6d28e",
+          "local_aabb": [
+            [
+              -1.0,
+              -0.515335559844971,
+              -0.74068421125412
+            ],
+            [
+              2.0,
+              1.03067111968994,
+              1.48136842250824
+            ]
+          ],
+          "mesh_resource_name": "house-thatch-and-masonry-derived512_body_thatch",
+          "mesh_resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_8udud",
+          "metallic": {
+            "image_byte_sha256": "a48df09409d0adcde50ea6aaac8cf73f8fdace8f5091eecd4acc6fa4431ffad8",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "thatch_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_rcugt"
+          },
+          "metallic_scalar": 1.0,
+          "normal": {},
+          "normal_enabled": false,
+          "normal_scale": 1.0,
+          "original_surface_material_name": "thatch_l2",
+          "original_surface_material_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_e48qq",
+          "position_bytes_sha256": "843345d50ac3fc67b37249af873a34e732d9864477570bef9bc07b5354c4c8d1",
+          "raw_uv_world_repeats_per_m": 1.7903121673694,
+          "roughness": {
+            "image_byte_sha256": "a48df09409d0adcde50ea6aaac8cf73f8fdace8f5091eecd4acc6fa4431ffad8",
+            "image_format": 5,
+            "mipmap_count": 0,
+            "pixels": [
+              32,
+              32
+            ],
+            "resource_name": "thatch_l2_orm",
+            "resource_path": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_rcugt"
+          },
+          "roughness_scalar": 1.0,
+          "roughness_texture_channel": 1,
+          "slot": 0,
+          "surface_world_area_m2": 21.4324013122823,
+          "texture_filter": 3,
+          "triangles": 284,
+          "uv_area": 68.695511110127,
+          "uv_bytes_sha256": "214beb81225d6f448fcbc2b65dd7454020a216f8b50174e9ef909eeb131f59d7",
+          "uv_count": 408,
+          "uv_max": [
+            2.6225106716156,
+            3.45000004768372
+          ],
+          "uv_min": [
+            -2.6225106716156,
+            -2.78974366188049
+          ],
+          "uv_offset": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "uv_scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "uv_triplanar": false,
+          "uv_world_triplanar": false,
+          "vertices": 408
+        }
+      ],
+      "transform_basis": [
+        [
+          4.94999980926514,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          4.94999980926514,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          4.94999980926514
+        ]
+      ],
+      "transform_origin": [
+        0.0,
+        7.06883907318115,
+        0.25
+      ],
+      "visible": true
+    }
+  },
+  "plan": {
+    "native_thatch": "exact body_thatch slot0 only; do not bind to shingle",
+    "target_repeats_per_m": 1.8518518518518516,
+    "original_uv_multiplier": 1.0343737173907919,
+    "direction": "Original native mesh UVs remain; source image photographed reed strands mostly vertical. Actual roof direction is not proven from off-tree UV area alone. Require actual matched raster visual direction before quality admission. Do not rotate only diffuse; if needed apply one consistent UV rotation with tangent-correct NormalGL handling as separate work.",
+    "godot_material": "Duplicate exact original material; albedo sRGB, normal linear NormalGL enabled, roughness and AO linear ARM G/R, metallic scalar0.0 (dielectric); preserve UV geometry, normal scale conservative actual 0.65 initially, use anisotropic mipmaps, no displacement, no generated seam detail. Keep old fallback if exact source pins or all three maps not present.",
+    "shingle": "HOLD from this texture set; actual body_shingle slot0 12 triangles has separate original shingle identity. WoodSiding012 from other agent separate proposal only subject to wood shingle material/direction verification, not straw.",
+    "binding": "Reuse R109 exact completed own Warden visible house guard and existing bounded loading. Add separate band; verify all3 texture hashes/dimensions and actual packed material identity; original mesh/UV/index/transform/query/shadow untouched.",
+    "quality": "Source-only, no runtime/import/export/game screenshot. Preview is thumbnail of official source limited to review, no game raster. Muted gray-brown vertical reed texture; not bright golden hay. Must evaluate against existing palette and actual roof at close and native tactical zoom."
+  }
+}

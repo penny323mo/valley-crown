@@ -1,0 +1,48 @@
+{
+  "schema": "vc-r122-same-donor-native-ore-source/1",
+  "current_source_glb_sha256": "26c8a07cc5ff2f9d9bbb9776df04a0324a8dde9a4fa6f53f25a768f1135a0d74",
+  "current_source_role": "native PhotogrammetryIronOutcrop, 2040 triangles/2520 vertices, old 512px embedded maps",
+  "official_assets": [
+    {
+      "role": "Diffuse",
+      "file": "boulder_01_diff_2k.jpg",
+      "sha256": "90bbaa17c1fe0254d2b0b6e5148264fa834953a72724d566f14af029eebe3ca3",
+      "pixels": [
+        2048,
+        2048
+      ],
+      "size": 3672483,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/boulder_01/boulder_01_diff_2k.jpg",
+      "md5": "63571077317c9a2d1db95894e0268a07"
+    },
+    {
+      "role": "nor_gl",
+      "file": "boulder_01_nor_gl_1k.jpg",
+      "sha256": "0810cf6e89d89bb6eb065b4d2e2855288f5dcbd2c15c6e40ab90d462021b50aa",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "size": 1183552,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_nor_gl_1k.jpg",
+      "md5": "0c4da644d901144b53e4fe2446f3c389"
+    },
+    {
+      "role": "arm",
+      "file": "boulder_01_arm_1k.jpg",
+      "sha256": "c57187c5746b6be913fa53846cb44ff78743e7ca5000f131c9627b99563c2b87",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "size": 659386,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boulder_01/boulder_01_arm_1k.jpg",
+      "md5": "d632159982cc3121ed3d69b89a122146"
+    }
+  ],
+  "source_info_sha256": "ce650293daed980bbd0ce5495d113fa4b93170e4ab8b2730f467b77dafddb654",
+  "source_files_sha256": "c2b21c87241cbe9a46c190c6cd231cd943c4ff5dbd28b634cf19613a21a75167",
+  "same_donor_uv_alignment_sha256": "94be9a9da07a67488d18f3bd4be617cb71eb42095ca5cd9b3ae9a80b25f17a28",
+  "original_capture": "R113 actual native 960x540 screenshot; ore asset binding in screenshot not separately observed",
+  "geometry_plan": "same original geometry, visual only 1.18 xz and1.40 y where exact 9cell current stock fits; .06m margin from square mask edge. Original projected inspection query retained from original local transform, same model stock gather unchanged."
+}

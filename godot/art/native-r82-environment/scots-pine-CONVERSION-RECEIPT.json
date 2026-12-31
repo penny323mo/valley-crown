@@ -1,0 +1,183 @@
+{
+  "schema": "vc-r82-authentic-woodland-asset-conversion/1",
+  "inputs": {
+    "woodland/scots-pine-lod2.glb": {
+      "sha256": "56a64a57948d13d22ed859bcee0ce5e284159a069942d2ea0e3f0d2169a41a8b",
+      "bytes": 317720
+    },
+    "woodland/scots-pine.metadata.json": {
+      "sha256": "f76e674aacc590ad80c7cb8d48ffedd5ab209b041cb6cae4d6d4749470483bee",
+      "bytes": 2236
+    },
+    "tevy-decoders/meshopt_decoder.module.js": {
+      "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47",
+      "bytes": 28989
+    },
+    "tevy-decoders/basis_transcoder.js": {
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "bytes": 57529
+    },
+    "tevy-decoders/basis_transcoder.wasm": {
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "bytes": 527333
+    },
+    "tevy-decoders/LICENSE": {
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "bytes": 1081
+    }
+  },
+  "sourceTriangles": 1942,
+  "sourceMeshCount": 3,
+  "sourceNodeCount": 3,
+  "compressedViewsDecoded": 16,
+  "normalizedPositionNormalAccessorsConverted": [
+    {
+      "accessor": 4,
+      "role": "NORMAL",
+      "count": 864,
+      "sourceType": 5120,
+      "floatSha256": "5fa37fc303195f713439711306c0a5b0521e7d9e908dacdabb21122caa2a0552",
+      "min": [
+        -1,
+        -0.9685039520263672,
+        -1
+      ],
+      "max": [
+        1,
+        0.9763779640197754,
+        1
+      ]
+    },
+    {
+      "accessor": 6,
+      "role": "POSITION",
+      "count": 864,
+      "sourceType": 5122,
+      "floatSha256": "ba33c54d716d916281318fd8038433faaddca68837c8c23a71496a47109e249c",
+      "min": [
+        -1,
+        -0.8697469830513,
+        -0.9376201629638672
+      ],
+      "max": [
+        1,
+        0.8697469830513,
+        0.9376201629638672
+      ]
+    },
+    {
+      "accessor": 9,
+      "role": "NORMAL",
+      "count": 1038,
+      "sourceType": 5120,
+      "floatSha256": "f1ffcf295a5fdda7945d4930e00b683c8013b0476eede9c777a078ed088aa5d2",
+      "min": [
+        -0.9291338324546814,
+        0.32283464074134827,
+        -0.913385808467865
+      ],
+      "max": [
+        0.9212598204612732,
+        0.8818897604942322,
+        0.9291338324546814
+      ]
+    },
+    {
+      "accessor": 10,
+      "role": "POSITION",
+      "count": 1038,
+      "sourceType": 5122,
+      "floatSha256": "2674a5275be8e56a021cd2705ab2f66c0e4658ea9e25ec71275ae0018ea478b9",
+      "min": [
+        -1,
+        -0.8511917591094971,
+        -0.9884029626846313
+      ],
+      "max": [
+        1,
+        0.8511917591094971,
+        0.9884029626846313
+      ]
+    },
+    {
+      "accessor": 14,
+      "role": "NORMAL",
+      "count": 204,
+      "sourceType": 5120,
+      "floatSha256": "48a6da77590ba7114f5c1b8dd1ea670f65067583bdf7ee49d0734569584afb94",
+      "min": [
+        -0.8661417365074158,
+        -0.07874015718698502,
+        -0.9527559280395508
+      ],
+      "max": [
+        1,
+        0.3700787425041199,
+        0.9763779640197754
+      ]
+    },
+    {
+      "accessor": 16,
+      "role": "POSITION",
+      "count": 204,
+      "sourceType": 5122,
+      "floatSha256": "5a00ce2020ce62535a9f15a7d3de28357b2e7bd29804e434709403f55464b7b2",
+      "min": [
+        -0.04455702379345894,
+        -1,
+        -0.03588976711034775
+      ],
+      "max": [
+        0.04455702379345894,
+        1,
+        0.03588976711034775
+      ]
+    }
+  ],
+  "textureTopMipDecode": [
+    {
+      "name": "pine_bark_normal_128",
+      "width": 128,
+      "height": 256,
+      "decodedRgbaSha256": "cc68c4fbf81bee584d2e274b16ae53e922e2ba3b038293404def7f07904bb18c",
+      "pngSha256": "e28b3eafaffa4ac744f0e3246f96e3563bbf953413b2d0629a7454bb3a3bcb55",
+      "pngBytes": 62012
+    },
+    {
+      "name": "pine_bark_color_128",
+      "width": 128,
+      "height": 256,
+      "decodedRgbaSha256": "7033b94c6cd0890aa3de867ad2aef9e69e88d033109eb88ae1f7bc55c5768e8d",
+      "pngSha256": "78240def8502309f3d0ef21f2ec4fa5a1c770b586b00d34dcd858cc2a3c50b97",
+      "pngBytes": 62409
+    },
+    {
+      "name": "pine_needles_normal_512",
+      "width": 512,
+      "height": 512,
+      "decodedRgbaSha256": "5dfb410cce3fd83f5f9eec9e9ec266aa180f94910de49224815852ac354a700a",
+      "pngSha256": "3606c037ac6b2a62367650ffcc4335d390363db97f174058e5cb9f6e86648365",
+      "pngBytes": 139376
+    },
+    {
+      "name": "pine_needles_color_512",
+      "width": 512,
+      "height": 512,
+      "decodedRgbaSha256": "3ab7f9dfb93f79e183e722f05d61f42aee6fe2242c8583cf91d7f8a575c5041a",
+      "pngSha256": "d2d88a78bd2ffdbb8a4932f4e4439710239779cfbee4d5317553b51ac0e69a71",
+      "pngBytes": 86224
+    }
+  ],
+  "noGeometryOrTopologyGeneration": true,
+  "nodeMeshMaterialSceneArraysUnchanged": true,
+  "noUpscaling": true,
+  "standardGlbNoRequiredExtensions": true,
+  "output": {
+    "file": "tevy-scots-pine-lod2-standard.glb",
+    "sha256": "6b77a6175c5d469226a679773d3ec016631f3dc646dc05a225c809a81c04a9ac",
+    "bytes": 498812
+  },
+  "browser": false,
+  "gameRuntime": false,
+  "gameExport": false
+}

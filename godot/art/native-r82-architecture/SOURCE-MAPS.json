@@ -1,0 +1,150 @@
+{
+  "schema": "vc-r82-native-architecture-map-source/1",
+  "assets": [
+    {
+      "band": "clay",
+      "role": "diff",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg",
+      "author": "Amal Kumar",
+      "license": "CC0-1.0",
+      "page": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "original_file": "clay_roof_tiles_02_diff_2k.jpg",
+      "original_bytes": 3459427,
+      "original_md5": "0a1350644116c58a19908b22f569bf8e",
+      "original_sha256": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "physical_repeat_m": 2.5,
+      "file": "clay_roof_tiles_02_diff_2k.jpg",
+      "bytes": 3459427,
+      "sha256": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731",
+      "size": 2048,
+      "derived": false,
+      "runtime_rotate_cw90": true
+    },
+    {
+      "band": "clay",
+      "role": "normal",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_2k.jpg",
+      "author": "Amal Kumar",
+      "license": "CC0-1.0",
+      "page": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "original_file": "clay_roof_tiles_02_nor_gl_2k.jpg",
+      "original_bytes": 3526539,
+      "original_md5": "1ccc234195df3d48107490a7f7f03e59",
+      "original_sha256": "762e2f18ba063fe3c587955be9f8a0a6e8e75cee4057e188970d1ec70a880194",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "physical_repeat_m": 2.5,
+      "file": "clay_roof_tiles_02_nor_gl_r82_cw90_1k.jpg",
+      "bytes": 901123,
+      "sha256": "c1a0398d0b93eb7e5572ca154d867924d1f5da044467e307d72b796cf2a0dbd7",
+      "size": 1024,
+      "derived": true,
+      "runtime_rotate_cw90": false,
+      "derivation": "Lanczos 2K to 1K; normal vectors renormalized; tangent XY=(-Y,X), CW90 pixel rotate"
+    },
+    {
+      "band": "clay",
+      "role": "arm",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_arm_2k.jpg",
+      "author": "Amal Kumar",
+      "license": "CC0-1.0",
+      "page": "https://polyhaven.com/a/clay_roof_tiles_02",
+      "original_file": "clay_roof_tiles_02_arm_2k.jpg",
+      "original_bytes": 2014906,
+      "original_md5": "0b690f55feebb1a697fc0fbe5a73a36b",
+      "original_sha256": "8e7cb954ebff60591bb19fb950f6e85727793caca16077bc2b42222e050efbb7",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "physical_repeat_m": 2.5,
+      "file": "clay_roof_tiles_02_arm_r82_cw90_1k.jpg",
+      "bytes": 444109,
+      "sha256": "731d534a5d1a92c2f8b63c7a3726f042c5c401e118cf92d85b23a4958a0b74a5",
+      "size": 1024,
+      "derived": true,
+      "runtime_rotate_cw90": false,
+      "derivation": "Lanczos channelwise ARM 2K to 1K; CW90 pixel rotate"
+    },
+    {
+      "band": "dressed",
+      "role": "diff",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_diff_2k.jpg",
+      "author": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "page": "https://polyhaven.com/a/medieval_blocks_03",
+      "original_file": "medieval_blocks_03_diff_2k.jpg",
+      "original_bytes": 3839924,
+      "original_md5": "1154ad6a83952dc50e14d27e236caa86",
+      "original_sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "physical_repeat_m": 2.0,
+      "file": "medieval_blocks_03_diff_2k.jpg",
+      "bytes": 3839924,
+      "sha256": "63cc2220ed9e72c8dda620474c10fc26657552c5309c77c114b5ac725edfb902",
+      "size": 2048,
+      "derived": false,
+      "runtime_rotate_cw90": false
+    },
+    {
+      "band": "dressed",
+      "role": "normal",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_nor_gl_2k.jpg",
+      "author": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "page": "https://polyhaven.com/a/medieval_blocks_03",
+      "original_file": "medieval_blocks_03_nor_gl_2k.jpg",
+      "original_bytes": 5073770,
+      "original_md5": "582bb92fd15482dd965051f2c9f45a6b",
+      "original_sha256": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "physical_repeat_m": 2.0,
+      "file": "medieval_blocks_03_nor_gl_r82_1k.jpg",
+      "bytes": 1500627,
+      "sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5",
+      "size": 1024,
+      "derived": true,
+      "runtime_rotate_cw90": false,
+      "derivation": "Lanczos 2K to 1K; normal vectors renormalized"
+    },
+    {
+      "band": "dressed",
+      "role": "arm",
+      "original_url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_arm_2k.jpg",
+      "author": "Rob Tuytel",
+      "license": "CC0-1.0",
+      "page": "https://polyhaven.com/a/medieval_blocks_03",
+      "original_file": "medieval_blocks_03_arm_2k.jpg",
+      "original_bytes": 2286192,
+      "original_md5": "18cdd4ef4109857687d57893032b77a9",
+      "original_sha256": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+      "original_size": [
+        2048,
+        2048
+      ],
+      "physical_repeat_m": 2.0,
+      "file": "medieval_blocks_03_arm_r82_1k.jpg",
+      "bytes": 407000,
+      "sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a",
+      "size": 1024,
+      "derived": true,
+      "runtime_rotate_cw90": false,
+      "derivation": "Lanczos channelwise ARM 2K to 1K"
+    }
+  ],
+  "source_bytes": 20200758,
+  "balanced_bytes": 10552210,
+  "actual_runtime": false
+}

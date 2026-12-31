@@ -1,0 +1,108 @@
+{
+  "geometry_license": {
+    "asset": "Modular Fort 01",
+    "provider": "Poly Haven",
+    "author": "Rico Cilliers",
+    "source_url": "https://polyhaven.com/a/modular_fort_01",
+    "license": "CC0-1.0",
+    "repository_provenance": "art/REALM-FORT-PROVENANCE.json"
+  },
+  "original": {
+    "bytes": 46032,
+    "sha256": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e"
+  },
+  "derived": {
+    "bytes": 46027,
+    "sha256": "1611f9ab086942d0b2a97533e02a76a9c4b6423339cfc3534d41422515d061a2"
+  },
+  "operation": "Replace only default scene roots [1,2,6,12,17] -> [10,14,11]; all remaining raw JSON bytes exactly unchanged and inverse replacement gives original bytes; external dependencies unchanged.",
+  "derived_root_nodes": [
+    {
+      "node_index": 10,
+      "name": "modular_fort_01_wall_thin_straight_04",
+      "mesh_index": 10,
+      "surfaces": 2,
+      "triangles": 622
+    },
+    {
+      "node_index": 14,
+      "name": "modular_fort_01_wall_thin_straight_03",
+      "mesh_index": 14,
+      "surfaces": 2,
+      "triangles": 406
+    },
+    {
+      "node_index": 11,
+      "name": "modular_fort_01_wall_thick_end_01",
+      "mesh_index": 11,
+      "surfaces": 2,
+      "triangles": 442
+    }
+  ],
+  "expected_merged_triangles": 2534,
+  "relative_dependencies": {
+    "modular_fort_01.bin": {
+      "bytes": 1288144,
+      "sha256": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57"
+    },
+    "textures/modular_fort_01_wall_nor_gl_1k.jpg": {
+      "bytes": 97986,
+      "sha256": "116100efedc8f990668d3cfae1a333f1abe7ec6db320ffa9ac480572a03d156f"
+    },
+    "textures/modular_fort_01_wall_diff_1k.jpg": {
+      "bytes": 89095,
+      "sha256": "1f23f1c2579db66f7ab6fe2761a386088d6d08a3be14658291c16bbd3e2674d1"
+    },
+    "textures/modular_fort_01_wall_arm_1k.jpg": {
+      "bytes": 70614,
+      "sha256": "4cfe98a10168a9dc121314606226bc040fd6e2b307c28d0913f209fa62604a9d"
+    },
+    "textures/modular_fort_01_trim_nor_gl_1k.jpg": {
+      "bytes": 73536,
+      "sha256": "93a3a18f2a36b55a4573456afd620e8d25a7451595f9cd872d8c428489e07c00"
+    },
+    "textures/modular_fort_01_trim_diff_1k.jpg": {
+      "bytes": 81420,
+      "sha256": "b56d7e6db1f01f68a5900eb619aa7cd74ca81e76476eda97f4c86126967292c6"
+    },
+    "textures/modular_fort_01_trim_arm_1k.jpg": {
+      "bytes": 52161,
+      "sha256": "3c194b82b0924759f71d6f7d0c9c3db74eb008f94d4649f033c7503bdeeca4cb"
+    },
+    "textures/modular_fort_01_plaster_nor_gl_1k.jpg": {
+      "bytes": 113013,
+      "sha256": "17339c4f0c69ff50519954ff28fb73be07f801e476312f7be5b6d3a3cb6e25f3"
+    },
+    "textures/modular_fort_01_plaster_diff_1k.jpg": {
+      "bytes": 78240,
+      "sha256": "185b41f9aec0893b30775868d38c60c86b3e789bccda9cdb6755b7e04d1b2967"
+    },
+    "textures/modular_fort_01_plaster_arm_1k.jpg": {
+      "bytes": 42573,
+      "sha256": "f53d586872372b19d7beb837d6f879b9dc579216540feadad80ab68dbcd1dd06"
+    }
+  },
+  "material_license": {
+    "asset": "Castle Wall Variation (existing shared StoneForecourt core material)",
+    "provider": "Poly Haven",
+    "author": "Rob Tuytel",
+    "source_url": "https://polyhaven.com/a/castle_wall_varriation",
+    "license": "CC0-1.0",
+    "repository_credits": "art/strongholds/forecourt/SOURCE-CREDITS.md"
+  },
+  "same_existing_material_resources": {
+    "wall_diff_512.res": {
+      "bytes": 1081941,
+      "sha256": "ac6a3ddb8fb5a8be3521df7471a68bd4fa1ac31ad7a4cc17ff18377d3857fe5b"
+    },
+    "wall_nor_gl_512.res": {
+      "bytes": 1007102,
+      "sha256": "e39c9ba18afcb426d7f6b5857aedc1a6f7fb249519ccf2ef4f20a7668c45604a"
+    },
+    "wall_arm_512.res": {
+      "bytes": 1011459,
+      "sha256": "636a3b0372b1b561573b2329325cf55a65070184f2f0713a4615a79af6a986c4"
+    }
+  },
+  "scope": "Existing authored CC0 3D mesh and existing qualified masonry only; no new downloads or model binaries/textures; source-only candidate not native qualified."
+}

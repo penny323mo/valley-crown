@@ -1,0 +1,866 @@
+{
+  "schema": "vc-r102-authored-civic-model-conversion/1",
+  "inputs": {
+    "tevy-medieval-tavern-v1-lod0.glb": {
+      "sha256": "eacbbf1f97fcd8111c21b5fca435f688729f4ae4ecedb7d625a4d8c7d3e01b67",
+      "bytes": 1669356
+    },
+    "tevy-decoders/meshopt_decoder.module.js": {
+      "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47",
+      "bytes": 28989
+    },
+    "tevy-decoders/basis_transcoder.js": {
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "bytes": 57529
+    },
+    "tevy-decoders/basis_transcoder.wasm": {
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "bytes": 527333
+    },
+    "tevy-decoders/LICENSE": {
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "bytes": 1081
+    }
+  },
+  "sourceTriangles": 22492,
+  "sourceMeshCount": 17,
+  "sourceNodeCount": 20,
+  "compressedViewsDecoded": 65,
+  "normalizedPositionNormalAccessorsConverted": [
+    {
+      "accessor": 17,
+      "role": "NORMAL",
+      "count": 104,
+      "sourceType": 5120,
+      "floatSha256": "3dc51bc82b6689218372cf1d4eeb2e9d88c6d232ec501f2427d69b8d243be46b",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 18,
+      "role": "POSITION",
+      "count": 104,
+      "sourceType": 5122,
+      "floatSha256": "93eae9f3e842fd7916088a76949cdcbbcc0c9674c4edef33f4e32da6b831220d",
+      "min": [
+        -0.9813226461410522,
+        -1,
+        -0.5308389663696289
+      ],
+      "max": [
+        0.9813226461410522,
+        1,
+        0.5308389663696289
+      ]
+    },
+    {
+      "accessor": 20,
+      "role": "NORMAL",
+      "count": 1316,
+      "sourceType": 5120,
+      "floatSha256": "e25ec7da7fb93deab84815445fa94a4bcdb26e282f30d70ac47c19251a212847",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 22,
+      "role": "POSITION",
+      "count": 1316,
+      "sourceType": 5122,
+      "floatSha256": "4de6336f0fea553eea97974ef559041eb099ec25ae7c47da703a7af813f67a8e",
+      "min": [
+        -1,
+        -0.5424360036849976,
+        -0.6682943105697632
+      ],
+      "max": [
+        1,
+        0.5424360036849976,
+        0.6682943105697632
+      ]
+    },
+    {
+      "accessor": 24,
+      "role": "NORMAL",
+      "count": 2346,
+      "sourceType": 5120,
+      "floatSha256": "58fb650fd97f1dee7ec23ddaac875143915cd146a8cbb92c35ae04eaa1c8727c",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 26,
+      "role": "POSITION",
+      "count": 2346,
+      "sourceType": 5122,
+      "floatSha256": "79021166b6061a843a49dcf2480cd16fa4db44c1f9072d4df322df7cfcbad634",
+      "min": [
+        -1,
+        -0.8852503895759583,
+        -0.8126163482666016
+      ],
+      "max": [
+        1,
+        0.8852503895759583,
+        0.8126163482666016
+      ]
+    },
+    {
+      "accessor": 28,
+      "role": "NORMAL",
+      "count": 240,
+      "sourceType": 5120,
+      "floatSha256": "d122202fa62d3af86e4c7a0e4569f3c9955f3bb9e67d3c1a84ffacea2a4e9ec0",
+      "min": [
+        -0.9370078444480896,
+        -1,
+        -0.9763779640197754
+      ],
+      "max": [
+        0.9370078444480896,
+        1,
+        0.9763779640197754
+      ]
+    },
+    {
+      "accessor": 30,
+      "role": "POSITION",
+      "count": 240,
+      "sourceType": 5122,
+      "floatSha256": "db6778b7272d6ef3a9e091beef203ed1c266a2c366e1ec889317233cb248777f",
+      "min": [
+        -0.5645313858985901,
+        -0.17712943255901337,
+        -1
+      ],
+      "max": [
+        0.5645313858985901,
+        0.17712943255901337,
+        1
+      ]
+    },
+    {
+      "accessor": 31,
+      "role": "NORMAL",
+      "count": 288,
+      "sourceType": 5120,
+      "floatSha256": "38f26fb0a52f11d9c10ef1e7becd7bebfa5a092925ba7eefcf15cc57e2526a1d",
+      "min": [
+        -0.9527559280395508,
+        -1,
+        -1
+      ],
+      "max": [
+        0.9527559280395508,
+        1,
+        0.9212598204612732
+      ]
+    },
+    {
+      "accessor": 32,
+      "role": "POSITION",
+      "count": 288,
+      "sourceType": 5122,
+      "floatSha256": "4ecf5e4fd39780e2513b553b9957b1f29e4f795e1742e7f5279c908db9c02096",
+      "min": [
+        -0.7351908683776855,
+        -0.04699850454926491,
+        -1
+      ],
+      "max": [
+        0.7351908683776855,
+        0.04699850454926491,
+        1
+      ]
+    },
+    {
+      "accessor": 33,
+      "role": "NORMAL",
+      "count": 3020,
+      "sourceType": 5120,
+      "floatSha256": "7082b38f7ecac0facc56e6ce2c510ba887e04ddfed69f076adf772f17bb29d02",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 35,
+      "role": "POSITION",
+      "count": 3020,
+      "sourceType": 5122,
+      "floatSha256": "431396aad749e200d8d651f27df01f903798c3995ee2323166e2a5a59169e1f6",
+      "min": [
+        -1,
+        -0.37784966826438904,
+        -0.6214178800582886
+      ],
+      "max": [
+        1,
+        0.37784966826438904,
+        0.6214178800582886
+      ]
+    },
+    {
+      "accessor": 37,
+      "role": "NORMAL",
+      "count": 11544,
+      "sourceType": 5120,
+      "floatSha256": "624447090c74b5431c9199d54a6195a0ce21750d570fba2fd39872b402a2fb91",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 39,
+      "role": "POSITION",
+      "count": 11544,
+      "sourceType": 5122,
+      "floatSha256": "d821e5128e0c6930026bf79d62cae7cdaddc4b878a7eb8f9191eb416939249dd",
+      "min": [
+        -1,
+        -0.747154176235199,
+        -0.7969908714294434
+      ],
+      "max": [
+        1,
+        0.747154176235199,
+        0.7969908714294434
+      ]
+    },
+    {
+      "accessor": 41,
+      "role": "NORMAL",
+      "count": 5376,
+      "sourceType": 5120,
+      "floatSha256": "e8a10d7d6803c5e76b34e56cf9d4e1c2c3901938cbf78192b0269cf3b4be5d8d",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 43,
+      "role": "POSITION",
+      "count": 5376,
+      "sourceType": 5122,
+      "floatSha256": "cc22e8d23bc386c03a61694cccd3bf87c3025144c418b03542f1465b343fb84c",
+      "min": [
+        -1,
+        -0.2465895563364029,
+        -0.7869808077812195
+      ],
+      "max": [
+        1,
+        0.2465895563364029,
+        0.7869808077812195
+      ]
+    },
+    {
+      "accessor": 45,
+      "role": "NORMAL",
+      "count": 506,
+      "sourceType": 5120,
+      "floatSha256": "e0c4ef9d75a2af9b48421d0925e5861ce24f35eea855c89d6a6c9dc4b4a8bd21",
+      "min": [
+        -0.9842519760131836,
+        -1,
+        -0.9763779640197754
+      ],
+      "max": [
+        0.9921259880065918,
+        1,
+        0.9921259880065918
+      ]
+    },
+    {
+      "accessor": 47,
+      "role": "POSITION",
+      "count": 506,
+      "sourceType": 5122,
+      "floatSha256": "42acd8d4d4488d20b827a14f93ad8363d60b7713d97d5dea7dfd71a611b4c183",
+      "min": [
+        -1,
+        -0.6219061613082886,
+        -0.44743186235427856
+      ],
+      "max": [
+        1,
+        0.6219061613082886,
+        0.44743186235427856
+      ]
+    },
+    {
+      "accessor": 49,
+      "role": "NORMAL",
+      "count": 842,
+      "sourceType": 5120,
+      "floatSha256": "b32c5fd9eef584e243f4df853b4f2ce5d5fbce9e3c78610a23064ae62d5a0921",
+      "min": [
+        -1,
+        -0.9685039520263672,
+        -1
+      ],
+      "max": [
+        1,
+        0.9685039520263672,
+        1
+      ]
+    },
+    {
+      "accessor": 51,
+      "role": "POSITION",
+      "count": 842,
+      "sourceType": 5122,
+      "floatSha256": "1310b0e9b2c68489b66ebab2e81747c7b9d13091b3fdf490ee42c478d8309062",
+      "min": [
+        -1,
+        -0.5946836471557617,
+        -0.825556218624115
+      ],
+      "max": [
+        1,
+        0.5946836471557617,
+        0.825556218624115
+      ]
+    },
+    {
+      "accessor": 53,
+      "role": "NORMAL",
+      "count": 1356,
+      "sourceType": 5120,
+      "floatSha256": "79f37bf89c5ebcbf36e1bce1aa3d07e1e042bc16c33e84e40631efa404c7e118",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 55,
+      "role": "POSITION",
+      "count": 1356,
+      "sourceType": 5122,
+      "floatSha256": "ff3e68007f54776730b6e89b783e0d763cc160f0783b8d425f5d38f1470689a9",
+      "min": [
+        -1,
+        -0.8851283192634583,
+        -0.6429029107093811
+      ],
+      "max": [
+        1,
+        0.8851283192634583,
+        0.6429029107093811
+      ]
+    },
+    {
+      "accessor": 57,
+      "role": "NORMAL",
+      "count": 1318,
+      "sourceType": 5120,
+      "floatSha256": "4f69106190a0461f806724f6de9a5cf090e6b0eb26f7504e8db025cfd2a19186",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 59,
+      "role": "POSITION",
+      "count": 1318,
+      "sourceType": 5122,
+      "floatSha256": "30f938a4ace4fa896925aa7cf87283fb6e2179920d9b544aa72f191c0cac4885",
+      "min": [
+        -1,
+        -0.1579638123512268,
+        -0.6322824954986572
+      ],
+      "max": [
+        1,
+        0.1579638123512268,
+        0.6322824954986572
+      ]
+    },
+    {
+      "accessor": 61,
+      "role": "NORMAL",
+      "count": 720,
+      "sourceType": 5120,
+      "floatSha256": "1fffe0a1205a4cde9d53d2ca99fbe9e283c3d9242a4ac82c9d11a8ad9b9727d3",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 63,
+      "role": "POSITION",
+      "count": 720,
+      "sourceType": 5122,
+      "floatSha256": "b2b86b5dceca19ca1b5449aeedfd7dbc4c8b71b51c726543e08ff30553b4a488",
+      "min": [
+        -0.634479820728302,
+        -1,
+        -0.09607227146625519
+      ],
+      "max": [
+        0.634479820728302,
+        1,
+        0.09607227146625519
+      ]
+    },
+    {
+      "accessor": 65,
+      "role": "NORMAL",
+      "count": 32,
+      "sourceType": 5120,
+      "floatSha256": "d0e945acc3f8805016d13c5fc27414985fbf7bf50fa3b8d09b8798a166ae6ab4",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 67,
+      "role": "POSITION",
+      "count": 32,
+      "sourceType": 5122,
+      "floatSha256": "788586db8d730a813e8762635c68c70fd507bbce35f60c33255f97c6504bf190",
+      "min": [
+        -0.5727103352546692,
+        -1,
+        -0.0318613238632679
+      ],
+      "max": [
+        0.5727103352546692,
+        1,
+        0.0318613238632679
+      ]
+    },
+    {
+      "accessor": 69,
+      "role": "NORMAL",
+      "count": 60,
+      "sourceType": 5120,
+      "floatSha256": "b4879332ba93e1a47893d3fc57e9c390e79afcd75c105b5f74ba8d761d90cdc4",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        0.8976377844810486,
+        1
+      ]
+    },
+    {
+      "accessor": 71,
+      "role": "POSITION",
+      "count": 60,
+      "sourceType": 5122,
+      "floatSha256": "c3663529bc0d41f15f1e9c42d82302fc568e96589c3a5263a11f8b43be375af5",
+      "min": [
+        -0.09717093408107758,
+        -0.2639545798301697,
+        -1
+      ],
+      "max": [
+        0.09717093408107758,
+        0.2639545798301697,
+        1
+      ]
+    },
+    {
+      "accessor": 73,
+      "role": "NORMAL",
+      "count": 288,
+      "sourceType": 5120,
+      "floatSha256": "6f5ed60c16edc87bd0d6317e434cc12e78cb0843e8a79421d53e90ddb79672a7",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 75,
+      "role": "POSITION",
+      "count": 288,
+      "sourceType": 5122,
+      "floatSha256": "e94970b6ee06a8dd153c42aec9dc620481fe631d162560830bded90b346c4db4",
+      "min": [
+        -0.0638447254896164,
+        -1,
+        -0.5106967091560364
+      ],
+      "max": [
+        0.0638447254896164,
+        1,
+        0.5106967091560364
+      ]
+    },
+    {
+      "accessor": 77,
+      "role": "NORMAL",
+      "count": 120,
+      "sourceType": 5120,
+      "floatSha256": "bcbd4eeb151739372ce907ecde40fe12eae86a8992a5701352ec24ba16d904b1",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 79,
+      "role": "POSITION",
+      "count": 120,
+      "sourceType": 5122,
+      "floatSha256": "0c56f465b4dbd864dbb2c4c1549c439d2a26d6db2228f1f5d111d4a0ba8184cf",
+      "min": [
+        -0.1033967137336731,
+        -1,
+        -0.9942625164985657
+      ],
+      "max": [
+        0.1033967137336731,
+        1,
+        0.9942625164985657
+      ]
+    }
+  ],
+  "textureTopMipDecode": [
+    {
+      "name": "daub_normal",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "ef3957bba58d51ae49bd1acb1e979377bf2c659cdae8018fc9bb9f834545d368",
+      "pngSha256": "9e060192551756b7a2fb1651047889b4e4cabb8d86db169dc233694343fcc49c",
+      "pngBytes": 107739
+    },
+    {
+      "name": "daub_color",
+      "width": 512,
+      "height": 512,
+      "decodedRgbaSha256": "8e4f6cd071d65458cb49aaef57683b9d0fd302881e92ff9ef09031ef48e1130f",
+      "pngSha256": "4ee7795fcfc21ac0cee8bc64bca1f2cbe23e7c924cc7854ab158e6958ab14d2e",
+      "pngBytes": 69176
+    },
+    {
+      "name": "daub_orm",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "6fa6302ded39861855c5590d0aabd8ef49f194698fd2b9b2f87f8a4292344b41",
+      "pngSha256": "afd911aa0b60e8df7a44b0ba12a9dd21da98229ba6dbfb632e9ec34ef32dc616",
+      "pngBytes": 14486
+    },
+    {
+      "name": "dressed_normal",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "18f40dbb70e0c27ddc862583c87ff48556999fd2a4cdce6d64fb52878dd60ebd",
+      "pngSha256": "aa7740714e1b223d4ca458c2fec86e7979b1cb00f651ffc42c26f34b93351f3f",
+      "pngBytes": 119430
+    },
+    {
+      "name": "dressed_color",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "90fb7d7e4d3ee2c595239082050c4cb56f1c44ea07152c47bc767ab29cbf320d",
+      "pngSha256": "4e226bc8bc427971df6b297cef8ac0e3b07799dfe5958ee4aff1534af150376a",
+      "pngBytes": 33262
+    },
+    {
+      "name": "dressed_orm",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "2d361cdc33701d627e19d4c4d3d61dd2f505f6d5da9d7d1934cc3e08243fd28f",
+      "pngSha256": "3973b0874c23e3995ba140d47d36c8124b2a862315b090f2c3c5971ad6285eeb",
+      "pngBytes": 18022
+    },
+    {
+      "name": "ember_normal",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "0bc49897b7f9892730b540eae31987c106bdfdb270d01e32d2cbf5884f127d94",
+      "pngSha256": "d0f812208a89defd43de9f32bc73c3705fac9ddf38ef385fdd791515e34dd22d",
+      "pngBytes": 151297
+    },
+    {
+      "name": "ember_color",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "5f49d07d0fca89d2ed4081f7f8939d25d90ca3bc0e8704da6bde4cbb69af20b2",
+      "pngSha256": "e1049c0066f9874b2beab2f58f222999e8ab4c754c6ea3e8b2b8f231c0cdbdde",
+      "pngBytes": 26690
+    },
+    {
+      "name": "ember_orm",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "7e1002d511fcfa0273a694a3502f544934dcea3b3b23bdde044d11f843d32f06",
+      "pngSha256": "f0fce4cd4ef606da1a4176b2b908e8fe7925f04070cf2e0ff5cf6e0301a1f6ca",
+      "pngBytes": 21309
+    },
+    {
+      "name": "iron_normal",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "d86d2ae9401a67424df4a9a9cacf303f4e62fa5ffec7a78f9fdb3b07b9508b14",
+      "pngSha256": "764fa2414c95815400c478698bad46c3f41c7b8ef8fd4dc9d2051cde51524c3b",
+      "pngBytes": 15325
+    },
+    {
+      "name": "iron_color",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "cb3ce24d7414fbd4af0447cc1b505500c48b72f3fd1c1960a52d81646744750d",
+      "pngSha256": "998b6713d07b883f79361bf7c149fabdc032111397b57b8d815096b1b7e03e7c",
+      "pngBytes": 5185
+    },
+    {
+      "name": "iron_orm",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "6eedd98501da7098996ce85fa9507ca9327be518dd3e7b68f1db14892041aa3d",
+      "pngSha256": "12ccbf7d83daf933a9096795ca8ecaa4e72be638e464feb82042ee45d1f59491",
+      "pngBytes": 16870
+    },
+    {
+      "name": "oak_normal",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "fa8021c394a8d51e800aa73c428de54188147b18096254c9e925cb8048905e59",
+      "pngSha256": "94275a313dafef0b610f77c184b259e291628dc1c64b3be6ff1b8e619974aacf",
+      "pngBytes": 128371
+    },
+    {
+      "name": "oak_color",
+      "width": 512,
+      "height": 512,
+      "decodedRgbaSha256": "3d31de2dc55999c0aea411e1f791c7496d606501a5c6fde09d9c66faf0948c54",
+      "pngSha256": "512678b349290162e3142c90ac11c2da690ef6d404a1e71e90fb76369d2bac87",
+      "pngBytes": 83735
+    },
+    {
+      "name": "oak_orm",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "dc9488f4ca0c9afe19762a63927a0f9b24d7a980aaeff9c17e712a95aab2c3e8",
+      "pngSha256": "05e90af41976a19026935a0ba217f71a3484a68519727456e05f152fae6b0411",
+      "pngBytes": 15657
+    },
+    {
+      "name": "plank_normal",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "0546fd13bbc73797e1a0530511959a977ef50e998c39151bbe8a534885c1df1d",
+      "pngSha256": "4c73f0bd67cbb26a8351ebc93d716626317ca226105f9d5df09e0c09d7294282",
+      "pngBytes": 104789
+    },
+    {
+      "name": "plank_color",
+      "width": 512,
+      "height": 512,
+      "decodedRgbaSha256": "6389e8bafe26db445f3f31a63057d5693c9f49e9ad5b873ae4b2d64a07a97b1d",
+      "pngSha256": "a22972bd3eb2faa8cde6594c63610802a777dca2273d2314dfb0f45655cf44dc",
+      "pngBytes": 87022
+    },
+    {
+      "name": "plank_orm",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "7ef10b6d0b5b8d5c8b6251535dc073c31cc2cb2408a5afc8a319da15484a22b6",
+      "pngSha256": "6089ddfd63e8a52387380cb9f604dda9639dc65f9434f950ffba5a4994475cfa",
+      "pngBytes": 15899
+    },
+    {
+      "name": "sack_normal",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "fed7511dcfec0f21dc667e97090b6c2e10489d795f82c0c1b8ea4d2257ae755b",
+      "pngSha256": "2505f1f7f6b21606f3cfa7bb0cbd789b603ba38e2355007fbf49ba0a9dcab4d6",
+      "pngBytes": 125397
+    },
+    {
+      "name": "sack_color",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "af448dea8d6a0cc78eb5c28f123f7a38a1e3dfcaf9b8b76b76732375333656e4",
+      "pngSha256": "33fa8fc462e084fbc573b432792c4141af914cbd42cd60df953b447769ba9391",
+      "pngBytes": 10346
+    },
+    {
+      "name": "sack_orm",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "066d5ff2b176311a5d1ab2d725df917c10ac9843275a085bec0b015cf297275f",
+      "pngSha256": "1937d7780bc1c018b04ac5fbe1b07cdf9f67892a52cc4e78dcc02c81c7acc8f8",
+      "pngBytes": 14850
+    },
+    {
+      "name": "shingle_normal",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "f8f829ede662d2a8395f381886d95af37e725e158cc6709247709845509a23ca",
+      "pngSha256": "d5ff3e19be1494370324143026aeda0a4e94b17094b6c37298ec3e453ab5d4a2",
+      "pngBytes": 87635
+    },
+    {
+      "name": "shingle_color",
+      "width": 512,
+      "height": 512,
+      "decodedRgbaSha256": "366311fdd49ac3d662e33c70084f6e10955a1a8861eed76bae2ad250dd6922d2",
+      "pngSha256": "97aaa1153c16e03ac465f1b1327fec2fa0cfec9156c19c6cf8bbbbe0dc3a5ecf",
+      "pngBytes": 69279
+    },
+    {
+      "name": "shingle_orm",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "e9cd7a460a16a6b579286624104e596dd2659afb1d021e0bcb36a60aeb6949b9",
+      "pngSha256": "53102270401015c1c7179c03b7c69f811a343172dbd0bc28529b7563fc5d858c",
+      "pngBytes": 16625
+    },
+    {
+      "name": "stone_normal",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "2ce1e7be95d91eea1bc24c28a535fac170df026f98e0ce4282d0e44d7d403961",
+      "pngSha256": "33726350b4eb320675ebe8f6cc0e0af5476b5e1d18b52c8ab9464a06201514f0",
+      "pngBytes": 134220
+    },
+    {
+      "name": "stone_color",
+      "width": 512,
+      "height": 512,
+      "decodedRgbaSha256": "999d426d95ec0654e8cfb72c8a31a64d353859e2fa37dbcc89c717cb1ea99b32",
+      "pngSha256": "f75797b1441801c9866105bb5822de5e5de676f6a74c21409a075b02e4a7d59d",
+      "pngBytes": 146643
+    },
+    {
+      "name": "stone_orm",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "1eac6a3fc3093a7f7704e0cb151d0e28cb247bd95c8dded6b6bc032fb6a8e8b2",
+      "pngSha256": "8e33b0d613518f2c70592f1e6e7130b42e93041cd16b603ffde30705e6fb3d53",
+      "pngBytes": 17705
+    },
+    {
+      "name": "wood_normal",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "2da155eceab4dd7306628370a9f73e850bbafddaa5fff88112ec3d2d07e8cba2",
+      "pngSha256": "7daab1119961a037a4986381a30961aebaace9bb74eb6616fe8e38a8814c8410",
+      "pngBytes": 103125
+    },
+    {
+      "name": "wood_color",
+      "width": 512,
+      "height": 512,
+      "decodedRgbaSha256": "466d65e2d84cdd938d353f79aa9b3c2fa73bce26c748f074a421db65ab3effac",
+      "pngSha256": "4164bb8ecbe255b5bc3660d9fb71292b32f70984cfafda69395c2f8b9d12e224",
+      "pngBytes": 77557
+    },
+    {
+      "name": "wood_orm",
+      "width": 128,
+      "height": 128,
+      "decodedRgbaSha256": "33b895e4c4c45ca1cb83df4dc8b888f1fdeb0aad2a6c8771b6dd1f94df81c532",
+      "pngSha256": "c2bf3a1ce0feb80302aa46bb6e07305229b6433f3632ceb2e4eda7ade8de2ba8",
+      "pngBytes": 16353
+    }
+  ],
+  "noGeometryOrTopologyGeneration": true,
+  "nodeMeshMaterialSceneArraysUnchanged": true,
+  "noUpscaling": true,
+  "standardGlbNoMeshoptBasisOrQuantization": true,
+  "remainingExtensions": [
+    "KHR_materials_emissive_strength"
+  ],
+  "output": {
+    "file": "tevy-medieval-tavern-lod0-standard.glb",
+    "sha256": "de6b1816a8d3fef08d70024cc4421477087337203a67b8be4fc842ff8730d17b",
+    "bytes": 3427636
+  },
+  "browser": false,
+  "gameRuntime": false,
+  "gameExport": false
+}

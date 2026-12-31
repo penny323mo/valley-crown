@@ -1,0 +1,22 @@
+config_version=5
+[application]
+config/name="Valley Crown Rebuild"
+run/main_scene="res://frontier_r51_spacing_view.tscn"
+[autoload]
+R121NativeMatchRouter="*res://frontier_r121_native_match_router.gd"
+[display]
+window/size/viewport_width=960
+window/size/viewport_height=540
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/dpi/allow_hidpi=true
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=0
+
+[editor]
+
+; Godot 4.6.3 can crash during parallel font import in fresh headless builds.
+import/use_multiple_threads=false

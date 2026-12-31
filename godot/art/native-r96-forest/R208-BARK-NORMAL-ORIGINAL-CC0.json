@@ -1,0 +1,523 @@
+{
+  "schema": "vc-r208-authentic-original-bark-normal-evidence/1",
+  "sources": {
+    "beech": {
+      "exact_original_lod0_sha256": "f0dc876f2eaebc9ee71777e3f459f9e0d4e5b70996e402db4b435d99d09fc526",
+      "exact_original_ktx2_sha256": "b2880306372846d338910d7c7e27ea4a787dbb52ab1fc7034ea726d1c590a30c",
+      "old_lod_standard_glb_sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+      "old_extracted_normal_png_sha256": "7e7ed1a99b871a2fa8f9e286f70e9e84875f917904eb45740792a8a1b48cf754",
+      "actual_original_decoded_dimensions": [
+        512,
+        1024
+      ],
+      "old_dimensions": [
+        128,
+        256
+      ],
+      "native_pixel_count_ratio": 16.0,
+      "old_uv_and_material": {
+        "source_materials": [
+          {
+            "material": "beech_bark_lod2",
+            "image": "beech_bark_normal_128",
+            "texture_coordinate": 0,
+            "normal_scale": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        ],
+        "mesh_uv0": [
+          {
+            "mesh": "branches_lod2",
+            "uv0_accessor": 5,
+            "uv0_count": 1496,
+            "material": "beech_bark_lod2"
+          },
+          {
+            "mesh": "trunk_lod2",
+            "uv0_accessor": 15,
+            "uv0_count": 232,
+            "material": "beech_bark_lod2"
+          }
+        ]
+      },
+      "source_uv_and_material": {
+        "source_materials": [
+          {
+            "material": "beech_bark",
+            "image": "beech_bark_normal",
+            "texture_coordinate": 0,
+            "normal_scale": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          },
+          {
+            "material": "beech_twig",
+            "image": "beech_bark_normal",
+            "texture_coordinate": 0,
+            "normal_scale": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        ],
+        "mesh_uv0": [
+          {
+            "mesh": "branches",
+            "uv0_accessor": 6,
+            "uv0_count": 8066,
+            "material": "beech_bark"
+          },
+          {
+            "mesh": "trunk",
+            "uv0_accessor": 21,
+            "uv0_count": 1288,
+            "material": "beech_bark"
+          },
+          {
+            "mesh": "branches",
+            "uv0_accessor": 11,
+            "uv0_count": 6735,
+            "material": "beech_twig"
+          }
+        ]
+      },
+      "direct_resize_comparison_metrics": {
+        "same_no_flip": {
+          "pearson": [
+            0.9211754216525104,
+            0.9128106172555356,
+            0.9186964901656156
+          ],
+          "mae": [
+            0.421173095703125,
+            0.409423828125,
+            0.09051513671875
+          ]
+        },
+        "flip_v": {
+          "pearson": [
+            -0.007086572250651545,
+            -0.0033550393937213795,
+            -0.045897960909314944
+          ],
+          "mae": [
+            1.512054443359375,
+            1.3787841796875,
+            0.4912109375
+          ]
+        },
+        "flip_u": {
+          "pearson": [
+            -0.011469537713054838,
+            0.04304815620279943,
+            0.750373318205088
+          ],
+          "mae": [
+            1.365692138671875,
+            1.24224853515625,
+            0.17242431640625
+          ]
+        },
+        "flip_uv": {
+          "pearson": [
+            -0.0006665714114360506,
+            0.00449991497773415,
+            -0.045897960909314944
+          ],
+          "mae": [
+            1.518951416015625,
+            1.37420654296875,
+            0.4912109375
+          ]
+        },
+        "invert_green": {
+          "pearson": [
+            0.9211754216525104,
+            -0.9128106172555356,
+            0.9186964901656156
+          ],
+          "mae": [
+            0.421173095703125,
+            1.73394775390625,
+            0.09051513671875
+          ]
+        }
+      },
+      "opaque_alpha_all_authored_mips": true,
+      "top_positive_z_min": 229,
+      "top_normal_no_flip_no_green_inversion": true,
+      "native_import_old_normal_invert_y": false,
+      "no_resize_recompress_image_grade_or_normal_channel_edits": true,
+      "all_source_mip_sha256": [
+        {
+          "level": 0,
+          "width": 512,
+          "height": 1024,
+          "sha256": "3fbf8cc72a485b81b9744a7b2c29971d6fa9a7396a0f65a779adc39475e7603d"
+        },
+        {
+          "level": 1,
+          "width": 256,
+          "height": 512,
+          "sha256": "141cc238446591d535b3cb59a31e6a19a00dabde59fd19081f0a062e0ff66eb3"
+        },
+        {
+          "level": 2,
+          "width": 128,
+          "height": 256,
+          "sha256": "94cda219e5c495b926a5ea11bdd80faea66bcb67384094c9dc8eb8ff6f51570c"
+        },
+        {
+          "level": 3,
+          "width": 64,
+          "height": 128,
+          "sha256": "aedcd3d03b7bb853aa7b9863989dce9cff1d4c0d9a1b9d0a29b3a334cde6462d"
+        },
+        {
+          "level": 4,
+          "width": 32,
+          "height": 64,
+          "sha256": "9a8444a438d77d5f6d4d9d1ca6fb32671609f7458c2bf1dd880715244e7cd460"
+        },
+        {
+          "level": 5,
+          "width": 16,
+          "height": 32,
+          "sha256": "8742633e6e9b9aec2afbf017ac63ff25bececf576a0a92dc19b57c8bc77cea52"
+        },
+        {
+          "level": 6,
+          "width": 8,
+          "height": 16,
+          "sha256": "a824bea999b20ad095a560e52325a858ce8cdf9202d2187f4d60e6597b7c032e"
+        },
+        {
+          "level": 7,
+          "width": 4,
+          "height": 8,
+          "sha256": "a2c4df9bd0af1701a106ec5b8ac2a0e1052df287381d95b2148ba0af9041b60d"
+        },
+        {
+          "level": 8,
+          "width": 2,
+          "height": 4,
+          "sha256": "c3bac9bbd3e5b6afece600740515114a9e70eb2a51ed2a68b4f9465abd502b54"
+        },
+        {
+          "level": 9,
+          "width": 1,
+          "height": 2,
+          "sha256": "b1bf7a9740107af7930eb85605dbb14d632e8d23081026c430ff7ac356ceea84"
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "sha256": "7d3637f853b2bd5a74fcb24776369cb407f4588675dcc5a32165bf6994a32c9b"
+        }
+      ],
+      "source_license": "CC0-1.0 Tevy.dev",
+      "source_page": "https://tevy.dev/models/european-beech"
+    },
+    "spruce": {
+      "exact_original_lod0_sha256": "63d364cdec9bbcef366c25ed0397d17f3cff57d3e62cf8aff2ce06fc987fbbf7",
+      "exact_original_ktx2_sha256": "1771fb4ae445b9bb721afa4185ed617380f9ce3100b2f21d4860600876dee24d",
+      "old_lod_standard_glb_sha256": "2db9348a0eedf550fe8ed60bda8eeb54f40a048a13cff61ae682fed63fb2fbcd",
+      "old_extracted_normal_png_sha256": "f9892fb7ce0b59001f79530b392341dd31f4f6122adf1079c052f6ad4735d96b",
+      "actual_original_decoded_dimensions": [
+        256,
+        1024
+      ],
+      "old_dimensions": [
+        128,
+        512
+      ],
+      "native_pixel_count_ratio": 4.0,
+      "old_uv_and_material": {
+        "source_materials": [
+          {
+            "material": "spruce_branch_lod1",
+            "image": "spruce_bark_normal_128",
+            "texture_coordinate": 0,
+            "normal_scale": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          },
+          {
+            "material": "spruce_bark_lod1",
+            "image": "spruce_bark_normal_128",
+            "texture_coordinate": 0,
+            "normal_scale": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        ],
+        "mesh_uv0": [
+          {
+            "mesh": "branches_lod1",
+            "uv0_accessor": 5,
+            "uv0_count": 1084,
+            "material": "spruce_branch_lod1"
+          },
+          {
+            "mesh": "trunk_lod1",
+            "uv0_accessor": 15,
+            "uv0_count": 665,
+            "material": "spruce_bark_lod1"
+          }
+        ]
+      },
+      "source_uv_and_material": {
+        "source_materials": [
+          {
+            "material": "spruce_branch",
+            "image": "spruce_bark_normal",
+            "texture_coordinate": 0,
+            "normal_scale": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          },
+          {
+            "material": "spruce_deadwood",
+            "image": "spruce_bark_normal",
+            "texture_coordinate": 0,
+            "normal_scale": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          },
+          {
+            "material": "spruce_bark",
+            "image": "spruce_bark_normal",
+            "texture_coordinate": 0,
+            "normal_scale": 1,
+            "sampler": {
+              "magFilter": 9729,
+              "minFilter": 9987,
+              "wrapS": 10497,
+              "wrapT": 10497
+            }
+          }
+        ],
+        "mesh_uv0": [
+          {
+            "mesh": "branches",
+            "uv0_accessor": 6,
+            "uv0_count": 5685,
+            "material": "spruce_branch"
+          },
+          {
+            "mesh": "branches",
+            "uv0_accessor": 12,
+            "uv0_count": 1482,
+            "material": "spruce_deadwood"
+          },
+          {
+            "mesh": "trunk",
+            "uv0_accessor": 21,
+            "uv0_count": 1187,
+            "material": "spruce_bark"
+          }
+        ]
+      },
+      "direct_resize_comparison_metrics": {
+        "same_no_flip": {
+          "pearson": [
+            0.9750985093176561,
+            0.965762855291164,
+            0.8594935850145234
+          ],
+          "mae": [
+            4.013916015625,
+            3.86053466796875,
+            2.778533935546875
+          ]
+        },
+        "flip_v": {
+          "pearson": [
+            -0.0005263217134707111,
+            -0.0059263756208378935,
+            0.006861168988837752
+          ],
+          "mae": [
+            26.54095458984375,
+            21.934417724609375,
+            8.100372314453125
+          ]
+        },
+        "flip_u": {
+          "pearson": [
+            -0.003247112373635974,
+            0.01711376212775411,
+            0.019051641761970148
+          ],
+          "mae": [
+            26.623931884765625,
+            21.47406005859375,
+            8.049072265625
+          ]
+        },
+        "flip_uv": {
+          "pearson": [
+            -0.013098181047065716,
+            7.243546782101967e-05,
+            -0.00253251129923284
+          ],
+          "mae": [
+            26.8079833984375,
+            21.83062744140625,
+            8.1214599609375
+          ]
+        },
+        "invert_green": {
+          "pearson": [
+            0.9750985093176561,
+            -0.965762855291164,
+            0.8594935850145234
+          ],
+          "mae": [
+            4.013916015625,
+            29.923187255859375,
+            2.778533935546875
+          ]
+        }
+      },
+      "opaque_alpha_all_authored_mips": true,
+      "top_positive_z_min": 162,
+      "top_normal_no_flip_no_green_inversion": true,
+      "native_import_old_normal_invert_y": false,
+      "no_resize_recompress_image_grade_or_normal_channel_edits": true,
+      "all_source_mip_sha256": [
+        {
+          "level": 0,
+          "width": 256,
+          "height": 1024,
+          "sha256": "717d835e74d17f7f6882f5d4fcf8c0d8b9277f8a3761a47ac5a30744d6731f22"
+        },
+        {
+          "level": 1,
+          "width": 128,
+          "height": 512,
+          "sha256": "8865ebc10d01ce42a23da0a4851d1c8fe05f995e138936c1ca89f7ca907c8d1e"
+        },
+        {
+          "level": 2,
+          "width": 64,
+          "height": 256,
+          "sha256": "06307e5fd0bc70f5ff648d896f81df6cde7987a99f02025c24c9441b11fbada6"
+        },
+        {
+          "level": 3,
+          "width": 32,
+          "height": 128,
+          "sha256": "d78fc8a224ac2c7a0ae222721c046c4c6638a7e5d505722d442aef1fcc5b2e9c"
+        },
+        {
+          "level": 4,
+          "width": 16,
+          "height": 64,
+          "sha256": "8ee4aa20e3ab1ddde375b5d570efb7b3d8805bb0f066fbc3802c276639deb449"
+        },
+        {
+          "level": 5,
+          "width": 8,
+          "height": 32,
+          "sha256": "da642be456525c2a5fc95b944a76d346f4f489dc389b3b87a231ced8023b892a"
+        },
+        {
+          "level": 6,
+          "width": 4,
+          "height": 16,
+          "sha256": "38f97449aef8b964a6300ef4e102ac158b0cd3cb12d6ff50c259d91918ae312e"
+        },
+        {
+          "level": 7,
+          "width": 2,
+          "height": 8,
+          "sha256": "70d14288381197994c51ccb16d25ae38142dd54609bb7aecaba1e3f7f3692810"
+        },
+        {
+          "level": 8,
+          "width": 1,
+          "height": 4,
+          "sha256": "1188273110fd529db856b870efa267a7b6ffc6465081d3376ed229f26fdc1733"
+        },
+        {
+          "level": 9,
+          "width": 1,
+          "height": 2,
+          "sha256": "c32902b1e46738ff74cbdd5cfcafe1e214fba1d1e6a9a1000351fed2dcd8a371"
+        },
+        {
+          "level": 10,
+          "width": 1,
+          "height": 1,
+          "sha256": "12933f66a0431bc85cd5b41b36806f22876fb3b76e327b7326a0fa07656506f4"
+        }
+      ],
+      "source_license": "CC0-1.0 Tevy.dev",
+      "source_page": "https://tevy.dev/models/norway-spruce"
+    }
+  },
+  "pins": {
+    "beech": {
+      "file": "beech-bark-normal-original-mips.bin",
+      "mip_sha": "11963f45e633f98dbbe413ef0e8c5ccf61d76bb32b96a7e4105fb6c82c8b723c",
+      "mip_bytes": 708001,
+      "raw_sha": "4a9dfa92db0cfeb1b60b3f7a923a27384e0cfd0e740b1b57da66b6238baff8ac",
+      "raw_bytes": 2796204,
+      "width": 512,
+      "height": 1024,
+      "mip_count": 10,
+      "old_width": 128,
+      "old_height": 256,
+      "old_path": "res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png"
+    },
+    "spruce": {
+      "file": "spruce-bark-normal-original-mips.bin",
+      "mip_sha": "ff2e23902c9ee8c16d9b79ed625f7bbdc2d5b6555dc4c95531d2c3af148616dc",
+      "mip_bytes": 712013,
+      "raw_sha": "19d37ad48eff3a20e63775eeffd9a800814144377e0d4d7792517d52e32c33ea",
+      "raw_bytes": 1398108,
+      "width": 256,
+      "height": 1024,
+      "mip_count": 10,
+      "old_width": 128,
+      "old_height": 512,
+      "old_path": "res://art/native-r96-forest/tevy-norway-spruce-lod1-standard_spruce_bark_normal_128.png"
+    }
+  },
+  "local_decoder_js_sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+  "local_decoder_wasm_sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+  "actual_source_decoded": true,
+  "actual_native_render": false,
+  "no_upscale": true,
+  "actual_gpu_mip_measured": false
+}

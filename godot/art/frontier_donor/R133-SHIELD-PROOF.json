@@ -1,0 +1,124 @@
+{
+  "source_lod_sha": "5686896000e447f34e58ab48ecb399a679a5268703ae74fc07977e42a2cacbac",
+  "source_raw_sha": "b2537438cbef3fb1a4578144f9bdf1c2341eab683ae0885e768cd78aed70a77b",
+  "source_license": "Vinish.Dev Chain Mail Knight CC BY 4.0",
+  "source_url": "https://vinish-models.pages.dev/knights/chain-mail-knight.glb",
+  "source_exact_lowerarm_exclusive": true,
+  "source_derived_shield_sha": "1ee77f67d9105be21b3004fe5f921275f0f9bbd6eabac14e5b0664dee17bef05",
+  "basis": [
+    [
+      0.25544248905145317,
+      -0.6450836728307487,
+      0.7201501161802237
+    ],
+    [
+      0.2251968554884084,
+      0.764072655224139,
+      0.6045488845551424
+    ],
+    [
+      -0.9402316262843593,
+      0.007748069819353147,
+      0.3404474355150047
+    ]
+  ],
+  "fit": {
+    "scale": [
+      1.3812173466356905,
+      0.8275623914492997,
+      1.0
+    ],
+    "shift": [
+      0.0,
+      0.0,
+      0.15
+    ]
+  },
+  "surfaces": {
+    "Plate": {
+      "source_triangles": 1414,
+      "derived_triangles": 1098,
+      "vertex_count": 1408,
+      "cluster_grid": 0.017,
+      "max_vertex_displacement": 0.013141297176269134,
+      "bounds": [
+        [
+          -0.3296225836334265,
+          -0.415,
+          0.057623097792383005
+        ],
+        [
+          0.3296705737484255,
+          0.4138070515594265,
+          0.16780580260492875
+        ]
+      ]
+    },
+    "Shield_C": {
+      "source_triangles": 610,
+      "derived_triangles": 540,
+      "vertex_count": 552,
+      "cluster_grid": 0.023,
+      "max_vertex_displacement": 0.015413465086093737,
+      "bounds": [
+        [
+          -0.3099559502333182,
+          -0.3793175046858333,
+          0.0848134362372152
+        ],
+        [
+          0.30936235829535086,
+          0.39941543384210804,
+          0.169044316815954
+        ]
+      ]
+    },
+    "Shield_Back": {
+      "source_triangles": 1348,
+      "derived_triangles": 1182,
+      "vertex_count": 1295,
+      "cluster_grid": 0.023,
+      "max_vertex_displacement": 0.015413465086093774,
+      "bounds": [
+        [
+          -0.3099449028367111,
+          -0.3793170274580429,
+          0.0653791691746027
+        ],
+        [
+          0.30943239096778563,
+          0.3994171696573166,
+          0.1658238404395111
+        ]
+      ]
+    }
+  },
+  "palette": {
+    "wardens": {
+      "sha": "fcb88ab3313302ff713e6d362a6112c7b99ba4173c79216494129d6738a64cee",
+      "changed_green_pixels": 59045,
+      "unchanged_pixels": 6491,
+      "median_target": [
+        69,
+        84,
+        87
+      ]
+    },
+    "riders": {
+      "sha": "1db4412a87bc14d0944deb296d92ea1b1766c625c1216f4b38aad03bb0ccc117",
+      "changed_green_pixels": 59045,
+      "unchanged_pixels": 6491,
+      "median_target": [
+        105,
+        68,
+        47
+      ]
+    }
+  },
+  "images": {
+    "sh_c": "3b13554fe26eaac5d02ec65abbf847b7e0877a425a092681ac9a9f0f69c86ba7",
+    "woodh_normal": "1b764926149a6ecbbdef12a84586a294258c6fe167af9d1ed5761c5e06d79669",
+    "woodh": "c91e16c4013fa8cd896ab74bcde190d35b623c56dc6419e35fe0e78767fb99be"
+  },
+  "no_body_rig_or_animation_transfer": true
+}

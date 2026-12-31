@@ -1,0 +1,78 @@
+{
+  "status": "private source candidate only, no new source asset bytes",
+  "source_author": "Vinish.Dev CC BY4.0; existing source ledger stone-keep-ensemble-credits.txt",
+  "natural_court_source": "Rob Tuytel/Poly Haven CC0 1.0 Cobblestone Floor 001; existing source ledger forecourt/SOURCE-CREDITS.md",
+  "files": [
+    {
+      "path": "strongholds/stone-keep-compound.glb",
+      "sha256": "f46cb7d6c031e05d42c21087cd86b08345a9a088c0161275c3aeede2720b022c",
+      "bytes": 1446116
+    },
+    {
+      "path": "strongholds/desert-fortress-lod.glb",
+      "sha256": "683d54d950bbc2a0bf7f0bcdff1b1ec91e63e43b91c35d950ccd615ec7c90a31",
+      "bytes": 584672
+    },
+    {
+      "path": "strongholds/forecourt/court_diff_512.res",
+      "sha256": "0f425834e3cd3daf6193e49ddf3ac2de3a400030e2ba6a08f5f644ac5d38bdc5",
+      "bytes": 991636
+    },
+    {
+      "path": "strongholds/forecourt/court_nor_gl_512.res",
+      "sha256": "f60edfc0bc3b8126cca060b3daf64677427569b75019b203308f26614597c73f",
+      "bytes": 1046047
+    },
+    {
+      "path": "strongholds/forecourt/court_arm_512.res",
+      "sha256": "aa92652a2b09f3714b42d195a51340bb9d69c104a88b77d5ab6c53d97b62df60",
+      "bytes": 745602
+    },
+    {
+      "path": "civic/track_photo.jpg",
+      "sha256": "cecd4c0003aecf8d44fd3b837890dc7c205c0b1978261107ad35098dbef5ea08",
+      "bytes": 157672
+    }
+  ],
+  "source_8570_triangles": true,
+  "core_transform": {
+    "surface_indices": [
+      0,
+      6
+    ],
+    "pivot": [
+      -0.015,
+      0,
+      -0.5555
+    ],
+    "yaw_degrees": 180,
+    "vertical_scale": 0.9,
+    "translation_z": 0.03
+  },
+  "gate_transform": {
+    "surface_indices": [
+      7,
+      10
+    ],
+    "pivot": [
+      0,
+      0,
+      1.25
+    ],
+    "uniform_scale": 0.83,
+    "translation_z": 0.2
+  },
+  "roof_tower_surfaces": [
+    11,
+    12,
+    13,
+    14,
+    17,
+    18,
+    19,
+    20
+  ],
+  "tower_translation_z": 0.05,
+  "removed_redundant_warden_curtain_triangles": 2534,
+  "raw_source_offline_rays": "2/4/6 old 0/0/4, candidate 0/0/1, 0 new, 840 checks; raw dry proof file. Actual runtime and renderer pending."
+}

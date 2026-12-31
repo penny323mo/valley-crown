@@ -1,0 +1,38 @@
+{
+  "source": "Poly Haven Medieval Blocks 03, Rob Tuytel, CC0-1.0",
+  "source_page": "https://polyhaven.com/a/medieval_blocks_03",
+  "license_page": "https://polyhaven.com/license",
+  "assets": [
+    {
+      "key": "r198_dressed_normal",
+      "to": "art/native-r82-architecture/medieval_blocks_03_nor_gl_2k.jpg.bin",
+      "sha256": "16c8a4e4828752992725a57b2b69d32021f15dbc3548bced3f786a03e40cf5fe",
+      "bytes": 5073770,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "license": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_nor_gl_2k.jpg",
+      "no_upscale_or_derivation": true,
+      "prior_derived_sha256": "01b4627577ee7269a0ccc489fc21ab77fd43f1b72c01ba9c3a94ed3e2d676cf5"
+    },
+    {
+      "key": "r198_dressed_arm",
+      "to": "art/native-r82-architecture/medieval_blocks_03_arm_2k.jpg.bin",
+      "sha256": "50b7486187a39cf92bdd27f2723b45d048458dae8eca20723f447bbfe7057b8c",
+      "bytes": 2286192,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "license": "CC0-1.0",
+      "author": "Rob Tuytel",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/medieval_blocks_03/medieval_blocks_03_arm_2k.jpg",
+      "no_upscale_or_derivation": true,
+      "prior_derived_sha256": "4c3cccfda22b631aaf484f2fdf0f06b3eab0a3842e7182e6908747b29373469a"
+    }
+  ],
+  "scope": "R78 own current 6702-triangle dressed role only: exact existing original 2K diffuse, original 2K GL normal and ARM instead of downsampled 1K. Original UVs, geometry, role, query, ownership and photos preserved; paid halls continue prior exact derived maps."
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "medieval-tavern",
+  "name": "Medieval Tavern",
+  "category": "buildings",
+  "tags": [
+    "medieval",
+    "village",
+    "tavern",
+    "inn",
+    "pub",
+    "alehouse",
+    "taproom",
+    "timber frame",
+    "half-timbered",
+    "shingle roof",
+    "stone",
+    "porch",
+    "sign",
+    "interior",
+    "fantasy",
+    "rpg",
+    "survival",
+    "strategy",
+    "landmark"
+  ],
+  "description": "Two-storey medieval inn about 14 x 9 m: a stone ground floor under a jettied timber-framed upper storey and a steep wooden shingle roof with two chimneys. A porch with benches and barrels shades the door under a carved tankard sign, and the taproom inside, with its hearth, tables and bar, is walkable.",
+  "license": "CC0-1.0",
+  "version": 1,
+  "changes": "First release.",
+  "created": "2026-10-30",
+  "updated": "2026-11-06",
+  "units": "meters",
+  "up": "+Y",
+  "forward": "+Z",
+  "dimensions": {
+    "x": 15.22,
+    "y": 12.572,
+    "z": 12.315
+  },
+  "parts": [
+    "door",
+    "sign"
+  ],
+  "animations": [],
+  "wind": false,
+  "preview": "/models/medieval-tavern/v1/preview.webp",
+  "files": [
+    {
+      "lod": 0,
+      "path": "/models/medieval-tavern/v1/lod0.glb",
+      "bytes": 1669356,
+      "sha256": "eacbbf1f97fcd8111c21b5fca435f688729f4ae4ecedb7d625a4d8c7d3e01b67",
+      "triangles": 22492
+    },
+    {
+      "lod": 1,
+      "path": "/models/medieval-tavern/v1/lod1.glb",
+      "bytes": 659432,
+      "sha256": "aeb3709274802cef49c968245f29748055d208ef75926cd4429783d62b1a33aa",
+      "triangles": 12532
+    },
+    {
+      "lod": 2,
+      "path": "/models/medieval-tavern/v1/lod2.glb",
+      "bytes": 141764,
+      "sha256": "39d3c72190e46697462381221b9c8fa6926a760f7a3350af64a4fb68506860a2",
+      "triangles": 2620
+    }
+  ]
+}

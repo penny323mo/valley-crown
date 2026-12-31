@@ -1,0 +1,66 @@
+{
+  "slug": "round-tower",
+  "name": "Round Tower",
+  "category": "buildings",
+  "tags": [
+    "medieval",
+    "castle",
+    "tower",
+    "round tower",
+    "drum tower",
+    "turret",
+    "fortress",
+    "fortification",
+    "stone",
+    "slate roof",
+    "conical roof",
+    "fantasy",
+    "rpg",
+    "strategy",
+    "landmark"
+  ],
+  "description": "Round stone castle drum tower, 16 m to the eaves and 26 m to the finial, with a steep conical slate roof. Battered foot, tiers of arrow slits, a corbelled wall head, a roof dormer and plank doors with lanterns at wall-walk height on both sides, where castle walls join.",
+  "license": "CC0-1.0",
+  "version": 2,
+  "changes": "Fixed flickering where overlapping surfaces shared the same plane.",
+  "created": "2026-10-28",
+  "updated": "2026-11-06",
+  "units": "meters",
+  "up": "+Y",
+  "forward": "+Z",
+  "dimensions": {
+    "x": 10.3,
+    "y": 26.25,
+    "z": 10.3
+  },
+  "parts": [
+    "door_L",
+    "door_R"
+  ],
+  "animations": [],
+  "wind": false,
+  "preview": "/models/round-tower/v2/preview.webp",
+  "files": [
+    {
+      "lod": 0,
+      "path": "/models/round-tower/v2/lod0.glb",
+      "bytes": 2587520,
+      "sha256": "b4be06fde4e3eb458cf7008ab9bb7bd81314f8405cdf9fe6a99a74cfdb1e6ea3",
+      "triangles": 10030
+    },
+    {
+      "lod": 1,
+      "path": "/models/round-tower/v2/lod1.glb",
+      "bytes": 762768,
+      "sha256": "6fbeff39ae22c27bd3d8877fdff035b59bc86935cf0293321f1d096b950222ff",
+      "triangles": 5570
+    },
+    {
+      "lod": 2,
+      "path": "/models/round-tower/v2/lod2.glb",
+      "bytes": 138408,
+      "sha256": "1b7a8553098485ea9326ec2ec62a8b51437ff947b622ae8fcd0616cb878d5d0c",
+      "triangles": 1548
+    }
+  ]
+}

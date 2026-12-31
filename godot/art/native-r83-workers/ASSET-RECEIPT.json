@@ -1,0 +1,253 @@
+{
+  "schema": "vc-r83-original-worker-body-source/1",
+  "original_asset": {
+    "url": "https://vinish-models.pages.dev/vikings/viking-farmer.glb",
+    "author": "Vinish.Dev",
+    "license": "CC-BY-4.0",
+    "sha256": "d3f06f10f877dd30cfe9b13f7204e4e9da1db4dd046f42e212f4fa14d2646a62",
+    "bytes": 1337156
+  },
+  "source_mesh": {
+    "retained_roles": {
+      "Skin_2": {
+        "triangles": 1308,
+        "vertices": 1424,
+        "attributes_sha256": {
+          "POSITION": "ef91da585a5e7a7838ce662fff5532215e3b30a92a145d9530458564a04a3c5d",
+          "NORMAL": "f3982f75b7b520f844a6c0463ea8238e7f82658bcfa45ff03f4010e64dc59704",
+          "JOINTS_0": "af7b77d45a65f0e38ee691fcf7d60a16f7fa27a1c60d938050504020129a0090",
+          "WEIGHTS_0": "dee2b4d8bc63a13e01191c45553da8a7e5d9473b3ec97606e50cdb19509d1e88"
+        },
+        "indices_sha256": "500bb6c60e57ef2a9edc0753651822bcd8bb4fe1131c51f72593a5932d146863"
+      },
+      "Hair_Brown": {
+        "triangles": 2240,
+        "vertices": 3423,
+        "attributes_sha256": {
+          "POSITION": "c4baffd8c71e25b0c9c2f75a3ec8d3d04ed381e0994a8a3c549f9a7f134bce5f",
+          "NORMAL": "cd3b6f6013e88f596bccf7c4b4485c2c45a2ea51857f66e54990ff03e9a776b8",
+          "JOINTS_0": "9e51886f88817aacc6bbfc546ef9076d83bd36759dcdfb8e1b2e211081e36ea4",
+          "WEIGHTS_0": "028d6e4cd3df5914b9a55a6a9035441f3411a7a148fe8b90f08a052706fe2ed7",
+          "TEXCOORD_0": "20814a7714c80e9f1d77c085baaf693f07246a3fa6006e2c034577e0e4ba7b0f",
+          "TANGENT": "460aa80061f91c5bad83270797b2721df2ebddaebc342b7012c225a1e726fa06"
+        },
+        "indices_sha256": "46ff15dd5ddbda1f8a736becf0b453755c0d1b4e7666b625e0ef93031e1f5f64"
+      },
+      "Leather_Brown": {
+        "triangles": 1128,
+        "vertices": 803,
+        "attributes_sha256": {
+          "POSITION": "87fe8dd1c582063ebf1b911fe7e58ec5f1fd9f3e2e400cc429043a222953d378",
+          "NORMAL": "4a03a6f0ab5f128f30ca8e7cdb9d8deaf04a846942ea1df2464ac35e32cf6ea0",
+          "JOINTS_0": "23c4eb0929ed830c97af1626c628b489b2e8aeb37a5516fce7b8371ad9eb8175",
+          "WEIGHTS_0": "245591c1b0fe89ffce0b3496f2056024865aa55ee4aaef5966ec7db20d545f81",
+          "TEXCOORD_0": "2cfd47332298c761cc8d26256d46375fcaf415ab7b7187e116f75a78e7980017",
+          "TANGENT": "5ee6d9401c040d28039ada7242fcc04d76ac9bdd16a7d2e80487ea7e13c633ba"
+        },
+        "indices_sha256": "4ae5869ef2d51f362424b3c8da884a270ed4745c7180fcfa1b3f3ec4a762a7df"
+      },
+      "Sole_Black": {
+        "triangles": 200,
+        "vertices": 104,
+        "attributes_sha256": {
+          "POSITION": "0be8eb6daba57fe3de1f09943cf1b49cd3b03afc02491ec60dc3a93f6224185d",
+          "NORMAL": "78bb36318970859f6ddadbf3b7508ffd918b2721af0eabae9e66c5dd941ce8b1",
+          "JOINTS_0": "c58b7953844870deb30a174a740688067489f7b5fe4d1fcef7caa9c837be46bf",
+          "WEIGHTS_0": "0b0604fec2a2c98e7b0a9380ff53d00e2eda468a1f3e87a764a226e41279cdfc"
+        },
+        "indices_sha256": "957f1c2d67a36857d9f2d49a2e525b7f98fff85dee6e9cc60a84ce8c96270c38"
+      },
+      "Face_G": {
+        "triangles": 3072,
+        "vertices": 1617,
+        "attributes_sha256": {
+          "POSITION": "d53863551dabe0dd50f8a13d3fa4ae375b54186a5dcd819cbc0ff68c55028c33",
+          "NORMAL": "bd7426aa469c7408e5c75b4a6782c50e656d59f6597447ca18e2803879057ea1",
+          "JOINTS_0": "257c03dd57c6f746567ae7a78aba209caf87e7a07d079c815a93242963628d94",
+          "WEIGHTS_0": "2da745985ecbe1790c5fa06b74a14d6a612fe4b4c8500251ad83d7a5493a6097",
+          "TEXCOORD_0": "2776bcdb6dc525cc877175e7fc941e430bb1af659501e5ae695ce60e1fe87235"
+        },
+        "indices_sha256": "72bab8e0c984168b65605b33bbc78b97b75fec4fdd34787f5e5c6eed9c47fcfa"
+      },
+      "Wool_Brown": {
+        "triangles": 1476,
+        "vertices": 800,
+        "attributes_sha256": {
+          "POSITION": "7bcd70c2edc2b8d222f5e58b9e19e255a3e977ed793c69b04516556524d40d03",
+          "NORMAL": "ac1bd4a60bc426854641ebf746e7a3086238bdbb9a7d295016b0a8fd1fa746eb",
+          "JOINTS_0": "01a03d773a277811a002d795cbcb8163ce64b4e3522d047b2f72d2ddcdb8db30",
+          "WEIGHTS_0": "48abc9bc9777f0a9228385d4bdb49b0eeec0cab19d4a7d3bdd752b69416885b6",
+          "TEXCOORD_0": "74f1f9491763e69ef8b9a4692296da5462ea0e2d7fd5524741b26143769e0dc3",
+          "TANGENT": "7d10dba000c0033f47c729d8d1f6a781a564fc64a308988c90abfb1538f23604"
+        },
+        "indices_sha256": "6354fd679ac320d172a7f7e3235673251fe9e1df60d78127966bff6ae5e364a4"
+      },
+      "Wool_Green": {
+        "triangles": 1304,
+        "vertices": 3912,
+        "attributes_sha256": {
+          "POSITION": "84250cda53de877175467eb8d9f124fe6ad6c3412976372a1e5d7443dd94dd03",
+          "NORMAL": "1641a3bc3c6b0be586b556ea4f1419243969c8a9d2a27051541ec2c4c398817d",
+          "JOINTS_0": "d4195a14eaeed6718eddfdcb0a8120c3ca4dd2d9a523d90b998779b696bb2a93",
+          "WEIGHTS_0": "3b425b53403905b606175f2e4847458a3170f5bd24ecb651a2989da0f50e9d70",
+          "TEXCOORD_0": "0bb7b502f197b63920fb82edbfb4a7bff7de49ebe2c99b3a1ba8aa8e0978bc9b",
+          "TANGENT": "5ee33a37eb10a7e88529624e1dac4e825137abd37ab826534897097587034d3a"
+        },
+        "indices_sha256": "0a440f8231b99b798585c818e8f432e10e686567bc6fe49be116bbb33ec14d56"
+      },
+      "Wool_Cream": {
+        "triangles": 4828,
+        "vertices": 2766,
+        "attributes_sha256": {
+          "POSITION": "f5327aab7b6d187eb538586eb264ef1bad0f866a691170f5ec8b2e4d872af87b",
+          "NORMAL": "fc267c018a7b457d30404ac7324fdee83612ded05f8472fc67f0db6dce650ec5",
+          "JOINTS_0": "b570dee8bff51effe4b5a0475e769c9941142304d5dd2ee2ff69b28a712ecb43",
+          "WEIGHTS_0": "b5c8e85ee854aac08b2c04102f7ab2c1c232273ed260bc8ebafd7dbb53bc964f",
+          "TEXCOORD_0": "1c1ba2a8586468c886c6369c48db5e0f6d618f1e809ed69ee20f133eecf58707",
+          "TANGENT": "e1ab3b71fbe37e92ed8105a7bd1d4747823a3a6bdf158fcd58343cd56fa96af4"
+        },
+        "indices_sha256": "25e372b86ce633d7841e527fac459a637378683effccf75349993379248b1dfe"
+      },
+      "Wrap_Wool": {
+        "triangles": 1260,
+        "vertices": 686,
+        "attributes_sha256": {
+          "POSITION": "f9c0d5a855c60697d9ce0403dcc353f66f1c429b21ffe07e86ed6be21e27a6d0",
+          "NORMAL": "5655fbc55a134e21f7c6ad33aee8bc4eaaf4fea393a9642d58b4a8afa0960a25",
+          "JOINTS_0": "9a71d44df1631d837e49972b41e5933b8061705cf593d269f3cf0e192827362f",
+          "WEIGHTS_0": "06b7ef98485badb97428820539527da37232d093fb67f2416b5db90e72058507",
+          "TEXCOORD_0": "d1cf3b19fdbcb499226eefe96a01047f68ce2b38ec87da2e2a4328a9f9835a17",
+          "TANGENT": "cdf84e37ab5afb47938f1ce91880091b8f07d9aca8e7cfe6399290cc2abea1ce"
+        },
+        "indices_sha256": "ab64862c45dcf999ca98c9caf9694f4e6a8fb9dfde2e20661bdf7b43c03ba12d"
+      }
+    },
+    "triangles": 16816,
+    "removed_source_prop_roles": [
+      {
+        "role": "Iron",
+        "triangles": 200
+      },
+      {
+        "role": "Wood_Dark",
+        "triangles": 48
+      }
+    ],
+    "removed_source_animation_clips": [
+      "Idle",
+      "Walk",
+      "Run"
+    ],
+    "original_binary_sha256": "2ea2d78e48c45d74e6309a48d7715851434127bed1a16861d3d434dcb0435dd7",
+    "original_body_range": [
+      [
+        -0.6414564251899719,
+        0.0,
+        -0.19407108426094055
+      ],
+      [
+        0.6550576686859131,
+        1.7779988050460815,
+        0.17350462079048157
+      ]
+    ]
+  },
+  "native_reference": {
+    "sha256": "0d25c89517bcfdf80aeb561b5a64a3a3f31cc3e4480d4cb2c474cf9d4ed0a7c7",
+    "body_triangles": 5150,
+    "tools_triangles": 264,
+    "body_range": [
+      [
+        -0.6414564251899719,
+        7.450580596923828e-09,
+        -0.19407108426094055
+      ],
+      [
+        0.6538808345794678,
+        1.7779988050460815,
+        0.174258291721344
+      ]
+    ],
+    "native_bones": [
+      "Hips",
+      "Spine",
+      "Chest",
+      "Neck",
+      "Head",
+      "UpperArm_L",
+      "LowerArm_L",
+      "Hand_L",
+      "UpperArm_R",
+      "LowerArm_R",
+      "Hand_R",
+      "UpperLeg_L",
+      "LowerLeg_L",
+      "Foot_L",
+      "UpperLeg_R",
+      "LowerLeg_R",
+      "Foot_R",
+      "prop_axe",
+      "prop_hammer",
+      "prop_sickle"
+    ],
+    "donor_bones": [
+      "Hips",
+      "Spine",
+      "Chest",
+      "Neck",
+      "Head",
+      "UpperArm_L",
+      "LowerArm_L",
+      "Hand_L",
+      "UpperArm_R",
+      "LowerArm_R",
+      "Hand_R",
+      "UpperLeg_L",
+      "LowerLeg_L",
+      "Foot_L",
+      "UpperLeg_R",
+      "LowerLeg_R",
+      "Foot_R"
+    ],
+    "inverse_bind_max_abs_difference": 1.1920928955078125e-07,
+    "native_clips": [
+      "Idle",
+      "Run",
+      "Walk",
+      "build",
+      "carry_walk",
+      "gather_food",
+      "gather_wood",
+      "repair"
+    ]
+  },
+  "cloth": {
+    "page": "https://polyhaven.com/a/rough_linen",
+    "license": "CC0-1.0",
+    "author": "Rico Cilliers / colormass",
+    "original_diffuse_sha256": "e71016e08dfebea1dd4e8a2a675e3b617a889a782af782f1abb795906f4db1b4",
+    "original_normal_sha256": "c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6",
+    "source_size": [
+      2048,
+      2052
+    ],
+    "diffuse": "existing R55 source-photo per-pixel neutral luminance (no spatial resize)",
+    "normal": "downsample to 1024x1026, vector renormalization"
+  },
+  "assets": {
+    "vinish-farmer-detail-body.glb": {
+      "bytes": 1332248,
+      "sha256": "7f802904aceaa19d2b052096768d0c49f45e786e6503a21e3b017248e0fb05ca"
+    },
+    "rough_linen_neutral_diff_r55_2k.png.bin": {
+      "bytes": 2957222,
+      "sha256": "7f7ef6ab8144fee8d45e507308a2a135441158b7aeca7e0ccfb34d7bbc58c682"
+    },
+    "rough_linen_nor_gl_r83_1k.jpg.bin": {
+      "bytes": 897534,
+      "sha256": "90d3f590a8a132c78537c8a44b8288a442a351997d2d14266b1dae3fe61fc661"
+    }
+  },
+  "actual_native_runtime": false,
+  "public": false
+}

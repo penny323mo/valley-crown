@@ -1,0 +1,526 @@
+{
+  "scope": "R132b conditional source candidate only; no public deployment claimed",
+  "licenses": [
+    {
+      "creator": "Vinish.Dev",
+      "license": "CC BY 4.0",
+      "source": "https://vinish.dev/free-3d-models/medieval-village",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "adaptation": "actual Stable source front board two-plane face replaced with UV-affine boards and real open stall bays, original source lower doors+iron hinge vertices transformed together, source dark windows recessed, shortened roof eave along source pitch, source hay reused inside actual bay thresholds; smaller derived tile diffuse and normal preserving source texture structure, original actual geometry retained outside this intentional surgical edit."
+    },
+    {
+      "creator": "Rico Cilliers / Poly Haven",
+      "source": "https://polyhaven.com/a/modular_fort_01",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "adaptation": "reuse exact previously bundled thick-end module in two compact fitted gate piers, no new donor download."
+    },
+    {
+      "creator": "Valley Crown",
+      "scope": "original fitted signal cote and two actual gable heraldic banners adapted to existing donor guard hall"
+    }
+  ],
+  "source_hashes": [
+    {
+      "path": "art/settlement/stable.glb",
+      "sha256": "4539422edfadb091a1394f16952b0a0013b075e7a91a0fe4f70b4e69a2fb7694"
+    },
+    {
+      "path": "art/settlement/stable_tiles.jpg",
+      "sha256": "9c0724cb2c7e5694affd88d75c2dbe36d328e75157381f664598d865211fe1a0"
+    },
+    {
+      "path": "art/settlement/stable_tiles_normal.jpg",
+      "sha256": "eec7fec748fa822a3bda8006889fbe1f2546de371c57ca8248b703ee679f647a"
+    },
+    {
+      "path": "art/settlement/stable_boards.jpg",
+      "sha256": "291dde104486e6a0c7f41d2ca50fd6e26fb46d93cebbb4abfc0948e2d5cdb98f"
+    },
+    {
+      "path": "art/settlement/stable_boards_normal.jpg",
+      "sha256": "9a0870038fa23191b140542dfb2e3a7f707b43006fac4599dfa340525debb5fe"
+    },
+    {
+      "path": "art/settlement/stable_hay.jpg",
+      "sha256": "59c75f0e78fbd654f5b4cdda232c5f3e7d3d066583f93d88923feba4bace7af6"
+    },
+    {
+      "path": "art/settlement/stable_hay_normal.jpg",
+      "sha256": "841c5457ed8a44dbba451c0442103ea3f55679a85726752177955f11cf368b3e"
+    },
+    {
+      "path": "art/fort/fort_curtain_bastion.gltf",
+      "sha256": "1611f9ab086942d0b2a97533e02a76a9c4b6423339cfc3534d41422515d061a2"
+    },
+    {
+      "path": "art/fort/modular_fort_01.bin",
+      "sha256": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57"
+    },
+    {
+      "path": "frontier_production_hall_role_art.gd",
+      "sha256": "45dc0d47078b654afdc374c81aee66693e6b69f7b7a6242cc1139c610167b10e"
+    },
+    {
+      "path": "frontier_barracks_cote.gd",
+      "sha256": "40da017daaecb33e4fa95cf8f960ef8f00501331bd63421ac086b4dcb0ba0583"
+    }
+  ],
+  "roof_proof": {
+    "source_credits": "Vinish.Dev CC BY 4.0 existing Stable original source texture derivative",
+    "diff": {
+      "source_sha": "9c0724cb2c7e5694affd88d75c2dbe36d328e75157381f664598d865211fe1a0",
+      "candidate_sha": "1737e788962f57fbcd2e843c8d3e844b683ca882746a31cc0042329d5b1cf910",
+      "method": "linear-light Lanczos 512\u2192128, preserve local luminance with restrained natural clay median sRGB [116,91,69]"
+    },
+    "normal": {
+      "source_sha": "eec7fec748fa822a3bda8006889fbe1f2546de371c57ca8248b703ee679f647a",
+      "candidate_sha": "b32f69eff37bbd90ad9a77018d1f5651f1b61d647a48e4f78a02825ccbefc50f",
+      "method": "linear vector box 512\u2192128, renormalized OpenGL normals"
+    },
+    "explicit_import": "lossless mipmaps true, no VRAM recompression; root verify actual imported mips"
+  },
+  "offline_source_aperture": {
+    "R132": {
+      "raw_source_proof": {
+        "roof_vertices_changed": 30
+      },
+      "source_triangles_including_rebuilt_boards": 1387,
+      "actual_local_front_camera_samples": {
+        "-45": [
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            36
+          ]
+        ],
+        "45": [
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            36
+          ]
+        ],
+        "-15": [
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            36
+          ]
+        ],
+        "15": [
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            36
+          ]
+        ],
+        "0": [
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            36
+          ],
+          [
+            0,
+            36
+          ]
+        ]
+      },
+      "notes": "virtual geometric eye rays only, not renderer or visibility screenshot"
+    },
+    "R132b": {
+      "raw_source_proof": {
+        "front_removed": 2,
+        "Door_Wood_vertices": 168,
+        "roof_vertices_changed": 30,
+        "Iron_vertices": 576,
+        "windows_recessed": 288
+      },
+      "source_triangles_including_rebuilt_boards": 1405,
+      "actual_local_front_camera_samples": {
+        "-45": [
+          [
+            13,
+            36
+          ],
+          [
+            13,
+            36
+          ],
+          [
+            13,
+            36
+          ]
+        ],
+        "45": [
+          [
+            33,
+            36
+          ],
+          [
+            33,
+            36
+          ],
+          [
+            33,
+            36
+          ]
+        ],
+        "-15": [
+          [
+            26,
+            36
+          ],
+          [
+            26,
+            36
+          ],
+          [
+            26,
+            36
+          ]
+        ],
+        "15": [
+          [
+            33,
+            36
+          ],
+          [
+            33,
+            36
+          ],
+          [
+            33,
+            36
+          ]
+        ],
+        "0": [
+          [
+            30,
+            36
+          ],
+          [
+            30,
+            36
+          ],
+          [
+            30,
+            36
+          ]
+        ]
+      },
+      "notes": "virtual geometric eye rays only, not renderer or visibility screenshot"
+    }
+  },
+  "offline_source_fit": {
+    "barracks": {
+      "bounds": [
+        [
+          -1.3630000138282774,
+          0.0,
+          -0.6597500276565551
+        ],
+        [
+          1.3630000138282774,
+          1.78,
+          0.88
+        ]
+      ],
+      "square": [
+        {
+          "mode": "open",
+          "rotation_index": 0,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 1,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 2,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 3,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 0,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 1,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 2,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 3,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        }
+      ],
+      "hex": [
+        {
+          "mode": "open",
+          "rotation_index": 0,
+          "paid_cells": 19,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 1,
+          "paid_cells": 19,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 2,
+          "paid_cells": 19,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 3,
+          "paid_cells": 19,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 4,
+          "paid_cells": 19,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 5,
+          "paid_cells": 19,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 0,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 1,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 2,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 3,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 4,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 5,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        }
+      ]
+    },
+    "stable": {
+      "bounds": [
+        [
+          -1.6875,
+          0.0,
+          -1.0449999928474427
+        ],
+        [
+          1.6875,
+          1.678181505203247,
+          0.8655380857374996
+        ]
+      ],
+      "square": [
+        {
+          "mode": "open",
+          "rotation_index": 0,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 1,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 2,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 3,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 0,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 1,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 2,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 3,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        }
+      ],
+      "hex": [
+        {
+          "mode": "open",
+          "rotation_index": 0,
+          "paid_cells": 31,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 1,
+          "paid_cells": 31,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 2,
+          "paid_cells": 31,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 3,
+          "paid_cells": 31,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 4,
+          "paid_cells": 31,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 5,
+          "paid_cells": 31,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 0,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 1,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 2,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 3,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 4,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 5,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        }
+      ]
+    }
+  },
+  "actual_runtime_validation": "pending; parent must run real imported geometry, paid framebuffer, raw roof hit and visibility comparison"
+}

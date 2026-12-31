@@ -1,0 +1,457 @@
+{
+  "scope": "R132 conditional visual candidate, no release or warehouse functionality asserted",
+  "credits": [
+    {
+      "creator": "Vinish.dev",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://vinish.dev/free-3d-models/medieval-village",
+      "assets": [
+        "Tithe Barn",
+        "Stable"
+      ],
+      "changes": "Scale/orient original meshes; authentic slate/stone guard hall and extended front eave on original stable roof only. Source mesh topology, UVs and all other original geometry preserved."
+    },
+    {
+      "creator": "Rico Cilliers / Poly Haven",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://polyhaven.com/a/modular_fort_01",
+      "asset": "Modular Fort 01 / wall_thin_gate_01",
+      "changes": "Normalize scale and rotate original gate module."
+    },
+    {
+      "creator": "Rob Tuytel / Poly Haven",
+      "license": "CC0 1.0",
+      "source": "https://polyhaven.com/a/castle_wall_varriation",
+      "asset": "Castle Wall Variation",
+      "changes": "Reuse existing 512px derived diffuse, normal, ARM for real stone."
+    },
+    {
+      "creator": "Valley Crown",
+      "asset": "Original adapted fitted signal cote",
+      "license": "game-authored project art"
+    }
+  ],
+  "source_assets": [
+    {
+      "path": "art/settlement/barracks.glb",
+      "sha256": "9ca9d9bcae9351937a7b13a0ea2ed5a0255fdd22712eb1e0a24b1b396f624fcf"
+    },
+    {
+      "path": "art/settlement/stable.glb",
+      "sha256": "4539422edfadb091a1394f16952b0a0013b075e7a91a0fe4f70b4e69a2fb7694"
+    },
+    {
+      "path": "art/settlement/storehouse.glb",
+      "sha256": "8b1b608c2245e12d8ee603f50abef1712e3356717443a3ae75cf149b24da116f"
+    },
+    {
+      "path": "art/fort/fort.gltf",
+      "sha256": "5ceb58cd2ca03b48a00645dd38bcfdf5d8db8050e7b4d86324a6379d956f098e"
+    },
+    {
+      "path": "art/fort/modular_fort_01.bin",
+      "sha256": "de86e71af4cd5b37006914a8e7ae7de59b245b73364317f1886285a6aa797f57"
+    },
+    {
+      "path": "art/strongholds/forecourt/wall_diff_512.res",
+      "sha256": "ac6a3ddb8fb5a8be3521df7471a68bd4fa1ac31ad7a4cc17ff18377d3857fe5b"
+    },
+    {
+      "path": "art/strongholds/forecourt/wall_nor_gl_512.res",
+      "sha256": "e39c9ba18afcb426d7f6b5857aedc1a6f7fb249519ccf2ef4f20a7668c45604a"
+    },
+    {
+      "path": "art/strongholds/forecourt/wall_arm_512.res",
+      "sha256": "636a3b0372b1b561573b2329325cf55a65070184f2f0713a4615a79af6a986c4"
+    },
+    {
+      "path": "art/strongholds/castle-keep-lod_slate.jpg",
+      "sha256": "bec0fa5beafbe443652aaf7b99302e2c9d5ace06871615c755edc6014025c9f2"
+    },
+    {
+      "path": "art/strongholds/castle-keep-lod_slate_normal.jpg",
+      "sha256": "0b2c7e20e8433703f17335da963a45ed9863eeea7ac8180bfe1a283592fccb3a"
+    },
+    {
+      "path": "art/settlement/stable_boards.jpg",
+      "sha256": "291dde104486e6a0c7f41d2ca50fd6e26fb46d93cebbb4abfc0948e2d5cdb98f"
+    },
+    {
+      "path": "art/settlement/stable_boards_normal.jpg",
+      "sha256": "9a0870038fa23191b140542dfb2e3a7f707b43006fac4599dfa340525debb5fe"
+    },
+    {
+      "path": "frontier_barracks_cote.gd",
+      "sha256": "40da017daaecb33e4fa95cf8f960ef8f00501331bd63421ac086b4dcb0ba0583"
+    },
+    {
+      "path": "art/fort/textures/modular_fort_01_plaster_arm_1k.jpg",
+      "sha256": "f53d586872372b19d7beb837d6f879b9dc579216540feadad80ab68dbcd1dd06"
+    },
+    {
+      "path": "art/fort/textures/modular_fort_01_plaster_diff_1k.jpg",
+      "sha256": "185b41f9aec0893b30775868d38c60c86b3e789bccda9cdb6755b7e04d1b2967"
+    },
+    {
+      "path": "art/fort/textures/modular_fort_01_plaster_nor_gl_1k.jpg",
+      "sha256": "17339c4f0c69ff50519954ff28fb73be07f801e476312f7be5b6d3a3cb6e25f3"
+    },
+    {
+      "path": "art/fort/textures/modular_fort_01_trim_arm_1k.jpg",
+      "sha256": "3c194b82b0924759f71d6f7d0c9c3db74eb008f94d4649f033c7503bdeeca4cb"
+    },
+    {
+      "path": "art/fort/textures/modular_fort_01_trim_diff_1k.jpg",
+      "sha256": "b56d7e6db1f01f68a5900eb619aa7cd74ca81e76476eda97f4c86126967292c6"
+    },
+    {
+      "path": "art/fort/textures/modular_fort_01_trim_nor_gl_1k.jpg",
+      "sha256": "93a3a18f2a36b55a4573456afd620e8d25a7451595f9cd872d8c428489e07c00"
+    },
+    {
+      "path": "art/fort/textures/modular_fort_01_wall_arm_1k.jpg",
+      "sha256": "4cfe98a10168a9dc121314606226bc040fd6e2b307c28d0913f209fa62604a9d"
+    },
+    {
+      "path": "art/fort/textures/modular_fort_01_wall_diff_1k.jpg",
+      "sha256": "1f23f1c2579db66f7ab6fe2761a386088d6d08a3be14658291c16bbd3e2674d1"
+    },
+    {
+      "path": "art/fort/textures/modular_fort_01_wall_nor_gl_1k.jpg",
+      "sha256": "116100efedc8f990668d3cfae1a333f1abe7ec6db320ffa9ac480572a03d156f"
+    },
+    {
+      "path": "art/settlement/barracks_ashlar.jpg",
+      "sha256": "c3b4ed456ba8f899fa311afa8b7401eaa1e6ed37c0a15683ddc0486746ac66a4"
+    },
+    {
+      "path": "art/settlement/barracks_boards.jpg",
+      "sha256": "291dde104486e6a0c7f41d2ca50fd6e26fb46d93cebbb4abfc0948e2d5cdb98f"
+    },
+    {
+      "path": "art/settlement/barracks_boards_normal.jpg",
+      "sha256": "9a0870038fa23191b140542dfb2e3a7f707b43006fac4599dfa340525debb5fe"
+    },
+    {
+      "path": "art/settlement/barracks_masonry.jpg",
+      "sha256": "5df34fd465cbbfb9e15260eff34c0679a9351cd6b36437ae13143a14926b0f98"
+    },
+    {
+      "path": "art/settlement/barracks_tiles.jpg",
+      "sha256": "9c0724cb2c7e5694affd88d75c2dbe36d328e75157381f664598d865211fe1a0"
+    },
+    {
+      "path": "art/settlement/barracks_tiles_normal.jpg",
+      "sha256": "eec7fec748fa822a3bda8006889fbe1f2546de371c57ca8248b703ee679f647a"
+    },
+    {
+      "path": "art/settlement/stable_hay.jpg",
+      "sha256": "59c75f0e78fbd654f5b4cdda232c5f3e7d3d066583f93d88923feba4bace7af6"
+    },
+    {
+      "path": "art/settlement/stable_hay_normal.jpg",
+      "sha256": "841c5457ed8a44dbba451c0442103ea3f55679a85726752177955f11cf368b3e"
+    },
+    {
+      "path": "art/settlement/stable_oak.jpg",
+      "sha256": "c2ca887a5a53425792a634a5d58a4a98bc5de61b2d39302a9340668c20a50797"
+    },
+    {
+      "path": "art/settlement/stable_oak_normal.jpg",
+      "sha256": "58e7e4a98cdf0883e1653923bb9541b745620bbf66c883054d0b1b3f3128559d"
+    },
+    {
+      "path": "art/settlement/stable_tiles.jpg",
+      "sha256": "9c0724cb2c7e5694affd88d75c2dbe36d328e75157381f664598d865211fe1a0"
+    },
+    {
+      "path": "art/settlement/stable_tiles_normal.jpg",
+      "sha256": "eec7fec748fa822a3bda8006889fbe1f2546de371c57ca8248b703ee679f647a"
+    }
+  ],
+  "offline_geometry": {
+    "barracks": {
+      "source_triangles_plus_conservative_cote_proxy": 3546,
+      "stable_front_eave_source_vertices_changed": 0,
+      "bounds": [
+        [
+          -1.3630000138282774,
+          0.0,
+          -0.6597500276565551
+        ],
+        [
+          1.3630000138282774,
+          1.78,
+          0.88
+        ]
+      ],
+      "square_cases": [
+        {
+          "mode": "open",
+          "rotation_index": 0,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 1,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 2,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 3,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 0,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 1,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 2,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 3,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        }
+      ],
+      "hex_cases": [
+        {
+          "mode": "open",
+          "rotation_index": 0,
+          "paid_cells": 19,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 1,
+          "paid_cells": 19,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 2,
+          "paid_cells": 19,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 3,
+          "paid_cells": 19,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 4,
+          "paid_cells": 19,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 5,
+          "paid_cells": 19,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 0,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 1,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 2,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 3,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 4,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 5,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        }
+      ]
+    },
+    "stable": {
+      "source_triangles_plus_conservative_cote_proxy": 1387,
+      "stable_front_eave_source_vertices_changed": 30,
+      "bounds": [
+        [
+          -1.6875,
+          0.0,
+          -1.0449999928474427
+        ],
+        [
+          1.6875,
+          1.678181505203247,
+          0.9850000357627869
+        ]
+      ],
+      "square_cases": [
+        {
+          "mode": "open",
+          "rotation_index": 0,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 1,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 2,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 3,
+          "paid_cells": 21,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 0,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 1,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 2,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 3,
+          "paid_cells": 49,
+          "unpaid_intersections": 0
+        }
+      ],
+      "hex_cases": [
+        {
+          "mode": "open",
+          "rotation_index": 0,
+          "paid_cells": 31,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 1,
+          "paid_cells": 31,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 2,
+          "paid_cells": 31,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 3,
+          "paid_cells": 31,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 4,
+          "paid_cells": 31,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "open",
+          "rotation_index": 5,
+          "paid_cells": 31,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 0,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 1,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 2,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 3,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 4,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        },
+        {
+          "mode": "legacy-yard",
+          "rotation_index": 5,
+          "paid_cells": 61,
+          "unpaid_intersections": 0
+        }
+      ]
+    }
+  },
+  "native_render_validation": "pending, source-only proof excludes actual importer and framebuffer"
+}

@@ -1,0 +1,94 @@
+VALLEY CROWN - Asset credits
+
+Engine: Godot Engine contributors; Juan Linietsky and Ariel Manzur. MIT license and third-party notices:
+https://godotengine.org/license/
+https://github.com/godotengine/godot/blob/4.6.3-stable/COPYRIGHT.txt
+See the bundled GODOT-LEGACY-NOTICES.txt for the full MIT text and prior game notices.
+
+Vinish.dev - Creative Commons Attribution 4.0
+https://vinish.dev/free-3d-models/
+https://creativecommons.org/licenses/by/4.0/
+Medieval Village: Thatched Cottage, Stable, Granary, Tithe Barn, Smithy. Castle Keep and Desert Fortress. RTS Watchtower. Man-at-Arms. Covered Battering Ram. Models adapted for the game through rescaling, repositioning, texture resizing, selection of architecture surfaces, recolouring and, where documented for donor characters, mesh simplification and animation changes.
+https://vinish.dev/free-3d-models/medieval-village
+https://vinish.dev/free-3d-models/castles
+https://vinish.dev/free-3d-models/strategy-game-buildings
+https://vinish.dev/free-3d-models/knights
+https://vinish.dev/free-3d-models/siege-engines
+The creator does not endorse this game. See bundled donor and building credits for exact recorded source assets and changes.
+
+Poly Haven - CC0 1.0
+https://polyhaven.com/license
+Modular Fort 01 (Rico Cilliers); Pine Tree 01; Forest Ground 04; Rock Moss Set 01; Boulder 01 (Rico Cilliers); Leafy Grass (Charlotte Baglioni); Farm Furrows (Amal Kumar), and documented landscape photo materials. Derived textures and meshes adapted for the game's terrain and resources. See bundled landscape and photo provenance records.
+
+Mint - Medieval House, CC0 1.0
+https://mint.gg/free-3d-models/medieval-house
+Textures resized from the source.
+
+Tevy - Wheat Field Patch, CC0 1.0
+https://tevy.dev/models/wheat-patch
+Original source LOD2 cards selected and repositioned in game fields.
+
+Shapespark - Bush-01, CC0
+https://github.com/shapespark/shapespark-assets
+Three source shrubs combined into a resource. Fruit models game-authored.
+
+Quaternius and KayKit - CC0 1.0
+Villager, archer and spearman game kits are based on Quaternius free Standard-tier modular characters/outfits and Universal Animation Libraries 1/2, with KayKit Character Animations. Actual delivered GLBs match the earlier project interchange files; tailored original game rig presentation and equipment. All five upstream license notices are bundled in art/frontier_units/licenses/.
+https://quaternius.com/
+https://kaylousberg.com/
+
+Font: Noto CJK, SIL Open Font License 1.1. See bundled ui/fonts/NOTO-LICENSE.txt. Original code, authored materials and art are separate from third-party assets. Credits acknowledge sources, not endorsements.
+
+R95 additional art and engine notices
+Tevy - Timber Frame House (LOD2), CC0 1.0.
+https://tevy.dev/models/timber-frame-house/v1/lod2.glb
+Adapted by decoding the original source, repairing roof UVs, replacing
+wall/arch masonry textures, resizing textures, scaling and merging static
+wood surfaces with a single shadow proxy; original visual geometry kept.
+Poly Haven - Medieval Blocks 03 by Rob Tuytel, CC0 1.0.
+https://polyhaven.com/a/medieval_blocks_03
+Derived 512-pixel diffuse, normal and ARM textures from original 1K.
+https://creativecommons.org/publicdomain/zero/1.0/
+Cloud bank texture: game-authored deterministic procedural data.
+Godot 4.6.3 full MIT and third-party copyright sidecars are bundled as
+art/GODOT-LICENSE.txt and art/GODOT-COPYRIGHT.txt.
+
+Viking Farmer character by Vinish (Vinish.Dev), Creative Commons Attribution 4.0 International (CC BY 4.0).
+Original: https://vinish.dev/free-3d-models/vikings
+Model: https://vinish-models.pages.dev/vikings/viking-farmer.glb
+License: https://creativecommons.org/licenses/by/4.0/
+Valley Crown modifications: skinned mesh reduction, 512px PBR atlas, remove separate original axe, retain original locomotion and retarget five existing Quaternius/KayKit CC0 game work/carry/repair clips and three existing CC0 tools to donor anatomy; scale matched to existing game worker. No creator endorsement.
+
+R102 private stone-and-forecourt art candidate (disabled until verified)
+Poly Haven / Rob Tuytel - Castle Wall Variation, CC0 1.0.
+https://polyhaven.com/a/castle_wall_varriation
+Poly Haven / Rob Tuytel - Cobblestone Floor 001, CC0 1.0.
+https://polyhaven.com/a/cobblestone_floor_001
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/
+Original 1K diffuse, OpenGL normal and ARM JPGs downloaded from the official
+Poly Haven file host. Derived 512 textures by linear-light color averaging,
+normal-vector averaging and renormalization, and linear ARM averaging.
+Applied on existing occupied keep material and exact paving mesh. No reference
+game assets or generated screenshots. Existing Vinish roof, trim, and separate
+Ash sandstone unchanged. The new material artwork is a private candidate.
+
+Stone keep ensemble candidate: Gatehouse and Drawbridge / Curtain Wall and Tower by vinish.dev, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://vinish.dev/free-3d-models/fantasy-game-worlds/castle-courtyard-keep. Modified by selecting, scaling, rotating and combining meshes with existing Castle Keep LOD; see art/strongholds/stone-keep-ensemble-credits.txt.
+
+Stone keep compound variation: same Vinish.dev CC BY 4.0 source meshes and textures; selected gate, towers and walls further translated, scaled and rotated to widen the courtyard-facing compound. Existing game keep collision and route masks are unchanged. See the ensemble credits for source URLs and licensing.
+
+Compact V5 source adaptations
+Granary / Storehouse by Vinish.dev, CC BY 4.0,
+https://vinish.dev/free-3d-models/medieval-village
+https://vinish-models.pages.dev/medieval-village/granary.glb
+https://creativecommons.org/licenses/by/4.0/
+Existing Granary GLB displayed as the actual paid warehouse in compact V5,
+centered and uniformly scaled, with a muted team roof material treatment.
+Current source modifications and GLB SHA-256 are in art/ASSET-CREDITS.md.
+The original Valley Crown warehouse command icon is schematic artwork.
+Keep compound rendering uses the existing Vinish.dev CC BY 4.0 donated
+geometry, native LOD index metadata and matching static surface groups.
+The existing Quaternius/KayKit CC0 ranger derivative retains native imported
+LOD indices; no new character source or animation was imported. See
+art/frontier_donor/ASSET-CREDITS.txt and original art/frontier_units/licenses/.
+Attributions do not imply creator endorsement.

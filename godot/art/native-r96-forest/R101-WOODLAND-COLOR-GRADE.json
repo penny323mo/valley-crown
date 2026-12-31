@@ -1,0 +1,71 @@
+{
+  "alpha_unchanged": true,
+  "no_upscale": true,
+  "original_source_topology_unchanged": true,
+  "schema": "vc-r101-native-authored-leaf-color-grade/1",
+  "source": {
+    "beech": {
+      "actual_raster": false,
+      "alpha_exact_all_levels": true,
+      "alpha_sha256": "c4248a933aab442b949779080d728f4f9cb95ef594d094dedbbfcbf845eef4bb",
+      "file": "beech-leaf-rgba8-full-mips.bin",
+      "graded_sha256": "cdfb60c2d2b755b8f47edccbef2b0428a09aa2f50905e70df654e3a31ba6212b",
+      "graded_visible_median_rgb": [
+        88.0,
+        114.0,
+        42.0
+      ],
+      "mips": 9,
+      "original_sha256": "7635f2cf5abe278708b4a87b01577588c1488806a7a452c48b265a52eaca7da5",
+      "pixels": 512,
+      "rgb_add_srgb_bytes": [
+        18,
+        15,
+        17
+      ],
+      "rgb_mul": [
+        1.13,
+        1.12,
+        1.08
+      ],
+      "source_visible_median_rgb": [
+        62.0,
+        88.0,
+        23.0
+      ],
+      "unchanged_bytes_length": 1398100
+    },
+    "spruce": {
+      "actual_raster": false,
+      "alpha_exact_all_levels": true,
+      "alpha_sha256": "cc509e5faf4d7b1321aec02b6da9187cca22a92bbc5327fb9c6d6ae2d860079f",
+      "file": "spruce-leaf-rgba8-full-mips.bin",
+      "graded_sha256": "6cfd2f9aa41d70aa3c3994455ba06f1eb9bdaac9a2b6a993c099bece1cf02a38",
+      "graded_visible_median_rgb": [
+        56.0,
+        80.0,
+        50.0
+      ],
+      "mips": 10,
+      "original_sha256": "2d64a6eb61af28616e9b0b0f78f6789d411716f8cff343f0ae9e7fb0b5d37822",
+      "pixels": 1024,
+      "rgb_add_srgb_bytes": [
+        20,
+        19,
+        17
+      ],
+      "rgb_mul": [
+        1.13,
+        1.13,
+        1.1
+      ],
+      "source_visible_median_rgb": [
+        32.0,
+        54.0,
+        30.0
+      ],
+      "unchanged_bytes_length": 5592404
+    }
+  },
+  "source_only": true
+}

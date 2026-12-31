@@ -1,0 +1,62 @@
+{
+  "schema": "vc-r267-compact-r259-chart-shared-existing-coat-asset/1",
+  "source_r259_sha256": "42102fcb3f5cacfe42faf730c414373dee8cdd8188bb044bc0a6405649b495a4",
+  "source_r219_sha256": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+  "compact_sha256": "8b0e3077831790eb904939470d34ca46e138172e6ee3eb07295f345bb7c22310",
+  "compact_bytes": 871924,
+  "original_r259_bytes": 3891564,
+  "bytes_removed": 3019640,
+  "exact_accessor_rows_preserved": true,
+  "all_original_nodes_clips_skin_authored_material_definitions_preserved": true,
+  "role_checks": [
+    {
+      "slot": 0,
+      "triangles": 8808,
+      "same_position_normal_joint_weights_per_triangle": true,
+      "uv_only_tack_slots_changed": false
+    },
+    {
+      "slot": 1,
+      "triangles": 240,
+      "same_position_normal_joint_weights_per_triangle": true,
+      "uv_only_tack_slots_changed": true
+    },
+    {
+      "slot": 2,
+      "triangles": 868,
+      "same_position_normal_joint_weights_per_triangle": true,
+      "uv_only_tack_slots_changed": true
+    },
+    {
+      "slot": 3,
+      "triangles": 344,
+      "same_position_normal_joint_weights_per_triangle": true,
+      "uv_only_tack_slots_changed": false
+    },
+    {
+      "slot": 4,
+      "triangles": 184,
+      "same_position_normal_joint_weights_per_triangle": true,
+      "uv_only_tack_slots_changed": false
+    }
+  ],
+  "coat_original_existing_external_uris": {
+    "original-author-horse-lod1_authored-coat-normal.png": {
+      "sha256": "de653298e8adc7d4e5cb7e2ad7280d8762ef0c152e6152686c030464c0143475",
+      "bytes": 1579631,
+      "uri": "../native-r219-mounted/original-author-horse-lod1_authored-coat-normal.png"
+    },
+    "original-author-horse-lod1_authored-coat-basecolor.png": {
+      "sha256": "a21a240903f2a25ed1b8be174e8aa1085d47ea89ccb063c4734b188454f384e6",
+      "bytes": 707914,
+      "uri": "../native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png"
+    },
+    "original-author-horse-lod1_authored-coat-rough-metal.png": {
+      "sha256": "1fc78c678f88e57479b71f75f080d00fe07e9d12852998f756954c75409f7e06",
+      "bytes": 731052,
+      "uri": "../native-r219-mounted/original-author-horse-lod1_authored-coat-rough-metal.png"
+    }
+  },
+  "duplicate_image_bytes_embedded": false,
+  "actual_native_import_or_render": false
+}

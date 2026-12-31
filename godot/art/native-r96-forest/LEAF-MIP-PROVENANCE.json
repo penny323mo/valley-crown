@@ -1,0 +1,327 @@
+{
+  "actual_render": false,
+  "no_upscale": true,
+  "schema": "vc-r96-authentic-alpha-coverage-preserving-mips/1",
+  "source": {
+    "beech": {
+      "actual_gpu": false,
+      "glb_source_sha256": "3d28a208bbca7ef96b5033f4e8737f5320d9e8dd769560064033b44ed619605f",
+      "image_name": "beech_leaves_color_512",
+      "method": "original visible RGBA unchanged top mip; transparent RGB nearest donor fill only; premultiplied linear-color box filtering lower levels, per-level alpha scaling bounded .5..4 to match original target coverage, zero alpha never manufactured",
+      "metrics": [
+        {
+          "alpha_mean": 0.1763458251953125,
+          "coverage_new_cutoff": 0.1763458251953125,
+          "coverage_original_cutoff": 0.1763458251953125,
+          "scale": 1.0,
+          "visible_top_rgba_unchanged": true,
+          "width": 512
+        },
+        {
+          "alpha_mean": 0.1486276065602022,
+          "coverage_new_cutoff": 0.163787841796875,
+          "coverage_original_box_cutoff": 0.1906585693359375,
+          "coverage_unscaled_new_cutoff": 0.1906585693359375,
+          "scale": 0.8431372449019607,
+          "width": 256
+        },
+        {
+          "alpha_mean": 0.16998147403492647,
+          "coverage_new_cutoff": 0.1812744140625,
+          "coverage_original_box_cutoff": 0.1812744140625,
+          "coverage_unscaled_new_cutoff": 0.19122314453125,
+          "scale": 0.9635854241736694,
+          "width": 128
+        },
+        {
+          "alpha_mean": 0.13987534466911763,
+          "coverage_new_cutoff": 0.1748046875,
+          "coverage_original_box_cutoff": 0.183349609375,
+          "coverage_unscaled_new_cutoff": 0.203857421875,
+          "scale": 0.7935409357900807,
+          "width": 64
+        },
+        {
+          "alpha_mean": 0.15108379289215687,
+          "coverage_new_cutoff": 0.1767578125,
+          "coverage_original_box_cutoff": 0.1748046875,
+          "coverage_unscaled_new_cutoff": 0.21484375,
+          "scale": 0.8565203759321506,
+          "width": 32
+        },
+        {
+          "alpha_mean": 0.1568627450980392,
+          "coverage_new_cutoff": 0.17578125,
+          "coverage_original_box_cutoff": 0.16796875,
+          "coverage_unscaled_new_cutoff": 0.203125,
+          "scale": 0.8900747828037194,
+          "width": 16
+        },
+        {
+          "alpha_mean": 0.2287377450980392,
+          "coverage_new_cutoff": 0.171875,
+          "coverage_original_box_cutoff": 0.09375,
+          "coverage_unscaled_new_cutoff": 0.09375,
+          "scale": 1.2973291595411087,
+          "width": 8
+        },
+        {
+          "alpha_mean": 0.2375,
+          "coverage_new_cutoff": 0.1875,
+          "coverage_original_box_cutoff": 0.0,
+          "coverage_unscaled_new_cutoff": 0.0625,
+          "scale": 1.3440319991334622,
+          "width": 4
+        },
+        {
+          "alpha_mean": 0.27156862745098037,
+          "coverage_new_cutoff": 0.25,
+          "coverage_original_box_cutoff": 0.0,
+          "coverage_unscaled_new_cutoff": 0.0,
+          "scale": 1.543545547104165,
+          "width": 2
+        },
+        {
+          "alpha_mean": 0.17647058823529413,
+          "coverage_new_cutoff": 0.0,
+          "coverage_original_box_cutoff": 0.0,
+          "coverage_unscaled_new_cutoff": 0.0,
+          "scale": 1.0,
+          "width": 1
+        }
+      ],
+      "new_alpha_scissor_cutoff": 0.42,
+      "original_embedded_png_sha256": "8a19e24259aeb1d78a2ca8fd87bdd0fe107ff11efee97acdc90acca83c836902",
+      "original_image_pixels": [
+        512,
+        512
+      ],
+      "raw_output": {
+        "bytes": 1398100,
+        "format": "RGBA8 full mip chain 512..1",
+        "name": "beech-leaf-rgba8-full-mips.bin",
+        "sha256": "7635f2cf5abe278708b4a87b01577588c1488806a7a452c48b265a52eaca7da5"
+      },
+      "source_authored_original_cutoff": 0.5
+    },
+    "pine": {
+      "actual_gpu": false,
+      "glb_source_sha256": "db1f0e6a2e9dd04f37887f444aa2f94a7f815ac7da3230914f32bcb0ab5e6b07",
+      "image_name": "pine_needles_color_1024",
+      "method": "original visible RGBA unchanged top mip; transparent RGB nearest donor fill only; premultiplied linear-color box filtering lower levels, per-level alpha scaling bounded .5..4 to match original target coverage, zero alpha never manufactured",
+      "metrics": [
+        {
+          "alpha_mean": 0.07337727266199448,
+          "coverage_new_cutoff": 0.0748739242553711,
+          "coverage_original_cutoff": 0.07379817962646484,
+          "scale": 1.0,
+          "visible_top_rgba_unchanged": true,
+          "width": 1024
+        },
+        {
+          "alpha_mean": 0.061849392161649815,
+          "coverage_new_cutoff": 0.07203292846679688,
+          "coverage_original_box_cutoff": 0.08074951171875,
+          "coverage_unscaled_new_cutoff": 0.08460617065429688,
+          "scale": 0.8431372449019608,
+          "width": 512
+        },
+        {
+          "alpha_mean": 0.06186314003140319,
+          "coverage_new_cutoff": 0.0740814208984375,
+          "coverage_original_box_cutoff": 0.0760955810546875,
+          "coverage_unscaled_new_cutoff": 0.084259033203125,
+          "scale": 0.8431372449019608,
+          "width": 256
+        },
+        {
+          "alpha_mean": 0.06444881663602942,
+          "coverage_new_cutoff": 0.07489013671875,
+          "coverage_original_box_cutoff": 0.07196044921875,
+          "coverage_unscaled_new_cutoff": 0.0838623046875,
+          "scale": 0.8783352383084386,
+          "width": 128
+        },
+        {
+          "alpha_mean": 0.06661783854166667,
+          "coverage_new_cutoff": 0.074951171875,
+          "coverage_original_box_cutoff": 0.069091796875,
+          "coverage_unscaled_new_cutoff": 0.08203125,
+          "scale": 0.908070999041114,
+          "width": 64
+        },
+        {
+          "alpha_mean": 0.07306219362745098,
+          "coverage_new_cutoff": 0.0751953125,
+          "coverage_original_box_cutoff": 0.0615234375,
+          "coverage_unscaled_new_cutoff": 0.076171875,
+          "scale": 0.9953883614621575,
+          "width": 32
+        },
+        {
+          "alpha_mean": 0.08743872549019607,
+          "coverage_new_cutoff": 0.07421875,
+          "coverage_original_box_cutoff": 0.03125,
+          "coverage_unscaled_new_cutoff": 0.0546875,
+          "scale": 1.191303322663009,
+          "width": 16
+        },
+        {
+          "alpha_mean": 0.10839460784313726,
+          "coverage_new_cutoff": 0.078125,
+          "coverage_original_box_cutoff": 0.0,
+          "coverage_unscaled_new_cutoff": 0.0,
+          "scale": 1.47727531071319,
+          "width": 8
+        },
+        {
+          "alpha_mean": 0.191421568627451,
+          "coverage_new_cutoff": 0.0625,
+          "coverage_original_box_cutoff": 0.0,
+          "coverage_unscaled_new_cutoff": 0.0,
+          "scale": 2.605247247264644,
+          "width": 4
+        },
+        {
+          "alpha_mean": 0.07352941176470588,
+          "coverage_new_cutoff": 0.0,
+          "coverage_original_box_cutoff": 0.0,
+          "coverage_unscaled_new_cutoff": 0.0,
+          "scale": 1.0,
+          "width": 2
+        },
+        {
+          "alpha_mean": 0.07450980392156863,
+          "coverage_new_cutoff": 0.0,
+          "coverage_original_box_cutoff": 0.0,
+          "coverage_unscaled_new_cutoff": 0.0,
+          "scale": 1.0,
+          "width": 1
+        }
+      ],
+      "new_alpha_scissor_cutoff": 0.42,
+      "original_embedded_png_sha256": "338f7822f2a49fc0d2ca0dc1a092f20a7a2000c6dcac146dd407070ca2297c21",
+      "original_image_pixels": [
+        1024,
+        1024
+      ],
+      "raw_output": {
+        "bytes": 5592404,
+        "format": "RGBA8 full mip chain 1024..1",
+        "name": "pine-leaf-rgba8-full-mips.bin",
+        "sha256": "83857c42ea45b05839905c33272305342774ec4d03dd86fbb96f764eaf580f04"
+      },
+      "source_authored_original_cutoff": 0.5
+    },
+    "spruce": {
+      "actual_gpu": false,
+      "glb_source_sha256": "2db9348a0eedf550fe8ed60bda8eeb54f40a048a13cff61ae682fed63fb2fbcd",
+      "image_name": "spruce_needles_color_1024",
+      "method": "original visible RGBA unchanged top mip; transparent RGB nearest donor fill only; premultiplied linear-color box filtering lower levels, per-level alpha scaling bounded .5..4 to match original target coverage, zero alpha never manufactured",
+      "metrics": [
+        {
+          "alpha_mean": 0.24758968353271485,
+          "coverage_new_cutoff": 0.2543220520019531,
+          "coverage_original_cutoff": 0.2482318878173828,
+          "scale": 1.0,
+          "visible_top_rgba_unchanged": true,
+          "width": 1024
+        },
+        {
+          "alpha_mean": 0.2076091541963465,
+          "coverage_new_cutoff": 0.25431060791015625,
+          "coverage_original_box_cutoff": 0.2712135314941406,
+          "coverage_unscaled_new_cutoff": 0.2897987365722656,
+          "scale": 0.8382066176803119,
+          "width": 512
+        },
+        {
+          "alpha_mean": 0.19747440113740808,
+          "coverage_new_cutoff": 0.2543182373046875,
+          "coverage_original_box_cutoff": 0.2660064697265625,
+          "coverage_unscaled_new_cutoff": 0.2923126220703125,
+          "scale": 0.7977736449165121,
+          "width": 256
+        },
+        {
+          "alpha_mean": 0.1952526616115196,
+          "coverage_new_cutoff": 0.25433349609375,
+          "coverage_original_box_cutoff": 0.26861572265625,
+          "coverage_unscaled_new_cutoff": 0.299560546875,
+          "scale": 0.7886290592342962,
+          "width": 128
+        },
+        {
+          "alpha_mean": 0.20624808517156862,
+          "coverage_new_cutoff": 0.25439453125,
+          "coverage_original_box_cutoff": 0.2578125,
+          "coverage_unscaled_new_cutoff": 0.299560546875,
+          "scale": 0.8330054081675091,
+          "width": 64
+        },
+        {
+          "alpha_mean": 0.20935202205882353,
+          "coverage_new_cutoff": 0.25390625,
+          "coverage_original_box_cutoff": 0.25390625,
+          "coverage_unscaled_new_cutoff": 0.2880859375,
+          "scale": 0.8455464305321534,
+          "width": 32
+        },
+        {
+          "alpha_mean": 0.24667585784313725,
+          "coverage_new_cutoff": 0.25390625,
+          "coverage_original_box_cutoff": 0.23046875,
+          "coverage_unscaled_new_cutoff": 0.26171875,
+          "scale": 0.9962937554709269,
+          "width": 16
+        },
+        {
+          "alpha_mean": 0.284375,
+          "coverage_new_cutoff": 0.25,
+          "coverage_original_box_cutoff": 0.140625,
+          "coverage_unscaled_new_cutoff": 0.15625,
+          "scale": 1.1568037721343283,
+          "width": 8
+        },
+        {
+          "alpha_mean": 0.2840686274509804,
+          "coverage_new_cutoff": 0.25,
+          "coverage_original_box_cutoff": 0.0,
+          "coverage_unscaled_new_cutoff": 0.1875,
+          "scale": 1.1460632400538366,
+          "width": 4
+        },
+        {
+          "alpha_mean": 0.3196078431372549,
+          "coverage_new_cutoff": 0.25,
+          "coverage_original_box_cutoff": 0.0,
+          "coverage_unscaled_new_cutoff": 0.0,
+          "scale": 1.2909150319041838,
+          "width": 2
+        },
+        {
+          "alpha_mean": 0.24705882352941178,
+          "coverage_new_cutoff": 0.0,
+          "coverage_original_box_cutoff": 0.0,
+          "coverage_unscaled_new_cutoff": 0.0,
+          "scale": 1.0,
+          "width": 1
+        }
+      ],
+      "new_alpha_scissor_cutoff": 0.42,
+      "original_embedded_png_sha256": "2face0cbe104a07664141845c4aed2ea6a878f85ec82859ffaa79406f3a07240",
+      "original_image_pixels": [
+        1024,
+        1024
+      ],
+      "raw_output": {
+        "bytes": 5592404,
+        "format": "RGBA8 full mip chain 1024..1",
+        "name": "spruce-leaf-rgba8-full-mips.bin",
+        "sha256": "2d64a6eb61af28616e9b0b0f78f6789d411716f8cff343f0ae9e7fb0b5d37822"
+      },
+      "source_authored_original_cutoff": 0.5
+    }
+  },
+  "source_only": true
+}

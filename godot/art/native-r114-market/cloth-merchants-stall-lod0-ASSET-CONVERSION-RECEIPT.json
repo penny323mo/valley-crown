@@ -1,0 +1,106 @@
+{
+  "schema": "vc-r114-authored-market-model-conversion/1",
+  "inputs": {
+    "cloth-merchants-stall-lod0.glb": {
+      "sha256": "952a0f1ae75feacad7e5b33bb7caf4e9f07f3a41871749f309970a11e5a59fc2",
+      "bytes": 161952
+    },
+    "tevy-decoders/meshopt_decoder.module.js": {
+      "sha256": "09052bd8176290a56cc8fadae456c8a42b62d4d686f3d470aa78b368cf986e47",
+      "bytes": 28989
+    },
+    "tevy-decoders/basis_transcoder.js": {
+      "sha256": "8478b5b6d6b74e7d3082b89f6417321d8d1dc0307f2b30d4484bb11b441696a1",
+      "bytes": 57529
+    },
+    "tevy-decoders/basis_transcoder.wasm": {
+      "sha256": "6cf17dc889352c42e9acf8897107978d127005fe3386c36a0e3845e27967630a",
+      "bytes": 527333
+    },
+    "tevy-decoders/LICENSE": {
+      "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+      "bytes": 1081
+    }
+  },
+  "sourceTriangles": 4584,
+  "sourceMeshCount": 1,
+  "sourceNodeCount": 2,
+  "compressedViewsDecoded": 5,
+  "normalizedPositionNormalAccessorsConverted": [
+    {
+      "accessor": 1,
+      "role": "NORMAL",
+      "count": 3240,
+      "sourceType": 5120,
+      "floatSha256": "74b381ef3a4eafe51c97ddd4826be802a5538ad016f78817ea96e202a495cbf5",
+      "min": [
+        -1,
+        -1,
+        -1
+      ],
+      "max": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "accessor": 2,
+      "role": "POSITION",
+      "count": 3240,
+      "sourceType": 5122,
+      "floatSha256": "1c87b64eddf76755b720c3038cf400770c33051603f5d5b25a6079f9a3b66592",
+      "min": [
+        -0.9753410220146179,
+        -1,
+        -0.5280312299728394
+      ],
+      "max": [
+        0.9753410220146179,
+        1,
+        0.5280312299728394
+      ]
+    }
+  ],
+  "textureTopMipDecode": [
+    {
+      "name": "cloth_stall0_normal",
+      "width": 512,
+      "height": 512,
+      "decodedRgbaSha256": "1ece70f0f262ba6d39f53199630f51efdc8c55f2e6124390cfc6d25d54fa7d6a",
+      "pngSha256": "ef1c2c1cdf2a6ca62821bfc8bc9edd0c922186c3fe3ad3ff23c3d5a9321139b1",
+      "pngBytes": 50969
+    },
+    {
+      "name": "cloth_stall0_orm",
+      "width": 256,
+      "height": 256,
+      "decodedRgbaSha256": "bc9464c84b7ccd0853d824b4dd3ee126a4ae47eebbe62c3aba67178bae4472f6",
+      "pngSha256": "bdec7741efe294844129e775ecdf7122ae9fa1268fed2788ae95977822205fb2",
+      "pngBytes": 8623
+    },
+    {
+      "name": "cloth_stall0_color",
+      "width": 1024,
+      "height": 1024,
+      "decodedRgbaSha256": "85063fa2b2ba02ab8c131954db720e7e79ed6cf1de8a8e5a5602b4f29212107e",
+      "pngSha256": "7fd74bbe3bdde3f683c128547d0fa85e4b35828be1e4b546cc2e41dfa27ddb5a",
+      "pngBytes": 78573
+    }
+  ],
+  "noGeometryOrTopologyGeneration": true,
+  "nodeMeshMaterialSceneArraysUnchanged": true,
+  "noUpscaling": true,
+  "standardGlbNoMeshoptBasisOrQuantization": true,
+  "remainingExtensions": [
+    "KHR_materials_specular"
+  ],
+  "output": {
+    "file": "tevy-cloth-merchants-stall-lod0-standard.glb",
+    "sha256": "57cfbc763c3215f3fbaebc9f45f338aa42b590970d9aab490a22d4289ab7f942",
+    "bytes": 310780
+  },
+  "browser": false,
+  "gameRuntime": false,
+  "gameExport": false
+}
