@@ -185,15 +185,33 @@ func raster_segment(a:Vector2,b:Vector2,primary:bool):
 
 func patch(p:Vector2,centre:Vector2,radii:Vector2,phase:float)->float:
 	var local:Vector2=(p-centre)/radii
+	var radius:float=local.length()
+	# Max wave amplitude is .17; beyond 1.30 even the most negative
+	# wave yields >1.12. That original smoothstep is exactly 1.0,
+	# so a distant patch contributes precisely zero without two trig calls.
+	if radius>1.30:return 0.
 	var wave:=.10*sin(p.x*.42+p.y*.28+phase)+.07*cos(p.x*.32-p.y*.50-phase)
-	return 1.-smoothstep(.52,1.12,local.length()+wave)
+	return 1.-smoothstep(.52,1.12,radius+wave)
+
+func _macro_origins()->Array[Vector2]:
+	var origins:Array[Vector2]=[]
+	for seat in layout.seats:origins.append(layout.world_position(seat.keep,unit))
+	return origins
 
 func macro(p:Vector2)->Vector2:
+	return _macro_with_origins(p,_macro_origins())
+
+func _macro_with_origins(p:Vector2,origins:Array[Vector2])->Vector2:
 	var best:=INF;var origin:=Vector2.ZERO
-	for seat in layout.seats:
-		var at:Vector2=layout.world_position(seat.keep,unit)
+	for at:Vector2 in origins:
 		var d:=p.distance_squared_to(at)
 		if d<best:best=d;origin=at
+	# All four local patch centres plus their largest nonzero physical
+	# radius are inside 22m: max is sqrt(11²+6²)+1.30*6.6 <21.12m.
+	# An ordinary nonzero origin provides an orthonormal local basis.
+	# The generous remaining margin preserves the exact zero even at
+	# float precision; keep the existing zero-origin fallback semantics.
+	if origin!=Vector2.ZERO and best>22.*22.:return Vector2.ZERO
 	var inward:Vector2=-origin.normalized();var across:=inward.orthogonal();var rel:=p-origin
 	var local:=Vector2(rel.dot(inward),rel.dot(across))
 	var meadow:=maxf(patch(local,Vector2(1,6.2),Vector2(6.2,4.6),.6),patch(local,Vector2(-9,-5.5),Vector2(5.8,5.1),2.2)*.76)
@@ -211,10 +229,13 @@ func build(map_layout,scale_unit:float)->bool:
 	for i in static_open.size():
 		var c:Vector2i=layout.decode(i)
 		if can_walk(c):legality.set_pixelv(c+Vector2i.ONE*layout.radius,Color(1. if layout.artery_cells.has(c) else .5,0,0))
+	# Exact unchanging seat geometry for this synchronous atlas raster only.
+	# No persistent map state or memoized world/fog data.
+	var macro_origins:=_macro_origins()
 	for y in layout.width:
 		for x in layout.width:
 			var p:=Vector2(x-layout.radius,y-layout.radius)*unit
-			var m:=macro(p);image.set_pixel(x,y,Color(0,0,m.x,m.y))
+			var m:=_macro_with_origins(p,macro_origins);image.set_pixel(x,y,Color(0,0,m.x,m.y))
 	for route:Dictionary in routes:
 		var points:Array=route.smooth
 		for i in points.size()-1:raster_segment(layout.world_position(points[i],unit),layout.world_position(points[i+1],unit),route.primary)

@@ -393,3 +393,76 @@ charged 70 wood (110→40) and added site 5→6 with builder 1. The R218-only
 batch button remained absent. Both baseline and candidate native tests
 exited 0, no diagnostics; these are actual engine UI bindings and logical
 geometry, not CSS/phone touch sizing or a new raster screenshot.
+
+### Native R102 AI guarded central expansion
+
+A complete baseline native R102 six-player model (seed 1, idle human,
+normal five AI) ended at tick 3378, winner 1. All five AI reached Age III
+and eight workers; two seats advanced to nine and ten paid workers, while
+some lost keeps in active battles. No satellite gatherers were observed at
+sampled intervals; this is not proof of all-seat maximum population.
+The exact R102 map allocates seven finite legal stocks at center flag 0,
+but the historical AI's inherited flag lower bound silently excluded it.
+The R102-only hook now considers that center through the original owned,
+visible, uncontested and physical-guard checks. Since its radial vector is
+zero, a fixed public compass direction permits only currently visible/free
+neighbours with the existing danger and survey bounds, not hidden stock.
+Actual prepared paid native scenario: barracks cost 70 wood; a real guard
+marched to center, claim paid at tick 55 (115F/48W/24I→100F/23W/24I).
+The prior controller rejected guarded center departure at tick 68; the
+candidate accepted worker 39, walked eleven scouting steps, actually
+revealed wood stock 62, issued ordinary gathering at tick 286, and deposited
+8 wood from that finite stock at tick 349. Existing fees and model unchanged.
+Actual R218 center rejection and original first-flag selection remained
+unchanged. No full candidate match, Web, phone or raster proof is claimed.
+
+### Native R102 authenticated animated workers
+
+The standard native six-player route now admits the existing original
+Vinish worker geometry and rig and original 2K Fabric019 material tranche
+(CC BY 4.0 geometry with existing credit; original source-authored CC0 PBR
+colour/normal/roughness, not a photographic or full-body HD claim).
+The actual default 3v3 no-flag native battle at tick 2 began with seven
+normal workers and no detail upload. At tick 31, three current workers
+(3,7,1) bound 16,816-triangle authored bodies instead of the previous
+5,150-triangle body, preserving existing 264 native tool triangles, actors,
+body nodes, skins, skeleton/animation, pose and selection. The actual
+carry_walk/Walk/gather_food clips remained; Wool_Green 1,304 and Wool_Cream
+4,828 authored faces use the three original 2,048-square material maps.
+The existing cap of three detail workers and three cached texture objects
+was retained. A real camera jump away tick 32 retired the three bodies to
+originals; return tick 44 rebound all three using the same texture cache
+and model. R218 and optional leather admission unchanged. R102 work begins
+after tick 26 and avoids the existing actual forest/keep upload frames.
+Actual headless binding test exited 0, no Web, device or raster proof.
+
+### Exact terrain atlas generation cost
+
+The shared atlas raster now skips mathematically zero contributions only
+outside the conservative patch radius and reuses exact synchronous seat
+origins. Actual Godot 4.6.3 baseline/candidate 2P, 4P, R102 and R218 generated
+14 complete image SHA matches (10,012,798 bytes), including original macro,
+legal, mature/projected road and actual physical 674-square road masks;
+route/curve/map hashes and track counters matched. Base atlas generation
+observed 2P 347→301 ms, 4P 835→536 ms, R102 1,550→984 ms, R218
+1,538→666 ms across the single shared-host pair; not controlled device
+benchmark, whole-scene timing, FPS or raster-rendered evidence. Both actual
+runs exited 0. No material resolution or terrain/legal geometry changed.
+
+### Four-player selected production FIFO display
+
+The exact owned/current-visible completed production selection now shows
+its genuine native paid FIFO roles as four noninteractive slots inside the
+existing selection card, independent of optional Web world-plaque projection.
+Empty slots have no texture or implied order. The current head ETA uses
+existing native status; display hides on modal/ineligible selection and only
+suppresses the selected duplicate world plaque when the real strip fits.
+Actual native default 2v2: real barracks placement cost 70 wood, completed
+at 241 ticks; actual two mixed paid orders (spear then bow) debited 50 food
+and 58 wood in total (155F/120W→105F/62W). The visible selection card then
+showed spear, bow, empty, empty, head status 6 seconds/2 of 4; original
+128-square spear and genuine 512-square archer portraits retained (not a
+claim of all-HD art). Strip 149×29 logical pixels, safe/no visible button
+overlap, both existing production controls remained visible. Native pause
+hid the strip while the real queue stayed unchanged. Actual native test
+exited 0 with no diagnostics. Web/phone sizing and raster not tested.

@@ -14,6 +14,38 @@ func _lab_model(g)->bool:
 # scenario anchors from the authenticated map. Inherited visibility checks
 # must still reveal the actual keep before reading its live health or issuing
 # an attack; native order_move remains the sole legal path authority.
+# Canonical R102 has seven genuine finite fields at central flag 0.
+# The original roster controller's center exclusion was correct for its
+# different maps. Admit this exact R102 center through the same live
+# owned, visible, uncontested, physical-guard and native gather gates;
+# all historical layouts (including R218) retain prior behavior.
+func _satellite_first_flag()->int:
+	var g=match_state
+	if _lab_model(g) and not g.r218_identity() and g.open_identity==ParallelModel.PARALLEL_MODEL_ID and g.map.get_script()==ParallelModel.ParallelMap and g.map.mirror_layout_id==ParallelModel.ParallelMap.CANDIDATE_ID and g.map.hex and g.map.width==337 and g.map.radius==168:
+		return 0
+	return super._satellite_first_flag()
+
+# Center's world vector is zero, so the historical radial scout
+# cannot take even one step there. Use one deterministic public map
+# compass heading, independent of any hidden resource position. The
+# same existing current-visible free-neighbour and visible-danger
+# bounds apply; no scouting from knowledge of live hidden stock.
+func _outward_step(seat:int,a:Dictionary,flag:int)->Vector2i:
+	if flag!=0 or _satellite_first_flag()!=0:return super._outward_step(seat,a,flag)
+	var g=match_state
+	var origin:Vector2i=g.outposts[flag].pos
+	var heading:Vector2=g.map.world_position(Vector2i(0,-1),1.).normalized()
+	var old:Vector2=g.map.world_position(a.pos-origin,1.)
+	var choices:Array=[]
+	for d:Vector2i in g.map.HEX_DIRS:
+		var q:Vector2i=a.pos+d
+		if not g._visible(seat,q) or not g._free(q) or g.map.distance(q-origin)>SURVEY_LIMIT or _visible_military(seat,q,5)>0:continue
+		var rel:Vector2=g.map.world_position(q-origin,1.)
+		if rel.dot(heading)<=old.dot(heading)+.01:continue
+		choices.append({"cell":q,"score":rel.dot(heading)-1.5*absf(rel.cross(heading))})
+	choices.sort_custom(func(x,y):return x.score>y.score if not is_equal_approx(x.score,y.score) else _canonical_less(seat,x.cell,y.cell,origin))
+	return choices[0].cell if not choices.is_empty() else a.pos
+
 func _r284_authored_assault_scope(i:int)->bool:
 	var g=match_state
 	return i>=0 and i<6 and _lab_model(g) and (g.r218_identity() or (g.open_identity==ParallelModel.PARALLEL_MODEL_ID and g.map.mirror_layout_id==ParallelModel.ParallelMap.CANDIDATE_ID and g.map.base_ring==0 and g.map.hex and g.map.width==337 and g.map.radius==168)) and g.map.get_script()==ParallelModel.ParallelMap and g.map.seats.size()==6 and g.map.home_muster_cells.size()==6

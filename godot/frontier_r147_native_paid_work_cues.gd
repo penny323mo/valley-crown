@@ -10,6 +10,54 @@ var model_id:int=0
 var current_rows:Array=[]
 var current_stamp:Array=[]
 var reason:String=""
+# Selected-hall FIFO is integrated into the existing selection card,
+# independent of optional world-plaque projection or Web bridge.
+var queue_strip:QueueStrip
+var queue_block_key:Array=[]
+var queue_layout_key:Array=[]
+var queue_mount_frame:int=-1
+class QueueStrip extends HBoxContainer:
+ var owner_view:WeakRef
+ var model_id:int=0
+ var site_id:int=-1
+ var role_rows:Array=[]
+ var tiles:Array[TextureRect]=[]
+ var slot_panels:Array[PanelContainer]=[]
+ var current_scale:float=0.
+ func _ready():
+  name="NativeSelectedPaidQueue"
+  mouse_filter=Control.MOUSE_FILTER_IGNORE
+  focus_mode=Control.FOCUS_NONE
+  add_theme_constant_override("separation",3)
+  for i:int in 4:
+   var panel:=PanelContainer.new();panel.name="PaidSlot"+str(i);panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
+   var style:=StyleBoxFlat.new()
+   style.bg_color=Color("#202e27")
+   style.border_color=Color("#b89d6e") if i==0 else Color("#526050")
+   style.set_border_width_all(1)
+   for side:int in [SIDE_LEFT,SIDE_RIGHT,SIDE_TOP,SIDE_BOTTOM]:style.set_content_margin(side,2.)
+   panel.add_theme_stylebox_override("panel",style)
+   add_child(panel);slot_panels.append(panel)
+   var icon:=TextureRect.new();icon.name="RolePortrait";icon.mouse_filter=Control.MOUSE_FILTER_IGNORE
+   icon.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;icon.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+   panel.add_child(icon);tiles.append(icon)
+ func set_slots(next:Array,scale:float):
+  if not is_equal_approx(current_scale,scale):
+   current_scale=scale
+   add_theme_constant_override("separation",ceili(3.*scale))
+   for tile:TextureRect in tiles:tile.custom_minimum_size=Vector2.ONE*ceili(25.*scale)
+  for i:int in 4:
+   var item:Dictionary=next[i] if i<next.size() else {}
+   var tex:Texture2D=item.get("texture")
+   if tiles[i].texture!=tex:tiles[i].texture=tex
+   # Never hide empty icon nodes (fixed capacity footprint), but an
+   # empty texture is genuinely empty, not an implied paid unit.
+  role_rows=next.duplicate()
+ func _process(_delta:float):
+  if not visible:return
+  var v=owner_view.get_ref() if owner_view!=null else null
+  if not is_instance_valid(v) or v.sim==null or v.sim.get_instance_id()!=model_id or v.selected_facility!=site_id or v.title_active or v.staff_overview or v.match_paused or v.transition_pending or v.orientation_suspended or v.match_menu_open() or v.expanded_map_open() or v.sim.winner>=0 or not v.pending.is_empty() or v.rally_mode or v.construction_retreat_actor>=0:
+   hide()
 class WorkCanvas extends Control:
  var rows:Array=[]
  var body:Font
@@ -72,6 +120,9 @@ func active(v)->bool:
  return Scope.active_view(v) and not v.match_paused and not v.orientation_suspended and v.sim.winner<0 and not v.match_menu_open() and not v.expanded_map_open() and v.pending.is_empty() and not v.rally_mode and v.construction_retreat_actor<0 and v.r70_battle_hud!=null and v.r70_battle_hud.active(v) and is_instance_valid(v.r70_battle_hud.root) and v.spacing_render_bridge!=null
 func reset()->void:
  current_rows.clear();current_stamp.clear()
+ if is_instance_valid(queue_strip):
+  queue_strip.hide();queue_strip.queue_free()
+ queue_strip=null;queue_layout_key.clear();queue_block_key.clear();queue_mount_frame=-1
  if is_instance_valid(canvas):
   canvas.hide();canvas.queue_free()
  canvas=null;model_id=0;reason=""
@@ -111,6 +162,85 @@ func _queue_row(v,s:Dictionary)->Dictionary:
  # research can change training_seconds() AFTER payment.
  var head:Dictionary=items[0];var waiting:bool=head.left<=.00001
  return {"kind":"queue","phase":"deployment" if waiting else "training","title":v.facility_name(s.kind)+" · "+v.unit_name(head.role)+" "+str(queue.size())+"/4","subtitle":"待出兵" if waiting else str(ceili(head.left))+"秒","queue":items,"actual_queue_head_left":head.left,"actual_queue_count":queue.size(),"training_fraction_claimed":false}
+func _selected_queue_scope(v)->bool:
+ if not Scope.active_view(v) or v.match_paused or v.orientation_suspended or v.sim.winner>=0 or v.match_menu_open() or v.expanded_map_open() or not v.pending.is_empty() or v.rally_mode or v.construction_retreat_actor>=0:return false
+ if v.r70_battle_hud==null or not v.r70_battle_hud.active(v) or not is_instance_valid(v.realm_card) or not v.realm_card.is_visible_in_tree() or not is_instance_valid(v.realm_card_hint):return false
+ if v.get_viewport().disable_3d:return false
+ if OS.has_feature("web") and not v.r90_compact_aim.native_surface(v):return false
+ if v.spacing_render_bridge!=null and v.spacing_render_bridge.transition_state!="native":return false
+ return true
+func _current_selected_queue(v)->Dictionary:
+ if not _selected_queue_scope(v):return {}
+ var id:int=v.selected_facility
+ if id<0 or id>=v.sim.sites.size() or not v.facilities.has(id):return {}
+ var site:Dictionary=v.sim.sites[id]
+ if site.owner!=v.seat or site.kind not in TRAINING or not site.done or site.get("hp",0.)<=0. or not v.sim._live_hall_site(site):return {}
+ if not v.visible_now(site.pos) or not v.sim._visible(v.seat,site.pos):return {}
+ var fp:Array=v.sim.site_footprint(site.kind,site.pos,site.get("legacy_pad",false))
+ if fp.is_empty() or not fp.all(func(c):return v.visible_now(c) and v.sim._visible(v.seat,c)):return {}
+ var holder:Node3D=v.facilities[id].get("model") as Node3D
+ if not is_instance_valid(holder) or not holder.is_visible_in_tree():return {}
+ var row:Dictionary=_queue_row(v,site)
+ if row.is_empty() or not row.queue.all(func(r):return r.texture!=null):return {}
+ row.site_id=id
+ return row
+func _queue_geometry_ok(v)->bool:
+ if not is_instance_valid(queue_strip) or not queue_strip.is_visible_in_tree():return false
+ var hud=v.r70_battle_hud
+ var rect:Rect2=queue_strip.get_global_rect()
+ var safe:Rect2=hud.root.get_meta("r70_hud_safe_rect",Rect2())
+ if not rect.has_area() or not safe.encloses(rect) or not hud.feedback.get_global_rect().encloses(rect) or bool(hud.root.get_meta("r70_hud_geometry_hold",true)):return false
+ # Actual command button rects must stay outside this noninteractive strip.
+ for node:Node in v.find_children("*","Button",true,false):
+  var b:=node as Button
+  if b!=null and b.is_visible_in_tree() and rect.intersects(b.get_global_rect()):return false
+ return true
+func _hide_selected_queue(v)->void:
+ if not is_instance_valid(queue_strip) or not queue_strip.visible:return
+ queue_strip.hide()
+ if _selected_queue_scope(v):v._r102_reflow()
+func _refresh_selected_queue(v)->void:
+ var row:Dictionary=_current_selected_queue(v)
+ if row.is_empty():
+  _hide_selected_queue(v);queue_block_key.clear();return
+ var hud=v.r70_battle_hud
+ var safe:Rect2=hud.root.get_meta("r70_hud_safe_rect",Rect2())
+ if not safe.has_area() or (OS.has_feature("web") and not hud.cached_css_measured):
+  _hide_selected_queue(v);return
+ var scale:float=clampf(1./maxf(.01,float(hud.cached_css_scale)),1.,2.)
+ if OS.has_feature("web") and float(hud.cached_css_scale)*scale<.9:
+  _hide_selected_queue(v);return
+ var key:Array=[v.sim.get_instance_id(),row.site_id,safe,hud.root.size,v.compact_action_grid.visible,v.deck_category,scale]
+ # Do not reflow held UI/input; current invalid selection/modal hides
+ # separately and the next released gesture revalidates native geometry.
+ if not v.touch.positions.is_empty() or hud._r126_actual_command_held(v):return
+ if is_instance_valid(queue_strip) and queue_strip.visible and queue_layout_key==key and Engine.get_process_frames()>queue_mount_frame and not _queue_geometry_ok(v):
+  queue_block_key=key;_hide_selected_queue(v);return
+ if queue_block_key==key:return
+ var parent:Node=v.realm_card_hint.get_parent()
+ if not parent is VBoxContainer:return
+ if not is_instance_valid(queue_strip):
+  queue_strip=QueueStrip.new();queue_strip.owner_view=weakref(v);queue_strip.hide();parent.add_child(queue_strip)
+ elif queue_strip.get_parent()!=parent:
+  queue_strip.hide();queue_strip.queue_free();queue_strip=null;return
+ var needs_layout:bool=not queue_strip.visible or key!=queue_layout_key
+ queue_strip.model_id=v.sim.get_instance_id();queue_strip.site_id=row.site_id
+ queue_strip.set_slots(row.queue,scale)
+ queue_layout_key=key;queue_strip.show()
+ if needs_layout:
+  queue_mount_frame=Engine.get_process_frames()
+  v._r102_reflow()
+func _selected_queue_receipt(v)->Dictionary:
+ var row:Dictionary=_current_selected_queue(v)
+ if row.is_empty() or not _queue_geometry_ok(v) or queue_strip.site_id!=row.site_id or queue_strip.model_id!=v.sim.get_instance_id():return {"mounted":false}
+ var slots:Array=[]
+ for i:int in 4:
+  var tex:Texture2D=queue_strip.tiles[i].texture
+  var expected:Texture2D=row.queue[i].texture if i<row.queue.size() else null
+  if tex!=expected:return {"mounted":false}
+  slots.append({"role":row.queue[i].role if i<row.queue.size() else "","source":tex.resource_path if tex!=null else "","size":[tex.get_width(),tex.get_height()] if tex!=null else [],"actual_rect":_logical_rect(queue_strip.slot_panels[i].get_global_rect())})
+ return {"mounted":true,"site":row.site_id,"actual_count":row.queue.size(),"actual_head_left":row.actual_queue_head_left,"actual_slots":slots,"actual_strip_rect":_logical_rect(queue_strip.get_global_rect()),"actual_mouse_ignore":queue_strip.mouse_filter==Control.MOUSE_FILTER_IGNORE,"actual_safe_no_button_overlap":true,"head_status":v.realm_card_hint.text,"no_raster_or_phone_claim":true}
+
 func _footprint_rect(v,footprint:Array)->Rect2:
  var result:=Rect2()
  var n:int=0
@@ -132,8 +262,9 @@ func _fits(r:Rect2,safe:Rect2,excluded:Array,occupied:Array)->bool:
   if r.grow(3.).intersects(other):return false
  return true
 func tick(v)->void:
+ if is_instance_valid(v.sim) and model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
+ _refresh_selected_queue(v)
  if not active(v):hide_rows("inactive or ordinary targeting/overlay active");return
- if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
  var hud=v.r70_battle_hud
  var root:Control=hud.root
  var vp:Rect2=v.get_viewport().get_visible_rect()
@@ -159,7 +290,11 @@ func tick(v)->void:
   if not is_instance_valid(holder) or not holder.is_visible_in_tree():continue
   var row:Dictionary={}
   if not s.done:row=_build_row(v,id,s)
-  elif s.kind in TRAINING:row=_queue_row(v,s)
+  elif s.kind in TRAINING:
+   # Do not duplicate the selected FIFO in the world when the compact
+   # real selection card already displays it without covering commands.
+   if id==v.selected_facility and is_instance_valid(queue_strip) and queue_strip.site_id==id and _queue_geometry_ok(v):continue
+   row=_queue_row(v,s)
   if row.is_empty():continue
   var fp_rect:=_footprint_rect(v,fp)
   if not fp_rect.has_area() or not vp.encloses(fp_rect):continue
@@ -203,4 +338,4 @@ func receipt(v)->Dictionary:
    if q.has("queue"):
     for i:int in q.queue.size():q.queue[i].erase("texture")
    rows.append(q)
- return {"schema":"vc-r147-native-current-paid-work-cues/1","actual_mounted":mounted,"actual_rows":rows,"actual_model_instance":model_id if mounted else 0,"actual_current_native_tick":v.sim.ticks if mounted else -1,"actual_mouse_ignore":mounted,"max_cards":MAX_CARDS,"native_model_command_price_placement_signals_unchanged":true,"original_pending_cancel_retained":true,"actual_raster_verified":false,"reason":reason}
+ return {"schema":"vc-r147-native-current-paid-work-cues/1","selected_hall_queue":_selected_queue_receipt(v),"actual_mounted":mounted,"actual_rows":rows,"actual_model_instance":model_id if mounted else 0,"actual_current_native_tick":v.sim.ticks if mounted else -1,"actual_mouse_ignore":mounted,"max_cards":MAX_CARDS,"native_model_command_price_placement_signals_unchanged":true,"original_pending_cancel_retained":true,"actual_raster_verified":false,"reason":reason}

@@ -75,9 +75,11 @@ func _need(seat:int,p:Dictionary)->Array:
 	var goal:Dictionary=_ordinary_goal(seat,p)
 	return [maxi(FIELD_NEED_FLOOR[0],goal.goal[0]),maxi(FIELD_NEED_FLOOR[1],goal.goal[1]),maxi(FIELD_NEED_FLOOR[2],goal.goal[2])]
 
+func _satellite_first_flag()->int:return 1
+
 func _guarded_flag(seat:int,j:int)->bool:
 	var g=match_state
-	if j<=0 or j>=g.outposts.size():return false
+	if j<_satellite_first_flag() or j>=g.outposts.size():return false
 	var f:Dictionary=g.outposts[j]
 	if not g._visible(seat,f.pos) or f.owner!=seat or f.hp<=0. or not _flag_secure(seat,j):return false
 	for id:int in g.players[seat].troop_ids:
@@ -201,7 +203,7 @@ func _satellite_tick(seat:int,p:Dictionary,unchanged_workers:Array=[])->bool:
 		return xa.mode=="idle" if xa.mode!=ya.mode else x<y)
 	if spare.is_empty():return false
 	var flags:Array=[]
-	for j:int in range(1,g.outposts.size()):
+	for j:int in range(_satellite_first_flag(),g.outposts.size()):
 		if _guarded_flag(seat,j):flags.append(j)
 	if flags.is_empty():return false
 	var a:Dictionary=g.people[spare[0]]
