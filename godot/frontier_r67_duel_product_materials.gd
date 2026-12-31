@@ -25,7 +25,10 @@ const DuelSpear=preload("res://frontier_r130_native_armored_spear.gd")
 var duel_spear:=DuelSpear.new()
 const DuelHorse=preload("res://frontier_r219_native_horse_detail.gd")
 var duel_horse:=DuelHorse.new()
+const DuelArcher=preload("res://frontier_r159_native_archer_wool.gd")
+var duel_archer:=DuelArcher.new()
 func reset()->void:
+	duel_archer.reset()
 	duel_horse.reset()
 	duel_spear.reset()
 	duel_ore.reset()
@@ -158,6 +161,32 @@ func _bind_house(v,id:int,site:Dictionary,holder:Node3D)->Node3D:
 	holder.set_meta("r67_new_body",meshes)
 	holder.set_meta("r67_bound_roles",roles)
 	return art
+# Native paid house upgrade: reuse the four authenticated original keep
+# auxiliaries; never decode or upload these twice, or affect Web.
+func _native_house_aux(v,holder:Node3D,art:Node3D)->void:
+	if OS.has_feature("web") or holder.has_meta("r67_original_aux"):return
+	var keep=v.duel_detailed_keep
+	if not keep.full_aux_complete or not art.is_visible_in_tree() or v.camera.is_position_behind(art.global_position) or not v.get_viewport().get_visible_rect().has_point(v.camera.unproject_position(art.global_position)):return
+	var roles:Dictionary=holder.get_meta("r67_bound_roles",{})
+	if roles.size()!=3:return
+	for role:String in ["Timber","Door_Wood","Stone"]:
+		if not roles.has(role):return
+		var r:Dictionary=roles[role]
+		var band:String="fort_wall" if role=="Stone" else "wood"
+		var m:StandardMaterial3D=r.material
+		if r.band!=band or not is_instance_valid(r.mesh) or r.mesh.get_active_material(r.slot)!=m or m.albedo_texture!=textures.get(band+"_diff") or m.normal_texture!=textures.get(band+"_normal") or m.roughness_texture!=textures.get(band+"_arm") or m.ao_texture!=m.roughness_texture:return
+		for kind:String in ["normal","arm"]:
+			var key:String=band+"_"+kind
+			var t:Texture2D=keep.full_aux.get(key)
+			if t==null or t.get_size()!=Vector2(2048,2048) or t.resource_name!="R83 exact original 2K "+key+" "+str(keep.FULL_AUX[key].sha):return
+	# Atomic mutation of house-owned material objects only.
+	for r:Dictionary in roles.values():
+		var m:StandardMaterial3D=r.material
+		m.normal_texture=keep.full_aux[r.band+"_normal"]
+		m.roughness_texture=keep.full_aux[r.band+"_arm"]
+		m.ao_texture=m.roughness_texture
+	holder.set_meta("r67_original_aux",true)
+
 func _enabled(holder:Node3D,art:Node3D,active:bool)->void:
 	for row:Dictionary in holder.get_meta("r67_prior_render",[]):
 		var mesh:MeshInstance3D=row.m
@@ -183,16 +212,19 @@ func refresh(v)->void:
 		if active and art==null and not house_attempted.has(holder.get_instance_id()):
 			house_job=true
 			house_attempted[holder.get_instance_id()]=true;art=_bind_house(v,id,site,holder)
-		if is_instance_valid(art) and art.visible!=active:_enabled(holder,art,active)
+		if is_instance_valid(art):
+			if art.visible!=active:_enabled(holder,art,active)
+			if active:_native_house_aux(v,holder,art)
 	# Material stage waits until the same frame's synchronous native art work.
 	if not OS.has_feature("web"):_native_deferred_art.call_deferred(v,house_job)
 func _native_deferred_art(v,house_job:bool)->void:
 	# Refresh can schedule more than once per process frame. Give each
 	# stage its own retirement check, but no second heavy art operation.
 	var frame:int=Engine.get_process_frames()
-	duel_ore.tick(v,house_job or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame)
-	duel_spear.tick_duel(v,house_job or duel_horse.r366_last_frame==frame)
-	duel_horse.tick_duel(v,house_job)
+	duel_ore.tick(v,house_job or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
+	duel_spear.tick_duel(v,house_job or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
+	duel_horse.tick_duel(v,house_job or duel_archer.frame==frame)
+	duel_archer.tick_duel(v,house_job)
 func receipt(v)->Dictionary:
 	var ground_now:bool=false
 	if Scope.active_view(v) and is_instance_valid(v.product_landscape) and ground_bound and textures.has("meadow_diff") and textures.has("earth_diff"):
@@ -215,8 +247,14 @@ func receipt(v)->Dictionary:
 			for role:String in holder.get_meta("r67_bound_roles",{}):
 				var r:Dictionary=holder.get_meta("r67_bound_roles")[role]
 				var m:StandardMaterial3D=r.material
-				if is_instance_valid(r.mesh) and r.mesh.get_active_material(r.slot)==m and m.albedo_texture==textures[r.band+"_diff"] and m.normal_texture==textures[r.band+"_normal"] and m.roughness_texture==textures[r.band+"_arm"] and m.ao_texture==textures[r.band+"_arm"]:
-					roles.append({"role":role,"diff_sha256":PINS[r.band+"_diff"].sha,"normal_sha256":PINS[r.band+"_normal"].sha,"arm_sha256":PINS[r.band+"_arm"].sha,"diff_size":m.albedo_texture.get_width(),"normal_size":m.normal_texture.get_width(),"arm_size":m.roughness_texture.get_width()})
+				var full:bool=holder.get_meta("r67_original_aux",false)
+				var keep=v.duel_detailed_keep
+				var normal:Texture2D=keep.full_aux.get(r.band+"_normal") if full else textures.get(r.band+"_normal")
+				var arm:Texture2D=keep.full_aux.get(r.band+"_arm") if full else textures.get(r.band+"_arm")
+				var normal_pin:Dictionary=keep.FULL_AUX[r.band+"_normal"] if full else PINS[r.band+"_normal"]
+				var arm_pin:Dictionary=keep.FULL_AUX[r.band+"_arm"] if full else PINS[r.band+"_arm"]
+				if is_instance_valid(r.mesh) and r.mesh.get_active_material(r.slot)==m and m.albedo_texture==textures[r.band+"_diff"] and normal!=null and arm!=null and m.normal_texture==normal and m.roughness_texture==arm and m.ao_texture==arm:
+					roles.append({"role":role,"diff_sha256":PINS[r.band+"_diff"].sha,"normal_sha256":normal_pin.sha,"arm_sha256":arm_pin.sha,"diff_size":m.albedo_texture.get_width(),"normal_size":m.normal_texture.get_width(),"arm_size":m.roughness_texture.get_width()})
 			if roles.size()==3:
 				houses.append({"site":id,"actual_footprint_cells":9,"actual_source":DONOR,"native_geometry_triangles":1779,"roles":roles,"actual_query_body_swapped":holder.get_meta("town_body_meshes",[])==holder.get_meta("r67_new_body",[])})
 	return {"schema":"vc-r67-duel-native-material-binding/1","actual_ground_bound":ground_now,"ground_sizes":[2048,2048] if ground_now else [],"ground_source_shas":[PINS.meadow_diff.sha,PINS.earth_diff.sha] if ground_now else [],"ground_error":ground_error,"actual_ground_normals_bound":normal_now,"ground_normal_sizes":[2048,2048] if normal_now else [],"ground_normal_source_shas":[PINS.meadow_normal.sha,PINS.earth_normal.sha] if normal_now else [],"ground_normal_error":ground_normal_error,"paid_houses":houses,"duel_original_ore":duel_ore.receipt(v),"duel_authored_spear":duel_spear.duel_receipt(v),"house_errors":house_error.duplicate(),"actual_raster_verified":false}

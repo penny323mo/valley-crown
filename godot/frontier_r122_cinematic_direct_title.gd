@@ -337,3 +337,13 @@ func _layout():
 		fallback_atlas.region=Rect2(Vector2(clampf(cx-fw*.5,0.,source_size.x-fw),(source_size.y-fh)*.5),Vector2(fw,fh))
 	set_meta("r122_title_layout",{"actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"portrait":portrait,"actual_web_css_measured":area.actual_web_css_measured,"logical_target_minimum":min_touch,"actual_geometry_hold":hold or not safe.encloses(title_new.get_global_rect()) or not safe.encloses(records_button.get_global_rect()) or title_new.get_global_rect().intersects(records_button.get_global_rect()),"one_direct_start_button":title_new.pressed.get_connections().size()==1,"default_four_start":r158_modes.chosen==4,"records_secondary":true,"r158_inline_mode_layout":r158_modes.layout_visible})
 	if is_instance_valid(records_modal):_layout_records()
+
+# Independent default-native Duel records modal; 4P and Web retain original.
+const NativeDuelTitleRecords=preload("res://frontier_native_duel_title_records.gd")
+const NativeDuelViewCheckpoint=preload("res://frontier_native_duel_view_checkpoint.gd")
+var native_duel_records=NativeDuelTitleRecords.new()
+func native_duel_records_enabled()->bool:
+	return NativeDuelViewCheckpoint.enabled() and r158_modes.chosen==2 and r158_modes.rows.has(2)
+func _open_records():
+	if native_duel_records_enabled():native_duel_records.open(self)
+	else:super._open_records()

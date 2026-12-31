@@ -1113,9 +1113,42 @@ func _r102_second_farm(seat:int,p:Dictionary)->bool:
 		if s.owner!=seat or s.kind!="farm" or s.hp<=0.:continue
 		if not g.site_footprint("farm",s.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return false
 		farms.append(i)
-	if farms.is_empty() or farms.size()>2 or not g.sites[farms[0]].done:return false
+	if farms.size()>2:return false
 	var ids:Array=_r102_second_farm_workers(seat,p)
 	if ids.is_empty():return false
+	# AgeIII never needs the original guild farm again for research, so
+	# the inherited civic planner misses the loss of the last productive
+	# farm. Rebuild only a genuine prior completed visible home estate
+	# which was destroyed, after the finite local food supply ran out.
+	# The same bounded placement, paid fee and prior priorities apply.
+	if farms.is_empty():
+		if p.age!=3 or p.crop_delivered<=0 or g.farm_count(seat)!=0 or g.bank(seat)[0]>=2*_need(seat,p)[0]:return false
+		var destroyed:bool=false
+		for old:Dictionary in g.sites:
+			if old.owner!=seat or old.kind!="farm" or not g._visible(seat,old.pos):continue
+			if old.hp>0. or not old.done or not g.site_footprint("farm",old.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):continue
+			var lost_crop:int=old.get("crop",-1)
+			if lost_crop<0 or lost_crop>=g.stock.size() or not g._visible(seat,g.stock[lost_crop].pos):continue
+			var historical:Dictionary=g.stock[lost_crop]
+			if historical.owner==-1 and historical.left==0 and int(historical.get("produced",0))>0:destroyed=true;break
+		if not destroyed:return false
+		for id:int in p.stocks:
+			var n:Dictionary=g.stock[id]
+			if n.kind!=0 or n.source>=0:continue
+			if not g._visible(seat,n.pos) or n.owner!=seat or n.left>0:return false
+		# Do not spend the military reserve, future claim or one ordinary
+		# civilian commitment on rebuilding the economy.
+		var recovery_cost:Array=g.ESTATE_FARM_SPEC.cost
+		var reserve:Array=_sum(ordinary.goal,g.WORKER_COST)
+		if not _afford(p,recovery_cost,reserve):return false
+		var before:Array=g.bank(seat)
+		r102_second_farm_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
+		var rebuild:int=_r102_second_farm_plot(seat,p,ids)
+		if rebuild<0:return false
+		_paid_civic(seat,"r102_paid_lost_farm_rebuild",rebuild,before,recovery_cost)
+		_op_record(seat,"r102_paid_lost_farm_rebuild",rebuild,g.sites[rebuild].builder)
+		return true
+	if not g.sites[farms[0]].done:return false
 	# Existing paid second farm keeps priority over another investment.
 	if farms.size()==2:
 		var i:int=farms[1];var s:Dictionary=g.sites[i]

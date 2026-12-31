@@ -1,8 +1,9 @@
 extends RefCounted
-## Private 4P current owned paid work only. Draw-only, no command/input/model writes.
+## Current owned paid work: existing 4P, exact local native Duel/R102. Draw-only, no command/input/model writes.
 const Scope=preload("res://frontier_r51_spacing_scope.gd")
 const DuelQueueScope=preload("res://frontier_r62_duel_art_scope.gd")
 const SixQueueScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+const NativePaidWorkTile=preload("res://frontier_team_role_occupancy.gd")
 const UNIT_PORTRAIT={"spear":"spearman","bow":"archer","horse":"cavalry","armour":"armour","siege_crew":"siege_crew"}
 const BUILDINGS=["housing","barracks","stable","farm","woodlot","storehouse","market","watchtower","siege_workshop"]
 const TRAINING=["barracks","stable","siege_workshop"]
@@ -119,7 +120,13 @@ class WorkCanvas extends Control:
       draw_string(body,slot.position+Vector2(4.,16.)*s,item.glyph,HORIZONTAL_ALIGNMENT_LEFT,-1.,roundi(10.*s),Color("#efdfba"))
     draw_string(body,r.position+Vector2(115.,39.)*s,row.subtitle,HORIZONTAL_ALIGNMENT_LEFT,-1.,roundi(11.*s),color)
 func active(v)->bool:
- return Scope.active_view(v) and not v.match_paused and not v.orientation_suspended and v.sim.winner<0 and not v.match_menu_open() and not v.expanded_map_open() and v.pending.is_empty() and not v.rally_mode and v.construction_retreat_actor<0 and v.r70_battle_hud!=null and v.r70_battle_hud.active(v) and is_instance_valid(v.r70_battle_hud.root) and v.spacing_render_bridge!=null
+ # Keep the established 4P bridge branch byte-for-byte authoritative.
+ if Scope.active_view(v):
+  return not v.match_paused and not v.orientation_suspended and v.sim.winner<0 and not v.match_menu_open() and not v.expanded_map_open() and v.pending.is_empty() and not v.rally_mode and v.construction_retreat_actor<0 and v.r70_battle_hud!=null and v.r70_battle_hud.active(v) and is_instance_valid(v.r70_battle_hud.root) and v.spacing_render_bridge!=null
+ # Only the genuine current local native routes; never Web or R218.
+ if OS.has_feature("web") or not v.is_inside_tree() or v.get_tree().current_scene!=v or not v.is_processing_unhandled_input() or v.get_viewport().gui_disable_input or v.get_viewport().disable_3d:return false
+ var hud=_selected_hud(v)
+ return hud!=null and hud.active(v) and is_instance_valid(hud.root) and not v.match_paused and not v.orientation_suspended and v.debrief==null and v.sim.winner<0 and not v.match_menu_open() and not v.expanded_map_open() and v.pending.is_empty() and not v.rally_mode and v.construction_retreat_actor<0
 func reset()->void:
  current_rows.clear();current_stamp.clear()
  if is_instance_valid(queue_strip):
@@ -260,9 +267,15 @@ func _selected_queue_receipt(v)->Dictionary:
 func _footprint_rect(v,footprint:Array)->Rect2:
  var result:=Rect2()
  var n:int=0
+ var offsets:Array[Vector3]=[Vector3(-.425,0,-.425),Vector3(.425,0,-.425),Vector3(.425,0,.425),Vector3(-.425,0,.425)]
+ # New native modes use the same authored square/hex cell corners as
+ # their real foundation preview, not a guessed square on the six map.
+ if not Scope.active_view(v):
+  offsets.clear()
+  for vertex:Vector2 in NativePaidWorkTile.vertices(v.sim.map):offsets.append(Vector3(vertex.x,0.,vertex.y))
  for c:Vector2i in footprint:
   var world:Vector3=v.where(c)
-  for offset:Vector3 in [Vector3(-.425,0,-.425),Vector3(.425,0,-.425),Vector3(.425,0,.425),Vector3(-.425,0,.425)]:
+  for offset:Vector3 in offsets:
    var p:Vector3=world+offset
    if v.camera.is_position_behind(p):return Rect2()
    var screen:Vector2=v.camera.unproject_position(p)
@@ -277,8 +290,8 @@ func _fits(r:Rect2,safe:Rect2,excluded:Array,occupied:Array)->bool:
  for other:Rect2 in occupied:
   if r.grow(3.).intersects(other):return false
  return true
-# Selected only: do not run four-player world-plaque projection/bridge
-# code in other routes. Original 4P tick still calls this first.
+# Selected card and world plaques share the same real paid state.
+# World projection remains separately qualified by active(v).
 func tick_selected(v)->void:
  if is_instance_valid(v.sim) and model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
  _refresh_selected_queue(v)
@@ -287,7 +300,7 @@ func selected_receipt(v)->Dictionary:return _selected_queue_receipt(v)
 func tick(v)->void:
  tick_selected(v)
  if not active(v):hide_rows("inactive or ordinary targeting/overlay active");return
- var hud=v.r70_battle_hud
+ var hud=_selected_hud(v)
  var root:Control=hud.root
  var vp:Rect2=v.get_viewport().get_visible_rect()
  var safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
@@ -325,7 +338,10 @@ func tick(v)->void:
  if candidates.is_empty():hide_rows("no actual own current paid work in viewport");return
  candidates.sort_custom(func(a,b):return a.selected if a.selected!=b.selected else (a.distance<b.distance if a.distance!=b.distance else a.site_id<b.site_id))
  var excluded:Array=[]
- for raw:Array in v.spacing_render_bridge._world_input_exclusions():excluded.append(Rect2(raw[0],raw[1],raw[2],raw[3]))
+ # Existing Web/4P bridge unchanged; other native HUDs inspect their
+ # actual clipped visible Button/STOP controls, never fabricate a bridge.
+ var exclusions:Array=v.spacing_render_bridge._world_input_exclusions() if Scope.active_view(v) else hud._worker_world_exclusions()
+ for raw:Array in exclusions:excluded.append(Rect2(raw[0],raw[1],raw[2],raw[3]))
  var occupied:Array=[]
  var next:Array=[]
  for row:Dictionary in candidates:

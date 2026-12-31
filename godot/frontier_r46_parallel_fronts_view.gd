@@ -903,7 +903,7 @@ func _r102_reflow():
 
 func refresh(delta:float):
 	super.refresh(delta)
-	selected_paid_queue.tick_selected(self)
+	selected_paid_queue.tick(self)
 	r142_keep.r263_tick(self)
 	_r316_update_placement_ink()
 

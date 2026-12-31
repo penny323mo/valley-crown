@@ -265,7 +265,7 @@ func start_lab(count:int,wide:bool)->bool:
 	last_start["no_legacy_save_button"]=is_instance_valid(pause_ui) and not is_instance_valid(pause_ui.save_button)
 	if not last_start.pause_mount or not last_start.bound_controller or not last_start.view_scope or not last_start.no_legacy_save_button:
 		_show_lab_menu();lab_status.text="未能建立獨立雙人控制器";return false
-	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="雙人木材前線｜本次不儲存"
+	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="雙人｜手動新增存檔及核驗續玩" if r_native_duel_save_mode() else "雙人木材前線｜本次不儲存"
 	r239_duel_hud=R239DuelFieldHUD.new()
 	if not r239_duel_hud.mount(self):r239_duel_hud=null
 	last_start["r239_duel_field_hud"]=r239_duel_hud!=null
@@ -289,7 +289,7 @@ func _mount_duel_pause()->bool:
 	var anchors:Array=[old.open_button.anchor_left,old.open_button.anchor_top,old.open_button.anchor_right,old.open_button.anchor_bottom]
 	var offsets:Array=[old.open_button.offset_left,old.open_button.offset_top,old.open_button.offset_right,old.open_button.offset_bottom]
 	parent.remove_child(old);old.queue_free()
-	pause_ui=DuelPause.new()
+	pause_ui=NativeDuelManualPause.new() if r_native_duel_save_mode() else DuelPause.new()
 	pause_ui.mount_fresh(parent,locale,map_panel.back(false),realm_high_quality)
 	pause_ui.open_button.anchor_left=anchors[0];pause_ui.open_button.anchor_top=anchors[1];pause_ui.open_button.anchor_right=anchors[2];pause_ui.open_button.anchor_bottom=anchors[3]
 	pause_ui.open_button.offset_left=offsets[0];pause_ui.open_button.offset_top=offsets[1];pause_ui.open_button.offset_right=offsets[2];pause_ui.open_button.offset_bottom=offsets[3]
@@ -297,14 +297,15 @@ func _mount_duel_pause()->bool:
 	pause_ui.quality_requested.connect(toggle_realm_render_quality)
 	pause_ui.return_requested.connect(_request_duel_title)
 	pause_ui.confirm_requested.connect(_confirm_duel_title)
+	if pause_ui is NativeDuelManualPause:pause_ui.manual_save_requested.connect(r_native_duel_request_manual_save)
 	pause_ui.set_paused(match_paused,false)
 	return not is_instance_valid(pause_ui.save_button) and is_instance_valid(pause_ui.find_child("ReturnPocketTitle",true,false))
 
 func _request_duel_title():
-	if DuelScope.active_view(self) and match_paused and pause_ui is DuelPause:
-		pause_ui.ask("title","返回主選單？此戰局未提供儲存，進度將不保留。")
+	if DuelScope.active_view(self) and match_paused and not save_busy and pause_ui is DuelPause:
+		pause_ui.ask("title","返回主選單？未儲存進度不保留；可從雙人核驗本機存檔恢復。" if r_native_duel_save_mode() else "返回主選單？此戰局未提供儲存，進度將不保留。")
 func _confirm_duel_title(action:String):
-	if action=="title" and DuelScope.active_view(self) and match_paused and pause_ui is DuelPause:
+	if action=="title" and DuelScope.active_view(self) and match_paused and not save_busy and pause_ui is DuelPause:
 		_finish_duel_title.call_deferred(sim.get_instance_id())
 func _finish_duel_title(model_id:int):
 	if DuelScope.active_view(self) and match_paused and sim.get_instance_id()==model_id:
@@ -500,7 +501,7 @@ func _publish_web_readback():
 
 func set_match_paused(paused:bool,background:bool=false):
 	super.set_match_paused(paused,background)
-	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="雙人木材前線｜本次不儲存"
+	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="雙人｜手動新增存檔及核驗續玩" if r_native_duel_save_mode() else "雙人木材前線｜本次不儲存"
 func return_to_launch_title():
 	if _lab_scope() and sim.winner>=0 and not _r122_return_to_shared_title():_show_lab_menu()
 # Block all inherited view save/restore entry points, even direct invocation.
@@ -566,7 +567,7 @@ func r62_refresh_actual_landscape()->bool:
 
 func refresh(delta:float):
 	super.refresh(delta)
-	selected_paid_queue.tick_selected(self)
+	selected_paid_queue.tick(self)
 	if DuelScope.active_view(self):
 		duel_detailed_keep.refresh(self)
 		r62_refresh_actual_landscape()
@@ -789,4 +790,60 @@ func group_move(cell:Vector2i)->bool:
 	if planned.ordered.is_empty():
 		status="未能完整排列部隊｜原有指令保留，請揀另一片可見空地。"
 		return false
+	return true
+
+# Exact routed native Duel save/restore; existing old slot/codec fences
+# stay in place, including all Web and non-default argument routes.
+const NativeDuelCheckpoint=preload("res://frontier_native_duel_view_checkpoint.gd")
+const NativeDuelSlot=preload("res://frontier_native_duel_manual_slot.gd")
+const NativeDuelManualPause=preload("res://frontier_native_duel_manual_pause.gd")
+var native_duel_last_manual:Dictionary={}
+var native_duel_last_restore:Dictionary={}
+func r_native_duel_save_mode()->bool:
+	if not NativeDuelCheckpoint.enabled():return false
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	return router!=null and router.native_duel_route_allowed(self)
+func toggle_match_pause():
+	if save_busy:return
+	super.toggle_match_pause()
+func r_native_duel_request_manual_save():
+	if save_busy or not NativeDuelCheckpoint.new().stable(self) or not pause_ui is NativeDuelManualPause:return
+	save_busy=true;pause_ui.set_manual_busy(true)
+	_r_native_duel_finish_save.call_deferred(sim.get_instance_id(),sim.ticks)
+func _r_native_duel_finish_save(model_id:int,tick:int):
+	if not save_busy:return
+	var result:Dictionary={"ok":false,"error":"save_changed_boundary"}
+	if NativeDuelCheckpoint.new().stable(self) and sim.get_instance_id()==model_id and sim.ticks==tick and pause_ui is NativeDuelManualPause:
+		result=NativeDuelSlot.new().save_explicit(self)
+	save_busy=false;native_duel_last_manual=result
+	if is_instance_valid(pause_ui) and pause_ui is NativeDuelManualPause:
+		pause_ui.set_manual_busy(false);pause_ui.report_saved(result)
+func r_native_duel_restore_from_router(router:Node)->bool:
+	if not r_native_duel_save_mode() or not title_active or transition_pending or staff_overview or _pocket_restoring or router!=get_node_or_null("/root/R121NativeMatchRouter"):return false
+	var checked:Dictionary=router.take_duel_resume_payload(self)
+	if not checked.get("ok",false):return false
+	var r:Dictionary=checked.payload
+	if not DuelScope.controller(r.model,r.bot) or r.seed!=2 or not Precinct.ready() or not GrandControls.assets_ready() or not StorehouseArt.prepare():return false
+	set_process(false)
+	if sim!=null and sim.watchtower_fired.is_connected(on_tower_fired):sim.watchtower_fired.disconnect(on_tower_fired)
+	sim=r.model;session_seed=r.seed;lab_count=2;lab_wide=true;lab_ready=true;lab_error="";realm_difficulty="normal"
+	enable_bots=true;_pocket_restoring=true
+	var rebuilt:bool=rebuild_map_view("grand_estates_realm","stronghold",r)
+	_pocket_restoring=false
+	if not rebuilt or not _mount_duel_pause() or not DuelScope.active_view(self) or not match_paused or not is_same(sim,r.model) or not is_same(bots,r.bot):return false
+	r239_duel_hud=R239DuelFieldHUD.new()
+	if not r239_duel_hud.mount(self):r239_duel_hud=null
+	duel_detailed_keep.refresh(self)
+	r62_refresh_actual_landscape()
+	duel_product_materials.refresh(self)
+	r87_tactical_camera_receipt.clear()
+	r146_court.sync(self,DuelScope.active_view(self))
+	_r146_light_apply_lighting()
+	var c:Dictionary=NativeDuelCheckpoint.new().capture(self)
+	var equal:bool=c.get("ok",false) and c.tick==checked.tick and c.text.sha256_text()==checked.sha256 and sim.ticks==checked.tick and match_paused and is_instance_valid(r239_duel_hud) and r239_duel_hud.active(self)
+	# Mount a genuine native HUD and keep paused; only ordinary Resume runs.
+	native_duel_last_restore={"ok":equal,"tick":sim.ticks,"canonical_match":equal,"paused":match_paused,"storage_write":false,"raster_verified":false}
+	if not equal:return false
+	pause_ui.mode_label.text="已恢復雙人戰局｜撳繼續由存檔時間開始"
+	set_process(true)
 	return true

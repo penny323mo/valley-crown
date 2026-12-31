@@ -1635,3 +1635,147 @@ not a measured server/network/browser result. This is an old private
 export prototype, no runtime game startup/browser/iPhone proof, no
 current build or deployment claim. Derivative/transport not integrated
 or published before actual browser validation.
+
+### Default native Duel authentic archer cloth
+
+Exact native args-empty Duel existing R159 source stage and R67
+deferred independent archer instance after exact previous spear/horse/ore
+guards. Actual ordinary 70W barracks site1(70,-19), builder3,231ticks,
+62 normal economy ticks, paid20F38W archer187/64/80→167/26/80,
+actor20 after70ticks. Tick372 actual original role-art GLB24 binds/2 slots;
+tick424 authentic 793 cloth faces522hood/95torso/176trouser original
+Fabric019 2048² color/normal/rough; all5376 authored textured faces,
+3 native original LOD partitions and same actor/body/rig/skin/animation/
+selection. Three exact worker wool source objects reused, no new texture
+upload; observed final archer frame212 vs worker207/keep17/ore31/spear10/
+horse inactive, no contention observed or universal claim. Camera off426
+restore, return437 cached same model. 5 direct dependency parsers+harness
+and actual native exit0 clean, 1024 noncloth atlas retained. No source
+asset novelty, all unit HD, Web/raster/iPhone or public version claim.
+
+### Native R102 AgeIII lost productive farm recovery
+
+Old exact R102 subsequent-farm policy refused zero surviving farms, while
+ordinary first-farm priority exists only AgeII. Native late replacement
+is optional subordinate, requires prior completed productive ruined estate,
+known visible legal home plot, no surviving farm, depleted local berries,
+low food, no current danger and full existing ordinary/civilian reserve.
+Actual real normal paid farm HP160 and crop528 deposited; real enemy17
+native attack tick4043→4174 destroys farm/crop owner-1 left0, enemy
+retreats to own entry. Natural berries[0,0], normal22 market payments
+prepare bank128/941/169 AgeIII with9 troops; same actual higher priority
+doctrine50F30W20I tick6071. Old after650ticks no replacement
+(bank78/943/149, tick6714), R218 actual byte-identical. Candidate real
+ordinary AI replacement site3 tick6344 native100W from78/919/149→78/819/149,
+no revival old site; actual completes6513, new crop110 produce16 and two
+workers38/39; true crop deposit528→536 tick6583, historical crop owner-1
+left0 unchanged. Three actual model runs exit0 clean. Controlled ordinary
+paid setup/attack, not full natural match, save or Web/phone proof.
+
+### Default R102 native core stone original auxiliary maps
+
+Large exact no-flag native R102 keep stone_l1 original 7,232-triangle
+author role, projected222.978x267.201 logical pixels, now uses existing
+authentic CC0 modular_fort01 wall original2048 normal/ARM instead of
+derived1024 map pair; original2048 color stays identical. Actual native
+tick48 same imported source mesh full array SHA
+4fb5646296fec39f115113c247cc906036d5ec39ba2a9556a19c3a74cfbe5686, same
+pose/layers/shadow, genuine mipmaps. Prior 6,702-tri dressed facade still
+true2K; actual keep frame54–60 distinct from forest26/worker48/spear53,
+other stages inactive. Offcamera restores original fallback then cached
+same map objects, same model/authority hash. Clean native no-args actual
+exit0/no warnings/errors plus parser and harness. Previous scratch
+imported-cache missing scenes diagnostic HOLD retained (no product
+change, exact cache restored). Existing R218 gate/early return preserved
+statically, not rerun. No full castle HD, Web/raster/iPhone/FPS claim.
+
+### Native Duel and R102 real paid work world plaques
+
+Existing selected native FIFO cards remain, but prior default2/6 provided
+no visible world construction progress or unselected production queue.
+Exact native Duel and R102 now call shared read-only R147 world cues,
+using actual projected 21-square or19-hex footprint and current
+clipped HUD controls; no fake Web bridge or new gameplay/cancel/refund.
+Both actual normal70W barracks native construction: initial19s/0%
+worker approaching, after41 ticks actual18.5s/2.63% working. Actual
+paid spear+bow50F58W, selected real FIFO no duplicate world plaque;
+deselect hall via normal worker shortcut/point, native world shows real
+queue spear5.6s (Duel) or5.4s (R102), bow7s. Real spear IDs20/60 born
+after56/54ticks, world cue shifts bow6.8/6.7s. Existing true portraits
+128/512 (not HD); pause hides cards/plaques and does not change order.
+Old native paired baseline both had absent world rows and identical
+paid construction/production outcomes. All four actual candidate and
+baseline exit0 clean and4 parsers clean. Initial R102 fixture disabled
+shortcut HOLD, corrected actual worker point without source change.
+Existing 4P branch unchanged, not separately replayed. Native root
+callbacks only, no Web/R218/physical device/raster claim.
+
+### Native default Duel paid house original material auxiliaries
+
+Exact previously admitted authored timber/stone/door groups now share
+four exact already-loaded R83 original 2K normal/ARM maps instead of
+1K derivatives, keeping existing 2K diffuse and no new uploads. Actual
+normal default Duel title start, paid45W house site1(70,-19) builder3,
+163 native ticks,9 footprint cells. Tick177 actual donor1779 tris,
+timber924 + stone86 + door60 =1070 genuine original2K color/normal/ARM
+faces. Other five original surfaces retained; old1024 auxiliary fallback
+available, exact R83 cache6. Same source mesh, pose, role and material
+scalars, query/footprint/native game state; camera away/return same
+cached model. Three relevant parsers + actual native exit0 clean,
+first harness inferred-type parse HOLD preserved, source unchanged.
+Not full house HD, actual GPU raster, Web or iPhone proof; no new asset
+or public version.
+
+### Default native Duel separate verified manual save and Continue
+
+Exact default native Duel seed2 route now has a dedicated canonical
+view/session checkpoint over actual V17 model/V19 guarded AI, distinct
+create-only realm-session-duel-native-v1 namespace (max8, no overwrite
+or auto save), actual full verified title records/one-use router restore
+transaction and explicit paused battle mount. Existing legacy seed1,
+old single slot, generic 4P route and Web/non-default argument gates
+remain unchanged. Shared hub selected 1v1 shows its own records.
+Actual native hub→1v1 with empty records/Continue disabled, ordinary
+house45W at(53,-6), tick32 bank115F65W24I; real pause Save creates one
+distinct18247B slot. Real confirmed return to hub, selected1v1 records,
+actual verify and Continue reconstruct same native paid site, full
+canonical model/AI/fog/view digest
+350d833a22e7503cc3a93615aa72330e8b5bd9575a7e48f8134fdc992bbcf7eb,
+camera focus57.083885,1.136675/zoom19.5, paused tick32, original file
+bytes unchanged, four-player namespace absent. Actual explicit Resume
+advances tick33. Existing diagnostic native_duel_slot false is not
+claimed true; authoritative save ok true and re-read verified.
+Prior actual model/AI session114263B seed2 paid housing test re-encode
+byte-identical, actual subsequent30 native ticks through61 exact.
+Eight source parsers plus harness clean, actual same-process real
+scene teardown/new title/restore exit0 without diagnostics. New UID
+files generated by verified native ResourceUID tool and uniqueness
+checked; runtime proof preceded UID metadata only. Combined R62 one
+disjoint paid cue tick hunk separately tested, combined parser required.
+No separate process restart, 6P or Web/physical iPhone/raster claim.
+
+### Exact 3053ea2 private current Web export diagnostic HOLD
+
+Warm and independently clean cold import/export from all 2,682 exact
+tracked source Git blobs with verified Godot4.6.3. Cold import exit0
+69s,21 historical warnings (13 duplicate UID+8 glTF fallback), no
+import errors. Cold export exit0 36s,13 historical UID warnings but
+six actual exporter diagnostics: v13/v14/v15 legacy product_landscape_view
+cannot resolve corresponding district class when serializing title
+scene (SCRIPT ERROR and ERROR per). Warm→cold reproducible, not merely
+stale import cache; direct six standalone source parsers exit0.
+Nine cold output files total306,566,003B; PCK268,415,236B SHA
+0f0ef3b24f812a5ed7feaee063297bcd86da623f129ac15422f2d6929e229867,
+WASM37,700,666B. Cold actual verified native engine --main-pack reads
+all six packed class resources (instantiable, exact parents) and three
+legacy binary title scenes (correct root script) exit0/no diagnostics;
+same compiled legacy script payloads as prior tested export. Unmodified
+canonical main harness on cold packed artifact, no source project:
+actual native title Start opens authoritative 4P, 4 keeps,28 workers,
+8 troops, AI[1,2,3],257² map,66049 fog cells, tick0→1, same live model,
+exit0 clean. Targeted source-order fixture reproduces unresolved legacy
+tactical parent after39 prior resource loads whereas direct load passes.
+Evidence supports export-time source resource/parser ordering issue;
+exact root cause not yet conclusively identified. Do NOT claim Web
+export PASS, Web browser start, GPU/iPhone or public deployment. Native
+development proofs remain independently valid; no public build.

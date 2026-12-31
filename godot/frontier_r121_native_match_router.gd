@@ -41,7 +41,10 @@ func admitted_rows()->Array:
 	var rows:Array=[]
 	for count:int in [2,4,6]:
 		var r:Dictionary=_mode_row(count)
-		if _admitted(count) and ResourceLoader.exists(r.scene):rows.append(r.duplicate(true))
+		if _admitted(count) and ResourceLoader.exists(r.scene):
+			var copy:Dictionary=r.duplicate(true)
+			if count==2 and NativeDuelCheckpoint.enabled():copy.detail="雙人木材前線 · 197 格 · 手動存檔紀錄"
+			rows.append(copy)
 	return rows
 
 func _exact_view(v,row:Dictionary)->bool:
@@ -351,3 +354,50 @@ func _r209_readonly(from_six_frame:bool=false):
 	if six_live:
 		result["r328_current_route_observation"]={"actual_exact_six_frame_callback":from_six_frame,"actual_native_sample_started_ms":result.native_observed_ms,"actual_native_sample_finished_ms":Time.get_ticks_msec(),"native_publication_minimum_interval_ms":R328_SIX_ROUTE_INTERVAL_MS,"actual_no_cached_timestamp_refresh":true}
 	JavaScriptBridge.eval("window.ValleyCrownR222NativeRoute=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
+
+# Native default 1v1 verified restore is independent from fresh-mode
+# dispatch. No legacy slot, remote request or arbitrary payload mount.
+const NativeDuelCheckpoint=preload("res://frontier_native_duel_view_checkpoint.gd")
+const NativeDuelSlot=preload("res://frontier_native_duel_manual_slot.gd")
+var native_duel_resume_pending:=false
+var native_duel_payload:Dictionary={}
+func native_duel_route_allowed(v:Node)->bool:
+	return NativeDuelCheckpoint.enabled() and _exact_view(v,MODES[2]) and ((not pending and current_count==2) or (pending and r272_pending_count==2 and actual_source_view_id!=0 and current_count==4))
+func _duel_resume_source_valid(v:Node,source:Node)->bool:
+	return NativeDuelCheckpoint.enabled() and _exact_view(v,MODES[4]) and current_count==4 and v.title_active and not v.transition_pending and not v.lab_new_pending and not v.r148_continue_busy and not v.save_busy and is_instance_valid(source) and source.get_script()!=null and source.get_script().resource_path=="res://frontier_r122_cinematic_direct_title.gd" and source.owner_view==v and is_instance_valid(v.r118_title_records) and v.r118_title_records.get_parent()==source and is_instance_valid(v.lab_menu) and v.lab_menu.is_ancestor_of(source) and is_instance_valid(source.records_modal)
+func request_duel_resume(v:Node,source:Node,id:String,sha:String,tick:int,modal_id:int,button_id:int)->bool:
+	if pending or not _admitted(2) or not _duel_resume_source_valid(v,source) or not source.native_duel_records.selection_matches(id,sha,tick,modal_id,button_id,false):return false
+	pending=true;r272_pending_count=2;actual_source_view_id=v.get_instance_id();native_duel_resume_pending=true;native_duel_payload.clear()
+	source.native_duel_records.set_loading()
+	_finish_duel_resume.call_deferred(source,id,sha,tick,modal_id,button_id,actual_source_view_id)
+	return true
+func _duel_resume_rejected(source):
+	pending=false;r272_pending_count=0;actual_source_view_id=0;native_duel_resume_pending=false;native_duel_payload.clear()
+	if is_instance_valid(source):source.native_duel_records.restore_rejected()
+func _finish_duel_resume(source,id:String,sha:String,tick:int,modal_id:int,button_id:int,source_id:int):
+	await get_tree().process_frame
+	var current:Node=get_tree().current_scene
+	if not pending or not native_duel_resume_pending or r272_pending_count!=2 or not _duel_resume_source_valid(current,source) or actual_source_view_id!=source_id or current.get_instance_id()!=source_id or not source.native_duel_records.selection_matches(id,sha,tick,modal_id,button_id,true):
+		_duel_resume_rejected(source);return
+	var checked:Dictionary=NativeDuelSlot.new().read_verified(id)
+	if not checked.ok or checked.sha256!=sha or checked.tick!=tick:
+		_duel_resume_rejected(source);return
+	native_duel_payload=checked
+	var tree:=get_tree()
+	if tree.change_scene_to_file(MODES[2].scene)!=OK:
+		_duel_resume_rejected(source);return
+	await tree.scene_changed
+	_clear_route_observations(2)
+	var v:Node=tree.current_scene
+	var accepted:bool=native_duel_route_allowed(v) and v.title_active and v.r_native_duel_restore_from_router(self)
+	native_duel_payload.clear();native_duel_resume_pending=false
+	if not accepted or not _actual_match(v,MODES[2]) or not v.match_paused:
+		await _return_hub("未能恢復雙人戰局｜存檔未改動")
+		return
+	current_count=2;pending=false;r272_pending_count=0;actual_source_view_id=0
+	_publish_route_observation(2,true)
+func take_duel_resume_payload(v:Node)->Dictionary:
+	if not native_duel_resume_pending or not pending or not native_duel_route_allowed(v) or not v.title_active or native_duel_payload.is_empty():return {}
+	var clear=native_duel_payload.duplicate()
+	native_duel_payload.clear()
+	return clear
