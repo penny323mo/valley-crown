@@ -1,5 +1,5 @@
 extends RefCounted
-## Source-only private archer cloth. No new rig, no reskinned spear, no gameplay.
+## Exact authored archer role material. No new rig, no reskinned spear, no gameplay.
 const Scope=preload("res://frontier_r51_spacing_scope.gd")
 const Data=preload("res://frontier_archer_lod_data.gd")
 const LodRestore=preload("res://frontier_archer_lod_restore.gd")
@@ -28,6 +28,17 @@ var frame:=-1
 var next_tick:=0
 var error:=""
 func enabled()->bool:return "--r159-archer-wool-private" in OS.get_cmdline_user_args()
+func _default_native_four(v)->bool:
+ # Raw original source checks in _build are available on exact canonical
+ # native R51. Do not claim imported Web auth or enable old CLI prototype.
+ return not OS.has_feature("web") and Scope.active_view(v) and not enabled()
+func _default_current(v,id:int,hold:bool=false)->Dictionary:
+ var row:=_actor(v,id)
+ if row.is_empty():return {}
+ var at:Vector3=row.actor.global_position
+ var top:Vector3=at+Vector3.UP*(1.8*.68)
+ var height:float=v.camera.unproject_position(at).distance_to(v.camera.unproject_position(top))
+ return row if not v.camera.is_position_behind(top) and height>=(16. if hold else 18.) else {}
 func _restore(r:Dictionary):
  if is_instance_valid(r.body) and r.body.mesh==r.mesh:
   r.body.set_surface_override_material(0,null)
@@ -194,13 +205,29 @@ func _build(r:Dictionary)->Dictionary:
  cached[key]=data
  return data
 func tick(v):
- if not enabled() or not Scope.active_view(v) or v.staff_overview:return
+ var default_native:bool=_default_native_four(v)
+ if not enabled() and not default_native:
+  if session!=0:reset()
+  return
+ if not Scope.active_view(v) or v.staff_overview:return
+ if default_native:
+  # Retire actual scope/visibility/LOD immediately, even in modal frames.
+  for id:int in bound.keys():
+   var row:Dictionary=bound[id]
+   var live:=_default_current(v,id,true)
+   if v.orientation_suspended or live.is_empty() or live.actor!=row.actor or live.body!=row.body or row.body.mesh!=row.mesh:
+    _restore(row);bound.erase(id)
+  if v.orientation_suspended or v.match_paused or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return
+  # Do not allocate another exact source texture on incumbent art stage
+  # frames; normal title/first-frame loading remains independent.
+  var work_frame:int=Engine.get_process_frames()
+  if v.r82_environment.forest_work_frame==work_frame or v.r82_native_architecture.last_upload_frame==work_frame or v.r83_worker_detail.last_load_frame==work_frame or v.r130_armored_spear.r195_last_action_frame==work_frame:return
  if session!=v.sim.get_instance_id():reset();session=v.sim.get_instance_id()
  if not error.is_empty() or v.sim.ticks<40 or v.sim.ticks<next_tick:return
  next_tick=v.sim.ticks+13
  var candidates:Array=[]
- for id:int in v.units:
-  var row:=_actor(v,id)
+ for id:int in (v.sim.players[v.seat].troop_ids if default_native else v.units.keys()):
+  var row:=_default_current(v,id,bound.has(id)) if default_native else _actor(v,id)
   if not row.is_empty():row["id"]=id;candidates.append(row)
  candidates.sort_custom(func(a,b):return a.id<b.id if is_equal_approx(a.rank,b.rank) else a.rank<b.rank)
  var chosen:Array=candidates.slice(0,CAP)
@@ -225,12 +252,12 @@ func tick(v):
   bound[r.id]=r;return
 func receipt(v)->Dictionary:
  var rows:Array=[]
- if enabled() and Scope.active_view(v) and session==v.sim.get_instance_id():
+ if (enabled() or _default_native_four(v)) and Scope.active_view(v) and session==v.sim.get_instance_id():
   for id:int in bound:
-   var r:Dictionary=bound[id];var a:=_actor(v,id)
+   var r:Dictionary=bound[id];var a:=_default_current(v,id,true) if _default_native_four(v) else _actor(v,id)
    if a.is_empty() or a.actor!=r.actor or a.body!=r.body or a.sk!=r.sk or a.anim!=r.anim or a.selection!=r.selection or r.body.mesh!=r.mesh or r.body.skin!=r.skin or r.body.transform!=r.pose or r.body.get_active_material(2)!=r.material:continue
    var good:=true
    for pin:Dictionary in PINS:
     if r.material.get_shader_parameter("weave_"+pin.key)!=textures.get(pin.key):good=false
    if good:rows.append({"id":id,"actual_current_2k_color_normal_rough":[2048,2048,2048],"actual_role_counts":r.role_counts,"actual_exact_lod_partition":r.lod_counts,"actual_same_skin_animation_selection_object":true,"actual_query_tested":false,"actual_original_atlas_pixels":1024,"full_archer_hd_claim":false})
- return {"schema":"vc-r159-native-archer-wool/1","private_enabled":enabled(),"actual_current_rows":rows,"actual_raster":false,"phone_verified":false,"error":error}
+ return {"schema":"vc-r159-native-archer-wool/1","private_enabled":enabled(),"actual_default_native_four_admission":_default_native_four(v),"actual_current_rows":rows,"actual_raster":false,"phone_verified":false,"error":error}

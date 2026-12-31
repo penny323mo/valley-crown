@@ -311,7 +311,9 @@ func _r198_receipt_pin(key:String,band:String,role:String)->Dictionary:
 func _apply(i:int,rows:Array)->bool:
 	for row:Dictionary in rows:
 		var band:String=row.band
-		var keys:Array[String]=_r198_castle_keys(band) if i==-1 else [band+"_diff",band+"_normal",band+"_arm"]
+		var keys:Array[String]=[]
+		if i==-1:keys=_r198_castle_keys(band)
+		else:keys.assign([band+"_diff",band+"_normal",band+"_arm"])
 		if not keys.all(func(k):return textures.has(k)):return false
 		row["r198_texture_keys"]=keys
 		if i==-1:

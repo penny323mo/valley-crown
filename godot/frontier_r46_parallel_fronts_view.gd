@@ -637,6 +637,48 @@ func point(screen:Vector2):
 	if repeated_home_work>0 and newly_issued_gather==0:
 		status="村民繼續採集；原有工作進度保留。"
 
+# In the exact current native route, an active military squad tapping known
+# walkable empty ground must not attack solely because a hostile rig's
+# 22px center halo overlaps it. Preserve the strict direct radius, the
+# actual conservative rendered rig+equipment bounds plus a 3px margin.
+# Unknown geometry, context structures, workers, unseen cells and Web stay
+# with the old behavior. The base dispatch still owns actual attack/move.
+func hostile_context_forgiving_hit(id:int,screen:Vector2,cell:Vector2i)->bool:
+	if OS.has_feature("web") or not ParallelScope.active_view(self) or sim.open_identity!="v102_parallel_fronts_equal_neutral_model_v1" or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:return true
+	if match_paused or orientation_suspended or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0:return true
+	var ids:Array=picked_units()
+	if ids.is_empty():return true
+	for own_id:int in ids:
+		var a:Dictionary=sim._actor(seat,own_id)
+		if a.is_empty() or a.kind not in ["spear","armour","horse","bow","siege_crew"] or not visible_now(a.pos) or not sim._visible(seat,a.pos):return true
+	if not preview_worker_tap_clear_ground(screen) or not sim._free(cell):return true
+	# Any occupied visible ground cell retains the original forgiving hit.
+	for a:Dictionary in sim.people.values():
+		if a.pos==cell and visible_now(a.pos) and sim._visible(seat,a.pos) and a.hp>0.:return true
+	if not sim.people.has(id) or not units.has(id):return true
+	var enemy:Dictionary=sim.people[id]
+	if not visible_now(enemy.pos) or not sim._visible(seat,enemy.pos) or enemy.hp<=0. or sim.allied(seat,enemy.seat):return true
+	var actor:Node3D=units[id]
+	if not is_instance_valid(actor) or not actor.is_visible_in_tree():return true
+	var rig:Node3D=actor.get_meta("rig_mesh",null)
+	if not is_instance_valid(rig):return true
+	var bounds:=Rect2();var has_bounds:bool=false
+	for node:Node in rig.find_children("*","MeshInstance3D",true,false):
+		var part:=node as MeshInstance3D
+		if not part.is_visible_in_tree() or part.mesh==null:continue
+		var box:AABB=part.get_aabb()
+		for j:int in 8:
+			var w:Vector3=part.global_transform*box.get_endpoint(j)
+			if not w.is_finite() or camera.is_position_behind(w):return true
+			var at:Vector2=camera.unproject_position(w)
+			if not at.is_finite():return true
+			if not has_bounds:bounds=Rect2(at,Vector2.ZERO);has_bounds=true
+			else:bounds=bounds.expand(at)
+	# Conservative projected source bounds, not animated pixel masks.
+	# In unusual donor/zoom cases retain accessibility rather than guess.
+	if not has_bounds or bounds.size.x<1. or bounds.size.y<8. or bounds.size.x>110. or bounds.size.y>110.:return true
+	return bounds.grow(3.).has_point(screen)
+
 func exact_open_pad_fallback_active()->bool:return _lab_scope() and not staff_overview
 func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
 # Match the existing native 2P/4P first-touch direct-body policy.

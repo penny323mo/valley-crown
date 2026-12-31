@@ -751,3 +751,60 @@ steps each, same selection/bank/tick. Then direct enemy screen(480.0001,
 native callback runs exit0. Prior blocked-position fixture and close-zoom
 nonblank candidate HOLD not claimed as proven. No GPU pixel, phone or Web
 input claim; original combat/formation rules unchanged.
+
+### Native four-player paid building and original archer detail
+
+The actual paid building material path previously hit a native script error
+assigning an untyped ternary Array to `Array[String]`. It now builds the same
+explicit typed key list without changing keys, model or prices. The R159
+original archer cloth path is admitted for exact default native 4P only,
+with its existing original source pins/LOD/skin and stage guards; no broader
+Web raw-source flags. The final combined native run: real paid70W barracks
+completed239 ticks, previously failing R82 now bound actual site3
+`AuthenticStoneDrillHall` four existing role slots (Stone592, Stone_Trim408,
+Door_Wood202, Tile_Red62 =1,264 triangles), genuine original 512→2048-square
+diffuse, 1024-square derived normal/ARM remain, same source mesh/transform;
+R82 current errors empty. Real bow20F38W fee bank155/112/56→135/74/56,
+70 ticks actual archer40 spawned. Original24-bind/two surfaces tick322,
+tick379 three genuine 2K colour/normal/rough maps on exactly793 cloth faces
+(522 hood,95 torso,176 trouser), all 5,376 source textured triangles and
+three exact LOD partitions retained, same native actor/rig/body/skin/anim/
+selection. Camera away381 restores, return392 cached rebind; same model.
+Twelve parser/dependent checks and actual final native exit0, no diagnostics.
+The earlier actual paid test with the typed Array script error is retained
+as an explicit HOLD, not a clean result. No Web/device/new raster claim.
+
+### R102 late ordinary reinforcement after two productive farms
+
+The native troop cap was already14, but inherited normal economy stopped
+at field9 even with genuine productive surplus. Exact R102-only subordinate
+late reinforcement now allows ordinary paid training up to a bounded target
+12 (never above native cap), only after prior doctrine, civic, repair,
+worker, siege and second-farm decisions, genuine two completed productive
+staffed farms, current safety and real next ordinary+claim+hire reserve.
+Actual prepared same native model (normal paid second farm in both variants
+isolates the reinforcement; prior normal fee-based market stress deliberate,
+not spontaneous match): nine troops, eight workers, two actual farm workers
+each, second crop produced and deposited, native cap14, bank232F1029W169I
+tick6441. Prior doctrine payment tick6448 and home employment tick6461
+unchanged. Baseline400 ticks later field9/empty queue/no additional payment,
+bank306F1039W149I. Candidate tick6474 ordinary preferred bow paid20F38W,
+182/999/149→162/961/149, queue7s, reserve70F78W. Tick6544 actual bow63 spawned,
+field9→10, original native cap14. R218 actual baseline unchanged; all three
+native tests exit0. Only 10th real troop proven, not target12 or entire match.
+
+### Native Duel and standard six-player distant hostile context
+
+The exact conservative current-visible blank-ground versus hostile body
+hit policy now also applies to native Duel and standard R102 six-player
+only; existing 4P, Web and R218 scope unchanged. Actual ordinary position
+and box/point callbacks at native zoom58.5788: Duel tick161 legal visible
+blank(44,14), 20.6009 logical px outside foe17's current five-part rig bounds
++3px; old selected8/9 attacked17, fixed both move goals(44,14),(43,14),
+5/6 actual native steps, direct foe17 still both attack. R102 tick101 blank
+(32,-101),13.8972px outside foe35 bounds: old both attack35; fixed actual
+move goals(32,-101),(32,-102),8/6 steps; direct foe35 still both attack.
+All four actual baseline/candidate native runs exit0/no diagnostics,
+selection/bank/tick same at click, original model/combat/formation rules
+unchanged. Unknown/occluded/other cases retain the old forgiving behavior.
+No physical touch, raster, Web, or phone proof.

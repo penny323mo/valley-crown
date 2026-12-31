@@ -983,6 +983,53 @@ func _r102_second_farm(seat:int,p:Dictionary)->bool:
 	_op_record(seat,"r102_paid_second_farm",site,g.sites[site].builder)
 	return true
 
+# R102 established economy can support a larger ordinary force than
+# the historical early army cap of nine. Only genuine fully staffed
+# paid farms, current useful timber and substantial real surplus can
+# fund up to three additional ordinary recruits. Existing emergency
+# counters, siege/civic investment, repair, housing and civilian
+# growth retain first priority; native cap/FIFO/fees still authoritative.
+const R102_ESTABLISHED_FIELD_CAP:=12
+func _r102_late_force(seat:int,p:Dictionary)->bool:
+	var g=match_state
+	if _satellite_first_flag()!=0 or not _selected(seat) or p.age!=3 or p.age_ready>0 or p.guild_ready>0 or g.worker_population(seat)<8 or p.worker_ready>0:return false
+	if _home_enemy(seat,p) or satellite_expeditions.has(seat) or retained_guards.has(seat) or r165_plan.has(seat):return false
+	var ordinary:Dictionary=_ordinary_goal(seat,p)
+	if ordinary.field<9 or ordinary.field>=R102_ESTABLISHED_FIELD_CAP:return false
+	if _reserve_need(seat,p,ordinary.field,_farm(p),g.siege_workshop(seat)).kind!="" or budget.get(seat,[0,0,0])!=[0,0,0]:return false
+	var enemy:Dictionary=_visible_force(seat);var own:Dictionary=_current_force(seat,p)
+	if enemy.siege_crew>0 or enemy.horse*2>own.spear or enemy.spear*2>own.bow or (enemy.bow>=2 and own.armour<2 and own.spear+own.bow+own.horse>=3) or enemy.spear+enemy.bow+enemy.horse+enemy.armour>ordinary.field:return false
+	var growth:Dictionary=parallel_growth._stock(g,seat,p)
+	if growth.material_slots[0]<4 or growth.material_slots[1]<2 or p.crop_delivered<=0:return false
+	var farms:=0
+	for site:Dictionary in g.sites:
+		if site.owner!=seat or site.kind!="farm" or site.hp<=0.:continue
+		if not site.done or not g.site_footprint("farm",site.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return false
+		var crop:int=site.get("crop",-1)
+		if crop<0 or crop>=g.stock.size() or not g._visible(seat,g.stock[crop].pos) or g.stock[crop].owner!=seat or int(g.stock[crop].get("produced",0))<=0:return false
+		if p.worker_ids.filter(func(id):var a:Dictionary=g.people[id];return a.hp>0. and a.mode=="gather" and a.job==crop and g._visible(seat,a.pos)).size()!=g.farm_capacity():return false
+		farms+=1
+	if farms!=2:return false
+	var hall:int=_owned_facility(seat,"barracks")
+	if hall<0:return false
+	var s:Dictionary=g.sites[hall]
+	if not s.done or s.hp<=0. or not g._visible(seat,s.pos) or not s.queue.is_empty():return false
+	var fee:Array=g.unit_spec(ordinary.kind).cost
+	# Keep the next ordinary recruit, claim and one native civilian fee
+	# after this additional purchase; never spend the last reinforcement
+	# or housing-growth reserve simply to reach the strategic target.
+	var reserve:Array=_sum(ordinary.goal,g.WORKER_COST)
+	if not _afford(p,fee,reserve):return false
+	var population:int=p.troop_ids.filter(func(id):return g.people[id].hp>0.).size()
+	for f:Dictionary in g.sites:
+		if f.owner==seat:population+=f.queue.size()
+	if population>=g.troop_cap(seat):return false
+	var before:Array=g.bank(seat)
+	if not _try_recruit(seat,p,hall,ordinary.kind):return false
+	_op_record(seat,"r102_established_paid_reinforcement",hall,-1)
+	military_receipts.append({"tick":g.ticks,"seat":seat,"kind":"r102_established_paid_reinforcement","role":ordinary.kind,"site":hall,"before":before,"after":g.bank(seat),"fee":fee.duplicate(),"reserve":reserve.duplicate(),"field":ordinary.field,"native_cap":g.troop_cap(seat),"target":R102_ESTABLISHED_FIELD_CAP})
+	return true
+
 func _economy(seat:int,p:Dictionary)->void:
 	if not _r359_repair_scope(seat):
 		_r359_previous_economy(seat,p);return
@@ -1007,4 +1054,5 @@ func _economy(seat:int,p:Dictionary)->void:
 	# Repair retains its priority; this optional crop investment only uses
 	# a still-unused ordinary native decision.
 	if workers==_r186_worker_state(p) and _r359_active_repairs(seat,p).is_empty():
-		_r102_second_farm(seat,p)
+		if _r102_second_farm(seat,p):return
+		_r102_late_force(seat,p)
