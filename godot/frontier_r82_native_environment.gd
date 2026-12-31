@@ -3,8 +3,8 @@ extends RefCounted
 ## two authored CC0 tree species, five overlapping crowns in existing current complete wood masks.
 const Scope=preload("res://frontier_r51_spacing_scope.gd")
 const Field=preload("res://frontier_satellite_field_art.gd")
-const R332Pine=preload("res://frontier_r332_six_pine_alpha.gd")
-var r332_pine=R332Pine.new()
+const R332FourPine=preload("res://frontier_r332_six_pine_alpha.gd")
+var r332_four_pine=R332FourPine.new()
 const ROOT="res://art/native-r82-environment/"
 # R85 quality gate: the first actual R83 native browser raster showed
 # visibly sparse/speckled Tevy canopy. Retain the prior authentic native
@@ -90,7 +90,7 @@ var forest_job_generation:int=0
 var forest_coverage_verified:Dictionary={}
 
 func reset():
-	r332_pine.reset()
+	r332_four_pine.reset()
 	normals.clear();species.clear();leaf_textures.clear();bark_textures.clear();r208_bark_normals.clear();r208_bark_normal_errors.clear();bark_materials.clear();variants.clear();installed.clear();attempted.clear();beech_shade=null
 	material=null;source_attempted=false;ground_error="";forest_error="";model_id=0;checked_tick=-1
 	forest_load_phase="idle";forest_load_index=0;forest_load_compressed.clear();forest_load_raw.clear();forest_work_frame=-1
@@ -482,23 +482,23 @@ func _r293_stock(v,id:int)->MeshInstance3D:
 	return n if _r200_height(v,p,n.mesh)>=R200_RETAIN_MIN else null
 
 func _r332_four_receipt(v)->Dictionary:
-	var result:Dictionary=r332_pine.receipt(self,v)
+	var result:Dictionary=r332_four_pine.receipt(self,v)
 	result["schema"]="vc-r332-four-original-pine-alpha-aware-fallback/1"
 	return result
 
 func _r332_release_stock(id:int):
 	# A same-node material override cannot migrate onto an authored
 	# multi-surface replacement (or make an authored grove look like pine).
-	if r332_pine.bound.has(id):r332_pine._restore(id)
+	if r332_four_pine.bound.has(id):r332_four_pine._restore(id)
 
 func refresh(v):
 	if not Scope.active_view(v) or v.sim.get_instance_id()!=model_id:
-		if r332_pine.stage!="compressed" or not r332_pine.bound.is_empty():r332_pine.reset()
+		if r332_four_pine.stage!="compressed" or not r332_four_pine.bound.is_empty():r332_four_pine.reset()
 		_r113_cancel_incomplete();r200_job.clear();return
 	# Always retire on scope/fog/mesh/camera changes, even without a new tick.
 	# The same bounded source mip helper runs before optional grove work; the
 	# original authored raster hold and all existing authored tiers stay.
-	if r332_pine.step(self,v):return
+	if r332_four_pine.step(self,v):return
 	if checked_tick==v.sim.ticks:return
 	checked_tick=v.sim.ticks
 	if not NATIVE_AUTHORED_FOREST_ADMITTED and not NATIVE_AUTHORED_FOREST_PILOT_ENABLED:

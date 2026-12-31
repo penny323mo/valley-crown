@@ -675,3 +675,23 @@ One actual shared-host baseline/candidate pair, not measured phone FPS or
 universal game performance. Both corrected native processes exit0; initial
 harness guessed an outpost `id` field not present and stopped, corrected
 index enumeration only, not a game failure or candidate change.
+
+### Four-player pine inheritance integration correction
+
+Canonical check for 0d32c6f failed before real opening checks: the new
+four-player R82 member names `R332Pine` and `r332_pine` collided with the
+existing six-player R293 child members. The correction renames only the
+four-player parent members (`R332FourPine`, `r332_four_pine`) and their
+references; reversing the two names exactly restores the prior parent
+source. The inherited six-player child member names and implementation
+are unchanged. This is a source integration correction, not alpha/texture,
+model or gameplay change. The failed canonical run is retained, not rerun.
+The corrected exact source passed all four dependent native parser checks
+(R82, R293, R46 and R51), and actual isolated default native 4P and R102 6P
+opening runs. 4P retained the same authentic pine fallback and camera
+retirement/authored promotion behavior. In 6P, parent and child helper
+instances were actually distinct; the unused parent helper remained at
+compressed stage with zero bound nodes, while the existing child exact
+source authentication was ready. Three existing authored workers also
+bound, retired and re-bound normally at ticks32/33/45. Both actual runs
+exited 0 with no diagnostics, no raster or Web/phone claim.
