@@ -1850,3 +1850,46 @@ distinct from worker49/forest26/spear53, other stages inactive.
 Actual native no-flag title Start and product/direct dependent+harness
 all exit0/no diagnostics. No new geometry/assets, Web/R218/phone/GPU
 raster or full scene quality claim.
+
+### Default native Duel cross-hall paid production
+
+Existing R168 actual multi-hall queue control now admits exact native
+Duel using real owned current completed production halls, normal fee,
+FIFO/cap and affordability. Actual paired two ordinary paid70W barracks
+site1(70,-19),site2(61,-19), complete226/229ticks; actual worker6
+normal visible wood tap restored affordability (no bank injection),
+source ordinary paid spear head remaining5.8s, target empty and
+bank253/22/176. Old actual no cross-hall button. Candidate mounted
+one safe182x64 logical Button/one signal, target site2 only,
+listed actual normal30F20W, native paid same tick764
+253/22/176→223/2/176. Original source queue unchanged, target left6s;
+two actual separate paid spear births within60 ticks (824), both
+FIFOs empty. Both paired native exit0 clean, three parsers clean.
+First fixture normal bank34W below two spear fees HOLD preserved,
+corrected with actual normal wood gather, source candidate unchanged.
+Existing 4P scope source unchanged, not separately rerun, no model
+cost/queue rules, Web/raster/iPhone/public claim.
+
+### Web exporter-order root-cause candidate, native ink retained
+
+Exact source 3053ea2 / unchanged V15 on3029160 reproduced six
+legacy parsing diagnostics under 22-scene actual editor-style source
+conversion order. Old92fede2 and current source with only four view
+files reverted 22/22 valid/no errors. Exact current common V15 alone
+with old three modern views reproduces; current three views with old
+V15 + diagnostic no-op hook interface 22/22 valid. Two lazy dependency
+experiments failed. Minimal production candidate extracts only the
+nested native foundation Node2D draw class into independent fixed
+Godot script, exact same class body (dedented), lazy runtime creation
+behind existing exact native guard; no other preview behavior or scope
+changed, no whole rollback/export config changes. Actual same
+editor-style source fixture 22/22 valid/no diagnostics, same clean log
+SHA ad40cfc4e1464db6d5cbbee1df452cd79b5d2af2c7412c8153d308ab5f520d91.
+Three direct source parsers exit0. Actual 4P native title and normal
+armed barracks:21 projected cells, known3 red road, clear21 no
+actor/bank/tick mutation on down; drag, second HUD finger, fog, pause,
+pinch hide unpaid; ordinary release72,-21 one native70W,
+115/110/24→115/40/24 site3→4 builder1. Native actual exit0.
+Engine-generated new UID unique in project. Full exact private cold
+Web export verification pending after native CI; until then Web export
+still HOLD, browser/iPhone/GPU/raster/public not claimed.

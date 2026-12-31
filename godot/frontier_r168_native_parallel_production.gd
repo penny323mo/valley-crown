@@ -4,6 +4,7 @@ extends RefCounted
 ## economy/queue authority; no grant, faster build, refund, new save field,
 ## synthetic event, altered selection, or modification to existing buttons.
 const Scope=preload("res://frontier_r51_spacing_scope.gd")
+const Duel=preload("res://frontier_r62_duel_art_scope.gd")
 const ACTION="r168_parallel_copy_train"
 const CAP=4
 const ROLE_ART={"spear":"spearman","bow":"archer","horse":"cavalry","armour":"armour"}
@@ -27,15 +28,20 @@ func _retire()->void:
  if is_instance_valid(button):
   button.hide();button.disabled=true;button.queue_free()
  button=null;offer_key="";displayed.clear()
+func _hud(v):
+ return v.r239_duel_hud if Duel.scene(v) else v.r70_battle_hud
 func _scope(v)->bool:
- var scoped:bool=Scope.active_view(v)
+ var duel:bool=not OS.has_feature("web") and Duel.active_view(v) and v.get_tree().current_scene==v
+ var scoped:bool=duel or Scope.active_view(v)
  scope_diagnostic={"actual_scoped_view":scoped,"web_runtime":OS.has_feature("web")}
  if not scoped:return false
  # The R51 bridge is genuinely Web-only (mount_web returns false on
  # desktop/headless). Local native GUI is final, with the same clipped
  # STOP/Button geometry as R70 worker selection. No fabricated bridge.
  var web:bool=OS.has_feature("web")
- var g:Dictionary={"actual_native_3d":not v.get_viewport().disable_3d,"actual_exact_native_route":v.exact_open_pad_fallback_active(),"actual_native_surface_web":v.r90_compact_aim.native_surface(v) if web else true,"actual_bridge_not_external":v.spacing_render_bridge==null or v.spacing_render_bridge.transition_state=="native","orientation_current":not v.orientation_suspended,"transition_clear":not v.transition_pending,"unpaused":not v.match_paused,"no_debrief":v.debrief==null,"no_match_menu":not v.match_menu_open(),"no_expanded_map":not v.expanded_map_open(),"no_pending":v.pending.is_empty(),"no_rally":not v.rally_mode,"no_construction_retreat":v.construction_retreat_actor<0,"train_category":v.deck_category=="train","actual_open_grid":is_instance_valid(v.compact_action_grid) and v.compact_action_grid.is_visible_in_tree() and v.compact_grid_retract_enabled(),"actual_hud":v.r70_battle_hud!=null and v.r70_battle_hud.active(v) and is_instance_valid(v.r70_battle_hud.root),"native_can_order":v.sim._can_order(v.seat)}
+ var hud=_hud(v)
+ if duel and (not v.is_processing() or not v.is_processing_unhandled_input() or v.get_viewport().gui_disable_input or not v.touch.positions.is_empty() or is_instance_valid(v.realm_lobby.layer) or v.sim.winner>=0):return false
+ var g:Dictionary={"actual_native_3d":not v.get_viewport().disable_3d,"actual_exact_native_route":v.exact_open_pad_fallback_active(),"actual_native_surface_web":v.r90_compact_aim.native_surface(v) if web else true,"actual_bridge_not_external":duel or v.spacing_render_bridge==null or v.spacing_render_bridge.transition_state=="native","orientation_current":not v.orientation_suspended,"transition_clear":not v.transition_pending,"unpaused":not v.match_paused,"no_debrief":v.debrief==null,"no_match_menu":not v.match_menu_open(),"no_expanded_map":not v.expanded_map_open(),"no_pending":v.pending.is_empty(),"no_rally":not v.rally_mode,"no_construction_retreat":v.construction_retreat_actor<0,"train_category":v.deck_category=="train","actual_open_grid":is_instance_valid(v.compact_action_grid) and v.compact_action_grid.is_visible_in_tree() and v.compact_grid_retract_enabled(),"actual_hud":hud!=null and hud.active(v) and is_instance_valid(hud.root),"native_can_order":v.sim._can_order(v.seat)}
  scope_diagnostic.merge(g,true)
  var ok:bool=g.values().all(func(x):return x==true)
  scope_diagnostic["eligible_scope"]=ok
@@ -118,7 +124,7 @@ func _clear_actual_rect(v,r:Rect2)->bool:
   if old.has_area() and r.grow(3.).intersects(old):return false
  return true
 func _layout(v)->Rect2:
- var hud=v.r70_battle_hud
+ var hud=_hud(v)
  var root:Control=hud.root
  var safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
  if not root.get_global_transform().is_equal_approx(Transform2D.IDENTITY) or bool(root.get_meta("r70_hud_geometry_hold",true)) or not safe.has_area() or not is_instance_valid(hud.commands) or not hud.commands.is_visible_in_tree():
@@ -144,8 +150,8 @@ func _layout(v)->Rect2:
  presentation_reason="no_safe_nonoverlapping_native_rect"
  return Rect2()
 func _safe(v)->bool:
- if not is_instance_valid(button) or not button.is_visible_in_tree() or button.get_parent()!=v.r70_battle_hud.root:return false
- var hud=v.r70_battle_hud
+ if not is_instance_valid(button) or not button.is_visible_in_tree() or button.get_parent()!=_hud(v).root:return false
+ var hud=_hud(v)
  var root:Control=hud.root
  var safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
  var r:Rect2=button.get_global_rect()
@@ -168,7 +174,7 @@ func refresh(v)->void:
   presentation_reason="no_current_offer";_retire();return
  # New actual button identity only when displayed action meaning changes.
  # No per-tick replacement just for bank or countdown changes.
- var root:Control=v.r70_battle_hud.root
+ var root:Control=_hud(v).root
  if not is_instance_valid(button) or button.get_parent()!=root or offer_key!=plan.key:
   _retire()
   var b:Button=v.order_button("聯合訓練",ACTION)
@@ -194,7 +200,7 @@ func refresh(v)->void:
   button=b;offer_key=plan.key;root.add_child(button)
  displayed=plan
  if button.is_pressed() and _safe(v):return
- var css:float=maxf(.5,float(v.r70_battle_hud.cached_css_scale))
+ var css:float=maxf(.5,float(_hud(v).cached_css_scale))
  var fontsize:int=ceili(16./css)
  if button.get_theme_font_size("font_size")!=fontsize:button.add_theme_font_size_override("font_size",fontsize)
  var icon_width:int=ceili(30./css)
@@ -212,7 +218,7 @@ func refresh(v)->void:
  button.disabled=plan.planned_count<=0
  button.show()
 func _issue(v,key:String,instance:int)->void:
- if not _scope(v) or not is_instance_valid(button) or button.get_instance_id()!=instance or button.get_parent()!=v.r70_battle_hud.root or not _safe(v) or button.disabled or button.pressed.get_connections().size()!=1:return
+ if not _scope(v) or not is_instance_valid(button) or button.get_instance_id()!=instance or button.get_parent()!=_hud(v).root or not _safe(v) or button.disabled or button.pressed.get_connections().size()!=1:return
  var fresh:=offer(v)
  if fresh.is_empty() or fresh.key!=key or key!=offer_key or displayed.get("key","")!=key or fresh.planned_count<=0:
   v.status="聯訓條件已改變，未付款。";refresh(v);return
@@ -256,7 +262,7 @@ func receipt(v)->Dictionary:
  # Always evaluate the actual offer even if the native Button never
  # mounted. This distinguishes scope, visibility, finance and layout.
  var fresh:Dictionary=offer(v)
- var actual:bool=not fresh.is_empty() and is_instance_valid(button) and button.is_visible_in_tree() and button.get_parent()==v.r70_battle_hud.root and fresh.get("key","")==offer_key
+ var actual:bool=not fresh.is_empty() and is_instance_valid(button) and button.is_visible_in_tree() and button.get_parent()==_hud(v).root and fresh.get("key","")==offer_key
  var row:Dictionary={}
  if actual:
   var box:=button.get_global_rect()

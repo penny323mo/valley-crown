@@ -2,6 +2,8 @@ extends "res://frontier_r70_native_battle_hud_layout.gd"
 ## Reuse the qualified native 4P instrument and actual action containers
 ## in the exact fresh duel only. No 4P worker bridge or Web selection feature.
 const Duel=preload("res://frontier_r62_duel_art_scope.gd")
+const ParallelProduction=preload("res://frontier_r168_native_parallel_production.gd")
+var parallel_production=ParallelProduction.new()
 const PROFILE="vc-r239-duel-native-field-instrument/1"
 var studio:Dictionary={}
 var settled:Dictionary={}
@@ -123,10 +125,12 @@ func deck_style(b:Button)->Array:
 	return [old.get_instance_id(),b.button_pressed,b.disabled]
 
 func reflow(v):
-	if busy or not active(v):return
+	if busy:return
+	parallel_production.hide_if_inactive(v)
+	if not active(v):return
 	# Do not move a held actual button. Native safe-area invalidation may
 	# still reflow after an actual resize, as inherited R70.
-	if not safe_dirty and _r126_actual_command_held(v):return
+	if not safe_dirty and (_r126_actual_command_held(v) or (is_instance_valid(parallel_production.button) and parallel_production.button.is_pressed())):return
 	var area:Rect2=_safe(v)
 	if not area.has_area():return
 	var side:float=ceilf(maxf(48.,44./maxf(cached_css_scale,.001)))
@@ -145,6 +149,7 @@ func reflow(v):
 	for label:Label in v.resource_values:
 		label.add_theme_font_size_override("font_size",24 if label.text.length()<=4 else 20)
 	super.reflow(v)
+	parallel_production.refresh(v)
 	var committed_safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
 	settled={"schema":PROFILE,"actual_4p_layout_reused":true,"actual_duel_route":Duel.active_view(v),"actual_safe_rect":[committed_safe.position.x,committed_safe.position.y,committed_safe.size.x,committed_safe.size.y],"actual_geometry_hold":root.get_meta("r70_hud_geometry_hold",true),"actual_css_measured":cached_css_measured,"actual_scale":cached_css_scale,"actual_touch_min":touch_min,"actual_unsupported_worker_control_hidden":not worker_button.visible,"actual_worker_control_supported_native":not OS.has_feature("web") and worker_button.visible,"actual_studio_roles":studio.keys(),"actual_raster_verified":false}
 
@@ -163,4 +168,5 @@ func receipt(v)->Dictionary:
 			rows.append({"name":str(b.name),"text":b.text,"actual_rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"actual_safe":safe.encloses(rect),"actual_physical_css_44":safe.encloses(rect) and cached_css_measured and minf(rect.size.x,rect.size.y)*cached_css_scale>=44.,"actual_callback_count":b.pressed.get_connections().size(),"actual_disabled":b.disabled,"actual_original_price_node":b.has_node("CommandPrice"),"actual_art":art.texture.resource_path if art!=null and art.texture!=null else ""})
 	result["actual_mounted"]=true
 	result["actual_controls"]=rows
+	result["native_parallel_paid_production"]=parallel_production.receipt(v)
 	return result
