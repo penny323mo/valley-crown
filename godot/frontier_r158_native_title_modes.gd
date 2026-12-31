@@ -71,6 +71,8 @@ var r313_map_seat_count:=0
 var r313_map_flag_count:=0
 var r306_columns:int=3
 var r306_compact:=false
+# Title-only readable logical font sizes at the measured physical viewport scale.
+var r306_text_scale:=1.
 
 # Godot JSON numeric values are floats. Normalize validated integral
 # values before exact comparisons or Array membership; do not weaken the
@@ -193,16 +195,16 @@ func _r306_refresh_cards():
 		labels[3].text=(_r345_save_indicator(count)+" · "+("已選" if count==chosen else "可開始")) if rows.has(count) else "未開放"
 		labels[0].add_theme_color_override("font_color",Color("#ffe2a0") if count==chosen else Color("#ddd4b4"))
 
-func r306_layout_spec(width:float,height:float,minimum:float,gap:float)->Dictionary:
-	var columns:int=3 if width>=3.*maxf(minimum,172.)+gap*2. else 1
+func r306_layout_spec(width:float,height:float,minimum:float,gap:float,force_single:=false)->Dictionary:
+	var columns:int=3 if not force_single and width>=3.*maxf(minimum,172.)+gap*2. else 1
 	var cell_w:float=(width-gap*float(columns-1))/columns
-	var normal_h:float=maxf(minimum,222. if columns==3 else 136.)
+	var normal_h:float=maxf(minimum,(222. if columns==3 else 136.)*r306_text_scale)
 	var rows_n:int=1 if columns==3 else 3
 	var per_row:float=(height-gap*float(rows_n-1))/float(rows_n)
-	var compact:bool=per_row<maxf(minimum,172. if columns==3 else 116.)
-	var card_h:float=maxf(minimum,70.) if compact else minf(normal_h,per_row)
+	var compact:bool=per_row<maxf(minimum,(172. if columns==3 else 116.)*r306_text_scale)
+	var card_h:float=minf(per_row,maxf(minimum,70.*r306_text_scale)) if compact else minf(normal_h,per_row)
 	var total:float=card_h*rows_n+gap*float(rows_n-1)
-	return {"columns":columns,"card_height":card_h,"total":total,"compact":compact,"fits":cell_w>=maxf(minimum,172. if columns==3 else 182.) and total<=height}
+	return {"columns":columns,"card_height":card_h,"total":total,"compact":compact,"fits":cell_w>=maxf(minimum,172. if columns==3 else 182.) and card_h>=minimum and total<=height}
 
 func _r316_line_width(label:Label)->float:
 	var font:Font=label.get_theme_font("font")
@@ -210,7 +212,7 @@ func _r316_line_width(label:Label)->float:
 	return ceilf(font.get_string_size(label.text,HORIZONTAL_ALIGNMENT_LEFT,-1.,px).x)+1.
 
 func _r316_line(t,label:Label,preferred:float,width:float)->float:
-	t._font(label,preferred)
+	t._font(label,preferred*r306_text_scale)
 	while _r316_line_width(label)>width and label.get_theme_font_size("font_size")>12:
 		t._font(label,float(label.get_theme_font_size("font_size")-1))
 	return ceilf(maxf(label.get_combined_minimum_size().y,label.get_theme_font("font").get_height(label.get_theme_font_size("font_size"))))+2.

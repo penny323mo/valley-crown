@@ -72,8 +72,32 @@ belongs in `godot/` only.
 
 The original asset and engine notices remain in the project's `art/` and
 `ui/fonts/` directories; supplemental distribution notices are additive and do
-not relicense game-authored code or art. Preserve the exact original source files
-and respect each applicable third-party license.
+not relicense game-authored code or art. Preserve the frozen baseline in Git history and respect each applicable
+third-party license. The original SHA-256 ledger documents the historical R366
+baseline, not a requirement to keep subsequently edited canonical files unchanged.
 
 The private export did not deploy the game, modify Pages or Vercel production
 settings, or change the public R15 trial. Do not publish without owner approval.
+
+
+## Subsequent private development (2026-12-31)
+
+- Human workers now continue gathering finite home wood/iron after the original
+  stock is exhausted, only to another visible owned reachable stock. The
+  native 2-, 4- and 6-player model tests depleted the original stock through
+  normal gather/deposit commands and observed deliveries from the next stock.
+- The native title uses the existing cover artwork with a left-aligned
+  landscape action deck and a guarded portrait layout. The private Web loader
+  reports real engine download progress and shows errors with manual retry.
+- Export excludes eight obsolete, unreferenced historical raw payload/ledger
+  paths only from the Web pack; the original files and all notices remain in
+  Git. The exact integrated candidate exported privately with a 268,312,116 B
+  PCK and 306,462,883 B total output (15,130,767 B smaller than the prior
+  clean original-preset export). Pack inventory verified exactly those eight
+  paths removed, no other previous entries removed, and no common asset
+  payload modified. The three changed game scripts compiled into the pack.
+- Actual private Chromium WebGL2 title appeared and was captured at 1280×720
+  and 844×390. The browser renderer still crashed after the attempted Start;
+  no Web battle/tick was confirmed and the cause is not established. Native
+  headless 4P and 6P start/tick checks passed. No physical iPhone test or new
+  public release.

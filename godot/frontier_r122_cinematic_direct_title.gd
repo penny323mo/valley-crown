@@ -132,31 +132,43 @@ func _r306_layout_battlefield(area:Dictionary)->bool:
 	var w:float=safe.size.x;var h:float=safe.size.y
 	var portrait:bool=size.y>size.x*1.05
 	var touch:float=maxf(54.,ceilf(44./float(area.px_per_logical)))
+	# In portrait the physical canvas can be much narrower than the logical
+	# viewport. Keep real text readable, not just the touch rectangle.
+	var text_scale:float=clampf(1./float(area.px_per_logical),1.,2.4)
+	r158_modes.r306_text_scale=text_scale
 	var deck_w:float=minf(w,850.)
 	var gap:float=clampf(h*.012,6.,10.)
-	_font(title_new,clampf(h*.038,19.,26.))
-	_font(records_button,clampf(h*.026,14.,19.))
+	_font(title_new,clampf(h*.038,19.,26.)*text_scale)
+	_font(records_button,clampf(h*.026,14.,19.)*text_scale)
 	var primary_min:float=maxf(touch,title_new.get_combined_minimum_size().x)
 	var records_min:float=maxf(touch,records_button.get_combined_minimum_size().x)
 	var side:bool=deck_w>=primary_min+records_min+gap
 	var action_h:float=maxf(touch,58.)
 	var action_total:float=action_h if side else action_h*2.+gap
-	var small:float=clampf(h*.029,13.,20.)
-	var hero_h:float=maxf(58.,minf(h*.19,104.))
+	var small:float=clampf(h*.029,13.,20.)*text_scale
+	var hero_h:float=maxf(58.*text_scale,minf(h*.19,104.*text_scale))
 	_font(lab_status,small*.8)
 	var status_h:float=maxf(26.,lab_status.get_combined_minimum_size().y+4.)
 	var avail:float=h-hero_h-action_total-status_h-gap*5.
 	if avail<=0.:return false
-	var spec:=r158_modes.r306_layout_spec(deck_w,avail,touch,gap)
+	# A landscape game title is an asymmetrical scene: the native controls
+	# occupy the naturally dark left woodland, the castle and river remain
+	# the focal point on the right. Portrait has a vertical command folio.
+	var spec:=r158_modes.r306_layout_spec(deck_w,avail,touch,gap,portrait)
+	var rail_w:float=minf(w*.62,680.)
+	var rail_spec:=r158_modes.r306_layout_spec(rail_w,avail,touch,gap,false)
+	var landscape_rail:bool=not portrait and rail_spec.fits and rail_spec.columns==3 and rail_w>=primary_min+records_min+gap
+	if landscape_rail:
+		deck_w=rail_w;spec=rail_spec
 	if not spec.fits:return false
-	var deck_x:float=safe.position.x+(w-deck_w)*.5
+	var deck_x:float=safe.position.x if landscape_rail else safe.position.x+(w-deck_w)*.5
 	var deck_y:float=safe.end.y-(spec.total+action_total+status_h+gap*3.)
 	if deck_y<safe.position.y+hero_h:return false
 	# Art stays the approved decorative native background, not game pixels.
 	# More space is allocated to actionable map cards rather than a web badge.
 	var hero_y:float=safe.position.y+gap*.5
-	var emblem:float=minf(hero_h*.72,64.)
-	var title_size:float=clampf(minf(deck_w*.085,hero_h*.55),24.,54.)
+	var emblem:float=minf(hero_h*.72,64.*text_scale)
+	var title_size:float=clampf(minf(deck_w*.085,hero_h*.55),24.,54.*text_scale)
 	crest.show();title_en.show()
 	_place(crest,deck_x,hero_y,emblem,emblem)
 	_font(title_word,title_size);title_word.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
@@ -186,18 +198,41 @@ func _r306_layout_battlefield(area:Dictionary)->bool:
 	_place(build_mark,safe.end.x-minf(w*.35,230.),safe.position.y,minf(w*.35,230.),small)
 	_font(art_mark,small*.62);art_mark.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
 	var art_h:float=maxf(small,art_mark.get_combined_minimum_size().y+2.)
-	_place(art_mark,deck_x,deck_y-art_h-gap*.65,deck_w,art_h)
-	if portrait:
-		shade_texture.height=512;shade_texture.fill_from=Vector2(.5,1.);shade_texture.fill_to=Vector2(.5,0.)
+	if landscape_rail:
+		# Caption is explicit: the scene is cover art, not a game screenshot.
+		_place(art_mark,safe.end.x-minf(w*.36,320.),safe.end.y-art_h,minf(w*.36,320.),art_h)
+	elif portrait:
+		# A single small caption/status band below the hero prevents the
+		# build marker from overprinting the large title on narrow phones.
+		var band_y:float=deck_y-art_h-gap*.65
+		if band_y<hero_y+hero_h:return false
+		var build_w:float=minf(deck_w*.34,230.*text_scale)
+		art_mark.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+		_place(art_mark,deck_x,band_y,deck_w-build_w-gap,art_h)
+		_place(build_mark,deck_x+deck_w-build_w,band_y,build_w,art_h)
 	else:
+		_place(art_mark,deck_x,deck_y-art_h-gap*.65,deck_w,art_h)
+	if portrait:
+		# Dark top for title lettering, clear castle at the centre, dark
+		# bottom for controls. This uses the exact existing 1599x900 art.
+		shade_texture.gradient.colors=PackedColorArray([Color("#101912eb"),Color("#101912d1"),Color("#10191217"),Color("#101912bf")])
+		shade_texture.gradient.offsets=PackedFloat32Array([0.,.34,.76,1.])
+		shade_texture.height=512;shade_texture.fill_from=Vector2(.5,1.);shade_texture.fill_to=Vector2(.5,0.)
+	elif landscape_rail:
+		shade_texture.gradient.colors=PackedColorArray([Color("#08110de8"),Color("#08110dc9"),Color("#10191228"),Color("#10191200")])
+		shade_texture.gradient.offsets=PackedFloat32Array([0.,.40,.72,1.])
+		shade_texture.height=2;shade_texture.fill_from=Vector2(0.,.5);shade_texture.fill_to=Vector2(1.,.5)
+	else:
+		shade_texture.gradient.colors=PackedColorArray([Color("#0c1512e8"),Color("#0c1512a8"),Color("#10191214"),Color("#10191200")])
+		shade_texture.gradient.offsets=PackedFloat32Array([0.,.31,.66,1.])
 		shade_texture.height=512;shade_texture.fill_from=Vector2(.5,1.);shade_texture.fill_to=Vector2(.5,0.)
 	if fallback_art_live and fallback_atlas!=null:
 		var source_size:=fallback_source.get_size()
 		var fw:=minf(source_size.x,source_size.y*size.x/size.y)
 		var fh:=minf(source_size.y,source_size.x*size.y/size.x)
-		var cx:=source_size.x*.68 if portrait else source_size.x*.5
+		var cx:=source_size.x*.83 if portrait else source_size.x*.5
 		fallback_atlas.region=Rect2(Vector2(clampf(cx-fw*.5,0.,source_size.x-fw),(source_size.y-fh)*.5),Vector2(fw,fh))
-	set_meta("r122_title_layout",{"actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"portrait":portrait,"actual_web_css_measured":area.actual_web_css_measured,"logical_target_minimum":touch,"actual_geometry_hold":false,"one_direct_start_button":title_new.pressed.get_connections().size()==1,"default_four_start":r158_modes.chosen==4,"records_secondary":true,"r158_inline_mode_layout":true,"r306_single_native_battlefield_deck":true,"r306_columns":spec.columns})
+	set_meta("r122_title_layout",{"actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"portrait":portrait,"actual_web_css_measured":area.actual_web_css_measured,"logical_target_minimum":touch,"actual_geometry_hold":false,"one_direct_start_button":title_new.pressed.get_connections().size()==1,"default_four_start":r158_modes.chosen==4,"records_secondary":true,"r158_inline_mode_layout":true,"r306_single_native_battlefield_deck":true,"r306_columns":spec.columns,"native_cinematic_rail":landscape_rail,"physical_text_scale":text_scale})
 	if is_instance_valid(records_modal):_layout_records()
 	return true
 
@@ -208,6 +243,11 @@ func _layout():
 	var safe:Rect2=area.rect
 	if not safe.has_area():return
 	if _r306_layout_battlefield(area):return
+	# Reset derived title appearance on fallback/resize; no stale alpha or
+	# font scaling leaks into the original single-mode route.
+	r158_modes.r306_text_scale=1.
+	shade_texture.gradient.colors=PackedColorArray([Color("#0c1512e8"),Color("#0c1512a8"),Color("#10191214"),Color("#10191200")])
+	shade_texture.gradient.offsets=PackedFloat32Array([0.,.31,.66,1.])
 	mode_name.show();mode_meta.show()
 	var x:=safe.position.x
 	var y:=safe.position.y
