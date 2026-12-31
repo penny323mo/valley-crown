@@ -1,0 +1,10 @@
+# R366 integrated product source only
+
+Exact actual R361 official Godot 4.6.3 import is the base (13 direct checks, all 1201 UID and 810 existing import files unchanged after the R359 indentation HOLD). Four independent bounded candidate lanes compose to seven existing source files. All exact forward/reverse per-file patches replayed byte-for-byte, no overlap, new imports, raw assets, or UID paths. Before source seal, the architecture lane corrected two mixed-indentation lines; original pre-composition HOLD retained without claiming engine execution.
+
+- Six-player terrain: genuine existing original CC0 2K grass/path and matching normals, calibrated material response and twin-track contrast; no new terrain geometry or rules, original roughness absent.
+- Paid visible barracks: 62 exact authored slate roof and 202 exact wooden door triangles with six genuine 2K original CC0 color/normal/ARM maps; donor hierarchy, team tint, collision, fog and legal footprint preserved. No extra asset transfer or upload expected; actual binding pending.
+- Six-player cavalry: authentic existing 10,444-triangle horse, 8,808 coat triangles using original authored 2K PBR maps, original rig/pose/rider/weapon/native authority retained, at most two close current visible owned horses. Remaining tack and rider explicitly not HD.
+- Paid AI economy: existing productive paid one-worker woodlot contributes authenticated actual remaining/collector to advance assessment; wood-deficit alternative issues actual normal paid market orders while respecting reserves, delay, visibility, affordability and existing policy. No free resources.
+
+No R366 actual parser, import, export, screenshot, hosted release or phone test claimed. Next exact import must consume the separately sealed recipe and current source receipts, with actual free storage guard. Only one actual official export and next meaningful native compact-paid-barracks/spear witness if qualified. Historical R359 failure and R361 actual receipts are independent evidence, not proof of R366 changes.

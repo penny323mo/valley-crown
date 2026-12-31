@@ -1,0 +1,76 @@
+{
+  "schema": "vc-r366-barracks-architecture-original-roof-door-source/1",
+  "status": "SOURCE_ONLY",
+  "exact_parent_source": "/workspace/scratch/539b1a9434de/vc-r358-integrated-private-source/project/frontier_r345_six_paid_barracks_masonry.gd",
+  "base_sha256": "d35712a42c039b6d2e8c130034a0fb1ec3794620e000c0580277fce31298b864",
+  "candidate_sha256": "ea001e800d7340bb0e32dde2620a4e63ef63da1f15c8453c4dd7a929a76e069a",
+  "patch_sha256": "d77442e6a74289b0c76eaf33328d44d560c60d23c0504ad105e89a01c9022fa9",
+  "changed_paths": [
+    "frontier_r345_six_paid_barracks_masonry.gd"
+  ],
+  "source_glb_sha256": "9ca9d9bcae9351937a7b13a0ea2ed5a0255fdd22712eb1e0a24b1b396f624fcf",
+  "source_credit": "\"Tithe Barn\" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0",
+  "roles": {
+    "Door_Wood": {
+      "triangles": 202,
+      "uv_degenerate_faces": 0,
+      "unaltered_uv_density_at_exact_world_scale": 4.4694980301587615,
+      "fallback_unaltered_uv_density_at_world_scale_point145": 4.916447833174638,
+      "new_sampling_target_repeats_per_metre": 1.59,
+      "material_uv_scale": 0.355744647222391
+    },
+    "Tile_Red": {
+      "triangles": 62,
+      "uv_degenerate_faces": 0,
+      "unaltered_uv_density_at_exact_world_scale": 3.4850503150172454,
+      "fallback_unaltered_uv_density_at_world_scale_point145": 3.83355534651897,
+      "new_sampling_target_repeats_per_metre": 0.55,
+      "material_uv_scale": 0.1578169467539749
+    }
+  },
+  "verified_original_2k_map_files": {
+    "roof_slates_02_diff_2k.jpg.bin": {
+      "sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 1838933
+    },
+    "roof_slates_02_nor_gl_2k.jpg.bin": {
+      "sha256": "4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 2919261
+    },
+    "roof_slates_02_arm_2k.jpg.bin": {
+      "sha256": "2696f42f9d3d021ce32fa7999bbb0b1e33dab673a5df2a334214526d1d456193",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 788012
+    },
+    "medieval_wood_diff_2k.jpg.bin": {
+      "sha256": "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 3034644
+    },
+    "medieval_wood_nor_gl_2k.jpg.bin": {
+      "sha256": "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 2928634
+    },
+    "medieval_wood_arm_2k.jpg.bin": {
+      "sha256": "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2",
+      "width": 2048,
+      "height": 2048,
+      "bytes": 733544
+    }
+  },
+  "new_binary_files": 0,
+  "new_runtime_uploads": 0,
+  "mechanics_or_geometry_changed": false,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "physical_phone": false,
+  "limitations": "Existing R345 masonry path remains unchanged. R366 role bind requires all six already-loaded exact R360 original photo maps and inherited current 6P compact owned paid complete hall guard, no fake fallback. No parser/import/export/browser run in this isolated source prep. Source density and UV non-degeneracy proven offline; only runtime can establish actual quality."
+}

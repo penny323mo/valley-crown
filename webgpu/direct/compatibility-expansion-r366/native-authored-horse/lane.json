@@ -1,0 +1,40 @@
+{
+  "base_source_recipe_sha256": "03e85d2b978819e50d6ea46e7d5c69b798c57c6cd2e12d6428107de428495d3d",
+  "files": {
+    "frontier_r219_native_horse_detail.gd": {
+      "after": "3e564c7dc3cef8abba12a25b7c07af36ce79eb652258d095ee862ef5e55abc70",
+      "before": "9a22a2f08abdd0ae4233f385f0d67aeb92f449981b596c803aeb667ce540aeaa",
+      "from": "vc-r366-unit-art-prep/frontier_r219_native_horse_detail.gd"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "04b78d34d251c3baec54d5d59685570eb60623ddf5819bdbfa661f952c27b5be",
+      "before": "44f2c123275b565088d0bc695999686ba081f0f4b602fcd6bcd693a2eb5ec61a",
+      "from": "vc-r366-unit-art-prep/frontier_r46_parallel_fronts_view.gd"
+    }
+  },
+  "guard_pins": {
+    "art/native-r219-mounted/LICENSE-MESH2MOTION-CC0.MD": "52fec1c484df708c16b4c27b2bf0d7f0d3994105c57adc4b9e6f95bcfd9de65f",
+    "art/native-r219-mounted/MOUNTED-SOURCE-LICENSE-CLOSURE.json": "afbc5969d40a3c6da1a78c46342961919b5e3f6ace8b218d92af625f751dea47",
+    "art/native-r219-mounted/SOURCE-CREDITS.md": "21a7e303473579536ae921c40bac4c70b591ddd4d00b8bf99ea0495c4522b92a",
+    "art/native-r219-mounted/original-author-horse-lod1.glb": "50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70",
+    "art/native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png": "a21a240903f2a25ed1b8be174e8aa1085d47ea89ccb063c4734b188454f384e6",
+    "art/native-r219-mounted/original-author-horse-lod1_authored-coat-normal.png": "de653298e8adc7d4e5cb7e2ad7280d8762ef0c152e6152686c030464c0143475",
+    "art/native-r219-mounted/original-author-horse-lod1_authored-coat-rough-metal.png": "1fc78c678f88e57479b71f75f080d00fe07e9d12852998f756954c75409f7e06",
+    "frontier_horse_sculpt.gd": "c37bafd042c592e167c852cd325d810f4c477e16655a075af9b792cff74d1d87",
+    "frontier_mount.gd": "b67cee7b1581b8c610448e770109f111f52cdcbe6ea969328cf47154ede1410d",
+    "frontier_r46_parallel_fronts_scope.gd": "1c1a4ec4c3a3aa9e8ebe80d4650e45db5cbf7c28dfd6754a6ccfbe1d82f36ffb",
+    "frontier_units.gd": "01cc4ca2651fcfb1eb7d8d6500cbcf980ca4440b2012a59e78d166bc7792082c"
+  },
+  "import_guard_pins": {
+    ".godot/imported/original-author-horse-lod1.glb-6c79d06d4920e38f125c67b92b67f281.scn": "bcf54567960b66a105548886de6303a68efc2dc6aff207f8200d58b4e57a42a8",
+    ".godot/imported/original-author-horse-lod1_authored-coat-basecolor.png-04ead86a8eb3426a51a1f00097cfa8e2.ctex": "058763140bbdd1ce5bd11ed8a740edf58a107a7211ec4e373dcba7deefdcdeef",
+    ".godot/imported/original-author-horse-lod1_authored-coat-normal.png-e5b87fab3aa2ceca17199dded9093ee1.ctex": "fc56ffa8f36c6a8967bf927268d0ee6a8c6d5061ba044ebcc3859c6b06623205",
+    ".godot/imported/original-author-horse-lod1_authored-coat-rough-metal.png-e680ef6e950c474481c296ec255d8104.ctex": "d2e17668fabb993912f99fb9bb6f6970148b98518c39e94707e9fcb922b33643"
+  },
+  "lane": "R366 exact native six-player close authenticated original horse coat and gait, 10,444 authored tris and 8,808 three true original 2K coat role tris, original native rider/weapon/selection/pose authority retained; source-only",
+  "patch": "vc-r366-unit-art-prep/source.patch",
+  "patch_sha256": "a1e56df19b5f8da3bb96032f38fab1357feb0a4cb736a949284b4b2ed3bf8dce",
+  "receipt": "vc-r366-unit-art-prep/source-receipt.json",
+  "receipt_sha256": "390a7d4aa03672848ac205604f379ffac6d6f811c536bc95f038185518c3ec6e",
+  "source_only": true
+}

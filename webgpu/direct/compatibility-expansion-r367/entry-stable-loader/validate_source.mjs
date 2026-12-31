@@ -1,0 +1,24 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const D=path.dirname(fileURLToPath(import.meta.url));
+const read=n=>fs.readFileSync(path.join(D,n),'utf8');
+const helper=read('chunk-assembly.mjs');
+const current=JSON.parse(read('chunk-plan.json'));
+const prior=JSON.parse(read('../vc-r366-r361-chunk-cache-source-prep/prior-r354-chunk-plan.json'));
+const m=JSON.parse(read('candidate/native-only-manifest.json'));
+const latest=JSON.parse(read('latest-selector.candidate.json'));
+const ctx=vm.createContext({ck:(ok,m)=>{if(!ok)throw Error(m);},current,prior,pack:m.pack});
+const report=vm.runInContext(helper+`
+const check=(c,p)=>{try{validateChunkPlan(c,p);return true;}catch{return false;}};
+const corrupt={...current,chunks:current.chunks.map((r,i)=>i===3?{...r,offset:r.offset+1}:r)};
+({new_schema_exact_accepted:check(current,pack),old_schema_exact_accepted:check(prior,{sha256:prior.whole_sha256,bytes:prior.whole_bytes}),corrupt_offset_rejected:!check(corrupt,pack),unknown_schema_rejected:!check({...current,schema:'unknown'},pack),concurrency_limit:CHUNK_CONCURRENCY});
+`,ctx);
+if(!Object.values(report).every(v=>v===true||v===2))throw Error('source validator failed');
+if(latest.manifest_bytes>131072||latest.manifest_bytes!==Buffer.byteLength(read('candidate/native-only-manifest.json')))throw Error('selector manifest cap');
+if(JSON.stringify(m.pack_chunks)!==JSON.stringify(current))throw Error('exact current plan embedded');
+if(!helper.includes('const pack=new ArrayBuffer(p.bytes)')||!helper.includes('Promise.allSettled')||!helper.includes('controller.abort()')||!helper.includes('await sha(pack)===p.sha256'))throw Error('required same-buffer and abort/whole checks absent');
+report.actual_plan_validation_only=true;
+report.actual_network=false;report.actual_browser=false;
+console.log(JSON.stringify(report,null,2));

@@ -1,0 +1,121 @@
+{
+  "actual_engine_executed": false,
+  "actual_import": false,
+  "actual_materialization": false,
+  "actual_raster": false,
+  "actual_source_only_indentation_audit": {
+    "frontier_r135_parallel_growth.gd": {
+      "after": {
+        "mixed": 0,
+        "space": 0,
+        "tab": 99
+      },
+      "before": {
+        "mixed": 0,
+        "space": 0,
+        "tab": 65
+      }
+    },
+    "frontier_r142_six_materials.gd": {
+      "after": {
+        "mixed": 0,
+        "space": 0,
+        "tab": 71
+      },
+      "before": {
+        "mixed": 0,
+        "space": 0,
+        "tab": 68
+      }
+    },
+    "frontier_r219_native_horse_detail.gd": {
+      "after": {
+        "mixed": 0,
+        "space": 345,
+        "tab": 0
+      },
+      "before": {
+        "mixed": 0,
+        "space": 262,
+        "tab": 0
+      }
+    },
+    "frontier_r345_six_paid_barracks_masonry.gd": {
+      "after": {
+        "mixed": 0,
+        "space": 0,
+        "tab": 257
+      },
+      "before": {
+        "mixed": 0,
+        "space": 0,
+        "tab": 138
+      }
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after": {
+        "mixed": 0,
+        "space": 0,
+        "tab": 686
+      },
+      "before": {
+        "mixed": 0,
+        "space": 0,
+        "tab": 663
+      }
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": {
+        "mixed": 0,
+        "space": 0,
+        "tab": 620
+      },
+      "before": {
+        "mixed": 0,
+        "space": 0,
+        "tab": 618
+      }
+    }
+  },
+  "available_workspace_at_seal_bytes": 275148800,
+  "base_pins": {
+    "actual-full-files.json": "ba2b55c40b31f6eee1f372300c05f3efbabfb4674f92b724f70b71c398f2eb50",
+    "actual-import-files.json": "d98e491c274cb36d5252573116f5f383751832594845eb97d543038d19bbdffb",
+    "actual-import-receipt.json": "176d2a89efaf241de08099160de4e939018b50b2fdc0f218b9555d23c5d6e9d1",
+    "actual-source-files.json": "d7396a67514c9530ca0c560c6ba33e731ca0e62c2ddf52961c8ebbc20d01acc2",
+    "actual-uid-cache.bin": "7a1a6294dcb2a80948f0f8937d126332e7e49d72adecce186b59fdec9b518588",
+    "actual-uid-path-map-files.json": "847b9a2f96e034deea957bc44f20bbc1618e02fbef661af8627342f24ebf7174",
+    "source-receipt.json": "ed4058cf57bb17e25a4b77c3ba8f13c76b2e0a47626e934c73f8a582a3e0d95d"
+  },
+  "compose_receipt_sha256": "4da2b9c940bd21477bcd1f69e2d81bfe77f4cf64915878d9c8d3a5a69fcd96ed",
+  "full_files_sha256": "90685095dba550841f2742ae2986b8508e3f2c64c06ad4037b43b010bf68c4fc",
+  "import_files_sha256": "d98e491c274cb36d5252573116f5f383751832594845eb97d543038d19bbdffb",
+  "materialize_sha256": "e32f49bd4e909b60e479cf82771d5146353fd48165a4c565ef940803daa32b84",
+  "minimum_workspace_clone_bytes": 197749332,
+  "new_raw_paths": 0,
+  "new_source_paths": 0,
+  "new_uid_paths": 0,
+  "public": false,
+  "required_direct_parser_checks": [
+    "frontier_r121_native_match_router.gd",
+    "frontier_r135_parallel_growth.gd",
+    "frontier_r142_six_materials.gd",
+    "frontier_r219_native_horse_detail.gd",
+    "frontier_r345_six_paid_barracks_masonry.gd",
+    "frontier_r46_parallel_fronts_ai.gd",
+    "frontier_r46_parallel_fronts_view.gd",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd"
+  ],
+  "runner_sha256": "4e5f7a125e4353b354c95c808e728c6a25c42ba0762b6a2ff5302d7793d69327",
+  "runtime_commands_permitted_only_after_future_fresh_guard": true,
+  "schema": "vc-r366-conditional-next-import-seal/1",
+  "seal_recipe_sha256": "ca69dcdd6f8ecc728f2532200feccdbdc40ad1fcc447e19e65740d193e451c0c",
+  "source_files_sha256": "fbd5004a8a8a4e822fd45f1f924cc948632a9b72bbda84a575bb1a3a4c29e241",
+  "source_only": true,
+  "verified_expected_counts": [
+    2667,
+    810,
+    3569,
+    1201
+  ]
+}

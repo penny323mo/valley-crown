@@ -1,0 +1,29 @@
+{
+  "base_actual_import_sha256": "176d2a89efaf241de08099160de4e939018b50b2fdc0f218b9555d23c5d6e9d1",
+  "files": {
+    "frontier_r135_parallel_growth.gd": {
+      "after": "2478eecedd566a35e32a6c4e395252d8f8d9bd6bbffb344aba9bb875322ea152",
+      "before": "34317af2cd405a6929f5e101fb4c04bc2eecd22ddc163b4061bf7b4865ef6487",
+      "from": "vc-r366-gameplay-prep/frontier_r135_parallel_growth.gd"
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after": "63388463656e5b04c73363436e846c6a7430a62cfaa60aae74d498f9dbb2e309",
+      "before": "e68224d2128c383bd8ce4c13648275e7bba28a1a2b875c74d61ce20ecee99cac",
+      "from": "vc-r366-gameplay-prep/frontier_r46_parallel_fronts_ai.gd"
+    }
+  },
+  "guard_pins": {
+    "frontier_r76_competitive_growth.gd": "f694b61a24aabec4e84e35872698baf8857c42c56828079484612bc2a834d6c7",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_team_match.gd": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+    "frontier_v35_civic_crossroads_food_access_match.gd": "7151c1aa9cb56ab54aac88f18f0d98133063ee06ce3459913ceb6ca644845e09",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "142033f53037a401de5ebf0cad6ced94668931b8351acbb34cb9e393bef6ac35"
+  },
+  "lane": "R366 six R218 native economy: authenticate managed timber for real paid growth, execute previously only-described affordable wood exchange via actual normal paid market order; source only",
+  "patch": "vc-r366-gameplay-prep/r366-native-managed-timber-market.patch",
+  "patch_sha256": "01b77b48b207fcf1fcfcad674d34e80593188e6a8a0d9ebbd32329138385dc39",
+  "receipt": "vc-r366-gameplay-prep/source-receipt.json",
+  "receipt_sha256": "49bfd0994b540f043c6f7434b76551df8fdfb41aecd28fcd3907455b1bd4d470",
+  "source_only": true
+}

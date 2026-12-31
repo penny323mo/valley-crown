@@ -1,0 +1,39 @@
+{
+  "actual_all_pass": false,
+  "actual_source_sha256": "3c9c57ce96cb7efd3af093217f40c3e40b292cae61eeb1878705c457d02bc931",
+  "candidate_overlay_receipt_sha256": "03e85d2b978819e50d6ea46e7d5c69b798c57c6cd2e12d6428107de428495d3d",
+  "checks": {
+    "frontier_r121_native_match_router.gd": {
+      "actual_error_free": true,
+      "exit": 0,
+      "log": "check-frontier_r121_native_match_router.gd.log",
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "actual_error_free": true,
+      "exit": 0,
+      "log": "check-frontier_r130_native_armored_spear.gd.log",
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "frontier_r293_six_woodland.gd": {
+      "actual_error_free": true,
+      "exit": 0,
+      "log": "check-frontier_r293_six_woodland.gd.log",
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "frontier_r301_six_native_hud.gd": {
+      "actual_error_free": true,
+      "exit": 0,
+      "log": "check-frontier_r301_six_native_hud.gd.log",
+      "sha256": "a9912b85473f126d3f4f63ec824170c828df3473a292f866dde86cafda5b66da"
+    },
+    "frontier_r351_six_keep_materials.gd": {
+      "actual_error_free": false,
+      "exit": 1,
+      "log": "check-frontier_r351_six_keep_materials.gd.log",
+      "sha256": "4a5a5e5a45ba5c2f2afc77b87bea8dddd5d7fc8e90e77b4eccedd1da31f4e81a"
+    }
+  },
+  "same_error_rerun": false,
+  "schema": "vc-r359-distinct-exact-direct-check/1"
+}

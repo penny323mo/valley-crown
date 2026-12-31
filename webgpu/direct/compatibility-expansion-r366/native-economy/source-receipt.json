@@ -1,0 +1,52 @@
+{
+  "actual_base": "R361 exact corrected R359/R360 official import",
+  "actual_import": false,
+  "actual_market_order_proof": false,
+  "actual_materialization": false,
+  "actual_paid_growth_proof": false,
+  "actual_parser": false,
+  "actual_runtime": false,
+  "base_actual_full_files_sha256": "ba2b55c40b31f6eee1f372300c05f3efbabfb4674f92b724f70b71c398f2eb50",
+  "base_actual_import_files_sha256": "d98e491c274cb36d5252573116f5f383751832594845eb97d543038d19bbdffb",
+  "base_actual_import_receipt_sha256": "176d2a89efaf241de08099160de4e939018b50b2fdc0f218b9555d23c5d6e9d1",
+  "base_actual_source_files_sha256": "d7396a67514c9530ca0c560c6ba33e731ca0e62c2ddf52961c8ebbc20d01acc2",
+  "base_source_receipt_sha256": "ed4058cf57bb17e25a4b77c3ba8f13c76b2e0a47626e934c73f8a582a3e0d95d",
+  "base_uid_records": 1201,
+  "composer_sha256": "f31e22d0f99211c1fae807f1d28c5026984f03ce87a5df3b90336bf41bdd7440",
+  "files": {
+    "frontier_r135_parallel_growth.gd": {
+      "after": "2478eecedd566a35e32a6c4e395252d8f8d9bd6bbffb344aba9bb875322ea152",
+      "before": "34317af2cd405a6929f5e101fb4c04bc2eecd22ddc163b4061bf7b4865ef6487",
+      "from": "vc-r366-gameplay-prep/frontier_r135_parallel_growth.gd"
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after": "63388463656e5b04c73363436e846c6a7430a62cfaa60aae74d498f9dbb2e309",
+      "before": "e68224d2128c383bd8ce4c13648275e7bba28a1a2b875c74d61ce20ecee99cac",
+      "from": "vc-r366-gameplay-prep/frontier_r46_parallel_fronts_ai.gd"
+    }
+  },
+  "guard_pins": {
+    "frontier_r76_competitive_growth.gd": "f694b61a24aabec4e84e35872698baf8857c42c56828079484612bc2a834d6c7",
+    "frontier_realm_ai.gd": "ab707df96024e765cc0582c6b17754ef4f4a9fd4c849fd10a8a34e6a8e1549c3",
+    "frontier_team_match.gd": "f634f1099c3e40c9c4fefa2e48a2c510f4f3f93b509692a30ff89498d208517a",
+    "frontier_v35_civic_crossroads_food_access_match.gd": "7151c1aa9cb56ab54aac88f18f0d98133063ee06ce3459913ceb6ca644845e09",
+    "frontier_v45_civic_parallel_fronts_geometry_candidate.gd": "47b99e69e76f259a3a64e99733187153652745e03929f0aed25c24fa5b2c2f23",
+    "frontier_v45_civic_parallel_fronts_match_candidate.gd": "142033f53037a401de5ebf0cad6ced94668931b8351acbb34cb9e393bef6ac35"
+  },
+  "limits": "Source analysis and exact forward/reverse patch byte comparisons (15 static checks) only. The R361 base passed official parser/import, but these R366 changes have NOT been parsed by Godot or tested in native/Web/phone. Need fresh exact actual successor import and one future bounded native AI witness with current real managed plantation or market stall, actual debit/order, arrival/worker and bank; no claim all five AI improves. The managed woodlot alone does not satisfy 2-slot timber gate, cannot promise sustained yields after 32-unit batch; no synthetic reseeding. Actual exchange still subject to native affordability/order and eventual delivery.",
+  "mechanisms": [
+    "Existing managed woodlot workers were included in inherited aggregate active/managed total while material_slots[1] omitted them. Count one real already-paid currently visible exclusive worker, completed live owned woodlot, exact paid native stock/site identity, previous true production and physical deposit, current home visible footprint and contact or actual carried origin, positive real remaining timber no greater than native batch. Add only timber material category within existing managed total; do not create free capacity; existing two wood slots threshold retained. Count same actual remaining and collector in R165 throughput, never double-count already counted cargo; all guard, food, native queue, army and fee rules remain unchanged.",
+    "Existing R186 optional wood-starvation branch recognized an affordable actual market quote and returned native_market_alternative without submitting any exchange. For exact R218 six-player identity only, after inherited priorities yield, all existing emergency/civic/ordinary security/forestry gates pass, no current wood market order and fully current owned completed market, require all nonwood reserves after actual quote and enough quoted future wood for next ordinary cost+claim. Invoke a single native market_trade, normal fee, native delayed order, no immediate wood granted, cadence 130 ticks after actual attempt. Record actual queue if accepted; no new market construction, fee, cap, actor, fog, or save schema. Historical R102 retains the original branch and existing receipts."
+  ],
+  "new_imports": 0,
+  "new_raw_assets": 0,
+  "new_source_paths": 0,
+  "new_uid": 0,
+  "patch": "vc-r366-gameplay-prep/r366-native-managed-timber-market.patch",
+  "patch_sha256": "01b77b48b207fcf1fcfcad674d34e80593188e6a8a0d9ebbd32329138385dc39",
+  "schema": "vc-r366-native-managed-timber-paid-market-source-only/1",
+  "source_only": true,
+  "static_check_count": 15,
+  "static_review_script_sha256": "57eafcc081836f032e03e631da4eda09b981e73eb3afdbcd88c8974519aa1850",
+  "static_review_sha256": "a98cbe5399c61ae0a38e4d133411b66f44f784136948a308d5d89333d00549cc"
+}

@@ -1,0 +1,73 @@
+{
+  "schema": "vc-r367-house-roof-completion-source/1",
+  "status": "SOURCE_ONLY",
+  "source_receipt_input": "vc-r361-six-paid-house-stages-browser-proof/receipt.json",
+  "actual_r361_browser_receipt_sha256": "921d96213a1594e3fa45e38b186a9aa863baf84dd9cd5c9d4785c0fee5cf9aa9",
+  "actual_observations": [
+    {
+      "tick": 218,
+      "frame": 227,
+      "next_probe": 224,
+      "last_roof_work_frame": -1,
+      "actual_original_source_state": 0,
+      "actual_current_footprint_visible": 13,
+      "actual_paid_site_id": 5,
+      "all_maps_loaded": false,
+      "actual_bound": false
+    },
+    {
+      "tick": 234,
+      "frame": 239,
+      "next_probe": 224,
+      "last_roof_work_frame": 238,
+      "actual_original_source_state": 1,
+      "actual_current_footprint_visible": 13,
+      "actual_paid_site_id": 5,
+      "all_maps_loaded": true,
+      "actual_bound": false,
+      "actual_original_pixels": [
+        128,
+        0,
+        32
+      ]
+    }
+  ],
+  "actual_root_cause_bounded": "At tick218 existing next-probe224 suppressed binder; by tick234 all three maps decoded without error but still prior material, last work frame238 vs observed239. Existing code returns after every load including final, requiring a fourth separate eligible frame to bind. No source/map mismatch or later bind failure proven: native fog witness stopped independently.",
+  "source_change": "Bounded watch of own current fully visible unfinished houses; at most 8, no raw texture load until original completed visible native role admission. Wake from idle probe only when an actual completed mounted onscreen house observed; final map decode may immediately bind on same deferred art operation after rechecking exact original eligibility, model, slot, material, mesh, pose, layers and shadow. One decode per frame, no geometry change, no second load, no wait.",
+  "exact_parent_source": "vc-r361-integrated-private-source/project/frontier_r341_six_house_thatch.gd",
+  "base_sha256": "cfab3f796f009fd1e48d466ff1dd0662867387e357b6fb3d3080ec6ff2c68ad9",
+  "candidate_sha256": "b3f83072f2218df13fcc097519299d1a0189b49372997e730b082197eae24449",
+  "patch_sha256": "4c1b9329b1709194f9573ad33841079c71be17f1eebfa3d84a8de9cf9199ce87",
+  "changed_paths": [
+    "frontier_r341_six_house_thatch.gd"
+  ],
+  "original_2k_maps_verified": {
+    "thatch_roof_angled_diff_2k.jpg.bin": {
+      "sha256": "dd544436986e9be6ae80996fbd132c67b38c81e8ed1b7c4384a961efe87460b7",
+      "bytes": 3225496,
+      "width": 2048,
+      "height": 2048
+    },
+    "thatch_roof_angled_nor_gl_2k.jpg.bin": {
+      "sha256": "e7b71772b830fb1a45f82cb796ace9233e5c331f4c3410aba142d8c69a8710e0",
+      "bytes": 5097746,
+      "width": 2048,
+      "height": 2048
+    },
+    "thatch_roof_angled_arm_2k.jpg.bin": {
+      "sha256": "1d843bd2cf4476d1ae00c55a5d43a8a29a2dbc6e2215779bb51cee957f5893e7",
+      "bytes": 3201145,
+      "width": 2048,
+      "height": 2048
+    }
+  },
+  "source_original_role_triangles": 284,
+  "original_identity_scope_ready_candidate_unchanged": true,
+  "actual_r361_later_fog_hold_not_reclassified": true,
+  "new_raw_assets": 0,
+  "new_uid_paths": 0,
+  "actual_material_bound": false,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "physical_phone": false
+}

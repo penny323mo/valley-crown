@@ -1,0 +1,45 @@
+{
+  "actual_parser": false,
+  "actual_runtime": false,
+  "arithmetic_examples_not_runtime": {
+    "finite_32_woodlot_24_shortage_24_floor_32": {
+      "new": true,
+      "old": false
+    },
+    "managed_population_bound": [
+      1,
+      2
+    ],
+    "native_quotes_40_paid_to_wood": {
+      "food": 30,
+      "iron": 60
+    },
+    "one_finite_wood_slot_plus_one_qualified_managed_wood_slot": [
+      2,
+      2
+    ],
+    "zero_finite_wood_slots_even_with_one_woodlot": [
+      2,
+      1
+    ]
+  },
+  "checks": {
+    "existing_priorities_and_native_pay_calls_preserved": true,
+    "finite_stock_and_existing_growth_requirements_untouched": true,
+    "managed_category_total_bounded": true,
+    "managed_real_remaining_and_existing_collector_only": true,
+    "managed_timber_only_adds_category": true,
+    "market_credit_not_claimed_at_order": true,
+    "market_reserve_preserves_other_nonwood": true,
+    "native_market_alternative_old_no_command": true,
+    "native_market_native_pay_and_delayed_queue": true,
+    "native_plantation_batch_is_32": true,
+    "native_plantation_has_one_worker_guard": true,
+    "native_woodlot_delivery_credited_only_after_physical_cargo": true,
+    "new_market_orders_once_after_all_old_gates": true,
+    "patch_roundtrip_restored_frontier_r135_parallel_growth.gd": true,
+    "patch_roundtrip_restored_frontier_r46_parallel_fronts_ai.gd": true
+  },
+  "count": 15,
+  "schema": "r366-native-timber-market-static-review/1"
+}

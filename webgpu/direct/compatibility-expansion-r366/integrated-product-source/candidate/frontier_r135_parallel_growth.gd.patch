@@ -1,0 +1,60 @@
+--- a/frontier_r135_parallel_growth.gd
++++ b/frontier_r135_parallel_growth.gd
+@@ -17,8 +17,48 @@
+ # virtual crop sentinel amount, forecast yield, new worker or new bank.
+ # Keep inherited total slots, active/assigned, nodes and wood/iron
+ # material slots byte-for-byte; R102 and all other modes are untouched.
++# R366: authenticate ONE already-paid and actually producing native
++# timber plantation worker. The native plantation is single-worker;
++# neither its 32-unit batch nor hypothetical reseed creates new slots.
++# No second worker, virtual harvest, distant or invisible job is counted.
++func r366_managed_timber(g,seat:int,p:Dictionary)->Dictionary:
++	if not g.has_method("r218_identity") or not g.r218_identity() or not g.realm_forestry_enabled() or seat<0 or seat>=6 or p.seat!=seat:return {}
++	if int(p.get("managed_wood_delivered",0))<=0:return {}
++	var index:int=g.woodlot_site(seat)
++	if index<0 or index>=g.sites.size():return {}
++	var site:Dictionary=g.sites[index]
++	if not g._visible(seat,site.pos) or not g.home_survey[seat].has(site.pos):return {}
++	if site.owner!=seat or site.kind!="woodlot" or not site.done or site.hp<=0. or site.get("replanting",false) or not site.has("timber"):return {}
++	var mask:Array=g.site_footprint("woodlot",site.pos)
++	if mask.is_empty() or not mask.all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return {}
++	var node:int=site.timber
++	if node<0 or node>=g.stock.size():return {}
++	var n:Dictionary=g.stock[node]
++	if not g._visible(seat,n.pos) or n.id!=node or n.pos!=site.pos or n.owner!=seat or n.kind!=1 or n.source>=0:return {}
++	if n.get("woodlot_site",-1)!=index or n.get("woodlot_owner",-1)!=seat or int(n.get("generation",0))<1 or int(n.get("produced",0))<=0:return {}
++	if n.left<=0 or n.left>g.WOODLOT_BATCH:return {}
++	var ids:Array[int]=[]
++	for id:int in p.worker_ids:
++		var a:Dictionary=g.people.get(id,{})
++		if a.is_empty() or a.seat!=seat or a.kind!="worker" or a.hp<=0. or a.mode!="gather" or a.job!=node:continue
++		ids.append(id)
++	if ids.size()!=1:return {} # Native exclusive assignment, fail closed.
++	var actor:Dictionary=g.people[ids[0]]
++	if not g._visible(seat,actor.pos) or not g.home_survey[seat].has(actor.pos):return {}
++	if actor.phase=="seek":
++		if actor.cargo!=0 or not actor.goal in g.site_contact("woodlot",site.pos) or not g.home_survey[seat].has(actor.goal) or not g._visible(seat,actor.goal) or not g._free(actor.goal):return {}
++	elif actor.phase=="deliver":
++		if actor.cargo<=0 or actor.material!=1 or actor.get("woodlot_origin",-1)!=node:return {}
++	else:return {}
++	return {"worker":ids[0],"node":node,"site":index,"remaining":int(n.left),"generation":int(n.generation),"produced":int(n.produced),"phase":String(actor.phase)}
++
+ func _stock(g,seat:int,p:Dictionary)->Dictionary:
+ 	var result:Dictionary=super._stock(g,seat,p)
++	# The inherited total/active census already included managed labour.
++	# Credit only its real timber material category, never extra capacity.
++	var managed_timber:Dictionary=r366_managed_timber(g,seat,p)
++	var timber_slots:int=1 if not managed_timber.is_empty() and int(result.managed)>0 else 0
++	result.material_slots[1]+=timber_slots
+ 	if not g.has_method("r218_identity") or not g.r218_identity() or not g.estate_enabled() or seat<0 or seat>=6 or p.seat!=seat:return result
+ 	var capacity:int=g.farm_capacity()
+ 	if capacity!=2 or p.crop_delivered<=0:return result
+@@ -46,7 +86,7 @@
+ 	# The inherited managed count includes confirmed active farm and
+ 	# woodlot workers. Never add more than that real already-counted
+ 	# capacity and never count prospective empty farm positions.
+-	result.material_slots[0]+=mini(paid_food_slots,int(result.managed))
++	result.material_slots[0]+=mini(paid_food_slots,maxi(0,int(result.managed)-timber_slots))
+ 	return result
+ 
+ func _house(g,seat:int,p:Dictionary,workers:Array,reserve:Array,work:Dictionary,target:int,accepted:Callable)->bool:

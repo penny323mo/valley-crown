@@ -1,0 +1,10 @@
+{
+  "new_schema_exact_accepted": true,
+  "old_schema_exact_accepted": true,
+  "corrupt_offset_rejected": true,
+  "unknown_schema_rejected": true,
+  "concurrency_limit": 2,
+  "actual_plan_validation_only": true,
+  "actual_network": false,
+  "actual_browser": false
+}

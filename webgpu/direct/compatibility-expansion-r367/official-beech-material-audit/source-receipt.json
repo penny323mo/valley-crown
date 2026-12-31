@@ -1,0 +1,204 @@
+{
+  "schema": "vc-r367-current-beech-original-material-ceiling/1",
+  "source_page": "https://tevy.dev/models/european-beech",
+  "official_metadata_url": "https://tevy.dev/models/european-beech.json",
+  "official_license": "CC0-1.0",
+  "official_metadata_local_sha256": "169703434cb2784e44de5a85b1476db350e038ba29cb8346a97fb33d905a9227",
+  "official_lod_rows": [
+    {
+      "lod": 0,
+      "official_path": "https://tevy.dev/models/european-beech/v1/lod0.glb",
+      "bytes": 3477372,
+      "sha256": "f0dc876f2eaebc9ee71777e3f459f9e0d4e5b70996e402db4b435d99d09fc526",
+      "original_images": [
+        {
+          "name": "beech_bark_normal",
+          "sha256": "b2880306372846d338910d7c7e27ea4a787dbb52ab1fc7034ea726d1c590a30c",
+          "bytes": 459597,
+          "original_dimensions": [
+            512,
+            1024
+          ],
+          "original_mip_levels": 11
+        },
+        {
+          "name": "beech_bark_color",
+          "sha256": "8f483011242a0c145b9c39bd6700715ea633547f100100227411833216ea7c87",
+          "bytes": 955796,
+          "original_dimensions": [
+            1024,
+            2048
+          ],
+          "original_mip_levels": 12
+        },
+        {
+          "name": "beech_leaves_normal",
+          "sha256": "50496e25c3c9188227895f4ab10f7e2f1c711c1416af2a9561a642919e4b71fb",
+          "bytes": 143560,
+          "original_dimensions": [
+            512,
+            512
+          ],
+          "original_mip_levels": 10
+        },
+        {
+          "name": "beech_leaves_color",
+          "sha256": "9bb469c5d0b04a2fa3c3871510ccc63e6bdb1d62c2d95f970592fddc8ebf612f",
+          "bytes": 986498,
+          "original_dimensions": [
+            2048,
+            2048
+          ],
+          "original_mip_levels": 12
+        }
+      ],
+      "original_materials": [
+        {
+          "material": "beech_bark",
+          "roughness_factor": 0.699999988079071,
+          "metallic_factor": 0,
+          "texture_bindings": {
+            "baseColorTexture": {
+              "image": "beech_bark_color",
+              "texcoord": 0,
+              "normal_scale": null
+            },
+            "normalTexture": {
+              "image": "beech_bark_normal",
+              "texcoord": 0,
+              "normal_scale": 1
+            }
+          }
+        },
+        {
+          "material": "beech_twig",
+          "roughness_factor": 0.699999988079071,
+          "metallic_factor": 0,
+          "texture_bindings": {
+            "baseColorTexture": {
+              "image": "beech_bark_color",
+              "texcoord": 0,
+              "normal_scale": null
+            },
+            "normalTexture": {
+              "image": "beech_bark_normal",
+              "texcoord": 0,
+              "normal_scale": 1
+            }
+          }
+        },
+        {
+          "material": "beech_leaves",
+          "roughness_factor": 0.6499999761581421,
+          "metallic_factor": 0,
+          "texture_bindings": {
+            "baseColorTexture": {
+              "image": "beech_leaves_color",
+              "texcoord": 0,
+              "normal_scale": null
+            },
+            "normalTexture": {
+              "image": "beech_leaves_normal",
+              "texcoord": 0,
+              "normal_scale": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "lod": 2,
+      "official_path": "https://tevy.dev/models/european-beech/v1/lod2.glb",
+      "bytes": 450368,
+      "sha256": "f52e44fc1de7bcd31c1eb6a2cdcd509e5fae18d7ab2162f89d1bdbe17eac5f00",
+      "original_images": [
+        {
+          "name": "beech_bark_normal_128",
+          "sha256": "b0635a1c14c21c16408c6c6b528b3887cf89fe9aa81921e0b23da6a799f95fa3",
+          "bytes": 24938,
+          "original_dimensions": [
+            128,
+            256
+          ],
+          "original_mip_levels": 9
+        },
+        {
+          "name": "beech_bark_color_128",
+          "sha256": "31cee7af452298525c3e94879292a0eec69ae6f281aa0adc6baa3f726cb3af9f",
+          "bytes": 26112,
+          "original_dimensions": [
+            128,
+            256
+          ],
+          "original_mip_levels": 9
+        },
+        {
+          "name": "beech_leaves_normal",
+          "sha256": "50496e25c3c9188227895f4ab10f7e2f1c711c1416af2a9561a642919e4b71fb",
+          "bytes": 143560,
+          "original_dimensions": [
+            512,
+            512
+          ],
+          "original_mip_levels": 10
+        },
+        {
+          "name": "beech_leaves_color_512",
+          "sha256": "e188d6c701d8a19cac7bc4977611f14c7bdf7b4ca452aadcb242c458234ee998",
+          "bytes": 109331,
+          "original_dimensions": [
+            512,
+            512
+          ],
+          "original_mip_levels": 10
+        }
+      ],
+      "original_materials": [
+        {
+          "material": "beech_bark_lod2",
+          "roughness_factor": 0.699999988079071,
+          "metallic_factor": 0,
+          "texture_bindings": {
+            "baseColorTexture": {
+              "image": "beech_bark_color_128",
+              "texcoord": 0,
+              "normal_scale": null
+            },
+            "normalTexture": {
+              "image": "beech_bark_normal_128",
+              "texcoord": 0,
+              "normal_scale": 1
+            }
+          }
+        },
+        {
+          "material": "beech_leaves_lod2",
+          "roughness_factor": 0.800000011920929,
+          "metallic_factor": 0,
+          "texture_bindings": {
+            "baseColorTexture": {
+              "image": "beech_leaves_color_512",
+              "texcoord": 0,
+              "normal_scale": null
+            },
+            "normalTexture": {
+              "image": "beech_leaves_normal",
+              "texcoord": 0,
+              "normal_scale": 1
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "live_leaf_normal_png": {
+    "path": "vc-r358-integrated-private-source/project/art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png",
+    "sha256": "66f94976892fc9c3ac58ad220238a4672f8b511c101d8bedde438b0524c199bd",
+    "pixels": [
+      512,
+      512
+    ]
+  },
+  "conclusion": "Pinned authentic LOD0 provider original leaves normal remains 512x512; original bark normal 512x1024; original color leaf 2048-square and bark 1024x2048; roughness is authored scalar only, no original roughness maps. Current native qualified maps already match the exact authored v1 LOD0 image dimensions for the four texture roles; LOD1 is not byte-inspected. A generic alternative bark or leaf map is not the same authored UV/material and must not be represented as matching. No matching higher-resolution original found; no replacement, no upsampling, no downloads, no engine.",
+  "lod1_status": "Official metadata lists 17,674 triangles and 1,139,112 B, but LOD1 has not been byte-inspected here. Highest-detail original LOD0 and current LOD2 have byte-identical 512-square leaf KTX2 normal."
+}

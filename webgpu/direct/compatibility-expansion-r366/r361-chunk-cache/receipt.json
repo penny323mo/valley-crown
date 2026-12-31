@@ -1,0 +1,50 @@
+{
+  "actual_ci": false,
+  "actual_current_plan_sha256": "e11cc11addaa99edc9f3a438192a5b98bdd0bc024138ce73bbdcbe013f0a1df4",
+  "actual_host_cache": false,
+  "actual_network": false,
+  "actual_phone": false,
+  "actual_prior_plan_sha256": "42bdc882c4c0119f9926523fe97d549f2829fab389dcffd7f44a9672accd4878",
+  "actual_public": false,
+  "actual_r361_export_sha256": "8bf8a2d7a4ed103130afb92b50569510801f3c77196c6ae55b7caf238c069655",
+  "actual_r361_stage_sha256": "357919b5c850d796c921866d48ad75535a785a0d95fc0c753a429cbb759d79f6",
+  "actual_readonly_reconstruction": true,
+  "actual_stream_reconstruction_sha256": "ce3de607292f668926cef228faf3827a52d84fa10f735519c7bd5fd0da32b635",
+  "anchor_comparison": {
+    "actual_network_reuse": false,
+    "current_cold_pack_bytes": 283159064,
+    "potential_warm_new_pack_bytes": 181426248,
+    "shared_bytes": 101732816,
+    "shared_fraction": 0.35927797811904055,
+    "shared_hash_and_size_count": 27
+  },
+  "files": {
+    "actual-stream-reconstruction-receipt.json": {
+      "bytes": 14964,
+      "sha256": "ce3de607292f668926cef228faf3827a52d84fa10f735519c7bd5fd0da32b635"
+    },
+    "chunk-plan.json": {
+      "bytes": 10258,
+      "sha256": "e11cc11addaa99edc9f3a438192a5b98bdd0bc024138ce73bbdcbe013f0a1df4"
+    },
+    "derive.py": {
+      "bytes": 9629,
+      "sha256": "1b581b2f9747db637505d01d57c1320b75ac074c04e27c7f40fc34634039f58c"
+    },
+    "prior-r354-chunk-plan.json": {
+      "bytes": 10258,
+      "sha256": "42bdc882c4c0119f9926523fe97d549f2829fab389dcffd7f44a9672accd4878"
+    }
+  },
+  "fixed64_comparison": {
+    "actual_network_reuse": false,
+    "current_cold_pack_bytes": 283159064,
+    "potential_warm_new_pack_bytes": 283159064,
+    "shared_bytes": 0,
+    "shared_fraction": 0.0,
+    "shared_hash_and_size_count": 0
+  },
+  "prior_anchor_method_sha256": "3c75910d33b5b70629aa5568fbc441194865fc6f12b2b2049f53224ac579c8db",
+  "schema": "vc-r366-r361-anchor-cache-readonly/1",
+  "source_only": true
+}

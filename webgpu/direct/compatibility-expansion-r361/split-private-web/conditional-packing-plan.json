@@ -1,0 +1,215 @@
+{
+  "absent_future_import_pin_gate_test_exit": 1,
+  "actual_base_r358_import_receipt_sha256": "4cd3c77c60138677d0fb9155d40a92261dfc93e52622adc5e7267934ed352086",
+  "actual_current_free_tmp_bytes": 496259072,
+  "actual_current_free_workspace_bytes": 388042752,
+  "actual_engine_export": false,
+  "actual_expected_source_ledger_sha256": "3c9c57ce96cb7efd3af093217f40c3e40b292cae61eeb1878705c457d02bc931",
+  "actual_gate_stopped_before_engine": true,
+  "actual_network": false,
+  "actual_raster": false,
+  "actual_raw_additional_bytes": 3707273,
+  "actual_runtime": false,
+  "actual_sealed_overlay_sha256": "03e85d2b978819e50d6ea46e7d5c69b798c57c6cd2e12d6428107de428495d3d",
+  "actual_source_imported": false,
+  "actual_source_materialized": false,
+  "actual_source_only_overlay_verified": true,
+  "actual_stage": false,
+  "actual_staged_original_slate_pair": [
+    {
+      "actual_candidate_import": false,
+      "actual_candidate_packed": false,
+      "actual_local_original_jpeg": true,
+      "actual_local_source_pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 788012,
+      "license": "CC0 1.0",
+      "path": "art/native-r80-paid-halls/roof_slates_02_arm_2k.jpg.bin",
+      "sha256": "2696f42f9d3d021ce32fa7999bbb0b1e33dab673a5df2a334214526d1d456193"
+    },
+    {
+      "actual_candidate_import": false,
+      "actual_candidate_packed": false,
+      "actual_local_original_jpeg": true,
+      "actual_local_source_pixels": [
+        2048,
+        2048
+      ],
+      "bytes": 2919261,
+      "license": "CC0 1.0",
+      "path": "art/native-r80-paid-halls/roof_slates_02_nor_gl_2k.jpg.bin",
+      "sha256": "4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e"
+    }
+  ],
+  "exact_cumulative_source_delta_against_last_packed_r354": {
+    "art/native-r80-paid-halls/roof_slates_02_arm_2k.jpg.bin": {
+      "expected_r359_source_sha256": "2696f42f9d3d021ce32fa7999bbb0b1e33dab673a5df2a334214526d1d456193",
+      "prior_actual_rf354_source_sha256": null
+    },
+    "art/native-r80-paid-halls/roof_slates_02_nor_gl_2k.jpg.bin": {
+      "expected_r359_source_sha256": "4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e",
+      "prior_actual_rf354_source_sha256": null
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "expected_r359_source_sha256": "9562864a3522921f2a62806f1d96ca977158a02f0981684ed8d4a48c64f0e2f3",
+      "prior_actual_rf354_source_sha256": "4895f414a5b8e37c48430742b84631ce98a9a3b7e443320ef1bc25c81aa192d3"
+    },
+    "frontier_r293_six_woodland.gd": {
+      "expected_r359_source_sha256": "cf3020623c0b47d1490a885bf7a2f615b7b05bc1c44f860b11ed0e1d510b5e25",
+      "prior_actual_rf354_source_sha256": "2ca6840944cd252ee82779ce5d6a08e3c03976406e0dd015fa9eb682fe0de889"
+    },
+    "frontier_r301_six_native_hud.gd": {
+      "expected_r359_source_sha256": "f90b185621a29d8900ebc25bf18c65be10ec823b188590ceeabf8707fba95775",
+      "prior_actual_rf354_source_sha256": "026ec78aec49027817e6961386c3705c593d5c58068454e43e534da4768a03b7"
+    },
+    "frontier_r316_six_worker_wool.gd": {
+      "expected_r359_source_sha256": "0a99eae56dd04e9b3b7395892a87f4296ab2bfc81e4a3b41a7e9252e46b7836c",
+      "prior_actual_rf354_source_sha256": "14db6899941419a0006160ddd8d5e7601bdde61dd838088ca1fcd33a0a586e6e"
+    },
+    "frontier_r341_six_house_thatch.gd": {
+      "expected_r359_source_sha256": "cfab3f796f009fd1e48d466ff1dd0662867387e357b6fb3d3080ec6ff2c68ad9",
+      "prior_actual_rf354_source_sha256": "3381a0b463499484e660fe512cd875edb211dbaf88c6fce8965c43afd8eeff20"
+    },
+    "frontier_r351_six_keep_materials.gd": {
+      "expected_r359_source_sha256": "e5a303fb4153e66063c2eaa29527e55b532d5979f2fd9552ac017b8103f8e275",
+      "prior_actual_rf354_source_sha256": "38fafb17eaff033777b7781dac73e80f1aca89a89e661561a58eb7c712eb052e"
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "expected_r359_source_sha256": "e68224d2128c383bd8ce4c13648275e7bba28a1a2b875c74d61ce20ecee99cac",
+      "prior_actual_rf354_source_sha256": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "expected_r359_source_sha256": "44f2c123275b565088d0bc695999686ba081f0f4b602fcd6bcd693a2eb5ec61a",
+      "prior_actual_rf354_source_sha256": "5cf3aa9814c70827fa89efb1ac5c6856fdd1119c86236eab21c3b4651f146eb5"
+    },
+    "frontier_realm_construction_art.gd": {
+      "expected_r359_source_sha256": "c791f6832d5651726bfd6fb6e7accf5bf170c8887da9468db4b363b2e035b308",
+      "prior_actual_rf354_source_sha256": "7c54a14742f68a024bba09bbe9e9b70a012ac38f5759779d05a16fc8cfdf5e54"
+    }
+  },
+  "exact_direct_r359_changes": {
+    "art/native-r80-paid-halls/roof_slates_02_arm_2k.jpg.bin": {
+      "after": "2696f42f9d3d021ce32fa7999bbb0b1e33dab673a5df2a334214526d1d456193",
+      "before": null,
+      "bytes": 788012,
+      "exact_forward_inverse": true,
+      "from": "vc-r359-keep-original-slate-prep/raw-originals/roof_slates_02_arm_2k.jpg.bin",
+      "lane": "actual original CC0 2048\u00b2 slate auxiliary .bin; source only, no import/UID",
+      "patch": null,
+      "patch_sha256": null
+    },
+    "art/native-r80-paid-halls/roof_slates_02_nor_gl_2k.jpg.bin": {
+      "after": "4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e",
+      "before": null,
+      "bytes": 2919261,
+      "exact_forward_inverse": true,
+      "from": "vc-r359-keep-original-slate-prep/raw-originals/roof_slates_02_nor_gl_2k.jpg.bin",
+      "lane": "actual original CC0 2048\u00b2 slate auxiliary .bin; source only, no import/UID",
+      "patch": null,
+      "patch_sha256": null
+    },
+    "frontier_r130_native_armored_spear.gd": {
+      "after": "9562864a3522921f2a62806f1d96ca977158a02f0981684ed8d4a48c64f0e2f3",
+      "before": "4895f414a5b8e37c48430742b84631ce98a9a3b7e443320ef1bc25c81aa192d3",
+      "bytes": 35654,
+      "exact_forward_inverse": true,
+      "from": "vc-r359-six-authored-spear-prep/frontier_r130_native_armored_spear.gd",
+      "lane": "R359 six current own paid Wardens spearman upgrades exact authored native retarget 5333tri +736 native grip/weapon, 4042 role-tris authentic original 2K leather/mail/fabric/iron; old body and selection unchanged on held scope, max2, shares exact existing worker materials, source-only",
+      "patch": "vc-r359-six-authored-spear-prep/source.patch",
+      "patch_sha256": "9e3ab4e317fab7790ee8904f537e165909226d02d4069fcd7e08db1f34e605e6"
+    },
+    "frontier_r293_six_woodland.gd": {
+      "after": "cf3020623c0b47d1490a885bf7a2f615b7b05bc1c44f860b11ed0e1d510b5e25",
+      "before": "33454c3f5d35763ce85330d7c425556ed8a8061e25f4df89d018bb043bdaf90b",
+      "bytes": 39778,
+      "exact_forward_inverse": true,
+      "from": "vc-r360-six-early-both-authored-groves/frontier_r293_six_woodland.gd",
+      "lane": "R360 two earlier native visible authored 5-tree groves 2K original leaf color with shared depth shader; actual eventual cap 57080 unchanged; interim old bark explicitly not final",
+      "patch": "vc-r360-six-early-both-authored-groves/source.patch",
+      "patch_sha256": "296ed4368dd2b934492621cef9444b4cd2163130fd51bc3821b8fcd84afa02ef"
+    },
+    "frontier_r301_six_native_hud.gd": {
+      "after": "f90b185621a29d8900ebc25bf18c65be10ec823b188590ceeabf8707fba95775",
+      "before": "026ec78aec49027817e6961386c3705c593d5c58068454e43e534da4768a03b7",
+      "bytes": 29673,
+      "exact_forward_inverse": true,
+      "from": "vc-r359-six-native-batch-production-prep/frontier_r301_six_native_hud.gd",
+      "lane": "R359 current six native paid batch training, add two/three of last explicitly queued role to current least-loaded visible compatible halls with full exact displayed cost, native train authority only and strict actual button/route/geometry/price revalidation",
+      "patch": "vc-r359-six-native-batch-production-prep/r359-six-native-batch-production.patch",
+      "patch_sha256": "f376771346a90e462170f73a4ab50c655a617dbfd0d5355d5e3eebc47896d7c5"
+    },
+    "frontier_r351_six_keep_materials.gd": {
+      "after": "e5a303fb4153e66063c2eaa29527e55b532d5979f2fd9552ac017b8103f8e275",
+      "before": "38fafb17eaff033777b7781dac73e80f1aca89a89e661561a58eb7c712eb052e",
+      "bytes": 31535,
+      "exact_forward_inverse": true,
+      "from": "vc-r360-keep-authored-partition-prep/frontier_r351_six_keep_materials.gd",
+      "lane": "R359 genuine 2K original slate colour/normal/ARM exact current Warden keep 94-triangle visible pitched roof, old 128 maps only changed within scope; source only + R360 actual R354 mesh-count HOLD proven: strict exact original eight + only verified R306 object-identical three authorized trim partition; retain original timber/iron material/UV gates and bounded actual first rejection; independent R359 slate unchanged",
+      "patch": "vc-r359-integrated-product-prep/frontier_r351_six_keep_materials.gd-combined.patch",
+      "patch_sha256": "1f1f4a1118e891e2fd7b442700a47661f352d8eb1c451d2157df9831ece70e4f",
+      "sequential_member_paths": [
+        {
+          "after": "eed01e685e92b290bf2870bb60b31496ed6e1ccb6a5db1a87e64eab9e09a59e6",
+          "before": "38fafb17eaff033777b7781dac73e80f1aca89a89e661561a58eb7c712eb052e",
+          "patch": "vc-r359-keep-original-slate-prep/source.patch",
+          "patch_sha256": "56dad7df0f1f431adaf928bcf7bf9f5c7e59b9390ae1b558d32eb1fd8bd6599d"
+        },
+        {
+          "after": "e5a303fb4153e66063c2eaa29527e55b532d5979f2fd9552ac017b8103f8e275",
+          "before": "eed01e685e92b290bf2870bb60b31496ed6e1ccb6a5db1a87e64eab9e09a59e6",
+          "patch": "vc-r360-keep-authored-partition-prep/source.patch",
+          "patch_sha256": "b9cb99e36cdb533898594d943d013d2b415034d41b2db2f9cf169fe64a6e7735",
+          "receipt": "vc-r360-keep-authored-partition-prep/source-receipt.json"
+        }
+      ]
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "after": "e68224d2128c383bd8ce4c13648275e7bba28a1a2b875c74d61ce20ecee99cac",
+      "before": "2a233a9dee969332f9f4ae33878b6233efa81d9e5e9d8d45ee7c5ecf6a82c78e",
+      "bytes": 45914,
+      "exact_forward_inverse": true,
+      "from": "vc-r359-gameplay-native-ai-maintenance-prep/frontier_r46_parallel_fronts_ai.gd",
+      "lane": "R359 exact six R218 native post-battle paid AI building maintenance; inherited paid/civic/combat priorities preserved, one spare worker and normal native begin_repair, no free health, current own visible sites and sufficient surplus; source only",
+      "patch": "vc-r359-gameplay-native-ai-maintenance-prep/r359-native-ai-maintenance.patch",
+      "patch_sha256": "f8f75c1cf4c5726d1152cc4c31fd719b68312f97924a0336c332991bdd842b1b"
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "after": "44f2c123275b565088d0bc695999686ba081f0f4b602fcd6bcd693a2eb5ec61a",
+      "before": "f9afaf67d590803de84116bbbf6ecb44062d02f284da2d3308d1d756e8ce98c3",
+      "bytes": 60969,
+      "exact_forward_inverse": true,
+      "from": "vc-r359-six-authored-spear-prep/frontier_r46_parallel_fronts_view.gd",
+      "lane": "R359 six current own paid Wardens spearman upgrades exact authored native retarget 5333tri +736 native grip/weapon, 4042 role-tris authentic original 2K leather/mail/fabric/iron; old body and selection unchanged on held scope, max2, shares exact existing worker materials, source-only",
+      "patch": "vc-r359-six-authored-spear-prep/source.patch",
+      "patch_sha256": "9e3ab4e317fab7790ee8904f537e165909226d02d4069fcd7e08db1f34e605e6"
+    }
+  },
+  "expected_actual_parse_check_count": 13,
+  "expected_changed_shader_count": 0,
+  "expected_compiled_count": 752,
+  "expected_existing_changed_compiled_count": 9,
+  "expected_existing_packed_imports": 405,
+  "expected_full_count": 3569,
+  "expected_import_count": 810,
+  "expected_new_compiled_count": 0,
+  "expected_raw_binary_count": 82,
+  "expected_raw_scoped_count": 151,
+  "expected_source_count": 2667,
+  "expected_total_shader_count": 45,
+  "expected_uid_count": 1201,
+  "future_actual_full_ledger_sha256": null,
+  "future_actual_import_receipt_sha256": null,
+  "future_actual_materialization_receipt_sha256": null,
+  "future_actual_pack_sha256": null,
+  "last_actual_pack_r354_export_receipt_sha256": "f75ce1fac153d47bbc0ce0299f2a5c919e29ac004da7ec3d80d220f637f21d32",
+  "last_actual_pack_r354_sha256": "9bdd653326a22cb9fd838097e83e576126572ae51fb6cf33a01efe72fd485186",
+  "public": false,
+  "require_UID_raw_map_order_unchanged": true,
+  "schema": "vc-r359-conditional-export-source-only-plan/1",
+  "tmp_guard_expected_from_known_exact_raw_delta": 459575579,
+  "workspace_changed_script_bytes_delta": 55298,
+  "workspace_guard_estimate_before_actual_import": 242708772,
+  "workspace_guard_estimate_explanation": "prior actual R358 copy budget plus exact script size delta; editor metadata after new actual import unknown; calculate live guard before any export"
+}

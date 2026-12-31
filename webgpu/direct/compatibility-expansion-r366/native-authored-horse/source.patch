@@ -1,0 +1,200 @@
+--- a/frontier_r219_native_horse_detail.gd
++++ b/frontier_r219_native_horse_detail.gd
+@@ -38,6 +38,30 @@
+ var tack=Tack.new()
+ var tack_pack_active:=false
+ var tack_error:=""
++
++# R366 six-only exact original authored mount, prior actual packed imports.
++const R366ParallelScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
++const R366_NATIVE_AUTH:Array[Dictionary]=[
++ {"path":"res://art/native-r219-mounted/original-author-horse-lod1.glb","bytes":3813704,"sha":"50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70"},
++ {"path":"res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png","bytes":707914,"sha":"a21a240903f2a25ed1b8be174e8aa1085d47ea89ccb063c4734b188454f384e6"},
++ {"path":"res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-normal.png","bytes":1579631,"sha":"de653298e8adc7d4e5cb7e2ad7280d8762ef0c152e6152686c030464c0143475"},
++ {"path":"res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-rough-metal.png","bytes":731052,"sha":"1fc78c678f88e57479b71f75f080d00fe07e9d12852998f756954c75409f7e06"},
++]
++const R366_WEB_AUTH:Array[Dictionary]=[
++ {"path":"res://art/native-r219-mounted/original-author-horse-lod1.glb.import","bytes":187,"sha":"820550546c33d252b259d1b3ddd6a55090d70d0c9c586e55060a80dd1c599090"},
++ {"path":"res://.godot/imported/original-author-horse-lod1.glb-6c79d06d4920e38f125c67b92b67f281.scn","bytes":428444,"sha":"bcf54567960b66a105548886de6303a68efc2dc6aff207f8200d58b4e57a42a8"},
++ {"path":"res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png.import","bytes":306,"sha":"697c3f141b8c9c3ed0c6111f180c0123c45d17f10066d136823aad44c4f51038"},
++ {"path":"res://.godot/imported/original-author-horse-lod1_authored-coat-basecolor.png-04ead86a8eb3426a51a1f00097cfa8e2.ctex","bytes":899546,"sha":"058763140bbdd1ce5bd11ed8a740edf58a107a7211ec4e373dcba7deefdcdeef"},
++ {"path":"res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-normal.png.import","bytes":302,"sha":"8101cdb270bb78c98bd21fae51940293a934496c322f9ecc666b3b16450b0cff"},
++ {"path":"res://.godot/imported/original-author-horse-lod1_authored-coat-normal.png-e5b87fab3aa2ceca17199dded9093ee1.ctex","bytes":1734262,"sha":"fc56ffa8f36c6a8967bf927268d0ee6a8c6d5061ba044ebcc3859c6b06623205"},
++ {"path":"res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-rough-metal.png.import","bytes":307,"sha":"91a49aab13930c56a2a5d8b3208b40c8ba59b14f8f46201031ad667f11220be2"},
++ {"path":"res://.godot/imported/original-author-horse-lod1_authored-coat-rough-metal.png-e680ef6e950c474481c296ec255d8104.ctex","bytes":861100,"sha":"d2e17668fabb993912f99fb9bb6f6970148b98518c39e94707e9fcb922b33643"},
++]
++var r366_auth_index:int=0
++var r366_auth_verified:Dictionary={}
++var r366_last_frame:int=-1
++var r366_first_bound_tick:int=-1
++var r366_reason:="not_started"
+ func _tack_requested()->bool:return "--r259-native-horse-tack-pilot" in OS.get_cmdline_user_args()
+ func enabled()->bool:return "--r219-native-authored-horse-pilot" in OS.get_cmdline_user_args()
+ func _tris(mesh:Mesh,slot:int)->int:
+@@ -52,6 +76,7 @@
+ func reset():
+  for r:Dictionary in bound.values():_restore(r)
+  bound.clear();pack=null;session=0;last_load_frame=-1;source_raw_verified=false;error="";tack_pack_active=false;tack_error=""
++ r366_auth_index=0;r366_auth_verified.clear();r366_last_frame=-1;r366_first_bound_tick=-1;r366_reason="not_started"
+ func _load()->bool:
+  # Native source/import candidate checks exact original bytes. Godot Web
+  # export may only retain imported resource remap, not original GLB bytes.
+@@ -232,7 +257,7 @@
+  r["source_ground_estimate_only"]=root.position.y+ground
+  r["actual_observed_moving"]=moving
+  return true
+-func _install(v,row:Dictionary)->bool:
++func _install(v,row:Dictionary,six_exact:bool=false)->bool:
+  if pack==null:return false
+  var root:=pack.instantiate() as Node3D
+  if root==null:return false
+@@ -240,7 +265,7 @@
+  row.actor.add_child(root)
+  root.scale=Vector3.ONE*SCALE;root.rotation.y=PI
+  var art:=_validate_tree(root,row.team)
+- if art.is_empty():root.queue_free();return false
++ if art.is_empty() or (six_exact and not _tack_original_coat(art.coat)):root.queue_free();return false
+  if tack_pack_active and (not tack.imported_candidate_geometry(art) or not _tack_original_coat(art.coat)):
+   root.queue_free();return false
+  row.merge(art)
+@@ -318,3 +343,95 @@
+     else:hold.append({"id":row.id,"reason":r.get("tack_reason",tack_error)})
+   result["native_tack_r267_private"]={"schema":"vc-r267-native-tack-runtime/1","tack_pack_active_exact_raw":tack_pack_active,"candidate_sha256":TACK_SHA,"current_bound_rows":active,"held_rows":hold,"reason":tack_error,"actual_gameplay_mutation":false,"actual_raster_verified":false,"actual_phone_verified":false}
+  return result
++
++# Separate exact 6P route. Reuse the prior authored horse visual only; no
++# experimental chart, no raw remap claim on Web, no changes to native rider.
++func _r366_scope(v)->bool:
++ return enabled() and R366ParallelScope.active_view(v) and v.sim.r218_identity() and not v.orientation_suspended
++
++func _r366_auth_pins()->Array:
++ return R366_WEB_AUTH if OS.has_feature("web") else R366_NATIVE_AUTH
++
++func _r366_authenticated()->bool:
++ return r366_auth_index==_r366_auth_pins().size() and r366_auth_verified.size()==_r366_auth_pins().size()
++
++func _r366_auth_step()->bool:
++ var pins:Array=_r366_auth_pins()
++ if r366_auth_index>=pins.size():return false
++ var pin:Dictionary=pins[r366_auth_index]
++ var f:=FileAccess.open(pin.path,FileAccess.READ)
++ if f==null:return false
++ var n:=f.get_length();f.close()
++ if n!=int(pin.bytes) or FileAccess.get_sha256(pin.path)!=pin.sha:return false
++ r366_auth_verified[pin.path]=pin.sha;r366_auth_index+=1
++ return true
++
++func _r366_actor(v,id:int)->Dictionary:
++ var own:Dictionary=v.sim._actor(v.seat,id,false)
++ if own.is_empty() or own.kind!="horse":return {}
++ return _current(v,id)
++
++func _r366_same_actor(r:Dictionary,c:Dictionary)->bool:
++ return not c.is_empty() and c.actor==r.actor and c.body==r.body and c.rider==r.rider and c.grip==r.grip and c.lance==r.lance and c.selection==r.selection and c.parts==r.parts
++
++func _r366_row_current(r:Dictionary,c:Dictionary)->bool:
++ if not _r366_same_actor(r,c) or not is_instance_valid(r.root) or not r.root.is_visible_in_tree() or r.root.get_parent()!=r.actor or not is_instance_valid(r.mesh) or not is_instance_valid(r.sk) or not is_instance_valid(r.anim):return false
++ if r.mesh.skin==null or r.mesh.skin.get_bind_count()!=56 or r.mesh.get_node_or_null(r.mesh.skeleton)!=r.sk:return false
++ if r.mesh.get_active_material(r.role_slots["VC_Original_Mature_Anatomical_Coat_PBR"])!=r.coat or r.mesh.get_active_material(r.cloth_slot)!=r.cloth or not _tack_original_coat(r.coat):return false
++ return r.hidden.all(func(q):return is_instance_valid(q.node) and not q.node.visible)
++
++func _r366_hold(why:String):
++ for row:Dictionary in bound.values():_restore(row)
++ bound.clear();error=why;r366_reason="held"
++
++func tick_six(v):
++ if not _r366_scope(v):
++  if session!=0:reset()
++  return
++ if session!=v.sim.get_instance_id():reset();session=v.sim.get_instance_id()
++ if v.sim.ticks<26 or not error.is_empty():return
++ var candidates:Array=[]
++ for id:int in v.units:
++  var row:=_r366_actor(v,id)
++  if not row.is_empty():candidates.append(row)
++ candidates.sort_custom(func(x,y):return x.id<y.id if is_equal_approx(x.rank,y.rank) else x.rank<y.rank)
++ var chosen:Array=candidates.slice(0,CAP)
++ var ids:Array=chosen.map(func(r):return r.id)
++ for id:int in bound.keys():
++  if id not in ids:
++   _restore(bound[id]);bound.erase(id);continue
++  var r:Dictionary=bound[id]
++  if not _r366_row_current(r,_r366_actor(v,id)):
++   _r366_hold("exact current six mounted identity/material held; original restored");return
++  if not _pose(v,r):
++   _r366_hold("exact current native rider/socket registration held; original restored");return
++ if chosen.is_empty():r366_reason="awaiting_close_current_own_cavalry";return
++ # Paused/hidden menus may keep existing stable visual, never load new art.
++ if v.match_paused or v.match_menu_open() or v.expanded_map_open() or v.debrief!=null:return
++ var frame:int=Engine.get_process_frames()
++ if r366_last_frame==frame:return
++ if not _r366_authenticated():
++  r366_last_frame=frame;r366_reason="exact_original_source_or_actual_prior_packed_import"
++  if not _r366_auth_step():_r366_hold("exact six mounted source/import bytes held")
++  return
++ if pack==null:
++  r366_last_frame=frame;r366_reason="loading_original_authored_mount"
++  source_raw_verified=not OS.has_feature("web")
++  if not _load_original():_r366_hold("exact original authored mount scene held")
++  return
++ for r:Dictionary in chosen:
++  if bound.has(r.id):continue
++  r366_last_frame=frame
++  if not _install(v,r,true):_r366_hold("exact original mount coat/rig/socket held; native original remains");return
++  if r366_first_bound_tick<0:r366_first_bound_tick=v.sim.ticks
++  r366_reason="actual_native_candidate_bound";return
++ r366_reason="current_native_candidates_settled"
++
++func six_receipt(v)->Dictionary:
++ var rows:Array=[]
++ if _r366_scope(v) and v.sim.get_instance_id()==session and _r366_authenticated():
++  for id:int in bound:
++   var r:Dictionary=bound[id]
++   if not _r366_row_current(r,_r366_actor(v,id)):continue
++   rows.append({"id":id,"current_exact_authored_roles":ROLES.duplicate(),"actual_source_triangles":10444,"actual_original_coat_role_triangles":8808,"actual_original_coat_map_pixels":[2048,2048,2048],"actual_original_coat_texture_paths_exact":true,"actual_source_clip":str(r.anim.assigned_animation),"actual_source_phase":r.anim.current_animation_position,"actual_source_socket_native_rider_distance":r.actual_saddle_native_rider_distance,"actual_same_native_rider_body_lance_grip_selection_objects":true,"offline_source_ground_estimate_only":r.source_ground_estimate_only,"actual_native_gameplay_mutation":false,"full_cavalry_hd_claim":false,"human_rider_art_upgraded":false,"tack_high_resolution_claim":false})
++ return {"schema":"vc-r366-six-exact-original-authored-cavalry/1","current_rows":rows,"actual_original_auth_verified":_r366_authenticated(),"actual_original_raw_source_verified":source_raw_verified,"actual_packed_import_verified":OS.has_feature("web") and _r366_authenticated(),"actual_source_auth_count":r366_auth_index,"first_bound_tick":r366_first_bound_tick,"reason":r366_reason,"error":error,"current_cap":CAP,"actual_raster_verified":false,"actual_phone_verified":false}
+--- a/frontier_r46_parallel_fronts_view.gd
++++ b/frontier_r46_parallel_fronts_view.gd
+@@ -24,6 +24,8 @@
+ var r316_worker=R316Worker.new()
+ const R359Spear=preload("res://frontier_r130_native_armored_spear.gd")
+ var r359_spear=R359Spear.new()
++const R366Horse=preload("res://frontier_r219_native_horse_detail.gd")
++var r366_horse=R366Horse.new()
+ # R130 private native light rig. Change only the existing physical
+ # directional sun/environment after exact fresh native battle mount.
+ # No light, caster, contact geometry, postprocess or terrain shader added.
+@@ -135,6 +137,7 @@
+ 	r293_woodland.refresh(self)
+ 	r316_worker.tick(self)
+ 	r359_spear.tick_six(self)
++	r366_horse.tick_six(self)
+ 	_r356_tick()
+ 
+ # R356 source-authenticated own paid house work presentation. Original
+@@ -603,7 +606,7 @@
+ 
+ func _show_lab_menu():
+ 	_r272_release_route_hold();r272_route_release.clear()
+-	_r142_light_reset_lighting();r359_spear.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
++	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+ 	r86_tactical_camera_receipt.clear()
+ 	set_process(false)
+ 	lab_ready=false;title_active=true;lab_count=0;lab_wide=false;lab_new_pending=false;transition_pending=false
+@@ -736,6 +739,7 @@
+ 		result["r293_native_woodland"]=r293_woodland.receipt(self)
+ 		result["r316_native_worker_wool"]=r316_worker.receipt(self)
+ 		result["r359_native_six_authored_spear"]=r359_spear.six_receipt(self)
++		result["r366_native_six_authored_cavalry"]=r366_horse.six_receipt(self)
+ 		result["r350_native_home_ore"]=r350_six_ore_receipt()
+ 		result["r356_native_paid_house_progress"]=r356_construction_receipt()
+ 	JavaScriptBridge.eval("window.ValleyCrownR122SixNativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
+@@ -770,7 +774,7 @@
+ func external_viewport_resume_from_bridge()->bool:return false
+ func _exit_tree():
+ 	_r272_release_route_hold()
+-	_r142_light_reset_lighting();r359_spear.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
++	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+ 	if six_render_bridge!=null:
+ 		six_render_bridge.dispose();six_render_bridge=null
+ 	super._exit_tree()

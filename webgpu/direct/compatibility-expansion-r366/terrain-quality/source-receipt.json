@@ -1,0 +1,88 @@
+{
+  "schema": "vc-r366-six-native-scan-relief-source-only/1",
+  "base": "vc-r358-integrated-private-source/project",
+  "files": [
+    {
+      "path": "frontier_r142_six_ground.gdshader",
+      "before_sha256": "0093a5c15acb6f3811a7b4f061fb7d46341f13fa3e64207e582cb5a8f69c96c2",
+      "after_sha256": "f6a07564ce0c7dd25b592e61d8454d97f8f78ff7bbe7c591e8e7fa98c3084a3a",
+      "candidate_bytes": 47704
+    },
+    {
+      "path": "frontier_r142_six_materials.gd",
+      "before_sha256": "0a3dab843962a18d900733431e4df2de75c375f8120a4b7370e42d0969497fec",
+      "after_sha256": "b5d7eec8e47a232a0fdca85ae30236e3977b2fa6840b923de4413d3b6ef51bab",
+      "candidate_bytes": 11018
+    }
+  ],
+  "original_asset_pins": [
+    {
+      "path": "art/native-r70-hd/leafy_grass_diff_2k.jpg.bin",
+      "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "bytes": 4766204,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "original_cc0": true,
+      "luma_05_50_95": [
+        0.3887058877944946,
+        0.5099607902765274,
+        0.6829804086685181
+      ]
+    },
+    {
+      "path": "art/native-r70-hd/grass_path_2_diff_2k.jpg.bin",
+      "sha256": "e6b353085d0fc0062832e70cfdf1b77f8b886a1fbb303541479e4f99a3b3ee79",
+      "bytes": 2788295,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "original_cc0": true,
+      "luma_05_50_95": [
+        0.3133333432674407,
+        0.5020392429828644,
+        0.7130196249485016
+      ]
+    },
+    {
+      "path": "art/native-r82-environment/leafy_grass_nor_gl_2k.jpg.bin",
+      "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "bytes": 6047262,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "original_cc0": true
+    },
+    {
+      "path": "art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin",
+      "sha256": "e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e",
+      "bytes": 2506245,
+      "dimensions": [
+        2048,
+        2048
+      ],
+      "original_cc0": true
+    }
+  ],
+  "new_asset_bytes": 0,
+  "actual_import": false,
+  "actual_parser": false,
+  "actual_runtime": false,
+  "actual_raster": false,
+  "physical_phone": false,
+  "static_source_checks_passed": true,
+  "new_geometry": false,
+  "fog_authority_changed": false,
+  "legal_authority_changed": false,
+  "original_roughness_map": false,
+  "patch_sha256": "5f832922399818e9a79af7fc294922f775281595bef590aa8b4294bf6cbc5ed8",
+  "reason": "Source-only calibrated original photo reflectance and matching normals; enhanced worn/grass distinction inside exact old mask. No new raw or runtime claim.",
+  "base_compatibility": {
+    "r359_exact_preimport_manifest_sha256": "3c9c57ce96cb7efd3af093217f40c3e40b292cae61eeb1878705c457d02bc931",
+    "all_replaced_paths_match": true
+  },
+  "static_shader_delimiter_balance": true
+}

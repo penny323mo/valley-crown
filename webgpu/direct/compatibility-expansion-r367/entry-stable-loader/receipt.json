@@ -1,0 +1,98 @@
+{
+  "actual_adopted_stage_sha256": "357919b5c850d796c921866d48ad75535a785a0d95fc0c753a429cbb759d79f6",
+  "actual_browser": false,
+  "actual_ci": false,
+  "actual_duplicate_pck_written": false,
+  "actual_host_cache": false,
+  "actual_js_syntax_pass": true,
+  "actual_local_release_tree_created": false,
+  "actual_materialized_chunks": false,
+  "actual_measured_entry_plan_receipt_sha256": "323786f1528629ceaa44715216de3916424c8413b5bb2f0ca9b4613eb856c040",
+  "actual_measured_stream_receipt_sha256": "181a1c1737065ada5bda694359d7b8e4aebe46cff8b8eb700acbfa6d834cc31f",
+  "actual_network": false,
+  "actual_phone": false,
+  "actual_plan_sha256": "e3df6c62cb2ed2d86df9b5fe3aeb819455c21d03cfedbcb98d9bbb53821afa7e",
+  "actual_public": false,
+  "actual_static_plan_validator": {
+    "actual_browser": false,
+    "actual_network": false,
+    "actual_plan_validation_only": true,
+    "concurrency_limit": 2,
+    "corrupt_offset_rejected": true,
+    "new_schema_exact_accepted": true,
+    "old_schema_exact_accepted": true,
+    "unknown_schema_rejected": true
+  },
+  "candidate_chunk_concurrency": 2,
+  "candidate_extent_count": 128,
+  "candidate_manifest_bytes": 46824,
+  "candidate_manifest_sha256": "fcfb72af4358c8beec76943e7ec974c0fca630a0befba17c66f763ad612a3ada",
+  "files": {
+    "README.md": {
+      "bytes": 1870,
+      "sha256": "b22414a319b0b7cb5c176338277a300cf859d8c8007d969907b09c32cd77c014"
+    },
+    "assemble_local_release.py": {
+      "bytes": 8994,
+      "sha256": "de11f048cc325d89502afef3d7b92242340ad86ac9f697ffb8235f3e60b000a4"
+    },
+    "candidate/frontier-four-r361-native-playable-private.html": {
+      "bytes": 2995,
+      "sha256": "154ede077602b6b178253378e15ec6a7e2a91e0f917204c0a93670ac24bf60e9"
+    },
+    "candidate/latest-index.html": {
+      "bytes": 534,
+      "sha256": "fe908749a4863d202e3893854ae154d9a6919cd02a350b92ea06d3edd095b097"
+    },
+    "candidate/latest.mjs": {
+      "bytes": 3305,
+      "sha256": "6bb65ece4f40d9d9291401fbe43b73edf70c3c3c09a86621718d31b3147a7e36"
+    },
+    "candidate/native-only-manifest.json": {
+      "bytes": 46824,
+      "sha256": "fcfb72af4358c8beec76943e7ec974c0fca630a0befba17c66f763ad612a3ada"
+    },
+    "candidate/passive-host-source.json": {
+      "bytes": 588,
+      "sha256": "cefefe059cfe1bb14fc2f5c0b27bedca9f2799017a3953e2c528acc82fa16f2a"
+    },
+    "candidate/release-files-required.json": {
+      "bytes": 1587,
+      "sha256": "c32ae13e5793106425bd65202d16a242f90a6e71c7bec8892f65298a47587beb"
+    },
+    "candidate/runtime/native-only-boot.mjs": {
+      "bytes": 14373,
+      "sha256": "ff58530dc48c123fe634e50849e2ef329b768cf5c661a9d10c1f48a3795dae0d"
+    },
+    "candidate/runtime/r83-startup-admission.mjs": {
+      "bytes": 26113,
+      "sha256": "4598b03edd82aa7221722bd0ef4401a210b1d1ddc61a06056485a74849772796"
+    },
+    "chunk-assembly.mjs": {
+      "bytes": 5345,
+      "sha256": "ae7b85656fb845eaa018fd9949a32d9a600a68422b5ca32a27d90979cc2d415e"
+    },
+    "chunk-plan.json": {
+      "bytes": 34066,
+      "sha256": "e3df6c62cb2ed2d86df9b5fe3aeb819455c21d03cfedbcb98d9bbb53821afa7e"
+    },
+    "latest-selector.candidate.json": {
+      "bytes": 500,
+      "sha256": "45110f005ebad0bdd33b68fc021f74d8bb198a26d3fe8812ae770f5fd51e558b"
+    },
+    "prepare.py": {
+      "bytes": 9132,
+      "sha256": "7611943c743431166b55c80f251a9c6072f14931d3685a6ab1c362ae6a51cb6d"
+    },
+    "source-validation.json": {
+      "bytes": 266,
+      "sha256": "6a0db8317bfb0b550d17745bbf54cabd78e8af5fdb8ddc7f039ba6f3d5eadc74"
+    },
+    "validate_source.mjs": {
+      "bytes": 1908,
+      "sha256": "29c464f1b1b5696e43a26cbfd0491297e44934b259865e677ba5d0a96098a611"
+    }
+  },
+  "schema": "vc-r367-entry-stable-loader-source-only/1",
+  "source_only": true
+}

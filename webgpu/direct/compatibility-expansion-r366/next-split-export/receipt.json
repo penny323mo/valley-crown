@@ -1,0 +1,49 @@
+{
+  "actual_adoption": false,
+  "actual_engine": false,
+  "actual_export": false,
+  "actual_guard_without_future_import_held": true,
+  "actual_import": false,
+  "actual_prior_all_pck_entry_hashes_count": 2618,
+  "actual_prior_compiled_count": 752,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_stage": false,
+  "actual_static_source_audit_pass": true,
+  "artifact_sha256": {
+    "README.md": "fd0c89e04f3eb2a96b0ada26e4343967d99946676a4f24a751fbee1c8889a265",
+    "freeze_after_actual_import.py": "ad9ea16541d630ae938334f5c5f763d2c07ee8621e25218da5d232cf15037862",
+    "host.template.mjs": "e29c25fa38d8ca26c0bdd8158236db6b7de8637a2905d5cd3e9a2b674e3eddf2",
+    "native-only-boot.template.mjs": "713a398a0ea8c86c0f839ae7ec6aa6efa145f813e29154637a6dcef83d5a992a",
+    "pine-regeneration-receipt.json": "775ea79feaf846dbfbd90de0c54dce6f03b071eae6f6992b9dd2ec1e43826218",
+    "proof_r94_art_clarity.gd": "855a45205dbdf24d89c8ee6005533a3499deb0fe9c908764723208f3a28aa04f",
+    "r161-canvas-budget.mjs": "99d2f6d1af1efbf50d8b9b44ef03fbc3064f16e54a4e545aab963c001c3ba454",
+    "r65-frame-attest.mjs": "e811afab19b97a750d6b1b77a789790912d05a8675c6f8937b5b2125ed2922cf",
+    "recipe.py": "c48bf149e692db8ab89f4feb905555d26a8fcba210a0e2bbf4de9bed85db9bfe",
+    "source-only-packing-plan.json": "53cfc7054df70dd2ce0d79a51165a3f87fb1f7c77b9cd5ffe963657ac95cbf04",
+    "source_only_audit.py": "29547696cb234fa7836a59c67932d4df7e1685d11333e8304f23a467edb8dd15",
+    "wait-current-four-native-aim-r90.mjs": "fedeed74bf14d92be6f9be7fe1df1c41576665faef60706d165fd5263a5f950f"
+  },
+  "estimated_tmp_after_future_import_guard": 459642566,
+  "estimated_workspace_after_future_import_guard": 242734342,
+  "exact_conditional_import_seal_sha256": "e950f46a399cce590fbc25768ee80430bded571ca403c89ff671d051c78f1e5e",
+  "exact_prior_R361_export_sha256": "8bf8a2d7a4ed103130afb92b50569510801f3c77196c6ae55b7caf238c069655",
+  "exact_prior_R361_pack_sha256": "9a197325eedf719e774c0b8f53e65e0702f90d88f6dbba3e60071a7c4fd656b5",
+  "exact_source_overlay_sha256": "4da2b9c940bd21477bcd1f69e2d81bfe77f4cf64915878d9c8d3a5a69fcd96ed",
+  "expected_one_changed_raw_shader": [
+    "frontier_r142_six_ground.gdshader"
+  ],
+  "expected_six_changed_existing_compiled_paths": [
+    "frontier_r135_parallel_growth.gd",
+    "frontier_r142_six_materials.gd",
+    "frontier_r219_native_horse_detail.gd",
+    "frontier_r345_six_paid_barracks_masonry.gd",
+    "frontier_r46_parallel_fronts_ai.gd",
+    "frontier_r46_parallel_fronts_view.gd"
+  ],
+  "expected_uid_count": 1201,
+  "packed_imports_no_changes": 405,
+  "public": false,
+  "raw_assets_no_changes": 151,
+  "schema": "vc-r366-conditional-split-native-export-prep/1"
+}

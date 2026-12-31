@@ -1,0 +1,607 @@
+{
+  "actual_browser_overall_HOLD": "RuntimeError('actual current native fog visible site centre')",
+  "actual_current_fog_observer_13_of_13_visible_at_both_reads": true,
+  "actual_current_native_done_observer_ticks": [
+    218,
+    234
+  ],
+  "actual_current_native_done_rows": [
+    {
+      "actual_body_scale": [
+        0.268799990415573,
+        0.268799990415573,
+        0.268799990415573
+      ],
+      "actual_body_scene": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn",
+      "actual_body_visible": true,
+      "actual_cached_original_source_state": 0,
+      "actual_center_current_visible": true,
+      "actual_current_visible_footprint_count": 13,
+      "actual_done": true,
+      "actual_footprint_count": 13,
+      "actual_hp": 180,
+      "actual_model_is_direct_world_child": true,
+      "actual_model_name": "RealmPaidWardenTevyHouse",
+      "actual_model_scene": "",
+      "actual_model_visible": true,
+      "actual_native_r95_visuals": true,
+      "actual_native_stronghold_dev": true,
+      "actual_owner": 0,
+      "actual_ruined": false,
+      "actual_team": 0,
+      "expected_body_scale": [
+        0.2688,
+        0.2688,
+        0.2688
+      ],
+      "expected_body_scene": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn",
+      "first_gate": "original_source_authentication_not_yet_observed",
+      "site": 5
+    },
+    {
+      "actual_active_material_class": "StandardMaterial3D",
+      "actual_active_material_role": "thatch_l2",
+      "actual_active_material_source": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_e48qq",
+      "actual_albedo_pixels": [
+        128,
+        128
+      ],
+      "actual_albedo_source": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_oj1uq",
+      "actual_body_scale": [
+        0.268799990415573,
+        0.268799990415573,
+        0.268799990415573
+      ],
+      "actual_body_scene": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn",
+      "actual_body_visible": true,
+      "actual_cached_original_source_state": 1,
+      "actual_center_current_visible": true,
+      "actual_current_visible_footprint_count": 13,
+      "actual_done": true,
+      "actual_footprint_count": 13,
+      "actual_hp": 180,
+      "actual_mesh_class": "ArrayMesh",
+      "actual_mesh_source": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_8udud",
+      "actual_model_is_direct_world_child": true,
+      "actual_model_name": "RealmPaidWardenTevyHouse",
+      "actual_model_scene": "",
+      "actual_model_visible": true,
+      "actual_native_r95_visuals": true,
+      "actual_native_stronghold_dev": true,
+      "actual_native_uv_repeats": 1.79031223777491,
+      "actual_normal_enabled": false,
+      "actual_normal_pixels": [],
+      "actual_normal_source": "",
+      "actual_original_body_mesh_membership": true,
+      "actual_owner": 0,
+      "actual_proposed_existing_uv_scale": 1.03437367671319,
+      "actual_roof_layers": 1,
+      "actual_roof_node_path": "timber-frame-house/body_thatch",
+      "actual_roof_shadow_setting": 0,
+      "actual_roof_visible": true,
+      "actual_roughness_pixels": [
+        32,
+        32
+      ],
+      "actual_roughness_source": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ImageTexture_rcugt",
+      "actual_ruined": false,
+      "actual_source_triangles": 284,
+      "actual_surface_count": 1,
+      "actual_team": 0,
+      "actual_uv1_scale": [
+        1,
+        1,
+        1
+      ],
+      "actual_uv1_triplanar": false,
+      "expected_body_scale": [
+        0.2688,
+        0.2688,
+        0.2688
+      ],
+      "expected_body_scene": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn",
+      "expected_material_source": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::StandardMaterial3D_e48qq",
+      "expected_mesh_source": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_8udud",
+      "first_gate": "existing_identity_qualified_not_actual_binding",
+      "site": 5
+    }
+  ],
+  "actual_fog_js_rejected_separately_reason": "separate live JS predicate returned false; current snapshot at tick234 has fresh published age538.7ms, native diagnostic says 13/13 visible and centre visible; predicate subcondition or age at subsequent JS evaluation not captured, cannot know whether stale read or other cause. No authoritative fog bug inferred.",
+  "actual_house_roof_original_2k_bound": false,
+  "actual_house_stages": {
+    "actual_final_builder_finished_image_diagnostic_not_strict_roof_or_site_inspection_pass": true,
+    "actual_paid_event_and_same_site": true,
+    "actual_phase0_raw_unqualified_excluded": true,
+    "actual_same_native_ground_projection": true,
+    "crops": [
+      {
+        "no_resize_or_redraw": true,
+        "original_box": [
+          973,
+          425,
+          1137,
+          586
+        ],
+        "original_size": [
+          164,
+          161
+        ],
+        "path": "house-phase-2-original.png",
+        "raw": "vc-r361-six-paid-house-stages-browser-proof/actual-next-six-house-stage-2-1280x720.png",
+        "raw_sha256": "03fa3db85514c92ee8d7b178762bb779b5ebca93e4a855f1696379a9463caf54",
+        "sha256": "f67d5dfe5c12a5a97e221a269a96c869a8d849ee66887eb41b1614864fbe4d97"
+      },
+      {
+        "no_resize_or_redraw": true,
+        "original_box": [
+          973,
+          425,
+          1137,
+          586
+        ],
+        "original_size": [
+          164,
+          161
+        ],
+        "path": "house-phase-3-original.png",
+        "raw": "vc-r361-six-paid-house-stages-browser-proof/actual-next-six-house-stage-3-1280x720.png",
+        "raw_sha256": "afbac58d51826c5712e40ef24af4bfda3606b9de00ea15f80246480fdb3f3d37",
+        "sha256": "0e880b3280d28170d3ab08e4b98c80cd283cc5ec3e1df3bd228ce649d15e8148"
+      },
+      {
+        "no_resize_or_redraw": true,
+        "original_box": [
+          973,
+          425,
+          1137,
+          586
+        ],
+        "original_size": [
+          164,
+          161
+        ],
+        "path": "house-builder-finished-original.png",
+        "raw": "vc-r361-six-paid-house-stages-browser-proof/actual-next-six-house-builder-finished-1280x720.png",
+        "raw_sha256": "ef5246a29db8fa68c85793decc3925afaa8e1dbaa233572df993e616b8989fe1",
+        "sha256": "6b50300618e3a6ddb6c7d4a0db204a0beadd0e21f8f0a831ca778747f3da3ded"
+      }
+    ],
+    "montage": {
+      "actual_source_pixels_unresized": true,
+      "dimensions": [
+        540,
+        211
+      ],
+      "labels_outside_game_pixels": true,
+      "path": "house-comparison.png",
+      "sha256": "ccc7e6d3dce410b0a4b7c88ddffe1ec43367d76897231ae6db1a5590c32c39b0"
+    },
+    "native_roles": [
+      {
+        "authored_roles": [
+          {
+            "actual_bound_map_widths": [
+              [
+                2048,
+                2048,
+                2048
+              ]
+            ],
+            "actual_original_uv_mesh": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_nirc7",
+            "source": "R94StaticWoodCombined",
+            "triangles": [
+              92
+            ]
+          },
+          {
+            "actual_bound_map_widths": [
+              [
+                2048,
+                2048,
+                2048
+              ]
+            ],
+            "actual_original_uv_mesh": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_24603",
+            "source": "timber-frame-house/body_oak",
+            "triangles": [
+              964
+            ]
+          },
+          {
+            "actual_bound_map_widths": [
+              [
+                2048,
+                2048,
+                2048
+              ]
+            ],
+            "actual_original_uv_mesh": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_rrror",
+            "source": "timber-frame-house/body_plank",
+            "triangles": [
+              32
+            ]
+          }
+        ],
+        "phase": 2,
+        "plaster_bound": false,
+        "plinth": true,
+        "supplies": false,
+        "visible_authored_phase": 2
+      },
+      {
+        "authored_roles": [
+          {
+            "actual_bound_map_widths": [
+              [
+                2048,
+                2048,
+                2048
+              ]
+            ],
+            "actual_original_uv_mesh": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_nirc7",
+            "source": "R94StaticWoodCombined",
+            "triangles": [
+              92
+            ]
+          },
+          {
+            "actual_bound_map_widths": [
+              [
+                2048,
+                2048,
+                2048
+              ]
+            ],
+            "actual_original_uv_mesh": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_b706x",
+            "source": "timber-frame-house/body_dressed",
+            "triangles": [
+              24
+            ]
+          },
+          {
+            "actual_bound_map_widths": [
+              [
+                2048,
+                2048,
+                2048
+              ]
+            ],
+            "actual_original_uv_mesh": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_24603",
+            "source": "timber-frame-house/body_oak",
+            "triangles": [
+              964
+            ]
+          },
+          {
+            "actual_bound_map_widths": [
+              [
+                2048,
+                2048,
+                2048
+              ]
+            ],
+            "actual_original_uv_mesh": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_rrror",
+            "source": "timber-frame-house/body_plank",
+            "triangles": [
+              32
+            ]
+          },
+          {
+            "actual_bound_map_widths": [
+              [
+                2048,
+                2048,
+                2048
+              ],
+              [
+                2048,
+                2048,
+                2048
+              ]
+            ],
+            "actual_original_uv_mesh": "res://art/settlement/realm-warden-tevy-paid-house-private512-r94-draw.scn::ArrayMesh_uy88j",
+            "source": "timber-frame-house/body_stone",
+            "triangles": [
+              30,
+              60
+            ]
+          }
+        ],
+        "phase": 3,
+        "plaster_bound": false,
+        "plinth": false,
+        "supplies": false,
+        "visible_authored_phase": 3
+      }
+    ],
+    "phase_ticks": [
+      [
+        114,
+        144
+      ],
+      [
+        164,
+        177
+      ]
+    ]
+  },
+  "actual_inspection_touch_dispatched": false,
+  "actual_keep": {
+    "actual_four_slots": [
+      {
+        "actual_map_sha256": [
+          "60a0d63db9c2c3b47ff304d4c25e08de60081fce72357df33e89b5933d99350c",
+          "9a5dcecbac6d8ff8d8f2e7f1d4f4f2d9698b75d6d2ecce22f1fcaed7df449bf7",
+          "d6f63e5522620485f83763c900d0ebe3600fa35f52e66650c8f1d75d55122138",
+          "cf972a463225331ad37419d873e5077bf0c5a9978eebd98f2bed2aacd5ee3bc4"
+        ],
+        "actual_map_widths": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "name": "body_iron",
+        "new_native_uv_repeats": 4.95537637264803,
+        "old_native_uv_repeats": 17.6977727594573,
+        "original_donor_map_width": 64,
+        "role": "iron_l1",
+        "same_native_source_mesh_pose_layers_shadow": true,
+        "triangles": 24
+      },
+      {
+        "actual_map_sha256": [
+          "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56",
+          "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2"
+        ],
+        "actual_map_widths": [
+          2048,
+          2048,
+          2048
+        ],
+        "name": "body_wood",
+        "new_native_uv_repeats": 1.59364090867465,
+        "old_native_uv_repeats": 8.85356060374808,
+        "original_donor_map_width": 128,
+        "role": "wood_l1",
+        "same_native_source_mesh_pose_layers_shadow": true,
+        "triangles": 48
+      },
+      {
+        "actual_map_sha256": [
+          "60a0d63db9c2c3b47ff304d4c25e08de60081fce72357df33e89b5933d99350c",
+          "9a5dcecbac6d8ff8d8f2e7f1d4f4f2d9698b75d6d2ecce22f1fcaed7df449bf7",
+          "d6f63e5522620485f83763c900d0ebe3600fa35f52e66650c8f1d75d55122138",
+          "cf972a463225331ad37419d873e5077bf0c5a9978eebd98f2bed2aacd5ee3bc4"
+        ],
+        "actual_map_widths": [
+          2048,
+          2048,
+          2048,
+          2048
+        ],
+        "name": "portcullis_iron",
+        "new_native_uv_repeats": 4.92425828560261,
+        "old_native_uv_repeats": 17.586636734295,
+        "original_donor_map_width": 64,
+        "role": "iron_l1",
+        "same_native_source_mesh_pose_layers_shadow": true,
+        "triangles": 60
+      },
+      {
+        "actual_map_sha256": [
+          "90f32ac00dcd02df8fcad16ea80801a1c0014842eb077b5fe1b9496a1ae55413",
+          "499b784619a59b140155120a51e3b9ac24a88d8cc15fa186706b521f39f61a56",
+          "73732e3f545e7a3f1daf25b741a1262ce7d69f9326a87addb87b7f578bbb1bf2"
+        ],
+        "actual_map_widths": [
+          2048,
+          2048,
+          2048
+        ],
+        "name": "portcullis_wood",
+        "new_native_uv_repeats": 1.59360054711568,
+        "old_native_uv_repeats": 8.85333637286491,
+        "original_donor_map_width": 128,
+        "role": "wood_l1",
+        "same_native_source_mesh_pose_layers_shadow": true,
+        "triangles": 180
+      }
+    ],
+    "actual_full_keep_hd_claim": false,
+    "actual_new_r361_draw_counts": [
+      104037,
+      111350
+    ],
+    "actual_new_r361_native_tick_bracket": [
+      218,
+      234
+    ],
+    "actual_no_new_render_session": true,
+    "actual_old_r354_tick_bracket": [
+      134,
+      147
+    ],
+    "actual_optional_later_art_capture_absent": true,
+    "actual_same_full_camera_pose_independently_measured": false,
+    "actual_same_r354_ground_projection": true,
+    "actual_slate_maps": {
+      "roof_arm": {
+        "height": 2048,
+        "sha256": "2696f42f9d3d021ce32fa7999bbb0b1e33dab673a5df2a334214526d1d456193",
+        "width": 2048
+      },
+      "roof_diff": {
+        "height": 2048,
+        "sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+        "width": 2048
+      },
+      "roof_normal": {
+        "height": 2048,
+        "sha256": "4ff2618aa5f2eac52f728b8b4f7e715d87c410719effc66eb6f528378ef9f49e",
+        "width": 2048
+      }
+    },
+    "actual_wood_iron_slate_existing_material_bracket_qualified": true,
+    "crops": [
+      {
+        "no_resize_or_redraw": true,
+        "original_box": [
+          780,
+          275,
+          1005,
+          465
+        ],
+        "original_size": [
+          225,
+          190
+        ],
+        "path": "keep-R354-before-original.png",
+        "raw": "vc-r354-six-paid-barracks-spear-browser-proof/actual-next-six-product-visual-1280x720.png",
+        "raw_sha256": "8448a54d694f5fa10e234bb436d362ef76821b61b9e60a1061423ac26f2390f8",
+        "sha256": "aea10172695febce0fc65169ec121e5d932fbdfc5951d619065abc0744998400"
+      },
+      {
+        "no_resize_or_redraw": true,
+        "original_box": [
+          780,
+          275,
+          1005,
+          465
+        ],
+        "original_size": [
+          225,
+          190
+        ],
+        "path": "keep-R361-after-original.png",
+        "raw": "vc-r361-six-paid-house-stages-browser-proof/actual-next-six-house-builder-finished-1280x720.png",
+        "raw_sha256": "ef5246a29db8fa68c85793decc3925afaa8e1dbaa233572df993e616b8989fe1",
+        "sha256": "222b8e8cfa9d7a2256e78a21fedfc2c52c682e986ea96ec49ce32bff6e005b36"
+      }
+    ],
+    "montage": {
+      "actual_source_pixels_unresized": true,
+      "dimensions": [
+        486,
+        240
+      ],
+      "labels_outside_game_pixels": true,
+      "path": "keep-comparison.png",
+      "sha256": "e5ef00e0d0277c78424cc0582affb99a3ec9a473f843a7ea80d822a1f8b6ba8c"
+    }
+  },
+  "actual_native_builder_finished_render_tick": 217,
+  "actual_no_resize_or_redraw_of_game_pixels": true,
+  "actual_no_retry": true,
+  "actual_paid_wood": 45,
+  "actual_payment_after": [
+    131,
+    89,
+    32
+  ],
+  "actual_payment_before": [
+    131,
+    134,
+    32
+  ],
+  "actual_receipt_sha256": "921d96213a1594e3fa45e38b186a9aa863baf84dd9cd5c9d4785c0fee5cf9aa9",
+  "actual_roof_next_gate": "existing_identity_qualified_not_actual_binding",
+  "actual_site_paid": {
+    "actual_current_visible_assigned_builder": {
+      "cargo": 0,
+      "cell": [
+        41,
+        -115
+      ],
+      "goal": [
+        44,
+        -108
+      ],
+      "id": 1,
+      "kind": "worker",
+      "mode": "build",
+      "path_count": 10,
+      "path_cursor": 0
+    },
+    "cell": [
+      45,
+      -106
+    ],
+    "done": false,
+    "footprint": [
+      [
+        46,
+        -108
+      ],
+      [
+        44,
+        -107
+      ],
+      [
+        45,
+        -107
+      ],
+      [
+        46,
+        -107
+      ],
+      [
+        47,
+        -107
+      ],
+      [
+        44,
+        -106
+      ],
+      [
+        45,
+        -106
+      ],
+      [
+        46,
+        -106
+      ],
+      [
+        43,
+        -105
+      ],
+      [
+        44,
+        -105
+      ],
+      [
+        45,
+        -105
+      ],
+      [
+        46,
+        -105
+      ],
+      [
+        44,
+        -104
+      ]
+    ],
+    "footprint_count": 13,
+    "id": 5,
+    "kind": "housing",
+    "legacy_pad": false,
+    "native_cost_spec": [
+      0,
+      45,
+      0
+    ],
+    "native_work_duration_spec": 12,
+    "owner": 0,
+    "queue": [],
+    "queue_count": 0,
+    "rally_current_visible_cell": [],
+    "rally_set": false,
+    "work_remaining": 12
+  },
+  "actual_strict_completion_inspection_pass": false,
+  "phone_verified": false,
+  "prior_actual_r354_receipt_sha256": "5a0890ad11e0978280a9a14549a85a743f950a8b9a82949046caa0609a7a509e",
+  "schema": "vc-r361-actual-partial-house-and-keep-product-comparison/1"
+}

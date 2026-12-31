@@ -1,0 +1,81 @@
+{
+  "actual_R361_house_visibility_hold_receipt_sha256": "921d96213a1594e3fa45e38b186a9aa863baf84dd9cd5c9d4785c0fee5cf9aa9",
+  "actual_R361_paid_site_readback": {
+    "actual_exact_fee": [
+      0,
+      45,
+      0
+    ],
+    "actual_native_viewport_wh": [
+      960,
+      540
+    ],
+    "actual_no_postcompletion_inspection_touch": true,
+    "actual_roof_2k_bind": false,
+    "actual_route_viewport_xywh": [
+      0,
+      0,
+      960,
+      540
+    ],
+    "cell": [
+      45,
+      -106
+    ],
+    "footprint_count": 13,
+    "native_readonly_center_visible": true,
+    "native_readonly_full_current_footprint_count": 13,
+    "native_readonly_roof_observer_done": true,
+    "native_site": 5,
+    "native_tick": 234,
+    "route_age_ms": 991.5999999940395,
+    "same_model_and_epoch": true,
+    "six_age_ms": 538.7000000029802
+  },
+  "actual_browser": false,
+  "actual_gameplay_payment_contract": "One native physical current clear 19-cell placement; exact 70W event charge and site; normal 30F20W queue append iff existing _pay; new visible same paid actor, move/arrive; no retry",
+  "actual_native_fog_logic_changed": false,
+  "actual_new_source_seal_required": true,
+  "actual_original_fog_index_source_unchanged": true,
+  "actual_phone": false,
+  "actual_prepared_source": true,
+  "actual_prior_raw_fog_bytes_not_retained_in_receipt": true,
+  "actual_raster": false,
+  "actual_runtime": false,
+  "actual_split_call_false_reason_unobserved": true,
+  "files": {
+    "capture_once.py": "dc85ad13c5bfc607c74e0a964dd5be55aac0196e02a60c9502da5e2d223cd065",
+    "compact.js": "96583d578ffc7b1b0fd86280c2689eb0bf38784707e06b8e4168ed89a2b7bb58",
+    "observe.js": "0fc6dc6a3df53c61faf77b4cb7c566fa985b13ab0761a343e660434f15f0d9bc",
+    "prepare.py": "7eeb657ef9021a1c4342b342eee348df3567616449cd0838e1895602d9807437",
+    "proof-gates.mjs": "07a465513ea292474831bd2a2ae69655aa6dca33a0600ef4a377cadfa8a9a27c",
+    "seal_witness_pins.py": "cc49e33391f4d93ea5fecdefe75dc1f84282ae17346319bfcfabff0b52efb24a",
+    "site-inspection.js": "2b8b4303c168dccc864c28800abee42102ec62e7319c3a86136794de442cf861",
+    "webgl-actual-target-witness.js": "e230a750545d50f804c0c08c48dae18e63f53ac679df7dd263bbbf246b6337fe"
+  },
+  "independent_current_paid_barracks_finish_roles": {
+    "Door_Wood": 202,
+    "Tile_Red": 62
+  },
+  "independent_current_paid_spear_art_roles": {
+    "native_original_preserved_hands_props": 736,
+    "original_donor_512_remaining": 1291,
+    "true_2k_role_triangles": 4042
+  },
+  "native_art_receipts_do_not_gate_gameplay": true,
+  "no_additional_cavalry_purchase": true,
+  "one_actual_recent_spawn_optional_art_capture_when_bound": true,
+  "prior_R366_witness_prep_sha256": "65970a3e52e24e6d6267feae13fddce1d1af151c87e6af5cd7e6d43b65432b93",
+  "prior_actual_R354_compact_wrong_43_gate_HOLD_sha256": "5a0890ad11e0978280a9a14549a85a743f950a8b9a82949046caa0609a7a509e",
+  "prior_actual_R361_import_sha256": "176d2a89efaf241de08099160de4e939018b50b2fdc0f218b9555d23c5d6e9d1",
+  "prior_actual_R361_source_sha256": "ed4058cf57bb17e25a4b77c3ba8f13c76b2e0a47626e934c73f8a582a3e0d95d",
+  "prior_corrected_exact_19_guard_source_sha256": "e0dfce212e90f391f96a392517bce2e88b36ddae0a7109eeac10b151456af7d5",
+  "public": false,
+  "schema": "vc-r367-future-r366-six-site-fog-fresh-acquisition-source/1",
+  "source_only": true,
+  "source_only_native_event_time_full_visibility_guard_preserved": true,
+  "source_only_no_extra_browser_RPC_before_touch": true,
+  "source_only_strict_current_raw_fog_entire_paid_19_footprint": true,
+  "source_recipe_sha256": "4da2b9c940bd21477bcd1f69e2d81bfe77f4cf64915878d9c8d3a5a69fcd96ed",
+  "synthetic_js_contract_5_of_5": true
+}

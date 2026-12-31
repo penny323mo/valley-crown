@@ -1,0 +1,145 @@
+--- a/frontier_r351_six_keep_materials.gd
++++ b/frontier_r351_six_keep_materials.gd
+@@ -117,77 +117,77 @@
+ # descendants after initial R78 mount. Partition only the exact currently
+ # owned helper objects; no unknown extra meshes or relaxed role checks.
+ const R360_ORIGINAL_NODES={
+- "body_dark":["dark_l1",1260],"body_dressed":["dressed_l1",6702],
+- "body_iron":["iron_l1",24],"body_lead":["lead_l1",94],
+- "body_stone":["stone_l1",7232],"body_wood":["wood_l1",48],
+- "portcullis_iron":["iron_l1",60],"portcullis_wood":["wood_l1",180]}
++	"body_dark":["dark_l1",1260],"body_dressed":["dressed_l1",6702],
++	"body_iron":["iron_l1",24],"body_lead":["lead_l1",94],
++	"body_stone":["stone_l1",7232],"body_wood":["wood_l1",48],
++	"portcullis_iron":["iron_l1",60],"portcullis_wood":["wood_l1",180]}
+ const R360_CAP_NODES={
+- "AuthenticInnerCopingLeft":574,"AuthenticInnerCopingRight":574,"AuthenticGateArchTrim":984}
++	"AuthenticInnerCopingLeft":574,"AuthenticInnerCopingRight":574,"AuthenticGateArchTrim":984}
+ var r360_gate_observation:Dictionary={}
+ 
+ func _r360_partition(k)->Dictionary:
+- var all:Array=k.donor.find_children("*","MeshInstance3D",true,false)
+- var count:int=all.size()
+- var approved:Array[MeshInstance3D]=[]
+- var holder:Node3D=k.r306_caps.holder
+- if is_instance_valid(holder):
+-  var caps=k.r306_caps
+-  if holder.get_parent()!=k.donor or holder.name!="R306AuthenticCopingAndGateTrim" or holder.get_child_count()!=3 or caps.parts.size()!=3 or not caps.r317_source_auth or caps.material==null or holder.visible!=caps.safe:
+-   return {"error":"exact R306 owner/holder/source auth held","actual_recursive_count":count}
+-  var names:Dictionary={}
+-  for n:MeshInstance3D in caps.parts:
+-   if not is_instance_valid(n) or n.get_parent()!=holder or n not in all or n in approved or n.mesh==null or n.mesh.get_surface_count()!=1:
+-    return {"error":"exact R306 owned object/mesh held","actual_recursive_count":count}
+-   var name:String=str(n.name)
+-   if not R360_CAP_NODES.has(name) or names.has(name):
+-    return {"error":"exact R306 unique named descendant held","actual_recursive_count":count}
+-   var expected:Mesh=caps.gate if name=="AuthenticGateArchTrim" else caps.caps
+-   var authored:=n.mesh.surface_get_material(0) as StandardMaterial3D
+-   if n.mesh!=expected or authored==null or authored.resource_name!="modular_fort_01_trim_1" or n.get_active_material(0)!=caps.material or n.layers!=k.original_layers or n.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or n.is_visible_in_tree()!=caps.safe or density_probe._triangles(n.mesh,0)!=int(R360_CAP_NODES[name]):
+-    return {"error":"exact R306 source geometry/material/visibility identity held","actual_recursive_count":count,"name":name}
+-   approved.append(n);names[name]=true
+-  if approved.size()!=3 or names.size()!=3 or not R360_CAP_NODES.keys().all(func(name):return names.has(name)):
+-   return {"error":"exact R306 3 authored parts held","actual_recursive_count":count}
+- elif not k.r306_caps.parts.is_empty():
+-  return {"error":"R306 holder missing with retained part records","actual_recursive_count":count}
+- if count!=8+approved.size():
+-  return {"error":"unknown donor descendants; expected exactly 8 originals + independently verified R306 objects","actual_recursive_count":count,"exact_approved_R306_count":approved.size()}
+- var originals:Array[MeshInstance3D]=[];var seen:Dictionary={};var by_name:Dictionary={};var roles:Dictionary={};var triangles:int=0
+- for n:MeshInstance3D in all:
+-  if n in approved:continue
+-  var name:String=str(n.name)
+-  if not R360_ORIGINAL_NODES.has(name) or seen.has(name) or n.mesh==null or n.mesh.get_surface_count()!=1 or not n.is_visible_in_tree() or n.layers==0:
+-   return {"error":"exact original donor unique named visible mesh held","actual_recursive_count":count,"exact_approved_R306_count":approved.size(),"name":name}
+-  var original:=n.mesh.surface_get_material(0) as StandardMaterial3D
+-  var spec:Array=R360_ORIGINAL_NODES[name]
+-  if original==null or original.resource_name!=spec[0] or density_probe._triangles(n.mesh,0)!=int(spec[1]):
+-   return {"error":"exact original donor role/count held","actual_recursive_count":count,"exact_approved_R306_count":approved.size(),"name":name}
+-  var role:String=original.resource_name
+-  roles[role]=int(roles.get(role,0))+int(spec[1]);triangles+=int(spec[1])
+-  originals.append(n);seen[name]=true;by_name[name]=n
+- if originals.size()!=8 or seen.size()!=8 or triangles!=15600 or roles!=CASTLE_ROLES or not R360_ORIGINAL_NODES.keys().all(func(name):return seen.has(name)):
+-  return {"error":"exact donor 8 original names/15600 role closure held","actual_recursive_count":count,"exact_approved_R306_count":approved.size()}
+- # Preserve original authored hierarchy, not merely similar mesh names:
+- # six body siblings and exactly two portcullis children under its pivot.
+- var body_parent:Node=by_name["body_dark"].get_parent()
+- var gate_parent:Node=by_name["portcullis_iron"].get_parent()
+- if not is_instance_valid(body_parent) or not is_instance_valid(gate_parent) or gate_parent.name!="portcullis" or gate_parent.get_parent()!=body_parent or by_name["portcullis_wood"].get_parent()!=gate_parent:
+-  return {"error":"exact original portcullis hierarchy held","actual_recursive_count":count,"exact_approved_R306_count":approved.size()}
+- for name:String in ["body_dressed","body_iron","body_lead","body_stone","body_wood"]:
+-  if by_name[name].get_parent()!=body_parent:return {"error":"exact original body sibling hierarchy held","actual_recursive_count":count,"exact_approved_R306_count":approved.size(),"name":name}
+- return {"originals":originals,"actual_recursive_count":count,"exact_approved_R306_count":approved.size(),"exact_original_count":originals.size(),"actual_original_triangles":triangles,"actual_original_roles":roles}
++	var all:Array=k.donor.find_children("*","MeshInstance3D",true,false)
++	var count:int=all.size()
++	var approved:Array[MeshInstance3D]=[]
++	var holder:Node3D=k.r306_caps.holder
++	if is_instance_valid(holder):
++		var caps=k.r306_caps
++		if holder.get_parent()!=k.donor or holder.name!="R306AuthenticCopingAndGateTrim" or holder.get_child_count()!=3 or caps.parts.size()!=3 or not caps.r317_source_auth or caps.material==null or holder.visible!=caps.safe:
++			return {"error":"exact R306 owner/holder/source auth held","actual_recursive_count":count}
++		var names:Dictionary={}
++		for n:MeshInstance3D in caps.parts:
++			if not is_instance_valid(n) or n.get_parent()!=holder or n not in all or n in approved or n.mesh==null or n.mesh.get_surface_count()!=1:
++				return {"error":"exact R306 owned object/mesh held","actual_recursive_count":count}
++			var name:String=str(n.name)
++			if not R360_CAP_NODES.has(name) or names.has(name):
++				return {"error":"exact R306 unique named descendant held","actual_recursive_count":count}
++			var expected:Mesh=caps.gate if name=="AuthenticGateArchTrim" else caps.caps
++			var authored:=n.mesh.surface_get_material(0) as StandardMaterial3D
++			if n.mesh!=expected or authored==null or authored.resource_name!="modular_fort_01_trim_1" or n.get_active_material(0)!=caps.material or n.layers!=k.original_layers or n.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or n.is_visible_in_tree()!=caps.safe or density_probe._triangles(n.mesh,0)!=int(R360_CAP_NODES[name]):
++				return {"error":"exact R306 source geometry/material/visibility identity held","actual_recursive_count":count,"name":name}
++			approved.append(n);names[name]=true
++		if approved.size()!=3 or names.size()!=3 or not R360_CAP_NODES.keys().all(func(name):return names.has(name)):
++			return {"error":"exact R306 3 authored parts held","actual_recursive_count":count}
++	elif not k.r306_caps.parts.is_empty():
++		return {"error":"R306 holder missing with retained part records","actual_recursive_count":count}
++	if count!=8+approved.size():
++		return {"error":"unknown donor descendants; expected exactly 8 originals + independently verified R306 objects","actual_recursive_count":count,"exact_approved_R306_count":approved.size()}
++	var originals:Array[MeshInstance3D]=[];var seen:Dictionary={};var by_name:Dictionary={};var roles:Dictionary={};var triangles:int=0
++	for n:MeshInstance3D in all:
++		if n in approved:continue
++		var name:String=str(n.name)
++		if not R360_ORIGINAL_NODES.has(name) or seen.has(name) or n.mesh==null or n.mesh.get_surface_count()!=1 or not n.is_visible_in_tree() or n.layers==0:
++			return {"error":"exact original donor unique named visible mesh held","actual_recursive_count":count,"exact_approved_R306_count":approved.size(),"name":name}
++		var original:=n.mesh.surface_get_material(0) as StandardMaterial3D
++		var spec:Array=R360_ORIGINAL_NODES[name]
++		if original==null or original.resource_name!=spec[0] or density_probe._triangles(n.mesh,0)!=int(spec[1]):
++			return {"error":"exact original donor role/count held","actual_recursive_count":count,"exact_approved_R306_count":approved.size(),"name":name}
++		var role:String=original.resource_name
++		roles[role]=int(roles.get(role,0))+int(spec[1]);triangles+=int(spec[1])
++		originals.append(n);seen[name]=true;by_name[name]=n
++	if originals.size()!=8 or seen.size()!=8 or triangles!=15600 or roles!=CASTLE_ROLES or not R360_ORIGINAL_NODES.keys().all(func(name):return seen.has(name)):
++		return {"error":"exact donor 8 original names/15600 role closure held","actual_recursive_count":count,"exact_approved_R306_count":approved.size()}
++	# Preserve original authored hierarchy, not merely similar mesh names:
++	# six body siblings and exactly two portcullis children under its pivot.
++	var body_parent:Node=by_name["body_dark"].get_parent()
++	var gate_parent:Node=by_name["portcullis_iron"].get_parent()
++	if not is_instance_valid(body_parent) or not is_instance_valid(gate_parent) or gate_parent.name!="portcullis" or gate_parent.get_parent()!=body_parent or by_name["portcullis_wood"].get_parent()!=gate_parent:
++		return {"error":"exact original portcullis hierarchy held","actual_recursive_count":count,"exact_approved_R306_count":approved.size()}
++	for name:String in ["body_dressed","body_iron","body_lead","body_stone","body_wood"]:
++		if by_name[name].get_parent()!=body_parent:return {"error":"exact original body sibling hierarchy held","actual_recursive_count":count,"exact_approved_R306_count":approved.size(),"name":name}
++	return {"originals":originals,"actual_recursive_count":count,"exact_approved_R306_count":approved.size(),"exact_original_count":originals.size(),"actual_original_triangles":triangles,"actual_original_roles":roles}
+ 
+ func _r360_held_role(gate:String,n:MeshInstance3D,src:StandardMaterial3D,repeat:float=-1.)->Array[Dictionary]:
+- # Bounded once-per-attempt observation of the exact current owned role;
+- # this records why the same strict gates reject without changing them.
+- r360_gate_observation["first_rejecting_gate"]=gate
+- r360_gate_observation["first_rejected_role"]={"name":str(n.name),"role":src.resource_name,"mesh_resource":n.mesh.resource_name,"actual_surface_count":n.mesh.get_surface_count(),"actual_triangles":density_probe._triangles(n.mesh,0),"active_source_identity":n.get_active_material(0)==src,"surface_override_null":n.get_surface_override_material(0)==null,"uv1_triplanar":src.uv1_triplanar,"uv1_scale":[src.uv1_scale.x,src.uv1_scale.y,src.uv1_scale.z],"uv1_offset":[src.uv1_offset.x,src.uv1_offset.y,src.uv1_offset.z],"actual_cull_mode":int(src.cull_mode),"transparency_mode":int(src.transparency),"normal_enabled":src.normal_enabled,"roughness_channel":int(src.roughness_texture_channel),"actual_uv_repeats":repeat if is_finite(repeat) else null}
+- var maps:Dictionary={}
+- for key:String in ["color","normal","orm"]:
+-  var t:Texture2D=src.albedo_texture if key=="color" else (src.normal_texture if key=="normal" else src.roughness_texture)
+-  maps[key]={"path":t.resource_path,"pixels":[t.get_width(),t.get_height()]} if t!=null else {}
+- r360_gate_observation.first_rejected_role["actual_maps"]=maps
+- return []
++	# Bounded once-per-attempt observation of the exact current owned role;
++	# this records why the same strict gates reject without changing them.
++	r360_gate_observation["first_rejecting_gate"]=gate
++	r360_gate_observation["first_rejected_role"]={"name":str(n.name),"role":src.resource_name,"mesh_resource":n.mesh.resource_name,"actual_surface_count":n.mesh.get_surface_count(),"actual_triangles":density_probe._triangles(n.mesh,0),"active_source_identity":n.get_active_material(0)==src,"surface_override_null":n.get_surface_override_material(0)==null,"uv1_triplanar":src.uv1_triplanar,"uv1_scale":[src.uv1_scale.x,src.uv1_scale.y,src.uv1_scale.z],"uv1_offset":[src.uv1_offset.x,src.uv1_offset.y,src.uv1_offset.z],"actual_cull_mode":int(src.cull_mode),"transparency_mode":int(src.transparency),"normal_enabled":src.normal_enabled,"roughness_channel":int(src.roughness_texture_channel),"actual_uv_repeats":repeat if is_finite(repeat) else null}
++	var maps:Dictionary={}
++	for key:String in ["color","normal","orm"]:
++		var t:Texture2D=src.albedo_texture if key=="color" else (src.normal_texture if key=="normal" else src.roughness_texture)
++		maps[key]={"path":t.resource_path,"pixels":[t.get_width(),t.get_height()]} if t!=null else {}
++	r360_gate_observation.first_rejected_role["actual_maps"]=maps
++	return []
+ 
+ func _candidate(v,k)->Array[Dictionary]:
+ 	if not _scope(v,k) or not _onscreen(v,k):return []

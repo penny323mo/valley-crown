@@ -1,0 +1,76 @@
+{
+  "base_actual_import_sha256": "176d2a89efaf241de08099160de4e939018b50b2fdc0f218b9555d23c5d6e9d1",
+  "base_source_receipt_sha256": "ed4058cf57bb17e25a4b77c3ba8f13c76b2e0a47626e934c73f8a582a3e0d95d",
+  "lanes": [
+    {
+      "files": [
+        {
+          "after": "f6a07564ce0c7dd25b592e61d8454d97f8f78ff7bbe7c591e8e7fa98c3084a3a",
+          "before": "0093a5c15acb6f3811a7b4f061fb7d46341f13fa3e64207e582cb5a8f69c96c2",
+          "candidate": "vc-r366-terrain-quality-prep/frontier_r142_six_ground.gdshader",
+          "path": "frontier_r142_six_ground.gdshader"
+        },
+        {
+          "after": "b5d7eec8e47a232a0fdca85ae30236e3977b2fa6840b923de4413d3b6ef51bab",
+          "before": "0a3dab843962a18d900733431e4df2de75c375f8120a4b7370e42d0969497fec",
+          "candidate": "vc-r366-terrain-quality-prep/frontier_r142_six_materials.gd",
+          "path": "frontier_r142_six_materials.gd"
+        }
+      ],
+      "lane": "six original-2K scanned ground and cartway relief",
+      "receipt": "vc-r366-terrain-quality-prep/source-receipt.json",
+      "receipt_sha256": "671749206d53b84a884aac2107a09733024f68599c8af842025ea26a832a33ec"
+    },
+    {
+      "files": [
+        {
+          "after": "ea001e800d7340bb0e32dde2620a4e63ef63da1f15c8453c4dd7a929a76e069a",
+          "before": "d35712a42c039b6d2e8c130034a0fb1ec3794620e000c0580277fce31298b864",
+          "candidate": "vc-r366-building-art-prep/frontier_r345_six_paid_barracks_masonry.gd",
+          "path": "frontier_r345_six_paid_barracks_masonry.gd"
+        }
+      ],
+      "lane": "six paid barracks original-2K slate and wood",
+      "receipt": "vc-r366-building-art-prep/source-receipt.json",
+      "receipt_sha256": "b134731e49f588537ef5d03d268359a8b3e8e001a4c961cacda9a380b5245db1"
+    },
+    {
+      "files": [
+        {
+          "after": "3e564c7dc3cef8abba12a25b7c07af36ce79eb652258d095ee862ef5e55abc70",
+          "before": "9a22a2f08abdd0ae4233f385f0d67aeb92f449981b596c803aeb667ce540aeaa",
+          "candidate": "vc-r366-unit-art-prep/frontier_r219_native_horse_detail.gd",
+          "path": "frontier_r219_native_horse_detail.gd"
+        },
+        {
+          "after": "04b78d34d251c3baec54d5d59685570eb60623ddf5819bdbfa661f952c27b5be",
+          "before": "44f2c123275b565088d0bc695999686ba081f0f4b602fcd6bcd693a2eb5ec61a",
+          "candidate": "vc-r366-unit-art-prep/frontier_r46_parallel_fronts_view.gd",
+          "path": "frontier_r46_parallel_fronts_view.gd"
+        }
+      ],
+      "lane": "R366 exact native six-player close authenticated original horse coat and gait, 10,444 authored tris and 8,808 three true original 2K coat role tris, original native rider/weapon/selection/pose authority retained; source-only",
+      "receipt": "vc-r366-unit-art-prep/source-receipt.json",
+      "receipt_sha256": "390a7d4aa03672848ac205604f379ffac6d6f811c536bc95f038185518c3ec6e"
+    },
+    {
+      "files": [
+        {
+          "after": "2478eecedd566a35e32a6c4e395252d8f8d9bd6bbffb344aba9bb875322ea152",
+          "before": "34317af2cd405a6929f5e101fb4c04bc2eecd22ddc163b4061bf7b4865ef6487",
+          "candidate": "vc-r366-gameplay-prep/frontier_r135_parallel_growth.gd",
+          "path": "frontier_r135_parallel_growth.gd"
+        },
+        {
+          "after": "63388463656e5b04c73363436e846c6a7430a62cfaa60aae74d498f9dbb2e309",
+          "before": "e68224d2128c383bd8ce4c13648275e7bba28a1a2b875c74d61ce20ecee99cac",
+          "candidate": "vc-r366-gameplay-prep/frontier_r46_parallel_fronts_ai.gd",
+          "path": "frontier_r46_parallel_fronts_ai.gd"
+        }
+      ],
+      "lane": "R366 six R218 native economy: authenticate managed timber for real paid growth, execute previously only-described affordable wood exchange via actual normal paid market order; source only",
+      "receipt": "vc-r366-gameplay-prep/source-receipt.json",
+      "receipt_sha256": "49bfd0994b540f043c6f7434b76551df8fdfb41aecd28fcd3907455b1bd4d470"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+--- a/frontier_r46_parallel_fronts_ai.gd
++++ b/frontier_r46_parallel_fronts_ai.gd
+@@ -202,6 +202,14 @@
+ 		var stock:Dictionary=g.stock[actor.job]
+ 		if not g._visible(seat,stock.pos) or stock.owner!=seat or stock.kind!=1 or stock.source>=0 or stock.left<=0 or stock.id not in p.stocks or stock.has("woodlot_site"):continue
+ 		wood_collectors+=1
++	# R366: the same authenticated existing plantation provides real
++	# remaining timber and one worker. Cargo was ALREADY counted in the
++	# worker loop above; do not add it again or count future reseeding.
++	var managed_timber:Dictionary=parallel_growth.r366_managed_timber(g,seat,p)
++	if not managed_timber.is_empty() and int(work.managed)>0:
++		wood_remaining+=int(managed_timber.remaining)
++		wood_collectors+=1
++	if g.r218_identity():info["actual_managed_timber"]=managed_timber.duplicate(true)
+ 	var fee:Array=g.WORKER_COST.duplicate()
+ 	var claim:Array=g.CLAIM_PRICE.duplicate()
+ 	var goal:Array=_sum(fee,claim)
+@@ -547,8 +555,23 @@
+ 			if m.market_order.is_empty():
+ 				for k:int in [0,2]:
+ 					var quote:Dictionary=g.market_quote(k,1)
+-					if not quote.is_empty() and p.bank[k]>=ordinary.goal[k]+quote.paid and p.bank[1]+quote.amount>=ordinary.goal[1]:
+-						_r186_note_forestry(seat,"native_market_alternative",info);return
++					if not quote.is_empty() and p.bank[k]>=ordinary.goal[k]+quote.paid and p.bank[1]+quote.amount>=ordinary.goal[1] and p.bank[2 if k==0 else 0]>=ordinary.goal[2 if k==0 else 0]:
++						# R366: the old "alternative" only returned; no actual
++						# order was sent when ordinary recruitment was stalled.
++						# Trade once through the real native queue, never grant timber.
++						if not g.r218_identity():
++							_r186_note_forestry(seat,"native_market_alternative",info);return
++						if m.owner!=seat or m.kind!="market" or m.hp<=0. or not g.site_footprint("market",m.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):
++							_r186_note_forestry(seat,"market_not_current_home",info);return
++						var before_trade:Array=g.bank(seat)
++						r186_forestry_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
++						if not g.market_trade(seat,market,k,1):
++							_r186_note_forestry(seat,"native_wood_exchange_rejected",info);return
++						var actual_order:Dictionary=m.market_order.duplicate(true)
++						_civic(seat,"realm_market_trade",market)
++						market_receipts.append({"tick":g.ticks,"seat":seat,"kind":"exchange","before":before_trade,"after":g.bank(seat),"site":market,"quote":actual_order})
++						_r186_record_forestry(seat,"r366_paid_market_wood_exchange",{"site":market,"before":before_trade,"after":g.bank(seat),"quote":actual_order,"ordinary_goal":ordinary.goal.duplicate(),"wood_arrived":false})
++						_r186_note_forestry(seat,"actual_native_wood_exchange_queued",info);return
+ 	var ids:Array=_idle(seat,p)
+ 	var protected_worker:int=int(retained_guards.get(seat,{}).get("worker",-1))
+ 	ids=ids.filter(func(id):return id!=protected_worker)

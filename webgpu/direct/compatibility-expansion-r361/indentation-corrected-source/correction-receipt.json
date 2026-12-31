@@ -1,0 +1,103 @@
+{
+  "actual_all_changed_source_indentation_audit": {
+    "frontier_r130_native_armored_spear.gd": {
+      "base": {
+        "none": 65,
+        "space": 261
+      },
+      "r359": {
+        "none": 92,
+        "space": 434
+      },
+      "r361": {
+        "none": 92,
+        "space": 434
+      }
+    },
+    "frontier_r293_six_woodland.gd": {
+      "base": {
+        "none": 88,
+        "tab": 453
+      },
+      "r359": {
+        "none": 93,
+        "tab": 481
+      },
+      "r361": {
+        "none": 93,
+        "tab": 481
+      }
+    },
+    "frontier_r301_six_native_hud.gd": {
+      "base": {
+        "none": 30,
+        "tab": 213
+      },
+      "r359": {
+        "none": 49,
+        "tab": 381
+      },
+      "r361": {
+        "none": 49,
+        "tab": 381
+      }
+    },
+    "frontier_r351_six_keep_materials.gd": {
+      "base": {
+        "none": 43,
+        "tab": 141
+      },
+      "r359": {
+        "none": 72,
+        "space": 65,
+        "tab": 247
+      },
+      "r361": {
+        "none": 72,
+        "tab": 312
+      }
+    },
+    "frontier_r46_parallel_fronts_ai.gd": {
+      "base": {
+        "none": 74,
+        "tab": 510
+      },
+      "r359": {
+        "none": 92,
+        "tab": 663
+      },
+      "r361": {
+        "none": 92,
+        "tab": 663
+      }
+    },
+    "frontier_r46_parallel_fronts_view.gd": {
+      "base": {
+        "none": 184,
+        "tab": 616
+      },
+      "r359": {
+        "none": 186,
+        "tab": 618
+      },
+      "r361": {
+        "none": 186,
+        "tab": 618
+      }
+    }
+  },
+  "actual_export": false,
+  "actual_import": false,
+  "actual_parent_hold_receipt_sha256": "513861bf3385ceddabe0dc8e679837281e9097a4c54f2cae40322f346ae2d140",
+  "actual_parent_materialization_sha256": "3c7814b4160cdb8c317de20b8845eb70da818f430bae00dc19e152b0565929e9",
+  "changed_line_count": 65,
+  "combined_patch_sha256": "17edf7250cd3b3a6601757ea2b7e272d80294607330dc0fe72c3e2e4385a6e54",
+  "exact_after": "4fbf73469aae089582cb5f69be96125385e4b032e0503a6aa1bf923b25a8d6da",
+  "exact_before": "e5a303fb4153e66063c2eaa29527e55b532d5979f2fd9552ac017b8103f8e275",
+  "exact_forward_inverse": true,
+  "indentation_patch_sha256": "026fb718c9d323f8d3e6ad9b314a1c214f039ca8b9f274d4e9e9679813eccc49",
+  "nonindent_bytes_exact": true,
+  "parent_overlay_sha256": "03e85d2b978819e50d6ea46e7d5c69b798c57c6cd2e12d6428107de428495d3d",
+  "schema": "vc-r361-actual-r359-indentation-correction/1",
+  "scope": "65 formerly space-indented nonempty lines of new R360 helper converted one space per existing nesting level to one tab; no tokens, nonindent characters, semantics, resource pins or gate relaxation"
+}
