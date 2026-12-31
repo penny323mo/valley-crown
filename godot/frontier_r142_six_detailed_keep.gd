@@ -147,8 +147,8 @@ func _r263_current(v)->bool:
 	var r:Dictionary=r263_rows[0];var m:MeshInstance3D=r.mesh;var mat:StandardMaterial3D=r.replacement
 	return is_instance_valid(m) and m.is_visible_in_tree() and m.get_active_material(r.slot)==mat and m.mesh==r.original_mesh and m.global_transform.is_equal_approx(r.original_pose) and m.layers==r.original_layers and m.cast_shadow==r.original_shadow and mat.albedo_texture==v.r70_native_hd.textures.get("fort_wall_diff") and mat.normal_texture==r263_textures.normal and mat.roughness_texture==r263_textures.arm and mat.ao_texture==mat.roughness_texture
 
-# Exact default native R102 admits only the two authentic central
-# facade/core masonry stages, never the wider R218 courtyard/cap lanes.
+# Exact default native R102 admits the authentic central materials and
+# existing occupied paving only, never the wider R218 cap/trim lanes.
 func _r102_default_dressed(v)->bool:
 	return not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty() and ParallelScope.active_view(v) and v.get_tree().current_scene==v and v.sim.open_identity==ParallelScope.Model.PARALLEL_MODEL_ID and not v.sim.r218_identity()
 
@@ -166,9 +166,29 @@ func _r102_restore_core():
 		if row.row.get(row.material_key)==row.replacement:row.row[row.material_key]=row.mat
 	r263_rows.clear();r263_committed=false;r102_core_owned=false
 
+# The default native court can only reuse its real current ground
+# source pair. No supplemental normal decode or guessed home/entry pose.
+func _r102_court_stage(v,frame:int)->bool:
+	if not r296_error.is_empty():return false
+	if r296_paving==null:
+		var paving:=v.keep_views[v.seat].get_node_or_null("OccupiedPaving") as MeshInstance3D
+		if not is_instance_valid(paving) or not paving.is_visible_in_tree():return false
+		var old:=paving.material_override as ShaderMaterial
+		var home:Vector2=v.sim.map.world_position(v.sim.players[v.seat].keep,v.CELL)
+		if old==null or old.shader!=Forecourt.PLAZA:return false
+		var declared_home:Variant=old.get_shader_parameter("home_world")
+		if typeof(declared_home)!=TYPE_VECTOR2 or not home.is_equal_approx(declared_home):return false
+		var earth:Texture2D=v.r70_native_hd.textures.get("earth_diff")
+		var normal:Texture2D=v.r142_ground.normals.get("r82_track_normal")
+		var ground:Dictionary=v.r142_ground.receipt(v)
+		if not ground.get("actual_bound",false) or not ground.get("r289_actual_photo_parity",false) or earth==null or normal==null or earth.get_size()!=Vector2(2048,2048) or normal.get_size()!=Vector2(2048,2048) or not earth.resource_name.contains(HD.PINS.earth_diff.sha):return false
+		r296_path_normal=normal
+	return _r296_court_tick(v,frame)
+
 func r263_tick(v)->bool:
 	if _r102_default_dressed(v):
 		if not _r102_dressed_current_screen(v):
+			_r296_restore_court()
 			_r102_restore_core()
 			_r296_restore_dressed()
 			return false
@@ -182,11 +202,10 @@ func r263_tick(v)->bool:
 		if r102_core_owned:
 			if not _r263_current(v):
 				_r102_restore_core();r263_failed="native R102 current core material changed"
-			return false
-		if _r263_native_core_stage(v,frame):
+		elif _r263_native_core_stage(v,frame):
 			r102_core_owned=r263_committed
 			return true
-		return false
+		return _r102_court_stage(v,frame)
 	_r102_restore_core()
 	if not _r296_scope(v):r351_materials.restore();r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false
 	if not current_visible_detail(v):r351_materials.restore();r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false

@@ -214,7 +214,34 @@ func _home_enemy(seat:int,p:Dictionary)->bool:
 func _defend_home(seat:int,army:Array)->int:
 	var g=match_state
 	var p:Dictionary=g.players[seat]
-	if not _selected(seat) or _satellite_first_flag()!=0 or super._home_enemy(seat,p):return super._defend_home(seat,army)
+	if not _selected(seat) or _satellite_first_flag()!=0:return super._defend_home(seat,army)
+	if super._home_enemy(seat,p):
+		# The inherited entry-circle defender is returned immediately on
+		# ANY attack, even a harmless worker or nonlocal stale target.
+		# Keep the original nearest selection and existing lawful local
+		# military attack; only reassign a stale ordinary defender when
+		# a real currently visible armed hostile is inside the same
+		# entry radius. Protected supply/retained roles stay unchanged.
+		var selected:Dictionary={}
+		var nearest:=INF
+		for t:Dictionary in army:
+			var d:float=float(g.map.distance(t.pos-p.entry))
+			if d<=18. and d<nearest:selected=t;nearest=d
+		if not selected.is_empty() and selected.kind not in ["worker","siege_crew"] and selected.mode=="attack" and selected.id!=int(supply[seat].guard) and selected.id!=int(retained_guards.get(seat,{}).get("guard",-1)):
+			var threats:Array=[]
+			for a:Dictionary in g.people.values():
+				if not g._visible(seat,a.pos):continue
+				if a.hp<=0. or a.kind=="worker" or not g._live(a.seat) or g.allied(seat,a.seat) or g.map.distance(a.pos-p.entry)>14:continue
+				threats.append(a)
+			if selected.attack.get("kind","")=="unit" and threats.any(func(a):return a.id==selected.attack.get("id",-1)):return selected.id
+			threats.sort_custom(func(x,y):
+				var dx:int=g.map.distance(x.pos-selected.pos);var dy:int=g.map.distance(y.pos-selected.pos)
+				return dx<dy if dx!=dy else x.id<y.id)
+			for a:Dictionary in threats:
+				if g.attack(seat,selected.id,"unit",a.id):
+					_op_record(seat,"r102_entry_defender_retarget",a.id,selected.id)
+					return selected.id
+		return super._defend_home(seat,army)
 	var threat:Dictionary=_r102_threatened_home_facility(seat,p)
 	if threat.is_empty():return -1
 	var protected_guard:int=int(retained_guards.get(seat,{}).get("guard",-1))

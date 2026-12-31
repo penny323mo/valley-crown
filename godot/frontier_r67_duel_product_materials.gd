@@ -27,7 +27,9 @@ const DuelHorse=preload("res://frontier_r219_native_horse_detail.gd")
 var duel_horse:=DuelHorse.new()
 const DuelArcher=preload("res://frontier_r159_native_archer_wool.gd")
 var duel_archer:=DuelArcher.new()
+var duel_barracks:=DuelBarracks.new()
 func reset()->void:
+	duel_barracks.reset()
 	duel_archer.reset()
 	duel_horse.reset()
 	duel_spear.reset()
@@ -225,6 +227,7 @@ func _native_deferred_art(v,house_job:bool)->void:
 	duel_spear.tick_duel(v,house_job or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
 	duel_horse.tick_duel(v,house_job or duel_archer.frame==frame)
 	duel_archer.tick_duel(v,house_job)
+	duel_barracks.tick(v,house_job or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
 func receipt(v)->Dictionary:
 	var ground_now:bool=false
 	if Scope.active_view(v) and is_instance_valid(v.product_landscape) and ground_bound and textures.has("meadow_diff") and textures.has("earth_diff"):
@@ -410,3 +413,73 @@ class DuelOre extends RefCounted:
 					for c:Vector2i in row.mask:cells.append([c.x,c.y])
 					rows.append({"actual_own_stock":id,"actual_current_cell":[row.cell.x,row.cell.y],"actual_current_mask":cells,"actual_source_triangles":2040,"actual_original_512_maps":[512,512,512],"actual_original_source_pixels":[2048,1024,1024],"actual_source_pins":R122Source.PINS.duplicate(true),"actual_original_mesh_pose_shadow_layers":true,"actual_original_authored_uvs":true,"actual_native_projection":projected,"actual_original_query_pose_unchanged":not row.node.has_meta(R122Source.QUERY_META),"actual_retained_fog_fallback":is_instance_valid(row.fallback),"actual_native_material_profile":R122Source.R151_MATERIAL_PROFILE,"actual_no_resize":true})
 		return {"schema":"vc-native-duel-original-ore/1","actual_scope":_scope(v),"actual_model_identity":v.sim.open_identity if _scope(v) else "","actual_current_own_ore":rows,"actual_loaded_maps":loader.textures.size(),"source_error":reason,"all_2k_claim":false,"geometry_query_authority_changed":false,"actual_raster_verified":false,"phone_verified":false}
+
+
+## Native Duel paid barracks facade and existing portal. Share authenticated
+## R83 material maps; R345 existing exact source admission and reversible
+## material assignment. No extra texture upload or authority change.
+class DuelBarracks extends RefCounted:
+	const Scope=preload("res://frontier_r62_duel_art_scope.gd")
+	const Masonry=preload("res://frontier_r345_six_paid_barracks_masonry.gd")
+	const CAP:int=2
+	var art=Masonry.new()
+	var model_id:int=0
+	var frame:int=-1
+	var blocked:Dictionary={}
+	func reset()->void:
+		art.reset();model_id=0;frame=-1;blocked.clear()
+	func _scope(v)->bool:
+		return not OS.has_feature("web") and Scope.active_view(v)
+	func _maps(v)->Dictionary:
+		var k=v.duel_detailed_keep
+		if not k.full_aux_complete:return {}
+		var result:Dictionary={
+			"stone":[v.duel_product_materials.textures.get("fort_wall_diff"),k.full_aux.get("fort_wall_normal"),k.full_aux.get("fort_wall_arm")],
+			"dressed":[k.dressed_textures.get("diff"),k.full_aux.get("dressed_normal"),k.full_aux.get("dressed_arm")]}
+		var expected:Dictionary=art._shas()
+		for band:String in result:
+			for i:int in 3:
+				if not art._map_matches(result[band][i],expected[band][i]):return {}
+		return result
+	func _holder(v,id:int)->Node3D:
+		var h:Node3D=art._holder(v,id)
+		if h==null or v.sim.site_footprint("barracks",v.sim.sites[id].pos,false).size()!=21:return null
+		return h
+	func tick(v,busy:bool)->void:
+		if not _scope(v):
+			if not art.bound.is_empty():reset()
+			return
+		if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
+		var maps:Dictionary=_maps(v)
+		for id:int in art.bound.keys():
+			if _holder(v,id)==null or maps.is_empty() or not art.bound[id].all(func(r):return art._same(r,maps)):
+				art._restore(id)
+		var now:int=Engine.get_process_frames()
+		if busy or frame==now or v.duel_detailed_keep.full_aux_frame==now or v.r316_duel_worker.r316_last_frame==now or art.bound.size()>=CAP or maps.is_empty() or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return
+		var candidates:Array=[]
+		var center:Vector2=v.get_viewport().get_visible_rect().get_center()
+		for key:Variant in v.facilities:
+			var id:int=int(key)
+			if art.bound.has(id) or blocked.has(id):continue
+			var h:Node3D=_holder(v,id)
+			if h!=null:candidates.append({"id":id,"holder":h,"rank":v.camera.unproject_position(h.global_position).distance_squared_to(center)})
+		if candidates.is_empty():return
+		candidates.sort_custom(func(a,b):return a.rank<b.rank)
+		var selected:Dictionary=candidates[0]
+		frame=now
+		var rows:Array=art._candidate(v,selected.holder)
+		if rows.size()!=8 or not art._assign(selected.id,rows,maps):
+			blocked[selected.id]="exact actual authored facade/portal admission held"
+	func receipt(v)->Dictionary:
+		var current:Array=[]
+		var maps:Dictionary=_maps(v) if _scope(v) else {}
+		if not maps.is_empty():
+			for id:int in art.bound:
+				if _holder(v,id)==null:continue
+				var rows:Array=[]
+				for r:Dictionary in art.bound[id]:
+					if art._same(r,maps):
+						rows.append({"node":str(r.mesh.name),"role":r.role,"triangles":r.triangles,"portal":r.portal,"actual_original_2k_map_sizes":[r.material.albedo_texture.get_width(),r.material.normal_texture.get_width(),r.material.roughness_texture.get_width()],"original_512_source":r.old.albedo_texture.get_width()==512,"exact_pose_mesh_layers_shadow":true})
+				if rows.size()==8:
+					current.append({"site":id,"roles":rows,"triangles":3252,"actual_shared_existing_r83_originals":true})
+		return {"actual_current":current,"held":blocked.duplicate(),"frame":frame,"cap":CAP,"actual_new_texture_uploads":0,"actual_raster_verified":false,"phone_verified":false}

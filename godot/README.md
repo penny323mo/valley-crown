@@ -1779,3 +1779,74 @@ Evidence supports export-time source resource/parser ordering issue;
 exact root cause not yet conclusively identified. Do NOT claim Web
 export PASS, Web browser start, GPU/iPhone or public deployment. Native
 development proofs remain independently valid; no public build.
+
+### Default native R102 real paid batch training
+
+Existing qualified R359 same-hall batch button now admits exact default
+desktop native R102 (existing R218 branch unchanged). Actual paid 70W
+barracks completes215 ticks, ordinary first spear paid, same existing
+head remaining5.7s, bank117/92/64. Baseline actual selected hall no
+batch button. Candidate one mounted safe136x54 logical button, one
+signal handler, actual plan[5,5,5] spear cost90F60W, actual three normal
+30F20W append transactions same tick230, bank117/92/64→27/32/64,
+original paid head time5.7s unchanged. Four actual paid spears born
+and FIFO empty bytick467. Both actual paired exit0/no diagnostics and
+relevant parsers clean. Same-hall action not multi-hall or physical
+gesture; no fees/queue/cap model change, no 2/4/Web/R218 scope expansion
+or raster/iPhone/public claim.
+
+### Default native Duel paid barracks masonry
+
+Existing exact authored barracks body/portal/pier geometry and native
+placement admitted; native Duel own 21-cell site with R83 six matching
+authentic original granite/ashlar 2K map objects reused. Actual normal
+70W barracks site1(70,-19) builder3 complete229ticks,21-cell footprint.
+Tick249 eight original masonry role groups (592+408 body,384+984 portal,
+128+314 each pier) total3252 author tris; original512 C/N/ARM replaced
+by true2048 color/normal/ARM, six already-authenticated exact R83
+textures, no new upload. Same original mesh/pose/layers/shadow/tints.
+Observed frame31 after ore30/worker26/keep17/spear10, cap2. Camera
+off250 original overrides restored, return251 same cached model/
+source meshes and texture objects. Three final parsers and native
+actual exit0 clean. Initial stale scratch symlink parse failure for
+new native Duel helper corrected exact current links, fixture HOLD
+retained. Roof/doors etc unchanged; not entire building HD, Web,
+GPU/raster/iPhone or publication claim.
+
+### R102 home defender actual military threat priority
+
+Exact R102 native original entry radius14 defense could return nearest
+already-attacking own defender even when target was a harmless visible
+worker and armed enemy damaged paid home facility. New exact branch
+retargets same defender to legitimate current-visible local military
+threat only when current attack is not that; preserves existing
+protected supply/retained guard and siege exclusions and native rules.
+Actual paid barracks115/110/24→115/40/24 (70W), completed tick204 HP220,
+real hostile military17 hits208HP. At tick360 selected own defender44
+already attacks enemy worker13; old leaves target13 and native worker30→18
+HP by368 while armed enemy95 stays95. Candidate same defender, actual
+bank, true target armed enemy17 receives native hit95→83 while worker
+stays30; repeated defense invocation leaves actor exact. Actual R218
+legacy result byte-identical old. All3 controlled native runs exit0
+clean, prior unloaded worker premise corrected fixture after legitimate
+cargo order rejected, HOLD retained. Static supply/retained/crew
+exclusions not separately replayed. No new combat rules/price/fog,
+whole spontaneous match or raster/Web/phone claim.
+
+### Native R102 courtyard original material and natural apron
+
+Exact default six-player native existing OccupiedPaving actual keep court
+61 native cells/366 tris, projected505.286x357.292 logical pixel bounding
+(not raster coverage), prior512 color/normal/ARM. At actual tick51
+original CC0 Cobblestone Floor001 2048 each and genuine mipmaps, same
+existing R296 feather shader towards real native terrain (edge1.86–2.67m,
+variation ≤.105m), reuse exact actual R142 grass/path2048 color/normal
+pair. Same current own home/entry/ruined state, native mask/fog/pose/
+shadow/authority, mesh geometry array SHA
+35de7d528bbc8f545e3addfd25aa1af5fe4736372d3004d5195d6e166f7ccfab.
+Actual offcamera restores previous shader512, cached original three
+maps on return, prior6702 facade+7232 core still2K. Observed keep54–64
+distinct from worker49/forest26/spear53, other stages inactive.
+Actual native no-flag title Start and product/direct dependent+harness
+all exit0/no diagnostics. No new geometry/assets, Web/R218/phone/GPU
+raster or full scene quality claim.
