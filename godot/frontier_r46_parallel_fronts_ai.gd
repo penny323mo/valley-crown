@@ -560,7 +560,10 @@ func _r186_forestry_transition(seat:int,p:Dictionary):
 						# R366: the old "alternative" only returned; no actual
 						# order was sent when ordinary recruitment was stalled.
 						# Trade once through the real native queue, never grant timber.
-						if not g.r218_identity():
+						# Canonical native R102 uses the same paid market model;
+						# keep the previous exact R218 admission and reject all
+						# unrelated map identities.
+						if not g.r218_identity() and not (g.open_identity==ParallelModel.PARALLEL_MODEL_ID and g.map.mirror_layout_id==ParallelModel.ParallelMap.CANDIDATE_ID and g.map.hex and g.map.width==337 and g.map.radius==168):
 							_r186_note_forestry(seat,"native_market_alternative",info);return
 						if m.owner!=seat or m.kind!="market" or m.hp<=0. or not g.site_footprint("market",m.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):
 							_r186_note_forestry(seat,"market_not_current_home",info);return

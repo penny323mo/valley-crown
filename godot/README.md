@@ -173,3 +173,21 @@ same 2P route then mounted its real field HUD with no script errors or
 warnings. Add a bounded 1v1 native boot/HUD/tick check to the same canonical
 job alongside its existing 2v2 and 3v3 checks. These headless results do not
 establish raster or physical iPhone touch behavior.
+
+### Native six-player AI market recovery
+
+The standard R102 AI previously identified its ordinary paid market alternative
+but returned before submitting a trade order. Reproduce in a deliberately
+prepared native stress model using normal paid Age III, market, five living
+troops, eight villagers, finite wood naturally exhausted, no carried wood and
+13 ordinary paid wood-to-iron conversions. At tick 2940 the baseline
+`_economy` had 440 food, 17 wood and 364 iron; it returned
+`native_market_alternative` without model changes. The candidate uses the
+existing exact market queue to debit 40 iron immediately (364→324), gives
+no early wood, rejects a duplicate busy order without payment, and at tick
+3020 (80 ticks later) delivers exactly 60 wood (17→77). The existing ordinary
+archer-plus-claim reserve is then affordable. All pre-existing typed scope,
+visibility, home ownership, fees, queue, cadence and reserve checks stay
+unchanged. This is an actual prepared native stress test, not a natural
+full-match AI win or subsequent troop spawn claim; R218's existing branch
+remains unchanged.
