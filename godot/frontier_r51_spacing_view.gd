@@ -660,7 +660,10 @@ func preview_worker_tap_release(index:int,screen:Vector2)->bool:
 	return true
 
 func r148_continue_enabled()->bool:
-	return SpacingScope.scene(self) and R148_CONTINUE_ARG in OS.get_cmdline_user_args()
+	# Exact default native four-player records are locally verified before mount.
+	# All other routes, including Web, retain the existing private argument gate.
+	var args:=OS.get_cmdline_user_args()
+	return SpacingScope.scene(self) and (R148_CONTINUE_ARG in args or (not OS.has_feature("web") and args.is_empty()))
 
 func _r148_current_title(source)->bool:
 	return r148_continue_enabled() and title_active and not transition_pending and not lab_new_pending and not save_busy and not staff_overview and not _pocket_restoring and is_instance_valid(source) and source.get_script()==R118RecordsTitle and source.owner_view==self and is_instance_valid(r118_title_records) and r118_title_records.get_parent()==source and is_instance_valid(lab_menu) and lab_menu.is_ancestor_of(source)
@@ -1026,7 +1029,6 @@ func _publish_web_readback():
 
 func set_match_paused(paused:bool,background:bool=false):
 	super.set_match_paused(paused,background)
-	if paused:_native_foundation_touch_hide()
 	r168_parallel.hide_if_inactive(self)
 	if paused and match_paused and spacing_render_bridge!=null:spacing_render_bridge._restore("native_pause_or_background")
 	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="手動新增存檔｜可從已核驗紀錄恢復" if r148_continue_enabled() else "手動新增存檔｜暫未開放續玩"
@@ -1250,7 +1252,6 @@ func actor_view_presentable(actor:Dictionary)->bool:
 func refresh(delta:float):
 	native_defeated_actor_visual_scope=not OS.has_feature("web") and SpacingScope.active_view(self)
 	super.refresh(delta)
-	_native_foundation_touch_update()
 	# The actual base refresh already commits native actor transforms, fog and
 	# command deck. Publish exact current direct-pick points before optional
 	# imported-material/mesh/forest staging. Native GUI and input still judge.
@@ -1280,107 +1281,16 @@ func refresh(delta:float):
 	r168_parallel.refresh(self)
 	r212_keep_logistics.tick(self)
 
-# Exact native four-touch local foundation preview. Amber is current
-# locally clear only, red is currently visible physical obstruction.
-# This Node2D is read-only canvas ink, never an input Control or authority.
-const NativeFoundationTile=preload("res://frontier_team_role_occupancy.gd")
-class NativeFoundationTouchInk extends Node2D:
-	var polygons:Array=[]
-	var hint:String=""
-	var font:Font
-	var anchor:=Vector2.ZERO
-	var host:Node
-	func _draw():
-		for row:Dictionary in polygons:
-			var poly:PackedVector2Array=row.polygon
-			var blocked:bool=row.blocked
-			draw_colored_polygon(poly,Color(.88,.19,.12,.34) if blocked else Color(.97,.73,.27,.19))
-			var edge:PackedVector2Array=poly.duplicate();edge.append(poly[0])
-			draw_polyline(edge,Color(1.,.31,.24,.94) if blocked else Color(.98,.81,.44,.9),1.6,true)
-		if font!=null and not hint.is_empty():
-			var size:Vector2=font.get_string_size(hint,HORIZONTAL_ALIGNMENT_LEFT,-1.,16)+Vector2(12,10)
-			var bounds:Rect2=get_viewport_rect()
-			var pos:=Vector2(clampf(anchor.x-size.x*.5,bounds.position.x,maxf(bounds.position.x,bounds.end.x-size.x)),clampf(anchor.y-size.y-38.,bounds.position.y,maxf(bounds.position.y,bounds.end.y-size.y)))
-			draw_rect(Rect2(pos,size),Color("#17251eea"))
-			draw_string(font,pos+Vector2(6,20),hint,HORIZONTAL_ALIGNMENT_LEFT,-1.,16,Color("#f2dfad"))
-	func _process(_delta:float):
-		# Active ink also retires if the parent cannot refresh (pause,
-		# orientation change, native input suspension or title transition).
-		if not is_instance_valid(host) or not host._native_foundation_touch_scope():
-			hide();polygons.clear();set_process(false)
-
-var native_foundation_touch_ink:NativeFoundationTouchInk
-var native_foundation_touch_key:Array=[]
-var native_foundation_touch_receipt:Dictionary={}
-
-func _native_foundation_touch_scope()->bool:
-	return not OS.has_feature("web") and SpacingScope.active_view(self) and get_tree().current_scene==self and is_processing_unhandled_input() and not get_viewport().gui_disable_input and not get_viewport().disable_3d and not r252_loading and not match_paused and not orientation_suspended and not match_menu_open() and not expanded_map_open() and debrief==null and sim.winner<0 and not rally_mode and construction_retreat_actor<0 and placement_ui_kind(pending) and touch.positions.size()==1 and r_touch_raw_ids.size()==1 and r_touch_raw_ids.has(touch.positions.keys()[0]) and not touch.boxing and not touch.cancel_until_clear and r70_battle_hud!=null and r70_battle_hud.active(self)
-
-func _native_foundation_touch_hide():
-	if is_instance_valid(native_foundation_touch_ink):
-		native_foundation_touch_ink.hide()
-		native_foundation_touch_ink.polygons.clear()
-		native_foundation_touch_ink.set_process(false)
-	native_foundation_touch_key.clear()
-	native_foundation_touch_receipt.clear()
-
-func _native_foundation_touch_update():
-	if not _native_foundation_touch_scope():
-		_native_foundation_touch_hide();return
-	var at:Vector2=touch.positions.values()[0]
-	if not get_viewport().get_visible_rect().has_point(at):
-		_native_foundation_touch_hide();return
-	var center:Vector2i=cell_at(ground_on_screen(at))
-	var ids:Array=picked_units().duplicate()
-	var key:Array=[sim.get_instance_id(),sim.ticks,pending,center,at,ids,camera.global_transform,camera.size,get_viewport().get_visible_rect()]
-	if native_foundation_touch_key==key and is_instance_valid(native_foundation_touch_ink) and native_foundation_touch_ink.visible:return
-	_native_foundation_touch_hide()
-	# Existing HUD excludes actual STOP/buttons, including a clipped child.
-	if r70_battle_hud._worker_world_exclusions().any(func(r):return Rect2(r[0],r[1],r[2],r[3]).has_point(at)):return
-	if not visible_now(center) or not sim._visible(seat,center):return
-	# Reserved-pad authority has a different validated footprint; no new
-	# open-ground preview or acceptance claim on that route.
-	if pending in ["barracks","stable"] and center in sim.map.seats[seat].yards:return
-	var cells:Array[Vector2i]=sim.site_footprint(pending,center)
-	if cells.is_empty() or cells.size()>128 or not cells.all(func(c):return visible_now(c) and sim._visible(seat,c)):return
-	var tile:Array[Vector2]=NativeFoundationTile.vertices(sim.map)
-	var rows:Array=[];var blocked_count:int=0
-	for c:Vector2i in cells:
-		var causes:Array[String]=[]
-		if sim.map.artery_cells.has(c):causes.append("reserved_road")
-		if not sim.map.can_walk(c):causes.append("terrain_or_stock")
-		elif not sim._free(c) or sim.live_flag_stock_at(c):causes.append("fixture")
-		for a:Dictionary in sim.people.values():
-			if a.pos==c and sim.construction_actor_blocks(pending,a):causes.append("occupied");break
-		if not causes.is_empty():blocked_count+=1
-		var polygon:=PackedVector2Array()
-		for vertex:Vector2 in tile:polygon.append(camera.unproject_position(where(c)+Vector3(vertex.x,.03,vertex.y)))
-		rows.append({"cell":c,"polygon":polygon,"blocked":not causes.is_empty(),"causes":causes})
-	# Purely local current public reason, never calls build/route-search/pay.
-	var reason:String=r281_open_build_reason(pending,center,ids)
-	if not is_instance_valid(native_foundation_touch_ink):
-		native_foundation_touch_ink=NativeFoundationTouchInk.new()
-		native_foundation_touch_ink.name="NativeFourTouchFoundationInk"
-		native_foundation_touch_ink.host=self
-		native_foundation_touch_ink.process_mode=Node.PROCESS_MODE_ALWAYS
-		add_child(native_foundation_touch_ink)
-	native_foundation_touch_ink.font=locale.body
-	native_foundation_touch_ink.polygons=rows
-	native_foundation_touch_ink.anchor=at
-	native_foundation_touch_ink.hint=("地基局部清晰｜放手確認" if reason.is_empty() else reason)+"｜未付款"
-	native_foundation_touch_key=key
-	native_foundation_touch_receipt={"kind":pending,"center":center,"actual_polygons":rows.duplicate(true),"blocked_count":blocked_count,"local_reason":reason,"full_current_footprint_visible":true,"local_clear_only":blocked_count==0 and reason.is_empty(),"native_legal_permission_claimed":false,"native_paid":false}
-	native_foundation_touch_ink.show();native_foundation_touch_ink.set_process(true);native_foundation_touch_ink.queue_redraw()
-
 # One passive observation from the actual exact native root, before GUI
 # dispatch. No event consumed, emitted or forwarded to fabricated controls.
+func _native_foundation_route()->bool:return SpacingScope.active_view(self) and not r252_loading
+func _native_foundation_hud():return r70_battle_hud
+func _native_foundation_reason(kind:String,center:Vector2i,ids:Array)->String:return r281_open_build_reason(kind,center,ids)
+
 func _input(event:InputEvent):
 	if r252_loading:
 		get_viewport().set_input_as_handled();return
 	super._input(event)
-	# Raw GUI-consumed second contact must retire live footprint ink now,
-	# even if it never reaches the world gesture callback.
-	if event is InputEventScreenTouch and (r_touch_raw_ids.size()!=1 or touch.cancel_until_clear):_native_foundation_touch_hide()
 	if is_instance_valid(r123_command_trace):r123_command_trace.raw_root_input(self,event)
 
 func _unhandled_input(event:InputEvent):
@@ -1391,7 +1301,6 @@ func _unhandled_input(event:InputEvent):
 	var row:Dictionary=r90_compact_aim.before_touch(self,event)
 	super._unhandled_input(event)
 	r90_compact_aim.after_touch(self,row)
-	if event is InputEventScreenTouch or event is InputEventScreenDrag:_native_foundation_touch_update()
 
 func r78_detailed_keep_receipt()->Dictionary:return r78_detailed_keep.receipt(self)
 func r82_native_environment_receipt()->Dictionary:return r82_environment.receipt(self)

@@ -1177,8 +1177,8 @@ func _r102_established_food(seat:int,p:Dictionary,growth:Dictionary)->bool:
 # timber transition intentionally stopped before market recovery.
 # A real completed market can still refill the ordinary/civilian
 # budget when visibly depleted local timber offers no current supply.
-# Use only one native paid quote/FIFO; never invent sustainable slots
-# or bypass the existing stricter late-force admission.
+# Use normal native paid quote/FIFO. Established market-backed
+# reinforcements must retain a fully funded future quote; no invented slots.
 var r102_late_wood_due:Dictionary={}
 func _r102_late_wood(seat:int,p:Dictionary)->bool:
 	var g=match_state
@@ -1186,7 +1186,13 @@ func _r102_late_wood(seat:int,p:Dictionary)->bool:
 	if _home_enemy(seat,p) or satellite_expeditions.has(seat) or retained_guards.has(seat) or r165_plan.has(seat):return false
 	if g.ticks<int(r102_late_wood_due.get(seat,0)):return false
 	var ordinary:Dictionary=_ordinary_goal(seat,p)
-	if ordinary.field<9 or ordinary.field>=R102_ESTABLISHED_FIELD_CAP or g.bank(seat)[1]>=ordinary.goal[1]:return false
+	if ordinary.field<9 or ordinary.field>=R102_ESTABLISHED_FIELD_CAP:return false
+	var fee:Array=g.unit_spec(ordinary.kind).cost
+	var reserve:Array=_sum(ordinary.goal,g.WORKER_COST)
+	var full:Array=_sum(fee,reserve)
+	var first_recovery:bool=g.bank(seat)[1]<ordinary.goal[1]
+	var wanted_wood:int=ordinary.goal[1] if first_recovery else full[1]
+	if g.bank(seat)[1]>=wanted_wood:return false
 	r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_CHECK_TICKS
 	if _reserve_need(seat,p,ordinary.field,_farm(p),g.siege_workshop(seat)).kind!="" or budget.get(seat,[0,0,0])!=[0,0,0]:return false
 	var enemy:Dictionary=_visible_force(seat);var own:Dictionary=_current_force(seat,p)
@@ -1204,23 +1210,49 @@ func _r102_late_wood(seat:int,p:Dictionary)->bool:
 	if market<0:return false
 	var site:Dictionary=g.sites[market]
 	if site.owner!=seat or site.kind!="market" or not site.done or site.hp<=0. or not site.market_order.is_empty() or not g.site_footprint("market",site.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return false
-	var reserve:Array=_sum(ordinary.goal,g.WORKER_COST)
-	# Trade surplus iron first, or genuine food surplus after retaining
-	# the next ordinary/claim/civilian food and iron budget. Never spend
-	# wood or pre-credit a future market delivery.
+	# Preserve the original first ordinary-reserve recovery. The later
+	# quote must attain the actual late-fee threshold, not merely the
+	# ordinary goal; it must retain all spend/reserve AND allow a future
+	# replenishment after training. Native bank/ticks alone grant credit.
+	var retained:Array=reserve if first_recovery else full
 	for kind:int in [2,0]:
 		var quote:Dictionary=g.market_quote(kind,1)
-		if quote.is_empty() or g.bank(seat)[kind]<reserve[kind]+quote.paid or g.bank(seat)[1]+quote.amount<ordinary.goal[1]:continue
+		if quote.is_empty() or g.bank(seat)[kind]<retained[kind]+quote.paid or g.bank(seat)[1]+quote.amount<wanted_wood:continue
 		var other:int=0 if kind==2 else 2
-		if g.bank(seat)[other]<reserve[other]:continue
+		if g.bank(seat)[other]<retained[other]:continue
+		if not first_recovery:
+			var after_quote:Array=g.bank(seat)
+			after_quote[kind]-=quote.paid
+			if not _r102_funded_wood_quote(after_quote,full,fee[1]):continue
 		var before:Array=g.bank(seat)
 		r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
 		if not g.market_trade(seat,market,kind,1):return false
 		_civic(seat,"realm_market_trade",market)
 		_op_record(seat,"r102_established_paid_wood_exchange",market,-1)
-		market_receipts.append({"tick":g.ticks,"seat":seat,"kind":"exchange","site":market,"before":before,"after":g.bank(seat),"quote":site.market_order.duplicate(true),"r102_established":true,"reserve":reserve.duplicate()})
+		market_receipts.append({"tick":g.ticks,"seat":seat,"kind":"exchange","site":market,"before":before,"after":g.bank(seat),"quote":site.market_order.duplicate(true),"r102_established":true,"reserve":retained.duplicate(),"full_reinforcement_topup":not first_recovery})
 		return true
 	return false
+
+# Only current bank surplus may fund a normal wood replenishment.
+# The quoted amount must replace at least the just-evaluated native fee.
+func _r102_funded_wood_quote(bank_now:Array,full:Array,wood_fee:int)->bool:
+	var g=match_state
+	for kind:int in [2,0]:
+		var quote:Dictionary=g.market_quote(kind,1)
+		if quote.is_empty() or quote.amount<wood_fee:continue
+		var other:int=0 if kind==2 else 2
+		if bank_now[kind]>=full[kind]+quote.paid and bank_now[other]>=full[other]:return true
+	return false
+
+func _r102_market_timber_ready(seat:int,p:Dictionary,full:Array,wood_fee:int)->bool:
+	var g=match_state
+	var timber:Dictionary=_r186_visible_timber(seat,p)
+	if not timber.get("known",false) or timber.home_finite!=0 or timber.accessible_visible_neutral!=0 or timber.actual_wood_cargo!=0 or g.woodlot_site(seat)>=0:return false
+	var market:int=_owned_facility(seat,"market")
+	if market<0:return false
+	var site:Dictionary=g.sites[market]
+	if site.owner!=seat or site.kind!="market" or not site.done or site.hp<=0. or not site.market_order.is_empty() or not g.site_footprint("market",site.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return false
+	return _r102_funded_wood_quote(g.bank(seat),full,wood_fee)
 
 func _r102_late_force(seat:int,p:Dictionary)->bool:
 	var g=match_state
@@ -1232,7 +1264,7 @@ func _r102_late_force(seat:int,p:Dictionary)->bool:
 	var enemy:Dictionary=_visible_force(seat);var own:Dictionary=_current_force(seat,p)
 	if enemy.siege_crew>0 or enemy.horse*2>own.spear or enemy.spear*2>own.bow or (enemy.bow>=2 and own.armour<2 and own.spear+own.bow+own.horse>=3) or enemy.spear+enemy.bow+enemy.horse+enemy.armour>ordinary.field:return false
 	var growth:Dictionary=parallel_growth._stock(g,seat,p)
-	if growth.material_slots[1]<2 or not _r102_established_food(seat,p,growth):return false
+	if not _r102_established_food(seat,p,growth):return false
 	var hall:int=_owned_facility(seat,"barracks")
 	if hall<0:return false
 	var s:Dictionary=g.sites[hall]
@@ -1243,6 +1275,12 @@ func _r102_late_force(seat:int,p:Dictionary)->bool:
 	# or housing-growth reserve simply to reach the strategic target.
 	var reserve:Array=_sum(ordinary.goal,g.WORKER_COST)
 	if not _afford(p,fee,reserve):return false
+	if growth.material_slots[1]<2:
+		# A paid accessible market may replace zero actual timber slots
+		# only when there is no known alternative. Never count hypothetical
+		# or queued deliveries. Keep a normal replenishment funded after
+		# this additional recruit as well as its full native reserve.
+		if growth.material_slots[1]!=0 or not _r102_market_timber_ready(seat,p,_sum(fee,reserve),fee[1]):return false
 	var population:int=p.troop_ids.filter(func(id):return g.people[id].hp>0.).size()
 	for f:Dictionary in g.sites:
 		if f.owner==seat:population+=f.queue.size()

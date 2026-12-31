@@ -214,6 +214,7 @@ func r98_native_first_touch_strict_actor()->bool:
 
 
 func _show_lab_menu():
+	_native_foundation_touch_hide()
 	selected_paid_queue.reset()
 	r239_duel_hud=null
 	r87_tactical_camera_receipt.clear()
@@ -407,6 +408,10 @@ func r84_own_worker(id:int)->bool:
 	if id<0 or not DuelScope.active_view(self):return false
 	var a:Dictionary=sim._actor(seat,id,true)
 	return not a.is_empty() and units.has(id) and is_instance_valid(units[id]) and units[id].visible and visible_now(a.pos) and sim._visible(seat,a.pos)
+func _native_foundation_route()->bool:return DuelScope.active_view(self)
+func _native_foundation_hud():return r239_duel_hud
+func _native_foundation_reason(kind:String,center:Vector2i,ids:Array)->String:return str(_r305_open_build_reason(kind,center,ids).get("detail",""))
+
 func _unhandled_input(event:InputEvent):
 	if not event is InputEventScreenTouch or event.device==InputEvent.DEVICE_ID_EMULATION or not DuelScope.active_view(self):
 		super._unhandled_input(event);return

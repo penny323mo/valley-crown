@@ -39,6 +39,7 @@ const R359_NATIVE_AUTH:Array[Dictionary]=[
 ]
 # Distinct native 6P art-only adapter. Do not widen legacy 4P flag/scope.
 const R359ParallelScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+const DuelSpearScope=preload("res://frontier_r62_duel_art_scope.gd")
 const R359_SIX_CAP:=2
 const R359_MIN_PROJECTED:=18.
 const R359_HOLD_PROJECTED:=16.
@@ -99,6 +100,10 @@ func _default_native_r102(v)->bool:
  for flag:String in ["--r130-armored-spear-pilot","--r133-armored-leather-pilot","--r140-armored-chainmail-pilot","--r145-armored-woven-pilot","--r170-armored-helmet-pilot","--r199-armored-stitched-garment-pilot"]:
   if flag in OS.get_cmdline_user_args():return false
  return true
+
+# Exact no-flag native Duel only; independent of R102/R218/Web.
+func _default_native_duel(v)->bool:
+ return not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty() and DuelSpearScope.active_view(v) and v.get_tree().current_scene==v
 
 func _r359_pins(default_four:bool)->Array:
  if not default_four:return R359_WEB_AUTH if OS.has_feature("web") else R359_NATIVE_AUTH
@@ -451,14 +456,18 @@ func _r359_hold(why:String)->void:
 func tick_six(v)->void:
  _tick_original_exact(v,false)
 
-func _tick_original_exact(v,default_four:bool)->void:
+func tick_duel(v,house_job:bool)->void:
+ _tick_original_exact(v,false,house_job)
+
+func _tick_original_exact(v,default_four:bool,duel_house_job:bool=false)->void:
+ var default_duel:bool=not default_four and _default_native_duel(v)
  var default_r102:bool=not default_four and _default_native_r102(v)
- var role_art:bool=default_four or default_r102
- if not (_default_native_four(v) if default_four else (_r359_scope(v) or default_r102)):
+ var role_art:bool=default_four or default_r102 or default_duel
+ if not (_default_native_four(v) if default_four else (_r359_scope(v) or default_r102 or default_duel)):
   if model_id!=0:reset()
   return
  if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
- if default_four or default_r102:
+ if default_four or default_r102 or default_duel:
   # Historical helper member name, per-instance native-only admission.
   # This instance is separate from the inherited R51 and explicit R218.
   for stage in [r133_leather,r140_chainmail,r145_woven,r170_helmet,r199_garment]:stage.default_four_admitted=true
@@ -482,6 +491,9 @@ func _tick_original_exact(v,default_four:bool)->void:
  # worker stage in the same frame.
  if default_four:
   if v.r82_environment.forest_work_frame==frame or v.r82_native_architecture.last_upload_frame==frame or v.r83_worker_detail.last_load_frame==frame:return
+ elif default_duel:
+  # This distinct Duel instance runs after the real deferred ore stage.
+  if duel_house_job or v.duel_detailed_keep.full_aux_frame==frame or v.r316_duel_worker.r316_last_frame==frame or v.duel_product_materials.duel_ore.last_frame==frame:return
  elif v.r316_worker.r316_last_frame==frame:return
  if default_r102 and (v.r293_woodland.forest_work_frame==frame or v.r142_keep.r296_frame==frame):return
  if default_r102 and v.r350_six_ore!=null and v.r350_six_ore.last_frame==frame:return
@@ -520,7 +532,7 @@ func _tick_original_exact(v,default_four:bool)->void:
  # both original role loaders bind the same bytes and check the same hash.
  if not r133_leather.finalized:
   r359_reason="exact_original_2k_leather"
-  var provider:Dictionary=v.r83_worker_detail.r224_worker_leather.textures if default_four else v.r316_worker.r224_worker_leather.textures
+  var provider:Dictionary=v.r83_worker_detail.r224_worker_leather.textures if default_four else (v.r316_duel_worker.r224_worker_leather.textures if default_duel else v.r316_worker.r224_worker_leather.textures)
   if not _r359_share(provider,r133_leather.textures,R133Leather.PINS):_r359_hold("six leather shared source identity held");return
   detail=r133_leather.step(detail,raw_material,held_material)
   if not _r359_share(provider,r133_leather.textures,R133Leather.PINS) or not r133_leather.failure.is_empty():_r359_hold("six exact leather source held: "+r133_leather.failure)
@@ -532,7 +544,7 @@ func _tick_original_exact(v,default_four:bool)->void:
   return
  if not r145_woven.finalized:
   r359_reason="exact_original_2k_woven"
-  var provider:Dictionary=v.r83_worker_detail.r193_worker_wool.textures if default_four else v.r316_worker.r193_worker_wool.textures
+  var provider:Dictionary=v.r83_worker_detail.r193_worker_wool.textures if default_four else (v.r316_duel_worker.r193_worker_wool.textures if default_duel else v.r316_worker.r193_worker_wool.textures)
   if not _r359_share(provider,r145_woven.textures,R145Woven.PINS):_r359_hold("six woven shared source identity held");return
   detail=r145_woven.step(detail,r133_leather,r140_chainmail)
   if not _r359_share(provider,r145_woven.textures,R145Woven.PINS) or not r145_woven.failure.is_empty():_r359_hold("six exact woven source held: "+r145_woven.failure)
@@ -569,6 +581,16 @@ func six_receipt(v)->Dictionary:
   if not role.get("actual_current_bound",false):complete=false
  return {"schema":"vc-r359-six-native-authored-spear/1","current_source_scope":ready,"actual_default_native_r102":ready and is_r102,"actual_original_source_auth_files":r359_verified.size(),"actual_current_rows":rows if complete else [],"role_receipts":roles if ready else [],"original2k_role_triangles_per_current_actor":4042 if complete else 0,"original_author_body_triangles_per_current_actor":5333 if complete else 0,"retained_512_role_triangles_per_current_actor":1291 if complete else 0,"actual_shared_original_texture_objects":r359_shared_maps.size(),"actual_first_successful_native_bind_tick":r359_first_bound_tick,"max_bound":R359_SIX_CAP,"actual_source_role_complete":complete,"stage":r359_reason,"error":error,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false}
 
+func duel_receipt(v)->Dictionary:
+ var ready:bool=_default_native_duel(v) and model_id==v.sim.get_instance_id() and _r359_authenticated(true)
+ var base:Dictionary=receipt(v) if ready else {}
+ var rows:Array=base.get("current_rows",[])
+ var roles:Array=[base.get("native_leather_semantic_source",{}),base.get("native_chainmail_semantic_source",{}),base.get("native_woven_semantic_source",{}),base.get("native_helmet_semantic_source",{}),base.get("native_stitched_garment_semantic_source",{})]
+ var complete:bool=not rows.is_empty()
+ for role:Dictionary in roles:
+  if not role.get("actual_current_bound",false):complete=false
+ return {"schema":"vc-native-duel-authored-spear/1","actual_default_native_duel":ready,"actual_original_source_auth_files":r359_verified.size(),"actual_current_rows":rows if complete else [],"role_receipts":roles if ready else [],"original2k_role_triangles_per_current_actor":4042 if complete else 0,"original_author_body_triangles_per_current_actor":5333 if complete else 0,"retained_512_role_triangles_per_current_actor":1291 if complete else 0,"actual_shared_original_texture_objects":r359_shared_maps.size(),"actual_first_successful_native_bind_tick":r359_first_bound_tick,"actual_source_role_complete":complete,"max_bound":R359_SIX_CAP,"stage":r359_reason,"error":error,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false}
+
 func receipt(v)->Dictionary:
  var rows:Array=[]
  var current_six_receipt_mesh:ArrayMesh=r199_garment.prior_for_receipt(detail)
@@ -576,9 +598,10 @@ func receipt(v)->Dictionary:
  var helmet_active:bool=current_six_receipt_mesh!=null and current_six_receipt_mesh==r170_helmet.actual_mesh and prior_receipt_mesh!=current_six_receipt_mesh
  var native_four:bool=_default_native_four(v) and _r359_authenticated(true)
  var native_r102:bool=_default_native_r102(v) and _r359_authenticated(true)
- if ((Scope.active_view(v) and enabled()) or (_r359_scope(v) and _r359_authenticated()) or native_four or native_r102) and model_id==v.sim.get_instance_id():
+ var native_duel:bool=_default_native_duel(v) and _r359_authenticated(true)
+ if ((Scope.active_view(v) and enabled()) or (_r359_scope(v) and _r359_authenticated()) or native_four or native_r102 or native_duel) and model_id==v.sim.get_instance_id():
   for id:int in bound:
-   var r:Dictionary=bound[id];var n:=_r359_actor(v,id,true,native_four or native_r102) if native_four or native_r102 or _r359_scope(v) else _current(v,id)
+   var r:Dictionary=bound[id];var n:=_r359_actor(v,id,true,native_four or native_r102 or native_duel) if native_four or native_r102 or native_duel or _r359_scope(v) else _current(v,id)
    if n.is_empty() or n.actor!=r.actor or n.old!=r.old or n.anim!=r.anim or n.sk!=r.sk or n.selection!=r.selection or n.shield!=r.shield:continue
    if not r.new_body.is_visible_in_tree() or not r.preserved.is_visible_in_tree() or r.old.visible or r.old.mesh!=r.old_mesh or r.new_body.mesh!=detail or r.new_body.skin!=r.old.skin or r.preserved.skin!=r.old.skin:continue
    rows.append({"id":id,"actual_author_body_triangles":TEXTURED+CONSTANT_UV,"actual_source_uv_normal_triangles":TEXTURED,"actual_constant_uv_no_normal_triangles":544 if helmet_active else CONSTANT_UV,"original_constant_uv_source_triangles":CONSTANT_UV,"actual_new_geometric_helmet_uv2_triangles":1840 if helmet_active else 0,"actual_native_hand_and_prop_triangles":736,"actual_same_native_skin_animation_selection_shield":true,"actual_old_mesh_preserved_hidden":true,"actual_clip":str(r.anim.current_animation),"actual_clip_phase":r.anim.current_animation_position,"original_512_pbr_atlas":true,"full_hd_body_texture_claim":false})

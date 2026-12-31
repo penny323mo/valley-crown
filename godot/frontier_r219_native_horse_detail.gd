@@ -41,6 +41,7 @@ var tack_error:=""
 
 # R366 six-only exact original authored mount, prior actual packed imports.
 const R366ParallelScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+const DuelHorseScope=preload("res://frontier_r62_duel_art_scope.gd")
 const R366_NATIVE_AUTH:Array[Dictionary]=[
  {"path":"res://art/native-r219-mounted/original-author-horse-lod1.glb","bytes":3813704,"sha":"50289db2b257cb0f9f433f69e39444f48c62969bc09332fafd7049468d65ae70"},
  {"path":"res://art/native-r219-mounted/original-author-horse-lod1_authored-coat-basecolor.png","bytes":707914,"sha":"a21a240903f2a25ed1b8be174e8aa1085d47ea89ccb063c4734b188454f384e6"},
@@ -365,6 +366,11 @@ func _r366_scope(v)->bool:
 func _default_native_r102(v)->bool:
  return not OS.has_feature("web") and R366ParallelScope.active_view(v) and not v.sim.r218_identity() and v.sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and not enabled() and not _tack_requested() and not v.orientation_suspended
 
+# Independent exact no-flag native Duel route. No optional tack-chart,
+# imported Web remaps or old 4P/6P admission changes.
+func _default_native_duel(v)->bool:
+ return not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty() and DuelHorseScope.active_view(v) and v.get_tree().current_scene==v and not v.orientation_suspended
+
 func _r366_auth_pins()->Array:
  return R366_WEB_AUTH if OS.has_feature("web") else R366_NATIVE_AUTH
 
@@ -403,15 +409,19 @@ func _r366_hold(why:String):
 func tick_six(v):
  _tick_original_exact(v,false)
 
-func _tick_original_exact(v,default_four:bool):
+func tick_duel(v,house_job:bool):
+ _tick_original_exact(v,false,house_job)
+
+func _tick_original_exact(v,default_four:bool,duel_house_job:bool=false):
+ var default_duel:bool=not default_four and _default_native_duel(v)
  var default_r102:bool=not default_four and _default_native_r102(v)
- if not (_default_native_four(v) if default_four else (_r366_scope(v) or default_r102)):
+ if not (_default_native_four(v) if default_four else (_r366_scope(v) or default_r102 or default_duel)):
   if session!=0:reset()
   return
  if session!=v.sim.get_instance_id():reset();session=v.sim.get_instance_id()
  if v.sim.ticks<26 or not error.is_empty():return
  var candidates:Array=[]
- for id:int in (v.sim.players[v.seat].troop_ids if (default_four or default_r102) else v.units.keys()):
+ for id:int in (v.sim.players[v.seat].troop_ids if (default_four or default_r102 or default_duel) else v.units.keys()):
   var row:=_r366_actor(v,id)
   if not row.is_empty():candidates.append(row)
  candidates.sort_custom(func(x,y):return x.id<y.id if is_equal_approx(x.rank,y.rank) else x.rank<y.rank)
@@ -437,6 +447,9 @@ func _tick_original_exact(v,default_four:bool):
   if not v.touch.positions.is_empty() or not v.pending.is_empty():return
   if v.r293_woodland.forest_work_frame==frame or v.r142_keep.r296_frame==frame or v.r316_worker.r316_last_frame==frame or v.r359_spear.r359_last_frame==frame:return
   if v.r350_six_ore!=null and v.r350_six_ore.last_frame==frame:return
+ if default_duel:
+  if duel_house_job or not v.touch.positions.is_empty() or not v.pending.is_empty():return
+  if v.duel_detailed_keep.full_aux_frame==frame or v.r316_duel_worker.r316_last_frame==frame or v.duel_product_materials.duel_ore.last_frame==frame or v.duel_product_materials.duel_spear.r359_last_frame==frame:return
  if not _r366_authenticated():
   r366_last_frame=frame;r366_reason="exact_original_source_or_actual_prior_packed_import"
   if not _r366_auth_step():_r366_hold("exact six mounted source/import bytes held")
@@ -463,3 +476,13 @@ func six_receipt(v)->Dictionary:
    if not _r366_row_current(r,_r366_actor(v,id)):continue
    rows.append({"id":id,"current_exact_authored_roles":ROLES.duplicate(),"actual_source_triangles":10444,"actual_original_coat_role_triangles":8808,"actual_original_coat_map_pixels":[2048,2048,2048],"actual_original_coat_texture_paths_exact":true,"actual_source_clip":str(r.anim.assigned_animation),"actual_source_phase":r.anim.current_animation_position,"actual_source_socket_native_rider_distance":r.actual_saddle_native_rider_distance,"actual_same_native_rider_body_lance_grip_selection_objects":true,"offline_source_ground_estimate_only":r.source_ground_estimate_only,"actual_native_gameplay_mutation":false,"full_cavalry_hd_claim":false,"human_rider_art_upgraded":false,"tack_high_resolution_claim":false})
  return {"schema":"vc-r366-six-exact-original-authored-cavalry/1","current_rows":rows,"actual_default_native_r102":native_r102 and session==v.sim.get_instance_id() and _r366_authenticated(),"actual_original_auth_verified":_r366_authenticated(),"actual_original_raw_source_verified":source_raw_verified,"actual_packed_import_verified":OS.has_feature("web") and _r366_authenticated(),"actual_source_auth_count":r366_auth_index,"first_bound_tick":r366_first_bound_tick,"reason":r366_reason,"error":error,"current_cap":CAP,"actual_raster_verified":false,"actual_phone_verified":false}
+
+func duel_receipt(v)->Dictionary:
+ var rows:Array=[]
+ var native_duel:bool=_default_native_duel(v)
+ if native_duel and v.sim.get_instance_id()==session and _r366_authenticated():
+  for id:int in bound:
+   var r:Dictionary=bound[id]
+   if not _r366_row_current(r,_r366_actor(v,id)):continue
+   rows.append({"id":id,"current_exact_authored_roles":ROLES.duplicate(),"actual_source_triangles":10444,"actual_original_coat_role_triangles":8808,"actual_original_coat_map_pixels":[2048,2048,2048],"actual_original_coat_texture_paths_exact":true,"actual_source_clip":str(r.anim.assigned_animation),"actual_source_phase":r.anim.current_animation_position,"actual_source_socket_native_rider_distance":r.actual_saddle_native_rider_distance,"actual_same_native_rider_body_lance_grip_selection_objects":true,"offline_source_ground_estimate_only":r.source_ground_estimate_only,"actual_native_gameplay_mutation":false,"full_cavalry_hd_claim":false,"human_rider_art_upgraded":false,"tack_high_resolution_claim":false})
+ return {"schema":"vc-duel-exact-original-authored-cavalry/1","current_rows":rows,"actual_default_native_duel":native_duel and session==v.sim.get_instance_id() and _r366_authenticated(),"actual_original_auth_verified":_r366_authenticated(),"actual_original_raw_source_verified":source_raw_verified,"actual_packed_import_verified":OS.has_feature("web") and _r366_authenticated(),"actual_source_auth_count":r366_auth_index,"first_bound_tick":r366_first_bound_tick,"reason":r366_reason,"error":error,"current_cap":CAP,"actual_raster_verified":false,"actual_phone_verified":false}

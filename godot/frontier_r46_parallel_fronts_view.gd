@@ -425,6 +425,10 @@ func _r291_native_touch_state(ids:Array)->Dictionary:
 			if id==selected_facility:visible_selected_facility=id
 	return {"tick":sim.ticks,"picked":actual_picked,"pending":pending,"actor_rows":rows,"requested_detail_count":requested.size(),"actor_detail_limit":R291_ACTOR_DETAIL_LIMIT,"touch_count":touch.positions.size(),"captured_worker_id":int(preview_worker_tap.get("worker",-1)),"bank":sim.bank(seat),"placement_state":placement_ui_feedback.get("state",""),"placement_kind":placement_ui_feedback.get("kind",""),"selected_facility":visible_selected_facility,"current_visible_own_sites":site_rows,"site_detail_limit":R312_SITE_DETAIL_LIMIT}
 
+func _native_foundation_route()->bool:return ParallelScope.active_view(self) and sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1"
+func _native_foundation_hud():return r301_battle_hud
+func _native_foundation_reason(kind:String,center:Vector2i,ids:Array)->String:return str(_r305_open_build_reason(kind,center,ids).get("detail",""))
+
 func _unhandled_input(event:InputEvent):
 	# All old routes and all other inputs call precisely the original handler.
 	# Never intercept, consume, synthesize, retry, retarget or mutate an order.
@@ -692,6 +696,7 @@ func r98_native_first_touch_strict_actor()->bool:
 	return ParallelScope.active_view(self) and preview_first_worker_tap_active()
 
 func _show_lab_menu():
+	_native_foundation_touch_hide()
 	selected_paid_queue.reset()
 	_r272_release_route_hold();r272_route_release.clear()
 	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()

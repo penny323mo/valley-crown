@@ -1498,3 +1498,140 @@ bank565/462/264 unchanged at command. Actual live ally17 anchor(36,36)
 remains rejected, hidden(100,100) preserves original fallback and actors.
 Two actual native model logs exit0. No separate Duel regression for
 this exact new hunk, explicit not-Duel scope, no UI/raster/Web/phone claim.
+
+### Default native Duel original spear role art
+
+Exact no-flag 1v1 now admits same authenticated role-art GLB and semantic
+role maps, dedicated deferred R67 instance after actual keep/worker/house/
+ore stages. Actual title Start normal70W barracks site1(70,-19)
+builder3,229ticks,65 normal economy ticks, paid30F20W spear
+187F64W80I→157F44W80I, actor20 after60ticks. Tick361 original visible
+two-slot exact role-art GLB, point-selected actor20. Tick397 seven
+genuine author material roles5333 tris (4042 genuine original2K
+leather/mail/woven/helmet/stitched; 1291 original512 and736 native
+props/hands remain). Six exact auth and six already existing original
+texture object shares; same actor/rig/skin/animation/selection/shield.
+Camera off398 original restore, return411 cached same model and auth.
+Actual map pan native ore3 still2048/1024/1024, observed no source frame
+overlaps with keep/worker/ore, not all possible contention. 5 dependency
+parser checks and actual exit0 clean. Explicit native Duel only, other
+routes' flags retained, not retested; Web receipt adds inert spear key,
+no Web stage admitted. No new assets, full unit HD/raster/phone claim.
+
+### Native default R102 central keep dressed ashlar facade
+
+Exact default no-flag native R102 admits original existing licensed
+CC0 medieval blocks 2048 diffuse/normal/ARM maps on large central
+dressed_l1 facade, rather than 256² original albedo/normal/noAO.
+Actual title native6 Start, tick2 visible genuine6702 facade triangles,
+logical projected bounding221.28x253.41 pixels; tick44 all three
+genuine original2K mipmapped maps exact binding, same source geometry
+full array SHA1f6622d7fb5bba3326ee523a0fefa42351954b1abc23303f4b6c236fda455bf8,
+pose/layer/shadow retained, density4.4219→.8844 repeats/m.
+Observed keep frames55–58 distinct from woodland26/worker49/spear54
+(no active ore/horse/archer); reciprocal forest frame guard after
+native retirement. Camera away original256 material restored, return
+same three cached map objects, exact hierarchy/authority hash unchanged.
+Native actual clean exit0, both parsers and harness clean; first
+interrupted baseline-only log preserved (resource coordination).
+Not whole castle HD, GPU raster, Web/iPhone or FPS proof, no new asset.
+
+### R102 established market-backed ordinary reinforcement
+
+Exact native R102 optional late force may count legitimate wood income
+without inventing material slots, only when both completed paid farms
+produce, zero timber slots/finite/cargo/neutral/woodlot, exact visible
+owned completed empty market and real full fee+ordinary/civilian reserves
+plus funding another normal quote. Preserve old first market recovery
+threshold, second top-up targets actual full need, no new quote/fee/cap.
+Actual real paid setup 9 infantry/8 workers, two productive farms,
+finite six home wood stocks0, actual material slots[4,0,0], prior
+normal paid first trade tick6097 40I, credit6177 41→101W, legitimate
+doctrine tick6188 30W20I leaves71W. Old baseline same real setup and
+priority decisions, after650 ticks still field9 bank1782/71/214.
+Candidate actual second normal quote40I6487 bank1642/71/214→1642/71/174,
+credit6567 gives131W. At6578 actual normal bow20F38W
+1682/131/174→1662/93/174, native reserve70F78W, future quote funded;
+tick6648 actual tenth troop63 native spawn, bank1692/93/174. Existing
+R218 actual legacy no trade bank1696/41/274 at6488. 3 native runs exit0
+and no diagnostics. First 400tick fixture stopped ten ticks after
+credit and before recruit; same source extended fixture PASS. Controlled
+normal paid setup, not full naturally played match or Web/phone.
+
+### Shared 2/4/6-player native construction foundation ink
+
+Extract exact already-proven default R51 read-only preview into common
+existing V15 parent; route virtuals authorize exact native default
+Duel, R51 and R102 with current visible geographic masks/role footprint,
+actual HUD exclusions, model construction_actor_blocks (keeps R51
+historical owner rule), one raw lifecycle and one world dispatch.
+Unknown and legacy/R218/Web routes remain inactive in source. Actual
+default title starts: Duel selected worker3, 21 exact projected square
+cells, one known red road; R102 worker1,19 exact native axial hex
+polygons, three red road and two other known blocks; 4P worker1,21
+square cells,3 red road. All clear ink amber local only, not legal
+permission or payment. Actual raw second touch on HUD, drag, pinch,
+partial fog, pause hide unpaid; initial touch-down unchanged model,
+actors, tick, bank. Ordinary final legal real releases: Duel(62,-21)
+site1→2, R102(62,-140)site5→6, 4P(72,-21)site3→4; each actual one
+70W charge115/110/24→115/40/24. Exact camera projection, all 3 native
+candidate tests exit0 clean, 4 direct parsers plus harness clean;
+old 2/6 lack audited from source, not rerun old modes. R51 previously
+mounted paid conversion and actual new regression passed. No new
+file/root or gameplay rule; native callbacks not physical phone,
+raster or Web test.
+
+### Native Duel authentic authored horse
+
+Exact no-flag native Duel also admits genuine previously licensed
+Mesh2Motion CC0 continuous horse in dedicated deferred R67 stage, with
+reciprocal keep/worker/ore/spear/horse frame gates. Actual normal84W
+stable site1(70,-19) builder3,269ticks, additional123 normal economy ticks,
+ordinary43F12W15I horse bank219/58/96→176/46/81, actor20 after90ticks.
+Tick490 old16 procedural parts,coat774tris, zero auth; tick506 source
+10,444 genuine triangles,56 bone binds,8808 coat faces true original2K
+color/normal/rough-metal, four exact raw source auth, same hidden16
+original meshes/poses and native actor/body/rider/grip/lance/selection.
+Actual native move70,-16→65,-21, next69,-16, source Walk socket error0m;
+camera off508 restore16, return509 cached same model. Actual horse
+frames31–36,42 vs keep11–17,ore27–30,41,spear9,10,worker18–26, no
+observed overlaps (not all cases); exact prior Duel spear present.
+5 relevant parsers and harness clean, actual exit0. No new assets,
+no whole rider/tack HD, all Web/4/6 runtime untested for this hunk,
+no GPU/iPhone/raster/public claim.
+
+### Default native 4P verified manual Continue
+
+Exact default native args-empty R51 now exposes the previously gated
+Continue button only for existing verified local records. Existing private
+argument behavior, Web gate and 1v1/6P fresh-only codec fences unchanged.
+Actual genuine prior ordinary paid70W barracks saved via real native
+AI cadence: compressed30984B canonical1136828B digest
+e7f8dfd7701c0d3ce9d86b5b418dcabea614da724ae025cbf2047d49629d915f,
+tick30, bank115F40W24I, actual paid site. Baseline native title no args
+verifies actual visible slot but missing Continue; candidate clean native
+title no args verifies row and real Continue mounts native battle
+paused at tick30 with exact full model/AI/fog/view canonical digest,
+paid site identical, original saved bytes unchanged. Actual normal
+Resume moves tick31 only after user action, no automatic resume/write.
+Both final actual runs exit0/clean. Earlier fixture-only AI cadence and
+title teardown dictionary assumptions preserved HOLD. No 1v1/6P save
+support claimed, no Web/raster/physical iPhone.
+
+### Private historical Web package audit (not a deployed or current build)
+
+On the previously verified 92fede2 private Web export PCK
+268,320,324 bytes (SHA40c5c0b4...), a private exact duplicate-payload
+repack prototype kept all2,619 table entries, paths, per-file MD5 and
+SHA-256 and all other table/header bytes (except offsets). Derivative
+252,937,732 bytes (SHA9ef07ddec946974208a91c2c359aadac323195bd685b3dd856e90e624ea12494),
+saving15,382,592 bytes. Actual Godot4.6.3 native mount of original and
+derivative read all2,619 files identical normalized payload digest
+8d20b1b5..., both exit0 no diagnostics. No asset/image quality reduced.
+Streaming gzip6 old PCK265,449,228 bytes, compact250,166,221;
+old WASM37,700,666→9,436,629 bytes gzip, decoded exact. Dedupe plus
+WASM gzip theoretical transport reduction43,646,629B (14.26%);
+not a measured server/network/browser result. This is an old private
+export prototype, no runtime game startup/browser/iPhone proof, no
+current build or deployment claim. Derivative/transport not integrated
+or published before actual browser validation.

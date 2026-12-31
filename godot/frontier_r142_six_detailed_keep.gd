@@ -145,7 +145,26 @@ func _r263_current(v)->bool:
 	var r:Dictionary=r263_rows[0];var m:MeshInstance3D=r.mesh;var mat:StandardMaterial3D=r.replacement
 	return is_instance_valid(m) and m.is_visible_in_tree() and m.get_active_material(r.slot)==mat and m.mesh==r.original_mesh and m.global_transform.is_equal_approx(r.original_pose) and m.layers==r.original_layers and m.cast_shadow==r.original_shadow and mat.albedo_texture==v.r70_native_hd.textures.get("fort_wall_diff") and mat.normal_texture==r263_textures.normal and mat.roughness_texture==r263_textures.arm and mat.ao_texture==mat.roughness_texture
 
+# Exact default native R102 admits only the authentic dressed central
+# facade stage, never the wider R218 opt-in structural/court stages.
+func _r102_default_dressed(v)->bool:
+	return not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty() and ParallelScope.active_view(v) and v.get_tree().current_scene==v and v.sim.open_identity==ParallelScope.Model.PARALLEL_MODEL_ID and not v.sim.r218_identity()
+
+func _r102_dressed_current_screen(v)->bool:
+	return current_visible_detail(v) and is_instance_valid(v.camera) and is_instance_valid(donor) and not v.camera.is_position_behind(donor.global_position) and v.get_viewport().get_visible_rect().has_point(v.camera.unproject_position(donor.global_position))
+
 func r263_tick(v)->bool:
+	if _r102_default_dressed(v):
+		if not _r102_dressed_current_screen(v):
+			_r296_restore_dressed()
+			return false
+		var frame:int=Engine.get_process_frames()
+		if frame==r296_frame or v.sim.ticks<40 or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return false
+		# Preserve all current six source-stage owners. Normal refresh is
+		# before the other six stages; reciprocal marks already guard them.
+		if v.r293_woodland.forest_work_frame==frame or v.r316_worker.r316_last_frame==frame or v.r359_spear.r359_last_frame==frame or v.r366_horse.r366_last_frame==frame or v.r159_six_archer.frame==frame:return false
+		if v.r350_six_ore!=null and v.r350_six_ore.last_frame==frame:return false
+		return _r296_dressed_tick(v,frame)
 	if not _r296_scope(v):r351_materials.restore();r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false
 	if not current_visible_detail(v):r351_materials.restore();r306_caps.hide();_r296_restore_court();_r296_restore_dressed();return false
 	if not r347_edge_attempted:_r347_early_court(v)

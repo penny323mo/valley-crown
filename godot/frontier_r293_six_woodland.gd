@@ -611,6 +611,9 @@ func refresh(v):
 	# Web and R218 native retain the sealed original OFF state.
 	if _r293_native_r102(v):
 		for id:int in r293_bound.keys():_r293_r102_shadow_step(v,id)
+	# Exact default native keep facade owns this source-work frame.
+	# Current grove restoration/shadow lifecycle above still runs.
+	if _r293_native_r102(v) and OS.get_cmdline_user_args().is_empty() and v.r142_keep.r296_frame==Engine.get_process_frames():return
 	# The actual R330 first-raster trees are legacy pine cards until
 	# authenticated beech arrives. Repair the exact source's dark
 	# minified alpha edges; then continue original beech loading.
