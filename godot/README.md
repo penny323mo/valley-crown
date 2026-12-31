@@ -942,3 +942,87 @@ return256 re-bound from same two-upload cache/model. Thatch/daub remained
 same existing material. Actual native parser/paid proof exit0, no raster,
 Web/phone or whole house HD performance claim. Cap2 current house sites,
 no new asset bytes or license change.
+
+### Native one-touch on-screen military group selection
+
+The exact default R51 four-player and standard native R102 six-player
+compact HUD now provides a separate real army shortcut beside the existing
+worker shortcut, using existing authored 512-square archer icon. It selects
+only current visible, projected non-UI, living own military troops (up to
+existing native selection bound) through the ordinary local group selection
+state, without issuing movement, payment or camera changes. Actual old
+native 4P/R102 had seven own workers and two current visible military8/9,
+worker button but no army button. Candidate actual safe nonoverlapping
+54×71 logical button at(588,16)/(598,16), both initially8/9; after normal
+camera pan offscreen9/8 excluded, selected8/9 respectively. Full camera
+restore, 4P real blank(68,-20) ordered distinct goals(68,-21)/(68,-19),
+33/16 steps; R102 blank(55,-135) goals(55,-136)/(55,-135),22/29 steps; both
+actually moved over ten ticks. Actual armed barracks disabled shortcut with
+zero eligible, no bank/site/selection mutation, ordinary unpaid cancel and
+real pause blocked. Initial select preserved full actor/model/bank/tick/
+camera. Native 4P fixture initially did not wait for ordinary deck refresh;
+corrected harness used same source and existing refresh, both final native
+proofs exit0. Web, Duel, R218 and existing direct touch/box/pan unchanged.
+No device CSS/physical touch or raster claim.
+
+### Native current-known 4P squad formation route planning efficiency
+
+The exact R66 4P formation uses a synchronous packed current-known search
+instead of repeated Dictionary traversal, with the same per-actor bounded
+BFS, rotated directions, first preferred/fallback/order and native `_free`
+physical checks only for authorized known cells. No hidden terrain access,
+no cache across commands. Actual R51 default native title Start, four
+normal paid barracks, six normal recruit/worker waves: 80 live actors and
+eight actual own troops. Eight separate genuine current-visible formation
+plans had entire original/candidate SHA exact, 64 paths and 3,480 steps,
+model unchanged during planning. Actual candidate issued native installer
+with matching baseline goals/path/pace for all eight; all actually moved
+within 45 ticks, costs unchanged, unknown-anchor fallback exact. Observed
+plan time aggregate626.5→380.5ms (-39.3%), each70.7–96.3→43.6–60.3ms on one
+shared cloud model. Scratch per command about594KB, no unrelated/R102/legacy
+route or authority change. Original pure planner compared on same model;
+no separate original full runtime, Web/iPhone/FPS/raster claim. Actual test
+exit0/no diagnostics.
+
+### Default native 4P original animated cavalry geometry
+
+The exact no-flag default native four-player route now admits the existing
+R366 authenticated four-source pack and R219 rider/socket guard for the
+original continuous horse body, without broadening the existing Web,
+R218/six or optional tack/rider detail flags. Actual native no-flag title→
+paid84W stable site3 [72,-21] completed279 ticks; true horse43F12W15I
+bank163/122/72→120/110/57,90 ticks actor40 born. Tick381 original separate
+16 native mount parts and base coat774 tris, no optional source auth.
+Tick406 authenticated all four exact native source files, continuous authored
+horse10,444 triangles including8,808 coat, three original2048-square PBR
+maps, Mesh2Motion CC0 56-bind rig, actual Idle. Original16 parts retained
+hidden unchanged, same authoritative actor/body/rider/grip/lance/selection.
+Normal native move (72,-18)→(67,-23) produced actual next cell(72,-17) with
+actual source Walk and measured saddle/native rider gap0.006589m under0.055m
+limit. Camera away408 restored all16 original exact parts, return409 cached
+original model rebind, no repeat auth/new model. Original authored PBR not
+photographic; human rider/tack unchanged, no full cavalry HD or gait
+pixel equivalence claim. Five relevant parser checks and real native run
+exit0/no diagnostics. No device/GPU/Web/raster proof.
+
+### Native R102 own productive supply anchor preference
+
+When choosing a new or unsecured supply anchor, exact native R102 can
+prefer an already legitimately owned, current-visible secure resource flag
+with actual visible needed finite stock and an eligible physically present
+real defender rather than a closer teammate-owned flag that this seat
+cannot gather. Original active secure allied guard, expedition and home
+priority retained; no hidden stock access or forced switch.
+Actual normal paid mixed five-troop AgeIII farm/market model, owned center
+claim15F25W and real teammate5 paid flag5(0,90), current guard45 at center;
+visible own wood62=130, bank55W<120. Baseline tick1874 selects ally flag5
+with guard44 and ordinary four-troop assault sends guard45 to(44,-25),
+35 ticks later actual(21,-2) and center guard false. Candidate assigns
+own center existing guard45; ordinary assault uses other four, guard remains
+(0,0). Genuine worker37 departs tick1909, current-visible exploration and
+wood62 gather tick2041, actual +8W deposit tick2104, guard remains center.
+Separate actual existing secure allied flag regression: while own wood
+was hidden tick1794 establishes valid ally flag5/guard44; later real own
+stock revelation and shortage tick1942 does not switch that secure guard.
+Actual R218 unchanged ally flag5/old assault. Four native tests exit0;
+no new prices/rules/hidden target or full spontaneous match claim.

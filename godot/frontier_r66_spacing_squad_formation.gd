@@ -26,29 +26,61 @@ static func _walkable(g,p:Vector2i,known:Dictionary,cache:Dictionary)->bool:
 	if not known.has(p):return false
 	if not cache.has(p):cache[p]=g._free(p)
 	return bool(cache[p])
-static func _route(g,start:Vector2i,wanted:Array,known:Dictionary,cache:Dictionary,dirs:Array)->Dictionary:
-	if wanted.is_empty() or not known.has(start):return {}
-	var parents:Dictionary={start:start}
-	var q:Array[Vector2i]=[start]
-	var cursor:=0
-	var preferred:Vector2i=wanted[0]
-	while cursor<q.size() and q.size()<MAX_VISITED and not parents.has(preferred):
-		var p:Vector2i=q[cursor];cursor+=1
-		for d:Vector2i in dirs:
-			var land:Vector2i=p+d
-			if parents.has(land) or not _walkable(g,land,known,cache):continue
-			parents[land]=p;q.append(land)
-			if land==preferred:break
-	var found:Variant=null
-	for p:Vector2i in wanted:
-		if parents.has(p):found=p;break
-	if found==null:return {}
-	var cells:Array[Vector2i]=[]
-	var cur:Vector2i=found
-	while cur!=start:
-		cells.append(cur);cur=parents[cur]
-	cells.reverse()
-	return {"goal":found,"cells":cells}
+# One board per synchronous formation. No authority/visibility cache across
+# commands. State 0=unknown, 1=known unprobed, 2=known free, 3=known blocked.
+class KnownBoard:
+	var state:=PackedByteArray()
+	var parents:=PackedInt32Array()
+	var queue:=PackedInt32Array()
+	var offsets:=PackedInt32Array()
+
+	func _init(g,known:Dictionary,cache:Dictionary,dirs:Array):
+		var width:int=g.map.width
+		var size:int=width*width
+		state.resize(size);state.fill(0)
+		parents.resize(size);parents.fill(-1)
+		queue.resize(size)
+		for p:Vector2i in known:
+			var at:int=g.map.index(p)
+			state[at]=2 if cache.get(p,false) else (3 if cache.has(p) else 1)
+		for d:Vector2i in dirs:offsets.append(d.y*width+d.x)
+
+	func route(g,start:Vector2i,wanted:Array,known:Dictionary)->Dictionary:
+		if wanted.is_empty() or not known.has(start):return {}
+		var start_index:int=g.map.index(start)
+		var preferred:int=g.map.index(wanted[0])
+		parents[start_index]=start_index;queue[0]=start_index
+		var cursor:=0;var tail:=1
+		while cursor<tail and tail<MAX_VISITED and parents[preferred]<0:
+			var at:int=queue[cursor];cursor+=1
+			for offset:int in offsets:
+				# Exact interior known mask excludes border cells. No wrap
+				# or hidden actual solidity probe at the board perimeter.
+				var land:int=at+offset
+				if parents[land]>=0:continue
+				var status:int=state[land]
+				if status==0 or status==3:continue
+				if status==1:
+					status=2 if g._free(g.map.decode(land)) else 3
+					state[land]=status
+					if status==3:continue
+				parents[land]=at;queue[tail]=land;tail+=1
+				if land==preferred:break
+		var result:Dictionary={}
+		for p:Vector2i in wanted:
+			var picked:int=g.map.index(p)
+			if parents[picked]<0:continue
+			var cells:Array[Vector2i]=[]
+			var cur:=picked
+			while cur!=start_index:
+				cells.append(g.map.decode(cur));cur=parents[cur]
+			cells.reverse()
+			result={"goal":p,"cells":cells}
+			break
+		# Exact first discovery path, cap/overshoot behavior and fallback;
+		# remove only visited scratch before the next actor.
+		for i:int in tail:parents[queue[i]]=-1
+		return result
 
 static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionary:
 	# Exact fresh-only R50 model. The caller additionally gates the live R51
@@ -114,6 +146,7 @@ static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionar
 	var world_cache:Dictionary={};var canonical_cache:Dictionary={}
 	for p:Vector2i in choices:
 		world_cache[p]=_world(g,p);canonical_cache[p]=_canonical(g,seat,p-anchor)
+	var board:=KnownBoard.new(g,known,cache,dirs)
 	var used:Dictionary={};var orders:Array=[]
 	for r:int in rows.size():
 		var row:Array=rows[r]
@@ -134,7 +167,7 @@ static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionar
 				if xd!=yd:return xd<yd
 				var xl:Vector2i=canonical_cache[x];var yl:Vector2i=canonical_cache[y]
 				return xl.y<yl.y or (xl.y==yl.y and xl.x<yl.x))
-			var route:=_route(g,a.pos,ranked,known,cache,dirs)
+			var route:=board.route(g,a.pos,ranked,known)
 			if route.is_empty():
 				# Atomic refusal: never cancel any selected actor's existing
 				# move if the complete known formation cannot be assigned.

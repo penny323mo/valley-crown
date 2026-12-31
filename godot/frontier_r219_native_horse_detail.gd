@@ -64,6 +64,10 @@ var r366_first_bound_tick:int=-1
 var r366_reason:="not_started"
 func _tack_requested()->bool:return "--r259-native-horse-tack-pilot" in OS.get_cmdline_user_args()
 func enabled()->bool:return "--r219-native-authored-horse-pilot" in OS.get_cmdline_user_args()
+func _default_native_four(v)->bool:
+ # Use exact existing original sources on canonical native R51; don't
+ # broaden old private Web or separate R267 tack chart flags.
+ return not OS.has_feature("web") and Scope.active_view(v) and not enabled() and not _tack_requested() and not v.orientation_suspended
 func _tris(mesh:Mesh,slot:int)->int:
  # ArrayMesh exposes the exact existing index count without unpacking
  # positions, UVs, weights, normals or index arrays on every role check.
@@ -290,8 +294,10 @@ func _install(v,row:Dictionary,six_exact:bool=false)->bool:
  root.show();bound[row.id]=row
  return true
 func tick(v):
+ if _default_native_four(v):
+  _tick_original_exact(v,true);return
  if not enabled() or not Scope.active_view(v) or v.staff_overview:
-  if not bound.is_empty():reset()
+  if not bound.is_empty() or (not enabled() and session!=0):reset()
   return
  if session!=v.sim.get_instance_id():reset();session=v.sim.get_instance_id()
  if v.sim.ticks<26 or not error.is_empty():return
@@ -329,14 +335,15 @@ func tick(v):
   return
 func receipt(v)->Dictionary:
  var rows:Array=[]
- if enabled() and Scope.active_view(v) and session==v.sim.get_instance_id():
+ if (enabled() or _default_native_four(v)) and Scope.active_view(v) and session==v.sim.get_instance_id():
   for id:int in bound:
    var r:Dictionary=bound[id];var c:=_current(v,id)
+   if _default_native_four(v) and (not _r366_authenticated() or not _r366_row_current(r,c)):continue
    if c.is_empty() or c.actor!=r.actor or c.body!=r.body or c.rider!=r.rider or c.grip!=r.grip or c.lance!=r.lance or c.selection!=r.selection or not r.root.is_visible_in_tree():continue
    if r.mesh.get_active_material(r.role_slots["VC_Original_Mature_Anatomical_Coat_PBR"])!=r.coat or r.mesh.get_active_material(r.cloth_slot)!=r.cloth:continue
    if not r.hidden.all(func(q):return is_instance_valid(q.node) and not q.node.visible):continue
    rows.append({"id":id,"actual_source_triangles":10444,"actual_current_imported_horse_bind_count":r.mesh.skin.get_bind_count(),"actual_source_clip":str(r.anim.assigned_animation),"actual_source_phase":r.anim.current_animation_position,"actual_observed_native_motion":r.actual_observed_moving,"actual_coat_maps_pixels":[2048,2048,2048],"actual_same_existing_native_rider_body_lance_grip_selection_objects":true,"actual_source_socket_native_rider_distance":r.actual_saddle_native_rider_distance,"offline_source_ground_estimate_only":r.source_ground_estimate_only,"actual_native_gait_pose_equivalence":false,"human_rider_art_upgraded":false,"actual_native_gameplay_mutation":false})
- var result={"schema":"vc-r219-native-authored-mounted-horse/1","enabled":enabled(),"actual_current_rows":rows,"expected_source_sha256":SOURCE_SHA,"actual_native_raw_source_verified":source_raw_verified,"actual_web_original_bytes_may_be_remapped":OS.has_feature("web") and not source_raw_verified,"current_cap":CAP,"error":error,"actual_raster_verified":false,"actual_phone_verified":false}
+ var result={"schema":"vc-r219-native-authored-mounted-horse/1","enabled":enabled(),"actual_default_native_four_admission":_default_native_four(v),"actual_default_original_source_auth_count":r366_auth_index if _default_native_four(v) else 0,"actual_default_first_bound_tick":r366_first_bound_tick if _default_native_four(v) else -1,"actual_current_rows":rows,"expected_source_sha256":SOURCE_SHA,"actual_native_raw_source_verified":source_raw_verified,"actual_web_original_bytes_may_be_remapped":OS.has_feature("web") and not source_raw_verified,"current_cap":CAP,"error":error,"actual_raster_verified":false,"actual_phone_verified":false}
  if _tack_requested():
   var active:Array=[]
   var hold:Array=[]
@@ -391,13 +398,16 @@ func _r366_hold(why:String):
  bound.clear();error=why;r366_reason="held"
 
 func tick_six(v):
- if not _r366_scope(v):
+ _tick_original_exact(v,false)
+
+func _tick_original_exact(v,default_four:bool):
+ if not (_default_native_four(v) if default_four else _r366_scope(v)):
   if session!=0:reset()
   return
  if session!=v.sim.get_instance_id():reset();session=v.sim.get_instance_id()
  if v.sim.ticks<26 or not error.is_empty():return
  var candidates:Array=[]
- for id:int in v.units:
+ for id:int in (v.sim.players[v.seat].troop_ids if default_four else v.units.keys()):
   var row:=_r366_actor(v,id)
   if not row.is_empty():candidates.append(row)
  candidates.sort_custom(func(x,y):return x.id<y.id if is_equal_approx(x.rank,y.rank) else x.rank<y.rank)
@@ -416,6 +426,9 @@ func tick_six(v):
  if v.match_paused or v.match_menu_open() or v.expanded_map_open() or v.debrief!=null:return
  var frame:int=Engine.get_process_frames()
  if r366_last_frame==frame:return
+ if default_four:
+  if not v.touch.positions.is_empty() or not v.pending.is_empty():return
+  if v.r82_environment.forest_work_frame==frame or v.r82_native_architecture.last_upload_frame==frame or v.r83_worker_detail.last_load_frame==frame or v.r159_archer_wool.frame==frame or v.r130_armored_spear.r195_last_action_frame==frame:return
  if not _r366_authenticated():
   r366_last_frame=frame;r366_reason="exact_original_source_or_actual_prior_packed_import"
   if not _r366_auth_step():_r366_hold("exact six mounted source/import bytes held")

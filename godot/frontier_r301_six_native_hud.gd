@@ -47,6 +47,9 @@ func mount(v)->bool:
 	reflow(v)
 	return true
 
+func _army_shortcut_admitted(v)->bool:
+	return not OS.has_feature("web") and route_scope(v) and v.sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1"
+
 func _worker_scope()->bool:
 	var mounted:bool=is_instance_valid(worker_button) and is_instance_valid(view) and active(view) and worker_button.is_visible_in_tree()
 	worker_scope_diagnostic={"mounted_visible_button":mounted}
@@ -81,7 +84,7 @@ func _current_workers()->Array:
 	return rows.filter(func(r):return view.preview_worker_tap_direct_id(r.screen)==r.id and view.preview_worker_tap_clear_ground(r.screen))
 
 func _r126_actual_command_held(v)->bool:
-	if not v.touch.positions.is_empty():return true
+	if not v.touch.positions.is_empty() or (is_instance_valid(army_button) and army_button.visible and army_button.is_pressed()):return true
 	# Same actual native buttons and press states, no four-player pointer
 	# instrumentation field. A held actual click freezes layout until up.
 	for b:Button in _r301_buttons(v):

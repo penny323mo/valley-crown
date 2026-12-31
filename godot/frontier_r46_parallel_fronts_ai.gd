@@ -169,6 +169,45 @@ func _defend_home(seat:int,army:Array)->int:
 			return t.id
 	return -1
 
+# When selecting a NEW supply anchor, R102's own productive flag
+# with a real currently present eligible guard is a stronger economic
+# anchor than a teammate's flag (whose stock the seat cannot gather).
+# Never replace an established secure anchor or active expedition;
+# existing native supply movement/hold/escort policy remains in charge.
+func _supply_guard(seat:int,army:Array)->int:
+	var g=match_state
+	if not _selected(seat) or _satellite_first_flag()!=0 or army.is_empty() or _home_enemy(seat,g.players[seat]) or satellite_expeditions.has(seat) or retained_guards.has(seat):
+		return super._supply_guard(seat,army)
+	var plan:Dictionary=supply[seat]
+	if _flag_secure(seat,int(plan.flag)):return super._supply_guard(seat,army)
+	var p:Dictionary=g.players[seat]
+	var need:Array=_need(seat,p)
+	var bank:Array=g.bank(seat)
+	var selected:Dictionary={}
+	for j:int in g.outposts.size():
+		var flag:Dictionary=g.outposts[j]
+		if not g._visible(seat,flag.pos) or flag.owner!=seat or not _flag_secure(seat,j):continue
+		var amounts:Array=[0,0,0]
+		for id:int in flag.stocks:
+			var n:Dictionary=g.stock[id]
+			if not g._visible(seat,n.pos):continue
+			if n.kind<0 or n.kind>2 or n.left<=0 or n.owner!=seat or n.source!=j or not g._satellite_flag_access(seat,id):continue
+			amounts[n.kind]+=int(n.left)
+		var gain:int=0
+		for k:int in range(3):gain+=mini(maxi(0,int(need[k])-int(bank[k])),int(amounts[k]))
+		if gain<=0:continue
+		var guards:Array=army.filter(func(a):return a.seat==seat and a.id in p.troop_ids and _guard_actor(seat,j,a.id))
+		if guards.is_empty():continue
+		guards.sort_custom(func(a,b):
+			var x:int=g.map.distance(a.pos-flag.pos);var y:int=g.map.distance(b.pos-flag.pos)
+			return x<y if x!=y else a.id<b.id)
+		var distance:int=g.map.distance(army[0].pos-flag.pos)
+		if selected.is_empty() or gain>int(selected.gain) or (gain==int(selected.gain) and distance<int(selected.distance)):
+			selected={"flag":j,"guard":guards[0].id,"gain":gain,"distance":distance}
+	if not selected.is_empty():
+		plan.flag=selected.flag;plan.guard=selected.guard;plan.reported=false
+	return super._supply_guard(seat,army)
+
 ## R165: plan one actual additional civilian payment at the normal
 ## ordinary recruitment decision, AFTER inherited mandatory civic and
 ## real counters have had first priority. A plan can reserve only the

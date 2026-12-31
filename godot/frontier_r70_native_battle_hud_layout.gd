@@ -13,6 +13,8 @@ var status_dock:PanelContainer
 var status_row:BoxContainer
 var status_column:VBoxContainer
 var worker_button:Button
+var army_button:Button
+var army_receipt:Dictionary={}
 var worker_receipt:Dictionary={}
 var worker_cycle:=-1
 var worker_refresh_ms:=-100000
@@ -166,6 +168,7 @@ func mount(v)->bool:
 	commands.add_theme_stylebox_override("panel",_panel(Color("#171d19eb"),Color("#a68554"),Vector4(4.,3.,4.,3.)))
 	feedback.add_theme_stylebox_override("panel",_panel(Color("#13231ee6"),Color("#9e8d60"),Vector4(6.,3.,6.,3.)))
 	r126_field_skin.apply(self,v,tiles)
+	if _army_shortcut_admitted(v):_mount_army_shortcut(v)
 	# Preserve all actual command cell art/minimums and original hint/status.
 	if is_instance_valid(v.hint_label):v.hint_label.add_theme_font_size_override("font_size",16)
 	# Positions only. Real pause remains a child of its pause owner; modal
@@ -181,6 +184,7 @@ func mount(v)->bool:
 	root.tree_exiting.connect(_detach_viewport_signal,CONNECT_ONE_SHOT)
 	for node:Control in [header,status_dock,nav,pause,expand,worker_button]:
 		node.minimum_size_changed.connect(_request_reflow,CONNECT_DEFERRED)
+	if is_instance_valid(army_button):army_button.minimum_size_changed.connect(_request_reflow,CONNECT_DEFERRED)
 	_request_reflow()
 	reflow(v)
 	return true
@@ -289,6 +293,7 @@ func _top_layout(safe:Rect2)->float:
 	var hm:=_minimum(header)
 	var status_pad:Vector2=status_dock.get_theme_stylebox("panel").get_minimum_size()
 	var status_horizontal:=_minimum(status_column).x+_minimum(worker_button).x+float(status_row.get_theme_constant("separation"))+status_pad.x
+	if is_instance_valid(army_button) and army_button.visible:status_horizontal+=_minimum(army_button).x+float(status_row.get_theme_constant("separation"))
 	status_row.vertical=status_horizontal>safe.size.x
 	var sm:=_minimum(status_dock)
 	var home_min:=_minimum(home)
@@ -428,6 +433,7 @@ func _footer_plan(safe:Rect2,side:bool,map_size:Vector2,expand_size:Vector2,fs:V
 # pointer is down. No input interception or model/visibility changes;
 # resize invalidation may still legitimately require new safe bounds.
 func _r126_actual_command_held(v)->bool:
+	if is_instance_valid(army_button) and army_button.visible and army_button.is_pressed():return true
 	# Root passive observation can freeze layout before Godot GUI dispatch
 	# establishes BaseButton.is_pressed; it never replaces actual input.
 	if is_instance_valid(v.r123_command_trace) and v.r123_command_trace.layout_held(v):return true
@@ -456,6 +462,7 @@ func reflow(v):
 	if not is_equal_approx(touch_min,target):
 		touch_min=target
 		for b:Button in [home,menu,pause,expand,worker_button]:_button_touch(b,target)
+		if is_instance_valid(army_button):_button_touch(army_button,target)
 		r126_field_skin.resize_dock(v,target)
 	var top_bottom:=_top_layout(safe)
 	r126_field_skin.layout_top(self,safe)
@@ -513,11 +520,71 @@ func reflow(v):
 	# Eligibility recollection is presentation only and bounded to 5 Hz;
 	# actual button press always revalidates fresh model/geometry.
 	var now:=Time.get_ticks_msec()
+	if is_instance_valid(army_button) and not _army_scope():army_button.disabled=true
 	if now-worker_refresh_ms>=200:
 		worker_refresh_ms=now
 		worker_button.disabled=_current_workers().is_empty()
+		if is_instance_valid(army_button):army_button.disabled=_army_current_ids().is_empty()
 	busy=false
 
+
+# Explicit one-touch military group selection for the exact active
+# native four product (six opts in with its own identity). No Web or
+# other legacy scenes, roster teleport, order, payment or persistent state.
+func _army_shortcut_admitted(v)->bool:
+	return not OS.has_feature("web") and v.get_script().resource_path=="res://frontier_r51_spacing_view.gd" and v._lab_scope() and v.sim.players.size()==4 and v.seat==0
+
+func _mount_army_shortcut(v):
+	var exact:Texture2D=load("res://ui/portraits/r93/archer.png") if ResourceLoader.exists("res://ui/portraits/r93/archer.png") else null
+	if exact==null or exact.resource_path!="res://ui/portraits/r93/archer.png" or exact.get_size()!=Vector2(512.,512.):return
+	army_button=Button.new()
+	army_button.name="NativeSelectVisibleArmy"
+	army_button.tooltip_text="選取目前畫面內可見的己方部隊（不包括村民）"
+	v.locale.button(army_button)
+	army_button.mouse_filter=Control.MOUSE_FILTER_STOP
+	army_button.focus_mode=Control.FOCUS_NONE
+	r126_field_skin._instrument_button(army_button,"menu","部隊",Color("#c1a77a"))
+	army_button.icon=exact
+	army_button.disabled=true
+	army_button.pressed.connect(_select_current_army)
+	status_row.add_child(army_button)
+
+func _army_scope()->bool:
+	return is_instance_valid(army_button) and army_button.is_visible_in_tree() and is_instance_valid(view) and _army_shortcut_admitted(view) and _worker_scope() and view.get_tree().current_scene==view and view.is_processing() and view.is_processing_unhandled_input() and not view.get_viewport().gui_disable_input
+
+func _army_current_ids()->Array[int]:
+	var ids:Array[int]=[]
+	if not _army_scope():return ids
+	var v=view
+	var vp:Rect2=v.get_viewport().get_visible_rect()
+	var exclusions:Array=_worker_world_exclusions()
+	for id:int in v.sim.players[v.seat].troop_ids:
+		var a:Dictionary=v.sim._actor(v.seat,id)
+		if a.is_empty() or a.kind not in ["spear","armour","horse","bow","siege_crew"] or not v.visible_now(a.pos) or not v.sim._visible(v.seat,a.pos) or not v.units.has(id):continue
+		var model:Node3D=v.units[id]
+		if not is_instance_valid(model) or not model.is_visible_in_tree():continue
+		var world_at:Vector3=model.position+Vector3.UP*.52
+		if v.camera.is_position_behind(world_at):continue
+		var screen:Vector2=v.camera.unproject_position(world_at)
+		if not vp.has_point(screen) or exclusions.any(func(x):return Rect2(x[0],x[1],x[2],x[3]).has_point(screen)):continue
+		ids.append(id)
+	return ids if ids.size()<=64 else []
+
+func _select_current_army():
+	var ids:=_army_current_ids()
+	if ids.is_empty() or army_button.disabled:return
+	var v=view
+	# Same local selection effects as the native rectangle, with a pure
+	# military roster instead of accidentally selecting nearby villagers.
+	v.depot_abandon_confirm=false
+	v.clear_resource_inspection()
+	if v.placement_ui_active():v.placement_ui_feedback.clear()
+	v.selected_facility=-1
+	v.selected_group.assign(ids)
+	v.selected=ids[0]
+	v.status="已選 %d 名部隊。"%ids.size()
+	v.compact_grid_after_selection()
+	army_receipt={"model_instance":str(v.sim.get_instance_id()),"actual_tick":v.sim.ticks,"selected":v.picked_units().duplicate(),"authority":"native_local_selection_only"}
 
 func _worker_scope()->bool:
 	var mounted:=is_instance_valid(worker_button) and is_instance_valid(view) and active(view) and worker_button.is_visible_in_tree()
