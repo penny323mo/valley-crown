@@ -145,6 +145,11 @@ func refresh_result():
 		if is_instance_valid(again):again.text="再戰（木材前線）" if Versions.version(bots)==Versions.TIMBER else "再戰（新版）"
 
 func command(action:String):
+	if not native_repeat_kind.is_empty():
+		# The existing same-kind armed button must keep its original cancel
+		# transition; unrelated commands retire this explicit repeat mode.
+		var original_cancel:String={"housing":"grand_house","farm":"grand_farm"}.get(native_repeat_kind,native_repeat_kind)
+		_native_repeat_clear(action!=original_cancel)
 	if action=="rematch" and _lab_scope() and sim.winner>=0 and Versions.version(bots)==Versions.TIMBER:
 		var count:=lab_count;var wide:=lab_wide
 		_show_lab_menu();next_variant=Versions.TIMBER;start_lab(count,wide);return
@@ -233,6 +238,7 @@ func _unhandled_input(event:InputEvent):
 	if event is InputEventScreenTouch or event is InputEventScreenDrag:_native_foundation_touch_update()
 
 func set_match_paused(paused:bool,background:bool=false):
+	if paused and not native_repeat_kind.is_empty():_native_repeat_clear(true)
 	super.set_match_paused(paused,background)
 	if paused:_native_foundation_touch_hide()
 
@@ -270,3 +276,177 @@ func r345_barracks_masonry_receipt()->Dictionary:
 
 func r350_six_ore_receipt()->Dictionary:
 	return r350_six_ore.receipt(self) if r350_six_ore!=null else {}
+
+
+# Native repeat construction is a temporary player presentation action only:
+# the ordinary point() path still owns every placement, fee and builder.
+# Its visible switch attaches to the actual armed target row, never the
+# collapsed command grid. No synthetic orders or persistent queue state.
+var native_repeat_button:Button
+var native_repeat_kind:=""
+var native_repeat_model:int=0
+var native_repeat_selection:Array=[]
+var native_repeat_used:Array[int]=[]
+var native_repeat_receipt:Dictionary={}
+
+func _native_repeat_scope()->bool:
+	if OS.has_feature("web") or not _native_foundation_route() or not is_instance_valid(sim) or sim.players.size() not in [4,6] or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:return false
+	return not staff_overview and not title_active and not transition_pending and not match_paused and not orientation_suspended and not match_menu_open() and not expanded_map_open() and debrief==null and sim.winner<0 and sim._can_order(seat) and not rally_mode and construction_retreat_actor<0 and not is_instance_valid(realm_lobby.layer) and pending in ["housing","farm","barracks","stable"] and _native_foundation_hud()!=null and _native_foundation_hud().active(self)
+
+func _native_repeat_workers()->Array[int]:
+	var result:Array[int]=[]
+	for id:int in picked_units():
+		var a:Dictionary=sim._actor(seat,id,true)
+		if a.is_empty() or a.mode=="build" or id in native_repeat_used or id in result or not visible_now(a.pos) or not sim._visible(seat,a.pos):continue
+		result.append(id)
+	return result
+
+func _native_repeat_available(kind:String,quantity:int)->bool:
+	var spec:Dictionary=sim._building_spec(kind)
+	var cost:Array=spec.get("cost",[])
+	var bank:Array=sim.bank(seat)
+	if quantity<1 or cost.size()!=3 or bank.size()!=3:return false
+	if kind=="housing" and sim.housing_count(seat)+quantity>MatchModel.GRAND_MAX_HOUSES:return false
+	if kind=="farm" and (sim.players[seat].age<2 or sim.farm_count(seat)+quantity>MatchModel.MAX_FARMS):return false
+	for i:int in 3:
+		if bank[i]<cost[i]*quantity:return false
+	return true
+
+func _native_repeat_active()->bool:
+	if native_repeat_kind.is_empty() or not _native_repeat_scope() or pending!=native_repeat_kind or native_repeat_model!=sim.get_instance_id() or native_repeat_selection!=picked_units() or _native_repeat_workers().is_empty():return false
+	# Never hand a new site to a previously used builder that has since
+	# completed/left its project, because the original authority chooses
+	# the first eligible selected worker. Stop rather than retarget it.
+	for id:int in native_repeat_used:
+		var a:Dictionary=sim._actor(seat,id,true)
+		if not a.is_empty() and a.mode!="build":return false
+	return _native_repeat_available(pending,1)
+
+func _native_repeat_clear(cancel_pending:bool=false):
+	if cancel_pending and is_instance_valid(sim) and native_repeat_model==sim.get_instance_id() and not native_repeat_kind.is_empty() and pending==native_repeat_kind:
+		var kind:String=pending
+		pending=""
+		status="已停止連建；已付款工程保留。"
+		placement_ui_cancel(kind)
+	native_repeat_kind="";native_repeat_model=0;native_repeat_selection.clear();native_repeat_used.clear()
+
+func _native_repeat_safe()->bool:
+	var b:=native_repeat_button
+	if not _native_repeat_scope() or not touch.positions.is_empty() or not is_instance_valid(b) or not b.is_visible_in_tree() or b.disabled or b.get_parent()!=compact_grid_target_row:return false
+	var hud=_native_foundation_hud()
+	var safe:Rect2=hud.root.get_meta("r70_hud_safe_rect",Rect2())
+	var rr:Rect2=b.get_global_rect()
+	if not safe.has_area() or not safe.encloses(rr):return false
+	var clip:Rect2=rr
+	var node:Node=b.get_parent()
+	while is_instance_valid(node):
+		if node is Control and node.clip_contents:clip=clip.intersection(node.get_global_rect())
+		node=node.get_parent()
+	if minf(clip.size.x,clip.size.y)*hud.cached_css_scale<44.-.01:return false
+	for other in [hud.header,hud.status_dock,hud.nav,hud.pause,hud.map,hud.expand,hud.feedback,compact_grid_target_button]:
+		if is_instance_valid(other) and other.is_visible_in_tree() and other.get_global_rect().intersects(rr):return false
+	return true
+
+func _native_repeat_toggle():
+	if not _native_repeat_safe():return
+	if _native_repeat_active():
+		_native_repeat_clear(true)
+		compact_grid_present()
+		_r102_reflow()
+		return
+	if _native_repeat_workers().size()<2 or not _native_repeat_available(pending,2):return
+	native_repeat_kind=pending
+	native_repeat_model=sim.get_instance_id()
+	native_repeat_selection=picked_units().duplicate()
+	native_repeat_used.clear()
+	native_repeat_receipt={"kind":native_repeat_kind,"selection":native_repeat_selection.duplicate(),"placements":[]}
+	status="連建中｜每點一次空地，單獨支付一座建築。"
+	placement_ui_arm(pending)
+	compact_grid_present()
+	_r102_reflow()
+
+func compact_grid_present():
+	if not native_repeat_kind.is_empty() and not _native_repeat_active():_native_repeat_clear(true)
+	super.compact_grid_present()
+	var active:bool=_native_repeat_active()
+	var offer:bool=_native_repeat_scope() and is_instance_valid(compact_grid_target_row) and compact_grid_target_row.is_visible_in_tree() and (active or (_native_repeat_workers().size()>=2 and _native_repeat_available(pending,2)))
+	if not offer:
+		if is_instance_valid(native_repeat_button):native_repeat_button.hide();native_repeat_button.disabled=true
+		return
+	var hud=_native_foundation_hud()
+	var scale:float=maxf(.01,hud.cached_css_scale)
+	var side:float=ceilf(maxf(54.,44./scale))
+	var fs:int=ceili(maxf(16.,14./scale))
+	var fee:Array=sim._building_spec(pending).cost
+	var parts:Array[String]=[]
+	for i:int in fee.size():
+		if fee[i]>0:parts.append("%d%s"%[fee[i],["糧","木","鐵"][i]])
+	var price:String="每座 "+" ".join(parts)
+	var caption:String=("%s\n%s"%["停止連建" if active else "連續建造",price])
+	var text_width:float=0.
+	for line:String in caption.split("\n"):text_width=maxf(text_width,locale.body.get_string_size(line,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x)
+	var wanted:=Vector2(ceilf(maxf(maxf(side,96./scale),text_width+22.)),ceilf(maxf(side,locale.body.get_height(fs)*2.+10.)))
+	# An extreme safe-area width may not fit an additional target-row
+	# button. Keep the original cancel reachable, do not advertise
+	# a repeat action that cannot be physically tapped.
+	var safe:Rect2=hud.root.get_meta("r70_hud_safe_rect",Rect2())
+	var required_width:float=compact_grid_target_label.get_combined_minimum_size().x+compact_grid_target_button.get_combined_minimum_size().x+wanted.x+2.*compact_grid_target_row.get_theme_constant("separation")+hud.commands.get_theme_stylebox("panel").get_minimum_size().x
+	if not safe.has_area() or required_width>safe.size.x:
+		if active:
+			_native_repeat_clear(true)
+			super.compact_grid_present()
+		if is_instance_valid(native_repeat_button):native_repeat_button.hide();native_repeat_button.disabled=true
+		return
+	if not is_instance_valid(native_repeat_button) or native_repeat_button.get_parent()!=compact_grid_target_row:
+		if is_instance_valid(native_repeat_button):native_repeat_button.hide();native_repeat_button.queue_free()
+		var b:=Button.new()
+		b.name="NativeRepeatBuild"
+		locale.button(b)
+		b.mouse_filter=Control.MOUSE_FILTER_STOP
+		b.focus_mode=Control.FOCUS_NONE
+		hud_decorate(b)
+		b.pressed.connect(_native_repeat_toggle)
+		native_repeat_button=b
+		compact_grid_target_row.add_child(b)
+	if not native_repeat_button.is_pressed():
+		if native_repeat_button.text!=caption:native_repeat_button.text=caption
+		if native_repeat_button.custom_minimum_size!=wanted:native_repeat_button.custom_minimum_size=wanted
+		if native_repeat_button.get_theme_font_size("font_size")!=fs:native_repeat_button.add_theme_font_size_override("font_size",fs)
+	native_repeat_button.tooltip_text="%s；每次放手只付款一座，分配不同村民；停止後保留已付款工程。"%price
+	native_repeat_button.disabled=false
+	native_repeat_button.show()
+
+func point(screen:Vector2):
+	if native_repeat_kind.is_empty():
+		super.point(screen)
+		return
+	if not _native_repeat_active():
+		_native_repeat_clear(true)
+		compact_grid_present()
+		return
+	var kind:String=pending
+	var before:int=sim.sites.size()
+	var bank:Array=sim.bank(seat)
+	var workers:Array[int]=_native_repeat_workers()
+	var fee:Array=sim._building_spec(kind).cost.duplicate()
+	super.point(screen)
+	if sim.sites.size()==before and pending==kind:return # rejected ordinary plot, no new authority
+	if sim.sites.size()!=before+1 or not pending.is_empty():
+		_native_repeat_clear(false)
+		return
+	var site:Dictionary=sim.sites[before]
+	var actual:Array=sim.bank(seat)
+	if site.owner!=seat or site.kind!=kind or site.builder not in workers or site.builder in native_repeat_used or actual!=[bank[0]-fee[0],bank[1]-fee[1],bank[2]-fee[2]]:
+		_native_repeat_clear(false)
+		return
+	native_repeat_used.append(site.builder)
+	native_repeat_receipt.placements.append({"site":before,"builder":site.builder,"kind":kind,"position":site.pos,"before":bank,"after":actual,"fee":fee})
+	# Rearm only the next explicit ordinary placement, never a hidden
+	# simulation queue. The already paid site keeps its real builder.
+	if _native_repeat_workers().is_empty() or not _native_repeat_available(kind,1):
+		_native_repeat_clear(false)
+		return
+	pending=kind
+	status="已付款建造%s｜連建中，請再點空地。"%facility_name(kind)
+	placement_ui_arm(kind)
+	placement_ui_feedback["short"]="已付款｜續點空地"

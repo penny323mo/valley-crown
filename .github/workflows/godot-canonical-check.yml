@@ -6,13 +6,14 @@ on:
   workflow_dispatch:
     inputs:
       private_web_diagnostic:
-        description: 'Private 4P and 6P browser check: narrow range or complete official TPZ'
+        description: 'Private browser checks: range/full (4P + R218); r102-range (fresh R102 six only)'
         required: true
         type: choice
         default: range
         options:
           - range
           - full
+          - r102-range
 
 
 permissions:
@@ -193,17 +194,20 @@ jobs:
           extends SceneTree
           # Exercise the actual native title selector and Start callback, never direct model setup.
           const Scope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+          const Slot=preload("res://frontier_native_six_manual_slot.gd")
           const HUB="res://frontier_r51_spacing_view.tscn"
           const SIX="res://frontier_r46_parallel_fronts_view.tscn"
           const IDENTITY="v102_parallel_fronts_equal_neutral_model_v1"
           const GEOMETRY="v102_parallel_fronts_equal_neutral_geometry_v1"
-          var receipt:Dictionary={"scope":"native title 3v3 selection / actual Start callback / six-seat live ticks; no rendered pixels, touch, Web or deployment","pass":false}
+          var receipt:Dictionary={"scope":"native title 3v3 selection / actual Start callback / six-seat live ticks and explicit paid native save/Continue; no rendered pixels, touch, Web or deployment","pass":false}
           func _initialize():call_deferred("run")
           func finish(ok:bool,reason:String):
           	receipt["pass"]=ok
           	receipt["reason"]=reason
           	print("VC_CANONICAL_NATIVE_SIX_SMOKE ",JSON.stringify(receipt))
           	quit(0 if ok else 1)
+          func ready(b)->bool:
+          	return is_instance_valid(b) and b is Button and b.is_visible_in_tree() and not b.disabled and b.pressed.get_connections().size()==1
           func run():
           	var main:String=ProjectSettings.get_setting("application/run/main_scene","")
           	receipt["configured_main_scene"]=main
@@ -269,7 +273,99 @@ jobs:
           	receipt.actual_battle["tick_after"]=model.ticks
           	receipt.actual_battle["same_live_model"]=is_same(v.sim,model)
           	var ok:bool=Scope.active_view(v) and is_same(v.sim,model) and model.players.size()==6 and model.open_identity==IDENTITY and model.map.mirror_layout_id==GEOMETRY and model.map.width==337 and model.map.hex and v.keep_views.size()==6 and teams.get(0,0)==3 and teams.get(1,0)==3 and seats==[1,2,3,4,5] and workers>0 and troops>0 and model.ticks>start_tick
-          	finish(ok,"native 3v3 title Start mounted the authoritative six-player battle and simulation tick advanced" if ok else "six-player live state did not match canonical expectations")
+          	if not ok:
+          		finish(false,"six-player live state did not match canonical expectations");return
+          	# Extend the same 6P process: no new runner/job, no second fresh
+          	# export, no synthetic bank or model state, no unrelated slots.
+          	var slots:=Slot.new()
+          	var prior:Dictionary=slots.list_ids()
+          	if not prior.ok or not prior.ids.is_empty() or not v.r_native_six_save_mode():
+          		finish(false,"independent empty native six slot required");return
+          	v.set_process(false)
+          	var bank_before:Array=model.bank(0).duplicate()
+          	var site_index:int=model.sites.size()
+          	var builder:int=model.players[0].worker_ids[0]
+          	if not model.build_open(0,builder,"housing",Vector2i(45,-135)) or model.bank(0)[1]!=bank_before[1]-45:
+          		finish(false,"native paid housing order failed");return
+          	v.advance_one();v.refresh(0.)
+          	if not ready(v.pause_ui.open_button):
+          		finish(false,"actual pause button unavailable");return
+          	v.pause_ui.open_button.pressed.emit()
+          	if not v.match_paused or not ready(v.pause_ui.manual_button):
+          		finish(false,"actual six manual save unavailable");return
+          	var saved_tick:int=model.ticks
+          	var saved_bank:Array=model.bank(0).duplicate()
+          	var saved_site:Dictionary=model.sites[site_index].duplicate(true)
+          	var source_id:int=model.get_instance_id()
+          	var saved_fog:PackedByteArray=v.sight_now.duplicate()
+          	var saved_explored:PackedByteArray=v.sight_then.duplicate()
+          	v.pause_ui.manual_button.pressed.emit()
+          	deadline=Time.get_ticks_msec()+18000
+          	while Time.get_ticks_msec()<deadline:
+          		await process_frame
+          		if not v.save_busy:break
+          	var record:Dictionary=v.native_six_last_manual
+          	if not record.get("ok",false) or record.tick!=saved_tick or slots.list_ids().ids!=[record.id]:
+          		finish(false,"actual six save did not create one verified record");return
+          	var id:String=record.id
+          	var raw:String=slots._read_stored(id).get("text","")
+          	if raw.is_empty() or not ready(v.pause_ui.leave_button):
+          		finish(false,"created record not readable or actual return missing");return
+          	v.pause_ui.leave_button.pressed.emit()
+          	if not ready(v.pause_ui.confirmed_button):
+          		finish(false,"actual return confirmation missing");return
+          	v.pause_ui.confirmed_button.pressed.emit()
+          	model=null
+          	deadline=Time.get_ticks_msec()+18000
+          	while Time.get_ticks_msec()<deadline:
+          		await process_frame
+          		hub=current_scene
+          		if is_instance_valid(hub) and hub.scene_file_path==HUB and hub.title_active and not router.pending:break
+          	if not is_instance_valid(hub) or hub.scene_file_path!=HUB or not hub.title_active or router.pending:
+          		finish(false,"did not return to actual title");return
+          	title=hub.r118_title_records.get_parent();modes=title.r158_modes
+          	if not modes.buttons.has(6) or not ready(modes.buttons[6]):
+          		finish(false,"actual six selection missing after return");return
+          	modes.buttons[6].pressed.emit()
+          	if not title.native_six_records_enabled() or not ready(title.records_button):
+          		finish(false,"actual six records button missing");return
+          	title.records_button.pressed.emit()
+          	deadline=Time.get_ticks_msec()+12000
+          	var row:Button=null
+          	while Time.get_ticks_msec()<deadline:
+          		await process_frame
+          		row=title.records_body.get_node_or_null("NativeSixVerifyRecord_"+id) as Button if is_instance_valid(title.records_body) else null
+          		if ready(row):break
+          	if not ready(row) or not title.native_six_records.continue_button.disabled:
+          		finish(false,"actual record/verify fence missing");return
+          	row.pressed.emit()
+          	deadline=Time.get_ticks_msec()+18000
+          	while Time.get_ticks_msec()<deadline:
+          		await process_frame
+          		if title.native_six_records.verify_ok:break
+          	var resume_record:Button=title.native_six_records.continue_button
+          	if not title.native_six_records.verify_ok or not ready(resume_record):
+          		finish(false,"verified Continue unavailable");return
+          	resume_record.pressed.emit()
+          	deadline=Time.get_ticks_msec()+36000
+          	while Time.get_ticks_msec()<deadline:
+          		await process_frame
+          		v=current_scene
+          		if Scope.active_view(v) and router.current_count==6 and not router.pending:break
+          	if not Scope.active_view(v) or router.pending or v.sim.get_instance_id()==source_id or not v.match_paused or v.sim.ticks!=saved_tick:
+          		finish(false,"actual six Continue failed exact paused reconstruction");return
+          	var restored:Dictionary=v.native_six_last_restore
+          	var paid_equal:bool=v.sim.bank(0)==saved_bank and v.sim.sites[site_index]==saved_site
+          	var fog_equal:bool=v.sight_now==saved_fog and v.sight_then==saved_explored
+          	var unchanged:bool=slots._read_stored(id).get("text","")==raw and slots.list_ids().ids==[id]
+          	receipt["actual_save"]={"paid_house_wood":45,"bank_before":bank_before,"bank_saved":saved_bank,"saved_tick":saved_tick,"record_bytes":raw.to_utf8_buffer().size(),"verified_sha256":record.sha256,"restore":restored,"paid_state_equal":paid_equal,"fog_equal":fog_equal,"record_unchanged":unchanged}
+          	if not restored.get("ok",false) or not restored.get("canonical_match",false) or not paid_equal or not fog_equal or not unchanged or not ready(v.pause_ui.resume_button):
+          		finish(false,"six verified Continue state mismatch");return
+          	v.pause_ui.resume_button.pressed.emit()
+          	deadline=Time.get_ticks_msec()+5000
+          	while Time.get_ticks_msec()<deadline and v.sim.ticks<=saved_tick:await process_frame
+          	receipt.actual_save["resume_tick"]=v.sim.ticks
+          	finish(not v.match_paused and v.sim.ticks>saved_tick,"actual native six Start, paid housing, manual save and verified paused Continue/Resume")
           SIX_GDSCRIPT
           run_checked actual-native-six-smoke 90 --headless --path "$project" --max-fps 60 --script "$six_smoke"
           python3 - "$logs/actual-native-six-smoke.log" <<'SIX_PYTHON'
@@ -297,6 +393,17 @@ jobs:
               and b["tick_after"] > b["tick_before"]
           ):
               raise SystemExit("Native six-player smoke did not prove a live canonical 3v3 battle")
+          save = r["actual_save"]
+          restored = save["restore"]
+          if not (
+              save["paid_house_wood"] == 45 and save["record_bytes"] > 0
+              and isinstance(save["verified_sha256"], str) and len(save["verified_sha256"]) == 64
+              and save["paid_state_equal"] and save["fog_equal"] and save["record_unchanged"]
+              and restored["ok"] and restored["canonical_match"] and restored["paused"]
+              and restored["tick"] == save["saved_tick"] and not restored["storage_write"]
+              and save["resume_tick"] > save["saved_tick"]
+          ):
+              raise SystemExit("Native six-player smoke did not prove strict paid save/Continue")
           print(prefix + json.dumps(r, ensure_ascii=False, sort_keys=True))
           SIX_PYTHON
 
@@ -382,7 +489,7 @@ jobs:
             echo "VC_MANUAL_WEB HOLD owner-main-first-attempt-required"
             exit 1
           fi
-          case "$VC_TEMPLATE_MODE" in range|full) ;; *) echo "VC_MANUAL_WEB HOLD invalid-mode"; exit 1 ;; esac
+          case "$VC_TEMPLATE_MODE" in range|full) template_mode="$VC_TEMPLATE_MODE" ;; r102-range) template_mode=range ;; *) echo "VC_MANUAL_WEB HOLD invalid-mode"; exit 1 ;; esac
           project="$GITHUB_WORKSPACE/godot"
           web="$project/web"
           scratch="$RUNNER_TEMP/valley-crown-manual-web"
@@ -395,18 +502,47 @@ jobs:
           write_report() {
             local rc="$1"
             set +e
-            python3 - "$scratch" "$GITHUB_SHA" "$stage" "$rc" <<'PYTHON'
+            python3 - "$scratch" "$GITHUB_SHA" "$stage" "$rc" "$VC_TEMPLATE_MODE" <<'PYTHON'
           import hashlib,json,pathlib,re,sys
-          root=pathlib.Path(sys.argv[1]); commit,stage,rc=sys.argv[2],sys.argv[3],int(sys.argv[4])
+          root=pathlib.Path(sys.argv[1]); commit,stage,rc,selection=sys.argv[2],sys.argv[3],int(sys.argv[4]),sys.argv[5]
           def safe(text):
               text=re.sub(r"https?://[^\s)\]\"']+", '[url]', text)
               text=re.sub(r"(?:file://)?/(?:home|tmp|opt|runner|workspace|__w)/[^\s)\]\"']+", '[local-path]', text)
               text=re.sub(r'(?i)\b(?:Bearer|token|password|secret|authorization)\s*[:= ]\s*[^\s,;]+','[redacted]',text)
               return re.sub(r'[A-Za-z0-9_+/-]{100,}={0,2}','[long-value]',text)[:400]
           modes=[]
-          for mode in (4,6):
-              p=root/f"browser-{mode}p"/"mode-report.json"; exit_file=root/f"browser-{mode}p.exit"
-              try: r=json.loads(p.read_text())
+          r102=selection=="r102-range"
+          selected=[(6,"6p-r102")] if r102 else [(4,"4p"),(6,"6p")]
+          if selection not in ("range","full","r102-range"): raise SystemExit("Invalid explicit manual route.")
+          def r102_receipt(r):
+              b=r.get("battle") or {}
+              proof=b.get("actual_initial_resource_proof") or {}
+              release=b.get("actual_route_release") or {}
+              return (
+                  r.get("route_variant")=="r402-private-r102-fresh-only"
+                  and r.get("stage_args")==["--vc-four-startup-memory-probe","--r402-private-six-r102-web"]
+                  and r.get("private") is True and r.get("public") is False and r.get("physical_iPhone_tested") is False
+                  and r.get("title_default_four") is True and r.get("title_selected")==6 and r.get("mode_taps")==1
+                  and b.get("state")=="six_r102_private" and b.get("identity")=="v102_parallel_fronts_equal_neutral_model_v1"
+                  and b.get("geometry")=="v102_parallel_fronts_equal_neutral_geometry_v1"
+                  and b.get("seats")==6 and b.get("keeps")==6 and b.get("actual_fresh_only") is True
+                  and b.get("actual_no_save_button") is True and b.get("actual_six_manual_slot_closed") is True
+                  and b.get("research_admitted") is False and isinstance(b.get("model_instance"),str) and bool(b["model_instance"]) and isinstance(b.get("epoch"),int)
+                  and isinstance(b.get("first_tick"),int) and isinstance(b.get("final_tick"),int)
+                  and b["final_tick"]>b["first_tick"]>=0 and b.get("tick")==b["final_tick"]
+                  and release.get("actual_model_instance")==b["model_instance"] and release.get("actual_router_epoch")==b.get("epoch")
+                  and release.get("actual_initial_resource_proof")==proof
+                  and all(release.get(k) is True for k in ("actual_tick_zero_at_router_release","actual_process_off_before_release","actual_gui_held_before_release","actual_unhandled_input_held_before_release","actual_process_running","actual_input_released"))
+                  and proof.get("ok") is True and proof.get("actual_tick")==0 and proof.get("model")==b["identity"] and proof.get("geometry")==b["geometry"]
+                  and proof.get("manifest_sha")=="c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2"
+                  and proof.get("actual_home_totals")==[[660,840,240]]*6 and proof.get("actual_neutral_totals")==[[230,260,85]]*7
+                  and proof.get("r218_service_claim") is False
+              )
+          for mode,suffix in selected:
+              p=root/f"browser-{suffix}"/"mode-report.json"; exit_file=root/f"browser-{suffix}.exit"
+              try:
+                  r=json.loads(p.read_text())
+                  if not isinstance(r,dict): raise ValueError("mode report not object")
               except (OSError,ValueError): r={"mode":mode,"status":"HOLD","reason":"Mode report unavailable; browser not started or timed out.","screenshots":{}}
               try: mode_exit=int(exit_file.read_text())
               except (OSError,ValueError): mode_exit=None
@@ -415,18 +551,25 @@ jobs:
                   r={"mode":mode,"status":"HOLD","reason":"Mode or commit mismatch.","screenshots":{}}
               if r.get("status")=="PASS":
                   valid=mode_exit==0 and r.get("fresh_chrome_profile") is True and r.get("start_taps")==1 and r.get("error_count")==0 and (r.get("battle") or {}).get("tick_advanced") is True
+                  if r102:
+                      try: valid=valid and bool(r102_receipt(r))
+                      except (AttributeError,KeyError,TypeError): valid=False
                   for label in ("title","battle"):
                       shot=(r.get("screenshots") or {}).get(label,{})
-                      name=f"{label}-{mode}p.png"; f=root/"artifact"/name
+                      name=f"{label}-{suffix}.png"; f=root/"artifact"/name
                       try:
                           raw=f.read_bytes()
                           valid=valid and shot.get("file")==name and shot.get("actual_cdp_capture") is True and shot.get("bytes")==len(raw) and raw.startswith(bytes.fromhex("89504e470d0a1a0a")) and shot.get("sha256")==hashlib.sha256(raw).hexdigest()
+                          if r102:
+                              valid=valid and len(raw)>100 and raw[12:16]==b"IHDR" and shot.get("width")==int.from_bytes(raw[16:20],"big")>0 and shot.get("height")==int.from_bytes(raw[20:24],"big")>0
                       except OSError: valid=False
                   if not valid: r["reason"]="Browser exit, tick, commit, error or actual screenshot verification failed."
               if r.get("status")!="PASS" or not valid: r["status"]="HOLD"
               r["process_exit"]=mode_exit
+              if r102 and r.get("status")!="PASS": r["requested_route_variant"]="r402-private-r102-fresh-only"
               modes.append(r)
           out={"schema":"vc-private-browser-report/2","commit":commit,"status":"PASS" if rc==0 and all(r.get("status")=="PASS" for r in modes) else "HOLD","last_step":stage,"manual_exit":rc,"modes":modes,"public":False,"physical_iPhone_tested":False}
+          if r102: out["requested_route_variant"]="r402-private-r102-fresh-only"
           try:
               files=json.loads((root/"official-export-pins.json").read_text())["files"]
               out["official_export"]={"total_bytes":sum(x["bytes"] for x in files.values()),"files":files}
@@ -456,11 +599,11 @@ jobs:
           shm="$(df -B1 --output=avail /dev/shm | tail -1)"
           test "$shm" -ge 536870912 || { echo "VC_MANUAL_WEB HOLD shared-memory-preflight"; exit 1; }
           disk="$(df -B1 --output=avail "$RUNNER_TEMP" | tail -1)"
-          if test "$VC_TEMPLATE_MODE" = full; then disk_min=3221225472; acquire_limit=150; else disk_min=1073741824; acquire_limit=55; fi
+          if test "$template_mode" = full; then disk_min=3221225472; acquire_limit=150; else disk_min=1073741824; acquire_limit=55; fi
           test "$disk" -ge "$disk_min" || { echo "VC_MANUAL_WEB HOLD disk-preflight"; exit 1; }
           template="$XDG_DATA_HOME/godot/export_templates/4.6.3.stable/web_nothreads_release.zip"
           stage="template_acquisition"
-          timeout --signal=TERM --kill-after=3s "${acquire_limit}s" python3 "$web/get_official_web_template.py" "$VC_TEMPLATE_MODE" "$template" "$scratch"
+          timeout --signal=TERM --kill-after=3s "${acquire_limit}s" python3 "$web/get_official_web_template.py" "$template_mode" "$template" "$scratch"
           printf '%s  %s\n' 1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9 "$template" | sha256sum --check --strict
           stage="web_export"
           if ! timeout --signal=TERM --kill-after=5s 90s "$GODOT_BIN" --headless --path "$project" --export-release Web "$scratch/output/index.html" > "$scratch/export.log" 2>&1; then
@@ -483,54 +626,74 @@ jobs:
           print('VC_MANUAL_WEB OFFICIAL_EXPORT '+json.dumps({'files':rows}))
           PYTHON
           stage="private_staging"
-          timeout --signal=TERM --kill-after=3s 25s python3 "$web/prepare_private_pack_adoption.py" "$scratch/output" "$scratch/official-export-pins.json" "$scratch/private-stage-4p" --custom-template "$web/private_loader.html"
-          timeout --signal=TERM --kill-after=3s 25s python3 "$web/prepare_private_pack_adoption.py" "$scratch/output" "$scratch/official-export-pins.json" "$scratch/private-stage-6p" --custom-template "$web/private_loader.html" --private-six
-          # One export, two independent cold Chrome profiles, no retries.
-          # Continue to the other mode on failure; never report overall PASS
-          # unless both actual browser tests complete successfully.
-          failed=0
-          for mode in 4 6; do
-            stage="browser_${mode}p"
+          if [[ "$VC_TEMPLATE_MODE" == r102-range ]]; then
+            # Exact opted-in route only: one export, one fresh Chrome profile.
+            timeout --signal=TERM --kill-after=3s 25s python3 "$web/prepare_private_pack_adoption.py" "$scratch/output" "$scratch/official-export-pins.json" "$scratch/private-stage-6p-r102" --custom-template "$web/private_loader.html" --private-r102-six
+            stage="browser_6p_r102"
             set +e
-            timeout --signal=TERM --kill-after=5s 205s node "$web/manual_web_cdp.mjs" "$scratch/private-stage-${mode}p" "$scratch/private-stage-${mode}p-receipt.json" "$scratch/browser-${mode}p" "$chrome" "$mode" "$scratch/artifact"
+            timeout --signal=TERM --kill-after=5s 205s node "$web/manual_web_cdp.mjs" "$scratch/private-stage-6p-r102" "$scratch/private-stage-6p-r102-receipt.json" "$scratch/browser-6p-r102" "$chrome" 6-r102 "$scratch/artifact"
             mode_rc=$?
             set -e
-            printf '%s\n' "$mode_rc" > "$scratch/browser-${mode}p.exit"
+            printf '%s\n' "$mode_rc" > "$scratch/browser-6p-r102.exit"
+            failed=0
             if [[ "$mode_rc" != 0 ]]; then failed=1; fi
-          done
+          else
+            timeout --signal=TERM --kill-after=3s 25s python3 "$web/prepare_private_pack_adoption.py" "$scratch/output" "$scratch/official-export-pins.json" "$scratch/private-stage-4p" --custom-template "$web/private_loader.html"
+            timeout --signal=TERM --kill-after=3s 25s python3 "$web/prepare_private_pack_adoption.py" "$scratch/output" "$scratch/official-export-pins.json" "$scratch/private-stage-6p" --custom-template "$web/private_loader.html" --private-six
+            # One export, two independent cold Chrome profiles, no retries.
+            # Continue to the other mode on failure; never report overall PASS
+            # unless both actual browser tests complete successfully.
+            failed=0
+            for mode in 4 6; do
+              stage="browser_${mode}p"
+              set +e
+              timeout --signal=TERM --kill-after=5s 205s node "$web/manual_web_cdp.mjs" "$scratch/private-stage-${mode}p" "$scratch/private-stage-${mode}p-receipt.json" "$scratch/browser-${mode}p" "$chrome" "$mode" "$scratch/artifact"
+              mode_rc=$?
+              set -e
+              printf '%s\n' "$mode_rc" > "$scratch/browser-${mode}p.exit"
+              if [[ "$mode_rc" != 0 ]]; then failed=1; fi
+            done
+          fi
           stage="browser_checks_complete"
           exit "$failed"
 
       - name: Preserve concise manual HOLD report if browser step was interrupted
+        env:
+          VC_TEMPLATE_MODE: ${{ inputs.private_web_diagnostic }}
         if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'penny323mo' && github.triggering_actor == 'penny323mo' && github.run_attempt == 1 }}
         shell: bash
         run: |
           set -euo pipefail
-          python3 - "$RUNNER_TEMP/valley-crown-manual-web" "$GITHUB_SHA" <<'PYTHON'
+          python3 - "$RUNNER_TEMP/valley-crown-manual-web" "$GITHUB_SHA" "$VC_TEMPLATE_MODE" <<'PYTHON'
           import json,pathlib,sys
-          root=pathlib.Path(sys.argv[1]);commit=sys.argv[2]; dest=root/"artifact"/"report.json"
+          root=pathlib.Path(sys.argv[1]);commit=sys.argv[2];selection=sys.argv[3];dest=root/"artifact"/"report.json"
           if dest.exists(): raise SystemExit(0)
           dest.parent.mkdir(parents=True,exist_ok=True)
           modes=[]
-          for mode in (4,6):
-              try: r=json.loads((root/f"browser-{mode}p"/"mode-report.json").read_text())
+          selected=[(6,"6p-r102")] if selection=="r102-range" else [(4,"4p"),(6,"6p")]
+          for mode,suffix in selected:
+              try: r=json.loads((root/f"browser-{suffix}"/"mode-report.json").read_text())
               except (OSError,ValueError): r={"mode":mode,"status":"HOLD","reason":"Browser test was not completed.","screenshots":{}}
-              if r.get("mode")!=mode or r.get("commit")!=commit: r={"mode":mode,"status":"HOLD","reason":"Mode or commit unavailable/mismatch.","screenshots":{}}
+              if not isinstance(r,dict) or r.get("mode")!=mode or r.get("commit")!=commit or (selection=="r102-range" and r.get("route_variant")!="r402-private-r102-fresh-only"): r={"mode":mode,"status":"HOLD","reason":"Mode or commit unavailable/mismatch.","screenshots":{}}
               if r.get("status")!="PASS": r["status"]="HOLD"
               modes.append(r)
-          dest.write_text(json.dumps({"schema":"vc-private-browser-report/2","commit":commit,"status":"HOLD","reason":"Manual browser step never reached final report.","modes":modes,"public":False,"physical_iPhone_tested":False},indent=2,ensure_ascii=False)+"\n")
+          out={"schema":"vc-private-browser-report/2","commit":commit,"status":"HOLD","reason":"Manual browser step never reached final report.","modes":modes,"public":False,"physical_iPhone_tested":False}
+          if selection=="r102-range": out["requested_route_variant"]="r402-private-r102-fresh-only"
+          dest.write_text(json.dumps(out,indent=2,ensure_ascii=False)+"\n")
           PYTHON
 
       - name: Retain only private browser screenshots and report (7 days)
         if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'penny323mo' && github.triggering_actor == 'penny323mo' && github.run_attempt == 1 }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: private-browser-4p-6p-${{ github.sha }}
+          name: private-browser-${{ inputs.private_web_diagnostic == 'r102-range' && '6p-r102' || '4p-6p' }}-${{ github.sha }}
           path: |
             ${{ runner.temp }}/valley-crown-manual-web/artifact/report.json
             ${{ runner.temp }}/valley-crown-manual-web/artifact/title-4p.png
             ${{ runner.temp }}/valley-crown-manual-web/artifact/battle-4p.png
             ${{ runner.temp }}/valley-crown-manual-web/artifact/title-6p.png
             ${{ runner.temp }}/valley-crown-manual-web/artifact/battle-6p.png
+            ${{ runner.temp }}/valley-crown-manual-web/artifact/title-6p-r102.png
+            ${{ runner.temp }}/valley-crown-manual-web/artifact/battle-6p-r102.png
           retention-days: 7
           if-no-files-found: warn

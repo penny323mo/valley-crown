@@ -2020,12 +2020,18 @@ func compact_grid_context(can_rally:bool,market_context:bool):
 # R348 native selected military context. Scope current real 2/4/6 scene,
 # controller/model and view sight; do not create an action for worker/mixed
 # groups, allied actors, facilities, hidden data, or unavailable gameplay.
+# R102 is the normal native six-player title, not the private R218
+# variant. Only this exact local view may opt into the same Stop authority;
+# other model callers still receive the default R348 admission rules.
+func _r348_native_r102_stop_view()->bool:
+	return not OS.has_feature("web") and get_script()!=null and get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and has_method("_r334_exact_native_product_count") and int(call("_r334_exact_native_product_count"))==6 and sim!=null and sim.get("open_identity")=="v102_parallel_fronts_equal_neutral_model_v1"
+
 func r348_military_command_context()->Dictionary:
 	if not is_instance_valid(compact_action_grid) or not compact_grid_retract_enabled() or not has_method("_r334_exact_native_product_count") or int(call("_r334_exact_native_product_count"))==0:return {}
 	if not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d or title_active or staff_overview or orientation_suspended or match_paused or transition_pending or debrief!=null or match_menu_open() or expanded_map_open() or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_facility>=0 or selected_resource>=0:return {}
 	if OS.has_feature("web") and sim.players.size()==6 and (not has_method("r272_web_route_gate_valid") or not bool(call("r272_web_route_gate_valid",false))):return {}
 	if get_script().resource_path=="res://frontier_r51_spacing_view.gd" and bool(get("r252_loading")):return {}
-	var offer:Dictionary=sim.r348_military_stop_offer(seat,picked_units())
+	var offer:Dictionary=sim.r348_military_stop_offer(seat,picked_units(),_r348_native_r102_stop_view())
 	if offer.is_empty():return {}
 	for id:int in offer.ids:
 		var actor:Dictionary=sim._actor(seat,id)
@@ -2069,7 +2075,7 @@ func _r348_issue_military_stop():
 	if not is_instance_valid(r348_military_stop_button) or not r348_military_stop_button.is_inside_tree() or not r348_military_stop_button.is_visible_in_tree() or r348_military_stop_button.disabled or not touch.positions.is_empty():return
 	var row:=r348_military_command_context()
 	if row.is_empty() or row.active.is_empty():return
-	var stopped:Array[int]=sim.r348_stop_military(seat,row.ids)
+	var stopped:Array[int]=sim.r348_stop_military(seat,row.ids,_r348_native_r102_stop_view())
 	if stopped.is_empty():return
 	status="已停止 %d 名部隊｜可重新下令。"%stopped.size()
 	# Keep the selected soldiers and their command context, not another

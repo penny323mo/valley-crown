@@ -16,7 +16,7 @@ def sri(b):return 'sha256-'+base64.b64encode(hashlib.sha256(b).digest()).decode(
 def exact(s,old,new):
  if s.count(old)!=1:raise ValueError('nonunique official shell anchor')
  return s.replace(old,new,1)
-ap=argparse.ArgumentParser();ap.add_argument('official',type=Path);ap.add_argument('pins',type=Path);ap.add_argument('new_stage',type=Path);ap.add_argument('--custom-template',type=Path,default=Path(__file__).parent/'private_loader.html');ap.add_argument('--private-six',action='store_true',help='Admit existing private R218 six-player Web route only');a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('official',type=Path);ap.add_argument('pins',type=Path);ap.add_argument('new_stage',type=Path);ap.add_argument('--custom-template',type=Path,default=Path(__file__).parent/'private_loader.html');modes=ap.add_mutually_exclusive_group();modes.add_argument('--private-six',action='store_true',help='Admit existing private R218 six-player Web route only');modes.add_argument('--private-r102-six',action='store_true',help='Admit exact private R402 R102 fresh-only six-player Web route');a=ap.parse_args()
 src=a.official.resolve();dest=a.new_stage.resolve();assert src!=dest and src not in dest.parents and not dest.exists()
 r=json.loads(a.pins.read_text());pins=r.get('output_files') or r.get('files')
 actual={p.name:row(p) for p in src.iterdir() if p.is_file()}
@@ -47,7 +47,7 @@ newjs=patch_js((src/js).read_text()).encode();assert hashlib.sha256(newjs).hexdi
 q={'stem':stem,'pack':{'path':pck,**actual[pck]},'wasm':{'path':wasm,**actual[wasm]},'official_engine_sha256':BASE,'private_engine_sha256':OVERLAY}
 boot=(Path(__file__).parent/'private_pack_boot.js').read_text()
 boot=exact(boot,'__EXACT_PRIVATE_PINS__',json.dumps(q,separators=(',',':')))
-private_args=['--vc-four-startup-memory-probe']+(['--r272-private-six-balanced-web'] if a.private_six else [])
+private_args=['--vc-four-startup-memory-probe']+(['--r272-private-six-balanced-web'] if a.private_six else (['--r402-private-six-r102-web'] if a.private_r102_six else []))
 boot=exact(boot,'__EXACT_OFFICIAL_CONFIG__',json.dumps(cfg,separators=(',',':')))
 boot=exact(boot,'__EXACT_PRIVATE_USER_ARGS__',json.dumps(private_args,separators=(',',':'))).encode()
 assert len(re.findall(r'<script>\s*(?:"use strict";\s*)?const GODOT_CONFIG = .*?</script>',orig,re.S))==1

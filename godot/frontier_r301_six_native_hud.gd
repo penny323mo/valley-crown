@@ -23,7 +23,7 @@ func _init():
 # Both exact native six identities use the same real hierarchy. The
 # existing private Web route and its R218-specific batch stay unchanged.
 static func route_scope(v)->bool:
-	return ParallelScope.active_view(v) and (v.sim.r218_identity() or not OS.has_feature("web"))
+	return ParallelScope.active_view(v) and (v.sim.r218_identity() or not OS.has_feature("web") or v.r402_web_model_admitted())
 
 func active(v)->bool:
 	return route_scope(v) and super.active(v)

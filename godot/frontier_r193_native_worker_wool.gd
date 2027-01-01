@@ -15,9 +15,10 @@ const MIN_PROJECTED=18.
 var textures:Dictionary={}
 var materials:Dictionary={}
 var error:=""
-func enabled()->bool:return "--r193-worker-wool-pilot" in OS.get_cmdline_user_args()
+var default_native_four_admitted:bool=false
+func enabled()->bool:return default_native_four_admitted or "--r193-worker-wool-pilot" in OS.get_cmdline_user_args()
 func reset():
- textures.clear();materials.clear();error=""
+ default_native_four_admitted=false;textures.clear();materials.clear();error=""
 func _load(pin:Dictionary)->bool:
  var path:String=ROOT+pin.name
  var raw:=FileAccess.get_file_as_bytes(path)

@@ -408,8 +408,23 @@ func _current(v,id:int,hold:bool=false)->Dictionary:
 	return {"id":id,"actor":actor,"body":b,"team":v.sim.players[a.seat].team,"height":height,"rank":rank}
 
 func tick(v)->void:
-	if not Scope.active_view(v) or v.staff_overview:return
+	if not Scope.active_view(v) or v.staff_overview:
+		if r193_worker_wool.default_native_four_admitted:reset()
+		return
 	if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
+	var native_four:bool=not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty()
+	r193_worker_wool.default_native_four_admitted=native_four
+	# Actual current visibility, ownership and projected body retirements
+	# happen before every source stage or idle probe gate. Keep the original
+	# existing four-worker geometry cap and exact body/skin/tool authority.
+	if native_four:
+		for id:int in bound.keys():
+			var row:Dictionary=bound[id];var live:=_current(v,id,true)
+			if v.orientation_suspended or live.is_empty() or live.actor!=row.actor or live.body!=row.body or not _r115_current_body(row,row.body):
+				_restore(row);bound.erase(id)
+			elif v.sim.people[id].seat!=v.seat or live.height<R193WorkerWool.MIN_PROJECTED:
+				r193_worker_wool.restore(row)
+		if v.orientation_suspended or v.match_paused or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return
 	if not error.is_empty() or v.sim.ticks<26 or v.sim.ticks<next_probe:return
 	var candidates:Array=[]
 	for id in v.units.keys():
@@ -424,6 +439,7 @@ func tick(v)->void:
 	if chosen.is_empty():next_probe=v.sim.ticks+13;return
 	var frame:int=Engine.get_process_frames()
 	if frame==last_load_frame:return
+	if native_four and (v.r82_environment.forest_work_frame==frame or v.r82_native_architecture.last_upload_frame==frame):return
 	# Do not wait for art to start or advance the native match.
 	if donor_mesh==null:
 		last_load_frame=frame
@@ -446,7 +462,8 @@ func tick(v)->void:
 			for row:Dictionary in bound.values():_restore(row)
 			bound.clear()
 		return
-	if r193_worker_wool.step(v,self,chosen,frame):last_load_frame=frame;return
+	var wool_chosen:Array=chosen.filter(func(a):return v.sim.people[a.id].seat==v.seat) if native_four else chosen
+	if r193_worker_wool.step(v,self,wool_chosen,frame):last_load_frame=frame;return
 	if r224_worker_leather.step(v,self,chosen,frame):last_load_frame=frame;return
 	if _r115_step(chosen,frame):return
 	next_probe=v.sim.ticks+13

@@ -30,6 +30,7 @@ var frame:=-1
 var next_tick:=0
 var error:=""
 var six_shared_original:Dictionary={}
+var four_shared_original:Dictionary={}
 func enabled()->bool:return "--r159-archer-wool-private" in OS.get_cmdline_user_args()
 func _default_native_four(v)->bool:
  # Raw original source checks in _build are available on exact canonical
@@ -58,7 +59,7 @@ func _restore(r:Dictionary):
   r.body.set_surface_override_material(1,r.override1)
 func reset():
  for r:Dictionary in bound.values():_restore(r)
- bound.clear();textures.clear();cached.clear();six_shared_original.clear();session=0;frame=-1;next_tick=0;error=""
+ bound.clear();textures.clear();cached.clear();six_shared_original.clear();four_shared_original.clear();session=0;frame=-1;next_tick=0;error=""
 func _load(pin:Dictionary)->bool:
  var path:String="res://art/native-r145-woven/"+pin.file
  var bytes:=FileAccess.get_file_as_bytes(path)
@@ -69,6 +70,25 @@ func _load(pin:Dictionary)->bool:
  if t==null or t.get_width()!=2048:return false
  t.resource_name="R159 actual 2K Fabric019 "+pin.key+" "+pin.sha
  textures[pin.key]=t
+ return true
+# Native canonical 4P uses the same exact Fabric019 map set on worker
+# tunic/cap, armored legs and archer clothing. Adopt one authenticated
+# texture object across all three lanes; do not overwrite conflicting
+# pinned objects or manufacture an upscaled source.
+func _four_share_pin(v,pin:Dictionary)->bool:
+ var worker:Dictionary=v.r83_worker_detail.r193_worker_wool.textures
+ var armor:Dictionary=v.r130_armored_spear.r145_woven.textures
+ var shared:Texture2D=null
+ for provider:Dictionary in [worker,armor]:
+  var current:Texture2D=provider.get(pin.key)
+  if current==null:continue
+  if current.get_size()!=Vector2(2048,2048) or not current.resource_name.contains(pin.sha) or (shared!=null and shared!=current):return false
+  shared=current
+ if shared==null:
+  if not _load(pin):return false
+  shared=textures[pin.key]
+ textures[pin.key]=shared
+ worker[pin.key]=shared;armor[pin.key]=shared;four_shared_original[pin.key]=true
  return true
 func _actor(v,id:int)->Dictionary:
  if not v.units.has(id) or not v.sim.people.has(id):return {}
@@ -270,6 +290,8 @@ func tick(v,native_six:bool=false,native_duel:bool=false,duel_house_job:bool=fal
    else:
     if not _load(pin):error="exact genuine original wool texture unavailable "+pin.key;return
     provider[pin.key]=textures[pin.key]
+  elif default_native and OS.get_cmdline_user_args().is_empty():
+   if not _four_share_pin(v,pin):error="four exact shared original wool source held "+pin.key
   elif not _load(pin):error="exact genuine original wool texture unavailable "+pin.key
   return
  for r:Dictionary in chosen:
@@ -298,4 +320,4 @@ func receipt(v,native_six:bool=false,native_duel:bool=false)->Dictionary:
     if r.material.get_shader_parameter("weave_"+pin.key)!=textures.get(pin.key):good=false
    if good:rows.append({"id":id,"actual_current_2k_color_normal_rough":[2048,2048,2048],"actual_role_counts":r.role_counts,"actual_exact_lod_partition":r.lod_counts,"actual_same_skin_animation_selection_object":true,"actual_query_tested":false,"actual_original_atlas_pixels":1024,"full_archer_hd_claim":false})
  if native_duel:return {"schema":"vc-native-duel-archer-wool/1","private_enabled":enabled(),"actual_default_native_duel_admission":default_native,"actual_duel_shared_original_wool_objects":six_shared_original.size(),"actual_current_rows":rows,"actual_raster":false,"phone_verified":false,"error":error}
- return {"schema":"vc-r159-native-archer-wool/1","private_enabled":enabled(),"actual_default_native_four_admission":not native_six and default_native,"actual_default_native_r102_admission":native_six and default_native,"actual_six_shared_original_wool_objects":six_shared_original.size() if native_six else 0,"actual_current_rows":rows,"actual_raster":false,"phone_verified":false,"error":error}
+ return {"schema":"vc-r159-native-archer-wool/1","private_enabled":enabled(),"actual_default_native_four_admission":not native_six and default_native,"actual_default_native_r102_admission":native_six and default_native,"actual_six_shared_original_wool_objects":six_shared_original.size() if native_six else 0,"actual_four_shared_original_wool_objects":four_shared_original.size() if not native_six and default_native else 0,"actual_current_rows":rows,"actual_raster":false,"phone_verified":false,"error":error}

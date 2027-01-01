@@ -236,7 +236,94 @@ func _r323_clear_native_button_ink(b:Button):
 	for key:String in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color","font_disabled_color","font_outline_color"]:b.add_theme_color_override(key,Color.TRANSPARENT)
 	b.add_theme_constant_override("outline_size",0)
 
+# Native command rail: three clear touch rows, not three opaque web cards.
+# Map/formation provenance and the same Button objects remain the source.
+var r318_rail_active:=false
+func _r318_rail_box(fill:Color,edge:Color,selected:bool=false)->StyleBoxFlat:
+	var style:=StyleBoxFlat.new()
+	style.bg_color=fill;style.border_color=edge
+	style.border_width_bottom=1
+	style.border_width_left=3 if selected else 0
+	style.content_margin_left=0.;style.content_margin_right=0.
+	style.content_margin_top=0.;style.content_margin_bottom=0.
+	return style
+
+func _r318_restore_card_style(t):
+	if not r318_rail_active:return
+	r318_rail_active=false
+	for count:int in r306_cards:
+		var c:Control=r306_cards[count]
+		for l:Label in r306_card_labels[count]:l.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+		if c is Button:
+			c.add_theme_stylebox_override("normal",t._button_style(Color("#15261ee8"),Color("#877247")))
+			c.add_theme_stylebox_override("hover",t._button_style(Color("#2b4634f0"),Color("#f1d49b")))
+			c.add_theme_stylebox_override("pressed",t._button_style(Color("#334934f7"),Color("#e8c982")))
+			c.remove_theme_stylebox_override("hover_pressed")
+		else:c.add_theme_stylebox_override("panel",t._button_style(Color("#1a241fbb"),Color("#59634c")))
+
+func r318_place_rail(t,area:Rect2,row_h:float,gap:float,minimum:float,safe:Rect2)->bool:
+	r318_rail_active=true;layout_visible=true;geometry_hold=false;r306_columns=1;r306_compact=false
+	r323_atlas_geometry.clear()
+	var rects:Array[Rect2]=[]
+	for index:int in range(3):
+		var count:int=[2,4,6][index]
+		var card:Control=r306_cards[count]
+		var x:float=area.position.x;var y:float=area.position.y+index*(row_h+gap)
+		card.show()
+		if card is Button:
+			var b:Button=card
+			_r323_clear_native_button_ink(b)
+			b.add_theme_stylebox_override("normal",_r318_rail_box(Color("#12251c60"),Color("#c8af704a")))
+			b.add_theme_stylebox_override("hover",_r318_rail_box(Color("#2b4536a0"),Color("#e5d0a0")))
+			b.add_theme_stylebox_override("pressed",_r318_rail_box(Color("#304a34b0"),Color("#e8c982"),true))
+			b.add_theme_stylebox_override("hover_pressed",_r318_rail_box(Color("#3a533abf"),Color("#e8c982"),true))
+		else:card.add_theme_stylebox_override("panel",_r318_rail_box(Color("#16211d35"),Color("#59634c70")))
+		t._place(card,x,y,area.size.x,row_h)
+		var rect:Rect2=card.get_global_rect()
+		if not safe.encloses(rect) or minf(rect.size.x,rect.size.y)<minimum or rects.any(func(q):return q.intersects(rect)):layout_visible=false
+		rects.append(rect)
+		var labels:Array=r306_card_labels[count];var atlas:Control=r306_atlas[count]
+		for label:Label in labels:label.hide()
+		_r323_set_caption(labels[4],count)
+		card.tooltip_text=labels[4].text+" · "+labels[1].text
+		for i:int in [0,1,2,3]:labels[i].show()
+		var pad:float=6.;var map_w:float=minf(90.,area.size.x*.21)
+		var tx:float=map_w+pad*2.;var tw:float=area.size.x-tx-pad
+		var col:float=tw*.48
+		var right:float=tw-col-4.
+		var title_h:float=_r316_line(t,labels[0],20.,col)
+		var state_h:float=_r316_line(t,labels[3],12.5,right)
+		var name_h:float=_r316_line(t,labels[1],14.,col)
+		var spec_h:float=_r316_line(t,labels[2],12.5,right)
+		var top_h:float=maxf(title_h,state_h);var detail_h:float=maxf(name_h,spec_h)
+		var lines_h:float=top_h+detail_h+2.
+		var top:float=(row_h-lines_h)*.5
+		labels[3].horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+		labels[2].horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+		t._place(labels[0],tx,top,col,top_h)
+		t._place(labels[3],tx+col+4.,top,right,top_h)
+		t._place(labels[1],tx,top+top_h+2.,col,detail_h)
+		t._place(labels[2],tx+col+4.,top+top_h+2.,right,detail_h)
+		atlas.visible=true
+		t._place(atlas,pad,pad,map_w,row_h-pad*2.)
+		var placed:Array[Rect2]=[]
+		var label_rows:Array=[]
+		for j:int in [0,1,2,3]:
+			var l:Label=labels[j];var r:Rect2=Rect2(l.position,l.size)
+			if not Rect2(Vector2.ZERO,card.size).grow(-2.).encloses(r) or _r316_line_width(l)>r.size.x or l.get_combined_minimum_size().y>r.size.y or placed.any(func(q):return q.intersects(r)):layout_visible=false
+			placed.append(r);var gr:Rect2=l.get_global_rect()
+			label_rows.append({"role":j,"rect":[gr.position.x,gr.position.y,gr.size.x,gr.size.y]})
+		var ar:Rect2=Rect2(atlas.position,atlas.size)
+		if ar.size.x<R323_ATLAS_MIN_WIDTH or ar.size.y<R323_ATLAS_MIN_HEIGHT or placed.any(func(q):return q.intersects(ar)):layout_visible=false
+		var a:Rect2=atlas.get_global_rect()
+		r323_atlas_geometry[count]={"source_kind":_r323_atlas_source_kind(count),"actual_authored_seats":atlas.authored_positions.size(),"actual_authored_objectives":atlas.authored_flags.size(),"actual_drawable":true,"actual_rect":[a.position.x,a.position.y,a.size.x,a.size.y],"actual_caption_visible":false,"actual_caption_text":labels[4].text,"actual_visible_label_rects":label_rows,"compact":false}
+		atlas.queue_redraw()
+	geometry_hold=not layout_visible
+	_r306_refresh_cards()
+	return layout_visible
+
 func r306_place(t,area:Rect2,spec:Dictionary,gap:float,minimum:float,safe:Rect2):
+	_r318_restore_card_style(t)
 	layout_visible=bool(spec.fits);geometry_hold=not layout_visible;r306_columns=spec.columns;r306_compact=spec.compact
 	r323_atlas_geometry.clear()
 	var card_w:float=(area.size.x-gap*float(r306_columns-1))/r306_columns
@@ -387,10 +474,13 @@ func _exact_rows()->Dictionary:
 		# Only exact source router + sealed private Web mode can present the
 		# alternate balanced identity. Never accept a user-defined alias.
 		if row.count==6 and OS.has_feature("web"):
-			if not route.has_method("r272_private_six_requested") or not route.r272_private_six_requested():return {}
-			expected=expected.duplicate(true)
-			expected["geometry"]="v218_parallel_fronts_equal_service_geometry_v1"
-			expected["identity"]="v218_parallel_fronts_equal_service_model_v1"
+			if route.has_method("r402_private_six_requested") and route.r402_private_six_requested():
+				pass # exact default expected R102 geometry, no save capability
+			elif route.has_method("r272_private_six_requested") and route.r272_private_six_requested():
+				expected=expected.duplicate(true)
+				expected["geometry"]="v218_parallel_fronts_equal_service_geometry_v1"
+				expected["identity"]="v218_parallel_fronts_equal_service_model_v1"
+			else:return {}
 		for key:String in expected:
 			if row.get(key)!=expected[key]:return {}
 		if not ResourceLoader.exists(row.scene) or not row.get("detail") is String:return {}
@@ -475,6 +565,7 @@ func place(x:float,y:float,width:float,height:float,gap:float,minimum:float,show
 	r323_atlas_geometry.clear()
 	var t=_title()
 	if not is_instance_valid(t):return
+	_r318_restore_card_style(t)
 	for count:int in r306_cards:
 		var card:Control=r306_cards[count]
 		if not buttons.has(count):card.hide()
@@ -545,4 +636,4 @@ func receipt()->Dictionary:
 			if not is_instance_valid(b) or not b.is_visible_in_tree():continue
 			var r:Rect2=b.get_global_rect()
 			visible.append({"count":n,"rect":[r.position.x,r.position.y,r.size.x,r.size.y],"enabled":not b.disabled,"actual_selected":b.button_pressed,"actual_pressed_connections":b.pressed.get_connections().size()})
-	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":last_dispatch_count,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r323_actual_atlas_layout":r323_atlas_geometry.duplicate(true),"r306_actual_raster_verified":false}
+	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":last_dispatch_count,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r318_native_command_rail":r318_rail_active,"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r323_actual_atlas_layout":r323_atlas_geometry.duplicate(true),"r306_actual_raster_verified":false}

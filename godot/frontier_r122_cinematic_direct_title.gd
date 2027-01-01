@@ -236,12 +236,73 @@ func _r306_layout_battlefield(area:Dictionary)->bool:
 	if is_instance_valid(records_modal):_layout_records()
 	return true
 
+# Landscape strategy-game command rail. Let the existing authored key art
+# breathe; no additional screen, route, fake battle or viewport. Compact
+# landscape uses only the same three mode buttons, Start and records.
+func _r318_layout_command_rail(area:Dictionary)->bool:
+	if r158_modes.count()<2 or r158_modes.r306_cards.size()!=3 or size.x<size.y*1.18:return false
+	var safe:Rect2=area.rect
+	var w:float=safe.size.x;var h:float=safe.size.y
+	var scale:float=clampf(1./float(area.px_per_logical),1.,2.4)
+	var touch:float=maxf(62.,ceilf(44./float(area.px_per_logical)))
+	var gap:float=clampf(h*.012,6.,10.)
+	var rail_w:float=minf(w*.45,520.)
+	if rail_w<350. or h<400.:return false
+	var row_h:float=maxf(touch,74.*minf(scale,1.20))
+	var action_h:float=maxf(touch,62.)
+	var hero_h:float=maxf(74.,minf(h*.17,105.))
+	_font(title_new,clampf(h*.035,18.,25.)*scale)
+	_font(records_button,clampf(h*.024,14.,18.)*scale)
+	var primary_min:float=maxf(touch,title_new.get_combined_minimum_size().x)
+	var records_min:float=maxf(touch,records_button.get_combined_minimum_size().x)
+	if rail_w<primary_min+records_min+gap:return false
+	var small:float=clampf(h*.025,13.,18.)*scale
+	_font(lab_status,small)
+	var status_h:float=maxf(28.,lab_status.get_combined_minimum_size().y+4.)
+	var needed:float=hero_h+3.*row_h+action_h+status_h+gap*5.
+	if needed>h:return false
+	r158_modes.r306_text_scale=minf(scale,1.20)
+	var x:float=safe.position.x;var y:float=safe.position.y+gap*.5
+	var emblem:float=minf(hero_h*.78,67.)
+	var title_size:float=clampf(minf(rail_w*.105,hero_h*.57),26.,52.)
+	crest.show();title_word.show();title_en.show()
+	_place(crest,x,y,emblem,emblem)
+	_font(title_word,title_size);title_word.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	_place(title_word,x+emblem+gap,y,rail_w-emblem-gap,title_size*1.2)
+	_font(title_en,small*.87);title_en.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	_place(title_en,x+emblem+gap,y+title_size*1.2,rail_w-emblem-gap,small*1.3)
+	mode_name.hide();mode_meta.hide()
+	var row_y:float=y+hero_h
+	if not r158_modes.r318_place_rail(self,Rect2(x,row_y,rail_w,3.*row_h+gap*2.),row_h,gap,touch,safe):return false
+	var ay:float=row_y+3.*row_h+gap*3.
+	var primary_w:float=clampf(rail_w*.62,primary_min,rail_w-records_min-gap)
+	_place(title_new,x,ay,primary_w,action_h);_place(records_button,x+primary_w+gap,ay,rail_w-primary_w-gap,action_h);records_button.show()
+	var pr:Rect2=title_new.get_global_rect();var rr:Rect2=records_button.get_global_rect()
+	if not safe.encloses(pr) or not safe.encloses(rr) or pr.intersects(rr) or minf(minf(pr.size.x,pr.size.y),minf(rr.size.x,rr.size.y))<touch:return false
+	lab_status.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT
+	_place(lab_status,x,ay+action_h+gap,rail_w,status_h)
+	_font(build_mark,small*.65);build_mark.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	_place(build_mark,safe.end.x-minf(w*.3,230.),safe.position.y,minf(w*.3,230.),small)
+	_font(art_mark,small*.65);art_mark.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+	_place(art_mark,safe.end.x-minf(w*.38,320.),safe.end.y-small*1.4,minf(w*.38,320.),small*1.4)
+	shade_texture.gradient.colors=PackedColorArray([Color("#08110de8"),Color("#08110da8"),Color("#10191218"),Color("#10191200")])
+	shade_texture.gradient.offsets=PackedFloat32Array([0.,.29,.55,1.])
+	shade_texture.height=2;shade_texture.fill_from=Vector2(0.,.5);shade_texture.fill_to=Vector2(1.,.5)
+	if fallback_art_live and fallback_atlas!=null:
+		var source_size:=fallback_source.get_size()
+		var fw:=minf(source_size.x,source_size.y*size.x/size.y);var fh:=minf(source_size.y,source_size.x*size.y/size.x)
+		fallback_atlas.region=Rect2(Vector2((source_size.x-fw)*.5,(source_size.y-fh)*.5),Vector2(fw,fh))
+	set_meta("r122_title_layout",{"actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"portrait":false,"actual_web_css_measured":area.actual_web_css_measured,"logical_target_minimum":touch,"actual_geometry_hold":false,"one_direct_start_button":title_new.pressed.get_connections().size()==1,"default_four_start":r158_modes.chosen==4,"records_secondary":true,"r158_inline_mode_layout":true,"r306_single_native_battlefield_deck":true,"r306_columns":1,"native_cinematic_rail":true,"r318_native_command_rail":true,"r318_actual_right_clear_fraction":(safe.end.x-(x+rail_w))/w,"physical_text_scale":scale})
+	if is_instance_valid(records_modal):_layout_records()
+	return true
+
 func _layout():
 	layout_waiting=false
 	if not is_inside_tree() or size.x<=0. or size.y<=0. or not is_instance_valid(title_new):return
 	var area:=_safe_logical()
 	var safe:Rect2=area.rect
 	if not safe.has_area():return
+	if _r318_layout_command_rail(area):return
 	if _r306_layout_battlefield(area):return
 	# Reset derived title appearance on fallback/resize; no stale alpha or
 	# font scaling leaks into the original single-mode route.

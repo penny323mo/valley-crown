@@ -1449,6 +1449,119 @@ func _r102_paid_parallel_hire(seat:int,p:Dictionary,hall:int,ordinary:Dictionary
 	parallel_growth._record(g,seat,"paid_worker",{"population":pop,"capacity":g.worker_cap(seat),"target":mini(12,int(work.slots)),"demand":work.slots,"field":field,"before":bank,"after":g.bank(seat),"cost":fee.duplicate(),"reserve":reserve,"ready":p.worker_ready,"r102_parallel_recruit":true,"ordinary_kind":ordinary.kind,"ordinary_fee":military_fee.duplicate(),"actual_hall":hall})
 	return true
 
+
+# Convert only real current FOOD surplus at an already-paid, live,
+# visible home market. A target shortfall is computed from actual
+# research fee plus the exact replacement/civilian margin; incoming
+# quotes are never credited until the normal native market tick.
+# Do not spend on a new market or surrender emergency troop/worker
+# money for a speculative technology. No separate reservation state.
+func _r401_research_topup(seat:int,p:Dictionary,branch:String,cost:Array,margin:Array,ordinary:Dictionary)->bool:
+	var g=match_state
+	var market:int=_owned_facility(seat,"market")
+	if market<0:return false
+	var site:Dictionary=g.sites[market]
+	if site.owner!=seat or site.kind!="market" or not site.done or site.hp<=0. or not site.market_order.is_empty() or not g.site_footprint("market",site.pos).all(func(q):return g.home_survey[seat].has(q) and g._visible(seat,q)):return false
+	var immediate:Array=_sum(ordinary.goal,g.WORKER_COST)
+	if branch=="cavalry":immediate=_sum(immediate,g.unit_spec("horse").cost)
+	var full:Array=_sum(cost,margin)
+	var before:Array=g.bank(seat)
+	if not range(3).all(func(k):return before[k]>=immediate[k]):return false
+	# These are the only two real deficits a surplus-food exchange
+	# can solve. Prefer iron first; the finite ordinary wood collectors
+	# still get their usual time and the market can only queue one lot.
+	for target:int in [2,1]:
+		if before[target]>=full[target]:continue
+		var quote:Dictionary=g.market_quote(0,target)
+		if quote.is_empty() or int(quote.amount)<=0 or before[0]<full[0]+int(quote.paid):continue
+		if not g.market_trade(seat,market,0,target):return false
+		_civic(seat,"realm_market_trade",market)
+		_op_record(seat,"r401_paid_research_exchange",market)
+		market_receipts.append({"tick":g.ticks,"seat":seat,"kind":"exchange","site":market,"before":before,"after":g.bank(seat),"quote":site.market_order.duplicate(true)})
+		return true
+	return false
+
+# R401 AI military doctrine: only the last otherwise-unused native
+# economy decision can fund research, and only for an actual living
+# infantry/cavalry composition. Reserve real replacement troops,
+# a claim, a civilian and any currently needed housing/forestry upkeep.
+# Native R401 owns the branch, tier, age, completed hall, fee and timer.
+# No new strategic state, altered damage, production or receipt schema.
+func _r102_paid_research(seat:int,p:Dictionary)->bool:
+	var g=match_state
+	if not g.r401_research_scope() or not _selected(seat) or p.age<2 or p.age_ready>0 or p.guild_ready>0:return false
+	# A pending Keep worker is ALREADY fully paid by native hire.
+	# On the next otherwise-unused decision research may use its
+	# independent queue, but the complete margin still protects an
+	# additional worker and ordinary military replacements. The
+	# native worker_ready timer is neither inspected for credit nor changed.
+	if _home_enemy(seat,p) or satellite_expeditions.has(seat) or retained_guards.has(seat) or r165_plan.has(seat) or r102_tactical_reform.plans.has(seat) or not _r359_active_repairs(seat,p).is_empty():return false
+	var ordinary:Dictionary=_ordinary_goal(seat,p)
+	var field:int=int(ordinary.field)
+	if field<6 or field-_r165_guard_ids(seat).size()<5:return false
+	var seen:Dictionary=_visible_force(seat)
+	if seen.spear+seen.bow+seen.horse+seen.armour+seen.siege_crew>0:return false
+	var own:Dictionary=_current_force(seat,p)
+	var infantry:int=own.spear+own.bow+own.armour
+	var cavalry:int=own.horse
+	if not _reserve_need(seat,p,field,_farm(p),g.siege_workshop(seat)).kind.is_empty() or budget.get(seat,[0,0,0])!=[0,0,0]:return false
+	if p.troop_ids.any(func(id):return counter_active.has(id)):return false
+	var pop:int=g.worker_population(seat)
+	var work:Dictionary=parallel_growth._stock(g,seat,p)
+	if pop<8 or work.active<pop-1 or not _idle(seat,p).is_empty() or work.material_slots[0]<2:return false
+	for s:Dictionary in g.sites:
+		if s.owner==seat and s.hp>0. and not s.done:return false
+	# Reserve BOTH next ordinary replacements using the more expensive
+	# component of each actual role; no prediction of a future treasury.
+	var spear:Array=g.unit_spec("spear").cost
+	var bow:Array=g.unit_spec("bow").cost
+	var replacement:Array=[]
+	for k:int in 3:replacement.append(maxi(int(spear[k]),int(bow[k])))
+	var reserve:Array=_sum(_sum(replacement,replacement),_sum(g.CLAIM_PRICE,g.WORKER_COST))
+	reserve[2]=maxi(int(reserve[2]),40)
+	var paid_population:int=pop+(1 if p.worker_ready>0 else 0)
+	if paid_population>=g.worker_cap(seat) and work.slots>paid_population:
+		reserve=_sum(reserve,g._building_spec("housing").cost)
+	if work.material_slots[1]<2:
+		var timber:Dictionary=parallel_growth.r366_managed_timber(g,seat,p)
+		if work.material_slots[1]!=1 or timber.is_empty():return false
+		reserve=_sum(reserve,_sum(g.WOODLOT_REPLANT_COST,g.WOODLOT_REPLANT_COST))
+	var dominant_cavalry:bool=cavalry>=3 and cavalry>infantry
+	var branches:Array=["cavalry","infantry"] if dominant_cavalry else ["infantry","cavalry"]
+	var pending:Dictionary=g.r401_research_jobs.get(seat,{})
+	if not pending.is_empty():
+		# While a real TierI is paid and pending, AgeIII can fund only
+		# its same branch's actual next tier. Current project/timing
+		# remain untouched; higher-priority economy always wins.
+		if p.age<3 or int(pending.tier)!=1:return false
+		branches=[pending.branch]
+	for branch:String in branches:
+		if (branch=="infantry" and infantry<4) or (branch=="cavalry" and cavalry<2):continue
+		var facility:String=String(g.R401_RESEARCH[branch].facility)
+		var site:int=_owned_facility(seat,facility)
+		var row:Dictionary=g.r401_research_offer(seat,site)
+		var margin:Array=reserve.duplicate()
+		if branch=="cavalry":margin=_sum(margin,g.unit_spec("horse").cost)
+		if not pending.is_empty():
+			if site!=int(pending.facility) or row.is_empty() or row.get("pending",{})!=pending:return false
+			var next_cost:Array=g.R401_RESEARCH[branch].costs[1]
+			return _r401_research_topup(seat,p,branch,next_cost,margin,ordinary)
+		if row.is_empty() or row.get("complete",false) or not row.get("age_ok",false):continue
+		if not row.get("available",false) or not _afford(p,row.cost,margin):
+			if _r401_research_topup(seat,p,branch,row.cost,margin,ordinary):return true
+			# A majority cavalry army should not spend its scarce research
+			# materials on a cheaper secondary branch while its real
+			# native cavalry upgrade is still age-eligible and unfunded.
+			# Ordinary worker/defense/recruit priorities ran before this.
+			if dominant_cavalry and branch=="cavalry":return false
+			continue
+		var before:Array=g.bank(seat)
+		if not g.r401_begin_research(seat,site):continue
+		_paid_civic(seat,"r401_paid_military_research",site,before,row.cost)
+		_op_record(seat,"paid_military_research",site)
+		return true
+	return false
+
 func _economy(seat:int,p:Dictionary)->void:
 	if not _r359_repair_scope(seat):
 		_r359_previous_economy(seat,p);return
@@ -1487,4 +1600,5 @@ func _economy(seat:int,p:Dictionary)->void:
 		if _r102_second_farm(seat,p):return
 		if _r102_late_managed_replant(seat,p):return
 		if _r102_late_wood(seat,p):return
-		_r102_late_force(seat,p)
+		if _r102_late_force(seat,p):return
+		_r102_paid_research(seat,p)

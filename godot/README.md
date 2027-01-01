@@ -2327,3 +2327,84 @@ Private Web export exit0 zero errors, 13 historical duplicate UID
 warnings, nine files totaling306,699,663 bytes. Documentation append
 only after these tests. No new actual browser raster or iPhone test;
 the previous runner screenshot is not this candidate. No publication.
+
+### Third-batch native control, strategy, material, title and private Web gate
+
+This grouped candidate starts at exact Main d4fdb61, whose canonical
+check #34 had 12/12 actual passes. Existing native R102 and 4P modes
+remain the default; original R218 private Web route is kept.
+
+- Native repeat construction: actual 4P and R102 6P at requested
+  844x390 (native 1168x540 logical) expose a toggle with the ordinary
+  per-site 45W cost. Two separate legitimate touch releases paid
+  45W each (142->97->52W), distinct builders1/2, with blocked road
+  preview and mixed second touch uncharged. Explicit stop kept both
+  paid sites, completed174/141 ticks respectively on combined code.
+- Native R102 existing army shortcut selected real spear8/bow9.
+  Direct touch move created paths22/29. New ordinary Stop callback
+  (79x54 logical) cleared paths/goal to idle and preserved bank/tick,
+  selection and HP. Six actual ticks held position; reissued direct
+  move advanced both; switching to worker hid Stop. No new model
+  authority outside exact native scope; attack-mode Stop not tested.
+- Native AI exact combined R46 policy candidate: actual ordinary
+  cavalry I paid45F20W15I and horse9->7.2 seconds; separate mature
+  TierII actual field9, 8 employed, worker already paid35F15W at2457,
+  worker ready2577 unchanged. Optional cavalryII paid70F35W35I at2470,
+  preserved reserve153F128W55I, completed2810 horse7.2->6.1 seconds,
+  next paid43F12W15I horse born2871. Strict active worker/research
+  roundtrip exact408469 characters with scheduler chronology. Normal
+  2x40F->30W and 1x40F->15I paid market deliveries verified. The
+  market-heavy separate case with depleted resources and 9 idle
+  workers correctly refused unsafe research (HOLD), not a full-match
+  pass. R218 paired native result byte-identical; final infantry I
+  not repeated independently after the additional cavalry policy.
+- Native 4P middle zoom six visible groves: two five-tree source
+  groups (57080 triangles) -> three three-tree groups (51372),
+  near maximum unchanged, furthest original cards restored, genuine
+  same donor/pose/material/fog footprint. At size75 gradual zoom,
+  five -> nine full source trees, not guaranteed instant jump. No
+  raster or phone FPS proof. 4P four existing authorized detailed
+  workers use original AmbientCG CC0 2048 C/N/R for eight tunic/cap
+  source roles (24528 clothing triangles). Worker/spear/archer hold
+  same texture instances; original body, rig, dye, tools and
+  geometry cap preserved. Near actual worker20.09px, zoom60 retires
+  details, return reuses cache; no cavalry/raster/mobile claim.
+- Native title replaces opaque mode cards on supported landscape
+  with a compact translucent command rail, actual source title art
+  unchanged, right clear width 40.8->54.9% at requested844x390 and
+  38.3->54.9% at 1280x720 / 1350x1080. Native actual six layout
+  tests on combined code passed, same control instances,
+  choose2/6/4, records open/close, actual 4P Start; portrait remains
+  original responsive path. Simulated CSS scaling is arithmetic,
+  not physical iPhone or rendered browser verification.
+- Existing single canonical job extends its actual native 6P smoke
+  (same 90s stage and 10m job timeout) to paid45W housing (110->65),
+  manual save, actual return title/Verify/Continue exact paused
+  tick4 canonical match, paid site/bank/fog unchanged, saved bytes
+  untouched, Resume tick5. Integrated local actual script and
+  exact Python receipt PASS, saved40432 bytes. No additional workflow
+  or job; no test-only source injected into gameplay.
+- Private explicit R402 R102 fresh-only browser gate keeps default
+  Web and R218 unchanged. On manual owner-only `r102-range`, one
+  private export + one fresh browser R102 route requires exact model
+  and geometry, real tickzero resources and same view/router/epoch,
+  no save/research, actual ticks and title+field PNG. Existing
+  `range`/ `full` options still 4P+R218. Report and actual screenshots
+  only, 7 days; matching metadata without actual PNGs is HOLD.
+  Native gate/identity and negative receipt checks passed separately.
+  No new public entry, no dispatch. Actual Web R102 still HOLD;
+  native save/research do not imply Web capability.
+
+Combined exact changed/new file manifest before this documentation
+append SHA-256 2f594e4aa89dbc4cdd6b8126825e8689f33777a8c1460834b17e653131b501a8
+matched after tests. Godot4.6.3 warm import and private Web export
+exit0/no errors, 13 existing duplicate UID warnings each. Nine
+export files 306,724,603 bytes; PCK 268,573,836 bytes SHA-256
+d0630bb2451e34d3a1cdf3bf963c959307d41db9e2e7c4332b527147df6c2797.
+First import attempted without writable home had environment errors
+and is not counted; exact source retested successfully with writable
+isolated HOME/XDG directories. Actual four/R218/R102 private packaging
+all passed original hash/argv validation; unchanged source original,
+no actual Chrome run or new rendered screenshot. YAML/Bash/JS/Python
+syntax passed. No new public deployment, no asset downsampling/deletion,
+no physical iPhone, full-match, GPU or FPS validation.

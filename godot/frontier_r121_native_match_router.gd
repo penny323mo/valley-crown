@@ -15,6 +15,9 @@ const MODES:Dictionary={
 # Existing default Web rows stay 2/4. The additional exact R218 row is
 # exposed only by this distinct source overlay + the sealed private build
 # argument and the actual packaged original R218 manifest digest.
+const R402Gate=preload("res://frontier_r402_private_r102_gate.gd")
+const R402_WEB_ROW:Dictionary={"count":6,"label":"3 對 3","detail":"六人平行前線 · 私人 R102 · 不儲存","scene":R402Gate.SCENE,"view":R402Gate.VIEW,"model":R402Gate.MODEL,"geometry":R402Gate.GEOMETRY_ID,"identity":R402Gate.MODEL_ID,"width":337,"hex":true,"seed":6}
+var r402_web_admission_ready:=false
 const R272_WEB_ARG="--r272-private-six-balanced-web"
 const R272_MANIFEST="res://candidate-layout-balanced-r218.json"
 const R272_MANIFEST_SHA="8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf"
@@ -27,15 +30,26 @@ var actual_source_view_id:=0
 var r122_route_epoch:=0
 
 func r272_private_six_requested()->bool:
-	return OS.has_feature("web") and r272_web_admission_ready and R272_WEB_ARG in OS.get_cmdline_user_args()
+	return OS.has_feature("web") and r272_web_admission_ready and R272_WEB_ARG in OS.get_cmdline_user_args() and not R402Gate.ARG in OS.get_cmdline_user_args()
+func r402_private_six_requested()->bool:
+	return OS.has_feature("web") and r402_web_admission_ready and R402Gate.exact_args(OS.get_cmdline_user_args())
 func _mode_row(count:int)->Dictionary:
+	if count==6 and r402_private_six_requested():return R402_WEB_ROW
 	return R272_BALANCED_WEB_ROW if count==6 and r272_private_six_requested() else MODES[count]
 func _admitted(count:int)->bool:
-	if count==6 and r272_private_six_requested():return true
+	if count==6 and (r272_private_six_requested() or r402_private_six_requested()):return true
 	var table:Dictionary=WEB_ADMITTED if OS.has_feature("web") else NATIVE_ADMITTED
 	return table.get(count,false)==true
 func r272_six_route_mount_allowed(v:Node)->bool:
 	return r272_private_six_requested() and pending and r272_pending_count==6 and current_count==4 and actual_source_view_id!=0 and _exact_view(v,R272_BALANCED_WEB_ROW) and v.title_active and not v.transition_pending
+
+func r402_six_route_mount_allowed(v:Node)->bool:
+	return r402_private_six_requested() and pending and r272_pending_count==6 and current_count==4 and actual_source_view_id!=0 and _exact_view(v,R402_WEB_ROW) and v.title_active and not v.transition_pending
+
+# Actual mount/reflow may run before input is released. The live hold and
+# release are checked separately in the router and view.
+func r402_six_view_allowed(v:Node)->bool:
+	return r402_private_six_requested() and _exact_view(v,R402_WEB_ROW) and ((pending and r272_pending_count==6 and current_count==4 and actual_source_view_id!=0) or (not pending and current_count==6))
 
 func admitted_rows()->Array:
 	var rows:Array=[]
@@ -104,7 +118,7 @@ func _switch_mode(count:int,source_id:int):
 			actual_source_view_id=0
 			# The Web six model, fog, five exact AIs and real no-save UI
 			# already validated. Now release only that held real scene.
-			if OS.has_feature("web") and count==6 and not v.r272_confirm_web_route(self):
+			if OS.has_feature("web") and count==6 and not (v.r402_confirm_web_route(self) if r402_private_six_requested() else v.r272_confirm_web_route(self)):
 				pending=true
 				await _return_hub("六人戰場未能解除輸入保護")
 				return
@@ -128,7 +142,13 @@ func _actual_match(v,row:Dictionary)->bool:
 		if not v.bots._selected(seat):return false
 	# Six Web must use the actual alternate identity and its real
 	# setup-only six-seat service proof, never the old R102 fallback.
-	if OS.has_feature("web") and row.count==6:
+	if OS.has_feature("web") and row.count==6 and row.identity==R402Gate.MODEL_ID:
+		if not r402_private_six_requested() or row!=R402_WEB_ROW or model.r218_identity() or v.session_seed!=6 or not v.r402_web_route_gate_valid(pending and r272_pending_count==6):return false
+		if pending and r272_pending_count==6 and r402_fresh_model_proof(v).is_empty():return false
+		if not pending and not v.r402_route_release.get("actual_initial_resource_proof",{}).get("ok",false):return false
+		if not v.last_start.get("r301_native_hud_mounted",false) or not is_instance_valid(v.r301_battle_hud) or not v.r301_battle_hud.active(v):return false
+		if v.r_native_six_save_mode() or model.r401_research_scope() or not is_instance_valid(v.pause_ui) or v.pause_ui.get_script().resource_path!="res://frontier_r46_parallel_fronts_pause.gd":return false
+	elif OS.has_feature("web") and row.count==6:
 		if not r272_private_six_requested() or not model.r218_identity() or not v.r272_web_route_gate_valid(pending and r272_pending_count==6):return false
 		var proof:Dictionary=model.r218_access_evidence
 		if proof.get("actual_model_setup_tick",-1)!=0 or not proof.get("actual_equal_per_lane",false) or not proof.get("actual_native_home_and_stock_totals_unchanged",false) or proof.get("rows",[]).size()!=6:return false
@@ -137,6 +157,12 @@ func _actual_match(v,row:Dictionary)->bool:
 	# 2/6 have no save; their own exact scopes, underlying native setup,
 	# and per-mode gates remain primary. Router adds one cross-route fence.
 	return is_instance_valid(v.pause_ui) and not is_instance_valid(v.pause_ui.save_button)
+
+# Only sampled at held tick0. Initial actual totals, no live opposing
+# values. R102 authored geometry checks reachability in its own setup.
+func r402_fresh_model_proof(v:Node)->Dictionary:
+	if not r402_six_view_allowed(v) or v.sim==null or v.sim.ticks!=0 or not v.r402_web_route_gate_valid(true):return {}
+	return R402Gate.actual_fresh_model_proof(v.sim)
 
 func return_from_confirmed_match(v:Node)->bool:
 	if pending or current_count not in [2,6] or not _actual_match(v,_mode_row(current_count)) or (not v.match_paused and v.sim.winner<0):return false
@@ -152,7 +178,7 @@ func _return_hub(message:String):
 		pending=false
 		var v:Node=tree.current_scene
 		if is_instance_valid(v) and is_instance_valid(v.lab_status):v.lab_status.text="返回主選單失敗"
-		if r272_private_six_requested() and current_count==6 and _exact_view(v,R272_BALANCED_WEB_ROW) and is_instance_valid(v.pause_ui) and is_instance_valid(v.pause_ui.mode_label):v.pause_ui.mode_label.text="返回主選單失敗｜請重試"
+		if (r272_private_six_requested() or r402_private_six_requested()) and current_count==6 and _exact_view(v,_mode_row(6)) and is_instance_valid(v.pause_ui) and is_instance_valid(v.pause_ui.mode_label):v.pause_ui.mode_label.text="返回主選單失敗｜請重試"
 		return
 	await tree.scene_changed
 	_clear_route_observations(4)
@@ -183,6 +209,7 @@ func _ready():
 	if not OS.has_feature("web"):return
 	# A missing / altered raw manifest is a held route, not a claim of
 	# balanced gameplay. Actual model setup still independently checks it.
+	r402_web_admission_ready=R402Gate.enabled()
 	if R272_WEB_ARG in OS.get_cmdline_user_args():
 		r272_web_admission_ready=FileAccess.file_exists(R272_MANIFEST) and FileAccess.get_sha256(R272_MANIFEST)==R272_MANIFEST_SHA and ResourceLoader.exists(R272_BALANCED_WEB_ROW.scene) and ResourceLoader.exists(R272_BALANCED_WEB_ROW.view) and ResourceLoader.exists(R272_BALANCED_WEB_ROW.model)
 	var timer:=Timer.new()
@@ -299,7 +326,7 @@ var r328_route_last_model:int=0
 var r328_route_last_epoch:int=-1
 
 func r328_publish_current_six(v:Node):
-	if not r272_private_six_requested() or pending or current_count!=6 or not _exact_view(v,R272_BALANCED_WEB_ROW) or v.sim==null or v.staff_overview:return
+	if not (r272_private_six_requested() or r402_private_six_requested()) or pending or current_count!=6 or not _exact_view(v,_mode_row(6)) or v.sim==null or v.staff_overview:return
 	var now:int=Time.get_ticks_msec()
 	if r328_route_last_model==v.sim.get_instance_id() and r328_route_last_epoch==r122_route_epoch and now-r328_route_last_ms<R328_SIX_ROUTE_INTERVAL_MS:return
 	_r209_readonly(true)
@@ -307,7 +334,7 @@ func r328_publish_current_six(v:Node):
 func _r209_readonly(from_six_frame:bool=false):
 	if not OS.has_feature("web"):return
 	var v:Node=get_tree().current_scene
-	var six_candidate:bool=not pending and current_count==6 and r272_private_six_requested() and _exact_view(v,R272_BALANCED_WEB_ROW) and v.sim!=null and not v.staff_overview
+	var six_candidate:bool=not pending and current_count==6 and (r272_private_six_requested() or r402_private_six_requested()) and _exact_view(v,_mode_row(6)) and v.sim!=null and not v.staff_overview
 	var six_live:bool=six_candidate and _actual_match(v,_mode_row(6))
 	if from_six_frame and not six_live:return
 	if six_live:
@@ -316,7 +343,7 @@ func _r209_readonly(from_six_frame:bool=false):
 		if r328_route_last_model==model_id and r328_route_last_epoch==r122_route_epoch and now-r328_route_last_ms<R328_SIX_ROUTE_INTERVAL_MS:return
 		r328_route_last_model=model_id;r328_route_last_epoch=r122_route_epoch;r328_route_last_ms=now
 	r209_sequence+=1
-	var result:Dictionary={"schema":"vc-r222-private-native-duel-route/1","private":true,"public":false,"sequence":r209_sequence,"epoch":r122_route_epoch,"pending":pending,"current_count":current_count,"state":"transition","native_canvas_only":true,"native_duel_command_host":false,"buttons":[],"web_admission":([2,4,6] if r272_private_six_requested() else [2,4]),"native_observed_ms":Time.get_ticks_msec()}
+	var result:Dictionary={"schema":"vc-r222-private-native-duel-route/1","private":true,"public":false,"sequence":r209_sequence,"epoch":r122_route_epoch,"pending":pending,"current_count":current_count,"state":"transition","native_canvas_only":true,"native_duel_command_host":false,"buttons":[],"web_admission":([2,4,6] if (r272_private_six_requested() or r402_private_six_requested()) else [2,4]),"native_observed_ms":Time.get_ticks_msec()}
 	if is_instance_valid(v):
 		var vp:Rect2=v.get_viewport().get_visible_rect()
 		result["viewport"]=[vp.position.x,vp.position.y,vp.size.x,vp.size.y]
@@ -344,7 +371,10 @@ func _r209_readonly(from_six_frame:bool=false):
 			resources["authored_equal"]=resources.authored_home_totals.size()==6 and resources.authored_home_count.size()==6 and resources.authored_home_totals.all(func(a):return a==resources.authored_home_totals[0]) and resources.authored_home_count.all(func(a):return a==resources.authored_home_count[0])
 			# Static identical per-assigned-lane contact distances only.
 			# Never disclose hidden live opposing stock, positions or routes.
-			result.merge({"state":"six_balanced_private","model_instance":str(model.get_instance_id()),"model_script":model.get_script().resource_path,"native_identity":model.open_identity,"geometry":model.map.mirror_layout_id,"seats":model.players.size(),"width":model.map.width,"hex":model.map.hex,"human_seat":v.seat,"bot_count":model.players.size()-1,"tick":model.ticks,"keep_nodes":v.keep_views.size(),"fog_size":v.sight_now.size(),"current_fog_nonzero":v.sight_now.size()-v.sight_now.count(0),"explored_fog_nonzero":v.sight_then.size()-v.sight_then.count(0),"paused":v.match_paused,"input_allowed":input_ready,"save_mode":"fresh_only_codec_unqualified","static_resources":resources,"actual_initial_iron_service_equal":true,"actual_initial_assigned_lane_contact_steps":[43,44,87],"actual_no_save_button":not is_instance_valid(v.pause_ui.save_button),"actual_route_release":v.r272_route_release.duplicate(true),"own_selected":_r209_current_selected(v,false),"actual_own_selected_observer_scope":"current_visible_owned_any_actor"},true)
+			if r402_private_six_requested():
+				result.merge({"state":"six_r102_private","model_instance":str(model.get_instance_id()),"model_script":model.get_script().resource_path,"native_identity":model.open_identity,"geometry":model.map.mirror_layout_id,"seats":model.players.size(),"width":model.map.width,"hex":model.map.hex,"human_seat":v.seat,"bot_count":model.players.size()-1,"tick":model.ticks,"keep_nodes":v.keep_views.size(),"fog_size":v.sight_now.size(),"paused":v.match_paused,"input_allowed":input_ready,"save_mode":"fresh_only_codec_unqualified","research_admitted":model.r401_research_scope(),"actual_six_manual_slot_closed":not v.r_native_six_save_mode(),"static_resources":resources,"actual_no_save_button":not is_instance_valid(v.pause_ui.save_button),"actual_route_release":v.r402_route_release.duplicate(true),"own_selected":_r209_current_selected(v,false)},true)
+			else:
+				result.merge({"state":"six_balanced_private","model_instance":str(model.get_instance_id()),"model_script":model.get_script().resource_path,"native_identity":model.open_identity,"geometry":model.map.mirror_layout_id,"seats":model.players.size(),"width":model.map.width,"hex":model.map.hex,"human_seat":v.seat,"bot_count":model.players.size()-1,"tick":model.ticks,"keep_nodes":v.keep_views.size(),"fog_size":v.sight_now.size(),"current_fog_nonzero":v.sight_now.size()-v.sight_now.count(0),"explored_fog_nonzero":v.sight_then.size()-v.sight_then.count(0),"paused":v.match_paused,"input_allowed":input_ready,"save_mode":"fresh_only_codec_unqualified","static_resources":resources,"actual_initial_iron_service_equal":true,"actual_initial_assigned_lane_contact_steps":[43,44,87],"actual_no_save_button":not is_instance_valid(v.pause_ui.save_button),"actual_route_release":v.r272_route_release.duplicate(true),"own_selected":_r209_current_selected(v,false),"actual_own_selected_observer_scope":"current_visible_owned_any_actor"},true)
 			if v.match_paused:
 				if is_instance_valid(v.pause_ui.confirmation) and v.pause_ui.confirmation.is_visible_in_tree():
 					if v.pause_ui.pending_action=="title":_r209_button(v.pause_ui.confirmed_button,"confirm_return",result.buttons,vp)
