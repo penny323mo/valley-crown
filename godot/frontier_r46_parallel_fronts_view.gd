@@ -622,6 +622,8 @@ func select_facility(picked:int)->bool:
 	var ok:bool=super.select_facility(picked)
 	if ok and r410_wall_site(sim.sites[picked]):
 		status="已選城門｜己方及盟軍通行，敵方不可通過。" if sim.sites[picked].kind==ParallelScope.Model.R411_GATE else "已選石牆｜防禦建築，沒有訓練。"
+		var repair:Dictionary=sim.r414_fort_repair_quote(seat,picked)
+		if not repair.is_empty():status="選村民點%s維修｜下次+%d耐久・%d木。"%[facility_name(sim.sites[picked].kind),ceili(repair.amount),repair.wood]
 		return true
 	if ok and _r337_direct_rally_eligible():
 		status="已選%s｜點空地設定新兵集合點。" % facility_name(sim.sites[selected_facility].kind)
@@ -1465,3 +1467,18 @@ func _r413_gate_mesh_hit(i:int,ground:Vector3,ray:Vector3)->bool:
 		for j:int in range(0,indices.size(),3):
 			if Geometry3D.segment_intersects_triangle(ground,endpoint,base+r413_gate_transform*vertices[indices[j]],base+r413_gate_transform*vertices[indices[j+1]],base+r413_gate_transform*vertices[indices[j+2]])!=null:return true
 	return false
+
+
+# Exact next paid repair interval, only after the actual existing worker
+# command was accepted. Do not mislabel a rejected order or prepay.
+func try_context_repair(kind:String,target:int)->bool:
+	var ok:bool=super.try_context_repair(kind,target)
+	if not ok or kind!="facility" or target<0 or target>=sim.sites.size() or not r410_wall_site(sim.sites[target]):return ok
+	var quote:Dictionary=sim.r414_fort_repair_quote(seat,target)
+	if quote.is_empty() or repair_feedback.get("target",-1)!=target or repair_feedback.get("kind","")!=kind:return ok
+	var worker:int=repair_feedback.get("worker",-1)
+	var active:Dictionary=sim.repair_own_state(seat,worker)
+	if active.get("kind","")!=kind or active.get("target",-1)!=target:return ok
+	var prefix:String="村民出發維修" if status.begins_with("村民出發維修") else "維修中"
+	status="%s：3秒+%d耐久、%d木。"%[prefix,ceili(quote.amount),quote.wood]
+	return ok

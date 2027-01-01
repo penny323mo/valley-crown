@@ -2646,3 +2646,78 @@ argv checked. No actual Web browser game screenshot or physical iPhone
 for this candidate; R102 fresh-only Web guard remains, no private
 practice/389 Web admission or public deployment. No asset deletion or
 downgrade.
+
+### 2027-01-01 seventh private integration (after 1e080c53)
+
+- Real native paid fort repair: wall30W and gate45W, actual enemy
+  ordinary damage wall160->148 t319/gate200->188 t415; true selected
+  worker tap and repair inspector show next8HP/2W, then4HP/1W.
+  Paid wall repairs t349/379, actual gate partial repair t445 then
+  Pause/Save42736B, Title Verify/Continue exact paused gate/actor/
+  bank/blocked/fog/original file, Resume final4HP/1W t475 bank182->181,
+  HP200. Own passage/hostile detour/global collision unchanged.
+  The attacker uses actual ordinary model route and damage, not a
+  claimed AI strategic test. Earlier fixture fixed-site-ID failures
+  preserved and corrected in the test only.
+- Private native389 original authored Beech woodland: real key107
+  title Start, visible own wood1 with140 wood/19 cells, previous1666
+  triangles -> five original trees28540 triangles,15 source parts,
+  original2048 leaf/1024x2048 bark maps and native query intact.
+  Actual camera away restores old mesh, return reuses exact source/
+  texture and query; stock/solid/fog/visible state/tick2 unchanged.
+  First root title-only HOLD with old viewport preserved; corrected
+  test1280x720+12-frame settle passed, no source change. Cap2 groves,
+  one actual verified; private native only.
+- Native title strategic charts use actual source coordinates, not
+  synthetic team formation. Actual 2/4 model keeps/team/neutral
+  centers exact (2/3,4/5), authenticated six/practice6/7,16 choices
+  across four real title layouts including portrait/rotation, no
+  overlap, estimated CSS targets44.78/44.44/44.14/44.78. Large chart
+  in landscape, compact chart in portrait. Real4 Start canonical
+  stage exact positions tick0, record predicate/copy checked (not
+  record readback in this fixture; actual prior practice restore
+  tested separately). Schematic, not a screenshot.
+- Actual native timber candidate: same genuine natural t2575
+  checkpoint with five wood workers/five finite slots, bank222F/2W/
+  162I, real idle villager99. Normal paid woodlot t2640 costs45F/0W/
+  8I (238/2/162->193/2/154), real first +8 wood delivered t2999.
+  Paired520 ticks baseline ending[366,38,132] vs candidate[321,46,124],
+  identical field6. Terminal strict save at tick3095 exactly future
+  AI boundary failed; retained log, one corrected425-tick harness
+  reproduced payments and output, stable tick3000, next_tick3004,
+  strict save/roundtrip845320B SHA256
+  7701d774b5cd940cc287711428fa0b1b45612b6da1d32518de9d348d6060f265.
+  No model/validator change. R218 parity105t. Exact prospective
+  seventh11 source natural3000-tick run293.45s vs exact sixth baseline:
+  all samples300..2400 identical; actual seat5+1 woodlot/+8 wood,
+  bank334/14/132->289/22/124, exact fee, other armies/ages/worker
+  counts/defeat/winner same. This proves timber output, not broad
+  military outcome or full match. A later genuine replay through3450
+  showed both normal paid workshops completed, seat5 siege crew
+  spawned3444, seat3 queue2s left; no construction bug/patch.
+- Actual normal4/6 AgeIII UI: prior baseline tile disabled despite
+  paid farm; new visible-owned-farm navigation no payment/model order,
+  true prerequisites and UI AgeII80F60W30I, farm100W, delivered24 crop
+  through normal model operations, actual guild button pays40I,
+  displayed24s progress, no-fee navigation back, AgeIII t1210/1147.
+- Actual default4 R51 cavalry: paid stable84W and horse43F12W15I,
+  original56-bone/10444-triangle donor, 12 walking samples all forward
+  dot+1 vs baseline-1, same-frame Walk instead of erroneous Idle.
+  True attacks522/532 HP95->77->59, same damage/cooldowns/payment/
+  event rows, correct lance direction .999887, saddle error<2um,
+  hidden target rejected. No authored attack clip claim.
+
+Six exact preflight patches applied in order, all11 candidate source
+blobs matched (only manifest delimiter normalization). Root warm
+import4.6.3 exit0,13 historical duplicate UID warnings, zero errors.
+All11 source blobs unchanged across root native tests and final Web
+export, manifest SHA256
+28bf0e5e191bdfd78171f8551e5587168c72bf2102b6179eb2f041f132cfb3a3.
+Private Web export31s exit0, zero errors, same13 historical warnings;
+nine files306940739 bytes, PCK268789972 bytes SHA256
+e28f5e56ef3ff4d59e72bed1a05342b8b9636a2f0b988c6992c77774b9e41735.
+Exact private four/R218/R102 stage source hashes and intended argv
+verified, not actual browser run. No new raster screenshot, physical
+iPhone test or public deployment; no private389/practice Web
+admission and no R102 save/research admission. No asset deletion or
+downgrade.

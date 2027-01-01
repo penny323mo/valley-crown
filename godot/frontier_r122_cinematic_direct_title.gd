@@ -101,6 +101,12 @@ func _safe_logical()->Dictionary:
 			var z:Vector2=inv*Vector2(native.end)
 			var physical:=Rect2(a,z-a)
 			if physical.has_area() and safe.intersects(physical):safe=safe.intersection(physical)
+	# Headless tests use the actual window dimensions and stretch viewport,
+	# not a claim of device safe-area or physical CSS measurement.
+	elif DisplayServer.get_name()=="headless" and not OS.has_feature("web"):
+		var physical_size:=Vector2(get_window().size)
+		if bounds.has_area() and physical_size.x>0. and physical_size.y>0.:
+			px_per_logical=minf(physical_size.x/bounds.size.x,physical_size.y/bounds.size.y)
 	elif OS.has_feature("web"):
 		# Read only actual canvas DOM geometry and CSS safe insets; no
 		# page navigation, storage, input dispatch or game state.
@@ -232,6 +238,11 @@ func _r306_layout_battlefield(area:Dictionary)->bool:
 		var fh:=minf(source_size.y,source_size.x*size.y/size.x)
 		var cx:=source_size.x*.83 if portrait else source_size.x*.5
 		fallback_atlas.region=Rect2(Vector2(clampf(cx-fw*.5,0.,source_size.x-fw),(source_size.y-fh)*.5),Vector2(fw,fh))
+	if landscape_rail:
+		var chart_x:float=deck_x+deck_w+gap*2.
+		var chart_top:float=safe.position.y+h*.32
+		var chart_bottom:float=art_mark.position.y-gap
+		r158_modes.place_selected_chart(self,Rect2(chart_x,chart_top,safe.end.x-chart_x,maxf(0.,chart_bottom-chart_top)),safe)
 	set_meta("r122_title_layout",{"actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"portrait":portrait,"actual_web_css_measured":area.actual_web_css_measured,"logical_target_minimum":touch,"actual_geometry_hold":false,"one_direct_start_button":title_new.pressed.get_connections().size()==1,"default_four_start":r158_modes.chosen==4,"records_secondary":true,"r158_inline_mode_layout":true,"r306_single_native_battlefield_deck":true,"r306_columns":spec.columns,"native_cinematic_rail":landscape_rail,"physical_text_scale":text_scale})
 	if is_instance_valid(records_modal):_layout_records()
 	return true
@@ -308,17 +319,31 @@ func _r318_layout_command_rail(area:Dictionary)->bool:
 		var source_size:=fallback_source.get_size()
 		var fw:=minf(source_size.x,source_size.y*size.x/size.y);var fh:=minf(source_size.y,source_size.x*size.y/size.x)
 		fallback_atlas.region=Rect2(Vector2((source_size.x-fw)*.5,(source_size.y-fh)*.5),Vector2(fw,fh))
+	# Lower-right chart occupies only previously unused art area; preserve all current controls.
+	var chart_x:float=x+rail_w+gap*2.
+	var chart_top:float=safe.position.y+h*.32
+	var chart_bottom:float=art_mark.position.y-gap
+	r158_modes.place_selected_chart(self,Rect2(chart_x,chart_top,safe.end.x-chart_x,maxf(0.,chart_bottom-chart_top)),safe)
 	set_meta("r122_title_layout",{"actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"portrait":false,"actual_web_css_measured":area.actual_web_css_measured,"logical_target_minimum":touch,"actual_geometry_hold":false,"one_direct_start_button":title_new.pressed.get_connections().size()==1,"default_four_start":r158_modes.chosen==4,"records_secondary":true,"r158_inline_mode_layout":true,"r306_single_native_battlefield_deck":true,"r306_columns":2 if compact_practice else 1,"native_cinematic_rail":true,"r318_native_command_rail":true,"r318_native_practice_grid":compact_practice,"r318_actual_right_clear_fraction":(safe.end.x-(x+rail_w))/w,"physical_text_scale":scale})
 	if is_instance_valid(records_modal):_layout_records()
 	return true
 
+var r414_previous_landscape:=false
 func _layout():
+	r158_modes.hide_selected_chart()
 	layout_waiting=false
 	if not is_inside_tree() or size.x<=0. or size.y<=0. or not is_instance_valid(title_new):return
 	var area:=_safe_logical()
 	var safe:Rect2=area.rect
 	if not safe.has_area():return
+	# Rotation can leave old portrait min-size caches until controls have
+	# completed a layout. At most one deferred retry after orientation
+	# change; no polling/recursion and no extra game state or route.
+	var landscape_now:bool=size.x>=size.y*1.18
+	var returned_landscape:bool=landscape_now and not r414_previous_landscape
+	r414_previous_landscape=landscape_now
 	if _r318_layout_command_rail(area):return
+	if returned_landscape:_request_layout.call_deferred()
 	if _r306_layout_battlefield(area):return
 	# Reset derived title appearance on fallback/resize; no stale alpha or
 	# font scaling leaks into the original single-mode route.

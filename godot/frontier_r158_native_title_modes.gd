@@ -2,6 +2,7 @@ extends RefCounted
 ## Native title presentation only. The existing router's current immutable
 ## admitted rows are the sole source of alternate modes. Standalone four
 ## player title remains one original request_lab_new(4,true) action.
+const OpenlandsGeometry=preload("res://frontier_v15_civic_crossroads_geometry.gd")
 const ROUTER_PATH="/root/R121NativeMatchRouter"
 const ROUTER_SCRIPT="res://frontier_r121_native_match_router.gd"
 const LARGE_MODE:=106
@@ -38,40 +39,49 @@ class ModeAtlas extends Control:
 	var hex_shape:=false
 	var authored_positions:Array=[]
 	var authored_flags:Array=[]
+	var chart_detail:=false
 	func _draw():
 		var r:=Rect2(Vector2(5,4),size-Vector2(10,8))
 		if r.size.x<25. or r.size.y<20.:return
-		draw_rect(r,Color("#24382d"))
 		var c:=r.get_center()
+		# Equal world units on both axes: never stretch a square or hex
+		# to the aspect of its title row. Markers are a map key, not pixels.
+		var factor:=minf(r.size.x*.46,r.size.y*(.46/.8660254 if hex_shape else .46))
+		var poly:=PackedVector2Array()
 		if hex_shape:
-			var poly:=PackedVector2Array()
 			for k:int in range(6):
 				var q:float=float(k)*TAU/6.
-				poly.append(c+Vector2(cos(q)*r.size.x*.44,sin(q)*r.size.y*.44))
-			draw_colored_polygon(poly,Color("#354a36"))
-			poly.append(poly[0]);draw_polyline(poly,Color("#a18a55"),1.5,true)
+				poly.append(c+Vector2(cos(q),sin(q))*factor)
 		else:
-			draw_rect(r.grow(-3),Color("#40513b"))
-			draw_rect(r.grow(-3),Color("#a18a55"),false,1.5)
-		draw_line(c-Vector2(0,r.size.y*.38),c+Vector2(0,r.size.y*.38),Color("#c7b17c80"),1.,true)
-		var radius:float=clampf(minf(r.size.x,r.size.y)*.075,3.,6.)
+			for v:Vector2 in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:poly.append(c+v*factor)
+		if chart_detail:draw_rect(r,Color("#101b17dc"))
+		draw_colored_polygon(poly,Color("#293e30"))
+		poly.append(poly[0]);draw_polyline(poly,Color("#a18a55"),1.5,true)
+		var radius:float=clampf(factor*.10,2.2,9. if chart_detail else 5.)
 		if authored_positions.size()==seat_count:
-			for f:Vector2 in authored_flags:
-				var at:=c+Vector2(f.x*r.size.x*.40,f.y*r.size.y*.39)
-				draw_circle(at,1.8,Color("#cdb87b"))
+			# Gold diamonds are neutral objective centres, not invented roads.
+			var d:float=clampf(factor*.042,1.35,5.)
+			for q:Vector2 in authored_flags:
+				var a:=c+q*factor
+				draw_colored_polygon(PackedVector2Array([a+Vector2(0,-d),a+Vector2(d,0),a+Vector2(0,d),a+Vector2(-d,0)]),Color("#debd7a"))
 			for row:Dictionary in authored_positions:
 				var q:Vector2=row.at
-				var p:=c+Vector2(q.x*r.size.x*.42,q.y*r.size.y*.39)
-				draw_circle(p,radius+1.,Color("#101b17"))
-				draw_circle(p,radius,Color("#80bac9") if row.team==0 else Color("#c88775"))
+				var a:=c+q*factor
+				var b:=Rect2(a-Vector2.ONE*radius,Vector2.ONE*radius*2.)
+				draw_rect(b.grow(1.),Color("#101b17"))
+				draw_rect(b,Color("#80bac9") if row.team==0 else Color("#c88775"))
+				if chart_detail:
+					draw_line(a-Vector2(radius*.55,0),a+Vector2(radius*.55,0),Color("#101b17"),1.5,true)
+					draw_line(a-Vector2(0,radius*.55),a+Vector2(0,radius*.55),Color("#101b17"),1.5,true)
 		else:
+			# Explicitly labelled formation-only fallback (not actual map).
 			for team:int in range(2):
 				var side:float=-1. if team==0 else 1.
 				for i:int in range(seat_count/2):
-					var step:float=(float(i+1)/float(seat_count/2+1)-.5)*r.size.y*.69
-					var p:=c+Vector2(side*r.size.x*.23,step)
-					draw_circle(p,radius+1.,Color("#101b17"))
-					draw_circle(p,radius,Color("#80bac9") if team==0 else Color("#c88775"))
+					var step:float=(float(i+1)/float(seat_count/2+1)-.5)*factor*1.38
+					var a:=c+Vector2(side*factor*.50,step)
+					draw_circle(a,radius+1.,Color("#101b17"))
+					draw_circle(a,radius,Color("#80bac9") if team==0 else Color("#c88775"))
 
 var r306_cards:Dictionary={}
 var r306_card_labels:Dictionary={}
@@ -209,9 +219,78 @@ func _r345_idle_status(count:int)->String:
 func _r345_is_idle(text:String)->bool:
 	return text in ["練習：較慢擴張 · 獨立核驗存檔","新戰局 · 不沿用舊存檔","本局不設存檔 · 返回主選單即結束","暫停時手動存檔 · 核驗後續玩","暫停時手動存檔 · 暫未開放續玩"]
 
+# V15 2/4 uses pure authored shape functions, not a live preview or an
+# independently copied coordinate table. Same exact square route identity,
+# authored ring/radius, seat rotation, contiguous teams and neutral formula
+# as the actual V15 setup. No setup(), terrain allocation, model or AI.
+func _square_atlas_data(count:int)->Dictionary:
+	if count not in [2,4] or not rows.has(count):return {}
+	if rows[count].geometry!=OpenlandsGeometry.OPENLANDS_IDS[count] or rows[count].identity!=EXPECTED[count].identity or rows[count].width!=EXPECTED[count].width:return {}
+	var spec:Array=OpenlandsGeometry.OPENLANDS_SPEC[count]
+	if spec[0] or spec[1]*2+1!=rows[count].width:return {}
+	var map:=OpenlandsGeometry.new()
+	map.player_count=count;map.hex=false
+	var teams: Array[int]=map.contiguous_assignment()
+	var keeps:Array[Vector2i]=[]
+	var positions:Array=[];var flags:Array=[]
+	var radius:float=float(spec[1])
+	for seat:int in count:
+		var cell:Vector2i=map.rotate(Vector2i(spec[2],0),map.seat_turns(seat))
+		keeps.append(cell)
+		positions.append({"at":Vector2(cell)/radius,"team":teams[seat]})
+	flags.append(Vector2.ZERO)
+	if count==2:
+		for y:int in [spec[3]+7,-spec[3]-7]:flags.append(Vector2(0,y)/radius)
+	else:
+		for seat:int in count:flags.append(Vector2(keeps[seat]+keeps[(seat+1)%count])*.5/radius)
+	return {"positions":positions,"flags":flags}
+
+var selected_chart:ModeAtlas
+var selected_caption:Label
+func hide_selected_chart():
+	if is_instance_valid(selected_chart):selected_chart.hide()
+	if is_instance_valid(selected_caption):selected_caption.hide()
+
+func _refresh_selected_chart():
+	if not is_instance_valid(selected_chart) or not r306_atlas.has(chosen):return
+	var source:ModeAtlas=r306_atlas[chosen]
+	selected_chart.seat_count=source.seat_count
+	selected_chart.hex_shape=source.hex_shape
+	selected_chart.authored_positions=source.authored_positions.duplicate(true)
+	selected_chart.authored_flags=source.authored_flags.duplicate()
+	selected_chart.queue_redraw()
+	selected_caption.text="%d 格 · 主城與據點示意"%rows[chosen].width
+	if source.authored_positions.size()!=source.seat_count:hide_selected_chart()
+
+# Only a roomy native command-rail region; no squeeze of existing touch
+# targets or opening a second page. In portrait/fallback the actual small
+# schematics remain on the original route buttons.
+func place_selected_chart(t,room:Rect2,safe:Rect2)->bool:
+	hide_selected_chart()
+	if not is_instance_valid(selected_chart) or not r306_atlas.has(chosen) or room.size.x<220. or room.size.y<215.:return false
+	_refresh_selected_chart()
+	if selected_chart.authored_positions.size()!=selected_chart.seat_count:return false
+	var caption_h:float=32.
+	var side:float=minf(minf(room.size.x,room.size.y-caption_h),290.)
+	var x:float=room.get_center().x-side*.5
+	var y:float=room.end.y-side-caption_h
+	t._font(selected_caption,17.)
+	if _r316_line_width(selected_caption)>side:return false
+	t._place(selected_caption,x,y+side,side,caption_h)
+	t._place(selected_chart,x,y,side,side)
+	if not safe.encloses(selected_chart.get_global_rect()) or not safe.encloses(selected_caption.get_global_rect()) or not room.encloses(selected_chart.get_global_rect()) or not room.encloses(selected_caption.get_global_rect()):return false
+	for b:Control in [t.title_new,t.records_button,t.lab_status,t.art_mark,t.build_mark]:
+		if b.visible and (b.get_global_rect().intersects(selected_chart.get_global_rect()) or b.get_global_rect().intersects(selected_caption.get_global_rect())):return false
+	for card:Control in r306_cards.values():
+		if card.visible and (card.get_global_rect().intersects(selected_chart.get_global_rect()) or card.get_global_rect().intersects(selected_caption.get_global_rect())):return false
+	selected_chart.show();selected_caption.show();return true
+
 func _r306_mount_cards(t):
 	var map_data:=_r306_map_data()
 	var large_data:=_large_map_data()
+	selected_chart=ModeAtlas.new();selected_chart.name="R414SelectedStrategicAtlas";selected_chart.chart_detail=true;selected_chart.mouse_filter=Control.MOUSE_FILTER_IGNORE;t.add_child(selected_chart)
+	selected_caption=_r306_label(t,t,"",Color("#f1d8a4"));selected_caption.name="R414SelectedStrategicCaption";selected_caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	hide_selected_chart()
 	for count:int in mode_keys():
 		var card:Control=buttons.get(count)
 		if card==null:
@@ -231,6 +310,9 @@ func _r306_mount_cards(t):
 		card.hide()
 		r306_cards[count]=card
 		var atlas:=ModeAtlas.new();atlas.name="R306StaticModeAtlas";atlas.mouse_filter=Control.MOUSE_FILTER_IGNORE;atlas.seat_count=6 if count in [LARGE_MODE,LARGE_SAVE_MODE,PRACTICE_MODE] else count;atlas.hex_shape=count in [6,LARGE_MODE,LARGE_SAVE_MODE,PRACTICE_MODE]
+		if count in [2,4]:
+			var square:=_square_atlas_data(count)
+			if not square.is_empty():atlas.authored_positions=square.positions;atlas.authored_flags=square.flags
 		if count in [6,PRACTICE_MODE] and r306_map_source_authenticated:atlas.authored_positions=map_data.positions;atlas.authored_flags=map_data.flags
 		if count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated:atlas.authored_positions=large_data.positions;atlas.authored_flags=large_data.flags
 		card.add_child(atlas);r306_atlas[count]=atlas
@@ -238,9 +320,10 @@ func _r306_mount_cards(t):
 		var spec:String=("%d 格 · %d 名電腦"%[rows[count].width,rows[count].count-1]) if rows.has(count) else "未開放"
 		var save:String=_r345_save_indicator(count)
 		var state:String="未開放" if not rows.has(count) else ("已選" if count==chosen else "可開始")
-		r306_card_labels[count]=[_r306_label(t,card,EXPECTED[count].label,Color("#f3dfae")),_r306_label(t,card,name,Color("#e0e6d6")),_r306_label(t,card,spec,Color("#bdc6af")),_r306_label(t,card,save+" · "+state if rows.has(count) else state,Color("#d3b77a")),_r306_label(t,card,"主城與據點示意" if (count in [6,PRACTICE_MODE] and r306_map_source_authenticated) or (count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated) else "隊伍編制示意",Color("#b3c0ab"))]
+		r306_card_labels[count]=[_r306_label(t,card,EXPECTED[count].label,Color("#f3dfae")),_r306_label(t,card,name,Color("#e0e6d6")),_r306_label(t,card,spec,Color("#bdc6af")),_r306_label(t,card,save+" · "+state if rows.has(count) else state,Color("#d3b77a")),_r306_label(t,card,"主城與據點示意" if atlas.authored_positions.size()==atlas.seat_count else "隊伍編制示意",Color("#b3c0ab"))]
 
 func _r306_refresh_cards():
+	_refresh_selected_chart()
 	for count:int in r306_card_labels:
 		var labels:Array=r306_card_labels[count]
 		labels[3].text=(_r345_save_indicator(count)+" · "+("已選" if count==chosen else "可開始")) if rows.has(count) else "未開放"
@@ -278,10 +361,11 @@ const R323_ATLAS_MIN_WIDTH:=37.
 const R323_ATLAS_MIN_HEIGHT:=30.
 
 func _r323_atlas_source_kind(count:int)->String:
+	if count in [2,4] and r306_atlas.has(count) and r306_atlas[count].authored_positions.size()==count:return "source_derived_keep_and_objective_positions"
 	return "authenticated_static_keep_and_objective_positions" if (count in [6,PRACTICE_MODE] and r306_map_source_authenticated) or (count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated) else "team_formation_only"
 
 func _r323_set_caption(label:Label,count:int):
-	label.text="主城與據點示意" if (count in [6,PRACTICE_MODE] and r306_map_source_authenticated) or (count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated) else "隊伍編制示意"
+	label.text="主城與據點示意" if _r323_atlas_source_kind(count)!="team_formation_only" else "隊伍編制示意"
 
 func _r323_clear_native_button_ink(b:Button):
 	for key:String in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color","font_disabled_color","font_outline_color"]:b.add_theme_color_override(key,Color.TRANSPARENT)
@@ -462,7 +546,7 @@ func r306_place(t,area:Rect2,spec:Dictionary,gap:float,minimum:float,safe:Rect2)
 			var state_h:float=_r316_line(t,labels[3],13.,inner_w)
 			var caption_h:float=_r316_line(t,labels[4],12.,inner_w)
 			if _r316_line_width(labels[4])>inner_w:
-				labels[4].text="據點示意" if (count in [6,PRACTICE_MODE] and r306_map_source_authenticated) or (count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated) else "編制示意"
+				labels[4].text="據點示意" if _r323_atlas_source_kind(count)!="team_formation_only" else "編制示意"
 				caption_h=_r316_line(t,labels[4],12.,inner_w)
 			var name_y:float=pad+title_h+caption_gap
 			var top:float=name_y+name_h+caption_gap
@@ -498,7 +582,7 @@ func r306_place(t,area:Rect2,spec:Dictionary,gap:float,minimum:float,safe:Rect2)
 			var state_h:float=_r316_line(t,labels[3],12.,tw)
 			var caption_h:float=_r316_line(t,labels[4],12.,aw)
 			if _r316_line_width(labels[4])>aw:
-				labels[4].text="據點示意" if (count in [6,PRACTICE_MODE] and r306_map_source_authenticated) or (count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated) else "編制示意"
+				labels[4].text="據點示意" if _r323_atlas_source_kind(count)!="team_formation_only" else "編制示意"
 				caption_h=_r316_line(t,labels[4],12.,aw)
 			var cy:float=card_h-pad-caption_h
 			var caption_fits:bool=_r316_line_width(labels[4])<=aw and cy-pad-caption_gap>=R323_ATLAS_MIN_HEIGHT
@@ -745,4 +829,4 @@ func receipt()->Dictionary:
 			if not is_instance_valid(b) or not b.is_visible_in_tree():continue
 			var r:Rect2=b.get_global_rect()
 			visible.append({"count":rows[n].count,"mode_key":n,"rect":[r.position.x,r.position.y,r.size.x,r.size.y],"enabled":not b.disabled,"actual_selected":b.button_pressed,"actual_pressed_connections":b.pressed.get_connections().size()})
-	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":int(rows[chosen].count) if rows.has(chosen) else chosen,"actual_selected_mode":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":int(rows[last_dispatch_count].count) if rows.has(last_dispatch_count) else last_dispatch_count,"actual_last_request_mode":last_dispatch_count,"large_static_map_authenticated":large_map_authenticated,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r318_native_command_rail":r318_rail_active,"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r323_actual_atlas_layout":r323_atlas_geometry.duplicate(true),"r306_actual_raster_verified":false}
+	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":int(rows[chosen].count) if rows.has(chosen) else chosen,"actual_selected_mode":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":int(rows[last_dispatch_count].count) if rows.has(last_dispatch_count) else last_dispatch_count,"actual_last_request_mode":last_dispatch_count,"large_static_map_authenticated":large_map_authenticated,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r318_native_command_rail":r318_rail_active,"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r323_actual_atlas_layout":r323_atlas_geometry.duplicate(true),"r306_actual_raster_verified":false,"r414_selected_chart":{"actual_visible":is_instance_valid(selected_chart) and selected_chart.is_visible_in_tree(),"actual_mode":chosen,"actual_keep_count":selected_chart.authored_positions.size() if is_instance_valid(selected_chart) else 0,"actual_flag_count":selected_chart.authored_flags.size() if is_instance_valid(selected_chart) else 0,"actual_rect":str(selected_chart.get_global_rect()) if is_instance_valid(selected_chart) else ""}}

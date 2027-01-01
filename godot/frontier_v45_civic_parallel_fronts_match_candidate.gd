@@ -562,3 +562,28 @@ func _route_passages(seat:int)->Dictionary:
 		if site.kind==R411_GATE and site.done and site.hp>0. and _live(site.owner) and allied(seat,site.owner) and _visible(seat,site.pos) and map.can_walk(site.pos) and blockers.has(site.pos):
 			passable[site.pos]=true
 	return passable
+
+
+# R414 exact native paid fortification maintenance. This is the existing
+# repair clock/fee/worker authority, not a separate healing mechanic.
+# Current full footprint sight, own completed living site, unloaded owned
+# worker and legal external contact are still required; gate occupancy
+# and passage permission are never altered by a repair order.
+func r414_fort_repair_kind(kind:String)->bool:
+	return kind in [R410_WALL,R411_GATE] and r410_wall_scope()
+
+func _repair_target(seat:int,kind:String,index:int)->Dictionary:
+	if kind!="facility" or index<0 or index>=sites.size() or sites[index].kind not in [R410_WALL,R411_GATE]:
+		return super._repair_target(seat,kind,index)
+	var site:Dictionary=sites[index]
+	if not r414_fort_repair_kind(site.kind) or not repair_enabled() or not _can_order(seat) or site.owner!=seat or not site.done or site.hp<=0.:return {}
+	var hp:float=_building_spec(site.kind).hp
+	if site.hp>=hp or not site_footprint(site.kind,site.pos).all(func(c):return _visible(seat,c)):return {}
+	return {"data":site,"max_hp":hp,"contacts":site_contact(site.kind,site.pos)}
+
+func r414_fort_repair_quote(seat:int,index:int)->Dictionary:
+	if index<0 or index>=sites.size() or not r414_fort_repair_kind(sites[index].kind):return {}
+	var target:=_repair_target(seat,"facility",index)
+	if target.is_empty():return {}
+	var amount:float=minf(REPAIR_HP,target.max_hp-target.data.hp)
+	return {"amount":amount,"wood":ceili(amount/REPAIR_HP_PER_WOOD),"left":target.max_hp-target.data.hp}

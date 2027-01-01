@@ -270,6 +270,38 @@ func farm_selected()->bool:
 	if not g.guild_enabled() or id<0 or id>=g.sites.size():return false
 	var s:Dictionary=g.sites[id]
 	return s.owner==view.seat and s.kind=="farm" and s.done and s.hp>0.0 and view.visible_now(s.pos) and g._visible(view.seat,s.pos)
+# Exact local human 4P/default 6P technology navigation. The ordinary
+# guild payment still takes place on an explicitly selected completed farm.
+func native_age3_navigation_scope()->bool:
+	if OS.has_feature("web") or view==null or not view.has_method("_r334_exact_native_product_count"):return false
+	var g=view.sim
+	if g==null or int(view.call("_r334_exact_native_product_count")) not in [4,6] or g.get("open_identity") not in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]:return false
+	return g.guild_enabled() and not view.title_active and not view.staff_overview and not view.match_paused and not view.orientation_suspended and not view.transition_pending and view.debrief==null and not view.match_menu_open() and not view.expanded_map_open() and view.is_processing_unhandled_input() and not view.get_viewport().gui_disable_input and g._can_order(view.seat)
+
+func native_age3_farm_target()->int:
+	if not native_age3_navigation_scope():return -1
+	var g=view.sim
+	var p:Dictionary=g.players[view.seat]
+	if p.age!=2:return -1
+	var state:Dictionary=g.guild_own_state(view.seat)
+	var best:=-1
+	var distance:=2147483647
+	for id:int in g.sites.size():
+		var site:Dictionary=g.sites[id]
+		if site.owner!=view.seat or site.kind!="farm" or not site.done or site.hp<=0. or not view.visible_now(site.pos) or not g._visible(view.seat,site.pos):continue
+		if state.guild_left>0:
+			if id==state.guild_site:return id
+			continue
+		var dist:int=g.map.distance(site.pos-p.keep)
+		if dist<distance:best=id;distance=dist
+	return best
+
+func native_age3_progress_label(state:Dictionary)->String:
+	if state.age==3:return "時代III完成\n耕作6秒"
+	if state.guild_left>0:return "時代III\n研發%d秒"%ceili(state.guild_left*Model.DT)
+	if state.crop_delivered<Model.GUILD_FOOD_REQUIRED:return "時代III\n農田交貨%d/%d"%[state.crop_delivered,Model.GUILD_FOOD_REQUIRED]
+	return "時代III\n%d鐵｜%d秒"%[Model.GUILD_COST[2],roundi(Model.GUILD_TICKS*Model.DT)]
+
 func military_selected(kind:String)->bool:
 	var g=view.sim;var id:int=view.selected_facility
 	if not CASTLE_MILITARY_QUALIFIED or not g.armory_enabled() or id<0 or id>=g.sites.size():return false
@@ -416,7 +448,9 @@ func refresh():
 		var s:Dictionary=g.guild_own_state(seat)
 		var complete:bool=s.age==3;var pending:bool=s.guild_left>0
 		var text:String="行會完成\n耕作6秒" if complete else ("行會 %d秒"%ceili(s.guild_left*Model.DT) if pending else ("行會 40鐵\n24秒" if s.crop_delivered>=Model.GUILD_FOOD_REQUIRED else "農田交貨\n%d/24糧"%s.crop_delivered))
+		if native_age3_navigation_scope():text=native_age3_progress_label(s)
 		_set_slot(0,"grand_guild",text,g.guild_available(seat,view.selected_facility) and _afford(Model.GUILD_COST),"farm")
+		if native_age3_navigation_scope():buttons[0].tooltip_text="時代III：完成農田、實際交貨%d糧、%d鐵、%d秒。已付款研究須保持原農田存活。"%[Model.GUILD_FOOD_REQUIRED,Model.GUILD_COST[2],roundi(Model.GUILD_TICKS*Model.DT)]
 		_set_slot(1,"grand_keep","回主城",true)
 	elif compact_grid_mode and not view.r348_military_command_context().is_empty():
 		# Keep existing committed hire/age progress, but no unrelated new
@@ -435,7 +469,17 @@ func refresh():
 		if g.guild_enabled():
 			var s:Dictionary=g.guild_own_state(seat)
 			var label:String="時代II %d秒"%ceili(s.age_left*Model.DT) if s.age_left>0 else ("先完成兵營" if age==1 and not g.age2_available(seat) else ("時代II\n80糧60木30鐵" if age==1 else "時代%s\n選農田研發"%["I","II","III"][age-1]))
-			_set_slot(1,"grand_age",label,g.age2_available(seat) and _afford(Model.AGE2_COST))
+			if native_age3_navigation_scope() and age==2:
+				var target:=native_age3_farm_target()
+				var progress:=native_age3_progress_label(s)
+				if target<0 and s.guild_left==0:progress="時代III\n先建可見農田"
+				elif target>=0:progress=progress.replace("時代III\n","時代III → 農田\n")
+				# Navigation only, even if the research is still locked.
+				_set_slot(1,"grand_age3_farm",progress,target>=0,"farm")
+				buttons[1].tooltip_text="前往農田；交貨%d糧後從農田研發時代III（%d鐵／%d秒）。此按鈕不付款。"%[Model.GUILD_FOOD_REQUIRED,Model.GUILD_COST[2],roundi(Model.GUILD_TICKS*Model.DT)]
+			elif native_age3_navigation_scope() and age==3:
+				_set_slot(1,"grand_age", "時代III完成",false,"farm")
+			else:_set_slot(1,"grand_age",label,g.age2_available(seat) and _afford(Model.AGE2_COST))
 		else:_set_slot(1,"grand_keep","回主城",true)
 	# Military construction has its own visible command deck. With a worker
 	# selected, the side economy actions are unrelated to that category;
@@ -492,6 +536,13 @@ func issue(action:String)->bool:
 		if worker_selected() or farm_selected() or woodlot_selected() or market_selected() or not view.pending.is_empty():return false
 		if g.hire_worker(seat):hire_snapshot=g.players[seat].worker_ids.size();view.status="主城招募中。";return true
 		return false
+	if action=="grand_age3_farm":
+		# Re-evaluate the model and selection on every actual press.
+		if not native_age3_navigation_scope() or not _actions_open() or actions[1]!=action or buttons[1].disabled or not buttons[1].is_visible_in_tree() or not view.pending.is_empty() or not view.picked_units().is_empty() or view.selected_facility>=0 or view.selected_resource>=0:return false
+		var target:=native_age3_farm_target()
+		if target<0:return false
+		view.focus=view.where(g.sites[target].pos);view.pan(Vector3.ZERO)
+		return view.select_facility(target)
 	if action=="grand_age":
 		if worker_selected() or farm_selected() or woodlot_selected() or market_selected() or not view.pending.is_empty():return false
 		if g.begin_age2(seat):age_pending=true;view.status="時代II研發中。";return true

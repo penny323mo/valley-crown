@@ -4806,13 +4806,22 @@ func refresh_paid_workcourt():
 	descriptors.sort_custom(func(a,b):return a.id<b.id)
 	terrain_art.update_paid_court(descriptors)
 
+# Exact native product mount routes. Preserve prior R102 admission bit for
+# bit, and admit only the no-argument ordinary R51 arena using the same
+# existing -Z rider/horse source. No Duel, legacy, Web or explicit pilot.
+func _native_mounted_product_scope()->bool:
+	if OS.has_feature("web") or staff_overview or sim==null or get_script()==null:return false
+	var path:String=get_script().resource_path
+	if path=="res://frontier_r46_parallel_fronts_view.gd":
+		return sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and not sim.r218_identity() and has_method("_lab_scope") and bool(call("_lab_scope"))
+	return path=="res://frontier_r51_spacing_view.gd" and OS.get_cmdline_user_args().is_empty() and sim.players.size()==4 and sim.open_identity=="v17_civic_crossroads_timber_model_4p_v1" and has_method("_lab_scope") and bool(call("_lab_scope"))
+
 # Presentation extension point: all existing routes retain this exact
 # original troop animation call unless a scoped derived view opts in.
 func present_troop(view:Node3D,a:Dictionary,_delta:float)->void:
-	# Sample the exact motion decision the native rider consumes only on
-	# the current visible R102 mounted product route. The later authored
-	# horse stage may run >100ms after this same frame's native refresh.
-	var mount_sample:bool=a.kind=="horse" and not OS.has_feature("web") and not staff_overview and get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and not sim.r218_identity() and has_method("_lab_scope") and bool(call("_lab_scope")) and a.hp>0.0 and view.visible and visible_now(a.pos)
+	# Sample the exact native rider motion decision for the same current
+	# frame's authored horse; other view stages can take >100ms.
+	var mount_sample:bool=a.kind=="horse" and _native_mounted_product_scope() and a.hp>0.0 and view.visible and visible_now(a.pos)
 	Units.update_troop(view,{"wait":a.cool,"r102_mount_frame_sample":mount_sample},view.position)
 
 func refresh(delta:float):
@@ -4823,10 +4832,9 @@ func refresh(delta:float):
 	# Exact native product routes only. Legacy/explicit Web presentation
 	# remains unchanged until its own browser qualification.
 	var worker_native_motion:bool=not OS.has_feature("web") and not staff_overview and get_script().resource_path in ["res://frontier_r51_spacing_view.gd","res://frontier_r62_duel_art_view.gd","res://frontier_r46_parallel_fronts_view.gd"] and has_method("_lab_scope") and bool(call("_lab_scope"))
-	# R102 native cavalry is authored in -Z, unlike the +Z infantry
-	# movement adapter. Restrict the corrected heading to the exact native
-	# product route, not R218, legacy or unqualified Web presentations.
-	var mounted_heading:bool=not OS.has_feature("web") and not staff_overview and get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and not sim.r218_identity() and has_method("_lab_scope") and bool(call("_lab_scope"))
+	# R102/R51 native cavalry is authored in -Z, unlike the +Z infantry
+	# movement adapter; current visible actors only.
+	var mounted_heading:bool=_native_mounted_product_scope()
 	var lazy_actors:=realm_actor_lifecycle_enabled()
 	# Before materialization or animation, use the exact existing visibility
 	# rule. Evaluate sight/ownership first, so no hidden HP/pose drives a new

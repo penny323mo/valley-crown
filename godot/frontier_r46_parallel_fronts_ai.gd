@@ -1646,6 +1646,94 @@ func _r102_recover_idle_industry(seat:int,p:Dictionary)->bool:
 	r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
 	return true
 
+# Native R102 production bottleneck: actual finite timber capacity can
+# remain positive yet be saturated/overbooked while wood bank cannot
+# fund an ordinary recruit+claim. Preserve the old emergency depletion
+# transition and all existing production/worker/repair priorities. One
+# eligible ordinary resident, paid native forestry, no new saved state.
+func _r102_sustainable_timber_offer(seat:int,p:Dictionary)->Dictionary:
+	var g=match_state
+	if _satellite_first_flag()!=0 or not _selected(seat) or p.age!=3 or p.age_ready>0 or p.guild_ready>0 or p.worker_ready>0 or g.worker_population(seat)<8:return {}
+	if g.ticks<int(r102_late_wood_due.get(seat,0)) or _home_enemy(seat,p) or satellite_expeditions.has(seat) or retained_guards.has(seat) or r165_plan.has(seat) or r102_tactical_reform.plans.has(seat) or not _r359_active_repairs(seat,p).is_empty():return {}
+	var ordinary:Dictionary=_ordinary_goal(seat,p)
+	var own:Dictionary=_current_force(seat,p);var seen:Dictionary=_visible_force(seat)
+	if ordinary.field<4 or own.spear<1 or own.bow<1 or ordinary.field-_r165_guard_ids(seat).size()<3 or seen.siege_crew>0 or (seen.bow>=2 and own.armour<2 and own.spear+own.bow+own.horse>=3):return {}
+	if _reserve_need(seat,p,ordinary.field,_farm(p),g.siege_workshop(seat)).kind!="" or budget.get(seat,[0,0,0])!=[0,0,0]:return {}
+	var hall:int=_owned_facility(seat,"barracks")
+	if hall<0 or not g.sites[hall].done or not g._live_hall_site(g.sites[hall]) or not g._visible(seat,g.sites[hall].pos):return {}
+	var before:Array=g.bank(seat)
+	# Actual W scarcity, not a speculative future shortage. Pay no wood.
+	if before[1]>=ordinary.goal[1] or _afford(p,_sum(g.unit_spec("spear").cost,g.CLAIM_PRICE)) or _afford(p,_sum(g.unit_spec("bow").cost,g.CLAIM_PRICE)):return {}
+	var work:Dictionary=parallel_growth._stock(g,seat,p)
+	if work.active<g.worker_population(seat)-2 or work.material_slots[0]<2:return {}
+	var plot:int=g.woodlot_site(seat)
+	var action:String="plant";var fee:Array=g.WOODLOT_SPEC.cost.duplicate()
+	if plot>=0:
+		var site:Dictionary=g.sites[plot]
+		if site.owner!=seat or site.hp<=0. or not site.done or not site.has("timber") or not g.site_footprint("woodlot",site.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return {}
+		var node:int=site.timber
+		if node<0 or node>=g.stock.size() or not g._visible(seat,g.stock[node].pos) or g.stock[node].owner!=seat:return {}
+		if g.stock[node].left>0:
+			if p.worker_ids.any(func(id):var a:Dictionary=g.people[id];return a.hp>0. and a.mode=="gather" and a.job==node):return {}
+			action="work";fee=[0,0,0]
+		elif g.woodlot_replant_available(seat,plot):action="reseed";fee=g.WOODLOT_REPLANT_COST.duplicate()
+		else:return {}
+	else:
+		# First finish genuinely useful finite timber capacity. The old
+		# emergency policy still owns zero-slot/fully exhausted cases.
+		if not g.woodlot_available(seat) or work.material_slots[1]<=0 or work.nodes.any(func(n):return n.material==1):return {}
+	var redundant:Array=[];var total_wood:=0
+	for id:int in p.worker_ids:
+		var a:Dictionary=g.people[id]
+		if a.hp<=0. or a.mode!="gather" or a.job<0 or a.job>=g.stock.size() or not g._visible(seat,a.pos):continue
+		var n:Dictionary=g.stock[a.job]
+		if n.owner!=seat or n.kind!=1 or n.source>=0 or n.id not in p.stocks or n.left<=0 or n.has("woodlot_site") or not g._visible(seat,n.pos):continue
+		total_wood+=1
+		var slots:int=mini(parallel_growth.HOME_NODE_WORKERS,int(n.left/parallel_growth.MIN_STOCK_PER_SLOT))
+		var assigned:int=int(work.assigned.get(n.id,0))
+		# Never steal the last finite collector or any carried/worked load.
+		if assigned>=2 and assigned>slots and a.cargo==0 and a.phase=="seek" and a.work<=0. and g.home_survey[seat].has(a.pos):redundant.append(id)
+	if total_wood<2:return {}
+	if action=="plant" and total_wood<int(work.material_slots[1]):return {}
+	var ids:Array=_idle(seat,p)
+	if ids.is_empty():ids=redundant
+	if ids.is_empty():return {}
+	var reserve:Array=_sum(_sum(ordinary.goal,g.WORKER_COST),_sum(g.WOODLOT_REPLANT_COST,g.WOODLOT_REPLANT_COST))
+	reserve[1]=before[1]
+	if fee[1]!=0 or not _afford(p,fee,reserve):return {}
+	return {"action":action,"plot":plot,"ids":ids,"fee":fee,"reserve":reserve,"bank":before,"field":ordinary.field,"wood_slots":work.material_slots[1],"actual_wood_workers":total_wood,"actual_redundant_seek_workers":redundant.duplicate()}
+
+func _r102_sustainable_timber(seat:int,p:Dictionary)->bool:
+	var g=match_state
+	var offer:Dictionary=_r102_sustainable_timber_offer(seat,p)
+	if offer.is_empty():return false
+	var info:Dictionary=offer.duplicate(true);info["r102_sustainable_timber"]=true
+	var plot:int=offer.plot
+	if offer.action=="plant":
+		# Existing full home mask, plot cursor, visible contacts, three
+		# native route attempts and ordinary transactional cost authority.
+		r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_CHECK_TICKS
+		if not _r186_try_plant(seat,p,offer.ids,offer.bank,offer.fee,offer.reserve,info):return false
+		r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
+		return true
+	var site:Dictionary=g.sites[plot]
+	var node:int=site.timber
+	if offer.action=="work":
+		for id:int in offer.ids.slice(0,R186_FORESTRY_NATIVE_ATTEMPTS):
+			if not g.gather(seat,id,node):continue
+			_op_record(seat,"r102_sustainable_woodlot_work",node,id)
+			r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_CHECK_TICKS
+			return true
+		return false
+	var mask:Array=g.site_footprint("woodlot",site.pos)
+	r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_CHECK_TICKS
+	for id:int in offer.ids.slice(0,R186_FORESTRY_NATIVE_ATTEMPTS):
+		if not g.replant_woodlot(seat,id,plot):continue
+		_r186_paid_forestry(seat,"r186_paid_woodlot_reseed",plot,id,offer.bank,offer.fee,offer.reserve,info,mask,int(g.stock[node].generation))
+		r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
+		return true
+	return false
+
 func _r102_late_force(seat:int,p:Dictionary)->bool:
 	var g=match_state
 	if _satellite_first_flag()!=0 or not _selected(seat) or p.age!=3 or p.age_ready>0 or p.guild_ready>0 or g.worker_population(seat)<8 or p.worker_ready>0:return false
@@ -1958,6 +2046,7 @@ func _economy(seat:int,p:Dictionary)->void:
 		if _r102_second_farm(seat,p):return
 		if _r102_late_managed_replant(seat,p):return
 		if _r102_recover_idle_industry(seat,p):return
+		if _r102_sustainable_timber(seat,p):return
 		if _r102_late_wood(seat,p):return
 		if _r102_late_force(seat,p):return
 		if _r102_paid_research(seat,p):return

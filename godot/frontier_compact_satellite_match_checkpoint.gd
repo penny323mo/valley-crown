@@ -233,7 +233,9 @@ func _validate_actors(g,d:Dictionary,memberships:Dictionary)->bool:
 			elif r.kind=="facility":
 				if not _index(r.target,d.sites):return _bad("repair_site")
 				var s:Dictionary=d.sites[r.target]
-				if s.owner!=a.seat or (s.kind not in ["housing","farm","market","siege_workshop","watchtower","woodlot","storehouse"] and not g._combat_hall(s.kind)) or not s.done or s.hp<=0 or s.hp>=g._building_spec(s.kind).hp:return _bad("repair_target")
+				var fort:bool=g.has_method("r414_fort_repair_kind") and g.r414_fort_repair_kind(s.kind)
+				if s.owner!=a.seat or (s.kind not in ["housing","farm","market","siege_workshop","watchtower","woodlot","storehouse"] and not g._combat_hall(s.kind) and not fort) or not s.done or s.hp<=0 or s.hp>=g._building_spec(s.kind).hp:return _bad("repair_target")
+				if fort and not a.goal in g.site_contact(s.kind,s.pos):return _bad("r414_fort_repair_goal")
 				if s.kind=="storehouse" and not a.goal in g.site_contact(s.kind,s.pos):return _bad("v5_storehouse_repair_goal")
 			else:return _bad("repair_kind")
 		elif a.mode=="repair":return _bad("repair_missing")

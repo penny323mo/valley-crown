@@ -105,7 +105,7 @@ func restore_model(text:String)->Dictionary:
 	# Exact inherited validation calls the V5-specific site/actor additions.
 	if not _validate(candidate,d):return _fail(error)
 	if d.has("research_r401") and not _r401_validate_research(candidate,d):return _fail(error)
-	if not _r410_validate_walls(candidate,d) or not _r411_validate_gates(candidate,d):return _fail(error)
+	if not _r410_validate_walls(candidate,d) or not _r411_validate_gates(candidate,d) or not _r414_validate_repairs(candidate,d):return _fail(error)
 	# A Crossroads ridge is immutable, unlike temporary sites and depleted stocks.
 	# No valid historical actor route, pose or foundation can intersect it.
 	for actor:Dictionary in d.people.values():
@@ -227,4 +227,20 @@ func _r411_validate_gates(g,d:Dictionary)->bool:
 	if ids.is_empty():return not d.has("gate_r411_v1") or _bad("r411_gate_empty_marker")
 	var marker:Variant=d.get("gate_r411_v1")
 	if not marker is Dictionary or not _keys(marker,["profile","sites"]) or marker.profile!="native_r102_gate_axis0_direct_move" or marker.sites!=ids:return _bad("r411_gate_marker")
+	return true
+
+
+# Keep the existing repair_order wire object; reject forged fort targets
+# and duplicate active workers under exact R102 rules. An interrupted
+# future path may be blocked, but its normal endpoint must be contact.
+func _r414_validate_repairs(g,d:Dictionary)->bool:
+	var assigned:Dictionary={}
+	for a:Dictionary in d.people.values():
+		var order:Dictionary=a.get("repair_order",{})
+		if order.is_empty() or order.kind!="facility":continue
+		var index:int=order.target
+		var site:Dictionary=d.sites[index]
+		if site.kind not in [Pocket.R410_WALL,Pocket.R411_GATE]:continue
+		if not g.r414_fort_repair_kind(site.kind) or not g.repair_enabled() or a.hp<=0. or d.players[a.seat].hp<=0. or site.owner!=a.seat or not site.done or site.hp<=0. or assigned.has(index) or not a.goal in g.site_contact(site.kind,site.pos):return _bad("r414_fort_repair_authority")
+		assigned[index]=a.id
 	return true
