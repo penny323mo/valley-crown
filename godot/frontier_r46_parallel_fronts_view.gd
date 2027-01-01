@@ -16,6 +16,13 @@ const R142HD=preload("res://frontier_r70_native_four_hd.gd")
 var r70_native_hd=R142HD.new() # texture loader only; no 4P ground/keep method
 var r142_ground=R142Ground.new()
 var r142_keep=R142Keep.new()
+const R114SixMarket=preload("res://frontier_r114_authored_market.gd")
+const R116SixMarketHD=preload("res://frontier_r116_market_hd.gd")
+var r114_authored_market=R114SixMarket.new()
+var r116_market_hd=R116SixMarketHD.new()
+
+func r116_native_six_market_mode()->bool:return r114_authored_market.native_six(self)
+
 const R301HUD=preload("res://frontier_r301_six_native_hud.gd")
 var r301_battle_hud
 const SelectedPaidQueue=preload("res://frontier_r147_native_paid_work_cues.gd")
@@ -147,6 +154,11 @@ func _process(delta:float):
 		var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
 		if is_instance_valid(router):router.r328_publish_current_six(self)
 	_r328_publish_current_aim()
+	# Retire these optional own current-only market visuals even if a
+	# later stage owns this frame. The retained original query is restored
+	# before any other art work can return early.
+	r116_market_hd.retire_six(self)
+	r114_authored_market.retire_six(self)
 	# One newly authorised ridge texture frame, never alongside later
 	# optional actor art. Simulation/input refresh already completed.
 	if r142_ground.r373_tick(self):return
@@ -156,6 +168,12 @@ func _process(delta:float):
 	r366_horse.tick_six(self)
 	_r356_tick()
 	r159_six_archer.tick(self,true)
+	# Both are optional one-market native art jobs after gameplay/input.
+	var art_frame:int=Engine.get_process_frames()
+	var market_busy:bool=art_frame in [r142_keep.r296_frame,r293_woodland.forest_work_frame,r316_worker.r316_last_frame,r359_spear.r359_last_frame,r366_horse.r366_last_frame,r356_last_frame,r159_six_archer.frame]
+	r114_authored_market.tick(self,market_busy)
+	r116_market_hd.tick(self,market_busy)
+
 
 # R356 source-authenticated own paid house work presentation. Original
 # native site remains sole authority. Cap three current unfinished houses;
@@ -784,7 +802,7 @@ func _show_lab_menu():
 	selected_paid_queue.reset()
 	_r272_release_route_hold();r272_route_release.clear()
 	_r402_release_route_hold();r402_route_release.clear()
-	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r116_market_hd.reset();r114_authored_market.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
 	r86_tactical_camera_receipt.clear()
 	set_process(false)
 	lab_ready=false;title_active=true;lab_count=0;lab_wide=false;lab_new_pending=false;transition_pending=false
@@ -935,6 +953,8 @@ func _publish_web_readback():
 		result["r366_native_six_authored_cavalry"]=r366_horse.six_receipt(self)
 		result["r159_native_six_archer_wool"]=r159_six_archer.receipt(self,true)
 		result["r350_native_home_ore"]=r350_six_ore_receipt()
+		result["native_authored_market"]=r114_authored_market.receipt(self)
+		result["native_market_semantic_hd"]=r116_market_hd.receipt(self)
 		result["r356_native_paid_house_progress"]=r356_construction_receipt()
 	JavaScriptBridge.eval("window.ValleyCrownR122SixNativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
 
@@ -996,7 +1016,7 @@ func _exit_tree():
 	selected_paid_queue.reset()
 	_r272_release_route_hold()
 	_r402_release_route_hold()
-	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r116_market_hd.reset();r114_authored_market.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
 	if six_render_bridge!=null:
 		six_render_bridge.dispose();six_render_bridge=null
 	super._exit_tree()

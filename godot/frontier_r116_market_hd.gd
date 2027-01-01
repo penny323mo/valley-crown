@@ -4,6 +4,13 @@ extends RefCounted
 ## retained goods/rail material refs. 2K wood; original 1K fabric design
 ## with genuine photographic 2K detail, NOT a full 2K fabric atlas.
 const Scope=preload("res://frontier_r51_spacing_scope.gd")
+const LinenSource=preload("res://frontier_r83_native_worker_detail.gd")
+var six_linen=LinenSource.new()
+# Retain at most four exact semantic material resources while the one
+# market's render nodes retire/return. Never recycle a shader RID during
+# a deferred render-node retire; immutable source samplers stay shared.
+var six_material_cache:Dictionary={}
+func _scope(v)->bool:return Scope.active_view(v) or (v.has_method("r116_native_six_market_mode") and v.r116_native_six_market_mode())
 const TownArt=preload("res://frontier_stronghold_town_art.gd")
 const ASSET_ROOT="res://art/native-r116-market/"
 const SHADER_PATH="res://frontier_r116_market_semantic_pbr.gdshader"
@@ -37,7 +44,7 @@ func reset():
   if is_instance_valid(r.group):
    if r.group.get_parent()!=null:r.group.get_parent().remove_child(r.group)
    r.group.queue_free()
- rows.clear();attempted.clear();failures.clear();packs.clear();textures.clear();shader=null
+ rows.clear();attempted.clear();failures.clear();packs.clear();textures.clear();shader=null;six_linen.reset();six_material_cache.clear()
  fail_source="";model_id=0;last_frame=-1
 
 func _base(v,id:int)->Dictionary:
@@ -64,14 +71,14 @@ func _load_map(v,k:String,frame:int)->bool:
  # Borrow the already verified exact existing GPU resources; only if absent
  # let their existing owner do one exact pinned map decode/upload per frame.
  if p.owner=="architecture":
-  var owner=v.r82_native_architecture
+  var owner=v.r142_keep.r296_ashlar if v.r114_authored_market.native_six(v) else v.r82_native_architecture
   if not owner.textures.has(p.key):
    if owner.last_upload_frame==frame:return true
    owner.last_upload_frame=frame
    if not owner._texture(p.key):return false
   tex=owner.textures.get(p.key)
  else:
-  var owner=v.r83_worker_detail
+  var owner=six_linen if v.r114_authored_market.native_six(v) else v.r83_worker_detail
   if not owner.cloth_textures.has(p.key):
    if owner.last_load_frame==frame:return true
    owner.last_load_frame=frame
@@ -110,7 +117,10 @@ func _uv2_valid(mesh:ArrayMesh,slot:int,role_kind:String)->bool:
   if absf(a.cross(b))<0.000000001:return false
  return true
 
-func _new_mat(kind:String,prior:BaseMaterial3D)->ShaderMaterial:
+func _new_mat(kind:String,prior:BaseMaterial3D,six:bool=false)->ShaderMaterial:
+ var key:Array=[kind,prior]
+ if six and six_material_cache.has(key):return six_material_cache[key]
+ if six and six_material_cache.size()>=4:return null
  var mat:=ShaderMaterial.new()
  mat.shader=shader
  mat.set_shader_parameter("material_mode",0 if kind=="wood" else 1)
@@ -120,6 +130,7 @@ func _new_mat(kind:String,prior:BaseMaterial3D)->ShaderMaterial:
  mat.set_shader_parameter("actual_detail_colour",textures.wood_diff if kind=="wood" else textures.linen_diff)
  mat.set_shader_parameter("actual_detail_normal",textures.wood_normal if kind=="wood" else textures.linen_normal)
  mat.set_shader_parameter("actual_wood_arm",textures.wood_arm)
+ if six:six_material_cache[key]=mat
  return mat
 
 func _mat_current(m:MeshInstance3D,row:Dictionary)->bool:
@@ -134,7 +145,7 @@ func _mat_current(m:MeshInstance3D,row:Dictionary)->bool:
  if typeof(mode)!=TYPE_INT or mode!=(0 if row.kind=="wood" else 1):return false
  return mat.get_shader_parameter("original_colour")==row.diff and mat.get_shader_parameter("original_normal")==row.normal and mat.get_shader_parameter("original_arm")==row.arm and mat.get_shader_parameter("actual_detail_colour")==(textures.wood_diff if row.kind=="wood" else textures.linen_diff) and mat.get_shader_parameter("actual_detail_normal")==(textures.wood_normal if row.kind=="wood" else textures.linen_normal) and mat.get_shader_parameter("actual_wood_arm")==textures.wood_arm
 
-func _new_stall(group:Node3D,h:Node3D,old:Dictionary,p:Dictionary)->Dictionary:
+func _new_stall(group:Node3D,h:Node3D,old:Dictionary,p:Dictionary,six:bool=false)->Dictionary:
  var prior:=_prior_mat(old,p)
  if prior==null:return {}
  var pack:=packs[p.key] as PackedScene
@@ -168,7 +179,8 @@ func _new_stall(group:Node3D,h:Node3D,old:Dictionary,p:Dictionary)->Dictionary:
   # Preserve the actual R114 original material instance for goods/rail,
   # not merely a same-shaped separately imported atlas. All fabric design
   # sampler uniforms also point to that exact prior material's textures.
-  var new_mat:Material=prior if pin.kind=="retained" else _new_mat(pin.kind,prior)
+  var new_mat:Material=prior if pin.kind=="retained" else _new_mat(pin.kind,prior,six)
+  if new_mat==null:return {}
   m.set_surface_override_material(slot,new_mat)
   var row={"slot":slot,"role":original.resource_name,"kind":pin.kind,"triangles":count,"material":new_mat,"prior":prior,"diff":prior.albedo_texture,"normal":prior.normal_texture,"arm":_orm(prior),"mesh":m.mesh}
   if not _mat_current(m,row):return {}
@@ -176,7 +188,7 @@ func _new_stall(group:Node3D,h:Node3D,old:Dictionary,p:Dictionary)->Dictionary:
  if tri!=p.total or seen.size()!=3:return {}
  return {"node":m,"mesh":m.mesh,"prior_node":old_node,"prior_visible":old_node.visible,"prior_mesh":old_node.mesh,"prior_transform":old_node.global_transform,"source_sha":p.sha,"bounds":b,"surfaces":out}
 
-func _mount(base:Dictionary)->bool:
+func _mount(base:Dictionary,v)->bool:
  var g:Dictionary=base.g;var r:Dictionary=base.r
  var h:Node3D=g.holder
  var group:=Node3D.new()
@@ -184,9 +196,10 @@ func _mount(base:Dictionary)->bool:
  r.group.add_child(group);group.hide()
  var ordered:Dictionary={}
  for old:Dictionary in r.stalls:ordered[old.source_sha]=old
- var a:=_new_stall(group,h,ordered.get(ROLE_PINS[0].prior_sha,{}),ROLE_PINS[0]) if ordered.has(ROLE_PINS[0].prior_sha) else {}
- var b:=_new_stall(group,h,ordered.get(ROLE_PINS[1].prior_sha,{}),ROLE_PINS[1]) if ordered.has(ROLE_PINS[1].prior_sha) else {}
- if a.is_empty() or b.is_empty() or a.bounds.end.x+.05>b.bounds.position.x:
+ var six:bool=v.r114_authored_market.native_six(v)
+ var a:=_new_stall(group,h,ordered.get(ROLE_PINS[0].prior_sha,{}),ROLE_PINS[0],six) if ordered.has(ROLE_PINS[0].prior_sha) else {}
+ var b:=_new_stall(group,h,ordered.get(ROLE_PINS[1].prior_sha,{}),ROLE_PINS[1],six) if ordered.has(ROLE_PINS[1].prior_sha) else {}
+ if a.is_empty() or b.is_empty() or a.bounds.end.x+.05>b.bounds.position.x or (v.r114_authored_market.native_six(v) and (not v.r114_authored_market._six_fit(v,g,a.node) or not v.r114_authored_market._six_fit(v,g,b.node))):
   r.group.remove_child(group);group.queue_free();return false
  var old_nodes:Array=[{"node":a.prior_node,"was_visible":a.prior_visible},{"node":b.prior_node,"was_visible":b.prior_visible}]
  # Both source packs and all five exact shared maps confirmed before
@@ -196,17 +209,32 @@ func _mount(base:Dictionary)->bool:
  if TownArt.meshes(h)!=r.query or r.old.mesh!=r.old_mesh or r.old.transform!=r.old_transform or r.roof.mesh!=r.roof_mesh or r.roof.transform!=r.roof_transform or not base.rear.is_visible_in_tree():
   for k:Dictionary in old_nodes:k.node.visible=k.was_visible
   r.group.remove_child(group);group.queue_free();return false
- rows[h.get_instance_id()]={"group":group,"prior_nodes":old_nodes,"stalls":[a,b],"holder":h,"rear":base.rear,"rear_mesh":base.rear.mesh,"query":r.query,"cells":g.cells,"owner":g.owner,"pos":g.pos}
+ rows[h.get_instance_id()]={"group":group,"prior_nodes":old_nodes,"stalls":[a,b],"holder":h,"rear":base.rear,"rear_mesh":base.rear.mesh,"query":r.query,"cells":g.cells,"owner":g.owner,"pos":g.pos,"site":g.site}
  return true
 
-func tick(v):
- if not Scope.active_view(v):
+func retire_six(v):
+ if not v.r114_authored_market.native_six(v):return
+ for hid:int in rows.keys():
+  var r:Dictionary=rows[hid]
+  if _base(v,r.site).is_empty():
+   for k:Dictionary in r.prior_nodes:
+    if is_instance_valid(k.node):k.node.visible=k.was_visible
+   if is_instance_valid(r.group):
+    if r.group.get_parent()!=null:r.group.get_parent().remove_child(r.group)
+    r.group.queue_free()
+   rows.erase(hid);attempted.erase(hid)
+
+func tick(v,busy:bool=false):
+ if not _scope(v):
   if not rows.is_empty():reset()
   return
  if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
  if not fail_source.is_empty():return
+ var six:bool=v.r114_authored_market.native_six(v)
+ if six and (busy or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.pending.is_empty() or not v.touch.positions.is_empty()):return
  var frame:=Engine.get_process_frames()
- if frame==last_frame or frame==v.r114_authored_market.last_frame or frame==v.r82_native_architecture.last_upload_frame or frame==v.r83_worker_detail.last_load_frame:return
+ if frame==last_frame or frame==v.r114_authored_market.last_frame:return
+ if not six and (frame==v.r82_native_architecture.last_upload_frame or frame==v.r83_worker_detail.last_load_frame):return
  for id:int in range(v.sim.sites.size()):
   var base:=_base(v,id)
   if base.is_empty():continue
@@ -216,6 +244,7 @@ func tick(v):
   last_frame=frame
   for p:Dictionary in ROLE_PINS:
    if packs.has(p.key):continue
+   if six and FileAccess.get_sha256(ASSET_ROOT+p.file)!=p.sha:fail_source="exact native semantic market SHA held";return
    var pack:=ResourceLoader.load(ASSET_ROOT+p.file,"PackedScene") as PackedScene
    if pack==null:fail_source="semantic original source pack import missing "+str(p.key)
    else:packs[p.key]=pack
@@ -230,12 +259,12 @@ func tick(v):
    else:shader=sh
    return
   attempted[hid]=true
-  if not _mount(base):failures[hid]="semantic source role/UV2/actual material/retained query guard HOLD; R114 baseline retained"
+  if not _mount(base,v):failures[hid]="semantic source role/UV2/actual material/retained query guard HOLD; R114 baseline retained"
   return
 
 func receipt(v)->Dictionary:
  var actual:Array=[]
- if Scope.active_view(v):
+ if _scope(v):
   for id:int in range(v.sim.sites.size()):
    var base:=_base(v,id)
    if base.is_empty():continue

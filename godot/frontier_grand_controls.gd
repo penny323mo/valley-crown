@@ -424,11 +424,21 @@ func refresh():
 		var st:Dictionary=g.sites[view.selected_facility]
 		var ready:bool=age>=2 and _afford(Model.ARMOUR_SPEC.cost) and st.queue.size()<4 and troops<g.troop_cap(seat)
 		_set_slot(0,"grand_armour","重甲兵 55糧\n18木32鐵" if age>=2 else "重甲兵\n需時代II",ready,"armour")
+		var capacity:Dictionary=view.native_selected_train_capacity() if view.has_method("native_selected_train_capacity") else {}
+		if not capacity.get("reason","").is_empty():
+			buttons[0].text=view.unit_name("armour")+"\n"+capacity.reason
+			buttons[0].disabled=true
+			buttons[0].tooltip_text+="｜"+capacity.reason+"｜現役%d、已付排隊%d、兵額%d/%d"%[capacity.alive,capacity.queued,capacity.reserved,capacity.cap]
 		_set_slot(1,"grand_keep","回主城",true)
 	elif military_selected("siege_workshop"):
 		var st:Dictionary=g.sites[view.selected_facility]
 		var ready:bool=age==3 and _afford(Model.SIEGE_CREW_SPEC.cost) and st.queue.size()<4 and troops<g.troop_cap(seat)
 		_set_slot(0,"grand_siege_crew","攻城隊 45糧\n65木30鐵",ready,"siege_crew")
+		var capacity:Dictionary=view.native_selected_train_capacity() if view.has_method("native_selected_train_capacity") else {}
+		if not capacity.get("reason","").is_empty():
+			buttons[0].text=view.unit_name("siege_crew")+"\n"+capacity.reason
+			buttons[0].disabled=true
+			buttons[0].tooltip_text+="｜"+capacity.reason+"｜現役%d、已付排隊%d、兵額%d/%d"%[capacity.alive,capacity.queued,capacity.reserved,capacity.cap]
 		_set_slot(1,"grand_keep","回主城",true)
 	elif woodlot_selected():
 		var st:Dictionary=g.woodlot_own_state(seat)

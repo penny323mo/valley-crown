@@ -2476,25 +2476,47 @@ func set_deck_category(category:String):
 # unit that the selected hall's unchanged command authority rejects.
 # Retain the original real tile, portrait, fee row and signal. This does
 # not alter generic training, legacy routes, Web, or the model's rules.
+func native_selected_train_capacity()->Dictionary:
+	# Exact production authority: training reserves population before
+	# birth, including paid queues in every own hall, not just alive units.
+	if OS.has_feature("web") or not has_method("_r334_exact_native_product_count") or int(call("_r334_exact_native_product_count")) not in [4,6] or sim==null or sim.open_identity not in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]:return {}
+	if selected_facility<0 or selected_facility>=sim.sites.size():return {}
+	var site:Dictionary=sim.sites[selected_facility]
+	if site.owner!=seat or site.kind not in ["barracks","stable","siege_workshop"] or not site.done or site.hp<=0. or not sim._live_hall_site(site) or not visible_now(site.pos) or not sim._visible(seat,site.pos):return {}
+	var alive:=0
+	var queued:=0
+	for id:int in sim.players[seat].troop_ids:
+		if sim.people[id].hp>0.:alive+=1
+	for other:Dictionary in sim.sites:
+		if other.owner==seat:queued+=other.queue.size()
+	var cap:int=sim.troop_cap(seat)
+	var reason:=""
+	if site.queue.size()>=4:reason="隊列已滿 4/4"
+	elif alive+queued>=cap:reason="兵額已滿 %d/%d"%[alive+queued,cap]
+	return {"kind":site.kind,"alive":alive,"queued":queued,"reserved":alive+queued,"cap":cap,"hall_queue":site.queue.size(),"reason":reason}
+
 func _native_train_facility_context():
 	var exact:bool=not OS.has_feature("web") and has_method("_r334_exact_native_product_count") and int(call("_r334_exact_native_product_count")) in [4,6] and sim!=null and sim.open_identity in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]
 	var selected_kind:=""
 	if exact and selected_facility>=0 and selected_facility<sim.sites.size():
 		var site:Dictionary=sim.sites[selected_facility]
 		if site.owner==seat and site.done and site.hp>0. and visible_now(site.pos):selected_kind=site.kind
+	var capacity:=native_selected_train_capacity()
 	for i:int in training_buttons.size():
 		if i>=3:break
 		var b:Button=training_buttons[i]
 		var kind:String=["spear","bow","horse"][i]
 		var required:String=MatchModel.UNIT[kind].facility
 		var wrong:bool=not selected_kind.is_empty() and selected_kind!=required
-		if wrong:
+		var reason:String=("需"+facility_name(required)) if wrong else str(capacity.get("reason",""))
+		if not reason.is_empty():
 			if not b.has_meta("native_required_hall_previous"):
 				b.set_meta("native_required_hall_previous",{"text":b.text,"tooltip":b.tooltip_text,"disabled":b.disabled})
 			var before:Dictionary=b.get_meta("native_required_hall_previous")
-			var label:String="%s\n需%s"%[before.text,facility_name(required)]
+			var label:String="%s\n%s"%[before.text,reason]
+			var tip:String="%s｜%s"%[before.tooltip,reason]
+			if not capacity.is_empty():tip+="｜現役%d、已付排隊%d、兵額%d/%d"%[capacity.alive,capacity.queued,capacity.reserved,capacity.cap]
 			if b.text!=label:b.text=label
-			var tip:String="%s｜需%s"%[before.tooltip,facility_name(required)]
 			if b.tooltip_text!=tip:b.tooltip_text=tip
 			b.disabled=true
 		elif b.has_meta("native_required_hall_previous"):
@@ -5269,6 +5291,8 @@ func refresh_realm_card(summary:String):
 		elif premium_realm_hud() and site.kind in ["barracks","stable","siege_workshop"] and not site.queue.is_empty():
 			var head:Dictionary=site.queue[0]
 			hint_label.text="%s %d秒｜隊列 %d/4"%[unit_name(head.kind),ceili(head.left),site.queue.size()] if head.left>0. else "%s｜出兵待空地"%unit_name(head.kind)
+			var cap_info:=native_selected_train_capacity()
+			if not cap_info.is_empty():hint_label.text+="\n兵額 %d/%d（排隊%d）"%[cap_info.reserved,cap_info.cap,cap_info.queued]
 		elif site.kind=="farm" and sim.estate_enabled():
 			var crop:int=site.get("crop",-1)
 			var workers:int=sim.players[seat].worker_ids.filter(func(w):return sim.people[w].hp>0.0 and sim.people[w].mode=="gather" and sim.people[w].job==crop).size()

@@ -2768,3 +2768,40 @@ zero export errors, same13 historical warnings. All six source blobs
 manifest SHA256 `7382b7b6a5813b4e9ea427700dbb444ae8bcb63776989822f446bda43e1505a1`.
 No actual browser or physical iPhone, raster screenshot, public
 release, asset deletion or downgrade.
+
+### 2027-01-01 ninth private integration (after 99d9cfc1)
+
+- Actual normal native 4P and 6P paid selected barracks FIFO:
+  spear/bow/spear/bow, four reserved slots. The selected queue uses the
+  existing real role portraits (128/512-source dimensions), remaining
+  time, and count; noninteractive strip is inside the safe layout and
+  does not overlap command buttons. Full 4/4 disables both training
+  buttons; actual first birth reopens one slot. Global reservation 14/14
+  (13 alive + one in other hall) disables training even with funds;
+  rejected action does not charge. Ordinary paid house increases cap
+  14->20, real paid training becomes available again. Actual model
+  authority, prices and queue order unchanged.
+- Standard native6 real market: ordinary barracks70W, AgeII80F60W30I,
+  paid market90W25I at (39,-112), 19 physical footprint cells, original
+  494-triangle body/query retained until complete. Actual authored
+  9,130 source triangles, original licensed wood diffuse2048x2048 and
+  auxiliary1024 maps, original fabric2048x2052 and normal1024x1026,
+  exact original pattern/atlas preserved. Actual selection hit, roof,
+  footprint, current fog and authority unchanged. Camera away/return
+  reuses exact source materials/maps/query; semantic cache bounded4.
+  Earlier independent renderer diagnostic was fixed in this integrated
+  patch by retaining original material resources; combined rerun clean.
+
+All three combined actual native fixtures exit0, zero diagnostics;
+capacity4 log SHA256 `cb67018f9e0b9dd2825d2bae763c3d92057cb61e1e4357c38c63c82631b5af4d`,
+capacity6 `48429723e90b97cc9b690e093530460ab471f5998ba23668194a7405a7a8066c`,
+market6 `ebb6c394421cfe302dfe7b80448b8f7a2ecb47ffe873b05ed70bfcbba73f1efa`.
+Godot4.6.3 warm import exit0,13 historical duplicate UID warnings,
+zero errors. Private exact-source Web export22s exit0, nine files
+306961063 bytes, PCK268810296 bytes SHA256
+`879fc1b97571125bc08da2d5ad2e0cb52400b9a2ade83004f3550a9e44f31a05`,
+zero errors,13 historical warnings. Actual five Git source blobs before
+and after export exact; manifest SHA256
+`d6883ce95433deec59e041ec99b75e5c83566796c7de606a9e18138bae573c0e`.
+No actual browser, iPhone, raster screenshot or public deployment.
+No new assets, deletion or quality downgrade.
