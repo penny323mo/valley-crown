@@ -24,7 +24,12 @@ func _allowed(t)->bool:return t.native_practice_records_enabled() if _practice_p
 func _word(text:String)->String:return text.replace("六人","練習六人") if _practice_profile else (text.replace("六人","大型六人") if _large_profile else text)
 func _title():return host.get_ref() if host!=null else null
 func clear_choice():
-	if is_instance_valid(selected) and not selected_id.is_empty():selected.text="核驗存檔 "+selected_id.substr(0,12)
+	if is_instance_valid(selected) and not selected_id.is_empty():
+		selected.text="核驗存檔 "+selected_id.substr(0,12)
+		var t=_title()
+		if is_instance_valid(t):t.r436_row_label(selected,selected_id)
+	var title=_title()
+	if is_instance_valid(title):title.r436_clear()
 	selected=null;selected_id="";selected_sha="";selected_tick=-1;verify_ok=false
 	if is_instance_valid(continue_button):continue_button.disabled=true;continue_button.text=_word("先選擇六人存檔核驗")
 func _rows_disabled(value:bool):
@@ -49,6 +54,13 @@ func open(t):
 	continue_button.custom_minimum_size=Vector2(0,maxf(62.,44./float(t._safe_logical().px_per_logical)));continue_button.size_flags_horizontal=Control.SIZE_EXPAND_FILL
 	t.records_box.add_child(continue_button);continue_button.pressed.connect(_request_continue)
 	var scroll:=ScrollContainer.new();scroll.size_flags_vertical=Control.SIZE_EXPAND_FILL;t.records_box.add_child(scroll);t.records_body=VBoxContainer.new();t.records_body.size_flags_horizontal=Control.SIZE_EXPAND_FILL;scroll.add_child(t.records_body)
+	if not _practice_profile:t.r436_mount(107 if _large_profile else 6)
+	else:t.r436_mount(108)
+	if t.r436_mode!=0:
+		continue_button.text="先選擇存檔確認"
+		continue_button.add_theme_color_override("font_color",Color("#132016"))
+		continue_button.add_theme_stylebox_override("normal",t._button_style(Color("#d9b86f"),Color("#f0d696")))
+		continue_button.add_theme_stylebox_override("disabled",t._button_style(Color("#26372c"),Color("#6e795e")))
 	t._layout_records()
 	_refresh.call_deferred(t.records_modal.get_instance_id())
 func _current(modal_id:int)->bool:
@@ -61,9 +73,15 @@ func _refresh(modal_id:int):
 	if not ids.ok:t.records_status.text=_word("未能讀取六人本機紀錄。存檔未有改動。");return
 	if ids.ids.is_empty():t.records_status.text=_word("暫無六人存檔。進入六人戰局後，暫停時可手動新增。");continue_button.text=_word("暫無六人存檔");return
 	t.records_status.text=_word("共有 %d 個六人本機紀錄（最多8個），核驗後可續玩。")%ids.ids.size()
+	var index:int=0
 	for id:String in ids.ids:
+		index+=1
 		var b:=Button.new();b.name="NativeSixVerifyRecord_"+id;t.locale.button(b);b.text="核驗存檔 "+id.substr(0,12);b.custom_minimum_size=Vector2(0,maxf(60.,44./float(t._safe_logical().px_per_logical)));b.size_flags_horizontal=Control.SIZE_EXPAND_FILL;t.records_body.add_child(b)
+		t.r436_prepare_row(b,id,index)
 		rows[id]=b;b.pressed.connect(_verify.bind(id,b,modal_id))
+	if t.r436_mode!=0:
+		t.records_status.text="共有 %d 個存檔 · 選擇存檔確認"%ids.ids.size()
+		t._layout_records()
 func _verify(id:String,b:Button,modal_id:int):
 	if busy or not _current(modal_id) or not rows.has(id) or rows[id]!=b:return
 	clear_choice();busy=true;_rows_disabled(true)
@@ -81,7 +99,12 @@ func _finish_verify(id:String,b:Button,modal_id:int):
 		b.text="已核驗｜%02d:%02d｜%s"%[floori(seconds/60.),floori(fmod(seconds,60.)),id.substr(0,12)]
 		continue_button.disabled=false;continue_button.text=_word("繼續已核驗六人戰局")
 		t.records_status.text="存檔已核驗。撳繼續後先恢復至暫停，再撳繼續才開始計時。"
-	else:t.records_status.text=_word("未能核驗此六人存檔。未有修改或刪除。")
+		if not _practice_profile:
+			t.r436_show_verified(107 if _large_profile else 6,result,b,id)
+			if not t.r436_detail.is_empty():continue_button.text="繼續已確認戰局";t.records_status.text="已確認 · 恢復後仍然暫停"
+	else:
+		t.r436_row_label(b,id,-1,true)
+		t.records_status.text=_word("未能核驗此六人存檔。未有修改或刪除。")
 func selection_matches(id:String,sha:String,tick:int,modal_id:int,button_id:int,loading:bool)->bool:
 	var t=_title()
 	return _current(modal_id) and busy==loading and verify_ok and is_instance_valid(continue_button) and continue_button.disabled==loading and continue_button.pressed.get_connections().size()==1 and is_instance_valid(selected) and selected.get_parent()==t.records_body and selected.get_instance_id()==button_id and rows.get(id)==selected and id==selected_id and sha==selected_sha and sha.length()==64 and tick==selected_tick and tick>=0 and Slot.new(_large_profile,_practice_profile).valid_id(id)
@@ -105,5 +128,6 @@ func close():
 	if busy:return
 	var t=_title()
 	if is_instance_valid(t) and is_instance_valid(t.records_modal):
+		t.r436_clear()
 		t.remove_child(t.records_modal);t.records_modal.queue_free();t.records_modal=null
 	active=false;rows.clear();selected=null;continue_button=null;verify_ok=false

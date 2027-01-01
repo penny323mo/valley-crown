@@ -10,6 +10,7 @@ static func start(preset:String,count:int,seed:int)->Dictionary:
 	if not g.setup(6,"grand_estates_realm","stronghold","belt","plain",Scope.Model.VALLEY_COMPACT_HALL_COMBAT,0,Scope.Model.LARGE_MODEL_PROFILE if large else Scope.Model.PARALLEL_MODEL_PROFILE,Scope.Model.LARGE_MODEL_ID if large else (Scope.Model.R218_MODEL_ID if alternate else Scope.Model.PARALLEL_MODEL_ID)):
 		return {"ok":false,"error":g.open_failure}
 	g.enable_home_food_handoff(0)
+	if preset==Scope.PRESET and not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty() and not g.r420_admit_hub():return {"ok":false,"error":"native_r420_hub_scope"}
 	var bot=Scope.PracticeAI.new(g,0,seed) if practice else Scope.AI.new(g,0,seed)
 	if not (Scope.practice_controller(g,bot) if practice else Scope.controller(g,bot)):
 		return {"ok":false,"error":"parallel_exact_controller"}

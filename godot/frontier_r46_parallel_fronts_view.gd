@@ -148,6 +148,7 @@ func _r289_current_aim_ready()->bool:
 
 func _process(delta:float):
 	super._process(delta)
+	if is_instance_valid(r420_ink) and not _r420_ui_scope():r420_ink.hide()
 	# Clear while paused/menu/rotated as well; one post-refresh art pass.
 	r249_six_bow.tick_six(self,delta)
 	# Publish current native route/aim immediately after inherited native
@@ -460,8 +461,16 @@ func _r291_native_touch_state(ids:Array)->Dictionary:
 	return {"tick":sim.ticks,"picked":actual_picked,"pending":pending,"actor_rows":rows,"requested_detail_count":requested.size(),"actor_detail_limit":R291_ACTOR_DETAIL_LIMIT,"touch_count":touch.positions.size(),"captured_worker_id":int(preview_worker_tap.get("worker",-1)),"bank":sim.bank(seat),"placement_state":placement_ui_feedback.get("state",""),"placement_kind":placement_ui_feedback.get("kind",""),"selected_facility":visible_selected_facility,"current_visible_own_sites":site_rows,"site_detail_limit":R312_SITE_DETAIL_LIMIT}
 
 func _native_foundation_route()->bool:return ParallelScope.active_view(self) and sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1"
+func _native_foundation_touch_scope()->bool:
+	# Ordinary drag preview says release confirms. R420 expressly uses
+	# two taps, so never show contradictory inherited release ink.
+	return pending!=ParallelScope.Model.R420_HUB and super._native_foundation_touch_scope()
 func _native_foundation_hud():return r301_battle_hud
 func _native_foundation_reason(kind:String,center:Vector2i,ids:Array)->String:return str(_r305_open_build_reason(kind,center,ids).get("detail",""))
+
+func _input(event:InputEvent):
+	super._input(event)
+	if event is InputEventScreenTouch and is_instance_valid(r420_ink) and (r_touch_raw_ids.size()>1 or touch.cancel_until_clear):r420_ink.hide()
 
 func _unhandled_input(event:InputEvent):
 	# All old routes and all other inputs call precisely the original handler.
@@ -641,7 +650,10 @@ func _r337_direct_rally_eligible()->bool:
 	return is_instance_valid(node) and node.is_visible_in_tree()
 
 func select_facility(picked:int)->bool:
+	if picked>=0 and picked<sim.sites.size() and _r420_site(sim.sites[picked]) and (not _r420_visible_site(picked) or sim.sites[picked].owner!=seat or not sim.sites[picked].done):return false
 	var ok:bool=super.select_facility(picked)
+	if ok and _r420_site(sim.sites[picked]):
+		deck_facility_seen=picked;deck_category="train";status=_r420_local_summary(picked);refresh_deck();return true
 	if ok and r410_wall_site(sim.sites[picked]):
 		status="已選城門｜己方及盟軍通行，敵方不可通過。" if sim.sites[picked].kind==ParallelScope.Model.R411_GATE else "已選石牆｜防禦建築，沒有訓練。"
 		var repair:Dictionary=sim.r414_fort_repair_quote(seat,picked)
@@ -746,6 +758,7 @@ func player_gather(id:int,node:int)->bool:
 	return accepted
 
 func point(screen:Vector2):
+	if sim!=null and pending==ParallelScope.Model.R420_HUB:_r420_point(screen);return
 	repeated_home_work=0;newly_issued_gather=0
 	super.point(screen)
 	if repeated_home_work>0 and newly_issued_gather==0:
@@ -802,6 +815,8 @@ func r98_native_first_touch_strict_actor()->bool:
 	return ParallelScope.active_view(self) and preview_first_worker_tap_active()
 
 func _show_lab_menu():
+	if is_instance_valid(r420_ink):r420_ink.hide()
+	r420_armed_flag=-1;r420_preview_active=false;r420_preview_confirmable=false;r420_armed_model=0
 	_native_foundation_touch_hide()
 	selected_paid_queue.reset()
 	_r272_release_route_hold();r272_route_release.clear()
@@ -964,6 +979,7 @@ func _publish_web_readback():
 	JavaScriptBridge.eval("window.ValleyCrownR122SixNativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
 
 func set_match_paused(paused:bool,background:bool=false):
+	if paused and is_instance_valid(r420_ink):r420_ink.hide()
 	super.set_match_paused(paused,background)
 	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text=_native_six_pause_mode_label()
 # Legacy R334 deliberately hides unsupported rematches. Admit only the
@@ -979,6 +995,8 @@ func refresh_result():
 	if is_instance_valid(again):again.text="再戰六人前線";again.show()
 
 func command(action:String):
+	if action=="r420_hub_build":_r420_arm();return
+	if action=="r420_hub_hire":_r420_hire();return
 	if action=="r410_wall_build":_r410_arm_wall();return
 	if action=="r413_gate_build":_r413_arm_gate();return
 	if action=="rematch" and _native_r102_rematch_ready():
@@ -1068,6 +1086,10 @@ func refresh(delta:float):
 	selected_paid_queue.tick(self)
 	r142_keep.r263_tick(self)
 	_r316_update_placement_ink()
+	_r420_update_ink()
+	if pending==ParallelScope.Model.R420_HUB:
+		for node in yard_nodes:node.hide()
+	if _r420_ui_scope() and selected_facility>=0 and _r420_visible_site(selected_facility) and is_instance_valid(hint_label):hint_label.text=_r420_local_summary(selected_facility)
 
 func focus_home():
 	super.focus_home()
@@ -1200,6 +1222,7 @@ func refresh_deck():
 	r401_refresh_research_tile()
 	_r410_refresh_wall_tile()
 	_r413_refresh_gate_tile()
+	_r420_refresh_tiles()
 func r401_refresh_research_tile():
 	var row:=r401_offer()
 	if row.is_empty() or not is_instance_valid(compact_action_grid):
@@ -1302,10 +1325,13 @@ func _r410_prepare_art()->bool:
 	return ResourceLoader.exists(R410_ICON)
 
 func placement_ui_kind(kind:String)->bool:
+	if kind==ParallelScope.Model.R420_HUB:return sim!=null and sim.has_method("r420_hub_scope") and sim.r420_hub_scope()
 	return (kind in [ParallelScope.Model.R410_WALL,ParallelScope.Model.R411_GATE] and sim!=null and sim.has_method("r410_wall_scope") and sim.r410_wall_scope()) or super.placement_ui_kind(kind)
 func facility_name(kind:String)->String:
+	if kind==ParallelScope.Model.R420_HUB:return "前線村落"
 	return "石牆" if kind==ParallelScope.Model.R410_WALL else ("城門" if kind==ParallelScope.Model.R411_GATE else super.facility_name(kind))
 func compact_grid_armed_button()->Button:
+	if pending==ParallelScope.Model.R420_HUB and is_instance_valid(r420_build_button):return r420_build_button
 	if pending==ParallelScope.Model.R411_GATE and is_instance_valid(r413_gate_button):return r413_gate_button
 	if pending==ParallelScope.Model.R410_WALL and is_instance_valid(r410_wall_button):return r410_wall_button
 	return super.compact_grid_armed_button()
@@ -1366,6 +1392,10 @@ func _r410_wall_hit(i:int,ground:Vector3,ray:Vector3)->bool:
 
 func facility_at(ground:Vector3,ray:Vector3)->int:
 	var prior:int=super.facility_at(ground,ray)
+	if prior>=0 and _r420_site(sim.sites[prior]) and not _r420_hit(prior,ground,ray):prior=-1
+	for i:int in sim.sites.size():
+		if sim.sites[i].owner==seat and sim.sites[i].done and _r420_hit(i,ground,ray):
+			if prior<0 or where(sim.sites[i].pos).distance_squared_to(ground)<where(sim.sites[prior].pos).distance_squared_to(ground):prior=i
 	for i:int in sim.sites.size():
 		var s:Dictionary=sim.sites[i]
 		if s.owner==seat and s.done and _r410_wall_hit(i,ground,ray):
@@ -1374,11 +1404,15 @@ func facility_at(ground:Vector3,ray:Vector3)->int:
 func hostile_tower_at(ground:Vector3,ray:Vector3)->int:
 	var prior:int=super.hostile_tower_at(ground,ray)
 	for i:int in sim.sites.size():
+		if not sim.allied(seat,sim.sites[i].owner) and _r420_hit(i,ground,ray):
+			if prior<0 or where(sim.sites[i].pos).distance_squared_to(ground)<where(sim.sites[prior].pos).distance_squared_to(ground):prior=i
+	for i:int in sim.sites.size():
 		var s:Dictionary=sim.sites[i]
 		if not sim.allied(seat,s.owner) and _r410_wall_hit(i,ground,ray):
 			if prior<0 or where(s.pos).distance_squared_to(ground)<where(sim.sites[prior].pos).distance_squared_to(ground):prior=i
 	return prior
 func r410_present_wall_site(i:int)->bool:
+	if _r420_present(i):return true
 	var s:Dictionary=sim.sites[i]
 	if not r410_wall_site(s):return false
 	# Current full visibility only. Never update an unseen hostile wall or
@@ -1513,3 +1547,224 @@ func try_context_repair(kind:String,target:int)->bool:
 	var prefix:String="村民出發維修" if status.begins_with("村民出發維修") else "維修中"
 	status="%s：3秒+%d耐久、%d木。"%[prefix,ceili(quote.amount),quote.wood]
 	return ok
+
+# R420 native-only explicit two-stage placement: choose an actual visible
+# own secure outer flag, then preview an exact native footprint. Second
+# tap on that same cell performs one original paid model command.
+var r420_build_button:Button
+var r420_local_button:Button
+var r420_armed_model:int=0
+var r420_armed_flag:int=-1
+var r420_preview_cell:=Vector2i.ZERO
+var r420_preview_active:=false
+var r420_preview_confirmable:=false
+var r420_ink:R316PlacementInk
+
+func _r420_ui_scope()->bool:
+	return _r410_ui_scope() and sim.has_method("r420_hub_scope") and sim.r420_hub_scope() and not r_native_six_practice_mode() and not staff_overview
+
+func _r420_site(s:Dictionary)->bool:
+	return sim!=null and sim.has_method("r420_hub_scope") and sim.r420_hub_scope() and s.kind==ParallelScope.Model.R420_HUB
+
+func _r420_visible_site(i:int)->bool:
+	if i<0 or i>=sim.sites.size():return false
+	var s:Dictionary=sim.sites[i]
+	return _r420_site(s) and s.hp>0. and _r410_wall_full_sight(s)
+
+func _r420_founders(flag:int=-1)->Array:
+	var ids:Array=[]
+	for id:int in picked_units():
+		var a:Dictionary=sim._actor(seat,id,true)
+		if a.is_empty() or a.mode=="build" or a.cargo!=0 or not visible_now(a.pos) or not sim._visible(seat,a.pos):continue
+		if flag>=0 and sim.map.distance(a.pos-sim.outposts[flag].pos)>sim.R420_FOUNDER_RADIUS:continue
+		ids.append(id)
+	return ids
+
+func _r420_flag_visible_secure(flag:int)->bool:
+	return flag>0 and flag<sim.outposts.size() and visible_now(sim.outposts[flag].pos) and sim._visible(seat,sim.outposts[flag].pos) and sim._r420_secure(seat,flag)
+
+func _r420_build_reason()->String:
+	if sim.players[seat].age<2:return "需第二時代"
+	if not sim._r420_slot(seat):return "已有村落／舊址未確認"
+	if _r420_founders().is_empty():return "選未載貨村民"
+	if not range(1,sim.outposts.size()).any(func(f):return _r420_flag_visible_secure(f) and not _r420_founders(f).is_empty()):return "村民須靠近己方安全外圍據點"
+	if not range(3).all(func(k):return sim.bank(seat)[k]>=sim.R420_HUB_SPEC.cost[k]):return "資源不足"
+	return ""
+
+func _r420_local_reason(i:int)->String:
+	if not _r420_visible_site(i) or sim.sites[i].owner!=seat:return "村落不可用"
+	var s:Dictionary=sim.sites[i]
+	if not s.done:return "建造中"
+	var row:Dictionary=sim.r420_hubs.get(i,{})
+	if row.is_empty():return "村落資料不可用"
+	if not _r420_flag_visible_secure(row.flag):return "據點受爭奪／失去控制或視野"
+	if not row.local.is_empty():return "已有付費隊列"
+	if sim.worker_population(seat)+int(sim.players[seat].worker_ready>0)+sim._r420_pending(seat)>=sim.worker_cap(seat):return "全局村民人口已預留滿"
+	if not range(3).all(func(k):return sim.bank(seat)[k]>=sim.WORKER_COST[k]):return "資源不足"
+	return ""
+
+func _r420_local_summary(i:int)->String:
+	if not _r420_visible_site(i) or sim.sites[i].owner!=seat:return ""
+	var row:Dictionary=sim.r420_hubs.get(i,{})
+	if row.is_empty():return ""
+	var population:String="村民 %d/%d（待訓 %d）"%[sim.worker_population(seat),sim.worker_cap(seat),int(sim.players[seat].worker_ready>0)+sim._r420_pending(seat)]
+	if not row.local.is_empty():
+		var q:Dictionary=row.local
+		var detail:String="待空位／人口" if q.left==0 else ("已付費｜餘%d秒"%ceili(q.left*sim.DT))
+		if not _r420_flag_visible_secure(row.flag):detail="據點不安全｜隊列暫停"
+		return population+"｜"+detail
+	var reason:String=_r420_local_reason(i)
+	return population+("｜可訓練" if reason.is_empty() else "｜"+reason)
+
+func _r420_refresh_tiles():
+	var changed:=false
+	var active:bool=_r420_ui_scope() and is_instance_valid(compact_action_grid)
+	var armed:bool=active and pending==ParallelScope.Model.R420_HUB
+	var want_build:bool=active and deck_category=="build" and selected_facility<0 and (armed or picked_units().any(func(id):return not sim._actor(seat,id,true).is_empty()))
+	if want_build:
+		if not is_instance_valid(r420_build_button):
+			r420_build_button=order_button("前線村落","r420_hub_build","res://ui/house.svg")
+			r420_build_button.name="R420HubBuild";r420_build_button.custom_minimum_size=Vector2(148,116)
+			bind_command_price(r420_build_button,ParallelScope.Model.R420_HUB,sim.R420_HUB_SPEC.cost)
+			compact_grid_add(r420_build_button,compact_action_grid);changed=true
+		var reason:String=_r420_build_reason()
+		r420_build_button.text="取消村落" if armed else ("前線村落" if reason.is_empty() else "前線村落\n"+reason)
+		r420_build_button.tooltip_text="50糧70木20鐵｜18秒｜每人一座｜先選安全外圍據點，再預覽地基並確認。"
+		r420_build_button.disabled=not armed and (not pending.is_empty() or not reason.is_empty())
+		if not r420_build_button.visible:r420_build_button.show();changed=true
+	elif is_instance_valid(r420_build_button) and r420_build_button.visible:r420_build_button.hide();changed=true
+	var want_local:bool=active and pending.is_empty() and selected_facility>=0 and _r420_visible_site(selected_facility) and sim.sites[selected_facility].owner==seat and sim.sites[selected_facility].done and deck_category=="train"
+	if want_local:
+		# Existing military buttons must not pretend to train at this hub.
+		for b:Button in training_buttons:b.hide()
+		if not is_instance_valid(r420_local_button):
+			r420_local_button=order_button("訓練村民","r420_hub_hire","res://ui/house.svg")
+			r420_local_button.name="R420LocalWorker";r420_local_button.custom_minimum_size=Vector2(156,116)
+			bind_command_price(r420_local_button,"r420_local_worker",sim.WORKER_COST)
+			compact_grid_add(r420_local_button,compact_action_grid);changed=true
+		var row:Dictionary=sim.r420_hubs[selected_facility]
+		var reason:String=_r420_local_reason(selected_facility)
+		r420_local_button.text="訓練村民" if reason.is_empty() else ("付費訓練中" if not row.local.is_empty() else reason)
+		r420_local_button.tooltip_text="35糧15木｜12秒｜與主城共用全局人口。"+_r420_local_summary(selected_facility)
+		r420_local_button.disabled=not reason.is_empty()
+		if not r420_local_button.visible:r420_local_button.show();changed=true
+	elif is_instance_valid(r420_local_button) and r420_local_button.visible:r420_local_button.hide();changed=true
+	if changed:_r102_reflow()
+
+func _r420_arm():
+	if not _r420_ui_scope() or not is_instance_valid(r420_build_button) or not r420_build_button.is_visible_in_tree() or r420_build_button.disabled:return
+	if pending==ParallelScope.Model.R420_HUB:
+		pending="";r420_armed_flag=-1;r420_preview_active=false;r420_preview_confirmable=false;status="已取消前線村落｜未付款。";placement_ui_cancel(ParallelScope.Model.R420_HUB);return
+	if not pending.is_empty() or not _r420_build_reason().is_empty() or not StorehouseArt.prepare():return
+	if has_method("_native_repeat_clear"):call("_native_repeat_clear",true)
+	rally_mode=false;construction_retreat_actor=-1;selected_facility=-1;deck_category="build"
+	pending=ParallelScope.Model.R420_HUB
+	r420_armed_model=sim.get_instance_id();r420_armed_flag=-1;r420_preview_active=false;r420_preview_confirmable=false
+	status="先點附近己方安全外圍據點｜未付款。";placement_ui_arm(pending)
+
+func _r420_placement_reason(cell:Vector2i)->String:
+	if r420_armed_flag<0 or not _r420_flag_visible_secure(r420_armed_flag):return "先選目前安全嘅己方外圍據點"
+	if sim._r420_flag(seat,cell)!=r420_armed_flag:return "距所選據點4至7格"
+	if _r420_founders(r420_armed_flag).is_empty():return "村民須靠近所選據點並先交貨"
+	var reason:String=_r420_build_reason()
+	if not reason.is_empty():return reason
+	var basic:Dictionary=super._r305_open_build_reason(ParallelScope.Model.R420_HUB,cell,_r420_founders(r420_armed_flag))
+	return basic.get("detail","")
+
+func _r420_point(screen:Vector2):
+	if not _r420_ui_scope() or r420_armed_model!=sim.get_instance_id():return
+	_native_foundation_inspect_clear();r_guard_advance_selection.clear()
+	var cell:=cell_at(ground_on_screen(screen))
+	if r420_armed_flag<0:
+		var flag:=-1
+		var best:=3
+		for i:int in range(1,sim.outposts.size()):
+			var dist:int=sim.map.distance(cell-sim.outposts[i].pos)
+			if dist<best and _r420_flag_visible_secure(i) and not _r420_founders(i).is_empty():flag=i;best=dist
+		if flag<0:
+			status="請點附近己方安全外圍據點｜未付款。";placement_ui_arm(pending);return
+		r420_armed_flag=flag
+		status="據點%d｜點4至7格外空地預覽；再點同一地基確認。"%[flag+1];placement_ui_arm(pending);return
+	if not _r420_flag_visible_secure(r420_armed_flag):
+		r420_armed_flag=-1;r420_preview_active=false;r420_preview_confirmable=false
+		status="據點已不安全，請重新選擇｜未付款。";placement_ui_arm(pending);return
+	var reason:String=_r420_placement_reason(cell)
+	if not reason.is_empty():
+		r420_preview_cell=cell;r420_preview_active=true;r420_preview_confirmable=false
+		status=reason+"｜未付款。";placement_ui_feedback={"state":"rejected","kind":pending,"short":"未付款","detail":status};return
+	if not r420_preview_active or not r420_preview_confirmable or r420_preview_cell!=cell:
+		r420_preview_cell=cell;r420_preview_active=true;r420_preview_confirmable=true
+		status="已預覽地基｜50糧70木20鐵；再點同一地基確認。";placement_ui_arm(pending);return
+	var ids:Array=_r420_founders(r420_armed_flag)
+	var before:int=sim.sites.size()
+	# One physical confirmation, exactly one selected eligible worker.
+	if not ids.is_empty() and sim.r420_found_hub(seat,ids[0],r420_armed_flag,cell):
+		grand_controls.build_site=sim.sites.size()-1;pending="";r420_preview_active=false;r420_preview_confirmable=false;r420_armed_flag=-1
+		status="已付款，村民出發建造前線村落。";placement_ui_attempt(ParallelScope.Model.R420_HUB,before);compact_grid_after_order();return
+	status="地點未符合原生建造通路｜未付款。";placement_ui_feedback={"state":"rejected","kind":pending,"short":"未付款","detail":status}
+
+func _r420_update_ink():
+	if not _r420_ui_scope() or pending!=ParallelScope.Model.R420_HUB or r420_armed_model!=sim.get_instance_id() or r420_armed_flag<0 or not r420_preview_active or touch.positions.size()>1 or r_touch_raw_ids.size()>1 or touch.cancel_until_clear:
+		if is_instance_valid(r420_ink):r420_ink.hide()
+		if pending!=ParallelScope.Model.R420_HUB:r420_preview_active=false;r420_preview_confirmable=false;r420_armed_flag=-1
+		return
+	var cells:Array=sim.site_footprint(ParallelScope.Model.R420_HUB,r420_preview_cell)
+	if cells.is_empty() or not cells.all(func(c):return visible_now(c) and sim._visible(seat,c)):
+		if is_instance_valid(r420_ink):r420_ink.hide()
+		return
+	var blocked:bool=not _r420_placement_reason(r420_preview_cell).is_empty()
+	if blocked:r420_preview_confirmable=false
+	if not is_instance_valid(r420_ink):
+		r420_ink=R316PlacementInk.new();r420_ink.name="R420ExactHubFootprint";add_child(r420_ink)
+	var polygons:Array=[]
+	for c:Vector2i in cells:
+		var polygon:=PackedVector2Array()
+		for v:Vector2 in R316Footprint.vertices(sim.map):polygon.append(camera.unproject_position(where(c)+Vector3(v.x,.03,v.y)))
+		polygons.append({"polygon":polygon,"blocked":blocked})
+	r420_ink.polygons=polygons;r420_ink.show();r420_ink.queue_redraw()
+
+func _r420_hire():
+	if not _r420_ui_scope() or not is_instance_valid(r420_local_button) or not r420_local_button.is_visible_in_tree() or r420_local_button.disabled or not pending.is_empty() or not _r420_local_reason(selected_facility).is_empty():return
+	if sim.r420_hire_local_worker(seat,selected_facility):status="已付款，前線村落開始訓練村民。";_r420_refresh_tiles()
+
+func _r420_present(i:int)->bool:
+	var s:Dictionary=sim.sites[i]
+	if not _r420_site(s):return false
+	if not _r420_visible_site(i):
+		seen_sites.erase(i)
+		if selected_facility==i:selected_facility=-1
+		if facilities.has(i):
+			facilities[i].foundation.hide()
+			if is_instance_valid(facilities[i].model):facilities[i].model.hide()
+		return true
+	seen_sites[i]=s.done
+	if not facilities.has(i):
+		var foundation:=HallArt.foundation(world,sim.map,sim.site_footprint(s.kind,s.pos))
+		foundation.name="R420PaidHubFoundation";facilities[i]={"foundation":foundation,"model":null}
+	var v:Dictionary=facilities[i]
+	if s.done and not is_instance_valid(v.model):
+		# Existing attributed storage donor, same real footprint. Separate
+		# nameplate identifies its new role; no new asset/source claim.
+		v.model=StorehouseArt.attach(world,where(s.pos),sim.players[s.owner].team)
+		if is_instance_valid(v.model):
+			v.model.name="R420PaidFrontierHub"
+			var label:=Label3D.new();label.name="R420HubName";label.text="前線村落";label.font=locale.body;label.font_size=28;label.pixel_size=.015
+			label.billboard=BaseMaterial3D.BILLBOARD_ENABLED;label.position.y=2.3;v.model.add_child(label)
+	v.foundation.visible=not s.done or not is_instance_valid(v.model)
+	if is_instance_valid(v.model):v.model.visible=s.done
+	return true
+
+func _r420_hit(i:int,ground:Vector3,ray:Vector3)->bool:
+	if not _r420_visible_site(i):return false
+	var s:Dictionary=sim.sites[i]
+	return cell_at(ground) in sim.site_footprint(s.kind,s.pos) or (s.done and facilities.has(i) and is_instance_valid(facilities[i].model) and StorehouseArt.hit(facilities[i].model,ground,ray))
+
+func try_resume_at(cell:Vector2i)->bool:
+	if _r420_ui_scope():
+		for i:int in sim.sites.size():
+			if not _r420_visible_site(i):continue
+			var s:Dictionary=sim.sites[i]
+			if s.owner!=seat or s.done or cell not in sim.site_footprint(s.kind,s.pos):continue
+			for id:int in _r420_founders(sim.r420_hubs[i].flag):
+				if sim.resume_construction(seat,id,i):status="村民接手前線村落｜不用再付款。";return true
+	return super.try_resume_at(cell)

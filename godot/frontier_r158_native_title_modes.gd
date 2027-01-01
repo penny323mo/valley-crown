@@ -808,6 +808,8 @@ func start():
 	if chosen==4:
 		last_dispatch_count=4
 		v.request_lab_new(4,true)
+		var direct_router=_router()
+		if is_instance_valid(direct_router) and direct_router.has_method("observe_accepted_native_four_fresh"):direct_router.observe_accepted_native_four_fresh(v)
 		return
 	# No fallback to 4 when the user explicitly chose another mode.
 	var live:=_exact_rows()

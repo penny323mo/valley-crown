@@ -42,6 +42,7 @@ func setup(count:int,profile:String="classic",map_profile:String="compact",resou
 	if count!=6 or (requested_layout_identity!=PARALLEL_MODEL_ID and not alternate and not large) or requested_development!=(LARGE_MODEL_PROFILE if large else PARALLEL_MODEL_PROFILE) or profile!="grand_estates_realm" or map_profile!="stronghold" or resource_profile!="belt" or landscape_profile!="plain" or requested_settlement!=VALLEY_COMPACT_HALL_COMBAT or map_pattern!=0:return false
 	r218_access_evidence.clear()
 	_r401_reset_research()
+	r420_hub_admitted=false;r420_hubs.clear()
 	open_ready=false;open_identity="";open_failure=""
 	roster_ready=false;roster_identity="";roster_plan.clear();roster_failure="";_roster_used.clear()
 	storehouse_scope=false;doctrine_scope=false;fortified_scope=false
@@ -81,6 +82,7 @@ func setup(count:int,profile:String="classic",map_profile:String="compact",resou
 		var wall_mask:Array[Vector2i]=[Vector2i.LEFT,Vector2i.ZERO,Vector2i.RIGHT]
 		role_masks[R410_WALL]=wall_mask
 		role_masks[R411_GATE]=wall_mask.duplicate()
+		role_masks[R420_HUB]=_storehouse_mask()
 	return true
 
 func openlands_enabled()->bool:
@@ -296,7 +298,7 @@ func _r341_current_hostile_unit(seat:int,target_id:int)->Dictionary:
 # Initial rejection is transactional: the existing actor mode, goal,
 # march, repair/drop state and attack order remain untouched.
 func attack(seat:int,id:int,kind:String,target_id:int)->bool:
-	if kind=="facility" and target_id>=0 and target_id<sites.size() and sites[target_id].kind in [R410_WALL,R411_GATE]:return _r410_wall_attack(seat,id,target_id)
+	if kind=="facility" and target_id>=0 and target_id<sites.size() and sites[target_id].kind in [R410_WALL,R411_GATE,R420_HUB]:return _r410_wall_attack(seat,id,target_id)
 	if kind!="unit" or not _r341_unit_pursuit_active():return super.attack(seat,id,kind,target_id)
 	var a:Dictionary=_actor(seat,id)
 	if a.is_empty() or a.kind=="worker":return false
@@ -339,7 +341,7 @@ func _r341_halt_unit_pursuit(a:Dictionary):
 
 func _attack_tick(a:Dictionary):
 	var order:Dictionary=a.attack
-	if order.get("kind","")=="facility" and order.id>=0 and order.id<sites.size() and sites[order.id].kind in [R410_WALL,R411_GATE]:
+	if order.get("kind","")=="facility" and order.id>=0 and order.id<sites.size() and sites[order.id].kind in [R410_WALL,R411_GATE,R420_HUB]:
 		_r410_wall_attack_tick(a);return
 	if order.get("kind","")!="unit" or not _r341_unit_pursuit_active():
 		super._attack_tick(a)
@@ -460,13 +462,16 @@ func r410_wall_scope()->bool:
 func _building_spec(kind:String)->Dictionary:
 	if kind==R410_WALL:return R410_WALL_SPEC if r410_wall_scope() else {}
 	if kind==R411_GATE:return R411_GATE_SPEC if r410_wall_scope() else {}
+	if kind==R420_HUB:return R420_HUB_SPEC if r420_hub_scope() else {}
 	return super._building_spec(kind)
 
 func foundation_size(kind:String,legacy_pad:bool=false)->Vector2:
+	if kind==R420_HUB and r420_hub_scope() and not legacy_pad:return STOREHOUSE_DIMS
 	if kind in [R410_WALL,R411_GATE] and r410_wall_scope() and not legacy_pad:return Vector2(2.38,.35)
 	return super.foundation_size(kind,legacy_pad)
 
 func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
+	if kind==R420_HUB:return _r420_build_hub(a,center,pad)
 	if kind not in [R410_WALL,R411_GATE]:return super._build_site(a,kind,center,pad)
 	# Parent build_open owns current full sight, static roads/flag/home
 	# collars and ordinary worker authority before entering this callback.
@@ -494,13 +499,14 @@ func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
 	return true
 
 func _target(kind:String,index:int)->Dictionary:
-	if kind=="facility" and index>=0 and index<sites.size() and sites[index].kind in [R410_WALL,R411_GATE]:
+	if kind=="facility" and index>=0 and index<sites.size() and sites[index].kind in [R410_WALL,R411_GATE,R420_HUB]:
 		var s:Dictionary=sites[index]
+		if s.kind==R420_HUB and not r420_hub_scope():return {}
 		return {"data":s,"owner":s.owner,"pos":s.pos} if r410_wall_scope() and s.hp>0. and _live(s.owner) else {}
 	return super._target(kind,index)
 
 func _estate_farm_target(kind:String,target:Dictionary)->bool:
-	return (kind=="facility" and target.data.kind in [R410_WALL,R411_GATE] and r410_wall_scope()) or super._estate_farm_target(kind,target)
+	return (kind=="facility" and target.data.kind in [R410_WALL,R411_GATE,R420_HUB] and r410_wall_scope()) or super._estate_farm_target(kind,target)
 
 func _r410_wall_attack(seat:int,id:int,target_id:int)->bool:
 	var a:=_actor(seat,id)
@@ -528,10 +534,11 @@ func _r410_wall_attack_tick(a:Dictionary):
 	super._attack_tick(a)
 
 func _destroy_house(index:int):
-	if index<0 or index>=sites.size() or sites[index].kind not in [R410_WALL,R411_GATE]:
+	if index<0 or index>=sites.size() or sites[index].kind not in [R410_WALL,R411_GATE,R420_HUB]:
 		super._destroy_house(index);return
 	var s:Dictionary=sites[index]
 	s.hp=0.
+	if s.kind==R420_HUB and r420_hubs.has(index):r420_hubs[index].local={}
 	_cancel_target_repairs(s.owner,"facility",index)
 	for c:Vector2i in site_footprint(s.kind,s.pos):
 		# A later replacement on an old historical wall is never erased
@@ -547,7 +554,7 @@ func _destroy_house(index:int):
 func _lose_keep(seat:int):
 	if r410_wall_scope():
 		for i:int in sites.size():
-			if sites[i].owner==seat and sites[i].kind in [R410_WALL,R411_GATE] and sites[i].hp>0.:_destroy_house(i)
+			if sites[i].owner==seat and sites[i].kind in [R410_WALL,R411_GATE,R420_HUB] and sites[i].hp>0.:_destroy_house(i)
 	super._lose_keep(seat)
 
 
@@ -587,3 +594,139 @@ func r414_fort_repair_quote(seat:int,index:int)->Dictionary:
 	if target.is_empty():return {}
 	var amount:float=minf(REPAIR_HP,target.max_hp-target.data.hp)
 	return {"amount":amount,"wood":ceili(amount/REPAIR_HP_PER_WOOD),"left":target.max_hp-target.data.hp}
+
+# Native standard R102 research vertical slice: one paid worker-production hub
+# at an actually secure owned outer flag. No extra stock/cap/keep.
+const R420_HUB="r420_frontier_hub"
+const R420_HUB_SPEC={"cost":[50,70,20],"seconds":18.0,"hp":190.0,"unit":""}
+const R420_FOUND_MIN=4
+const R420_FOUND_MAX=7
+const R420_FOUNDER_RADIUS=9
+var r420_hub_admitted:=false
+var r420_hubs:Dictionary={}
+func r420_hub_scope()->bool:
+	return r420_hub_admitted and r410_wall_scope() and players.size()==6
+
+# Native normal entry and normal strict model restore are the only callers.
+func r420_admit_hub()->bool:
+	if not r410_wall_scope() or players.size()!=6 or not role_masks.has(R420_HUB):return false
+	r420_hub_admitted=true
+	return true
+
+func _r420_secure(seat:int,flag:int)->bool:
+	if not r420_hub_scope() or not _can_order(seat) or flag<=0 or flag>=outposts.size():return false
+	var f:Dictionary=outposts[flag]
+	return _visible(seat,f.pos) and f.owner==seat and f.hp>0. and not _flag_contested(flag)
+
+func _r420_flag(seat:int,center:Vector2i)->int:
+	var best:=-1
+	var dist:=R420_FOUND_MAX+1
+	for i:int in range(1,outposts.size()):
+		var d:int=map.distance(center-outposts[i].pos)
+		if d>=R420_FOUND_MIN and d<dist and _r420_secure(seat,i):
+			best=i;dist=d
+	return best
+
+func _r420_slot(seat:int)->bool:
+	for i:int in r420_hubs:
+		var s:Dictionary=sites[i]
+		if s.owner!=seat:continue
+		# No hidden slot release from secret destruction.
+		if s.hp>0. or not site_footprint(R420_HUB,s.pos).all(func(c):return _visible(seat,c)):return false
+	return true
+
+func _r420_build_hub(a:Dictionary,center:Vector2i,pad:int)->bool:
+	var seat:int=a.seat
+	if not r420_hub_scope() or pad>=0 or a.cargo!=0 or a.kind!="worker" or players[seat].age<2 or not _r420_slot(seat):return false
+	var flag:=_r420_flag(seat,center)
+	if flag<0 or map.distance(a.pos-outposts[flag].pos)>R420_FOUNDER_RADIUS:return false
+	var cells:=site_footprint(R420_HUB,center)
+	if cells.is_empty() or not cells.all(func(c):return _visible(seat,c) and _free(c) and not live_flag_stock_at(c)):return false
+	if people.values().any(func(b):return b.hp>0. and _live(b.seat) and b.pos in cells):return false
+	for c:Vector2i in cells:blockers[c]=true
+	var contacts:Array=site_contact(R420_HUB,center).filter(func(c):return _visible(seat,c) and _free(c))
+	if contacts.size()<2 or not _open_routes_survive(players[seat].entry,seat,contacts,2):
+		for c:Vector2i in cells:blockers.erase(c)
+		return false
+	var path:=_repair_path(seat,a.pos,contacts)
+	var before:Array=bank(seat)
+	if path.is_empty() or not _pay(seat,R420_HUB_SPEC.cost):
+		for c:Vector2i in cells:blockers.erase(c)
+		return false
+	var i:int=sites.size()
+	sites.append({"owner":seat,"kind":R420_HUB,"pos":center,"exit":path.goal,"legacy_pad":false,"remaining":R420_HUB_SPEC.seconds,"builder":a.id,"queue":[],"done":false,"hp":R420_HUB_SPEC.hp})
+	r420_hubs[i]={"flag":flag,"foundation":{"tick":ticks,"founder":a.id,"before":before,"after":bank(seat)},"local":{}}
+	deployment_dirty=true
+	_keep_path(a,path);a.job=i;a.mode="build"
+	return true
+
+func r420_found_hub(seat:int,worker:int,flag:int,center:Vector2i)->bool:
+	return _r420_flag(seat,center)==flag and flag>0 and build_open(seat,worker,R420_HUB,center)
+
+func _r420_ready(seat:int,i:int)->bool:
+	if not r420_hub_scope() or not _can_order(seat) or not r420_hubs.has(i) or i<0 or i>=sites.size():return false
+	var s:Dictionary=sites[i]
+	return s.kind==R420_HUB and s.owner==seat and s.done and s.hp>0. and _r420_secure(seat,r420_hubs[i].flag) and site_footprint(R420_HUB,s.pos).all(func(c):return _visible(seat,c))
+
+func _r420_pending(seat:int)->int:
+	var count:=0
+	for i:int in r420_hubs:
+		if sites[i].owner==seat and sites[i].hp>0. and not r420_hubs[i].local.is_empty():count+=1
+	return count
+
+func hire_worker(seat:int)->bool:
+	if r420_hub_scope() and _can_order(seat) and worker_population(seat)+_r420_pending(seat)>=worker_cap(seat):return false
+	return super.hire_worker(seat)
+
+func r420_hire_local_worker(seat:int,i:int)->bool:
+	if not _r420_ready(seat,i) or not r420_hubs[i].local.is_empty():return false
+	if worker_population(seat)+int(players[seat].worker_ready>0)+_r420_pending(seat)>=worker_cap(seat):return false
+	var before:Array=bank(seat)
+	if not _pay(seat,WORKER_COST):return false
+	r420_hubs[i].local={"tick":ticks,"left":WORKER_TICKS,"before":before,"after":bank(seat)}
+	return true
+
+func _hire_tick():
+	super._hire_tick()
+	if not r420_hub_scope():return
+	for i:int in r420_hubs:
+		var record:Dictionary=r420_hubs[i]
+		var s:Dictionary=sites[i]
+		var local:Dictionary=record.local
+		if local.is_empty() or not _r420_ready(s.owner,i):continue
+		# Owned current uncontested flag only; retain prepaid queue while
+		# contested, hidden, blocked or new housing capacity lost.
+		if local.left>0:local.left-=1
+		if local.left>0 or worker_population(s.owner)>=worker_cap(s.owner):continue
+		for c:Vector2i in site_contact(R420_HUB,s.pos):
+			if not _visible(s.owner,c) or not _free(c) or people.values().any(func(a):return a.hp>0. and _live(a.seat) and a.pos==c):continue
+			var id:int=_spawn(s.owner,"worker",c)
+			players[s.owner].worker_ids.append(id)
+			record.local={}
+			break
+
+func resume_construction(seat:int,worker:int,site_id:int)->bool:
+	if site_id<0 or site_id>=sites.size() or sites[site_id].kind!=R420_HUB:return super.resume_construction(seat,worker,site_id)
+	var a:=_actor(seat,worker,true);var s:Dictionary=sites[site_id]
+	if not r420_hub_scope() or a.is_empty() or a.mode=="build" or a.cargo>0 or s.owner!=seat or s.done or s.hp<=0. or not r420_hubs.has(site_id):return false
+	var flag:int=r420_hubs[site_id].flag
+	if not _r420_secure(seat,flag) or map.distance(a.pos-outposts[flag].pos)>R420_FOUNDER_RADIUS or not site_footprint(R420_HUB,s.pos).all(func(c):return _visible(seat,c)):return false
+	var old:Dictionary=people.get(s.builder,{})
+	if not old.is_empty() and old.hp>0. and old.mode=="build" and old.job==site_id:return false
+	var path:=_repair_path(seat,a.pos,site_contact(R420_HUB,s.pos))
+	if not _keep_path(a,path):return false
+	s.builder=worker;s.exit=path.goal;a.job=site_id;a.mode="build"
+	return true
+
+func _work_build(a:Dictionary):
+	if a.job<0 or a.job>=sites.size() or sites[a.job].kind!=R420_HUB:super._work_build(a);return
+	var s:Dictionary=sites[a.job]
+	if s.done:return
+	if s.hp<=0. or s.builder!=a.id or a.cargo>0 or not r420_hub_scope() or not r420_hubs.has(a.job):_clear_path(a);a.mode="idle";a.job=-1;return
+	if not _r420_secure(a.seat,r420_hubs[a.job].flag) or not site_footprint(R420_HUB,s.pos).all(func(c):return _visible(a.seat,c)):return
+	var contacts:=site_contact(R420_HUB,s.pos)
+	if not a.goal in contacts or not _visible(a.seat,a.goal) or not _free(a.goal) or (a.pos!=a.goal and (a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal))):
+		var path:=_repair_path(a.seat,a.pos,contacts)
+		if not _keep_path(a,path,false):_halt_construction(a,s);return
+		s.exit=path.goal
+	super._work_build(a)

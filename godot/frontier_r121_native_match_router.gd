@@ -105,11 +105,136 @@ func _exact_view(v,row:Dictionary)->bool:
 func _current_hub(v)->bool:
 	return _exact_view(v,MODES[4]) and v.title_active and not v.transition_pending and not v.lab_new_pending and not v.r148_continue_busy and not v.save_busy and is_instance_valid(v.lab_menu) and v.lab_menu.find_child("R118ReadOnlyRecordsModal",true,false)==null
 
+# Native fresh 4/6 loading presentation only. The existing router owns
+# this single CanvasLayer across change_scene_to_file; no second scene,
+# input dispatch, save read, new action or gameplay authority.
+const R435_TITLE_ART="res://art/native-r76-title/valley-title-artwork.webp"
+class R435LoadingFolio extends CanvasLayer:
+	var cover:Control
+	var image:TextureRect
+	var shade:ColorRect
+	var mode_label:Label
+	var stage_label:Label
+	var background_source:String=""
+	func mount(art:Texture2D,font_body:Font,font_title:Font,mode_text:String):
+		layer=120
+		cover=Control.new();cover.name="R435NativeLoadingCover";cover.mouse_filter=Control.MOUSE_FILTER_STOP;add_child(cover)
+		cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		cover.clip_contents=true
+		image=TextureRect.new();image.texture=art;image.mouse_filter=Control.MOUSE_FILTER_IGNORE;image.expand_mode=TextureRect.EXPAND_IGNORE_SIZE;image.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		cover.add_child(image);image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		background_source=art.resource_path
+		shade=ColorRect.new();shade.color=Color("#101914a8");shade.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		cover.add_child(shade);shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		mode_label=Label.new();mode_label.text=mode_text;mode_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		mode_label.add_theme_font_override("font",font_body);mode_label.add_theme_color_override("font_color",Color("#e3ce9c"))
+		mode_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;mode_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		cover.add_child(mode_label)
+		stage_label=Label.new();stage_label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		stage_label.add_theme_font_override("font",font_title);stage_label.add_theme_color_override("font_color",Color("#f2e5c4"))
+		stage_label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;stage_label.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
+		cover.add_child(stage_label)
+		cover.resized.connect(_layout)
+		_layout()
+	func _layout():
+		if not is_instance_valid(cover) or not cover.is_inside_tree() or cover.size.x<=0. or cover.size.y<=0.:return
+		var safe:Rect2=cover.get_viewport().get_visible_rect()
+		if OS.get_name() in ["iOS","Android"] and DisplayServer.get_name()!="headless":
+			var native:=DisplayServer.get_display_safe_area()
+			var inv:Transform2D=cover.get_viewport().get_screen_transform().affine_inverse()
+			var a:Vector2=inv*Vector2(native.position)
+			var z:Vector2=inv*Vector2(native.end)
+			var inset:=Rect2(a,z-a)
+			if inset.has_area() and safe.intersects(inset):safe=safe.intersection(inset)
+		var margin:float=minf(maxf(14.,minf(safe.size.x,safe.size.y)*.04),minf(safe.size.x,safe.size.y)*.15)
+		safe=safe.grow(-margin)
+		if not safe.has_area():return
+		var portrait:bool=safe.size.y>safe.size.x
+		var width:float=safe.size.x if portrait else minf(safe.size.x*.78,700.)
+		var title_size:int=roundi(clampf(minf(width*.075,safe.size.y*.10),24.,52.))
+		var mode_size:int=roundi(clampf(float(title_size)*.52,15.,24.))
+		stage_label.add_theme_font_size_override("font_size",title_size)
+		mode_label.add_theme_font_size_override("font_size",mode_size)
+		stage_label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER if portrait else HORIZONTAL_ALIGNMENT_LEFT
+		mode_label.horizontal_alignment=stage_label.horizontal_alignment
+		var stage_h:float=minf(safe.size.y*.42,maxf(float(title_size)*2.2,stage_label.get_combined_minimum_size().y+6.))
+		var mode_h:float=minf(safe.size.y*.25,maxf(float(mode_size)*1.8,mode_label.get_combined_minimum_size().y+4.))
+		var x:float=safe.position.x
+		var y:float=safe.end.y-stage_h-mode_h-6.
+		mode_label.position=Vector2(x,y);mode_label.size=Vector2(width,mode_h)
+		stage_label.position=Vector2(x,y+mode_h+6.);stage_label.size=Vector2(width,stage_h)
+	func set_stage(text:String):
+		stage_label.text=text
+		_layout()
+
+var r435_loading_folio:R435LoadingFolio
+var r435_loading_receipt:Dictionary={}
+var r435_loading_source_id:int=0
+var r435_loading_count:int=0
+func _r435_begin_fresh(count:int,source:Node)->bool:
+	# Exact default, user-selected native route only. Private flags,
+	# practice/389, Web, 2P, restores and direct standalone scenes unchanged.
+	if OS.has_feature("web") or not OS.get_cmdline_user_args().is_empty() or count not in [4,6] or current_count!=4 or not _exact_view(source,MODES[4]) or not source.title_active or is_instance_valid(r435_loading_folio):return false
+	if not is_instance_valid(source.r118_title_records):return false
+	var title:Node=source.r118_title_records.get_parent()
+	if title==null or title.get_script()==null or title.get_script().resource_path!="res://frontier_r122_cinematic_direct_title.gd" or title.r158_modes.chosen!=count:return false
+	# This is the title's existing approved decorative artwork. It is not
+	# a screenshot or rendering proof. Fail open to the original visuals.
+	var art:Texture2D=title.get("fallback_source") as Texture2D
+	if art==null or art.resource_path!=R435_TITLE_ART or art.get_size()!=Vector2(1599,900) or title.locale.body==null or title.locale.display==null:return false
+	# Require the actual title font coverage for all visible stage text.
+	var stage_font:Font=title.locale.display
+	for c:String in "正在建立戰場載入主城與部隊":
+		if not stage_font.has_char(c.unicode_at(0)):stage_font=title.locale.body;break
+	for c:String in "正在建立戰場載入主城與部隊":
+		if not stage_font.has_char(c.unicode_at(0)):return false
+	r435_loading_source_id=source.get_instance_id();r435_loading_count=count
+	r435_loading_folio=R435LoadingFolio.new();r435_loading_folio.name="R435NativeFreshLoadingFolio";add_child(r435_loading_folio)
+	r435_loading_folio.mount(art,title.locale.body,stage_font,"%s · %d 格"%[MODES[count].label,MODES[count].width])
+	r435_loading_receipt={"schema":"vc-r435-native-fresh-loading-folio/1","mode":count,"source_view":source.get_instance_id(),"actual_art_source":art.resource_path,"actual_art_size":[1599,900],"art_is_decorative":true,"actual_stages":[],"actual_no_new_buttons":r435_loading_folio.find_children("*","Button",true,false).is_empty(),"actual_added_3d_viewports":0,"actual_raster_verified":false}
+	_r435_stage(count,"request_accepted","正在建立戰場")
+	return true
+func _r435_stage(count:int,key:String,copy:String):
+	if count!=r435_loading_count or not is_instance_valid(r435_loading_folio):return
+	r435_loading_folio.set_stage(copy)
+	var v:Node=get_tree().current_scene
+	var menu:CanvasLayer=v.get("lab_menu") as CanvasLayer if is_instance_valid(v) else null
+	var above:bool=is_instance_valid(menu) and r435_loading_folio.layer>menu.layer and r435_loading_folio.cover.is_visible_in_tree()
+	r435_loading_receipt.actual_stages.append({"stage":key,"frame":Engine.get_process_frames(),"actual_cover_visible":r435_loading_folio.cover.is_visible_in_tree(),"actual_layer_above_scene_menu":above,"actual_scene":v.scene_file_path if is_instance_valid(v) else ""})
+func _r435_finish(count:int,why:String,confirmed:bool):
+	if count!=r435_loading_count or not is_instance_valid(r435_loading_folio):return
+	r435_loading_receipt["actual_confirmed_native_battle"]=confirmed
+	r435_loading_receipt["actual_finish_reason"]=why
+	remove_child(r435_loading_folio)
+	r435_loading_receipt["actual_removed"]=not r435_loading_folio.is_inside_tree()
+	r435_loading_folio.queue_free();r435_loading_folio=null
+	r435_loading_count=0;r435_loading_source_id=0
+func _r435_watch_four(source_id:int):
+	# Existing 4P request owns all enable/disable, callbacks, scene and
+	# error behavior. Observer only clears our cover at the actual result.
+	for i:int in 120:
+		await get_tree().process_frame
+		if r435_loading_count!=4 or r435_loading_source_id!=source_id or not is_instance_valid(r435_loading_folio):return
+		var v:Node=get_tree().current_scene
+		if not _exact_view(v,MODES[4]) or v.get_instance_id()!=source_id:
+			_r435_finish(4,"source_changed",false);return
+		if _actual_match(v,MODES[4]):
+			_r435_finish(4,"native_match_confirmed",true);return
+		if not v.lab_new_pending and not v.transition_pending:
+			_r435_finish(4,"original_route_finished_without_confirmation",false);return
+	_r435_finish(4,"observation_limit_original_route_owns_result",false)
+
+func observe_accepted_native_four_fresh(source:Node):
+	# The exact R158 title intentionally owns direct four dispatch.
+	# Presentation observes only a request actually admitted by that route.
+	if is_instance_valid(source) and source.lab_new_pending and _r435_begin_fresh(4,source):_r435_watch_four.call_deferred(source.get_instance_id())
+
 func request_mode(count:int,from_view:Node)->bool:
 	if pending or not _admitted(count) or (not MODES.has(count) and count not in [LARGE_MODE,LARGE_SAVE_MODE,PRACTICE_MODE]) or not _current_hub(from_view):return false
 	if count==4:
 		# Exactly existing direct native start flow, no reentry via router.
 		from_view.request_lab_new(4,true)
+		observe_accepted_native_four_fresh(from_view)
 		return true
 	if not ResourceLoader.exists(_mode_row(count).scene):return false
 	pending=true
@@ -117,6 +242,7 @@ func request_mode(count:int,from_view:Node)->bool:
 	actual_source_view_id=from_view.get_instance_id()
 	for control:Node in from_view.lab_menu.find_children("*","Button",true,false):
 		(control as Button).disabled=true
+	_r435_begin_fresh(count,from_view)
 	_switch_mode.call_deferred(count,actual_source_view_id)
 	return true
 
@@ -127,6 +253,7 @@ func _switch_mode(count:int,source_id:int):
 	if not pending or r272_pending_count!=count or source_id!=actual_source_view_id or not _admitted(count) or not _current_hub(current) or current.get_instance_id()!=source_id:
 		pending=false;r272_pending_count=0
 		if _current_hub(current):_unlock_failed_hub(current,"戰場選擇已失效")
+		_r435_finish(count,"original_route_rejected",false)
 		return
 	var row:Dictionary=_mode_row(count)
 	# change_scene_to_file guarantees old viewport/bridge/timer teardown;
@@ -135,13 +262,16 @@ func _switch_mode(count:int,source_id:int):
 	if err!=OK:
 		pending=false;r272_pending_count=0
 		if _current_hub(current):_unlock_failed_hub(current,"戰場未能載入")
+		_r435_finish(count,"original_scene_switch_failed",false)
 		return
+	_r435_stage(count,"scene_switch_accepted","正在載入戰場")
 	await tree.scene_changed
 	_clear_route_observations(int(row.count))
 	var v:Node=tree.current_scene
 	if not pending or not _exact_view(v,row) or not v.title_active or v.transition_pending:
 		await _return_hub("戰場身份未能核對")
 		return
+	_r435_stage(count,"exact_scene_entered","正在建立主城與部隊")
 	# Only exact native route's own entry method creates model, binds AI,
 	# constructs fog/UI, and starts simulation; never manufacture success.
 	v.request_lab_new(int(row.count),true)
@@ -163,6 +293,7 @@ func _switch_mode(count:int,source_id:int):
 				await _return_hub("六人戰場未能解除輸入保護")
 				return
 			_publish_route_observation(int(row.count),true)
+			_r435_finish(count,"native_match_confirmed",true)
 			return
 		if frame>3 and v.title_active and not v.lab_new_pending and not v.transition_pending:break
 	await _return_hub("戰場未通過原生控制器核對")
@@ -231,6 +362,7 @@ func _return_hub(message:String):
 		pending=false
 		var v:Node=tree.current_scene
 		if is_instance_valid(v) and is_instance_valid(v.lab_status):v.lab_status.text="返回主選單失敗"
+		_r435_finish(6,"original_hub_return_failed",false)
 		if (r272_private_six_requested() or r402_private_six_requested()) and current_count==6 and _exact_view(v,_mode_row(6)) and is_instance_valid(v.pause_ui) and is_instance_valid(v.pause_ui.mode_label):v.pause_ui.mode_label.text="返回主選單失敗｜請重試"
 		return
 	await tree.scene_changed
@@ -238,6 +370,7 @@ func _return_hub(message:String):
 	var v:Node=tree.current_scene
 	if _exact_view(v,MODES[4]) and v.title_active and is_instance_valid(v.lab_status) and not message.is_empty():v.lab_status.text=message
 	pending=false
+	_r435_finish(6,"original_returned_to_hub",false)
 	current_count=4
 	practice_native_current=false
 	large_native_current=false

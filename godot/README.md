@@ -2875,3 +2875,56 @@ zero errors; the new helper UID is the actual imported UID.
 Web export not repeated for this native-only batch; browser,
 physical iPhone, raster screenshot and public release unverified.
 No new art file, asset deletion or quality downgrade.
+
+### 2027-01-01 twelfth private integration (after 38b88161)
+
+- Actual standard native6 paid frontier hub: secured outer flag,
+  native 31-cell unpaid preview and ordinary confirmed foundation
+  costing50F70W20I (124/199/114->74/129/94, founder1, site6 tick622).
+  The normal 18s/190HP building hires locally for35F15W; actual home
+  and local workers55/56 born under the shared population limit,
+  actual local iron delivery8 at tick853. Real 12/12 limit rejects
+  both queues without extra fee; actual contest holds remaining
+  job, departure resumes, flag loss and destruction cancel local
+  pending with no refund/ghost blocker (HP0 tick1132).
+  Actual native UI Pause/Save804/Title Verify/Continue restored
+  canonical exact paused state, Resume and ordinary birth at923;
+  named slot original bytes untouched. Original no-hub wire219590
+  bytes at tick2575 remains byte-identical, SHA256
+  `4f0ec0c517c8b5fd0034953d324d4f98f01bf730d4ba1427703c27722f63ab7d`.
+  Unadmitted practice state rejected. AI hub construction policy is
+  NOT included; no Web/admission bypass.
+- Actual normal native4/6 fresh Start loading folio uses existing
+  authored1599x900 title art, no invented percentage or new 3D
+  viewport. Cover verified through real router transitions and
+  removed upon confirmed live battle; genuine Return and rejected
+  records entry verified. No load-time or raster claim.
+- Actual Chronicle verified record summaries: standard4 tick6 bank
+  [115,110,24], standard6 tick32 bank[115,65,24], private389 tick274
+  bank[163,153,72], exact true map/seat/objective metadata, no retained
+  full payload, actual saved-slot Verify/Continue exact paused new
+  model then actual Resume. Original record bytes unchanged. Four
+  responsive contexts844x390,667x375,375x667,844x390 show safe geometry
+  and estimated44 CSS-equivalent minimum target (not actual phone).
+  389 key107 requires the exact private save-research argument:
+  initial harness without it correctly held card (exit2); corrected
+  same fixture with argument passed, original gate untouched.
+  Corrupt-slot and eight-record upper limit not separately tested.
+
+Combined root Godot4.6.3 warm import exit0, 13 existing duplicate
+UID warnings, zero errors. Nine corrected actual fixtures exit0 and
+zero warnings/errors each. Log SHA256:
+legacy `8e3dd1decdea7213e963d6fafd16cdf85911cee86e2ab8e035916ca3b09bb56c`,
+hub-ui `8ff97a15a20cd6332348a08b2d01f3c0b054a52faccccd664be22c055ef20281`,
+hub-slot `17c06faae854c9d5b4f14178cd8d759fa136483569389b7620e78471f6fee8e2`,
+hub-cap `f38c61b50c9e276ee586a681a20c68fe98cfdc80274deccda55d4bc944c39db1`,
+hub-loss `a61bdc7435e1346756a50fe7ce77d38f7478fc24b83aa1930e6e5e3eaf3122fa`,
+loading `0151eb596c584f1b8c031201914068902d854a1e76d46750d92f565af69ee546`,
+chronicle4 `71d910c158de186aedb8d2ac9d86213fd9e938d5acc597dd0eb9167af0429e84`,
+chronicle6 `88542c942fb8bf528d01faa6876faf7d8783dc248a12d8384e4c64932888b392`,
+chronicle389-correct `c100570f8e6346dc5c25bdc3f877a149299635a8b4746bced8fb87c7fe54d80d`;
+initial omitted-argument HOLD log
+`184d25eea5789e40ad3834f45be5dd15191f673e8abc49eaad1a570871d32090`.
+No repeat Web export for native-only batch, browser, physical iPhone,
+raster screenshot or public release verified. No new asset file,
+asset deletion or quality downgrade.
