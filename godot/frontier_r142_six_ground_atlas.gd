@@ -142,9 +142,23 @@ func native_large_road_profile(map_layout)->bool:
 # visual exclusion keeps authored cartways identical to their fresh art.
 static func restored_large_geometry(g):
 	if g==null or not g.large_identity() or not ParallelMap.large_save_native_requested():return null
-	var live=g.map
 	var initial:=ParallelMap.new()
 	if not initial.setup(6,"stronghold","belt","plain",0,ParallelMap.LARGE_ID):return null
+	return _checked_initial_ground(g,initial)
+
+# Normal native R102 has its own exact identity and manifest. Only create
+# a detached authored initial visual map; never reserve/fill the live map.
+static func restored_r102_geometry(g):
+	if OS.has_feature("web") or not OS.get_cmdline_user_args().is_empty() or g==null or g.get_script()==null or g.get_script().resource_path!="res://frontier_v45_civic_parallel_fronts_match_candidate.gd" or g.open_identity!=g.PARALLEL_MODEL_ID or g.development_profile!=g.PARALLEL_MODEL_PROFILE or g.r218_identity() or g.large_identity() or not g.openlands_enabled() or g.players.size()!=6:return null
+	if g.map==null or g.map.get_script()!=ParallelMap or not g.map.candidate_ready or g.map.mirror_layout_id!=ParallelMap.CANDIDATE_ID or g.map.width!=337 or g.map.radius!=168 or not g.map.hex or FileAccess.get_sha256(SOURCE)!=ParallelMap.MANIFEST_SHA:return null
+	var initial:=ParallelMap.new()
+	if not initial.setup(6,"stronghold","belt","plain",0,ParallelMap.CANDIDATE_ID):return null
+	return _checked_initial_ground(g,initial)
+
+# Shared immutable comparison. The pre-existing 389 restore checks below
+# are exactly preserved, with identity-specific admission above.
+static func _checked_initial_ground(g,initial):
+	var live=g.map
 	# Every immutable visual/placement geometry input must still be the
 	# exact actual model's authored layout, not merely a matching width.
 	if live.get_script()!=ParallelMap or live.mirror_layout_id!=initial.mirror_layout_id or live.width!=initial.width or live.radius!=initial.radius or live.hex!=initial.hex or live.profile_id!=initial.profile_id or live.resource_profile!=initial.resource_profile or live.landscape_profile!=initial.landscape_profile or live.resource_pattern!=initial.resource_pattern or live.static_solid!=initial.static_solid or live.seats!=initial.seats or live.neutral!=initial.neutral or live.neutral_stock_rows!=initial.neutral_stock_rows or live.district_cells!=initial.district_cells or live.artery_paths!=initial.artery_paths or live.artery_cells!=initial.artery_cells or live.civic_keep_cells!=initial.civic_keep_cells or live.crossroads_ridges!=initial.crossroads_ridges or live.highland_cells!=initial.highland_cells or live.home_muster_cells!=initial.home_muster_cells or live.opening_roster!=initial.opening_roster:return null

@@ -947,6 +947,10 @@ var realm_card_health:ProgressBar
 var realm_card_value:Label
 var realm_card_hint:Label
 var realm_card_active:=true
+var native_muster_grid:GridContainer
+var native_muster_cells:Dictionary={}
+const NATIVE_MUSTER_ROLES=["worker","spear","bow","horse","armour","siege_crew"]
+const NATIVE_MUSTER_PORTRAITS={"worker":"villager","spear":"spearman","bow":"archer","horse":"cavalry","armour":"armour","siege_crew":"siege_crew"}
 var end_card:Panel
 var end_title:Label
 var end_detail:Label
@@ -2675,6 +2679,7 @@ func resource_stat(parent:Control,kind:int):
 	resource_values.append(amount)
 
 func make_ui():
+	native_muster_grid=null;native_muster_cells.clear()
 	compact_hall_feedback=null
 	r102_feedback=null;r102_command=null;r102_command_row=null
 	compact_action_grid=null;compact_grid_heading=null;compact_grid_tabs=null
@@ -2848,6 +2853,7 @@ func make_ui():
 		realm_card_hint.add_theme_constant_override("line_spacing",0);realm_card_hint.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;realm_card_hint.max_lines_visible=3 if fortified_field_hud_active() else 2;realm_card_hint.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
 		realm_card_hint.add_theme_color_override("font_color",Color("#e0d3ae"));realm_card_hint.mouse_filter=Control.MOUSE_FILTER_IGNORE;details.add_child(realm_card_hint)
 		realm_card.hide()
+		native_muster_mount(context)
 	hint_label=Label.new()
 	locale.label(hint_label)
 	hint_label.add_theme_font_size_override("font_size",19 if fortified_field_hud_active() else (17 if r109_command_folio() else 18))
@@ -5248,10 +5254,110 @@ func sync_realm_card_hint():
 	realm_card_hint.tooltip_text=hint_label.text
 	hint_label.hide()
 
+# Exact native standard 4/6 product only; never expose experimental/Web
+# roster state. The slot is passive, and existing model/control contexts
+# (including repair and training) remain the sole command authority.
+func native_muster_enabled()->bool:
+	return not OS.has_feature("web") and has_method("_r334_exact_native_product_count") and int(call("_r334_exact_native_product_count")) in [4,6] and sim!=null and sim.open_identity in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]
+
+func native_muster_mount(context:Control):
+	# Build hidden widgets lazily during the first authenticated live refresh
+	# (the title-to-battle transition may not be complete during make_ui).
+	native_muster_grid=GridContainer.new()
+	native_muster_grid.name="NativeSelectionMuster"
+	native_muster_grid.columns=3
+	native_muster_grid.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	native_muster_grid.add_theme_constant_override("h_separation",3)
+	native_muster_grid.add_theme_constant_override("v_separation",3)
+	context.add_child(native_muster_grid)
+	context.move_child(native_muster_grid,realm_card.get_index())
+	native_muster_grid.hide()
+
+func native_muster_snapshot()->Dictionary:
+	var roles:Dictionary={}
+	if not native_muster_enabled() or staff_overview or sim.winner>=0 or selected_facility>=0:return roles
+	for id in picked_units():
+		var actor:Dictionary=sim._actor(seat,id)
+		if actor.is_empty() or not units.has(id) or not units[id].visible:continue
+		var kind:String=actor.kind
+		if kind not in NATIVE_MUSTER_ROLES or not visible_now(actor.pos) or not sim._visible(seat,actor.pos):continue
+		if not roles.has(kind):roles[kind]={"count":0,"hp":0.0,"max":0.0}
+		roles[kind].count+=1
+		roles[kind].hp+=maxf(0.,float(actor.hp))
+		roles[kind].max+=float(30.0 if kind=="worker" else sim.unit_spec(kind).get("hp",0.0))
+	return roles
+
+func native_muster_cell(kind:String)->Dictionary:
+	if native_muster_cells.has(kind):return native_muster_cells[kind]
+	var card:=PanelContainer.new()
+	card.name="Muster_"+kind
+	card.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var skin:StyleBox=hud_tile("side")
+	skin.content_margin_left=2.;skin.content_margin_right=2.;skin.content_margin_top=2.;skin.content_margin_bottom=2.
+	card.add_theme_stylebox_override("panel",skin)
+	card.custom_minimum_size.x=69.
+	native_muster_grid.add_child(card)
+	var column:=VBoxContainer.new()
+	column.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	column.add_theme_constant_override("separation",1)
+	card.add_child(column)
+	var portrait:=TextureRect.new();portrait.name="RolePortrait"
+	portrait.texture=command_portrait(NATIVE_MUSTER_PORTRAITS[kind])
+	if kind=="armour" and portrait.texture==null:portrait.texture=load("res://ui/armour.png")
+	portrait.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+	portrait.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait.custom_minimum_size=Vector2(40.,36.)
+	portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	column.add_child(portrait)
+	var label:=Label.new();label.name="RoleCount"
+	locale.label(label);label.add_theme_font_size_override("font_size",16)
+	label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;label.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	column.add_child(label)
+	var health:=ProgressBar.new();health.name="RoleHealth"
+	health.show_percentage=false;health.custom_minimum_size.y=4.;health.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	var back:=StyleBoxFlat.new();back.bg_color=Color("#17221e")
+	var fill:=StyleBoxFlat.new();fill.bg_color=Color("#9fc48a")
+	health.add_theme_stylebox_override("background",back);health.add_theme_stylebox_override("fill",fill)
+	column.add_child(health)
+	var value:=Label.new();value.name="RoleHealthValue"
+	locale.label(value);value.add_theme_font_size_override("font_size",13)
+	value.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;value.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	column.add_child(value)
+	var result:Dictionary={"card":card,"count":label,"health":health,"value":value}
+	native_muster_cells[kind]=result
+	return result
+
+func native_muster_refresh():
+	if not is_instance_valid(native_muster_grid):return
+	var roles:=native_muster_snapshot()
+	if roles.size()<2:return
+	# Stable role order even when a casualty removes/reintroduces a role.
+	var visible_index:=0
+	for kind in NATIVE_MUSTER_ROLES:
+		if not roles.has(kind):
+			if native_muster_cells.has(kind):native_muster_cells[kind].card.hide()
+			continue
+		var data:Dictionary=roles[kind]
+		var tile:=native_muster_cell(kind)
+		if tile.card.get_index()!=visible_index:native_muster_grid.move_child(tile.card,visible_index)
+		visible_index+=1
+		var name:String={"worker":"村民","spear":"長槍","bow":"弓兵","horse":"騎兵","armour":"重甲","siege_crew":"攻城"}[kind]
+		tile.count.text="%s ×%d"%[name,data.count]
+		tile.health.max_value=maxf(1.,data.max);tile.health.value=clampf(data.hp,0.,data.max)
+		tile.value.text="%d/%d"%[ceili(data.hp),ceili(data.max)]
+		tile.card.tooltip_text="%s ×%d｜總生命 %s"%[unit_name(kind),data.count,tile.value.text]
+		tile.card.show()
+	native_muster_grid.show()
+	# Mixed group must not display the first role's portrait with misleading
+	# total HP. Retain the original summary, selection hint and repair context.
+	realm_card_icon.get_parent().get_parent().hide()
+
 func refresh_realm_card(summary:String):
 	if not is_instance_valid(realm_card):return
 	hint_label.show()
 	realm_card.hide()
+	if is_instance_valid(native_muster_grid):native_muster_grid.hide()
+	realm_card_icon.get_parent().get_parent().show()
 	if staff_overview or sim.winner>=0:return
 	realm_card_icon.modulate=Color.WHITE
 	if not resource_inspection_info.is_empty():
@@ -5316,6 +5422,7 @@ func refresh_realm_card(summary:String):
 	realm_card_value.text="%d/%d"%[ceili(hp),ceili(hp_max)] if hp_max>0.0 else ""
 	realm_card.show()
 	selection_summary.hide()
+	if selected_facility<0 and count>1:native_muster_refresh()
 	if selected_facility>=0:
 		var site:Dictionary=sim.sites[selected_facility]
 		if compact_unified_mechanics_active() and site.kind=="storehouse":

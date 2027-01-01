@@ -2963,3 +2963,47 @@ zero errors. No repeat Web export for native-only batch, browser,
 physical iPhone, raster screenshot or public release verified.
 Four original nonmusical cue copies only; no asset deletion or
 quality downgrade.
+
+### 2027-01-01 fourteenth private integration (after d7fd8199)
+
+- Normal native 337 six-player ground restore: four original
+  2048-square diffuse/normal bindings and three immutable atlas
+  byte hashes match fresh and verified resumed play. Actual six
+  assignments depleted wood stock1 from108 to0, reclaimed19 cells,
+  kept108 live masks vs109 immutable masks. Actual paid house45W,
+  manual Save tick300, title Verify/Continue to new canonical
+  paused model (bank139/221/56, fog113569, original record intact),
+  Resume advances to302. Direct unverified, ordinary late and
+  wrong-large original-ground binds denied.
+- Paid six-player barracks70W and stable84W get local workyard
+  surfaces using already licensed original 2K maps (five each);
+  19/31 actual occupied support cells and 114/186 triangles,
+  exact original query geometry and authoritative state.
+  Actual away/return reuses slots and meshes/materials;
+  Save436/Verify/Continue/Resume rebinds both yard receipts
+  without serializing temporary artwork. No clear gate support:
+  gate remains intentionally unchanged. No new external asset.
+- Actual native4/6 group selection role cards show portraits,
+  numbers and true HP for living selected roles. Actual casualty
+  drops dead role; five-role selection after normal paid AgeII,
+  stable, cavalry and armour shows worker30, spear95, bow66,
+  horse116, armour145 HP. Four logical viewport sizes, actual
+  expanded 4P / collapsed 6P deck; no clipping/overlap or
+  out-of-safe-area targets in fixtures. Six-player expanded and
+  actual siege sixth-role cases not verified. No speculative
+  footer patch: existing 11/11 logical footer cases pass both
+  maps.
+
+Combined root actual Godot 4.6.3: eight fixtures exit0 with zero
+warnings/errors. Warm import exit0, 13 historical duplicate UID
+warnings, zero errors; both new workyard script/shader UIDs from
+actual editor import. Native headless only, no physical touch,
+raster, Web export or browser acceptance, or public release.
+ground `16132adc9127b458e958da81db760edbc9f7d231f355437fb1ef5fea54bd6112`
+workyard `26977dcea375761f52a0721dde86e44f53a04b0295e2a516518de5117f4376e9`
+muster4 `7d07c31b4c2a7eb1f828fec89bc606ee0013bc5cff55a571f58cb7f8dc350a25`
+muster6 `aac8e68208bcc7b11c159be6ef9e76b74f39436372911ffe77c947f725fdbed4`
+five4 `d491b6ab3f09dab531ff53a57071cc5f41ac154751b12ea8437fc5eb70275ac3`
+five6 `45c98d6435270a5ecccf1252db1664f2d15d09be888a521458e91f127375f9a6`
+footer4 `74319428cd36082b6179c8c7b4a20c596d8e61ea03c2d8080d1534a1f8d03aae`
+footer6 `d369eb8700470726c2ab2749a38cda25e4baa3f6461ca8b805fbb4f224b06852`

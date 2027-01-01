@@ -15,6 +15,8 @@ const R142Keep=preload("res://frontier_r142_six_detailed_keep.gd")
 const R142HD=preload("res://frontier_r70_native_four_hd.gd")
 var r70_native_hd=R142HD.new() # texture loader only; no 4P ground/keep method
 var r142_ground=R142Ground.new()
+const NativeSixWorkyards=preload("res://frontier_native_six_workyards.gd")
+var native_six_workyards=NativeSixWorkyards.new()
 var r142_keep=R142Keep.new()
 const R114SixMarket=preload("res://frontier_r114_authored_market.gd")
 const R116SixMarketHD=preload("res://frontier_r116_market_hd.gd")
@@ -163,9 +165,12 @@ func _process(delta:float):
 	r116_market_hd.retire_six(self)
 	r114_authored_market.retire_six(self)
 	r121_paid_forge.retire_six(self)
+	# Current-only local yard slots retire before any optional art-stage return.
+	native_six_workyards.retire(self)
 	# One newly authorised ridge texture frame, never alongside later
 	# optional actor art. Simulation/input refresh already completed.
 	if r142_ground.r373_tick(self):return
+	if native_six_workyards.tick(self):return
 	r293_woodland.refresh(self)
 	r316_worker.tick(self)
 	r359_spear.tick_six(self)
@@ -821,7 +826,7 @@ func _show_lab_menu():
 	selected_paid_queue.reset()
 	_r272_release_route_hold();r272_route_release.clear()
 	_r402_release_route_hold();r402_route_release.clear()
-	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r121_paid_forge.reset();r116_market_hd.reset();r114_authored_market.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r121_paid_forge.reset();r116_market_hd.reset();r114_authored_market.reset();r142_keep.reset();native_six_workyards.reset();r142_ground.reset();r70_native_hd.reset()
 	r86_tactical_camera_receipt.clear()
 	set_process(false)
 	lab_ready=false;title_active=true;lab_count=0;lab_wide=false;lab_new_pending=false;transition_pending=false
@@ -975,6 +980,7 @@ func _publish_web_readback():
 		result["native_authored_market"]=r114_authored_market.receipt(self)
 		result["native_market_semantic_hd"]=r116_market_hd.receipt(self)
 		result["native_paid_forge_authored"]=r121_paid_forge.receipt(self)
+		result["native_six_local_workyards"]=native_six_workyards.receipt(self)
 		result["r356_native_paid_house_progress"]=r356_construction_receipt()
 	JavaScriptBridge.eval("window.ValleyCrownR122SixNativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
 
@@ -1039,7 +1045,7 @@ func _exit_tree():
 	selected_paid_queue.reset()
 	_r272_release_route_hold()
 	_r402_release_route_hold()
-	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r121_paid_forge.reset();r116_market_hd.reset();r114_authored_market.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r121_paid_forge.reset();r116_market_hd.reset();r114_authored_market.reset();r142_keep.reset();native_six_workyards.reset();r142_ground.reset();r70_native_hd.reset()
 	if six_render_bridge!=null:
 		six_render_bridge.dispose();six_render_bridge=null
 	super._exit_tree()
@@ -1195,7 +1201,9 @@ func r_native_six_restore_from_router(router:Node)->bool:
 		r142_ground.bind_restored_large(self,checked)
 		r142_keep.bind(self)
 	else:
-		r142_ground.bind(self)
+		if not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty() and not r_native_six_practice_mode() and not sim.r218_identity() and sim.open_identity==ParallelScope.Model.PARALLEL_MODEL_ID:
+			r142_ground.bind_restored_r102(self,checked)
+		else:r142_ground.bind(self)
 		r142_keep.bind(self)
 		_r142_light_apply_lighting()
 	var c:Dictionary=NativeSixCheckpoint.new(r_native_large_save_mode(),r_native_six_practice_mode()).capture(self)
