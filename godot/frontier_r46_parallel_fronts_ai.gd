@@ -112,7 +112,7 @@ func _r102_home_counterforce(seat:int,army:Array)->Array:
 	var p:Dictionary=g.players[seat]
 	if not _home_enemy(seat,p):return army
 	var clusters:Dictionary={}
-	for e:Dictionary in g.people.values():
+	for e:Dictionary in g.r435_exposed_people():
 		if not g._visible(seat,e.pos) or e.hp<=0. or e.kind=="worker" or not g._live(e.seat) or g.allied(seat,e.seat) or e.mode!="attack":continue
 		var kind:String=e.attack.get("kind","");var id:int=e.attack.get("id",-1)
 		if kind=="keep":
@@ -265,7 +265,7 @@ func _counter_escort_foe(seat:int,actor:Dictionary)->int:
 	if chosen<0 or g.people[chosen].kind!="worker":return chosen
 	var best:=INF
 	var result:=-1
-	for enemy:Dictionary in g.people.values():
+	for enemy:Dictionary in g.r435_exposed_people():
 		if not g._visible(seat,enemy.pos) or enemy.hp<=0. or not g._live(enemy.seat) or g.allied(seat,enemy.seat) or enemy.kind=="worker":continue
 		var distance:int=g.map.distance(enemy.pos-actor.pos)
 		if distance>4:continue
@@ -289,7 +289,7 @@ func _r50_defeated_contact(a:Dictionary)->bool:
 func _r102_threatened_home_facility(seat:int,p:Dictionary)->Dictionary:
 	var g=match_state
 	var enemies:Array=[]
-	for a:Dictionary in g.people.values():
+	for a:Dictionary in g.r435_exposed_people():
 		if not g._visible(seat,a.pos):continue
 		if a.hp>0. and a.kind!="worker" and not g.allied(seat,a.seat) and not _r50_defeated_contact(a):enemies.append(a)
 	if enemies.is_empty():return {}
@@ -333,7 +333,7 @@ func _r102_ally_keep_support(seat:int,p:Dictionary,army:Array)->int:
 	var helpers:Array=available.filter(func(a):return not home.any(func(h):return h.id==a.id) and not protected.has(a.id))
 	if helpers.is_empty():return -1
 	var enemies:Array=[]
-	for a:Dictionary in g.people.values():
+	for a:Dictionary in g.r435_exposed_people():
 		if not g._visible(seat,a.pos) or a.hp<=0. or a.kind=="worker" or not g._live(a.seat) or g.allied(seat,a.seat):continue
 		enemies.append(a)
 	if enemies.is_empty():return -1
@@ -349,7 +349,7 @@ func _r102_ally_keep_support(seat:int,p:Dictionary,army:Array)->int:
 		# Count genuinely visible third-party defenders in their real
 		# physical collar, not teammates' plans or unseen reinforcement.
 		var local:Array=[]
-		for a:Dictionary in g.people.values():
+		for a:Dictionary in g.r435_exposed_people():
 			if a.seat==seat or not g.allied(seat,a.seat) or not g._visible(seat,a.pos) or not g._live(a.seat) or a.kind not in ["spear","bow","horse","armour"] or a.hp<.4*float(g.unit_spec(a.kind).hp):continue
 			if attackers.any(func(x):return g.map.distance(a.pos-x.pos)<=6):local.append(a)
 		# A single free soldier can cover one missing defender, not
@@ -390,7 +390,7 @@ func _defend_home(seat:int,army:Array)->int:
 			if d<=18. and d<nearest:selected=t;nearest=d
 		if not selected.is_empty() and selected.kind not in ["worker","siege_crew"] and selected.mode=="attack" and selected.id!=int(supply[seat].guard) and selected.id!=int(retained_guards.get(seat,{}).get("guard",-1)):
 			var threats:Array=[]
-			for a:Dictionary in g.people.values():
+			for a:Dictionary in g.r435_exposed_people():
 				if not g._visible(seat,a.pos):continue
 				if a.hp<=0. or a.kind=="worker" or not g._live(a.seat) or g.allied(seat,a.seat) or g.map.distance(a.pos-p.entry)>14:continue
 				threats.append(a)
@@ -913,7 +913,7 @@ func _r186_try_plant(seat:int,p:Dictionary,ids:Array,before:Array,cost:Array,res
 		return dx<dy if dx!=dy else _canonical_less(seat,x,y,p.keep))
 	var reserved:Dictionary=_r186_live_yard_mask(seat)
 	var occupied:Dictionary={}
-	for a:Dictionary in g.people.values():
+	for a:Dictionary in g.r435_exposed_people():
 		if not g._visible(seat,a.pos):continue
 		if a.hp>0.:occupied[a.pos]=true
 	var cursor:int=int(r186_forestry_cursor.get(seat,0))
@@ -1105,7 +1105,7 @@ func _r359_active_repairs(seat:int,p:Dictionary)->Array[int]:
 
 func _r359_visible_danger(seat:int,center:Vector2i)->bool:
 	var g=match_state
-	for a:Dictionary in g.people.values():
+	for a:Dictionary in g.r435_exposed_people():
 		if not g._visible(seat,a.pos):continue
 		if a.hp>0. and a.kind!="worker" and not g.allied(seat,a.seat) and g.map.distance(a.pos-center)<=R359_REPAIR_SAFE_RADIUS:return true
 	return false
@@ -1265,7 +1265,7 @@ func _r102_second_farm_plot(seat:int,p:Dictionary,ids:Array)->int:
 		return a.x<b.x if a.x!=b.x else a.y<b.y)
 	var reserved:Dictionary=_r186_live_yard_mask(seat)
 	var occupied:Dictionary={}
-	for a:Dictionary in g.people.values():
+	for a:Dictionary in g.r435_exposed_people():
 		if g._visible(seat,a.pos) and a.hp>0.:occupied[a.pos]=true
 	var start:int=int(r102_second_farm_cursor.get(seat,0))
 	var attempts:=0

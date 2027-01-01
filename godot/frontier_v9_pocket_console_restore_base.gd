@@ -106,7 +106,7 @@ func _r305_open_build_reason(kind:String,cell:Vector2i,workers:Array)->Dictionar
 		return _r305_rejection("避開城門","地基覆蓋主城出入通道")
 	if footprint.any(func(q):return not sim.map.can_walk(q)):return _r305_rejection("地形阻擋","地基有不可通行地形或資源")
 	if footprint.any(func(q):return not sim._free(q) or sim.live_flag_stock_at(q)):return _r305_rejection("地基有障礙","地基與現有障礙重疊")
-	for a:Dictionary in sim.people.values():
+	for a:Dictionary in sim.r435_exposed_people():
 		if a.hp>0. and a.pos in footprint:return _r305_rejection("單位擋路","可見地基有單位佔用，請移開")
 	# Unknown path/contact/neutral territory constraints remain generic:
 	# never guess a hidden obstruction or suggest a restricted build radius.

@@ -110,7 +110,7 @@ func _objective(seat: int, plan: Dictionary, origin: Vector2i) -> int:
 func _enemy_near(seat: int, troop: Dictionary, point: Vector2i, radius: int) -> int:
 	var choice := -1
 	var score := INF
-	for enemy: Dictionary in match_state.people.values():
+	for enemy: Dictionary in match_state.r435_exposed_people():
 		if enemy.hp <= 0.0 or match_state.players[enemy.seat].hp <= 0.0 or match_state.allied(seat, enemy.seat):
 			continue
 		var distance: int = match_state.map.distance(enemy.pos - point)
@@ -146,7 +146,7 @@ func _guard(seat: int, army: Array) -> void:
 # hidden units, order targets, or last-known state grant information.
 func _visible_force(seat: int) -> Dictionary:
 	var counts := {"spear":0,"bow":0,"horse":0}
-	for unit: Dictionary in match_state.people.values():
+	for unit: Dictionary in match_state.r435_exposed_people():
 		if not counts.has(unit.kind) or unit.hp <= 0.0 or match_state.allied(seat,unit.seat):
 			continue
 		if match_state.players[unit.seat].hp <= 0.0:continue

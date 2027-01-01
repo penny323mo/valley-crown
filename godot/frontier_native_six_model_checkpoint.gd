@@ -34,6 +34,7 @@ func _typed_scope(g)->bool:
 	# state for commands that this separate 389 route cannot issue.
 	if _large_profile and g!=null and (not g.r_guard_advance.is_empty() or not g.r401_research_tiers.is_empty() or not g.r401_research_jobs.is_empty() or g.sites.any(func(s):return s.kind in [Pocket.R410_WALL,Pocket.R411_GATE])):return false
 	if g!=null and g.get_script()==Pocket and not g.r420_hubs.is_empty() and (_large_profile or _practice_profile or not g.r420_hub_scope()):return false
+	if g!=null and g.get_script()==Pocket and not g.r435_refuge.is_empty() and (_large_profile or _practice_profile or not g.r435_refuge_scope()):return false
 	return _native_gate() and g!=null and g.players.size()==6 and g.get_script()==Pocket and g.open_identity==_wire_model() and g.map.mirror_layout_id==_wire_map() and g.map.width==_wire_width() and g.map.radius==_wire_radius() and (not _large_profile or g.large_identity()) and g.map.hex and g.openlands_enabled() and g.roster_enabled() and g.satellite_enabled() and g.storehouse_enabled() and g.doctrine_enabled() and g.map.get_script()==OpenMap and g.satellite_fields.size()==Pocket.NEUTRAL_NODES
 
 func _ridge_sha(g)->String:
@@ -66,6 +67,7 @@ func _encode_payload(g)->Dictionary:
 		if g.sites[i].kind==Pocket.R411_GATE:gates.append({"id":i,"owner":g.sites[i].owner})
 	if not gates.is_empty():d["gate_r411_v1"]={"profile":"native_r102_gate_axis0_direct_move","sites":gates}
 	if not g.r420_hubs.is_empty():d["hub_r420_v1"]=g.r420_hubs
+	if not g.r435_refuge.is_empty():d["refuge_r435_v1"]=g.r435_refuge
 	return d
 
 func _save_model(g,tx)->Dictionary:
@@ -97,8 +99,9 @@ func restore_model(text:String)->Dictionary:
 	if not _json_safe(env.payload,MAX_DEPTH*3) or parser.parse(env.payload)!=OK or JSON.stringify(parser.data)!=env.payload:return _fail("satellite_payload_canonical")
 	var d:Variant=_unpack(parser.data)
 	if not error.is_empty() or not d is Dictionary:return _fail("satellite_payload_schema")
-	if not _keys(d,["players","people","stock","outposts","sites","blockers","reclaimed","groups","next_id","ticks","time","hold","winner","reason","handoff","deployment_dirty","count","economy","layout","resource","landscape","settlement","valley_layout","development","satellite_layout","satellite_records","satellite_masks","typed_paths","map_radius","roster_plan","flag_local_sight","civic_keep_cells","ridge_sha256","layout_variant"],["research_r401","guard_advance_v1","wall_r410_v1","gate_r411_v1","hub_r420_v1"]):return _fail("satellite_model_fields")
+	if not _keys(d,["players","people","stock","outposts","sites","blockers","reclaimed","groups","next_id","ticks","time","hold","winner","reason","handoff","deployment_dirty","count","economy","layout","resource","landscape","settlement","valley_layout","development","satellite_layout","satellite_records","satellite_masks","typed_paths","map_radius","roster_plan","flag_local_sight","civic_keep_cells","ridge_sha256","layout_variant"],["research_r401","guard_advance_v1","wall_r410_v1","gate_r411_v1","hub_r420_v1","refuge_r435_v1"]):return _fail("satellite_model_fields")
 	if (_large_profile or _practice_profile) and d.has("hub_r420_v1"):return _fail("r420_unadmitted_optional_state")
+	if (_large_profile or _practice_profile) and d.has("refuge_r435_v1"):return _fail("r435_unadmitted_optional_state")
 	if _large_profile and (d.has("guard_advance_v1") or d.has("research_r401") or d.has("wall_r410_v1") or d.has("gate_r411_v1")):return _fail("large_native_unadmitted_optional_state")
 	if d.layout_variant!=_wire_map() or not _int_range(d.count,2,6) or d.count!=6 or d.economy!="grand_estates_realm" or d.layout!="stronghold" or d.resource!="belt" or d.landscape!="plain" or d.settlement!=Match.VALLEY_COMPACT_HALL_COMBAT or d.development!=_wire_development() or d.valley_layout!=_wire_map() or d.satellite_layout!=_wire_model()+"-fields":return _fail("satellite_setup_schema")
 	var candidate:=Pocket.new()
@@ -109,7 +112,7 @@ func restore_model(text:String)->Dictionary:
 	# Exact inherited validation calls the V5-specific site/actor additions.
 	if not _validate(candidate,d):return _fail(error)
 	if d.has("research_r401") and not _r401_validate_research(candidate,d):return _fail(error)
-	if not _r410_validate_walls(candidate,d) or not _r411_validate_gates(candidate,d) or not _r414_validate_repairs(candidate,d) or not _r420_validate_hubs(candidate,d):return _fail(error)
+	if not _r410_validate_walls(candidate,d) or not _r411_validate_gates(candidate,d) or not _r414_validate_repairs(candidate,d) or not _r420_validate_hubs(candidate,d) or not _r435_validate_refuge(candidate,d):return _fail(error)
 	# A Crossroads ridge is immutable, unlike temporary sites and depleted stocks.
 	# No valid historical actor route, pose or foundation can intersect it.
 	for actor:Dictionary in d.people.values():
@@ -124,6 +127,7 @@ func restore_model(text:String)->Dictionary:
 	candidate.players=d.players;candidate.people=d.people;candidate.stock=d.stock
 	candidate.outposts=d.outposts;candidate.sites=d.sites;candidate.blockers=d.blockers
 	if d.has("hub_r420_v1"):candidate.r420_hubs=d.hub_r420_v1
+	if d.has("refuge_r435_v1"):candidate.r435_refuge=d.refuge_r435_v1
 	candidate.map.reclaimed=d.reclaimed;candidate.next_id=d.next_id;candidate.ticks=d.ticks;candidate.time=d.time
 	candidate.hold=d.hold;candidate.winner=d.winner;candidate.reason=d.reason;candidate.home_food_handoff_seat=d.handoff
 	if d.has("research_r401"):
@@ -148,6 +152,7 @@ func _source_compare(rebuilt,g,depot:bool)->Dictionary:
 	if rebuilt.r_guard_advance!=g.r_guard_advance:return _fail("r_guard_advance_source")
 	if rebuilt.r401_research_tiers!=g.r401_research_tiers or rebuilt.r401_research_jobs!=g.r401_research_jobs:return _fail("r401_source_research")
 	if rebuilt.r420_hubs!=g.r420_hubs:return _fail("r420_source_hubs")
+	if rebuilt.r435_refuge!=g.r435_refuge:return _fail("r435_source_refuge")
 	if rebuilt.open_identity!=g.open_identity or rebuilt.roster_plan!=g.roster_plan or rebuilt.map.radius!=g.map.radius or rebuilt.map.width!=g.map.width or rebuilt.map.base_ring!=g.map.base_ring or rebuilt.map.inner_ring!=g.map.inner_ring or rebuilt.map.civic_keep_cells!=g.map.civic_keep_cells or rebuilt.map.crossroads_ridges!=g.map.crossroads_ridges:return _fail("r102_source_geometry")
 	if rebuilt.map.seats!=g.map.seats or rebuilt.map.neutral!=g.map.neutral or rebuilt.map.home_muster_cells!=g.map.home_muster_cells or rebuilt.map.opening_roster!=g.map.opening_roster or rebuilt.map.artery_paths!=g.map.artery_paths or rebuilt.map.neutral_stock_rows!=g.map.neutral_stock_rows:return _fail("r102_authored_layout")
 	return {"ok":true}
@@ -292,4 +297,31 @@ func _r420_validate_hubs(g,d:Dictionary)->bool:
 		if not row.local.is_empty():
 			var q:Dictionary=row.local
 			if not s.done or not _keys(q,["tick","left","before","after"]) or not _r420_fee_receipt(q,Match.WORKER_COST,d.ticks) or not _int_range(q.left,0,Match.WORKER_TICKS) or q.tick<row.foundation.tick or Match.WORKER_TICKS-q.left>d.ticks-q.tick:return _bad("r420_pending_payment")
+	return true
+
+
+# Only model-native ordinary actor records, never a second roster or an
+# arbitrary hidden coordinate. Old empty optional state remains absent.
+func _r435_validate_refuge(g,d:Dictionary)->bool:
+	if not d.has("refuge_r435_v1"):return true
+	var rows:Variant=d.refuge_r435_v1
+	if not g.r435_refuge_scope() or not rows is Dictionary or rows.is_empty() or rows.size()>6*Pocket.R435_REFUGE_CAP:return _bad("r435_marker")
+	var counts:Array=[0,0,0,0,0,0];var contacts:Dictionary={}
+	for id:Variant in rows:
+		if not _int_range(id,1,d.next_id-1) or not d.people.has(id):return _bad("r435_actor_id")
+		var a:Dictionary=d.people[id]
+		var row:Variant=rows[id]
+		if not row is Dictionary or not _keys(row,["phase","contact","tick"],["entered"]) or row.phase not in ["approach","inside"] or not _point(g,row.contact) or not _int_range(row.tick,0,d.ticks):return _bad("r435_row")
+		var p:Dictionary=d.players[a.seat]
+		if a.kind!="worker" or a.hp<=0. or p.hp<=0. or id not in p.worker_ids or a.cargo!=0 or a.material!=-1 or a.job!=-1 or not a.attack.is_empty() or a.has("repair_order") or a.has("storehouse_drop") or a.has("crop_origin") or a.has("woodlot_origin") or a.has("satellite_origin") or a.has("checkpoint_march") or a.has("march_speed"):return _bad("r435_worker_state")
+		counts[a.seat]+=1
+		if counts[a.seat]>Pocket.R435_REFUGE_CAP:return _bad("r435_capacity")
+		if g.map.distance(row.contact-p.keep)!=g.map.keep_radius+1 or g.map.crossroads_ridges.has(row.contact):return _bad("r435_keep_contact")
+		if row.phase=="approach":
+			if row.has("entered") or a.mode!="move" or a.goal!=row.contact:return _bad("r435_approach")
+			var key:String=str([a.seat,row.contact])
+			if contacts.has(key):return _bad("r435_duplicate_approach")
+			contacts[key]=true
+		else:
+			if not row.has("entered") or not _int_range(row.entered,row.tick,d.ticks) or a.mode!="idle" or a.pos!=p.keep or a.goal!=p.keep or not a.path.is_empty() or a.cursor!=0 or a.pace!=0. or a.work!=0.:return _bad("r435_interior")
 	return true

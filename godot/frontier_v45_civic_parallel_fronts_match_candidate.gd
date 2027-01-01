@@ -42,7 +42,7 @@ func setup(count:int,profile:String="classic",map_profile:String="compact",resou
 	if count!=6 or (requested_layout_identity!=PARALLEL_MODEL_ID and not alternate and not large) or requested_development!=(LARGE_MODEL_PROFILE if large else PARALLEL_MODEL_PROFILE) or profile!="grand_estates_realm" or map_profile!="stronghold" or resource_profile!="belt" or landscape_profile!="plain" or requested_settlement!=VALLEY_COMPACT_HALL_COMBAT or map_pattern!=0:return false
 	r218_access_evidence.clear()
 	_r401_reset_research()
-	r420_hub_admitted=false;r420_hubs.clear()
+	r420_hub_admitted=false;r420_hubs.clear();r435_refuge.clear()
 	open_ready=false;open_identity="";open_failure=""
 	roster_ready=false;roster_identity="";roster_plan.clear();roster_failure="";_roster_used.clear()
 	storehouse_scope=false;doctrine_scope=false;fortified_scope=false
@@ -431,6 +431,7 @@ func _r401_research_tick():
 func _guild_tick():
 	super._guild_tick()
 	_r401_research_tick()
+	_r435_prune()
 
 func training_seconds(seat:int,kind:String)->float:
 	var normal:float=super.training_seconds(seat,kind)
@@ -482,7 +483,7 @@ func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
 	if sites.filter(func(s):return s.owner==seat and s.kind==kind and s.hp>0.).size()>=cap:return false
 	var blocked:=site_footprint(kind,center)
 	if blocked.size()!=3 or not blocked.all(func(c):return _visible(seat,c) and _free(c) and not live_flag_stock_at(c)):return false
-	if people.values().any(func(b):return b.hp>0. and _live(b.seat) and b.pos in blocked):return false
+	if r435_exposed_people().any(func(b):return b.hp>0. and _live(b.seat) and b.pos in blocked):return false
 	for p:Vector2i in blocked:blockers[p]=true
 	if not _open_routes_survive(players[seat].entry,seat):
 		for p:Vector2i in blocked:blockers.erase(p)
@@ -552,6 +553,15 @@ func _destroy_house(index:int):
 	s.builder=-1
 
 func _lose_keep(seat:int):
+	# Explicit game consequence: an intact keep is the refuge's physical
+	# protection; actual keep defeat kills its occupants, never revives or
+	# invisibly relocates a villager. Approaching workers keep old defeat
+	# semantics. Ordinary defeated actor history remains in people.
+	for id:int in r435_refuge.keys():
+		var a:Dictionary=people[id]
+		if a.seat!=seat:continue
+		if r435_refuge[id].phase=="inside":a.hp=0.
+		r435_refuge.erase(id)
 	if r410_wall_scope():
 		for i:int in sites.size():
 			if sites[i].owner==seat and sites[i].kind in [R410_WALL,R411_GATE,R420_HUB] and sites[i].hp>0.:_destroy_house(i)
@@ -642,7 +652,7 @@ func _r420_build_hub(a:Dictionary,center:Vector2i,pad:int)->bool:
 	if flag<0 or map.distance(a.pos-outposts[flag].pos)>R420_FOUNDER_RADIUS:return false
 	var cells:=site_footprint(R420_HUB,center)
 	if cells.is_empty() or not cells.all(func(c):return _visible(seat,c) and _free(c) and not live_flag_stock_at(c)):return false
-	if people.values().any(func(b):return b.hp>0. and _live(b.seat) and b.pos in cells):return false
+	if r435_exposed_people().any(func(b):return b.hp>0. and _live(b.seat) and b.pos in cells):return false
 	for c:Vector2i in cells:blockers[c]=true
 	var contacts:Array=site_contact(R420_HUB,center).filter(func(c):return _visible(seat,c) and _free(c))
 	if contacts.size()<2 or not _open_routes_survive(players[seat].entry,seat,contacts,2):
@@ -699,7 +709,7 @@ func _hire_tick():
 		if local.left>0:local.left-=1
 		if local.left>0 or worker_population(s.owner)>=worker_cap(s.owner):continue
 		for c:Vector2i in site_contact(R420_HUB,s.pos):
-			if not _visible(s.owner,c) or not _free(c) or people.values().any(func(a):return a.hp>0. and _live(a.seat) and a.pos==c):continue
+			if not _visible(s.owner,c) or not _free(c) or r435_exposed_people().any(func(a):return a.hp>0. and _live(a.seat) and a.pos==c):continue
 			var id:int=_spawn(s.owner,"worker",c)
 			players[s.owner].worker_ids.append(id)
 			record.local={}
@@ -730,3 +740,104 @@ func _work_build(a:Dictionary):
 		if not _keep_path(a,path,false):_halt_construction(a,s);return
 		s.exit=path.goal
 	super._work_build(a)
+
+
+# R435 real worker refuge: no extra building, healing, combat fire or
+# population slot. A paid roster worker physically walks to one exact
+# visible legal keep contact before entering. Exposed until arrival.
+const R435_REFUGE_CAP:=5
+var r435_refuge:Dictionary={}
+
+func r435_refuge_scope()->bool:return r420_hub_scope()
+
+func r435_actor_exposed(id:int)->bool:
+	return not r435_refuge.has(id) or r435_refuge[id].phase!="inside"
+
+func r435_exposed_people()->Array:
+	return people.values() if r435_refuge.is_empty() else people.values().filter(func(a):return r435_actor_exposed(a.id))
+
+func r435_refuge_contacts(seat:int)->Array:
+	if not r435_refuge_scope() or not _can_order(seat):return []
+	var keep:Vector2i=players[seat].keep
+	var radius:int=map.keep_radius+1
+	# Exact existing native keep repair contact geometry, only currently
+	# visible free physical cells. No hidden terrain/actor probe.
+	return map.area(keep,radius).filter(func(c):return map.distance(c-keep)==radius and _visible(seat,c) and _free(c))
+
+func r435_refuge_count(seat:int)->int:
+	return r435_refuge.keys().filter(func(id):return people.has(id) and people[id].seat==seat).size()
+
+func _r435_contact_free(seat:int,id:int,c:Vector2i)->bool:
+	if not c in r435_refuge_contacts(seat):return false
+	if r435_exposed_people().any(func(a):return a.id!=id and a.hp>0. and _live(a.seat) and a.pos==c):return false
+	# Distinct reserved approach endpoints for one resident each.
+	return not r435_refuge.keys().any(func(other):return other!=id and people[other].seat==seat and r435_refuge[other].phase=="approach" and r435_refuge[other].contact==c)
+
+func r435_refuge_order(seat:int,id:int)->bool:
+	var a:Dictionary=_actor(seat,id,true)
+	if not r435_refuge_scope() or a.is_empty() or a.cargo!=0 or a.mode in ["build","repair","depot_build"] or r435_refuge.has(id) or r435_refuge_count(seat)>=R435_REFUGE_CAP:return false
+	var contacts:Array=r435_refuge_contacts(seat).filter(func(c):return _r435_contact_free(seat,id,c))
+	var route:Dictionary=_repair_path(seat,a.pos,contacts)
+	if route.is_empty() or not _keep_path(a,route):return false
+	a.mode="move";a.attack={};a.job=-1
+	# No harvested produce discarded: a.cargo==0 and existing native
+	# accepted move only. Clear old empty-work farm contact if needed.
+	a.erase("farm_contact");a.phase="seek";a.work=0.
+	r435_refuge[id]={"phase":"approach","contact":route.goal,"tick":ticks}
+	return true
+
+func _keep_path(a:Dictionary,found:Dictionary,new_command:bool=true)->bool:
+	if not r435_actor_exposed(a.id):return false
+	var ok:bool=super._keep_path(a,found,new_command)
+	# A different accepted ordinary command cancels an approaching
+	# reservation; a rejected command never changes the refuge.
+	if ok and new_command:r435_refuge.erase(a.id)
+	return ok
+
+func _walk(a:Dictionary,speed:float)->bool:
+	var row:Dictionary=r435_refuge.get(a.id,{})
+	if not row.is_empty() and row.phase=="approach":
+		if a.mode!="move" or a.goal!=row.contact or not _r435_contact_free(a.seat,a.id,row.contact):
+			r435_refuge.erase(a.id);_clear_path(a);return true
+		if a.pos!=a.goal and (a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal)):
+			var re:=_repair_path(a.seat,a.pos,[row.contact])
+			if re.is_empty() or not _keep_path(a,re,false):
+				r435_refuge.erase(a.id);_clear_path(a);return true
+	return super._walk(a,speed)
+
+func _r242_finish_manual_move(a:Dictionary)->bool:
+	var row:Dictionary=r435_refuge.get(a.id,{})
+	if row.is_empty() or row.phase!="approach":return super._r242_finish_manual_move(a)
+	if a.hp<=0. or a.cargo!=0 or a.pos!=row.contact or not _r435_contact_free(a.seat,a.id,row.contact):
+		r435_refuge.erase(a.id);return false
+	# Arrival through actual native walk. This is the interior state
+	# transition via a legitimate exterior contact, not a movement shortcut.
+	# Keep center is solid and intrinsically unwalkable. Exposed predicate
+	# removes this historical occupant from physical/fog/target queries.
+	a.pos=players[a.seat].keep
+	_clear_path(a);a.mode="idle";a.job=-1;a.attack={};a.work=0.
+	row.phase="inside";row["entered"]=ticks
+	return true
+
+func r435_refuge_exit(seat:int,id:int)->bool:
+	if not r435_refuge_scope() or not _can_order(seat) or not r435_refuge.has(id) or r435_refuge[id].phase!="inside" or not people.has(id):return false
+	var a:Dictionary=people[id]
+	if a.seat!=seat or a.kind!="worker" or a.hp<=0. or a.cargo!=0:return false
+	var contact:Vector2i=r435_refuge[id].contact
+	var cells:Array=r435_refuge_contacts(seat)
+	cells.sort_custom(func(x,y):var dx:int=map.distance(x-contact);var dy:int=map.distance(y-contact);return dx<dy if dx!=dy else (x.x<y.x if x.x!=y.x else x.y<y.y))
+	for c:Vector2i in cells:
+		if not _r435_contact_free(seat,id,c):continue
+		# Explicit legal exterior reappearance of SAME existing actor.
+		# No spawn, no heal, no fee or resource mutation.
+		r435_refuge.erase(id);a.pos=c;_clear_path(a);a.mode="idle";a.job=-1
+		return true
+	return false
+
+func _r435_prune():
+	if r435_refuge.is_empty():return
+	for id:int in r435_refuge.keys():
+		var a:Dictionary=people.get(id,{})
+		var row:Dictionary=r435_refuge[id]
+		if a.is_empty() or a.hp<=0. or not _live(a.seat) or (row.phase=="approach" and (a.mode!="move" or a.goal!=row.contact)):
+			r435_refuge.erase(id)

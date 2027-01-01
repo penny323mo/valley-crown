@@ -68,7 +68,7 @@ func _doctrine_market_plot(seat:int,p:Dictionary)->int:
 		var cells:Array[Vector2i]=g.site_footprint("market",c)
 		if not cells.all(func(q):return g.home_survey[seat].has(q) and g._visible(seat,q)):continue
 		if cells.any(func(q):return not g._free(q) or g.map.artery_cells.has(q) or g.live_flag_stock_at(q)):continue
-		if g.people.values().any(func(a):return a.hp>0 and g._visible(seat,a.pos) and cells.has(a.pos)):continue
+		if g.r435_exposed_people().any(func(a):return a.hp>0 and g._visible(seat,a.pos) and cells.has(a.pos)):continue
 		plots.append(c)
 	var actor:Dictionary=g.people[ids[0]]
 	plots.sort_custom(func(a,b):var x:int=g.map.distance(a-actor.pos);var y:int=g.map.distance(b-actor.pos);return x<y if x!=y else _canonical_less(seat,a,b,p.entry))

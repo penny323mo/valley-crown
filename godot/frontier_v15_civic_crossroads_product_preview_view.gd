@@ -65,7 +65,7 @@ func refresh_sight():
 		if ally.hp>0.0 and sim.allied(seat,ally.seat):
 			sources.append([ally.entry,10])
 			sources.append([ally.entry,-1,ally.seat])
-	for actor in sim.people.values():
+	for actor in sim.r435_exposed_people():
 		if actor.hp>0.0 and sim.players[actor.seat].hp>0.0 and sim.allied(seat,actor.seat):
 			sources.append([actor.pos,8])
 	for center:Vector2i in sim.tower_sight_sources(seat):sources.append([center,MatchModel.WATCHTOWER_SIGHT])
@@ -216,7 +216,7 @@ func _native_foundation_touch_update():
 		if sim.map.artery_cells.has(c):causes.append("reserved_road")
 		if not sim.map.can_walk(c):causes.append("terrain_or_stock")
 		elif not sim._free(c) or sim.live_flag_stock_at(c):causes.append("fixture")
-		for a:Dictionary in sim.people.values():
+		for a:Dictionary in sim.r435_exposed_people():
 			if a.pos==c and sim.construction_actor_blocks(pending,a):causes.append("occupied");break
 		if not causes.is_empty():blocked_count+=1
 		var polygon:=PackedVector2Array()

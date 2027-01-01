@@ -380,7 +380,7 @@ func _r316_local_placement(kind:String,center:Vector2i,workers:Array)->Dictionar
 		if sim.map.artery_cells.has(c):causes.append("reserved_road");road.append([c.x,c.y])
 		if not sim.map.can_walk(c):causes.append("terrain_or_stock")
 		elif not sim._free(c) or sim.live_flag_stock_at(c):causes.append("fixture")
-		for a:Dictionary in sim.people.values():
+		for a:Dictionary in sim.r435_exposed_people():
 			if a.hp>0. and a.pos==c:causes.append("occupied");break
 		if not causes.is_empty():blocked_count+=1
 		cells.append({"cell":[c.x,c.y],"blockers":causes})
@@ -785,7 +785,7 @@ func hostile_context_forgiving_hit(id:int,screen:Vector2,cell:Vector2i)->bool:
 		if a.is_empty() or a.kind not in ["spear","armour","horse","bow","siege_crew"] or not visible_now(a.pos) or not sim._visible(seat,a.pos):return true
 	if not preview_worker_tap_clear_ground(screen) or not sim._free(cell):return true
 	# Any occupied visible ground cell retains the original forgiving hit.
-	for a:Dictionary in sim.people.values():
+	for a:Dictionary in sim.r435_exposed_people():
 		if a.pos==cell and visible_now(a.pos) and sim._visible(seat,a.pos) and a.hp>0.:return true
 	if not sim.people.has(id) or not units.has(id):return true
 	var enemy:Dictionary=sim.people[id]
@@ -1001,6 +1001,8 @@ func refresh_result():
 	if is_instance_valid(again):again.text="再戰六人前線";again.show()
 
 func command(action:String):
+	if action=="r435_worker_refuge":_r435_issue_refuge();return
+	if action=="r435_keep_exit":_r435_issue_exit();return
 	if action=="r420_hub_build":_r420_arm();return
 	if action=="r420_hub_hire":_r420_hire();return
 	if action=="r410_wall_build":_r410_arm_wall();return
@@ -1084,7 +1086,7 @@ func _r102_reflow():
 # Keep Web/R218 candidate presentation and all actual living actors.
 var native_r102_defeated_actor_visual_scope:bool=false
 func actor_view_presentable(actor:Dictionary)->bool:
-	return not native_r102_defeated_actor_visual_scope or sim._live(actor.seat)
+	return sim.r435_actor_exposed(actor.id) and (not native_r102_defeated_actor_visual_scope or sim._live(actor.seat))
 
 func refresh(delta:float):
 	native_r102_defeated_actor_visual_scope=not OS.has_feature("web") and ParallelScope.active_view(self) and sim._r341_r102_unit_pursuit()
@@ -1096,6 +1098,7 @@ func refresh(delta:float):
 	if pending==ParallelScope.Model.R420_HUB:
 		for node in yard_nodes:node.hide()
 	if _r420_ui_scope() and selected_facility>=0 and _r420_visible_site(selected_facility) and is_instance_valid(hint_label):hint_label.text=_r420_local_summary(selected_facility)
+	if _r435_ui_scope() and _r435_keep_selected() and is_instance_valid(hint_label):hint_label.text=_r435_summary()
 
 func focus_home():
 	super.focus_home()
@@ -1231,6 +1234,7 @@ func refresh_deck():
 	_r410_refresh_wall_tile()
 	_r413_refresh_gate_tile()
 	_r420_refresh_tiles()
+	_r435_refresh_tiles()
 func r401_refresh_research_tile():
 	var row:=r401_offer()
 	if row.is_empty() or not is_instance_valid(compact_action_grid):
@@ -1776,3 +1780,114 @@ func try_resume_at(cell:Vector2i)->bool:
 			for id:int in _r420_founders(sim.r420_hubs[i].flag):
 				if sim.resume_construction(seat,id,i):status="村民接手前線村落｜不用再付款。";return true
 	return super.try_resume_at(cell)
+
+# R435 exact native normal human commands in the existing retractable
+# contextual action grid. No new touch handler, modal or artificial
+# movement, no enemy refuge count or hidden worker state in presentation.
+var r435_refuge_button:Button
+var r435_exit_button:Button
+
+func _r435_ui_scope()->bool:
+	return _r420_ui_scope() and sim.has_method("r435_refuge_scope") and sim.r435_refuge_scope() and seat==0 and pending.is_empty() and not rally_mode and construction_retreat_actor<0 and touch.positions.is_empty() and is_instance_valid(compact_action_grid)
+
+func _r435_keep_selected()->bool:
+	return selected_facility<0 and selected<0 and picked_units().is_empty() and status=="已選主城。" and visible_now(sim.players[seat].keep) and sim._visible(seat,sim.players[seat].keep)
+
+func _r435_owned_refuge(phase:String="")->Array:
+	var ids:Array=[]
+	# Only the human player's own roster. Never iterate rival occupants
+	# or show a rival keep's internal population.
+	for id:int in sim.players[seat].worker_ids:
+		if not sim.r435_refuge.has(id):continue
+		if phase.is_empty() or sim.r435_refuge[id].phase==phase:ids.append(id)
+	return ids
+
+func _r435_summary()->String:
+	var inside:int=_r435_owned_refuge("inside").size()
+	var moving:int=_r435_owned_refuge("approach").size()
+	return "避難 %d/%d｜途中 %d｜共用村民人口"%[inside,sim.R435_REFUGE_CAP,moving] if moving==0 else "避難 %d｜途中 %d｜預留 %d/%d"%[inside,moving,inside+moving,sim.R435_REFUGE_CAP]
+
+func _r435_selected_workers()->Array:
+	var ids:Array=picked_units()
+	if ids.is_empty() or selected_facility>=0:return []
+	# Worker-only explicit selection. Mixed military group keeps original
+	# command semantics; loaded/building/repairing workers cannot enter.
+	if not ids.all(func(id):var a:Dictionary=sim._actor(seat,id,true);return not a.is_empty() and visible_now(a.pos) and sim._visible(seat,a.pos) and units.has(id) and is_instance_valid(units[id]) and units[id].is_visible_in_tree()):return []
+	return ids
+
+func _r435_eligible_workers()->Array:
+	return _r435_selected_workers().filter(func(id):
+		var a:Dictionary=sim._actor(seat,id,true)
+		return a.cargo==0 and a.mode not in ["build","repair","depot_build"] and not sim.r435_refuge.has(id))
+
+func _r435_exit_possible()->bool:
+	for id:int in _r435_owned_refuge("inside"):
+		# Native current legal contact authority, not an imagined free
+		# square. Own visibility tested both model and current view.
+		for c:Vector2i in sim.r435_refuge_contacts(seat):
+			if visible_now(c) and sim._r435_contact_free(seat,id,c):return true
+	return false
+
+func _r435_tile_alive(b:Button)->bool:
+	return is_instance_valid(b) and b.get_parent()==compact_action_grid
+
+func _r435_refresh_tiles():
+	var changed:=false
+	var active:bool=_r435_ui_scope()
+	var workers:Array=_r435_selected_workers() if active else []
+	var want_worker:bool=active and not workers.is_empty()
+	var want_keep:bool=active and _r435_keep_selected()
+	if want_worker:
+		if not _r435_tile_alive(r435_refuge_button):
+			if is_instance_valid(r435_refuge_button):r435_refuge_button.hide();r435_refuge_button.queue_free()
+			r435_refuge_button=order_button("主城避難","r435_worker_refuge","res://ui/house.svg")
+			r435_refuge_button.name="R435WorkerRefuge"
+			r435_refuge_button.custom_minimum_size=Vector2(152,116)
+			compact_grid_add(r435_refuge_button,compact_action_grid);changed=true
+		var available:int=maxi(0,sim.R435_REFUGE_CAP-sim.r435_refuge_count(seat))
+		var eligible:Array=_r435_eligible_workers()
+		var label:String="主城避難\n%d個空位"%available
+		if available==0:label="避難位置已滿"
+		elif eligible.is_empty():
+			label="已在避難途中" if workers.all(func(id):return sim.r435_refuge.has(id)) else "先交貨／停工"
+		r435_refuge_button.text=label
+		r435_refuge_button.tooltip_text=_r435_summary()+"｜選空手村民，實際走到主城入口；抵達前仍會受攻擊。避難停止採集，無治療或額外兵力。"
+		r435_refuge_button.disabled=available<=0 or eligible.is_empty()
+		if not r435_refuge_button.visible:r435_refuge_button.show();changed=true
+	elif is_instance_valid(r435_refuge_button) and r435_refuge_button.visible:r435_refuge_button.hide();changed=true
+	if want_keep:
+		if not _r435_tile_alive(r435_exit_button):
+			if is_instance_valid(r435_exit_button):r435_exit_button.hide();r435_exit_button.queue_free()
+			r435_exit_button=order_button("撤出村民","r435_keep_exit","res://ui/house.svg")
+			r435_exit_button.name="R435KeepExit"
+			r435_exit_button.custom_minimum_size=Vector2(154,116)
+			compact_grid_add(r435_exit_button,compact_action_grid);changed=true
+		var inside:int=_r435_owned_refuge("inside").size()
+		var available:bool=inside>0 and _r435_exit_possible()
+		r435_exit_button.text=("撤出一人\n城內%d"%inside) if available else ("入口受阻\n城內%d"%inside if inside>0 else "無城內村民")
+		r435_exit_button.disabled=not available
+		r435_exit_button.tooltip_text=_r435_summary()+"｜每次撤出一位到目前可見空置入口，生命值、角色編號與人口不變。"
+		if not r435_exit_button.visible:r435_exit_button.show();changed=true
+	elif is_instance_valid(r435_exit_button) and r435_exit_button.visible:r435_exit_button.hide();changed=true
+	if changed:_r102_reflow()
+
+func _r435_issue_refuge():
+	if not _r435_ui_scope() or not _r435_tile_alive(r435_refuge_button) or not r435_refuge_button.is_visible_in_tree() or r435_refuge_button.disabled:return
+	var ids:Array=_r435_eligible_workers()
+	var count:=0
+	for id:int in ids:
+		if sim.r435_refuge_order(seat,id):count+=1
+	status="%d位村民前往主城避難｜途中仍受攻擊。"%count if count>0 else "未能前往避難｜入口或條件已改變。"
+	# Selected approaching actors remain ordinary visible selectable
+	# workers; existing movement/stop/gather authority can redirect.
+	refresh(0.)
+
+func _r435_issue_exit():
+	if not _r435_ui_scope() or not _r435_keep_selected() or not _r435_tile_alive(r435_exit_button) or not r435_exit_button.is_visible_in_tree() or r435_exit_button.disabled:return
+	for id:int in _r435_owned_refuge("inside"):
+		if not sim.r435_refuge_exit(seat,id):continue
+		# Keep the actual own keep selected; repeated clicks release one
+		# genuine worker at a time with fresh legal occupancy recheck.
+		status="已選主城。";refresh(0.);return
+	# Keep context remains valid; disabled reason reflects model result.
+	status="已選主城。";refresh(0.)

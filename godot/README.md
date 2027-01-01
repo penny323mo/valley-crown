@@ -3007,3 +3007,40 @@ five4 `d491b6ab3f09dab531ff53a57071cc5f41ac154751b12ea8437fc5eb70275ac3`
 five6 `45c98d6435270a5ecccf1252db1664f2d15d09be888a521458e91f127375f9a6`
 footer4 `74319428cd36082b6179c8c7b4a20c596d8e61ea03c2d8080d1534a1f8d03aae`
 footer6 `d369eb8700470726c2ab2749a38cda25e4baa3f6461ca8b805fbb4f224b06852`
+
+### 2027-01-02 fifteenth private integration (after 799eacdf)
+
+- Normal native 337 six-player own-keep villager refuge. Empty-handed
+  villagers physically approach an available keep contact before
+  shelter; actual hostile bow reduces worker1 HP30->17 while exposed
+  at tick145, entry at153 prevents further damage and hidden target
+  selection. Capacity5 includes reservations; sixth denied, normal
+  move cancels reservation, exit returns same actor ID and HP/population,
+  no healing, extra fee or imaginary resource deposit. Strict model
+  approach/inside/mixed captures and old historical checkpoint
+  (tick2575,219590 bytes) re-encode byte-identically.
+- Actual native touch/command interface: paid house45W complete148,
+  Refuge touch168->enter177; inside worker visual marker, selection,
+  minimap and idle locator retire, fog matches authoritative model.
+  Mixed inside/approaching villagers in manual Save195, title Verify,
+  new paused canonical Continue, Resume196, actual own keep Exit
+  returns same legal actor/HP/population/bank without altering record.
+  Native logical 1168x540 mapped to requested844x390, no actual phone
+  CSS acceptance or raster claim.
+- Occupancy/defeat lifecycle: existing normal actors occupy all30/30
+  legal keep contacts at216. Actual exit denies transactionally;
+  worker7 ordinary movement frees one, same actor exits at221 and
+  re-enters. Six actual opposing troops attack from legal contacts;
+  keep820HP->0 at865; sheltered villager stays alive until keep loss,
+  then actual death, no resurrect/refund/population/ID inconsistency.
+  Strict post-loss canonical wire, practice route rejects refuge
+  without state changes. No forced positions/deposit/HP/resource edits.
+
+Three combined root Godot4.6.3 actual native fixtures exit0, zero
+warnings/errors. Warm import exit0, 13 historical duplicate UID
+warnings, zero errors. No new UID, art deletion, or quality change.
+R218/389/Web runtime, physical iPhone, actual render and other
+orientations not tested; no Web export or public release.
+model `91687913bec9df4a07f6f4e60312634df1c8b196890957c26880bb9785512e1a`
+ui-slot `c670c02b07b7aa78a4d678f3b0765d33ec7f5a30c1e41f9d39b7db461cff03b9`
+loss-blocked `98b811cb58eb99bbbcddf5700f5a9fc7465689092261debd225842a5fbb7bc45`

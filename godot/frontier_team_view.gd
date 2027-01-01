@@ -3576,7 +3576,7 @@ func preview_worker_tap_direct_id(screen:Vector2)->int:
 	# direct radius. Do not expand selection on either event.
 	var radius:=clampf(get_viewport().get_visible_rect().size.y/camera.size*.8,3.,DIRECT_ACTOR_RADIUS_MAX)
 	var closest:=-1;var best:=22.0
-	for a:Dictionary in sim.people.values():
+	for a:Dictionary in sim.r435_exposed_people():
 		if a.hp<=0. or not units.has(a.id) or not units[a.id].visible:continue
 		var at:Vector3=units[a.id].position+Vector3.UP*.52
 		if camera.is_position_behind(at):continue
@@ -3747,7 +3747,7 @@ func select_rectangle(rect:Rect2):
 	rally_mode=false
 	selected_facility=-1
 	var projected:Array=[]
-	for a in sim.people.values():
+	for a in sim.r435_exposed_people():
 		if a.seat!=seat or not units.has(a.id):continue
 		var model:Node3D=units[a.id]
 		var pos:=model.position+Vector3.UP*0.52
@@ -3759,7 +3759,12 @@ func select_rectangle(rect:Rect2):
 	if selected>=0:compact_grid_after_selection()
 
 func picked_units()->Array:
-	return selected_group if not selected_group.is_empty() else ([selected] if selected>=0 else [])
+	var ids:Array=selected_group if not selected_group.is_empty() else ([selected] if selected>=0 else [])
+	# Between authoritative tick and next visual refresh, never pass an
+	# interior resident to ordinary selection/group/direct commands.
+	if sim.has_method("r435_refuge_scope") and sim.r435_refuge_scope():
+		return ids.filter(func(id):return sim.r435_actor_exposed(id))
+	return ids
 
 func group_attack(kind:String,target:int)->bool:
 	r_guard_advance_selection.clear()
@@ -4190,7 +4195,7 @@ func _point_original(screen:Vector2):
 	var direct_actor_radius:=clampf(logical_pixels_per_m*0.8,3.0,DIRECT_ACTOR_RADIUS_MAX)
 	var closest=-1
 	var best=22.0
-	for a in sim.people.values():
+	for a in sim.r435_exposed_people():
 		if a.hp<=0.0 or not units.has(a.id) or not units[a.id].visible:continue
 		var pos:Vector3=units[a.id].position+Vector3.UP*0.52
 		if camera.is_position_behind(pos):continue
@@ -4376,7 +4381,7 @@ func refresh_road_reservation():
 
 func refresh_stronghold_markers():
 	var ray:Vector3=-camera.global_transform.basis.z
-	for a in sim.people.values():
+	for a in sim.r435_exposed_people():
 		if a.seat!=seat or not units.has(a.id):continue
 		var unit:Node3D=units[a.id]
 		var at:=unit.position+Vector3.UP*.52
@@ -4525,7 +4530,7 @@ func suggested_pad_blocked_by_selected_builder(kind:String,pad:int)->bool:
 	var footprint:Array=sim.site_footprint(kind,center,true)
 	if not actor.pos in footprint:return false
 	if not footprint.all(func(p):return sim._free(p) and visible_now(p)):return false
-	for person in sim.people.values():
+	for person in sim.r435_exposed_people():
 		if person.id!=worker and person.hp>0.0 and person.pos in footprint:return false
 	var rim:Array=sim.site_contact(kind,center,true).filter(func(p):return visible_now(p) and sim._free(p))
 	var route:Dictionary=sim._search(actor.pos,rim)
@@ -4581,7 +4586,7 @@ func refresh_sight():
 		if ally.hp>0.0 and sim.allied(seat,ally.seat):
 			sources.append([ally.entry,10])
 			sources.append([ally.entry,-1,ally.seat])
-	for actor in sim.people.values():
+	for actor in sim.r435_exposed_people():
 		if actor.hp>0.0 and sim.players[actor.seat].hp>0.0 and sim.allied(seat,actor.seat):
 			sources.append([actor.pos,8])
 	for center:Vector2i in sim.tower_sight_sources(seat):sources.append([center,MatchModel.WATCHTOWER_SIGHT])
@@ -4742,7 +4747,7 @@ func build_map_marks()->Array:
 			if site.owner!=seat or site.get("hp",1.)<=0. or not visible_now(site.pos) or not sim._visible(seat,site.pos):continue
 			items.append({"kind":"facility","id":i,"role":site.kind,"done":site.done,"where":map_point(site.pos),"tint":TEAMS[sim.players[seat].team]})
 	var selected_ids:Array=picked_units() if map_panel.realm_style else []
-	for a in sim.people.values():
+	for a in sim.r435_exposed_people():
 		if a.hp>0 and (sim.allied(seat,a.seat) or visible_now(a.pos)):
 			var mark:Dictionary={"kind":"unit","id":a.id,"where":map_point(a.pos),"tint":TEAMS[sim.players[a.seat].team]}
 			if map_panel.realm_style and a.seat==seat and a.id in selected_ids and visible_now(a.pos):mark["selected"]=true
@@ -4907,6 +4912,14 @@ func refresh(delta:float):
 	# rule. Evaluate sight/ownership first, so no hidden HP/pose drives a new
 	# visual decision. Re-entry creates at actual current authorized position.
 	for a in sim.people.values():
+		# A sheltered actor lives in the original roster, but has no model,
+		# hit marker, selection, fog source or casualty/death animation.
+		# Retire even if older/lazy visual gate happens to be inactive.
+		if not sim.r435_actor_exposed(a.id):
+			retire_realm_actor_view(a.id)
+			selected_group.erase(a.id)
+			if selected==a.id:selected=-1 if selected_group.is_empty() else selected_group[0]
+			continue
 		if lazy_actors and (not (sim.allied(seat,a.seat) or visible_now(a.pos)) or a.hp<=0.0 or not actor_view_presentable(a)):
 			retire_realm_actor_view(a.id,death_fx)
 			continue

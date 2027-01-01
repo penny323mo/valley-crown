@@ -99,7 +99,7 @@ func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
 	if not blocked.all(func(c):return _visible(seat,c)):return false
 	for q:Vector2i in blocked:
 		if not _free(q) or live_flag_stock_at(q):return false
-	for b:Dictionary in people.values():
+	for b:Dictionary in r435_exposed_people():
 		if b.hp>0. and b.pos in blocked:return false
 	for q:Vector2i in blocked:blockers[q]=true
 	# Reuse ordinary global anti-severance safety. Existing global

@@ -123,7 +123,7 @@ func _optimistic_score(seat:int,at:Vector2i,shape:Dictionary,rows:Array,maps:Dic
 func _fallback_candidates(seat:int,p:Dictionary,ids:Array,rows:Array)->Dictionary:
 	var g=match_state;var visible:Dictionary=g._repair_visible_cells(seat)
 	var occupied:Dictionary={}
-	for a:Dictionary in g.people.values():
+	for a:Dictionary in g.r435_exposed_people():
 		if visible.has(a.pos) and a.hp>0.:occupied[a.pos]=true
 	var dirs:=_visible_dirs(seat)
 	var limits:Dictionary={}

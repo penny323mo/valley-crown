@@ -38,7 +38,7 @@ func _tower_plot(seat:int,j:int,id:int)->int:
 		if not cells.all(func(q):return g._visible(seat,q)):continue
 		# Only inspect legal current occupancy after complete visibility.
 		if cells.any(func(q):return not g._free(q) or g.map.artery_cells.has(q) or g.map.distance(q-f.pos)<=1 or g.live_flag_stock_at(q)):continue
-		if g.people.values().any(func(a):return a.hp>0 and g._visible(seat,a.pos) and cells.has(a.pos)):continue
+		if g.r435_exposed_people().any(func(a):return a.hp>0 and g._visible(seat,a.pos) and cells.has(a.pos)):continue
 		public_cells.append(c)
 	# Prefer coverage of multiple real live known pile centres then distance
 	# from the selected worker. Use canonical seat transform for stable ties.
@@ -122,7 +122,7 @@ func _directions(seat:int)->Array:
 
 func _visible_military(seat:int,at:Vector2i,radius:int)->int:
 	var g=match_state;var total:=0
-	for a:Dictionary in g.people.values():
+	for a:Dictionary in g.r435_exposed_people():
 		if not g._visible(seat,a.pos) or _r50_defeated_contact(a):continue
 		if a.hp>0 and a.kind!="worker" and not g.allied(seat,a.seat) and g.map.distance(a.pos-at)<=radius:total+=1
 	return total

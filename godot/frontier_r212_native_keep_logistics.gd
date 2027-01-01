@@ -171,7 +171,7 @@ func _safe_pose(v,kind:String,pose:Transform3D)->Dictionary:
 			var c:=Vector2i(x,y)
 			if c not in fp or not _current(v,c) or map.static_solid[map.index(c)]==0 or map.artery_cells.has(c) or int(map.stock_cover.get(map.index(c),0))>0 or land.apron_cells[map.index(c)]!=0:return {}
 			support.append(c)
-	for a:Dictionary in v.sim.people.values():
+	for a:Dictionary in v.sim.r435_exposed_people():
 		var c:Vector2i=a.pos
 		if not _current(v,c) or a.hp<=0.:continue
 		if support.any(func(q):return map.distance(q-c)<=1):return {}

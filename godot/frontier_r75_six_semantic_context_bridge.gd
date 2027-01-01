@@ -161,7 +161,7 @@ func dispatch(raw:String)->Dictionary:
 		if not is_instance_valid(model) or not model.is_visible_in_tree() or g.camera.is_position_behind(model.global_position+Vector3.UP*.52) or not _inside(g,_project(old.view,model.global_position+Vector3.UP*.52)):return _reject("actor_offscreen",id)
 		var prior_cell:=Vector2i(q.actor_cell[0],q.actor_cell[1])
 		if g.sim.map.distance(a.pos-prior_cell)>1 or model.global_position.distance_to(_vec(source.world))>MAX_WORLD_DRIFT:return _reject("actor_pose_changed",id)
-		for other:Dictionary in g.sim.people.values():
+		for other:Dictionary in g.sim.r435_exposed_people():
 			if other.id==actor_id or other.hp<=0. or not _visible(g,other.pos) or not g.units.has(other.id):continue
 			var rival:Node3D=g.units[other.id]
 			if is_instance_valid(rival) and rival.is_visible_in_tree() and _project(old.view,rival.global_position+Vector3.UP*.52).distance_to(at)<22.:return _reject("actor_now_ambiguous",id)
@@ -180,7 +180,7 @@ func dispatch(raw:String)->Dictionary:
 		# not be converted into an explicit movement command.
 		for row:Dictionary in old.actors:
 			if _project(old.view,_vec(row.world)+Vector3.UP*.52).distance_to(at)<22.:return _reject("ground_actor_context",id)
-		for a:Dictionary in g.sim.people.values():
+		for a:Dictionary in g.sim.r435_exposed_people():
 			if a.hp<=0. or not _visible(g,a.pos) or not g.units.has(a.id):continue
 			var model:Node3D=g.units[a.id]
 			if is_instance_valid(model) and model.is_visible_in_tree() and _project(old.view,model.global_position+Vector3.UP*.52).distance_to(at)<22.:return _reject("ground_current_actor_context",id)
@@ -245,7 +245,7 @@ func _own_pose(g,old:Dictionary,id:int,source:Dictionary)->Dictionary:
 	return a
 func _neighbors_now(g,at:Vector2,radius:float)->Array:
 	var ids:Array=[]
-	for a:Dictionary in g.sim.people.values():
+	for a:Dictionary in g.sim.r435_exposed_people():
 		if a.hp<=0. or not _visible(g,a.pos) or not g.units.has(a.id):continue
 		var m:Node3D=g.units[a.id]
 		if not is_instance_valid(m) or not m.is_visible_in_tree() or g.camera.is_position_behind(m.global_position+Vector3.UP*.52):continue
@@ -261,7 +261,7 @@ func _box_hits_now(g,old:Dictionary,rect:Rect2)->Array:
 	# Mirror select_rectangle's exact projected logical center and own live
 	# geometry. If an otherwise selected native actor is not source-current,
 	# reject entire action before calling the original native method.
-	for a:Dictionary in g.sim.people.values():
+	for a:Dictionary in g.sim.r435_exposed_people():
 		if a.seat!=g.seat or a.hp<=0. or not g.units.has(a.id):continue
 		var m:Node3D=g.units[a.id]
 		if not is_instance_valid(m) or not m.visible:continue

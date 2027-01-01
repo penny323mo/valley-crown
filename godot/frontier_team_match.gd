@@ -309,8 +309,13 @@ func _can_order(seat:int)->bool:
 func allied(a:int,b:int)->bool:
 	return a>=0 and a<players.size() and b>=0 and b<players.size() and players[a].team==players[b].team
 
+# Exact native successor may exclude sheltered people from physical
+# queries. Historical models return the original ordered values unchanged.
+func r435_actor_exposed(_id:int)->bool:return true
+func r435_exposed_people()->Array:return people.values()
+
 func _actor(seat:int,id:int,worker_only:bool=false)->Dictionary:
-	if not _can_order(seat) or not people.has(id):return {}
+	if not _can_order(seat) or not people.has(id) or not r435_actor_exposed(id):return {}
 	var a:Dictionary=people[id]
 	if a.seat!=seat or a.hp<=0.0 or (worker_only and a.kind!="worker"):return {}
 	return a
@@ -556,7 +561,7 @@ func _repair_visible_cells(seat:int)->Dictionary:
 		for c:Vector2i in home_survey[ally.seat]:visible[c]=true
 		if home_offsets.is_empty():home_offsets=map.area(Vector2i.ZERO,10)
 		for offset:Vector2i in home_offsets:visible[ally.entry+offset]=true
-	for a:Dictionary in people.values():
+	for a:Dictionary in r435_exposed_people():
 		if a.hp<=0.0 or not _live(a.seat) or not allied(seat,a.seat):continue
 		if actor_offsets.is_empty():actor_offsets=map.area(Vector2i.ZERO,8)
 		for offset:Vector2i in actor_offsets:visible[a.pos+offset]=true
@@ -782,7 +787,7 @@ func _guard_advance_tick(a:Dictionary):
 	# Search nearby actors only. Distance first, then current sight before
 	# examining ownership/HP. Stable nearest-target tie by actual ID.
 	var best:=-1;var nearest:=2147483647
-	for foe:Dictionary in people.values():
+	for foe:Dictionary in r435_exposed_people():
 		var d:int=map.distance(a.pos-foe.pos)
 		if d>int(spec.range) or not _visible(a.seat,foe.pos):continue
 		if foe.hp<=0. or not _live(foe.seat) or allied(a.seat,foe.seat) or not _attack_in_range("unit",{"pos":foe.pos},spec,a.pos):continue
@@ -1390,7 +1395,7 @@ func _hire_tick():
 		var at:Vector2i=p.entry
 		for c:Vector2i in map.area(p.entry,4):
 			if not _free(c) or not _visible(p.seat,c):continue
-			if not people.values().any(func(a):return a.hp>0.0 and a.pos==c):at=c;break
+			if not r435_exposed_people().any(func(a):return a.hp>0.0 and a.pos==c):at=c;break
 		p.worker_ids.append(_spawn(p.seat,"worker",at))
 
 func production_halls_enabled()->bool:return settlement_profile in ["production_halls","production_halls_combat"]
@@ -1462,7 +1467,7 @@ func _clears_home_drive(player:Dictionary,footprint:Array[Vector2i])->bool:
 
 func _flag_contested(id:int)->bool:
 	var flag:Dictionary=outposts[id]
-	for actor in people.values():
+	for actor in r435_exposed_people():
 		if actor.hp<=0.0 or actor.kind=="worker" or not _live(actor.seat):continue
 		if not allied(flag.owner,actor.seat) and _visible(flag.owner,actor.pos) and map.distance(actor.pos-flag.pos)<=4:return true
 	return false
@@ -1585,7 +1590,7 @@ func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
 	var blocked:=site_footprint(kind,center,pad>=0)
 	for p in blocked:
 		if not _free(p) or live_flag_stock_at(p):return false
-	for b in people.values():
+	for b in r435_exposed_people():
 		if b.pos in blocked and construction_actor_blocks(kind,b):return false
 	# Find work positions around the now-reserved footprint. Failure rolls
 	# back provisional blockers and never transfers any of the build cost.
@@ -1801,7 +1806,7 @@ func _train_tick():
 		if item.left<=0.00001 and ticks>=int(item.get("retry_at",0)):
 			item.left=0.0
 			if not occupancy_ready:
-				for actor:Dictionary in people.values():
+				for actor:Dictionary in r435_exposed_people():
 					if actor.hp>0.0:occupied[actor.pos]=true
 				occupancy_ready=true
 			var deployment:=facility_deployment(s,occupied)
@@ -1831,7 +1836,7 @@ func _visible(seat:int,p:Vector2i)->bool:
 	for ally in players:
 		if ally.hp<=0.0 or not allied(seat,ally.seat):continue
 		if map.distance(ally.entry-p)<=10 or home_survey[ally.seat].has(p):return true
-	for actor in people.values():
+	for actor in r435_exposed_people():
 		if actor.hp>0.0 and _live(actor.seat) and allied(seat,actor.seat) and map.distance(actor.pos-p)<=8:return true
 	for center:Vector2i in tower_sight_sources(seat):
 		if map.distance(center-p)<=WATCHTOWER_SIGHT:return true
@@ -1840,7 +1845,7 @@ func _visible(seat:int,p:Vector2i)->bool:
 func _target(kind:String,index:int)->Dictionary:
 	match kind:
 		"unit":
-			if people.has(index):return {"data":people[index],"owner":people[index].seat,"pos":people[index].pos}
+			if people.has(index) and r435_actor_exposed(index):return {"data":people[index],"owner":people[index].seat,"pos":people[index].pos}
 		"keep":
 			if _live(index):return {"data":players[index],"owner":index,"pos":players[index].keep}
 		"outpost":
@@ -2109,7 +2114,7 @@ func _watchtower_tick():
 		if s.kind!="watchtower" or not s.done or s.hp<=0.0 or not _live(s.owner) or ticks<s.watch_ready:continue
 		var target:Dictionary={}
 		var best:int=WATCHTOWER_RANGE+1
-		for u:Dictionary in people.values():
+		for u:Dictionary in r435_exposed_people():
 			if u.hp<=0.0 or u.kind=="worker" or not _live(u.seat) or allied(s.owner,u.seat):continue
 			var distance:int=map.distance(u.pos-s.pos)
 			if distance>WATCHTOWER_RANGE or distance>best:continue
@@ -2129,7 +2134,7 @@ func claim(seat:int,id:int)->bool:
 	var s:Dictionary=outposts[id]
 	if s.owner>=0:return false
 	var present=false
-	for a in people.values():
+	for a in r435_exposed_people():
 		if a.hp<=0.0 or a.kind=="worker" or not _live(a.seat) or map.distance(a.pos-s.pos)>4:continue
 		if not allied(seat,a.seat):return false
 		if a.seat==seat:present=true
@@ -2177,7 +2182,7 @@ func advance_ticks(count:int=1):
 		_check_marches(ids)
 		for id in ids:
 			var a:Dictionary=people[id]
-			if a.hp<=0.0 or not _live(a.seat):
+			if a.hp<=0.0 or not _live(a.seat) or not r435_actor_exposed(id):
 				r_guard_advance.erase(id);continue
 			if not r_guard_advance.is_empty():_guard_advance_tick(a)
 			a.cool=maxf(0.0,a.cool-DT)
@@ -2287,7 +2292,7 @@ func preview_open_barracks(seat:int,worker:int,center:Vector2i)->bool:
 	for p:Vector2i in footprint:
 		if not _free(p) or live_flag_stock_at(p):return false
 		extra[p]=true
-	for b in people.values():
+	for b in r435_exposed_people():
 		if b.hp>0.0 and b.pos in footprint:return false
 	if not _preview_barracks_routes_survive(players[seat].entry,seat,extra):return false
 	var start:Vector2i=a.pos

@@ -43,7 +43,7 @@ func _visible_force(seat:int)->Dictionary:
 	var counts:Dictionary=super._visible_force(seat)
 	if not _enabled():return counts
 	counts["armour"]=0;counts["siege_crew"]=0
-	for u:Dictionary in match_state.people.values():
+	for u:Dictionary in match_state.r435_exposed_people():
 		if match_state.allied(seat,u.seat) or not match_state._visible(seat,u.pos) or _r50_defeated_contact(u):continue
 		if u.hp>0 and u.kind in ["armour","siege_crew"]:counts[u.kind]+=1
 	return counts
@@ -73,7 +73,7 @@ func _paid_civic(seat:int,kind:String,target:int,before:Array,cost:Array):
 	_civic(seat,kind,target)
 	civic_receipts.append({"tick":match_state.ticks,"seat":seat,"kind":kind,"target":target,"before":before,"after":match_state.bank(seat),"cost":cost})
 func _home_enemy(seat:int,p:Dictionary)->bool:
-	for e:Dictionary in match_state.people.values():
+	for e:Dictionary in match_state.r435_exposed_people():
 		if e.hp<=0.0 or e.kind=="worker" or match_state.allied(seat,e.seat) or not match_state._visible(seat,e.pos) or _r50_defeated_contact(e):continue
 		if match_state.map.distance(e.pos-p.entry)<=14:return true
 	return false
@@ -297,7 +297,7 @@ func _flag_secure(seat:int,j:int)->bool:
 	if j<0 or j>=match_state.outposts.size():return false
 	var f:Dictionary=match_state.outposts[j]
 	if not match_state._visible(seat,f.pos) or f.owner<0 or not match_state.allied(seat,f.owner):return false
-	for e:Dictionary in match_state.people.values():
+	for e:Dictionary in match_state.r435_exposed_people():
 		if e.hp<=0 or e.kind=="worker" or match_state.allied(seat,e.seat) or not match_state._visible(seat,e.pos) or _r50_defeated_contact(e):continue
 		if match_state.map.distance(e.pos-f.pos)<=4:return false
 	return true
@@ -371,7 +371,7 @@ func _castle_pressure(seat:int,army:Array):
 	var keep:=_visible_keep(seat,army[0].pos)
 	if keep<0:_assault(seat,army);return
 	var pos:=_known_keep_cell(keep);var defenders:=0
-	for e:Dictionary in match_state.people.values():
+	for e:Dictionary in match_state.r435_exposed_people():
 		if match_state.allied(seat,e.seat) or not match_state._visible(seat,e.pos) or _r50_defeated_contact(e):continue
 		if e.hp>0 and e.kind!="worker" and match_state.map.distance(e.pos-pos)<=10:defenders+=1
 	var flag:int=supply[seat].flag
