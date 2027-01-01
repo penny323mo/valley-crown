@@ -1928,11 +1928,12 @@ func _r351_assault_alt(a:Dictionary,target:Dictionary,kind:String,spec:Dictionar
 			q.append(cell)
 	return {}
 
-func r351_structure_group_attack(seat:int,ids:Array,kind:String,target_id:int,shown:Callable)->Dictionary:
+func r351_structure_group_attack(seat:int,ids:Array,kind:String,target_id:int,shown:Callable,native_r102:bool=false)->Dictionary:
 	# The four-seat R232 path remains exactly as before. Single military,
 	# workers/mixed cohorts, unit pursuit and old modes use old dispatch.
 	if players.size() not in [2,6] or ids.size()<2 or kind not in ["keep","facility","outpost"] or not shown.is_valid():return {}
-	var offer:=r348_military_stop_offer(seat,ids)
+	var allow_native:bool=native_r102 and has_method("r410_wall_scope") and bool(call("r410_wall_scope"))
+	var offer:=r348_military_stop_offer(seat,ids,allow_native)
 	if offer.is_empty():return {}
 	for id:int in offer.ids:
 		if not bool(shown.call(people[id].pos)):return {}

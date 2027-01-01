@@ -1,5 +1,5 @@
 extends RefCounted
-## Exact R218 six-player military squad. Native command/ownership only.
+## Exact R218 and default native R102 six-player military squad. Native command/ownership only.
 ## Full pure military groups arrange distinct known reachable formation cells.
 ## Ordinary single/mixed/unknown exploration commands remain with caller.
 const Scope=preload("res://frontier_r46_parallel_fronts_scope.gd")
@@ -26,7 +26,7 @@ static func _walkable(g,p:Vector2i,known:Dictionary,cache:Dictionary)->bool:
 	if not known.has(p):return false
 	if not cache.has(p):cache[p]=g._free(p)
 	return bool(cache[p])
-static func _route(g,start:Vector2i,wanted:Array,known:Dictionary,cache:Dictionary,dirs:Array)->Dictionary:
+static func _route(g,start:Vector2i,wanted:Array,known:Dictionary,cache:Dictionary,dirs:Array,passages:Dictionary)->Dictionary:
 	if wanted.is_empty() or not known.has(start):return {}
 	var parents:Dictionary={start:start}
 	var q:Array[Vector2i]=[start]
@@ -36,7 +36,7 @@ static func _route(g,start:Vector2i,wanted:Array,known:Dictionary,cache:Dictiona
 		var p:Vector2i=q[cursor];cursor+=1
 		for d:Vector2i in dirs:
 			var land:Vector2i=p+d
-			if parents.has(land) or not _walkable(g,land,known,cache):continue
+			if parents.has(land) or not known.has(land) or (not _walkable(g,land,known,cache) and not passages.has(land)):continue
 			parents[land]=p;q.append(land)
 			if land==preferred:break
 	var found:Variant=null
@@ -50,10 +50,16 @@ static func _route(g,start:Vector2i,wanted:Array,known:Dictionary,cache:Dictiona
 	cells.reverse()
 	return {"goal":found,"cells":cells}
 
+static func native_r102(g)->bool:
+	return g!=null and g.has_method("r410_wall_scope") and g.r410_wall_scope()
+
+static func admitted(g)->bool:
+	return Scope.model(g) and (g.r218_identity() or native_r102(g))
+
 static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionary:
-	# Exact R218 six model. The caller additionally gates the live R46
-	# view/controller and original contextual native ground dispatch.
-	if not Scope.model(g) or not g.r218_identity() or seat!=0 or ids.size()<2 or not g._can_order(seat):return {}
+	# Only exact existing R218 or default native R102. Live R46 view
+	# and contextual input admission remains the caller responsibility.
+	if not admitted(g) or seat!=0 or ids.size()<2 or not g._can_order(seat):return {}
 	var actors:Array=[];var chosen:Dictionary={};var origin:=Vector2.ZERO
 	for id:int in ids:
 		var a:Dictionary=g._actor(seat,id)
@@ -80,10 +86,12 @@ static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionar
 		if g.map.distance(p)<g.map.radius and bool(shown.call(p)):known[p]=true
 	if not known.has(anchor):return {"mode":"known_formation","orders":[],"reason":"anchor_not_in_current_sight"}
 	var cache:Dictionary={};var occupied:Dictionary={}
+	# Transit-only allied gate cells; never admit a blocked formation destination.
+	var passages:Dictionary=g._route_passages(seat) if native_r102(g) else {}
 	for other:Dictionary in g.people.values():
 		# Check authorized cell before live health and selected occupancy.
 		if not known.has(other.pos):continue
-		if other.hp<=0. or chosen.has(other.id):continue
+		if other.hp<=0. or chosen.has(other.id) or (native_r102(g) and not g._live(other.seat)):continue
 		occupied[other.pos]=true
 		# Keep another human cohort's known reserved destinations out of
 		# this formation too. Do not inspect or reserve enemy future goals.
@@ -138,7 +146,7 @@ static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionar
 				if xd!=yd:return xd<yd
 				var xl:Vector2i=canonical_cache[x];var yl:Vector2i=canonical_cache[y]
 				return xl.y<yl.y or (xl.y==yl.y and xl.x<yl.x))
-			var route:=_route(g,a.pos,ranked,known,cache,dirs)
+			var route:=_route(g,a.pos,ranked,known,cache,dirs,passages)
 			if route.is_empty():
 				# Atomic refusal: never cancel any selected actor's existing
 				# move if the complete known formation cannot be assigned.
@@ -171,7 +179,8 @@ static func issue(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictiona
 		if not bool(shown.call(row.goal)) or not g._visible(seat,row.goal) or not g._free(row.goal):return result
 		var previous:Vector2i=a.pos
 		for p:Vector2i in row.cells:
-			if g.map.distance(p-previous)!=1 or not bool(shown.call(p)) or not g._visible(seat,p) or not g._free(p):return result
+			if g.map.distance(p-previous)!=1 or not bool(shown.call(p)) or not g._visible(seat,p):return result
+			if not (g._route_step_allowed(seat,p,row.goal) if native_r102(g) else g._free(p)):return result
 			previous=p
 		if previous!=row.goal:return result
 		var spec:Dictionary=g.unit_spec(a.kind)

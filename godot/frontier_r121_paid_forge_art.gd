@@ -2,6 +2,15 @@ extends RefCounted
 ## Exact current 4P own paid AgeIII siege workshop art only, no new
 ## blacksmith facility/production/tech or native query changes.
 const Scope=preload("res://frontier_r51_spacing_scope.gd")
+const Six=preload("res://frontier_r46_parallel_fronts_scope.gd")
+const Occupancy=preload("res://frontier_team_role_occupancy.gd")
+const Town=preload("res://frontier_stronghold_town_art.gd")
+var six_materials:Dictionary={}
+var six_mask:Array=[]
+func native_six(v)->bool:
+ return not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty() and Six.active_view(v) and v.get_tree().current_scene==v and v.sim.open_identity==Six.Model.PARALLEL_MODEL_ID and not v.sim.r218_identity() and not v.sim.large_identity() and not v.r_native_six_practice_mode()
+func _scope(v)->bool:return Scope.active_view(v) or native_six(v)
+func _architecture(v):return v.r142_keep.r296_ashlar if native_six(v) else v.r82_native_architecture
 const OLD_SOURCE="res://art/settlement/siege-workshop.glb"
 const OLD_SHA="ce1c27ae3ea7a893dd04b121a56a7589e614fe7bcf6a16d7f11d18ad0ccf08d3"
 const SOURCE="res://art/native-r121-forge/tevy-blacksmith-forge-lod0-standard.glb"
@@ -38,11 +47,12 @@ var native_aux_new_uploads:Dictionary={}
 func reset():
  for r:Dictionary in rows.values():
   if is_instance_valid(r.old_body):r.old_body.visible=r.old_visible
+  if r.get("six",false) and is_instance_valid(r.old_node):r.old_node.layers=r.old_layers;r.old_node.cast_shadow=r.old_shadow
   if is_instance_valid(r.group):
    if r.group.get_parent()!=null:r.group.get_parent().remove_child(r.group)
    r.group.queue_free()
  rows.clear();attempted.clear();holds.clear();textures.clear();pack=null
- source_hold="";model_id=0;last_frame=-1;native_aux_acquired.clear();native_aux_new_uploads.clear()
+ source_hold="";model_id=0;last_frame=-1;native_aux_acquired.clear();native_aux_new_uploads.clear();six_mask.clear();six_materials.clear()
 
 func _eligible(v,id:int,onscreen:bool)->Dictionary:
  if not v.sim.siege_enabled() or id<0 or id>=v.sim.sites.size() or not v.facilities.has(id):return {}
@@ -51,16 +61,23 @@ func _eligible(v,id:int,onscreen:bool)->Dictionary:
  if v.sim.players[v.seat].age!=3 or v.sim.siege_workshop(v.seat)!=id or not v.sim.foundation_size(s.kind).is_equal_approx(Vector2(3.68,2.42)):return {}
  var cells:Array=v.sim.site_footprint(s.kind,s.pos)
  # Actual fixed square profile symmetric union of 5x3 and 3x5 cells.
- if cells.size()!=21:return {}
- for x:int in range(-2,3):
-  for z:int in range(-2,3):
-   if abs(x)==2 and abs(z)==2:continue
-   if not (s.pos+Vector2i(x,z) in cells):return {}
+ var six:bool=native_six(v)
+ if six:
+  if not v.sim.map.hex:return {}
+  if six_mask.is_empty():six_mask=Occupancy.cells(v.sim.map,"siege_workshop",true)
+  if cells.size()!=six_mask.size() or not six_mask.all(func(c):return s.pos+c in cells):return {}
+ else:
+  if cells.size()!=21:return {}
+  for x:int in range(-2,3):
+   for z:int in range(-2,3):
+    if abs(x)==2 and abs(z)==2:continue
+    if not (s.pos+Vector2i(x,z) in cells):return {}
  for c:Vector2i in cells:
   if not v.visible_now(c) or not v.sim._visible(v.seat,c):return {}
  var h:Node3D=v.facilities[id].get("model")
  if not is_instance_valid(h) or not h.is_visible_in_tree() or h.get_parent()!=v.world or not h.position.is_equal_approx(v.where(s.pos)) or not h.scale.is_equal_approx(Vector3.ONE) or not h.rotation.is_zero_approx() or h.get_child_count()<1:return {}
  if onscreen and not v.camera.is_position_in_frustum(h.global_position+Vector3.UP*.8):return {}
+ if six and onscreen and (v.camera.is_position_behind(h.global_position) or not v.get_viewport().get_visible_rect().has_point(v.camera.unproject_position(h.global_position+Vector3.UP*.8))):return {}
  var body:=h.get_child(0) as Node3D
  if not is_instance_valid(body) or body.scene_file_path!=OLD_SOURCE or not body.scale.is_equal_approx(Vector3.ONE*.36):return {}
  var meshes:Array=[]
@@ -89,7 +106,15 @@ func _load_map(v,key:String,frame:int)->bool:
  var p:Array=_map_pin(key)
  var tex:Texture2D
  if p[0]=="native_aux":
-  var owner=v.r82_native_architecture
+  var owner=_architecture(v)
+  if native_six(v) and key.begins_with("stone_"):
+   var role:String="normal" if key.ends_with("_normal") else "arm"
+   tex=v.r142_keep.r263_textures.get(role)
+   if tex==null:return true # honest wait for existing keep-authenticated object
+   if not owner._barracks_aux_texture_exact(p[1],tex):return false
+   native_aux_acquired[key]=tex
+   textures[key]=tex
+   return true
   var present:bool=owner.textures.has(p[1])
   var r263_role:String="normal" if key.ends_with("_normal") else "arm"
   var source_keep:Texture2D=v.r78_detailed_keep.r263_textures.get(r263_role) if key.begins_with("stone_") else null
@@ -102,7 +127,7 @@ func _load_map(v,key:String,frame:int)->bool:
   native_aux_acquired[key]=tex
   if not present and tex!=source_keep:native_aux_new_uploads[key]=frame
  elif p[0]=="architecture":
-  var owner=v.r82_native_architecture
+  var owner=_architecture(v)
   if not owner.textures.has(p[1]):
    if owner.last_upload_frame==frame:return true
    owner.last_upload_frame=frame
@@ -111,7 +136,7 @@ func _load_map(v,key:String,frame:int)->bool:
  elif p[0]=="stone":
   tex=v.r70_native_hd.exact_texture(p[1])
  elif p[0]=="daub":
-  var owner=v.r102_private_civic
+  var owner=v.r356_daub if native_six(v) else v.r102_private_civic
   if not owner.new_assets.has(p[1]):
    if owner.last_frame==frame:return true
    owner.last_frame=frame
@@ -153,10 +178,16 @@ func _prepare_node(v,node:MeshInstance3D)->Dictionary:
  if old==null or old.albedo_texture==null or old.normal_texture==null or not old.normal_enabled or old.uv1_triplanar or not old.uv1_scale.is_equal_approx(Vector3.ONE) or old.roughness_texture==null:return {}
  var size:int=256 if pin.role=="dressed" else 512
  if old.albedo_texture.get_size()!=Vector2(size,size) or old.normal_texture.get_size()!=Vector2(256,256) or old.roughness_texture.get_size()!=Vector2(128,128):return {}
- var before:float=v.r82_native_architecture._r93_uv_repeats(node,0)
+ var before:float=_architecture(v)._r93_uv_repeats(node,0)
  if before<=0. or absf(before-pin.repeat)/pin.repeat>.045:return {}
  var scale:float=pin.target/before
  if scale<.25 or scale>.85:return {}
+ if native_six(v) and six_materials.has(role_name):
+  var cached:Dictionary=six_materials[role_name]
+  if cached.original!=original:return {}
+  node.set_surface_override_material(0,cached.material)
+  row.material=cached.material;row.uv_before=before;row.uv_scale=scale
+  return row if _material_current(node,row) else {}
  var mat:=old.duplicate() as StandardMaterial3D
  if mat==null:return {}
  var band:String=pin.band
@@ -168,13 +199,37 @@ func _prepare_node(v,node:MeshInstance3D)->Dictionary:
  mat.metallic=0.;mat.metallic_texture=null
  mat.uv1_scale=Vector3(scale,scale,1.)
  mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+ if native_six(v):
+  if six_materials.size()>=7:return {}
+  six_materials[role_name]={"original":original,"material":mat}
  node.set_surface_override_material(0,mat)
  row.material=mat;row.uv_before=before;row.uv_scale=scale
  return row if _material_current(node,row) else {}
 
+func _six_fit(v,g:Dictionary,bounds:AABB)->bool:
+ var origin:Vector3=v.where(g.pos)
+ var lo:=Vector2(bounds.position.x,bounds.position.z)
+ var hi:=Vector2(bounds.end.x,bounds.end.z)
+ var rect:Array[Vector2]=[lo,Vector2(hi.x,lo.y),hi,Vector2(lo.x,hi.y)]
+ var farthest:float=0.
+ for q:Vector2 in rect:farthest=maxf(farthest,q.length())
+ var reach:int=ceili(farthest/(v.CELL*.5))+3
+ if reach>10:return false
+ var tile:=Occupancy.vertices(v.sim.map)
+ for cell:Vector2i in v.sim.map.area(g.pos,reach):
+  if cell in g.cells:continue
+  var at:Vector3=v.where(cell)-origin
+  var poly:Array[Vector2]=[]
+  for q:Vector2 in tile:poly.append(q+Vector2(at.x,at.z))
+  if Occupancy.convex_overlap(rect,poly):return false
+ return bounds.position.y>=-.005
+
 func _mount(v,g:Dictionary)->bool:
  var holder:Node3D=g.holder;var old_body:Node3D=g.old_body
  if not old_body.is_visible_in_tree() or holder.get_child_count()!=1:return false
+ var six:bool=native_six(v)
+ var query:Array=Town.meshes(holder).duplicate() if six else []
+ if six and (query.size()!=1 or query[0]!=g.old_node or g.old_node.layers==0):return false
  var group:=pack.instantiate() as Node3D
  if group==null:return false
  holder.add_child(group);group.hide()
@@ -205,23 +260,53 @@ func _mount(v,g:Dictionary)->bool:
    var point:=Vector3(minf(bound.position.x+ix*.20,bound.end.x),0.,minf(bound.position.z+iz*.20,bound.end.z))
    if v.cell_at(holder.to_global(point)) not in g.cells:
     holder.remove_child(group);group.queue_free();return false
- var r={"group":group,"old_body":old_body,"old_visible":old_body.visible,"old_transform":old_body.transform,"old_node":g.old_node,"old_mesh":g.old_mesh,"old_bounds":g.old_bounds,"new_bounds":bound,"holder":holder,"cells":g.cells,"owner":g.owner,"pos":g.pos,"roles":material_rows}
+ if six and not _six_fit(v,g,bound):
+  holder.remove_child(group);group.queue_free();return false
+ var r={"six":six,"query":query,"old_layers":g.old_node.layers,"old_shadow":g.old_node.cast_shadow,"group":group,"old_body":old_body,"old_visible":old_body.visible,"old_transform":old_body.transform,"old_node":g.old_node,"old_mesh":g.old_mesh,"old_bounds":g.old_bounds,"new_bounds":bound,"holder":holder,"cells":g.cells,"owner":g.owner,"pos":g.pos,"roles":material_rows}
  # Complete exact source pack, shape, maps and seven mapped roles before
  # original Smithy visual retires. Original mesh and native site remain.
- old_body.hide();group.show()
- if g.old_node.mesh!=g.old_mesh or old_body.transform!=r.old_transform:
-  old_body.visible=r.old_visible;holder.remove_child(group);group.queue_free();return false
+ if six:g.old_node.layers=0;g.old_node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ else:old_body.hide()
+ group.show()
+ if g.old_node.mesh!=g.old_mesh or old_body.transform!=r.old_transform or (six and Town.meshes(holder)!=query):
+  old_body.visible=r.old_visible
+  if six:g.old_node.layers=r.old_layers;g.old_node.cast_shadow=r.old_shadow
+  holder.remove_child(group);group.queue_free();return false
  rows[holder.get_instance_id()]=r
  return true
 
-func tick(v):
- if not Scope.active_view(v):
+func retire_six(v):
+ if not native_six(v):
+  if rows.values().any(func(r):return r.get("six",false)):reset()
+  return
+ for hid:int in rows.keys():
+  var r:Dictionary=rows[hid]
+  var valid:bool=false
+  for id:int in v.sim.sites.size():
+   var g:=_eligible(v,id,true)
+   if not g.is_empty() and g.holder==r.holder:valid=true;break
+  if valid:continue
+  if is_instance_valid(r.old_node):r.old_node.layers=r.old_layers;r.old_node.cast_shadow=r.old_shadow
+  if is_instance_valid(r.group):
+   r.group.hide()
+   if r.group.get_parent()!=null:r.group.get_parent().remove_child(r.group)
+   r.group.queue_free()
+  rows.erase(hid);attempted.erase(hid)
+
+func tick(v,busy:bool=false):
+ if not _scope(v):
   if not rows.is_empty():reset()
   return
  if model_id!=v.sim.get_instance_id():reset();model_id=v.sim.get_instance_id()
  if not source_hold.is_empty():return
+ var six:bool=native_six(v)
+ if six:
+  retire_six(v)
+  if busy or rows.size()>=1 or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.pending.is_empty() or not v.touch.positions.is_empty():return
  var frame:=Engine.get_process_frames()
- if frame==last_frame or frame==v.r82_native_architecture.last_upload_frame or frame==v.r102_private_civic.last_frame or frame==v.r83_worker_detail.last_load_frame or frame==v.r114_authored_market.last_frame or frame==v.r116_market_hd.last_frame:return
+ if six:
+  if frame in [last_frame,_architecture(v).last_upload_frame,v.r356_daub.last_frame,v.r114_authored_market.last_frame,v.r116_market_hd.last_frame]:return
+ elif frame==last_frame or frame==v.r82_native_architecture.last_upload_frame or frame==v.r102_private_civic.last_frame or frame==v.r83_worker_detail.last_load_frame or frame==v.r114_authored_market.last_frame or frame==v.r116_market_hd.last_frame:return
  for id:int in range(v.sim.sites.size()):
   var g:=_eligible(v,id,true)
   if g.is_empty():continue
@@ -229,6 +314,7 @@ func tick(v):
   if attempted.has(hid):continue
   last_frame=frame
   if pack==null:
+   if six and (FileAccess.get_sha256(SOURCE)!=SOURCE_SHA or FileAccess.get_sha256(OLD_SOURCE)!=OLD_SHA):source_hold="native forge exact source SHA held";return
    pack=ResourceLoader.load(SOURCE,"PackedScene") as PackedScene
    if pack==null:source_hold="exact authored forge scene import missing"
    return
@@ -242,12 +328,12 @@ func tick(v):
 
 func receipt(v)->Dictionary:
  var actual:Array=[]
- if Scope.active_view(v):
+ if _scope(v):
   for id:int in range(v.sim.sites.size()):
    var g:=_eligible(v,id,false)
    if g.is_empty():continue
    var h:Node3D=g.holder;var r:Dictionary=rows.get(h.get_instance_id(),{})
-   if r.is_empty() or not is_instance_valid(r.group) or not r.group.is_visible_in_tree() or r.old_body.visible or r.old_body.transform!=r.old_transform or r.old_node.mesh!=r.old_mesh or g.cells!=r.cells or g.owner!=r.owner or g.pos!=r.pos:continue
+   if r.is_empty() or not is_instance_valid(r.group) or not r.group.is_visible_in_tree() or (r.old_body.visible if not r.get("six",false) else (not r.old_body.visible or r.old_node.layers!=0 or Town.meshes(h)!=r.query)) or r.old_body.transform!=r.old_transform or r.old_node.mesh!=r.old_mesh or g.cells!=r.cells or g.owner!=r.owner or g.pos!=r.pos:continue
    var out:Array=[];var mapped:=0
    for role:Dictionary in r.roles:
     var node:MeshInstance3D=role.node

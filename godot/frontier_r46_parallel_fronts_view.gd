@@ -20,6 +20,8 @@ const R114SixMarket=preload("res://frontier_r114_authored_market.gd")
 const R116SixMarketHD=preload("res://frontier_r116_market_hd.gd")
 var r114_authored_market=R114SixMarket.new()
 var r116_market_hd=R116SixMarketHD.new()
+const R121SixForge=preload("res://frontier_r121_paid_forge_art.gd")
+var r121_paid_forge=R121SixForge.new()
 
 func r116_native_six_market_mode()->bool:return r114_authored_market.native_six(self)
 
@@ -159,6 +161,7 @@ func _process(delta:float):
 	# before any other art work can return early.
 	r116_market_hd.retire_six(self)
 	r114_authored_market.retire_six(self)
+	r121_paid_forge.retire_six(self)
 	# One newly authorised ridge texture frame, never alongside later
 	# optional actor art. Simulation/input refresh already completed.
 	if r142_ground.r373_tick(self):return
@@ -173,6 +176,7 @@ func _process(delta:float):
 	var market_busy:bool=art_frame in [r142_keep.r296_frame,r293_woodland.forest_work_frame,r316_worker.r316_last_frame,r359_spear.r359_last_frame,r366_horse.r366_last_frame,r356_last_frame,r159_six_archer.frame]
 	r114_authored_market.tick(self,market_busy)
 	r116_market_hd.tick(self,market_busy)
+	r121_paid_forge.tick(self,market_busy)
 
 
 # R356 source-authenticated own paid house work presentation. Original
@@ -681,7 +685,7 @@ var r345_formation_anchor:=Vector2i.ZERO
 var r345_formation_goals:Dictionary={}
 
 func r345_formation_current_at(cell:Vector2i)->bool:
-	return ParallelScope.active_view(self) and sim.r218_identity() and r345_formation_model_id==sim.get_instance_id() and r345_formation_tick==sim.ticks and r345_formation_anchor==cell and not r345_formation_goals.is_empty()
+	return ParallelScope.active_view(self) and R345SixFormation.admitted(sim) and r345_formation_model_id==sim.get_instance_id() and r345_formation_tick==sim.ticks and r345_formation_anchor==cell and not r345_formation_goals.is_empty()
 
 func r345_formation_expected_goal(id:int,cell:Vector2i)->Variant:
 	# Only for the synchronous semantic order postcondition below. Does not
@@ -690,7 +694,7 @@ func r345_formation_expected_goal(id:int,cell:Vector2i)->Variant:
 
 func group_move(cell:Vector2i)->bool:
 	r345_formation_tick=-1;r345_formation_model_id=0;r345_formation_goals.clear()
-	if not ParallelScope.active_view(self) or not sim.r218_identity() or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:
+	if not ParallelScope.active_view(self) or not R345SixFormation.admitted(sim) or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:
 		return super.group_move(cell)
 	if OS.has_feature("web") and not r272_web_route_gate_valid(false):return super.group_move(cell)
 	if match_paused or orientation_suspended or transition_pending or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_group.size()<2:
@@ -802,7 +806,7 @@ func _show_lab_menu():
 	selected_paid_queue.reset()
 	_r272_release_route_hold();r272_route_release.clear()
 	_r402_release_route_hold();r402_route_release.clear()
-	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r116_market_hd.reset();r114_authored_market.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r121_paid_forge.reset();r116_market_hd.reset();r114_authored_market.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
 	r86_tactical_camera_receipt.clear()
 	set_process(false)
 	lab_ready=false;title_active=true;lab_count=0;lab_wide=false;lab_new_pending=false;transition_pending=false
@@ -955,6 +959,7 @@ func _publish_web_readback():
 		result["r350_native_home_ore"]=r350_six_ore_receipt()
 		result["native_authored_market"]=r114_authored_market.receipt(self)
 		result["native_market_semantic_hd"]=r116_market_hd.receipt(self)
+		result["native_paid_forge_authored"]=r121_paid_forge.receipt(self)
 		result["r356_native_paid_house_progress"]=r356_construction_receipt()
 	JavaScriptBridge.eval("window.ValleyCrownR122SixNativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
 
@@ -1016,7 +1021,7 @@ func _exit_tree():
 	selected_paid_queue.reset()
 	_r272_release_route_hold()
 	_r402_release_route_hold()
-	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r116_market_hd.reset();r114_authored_market.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r121_paid_forge.reset();r116_market_hd.reset();r114_authored_market.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
 	if six_render_bridge!=null:
 		six_render_bridge.dispose();six_render_bridge=null
 	super._exit_tree()

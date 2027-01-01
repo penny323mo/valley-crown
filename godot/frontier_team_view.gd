@@ -3750,7 +3750,7 @@ func group_attack(kind:String,target:int)->bool:
 	if kind in ["keep","facility","outpost"] and sim.players.size() in [2,6] and selected_group.size()>=2:
 		var context:=r348_military_command_context()
 		if not context.is_empty():
-			var admitted:Dictionary=sim.r351_structure_group_attack(seat,context.ids,kind,target,visible_now)
+			var admitted:Dictionary=sim.r351_structure_group_attack(seat,context.ids,kind,target,visible_now,_r348_native_r102_stop_view())
 			if not admitted.is_empty():
 				if admitted.accepted.is_empty():return false
 				var foe:Dictionary=sim._target(kind,target)

@@ -2805,3 +2805,33 @@ and after export exact; manifest SHA256
 `d6883ce95433deec59e041ec99b75e5c83566796c7de606a9e18138bae573c0e`.
 No actual browser, iPhone, raster screenshot or public deployment.
 No new assets, deletion or quality downgrade.
+
+### 2027-01-01 tenth private integration (after ed329085)
+
+- Standard native 6P normal paid military: three ordinary spear
+  payments (30F20W each), actual one-finger box selection and direct
+  ground click, four actors 8/9/60/61. Avoid an occupied friendly cell;
+  four distinct destination cells and four actual arrivals at tick459.
+  Strict active cohort checkpoint restored exactly (155704 bytes).
+- Standard native 6P paid four-melee group attacked an actual enemy
+  paid 30W wall. Old predicted cells had only three distinct contact
+  goals; new command assigned all four distinct goals without changing
+  attack prices or damage authority. Actual wall HP160->112 at tick790;
+  not a comparative DPS claim or a 4P acceptance result.
+- Standard native 6P actual paid AgeIII forge: original 2,053 triangles
+  replaced in the view by the existing authored 9,334 triangles,
+  fitting the exact 31-cell physical footprint. Seven cached semantic
+  materials and 15 source textures, including original 2048-square
+  stone/timber diffuse, normal and ARM maps; original gameplay/query
+  geometry retained. Actual point selection and away/return verified,
+  same material source objects and authority at tick1308.
+
+All three combined actual native fixtures exit0, zero warnings/errors.
+Formation log SHA256
+`b131f08f355422e215c2f32629df17c3b9241e6e8ec785c854d1671017b7ed68`,
+frontage `10df73ba079e965e6a763a28a1d9d7c497fa5a076d4d2880a675e7ac654db5c9`,
+forge `937b6e50233bb2b69aae86f52309f24e4934ef9873106a8da8258585e8663187`.
+Godot 4.6.3 warm import exit0, 13 existing duplicate UID warnings and
+zero errors. Web export not repeated for this native-only batch;
+browser, raster screenshot, physical iPhone and public release not
+verified. No new asset file, asset deletion, or quality downgrade.
