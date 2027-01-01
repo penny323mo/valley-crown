@@ -1267,6 +1267,14 @@ func refresh(delta:float):
 	r130_armored_spear.tick(self)
 	r159_archer_wool.tick(self)
 	r219_horse_detail.tick(self)
+	# The qualified R53 ground belongs to the actual native battlefield,
+	# not to the optional renderer/JS readback bridge.  Mount it once on
+	# the exact active 4P route, then refresh only for changed visual
+	# authority.  Preserve the legacy paving as the existing fail-closed
+	# fallback when the authenticated ground cannot mount.
+	if SpacingScope.active_view(self) and terrain_art!=null and terrain_art.paid_court_enabled:
+		if not is_instance_valid(product_landscape) or product_landscape.last_tick!=sim.ticks or product_landscape.last_sight!=sight_now or product_landscape.last_explored!=sight_then:
+			r53_refresh_actual_landscape()
 	r89_courtyard.sync(self,SpacingScope.active_view(self))
 	r106_cobblestone.tick(self)
 	r102_private_civic.tick(self)

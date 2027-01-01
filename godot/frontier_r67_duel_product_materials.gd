@@ -29,7 +29,9 @@ const DuelArcher=preload("res://frontier_r159_native_archer_wool.gd")
 var duel_archer:=DuelArcher.new()
 var duel_barracks:=DuelBarracks.new()
 var duel_stable:=DuelStable.new()
+var duel_roof:=DuelRoof.new()
 func reset()->void:
+	duel_roof.reset()
 	duel_stable.reset()
 	duel_barracks.reset()
 	duel_archer.reset()
@@ -225,12 +227,13 @@ func _native_deferred_art(v,house_job:bool)->void:
 	# Refresh can schedule more than once per process frame. Give each
 	# stage its own retirement check, but no second heavy art operation.
 	var frame:int=Engine.get_process_frames()
-	duel_ore.tick(v,house_job or duel_stable.frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
-	duel_spear.tick_duel(v,house_job or duel_stable.frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
-	duel_horse.tick_duel(v,house_job or duel_stable.frame==frame or duel_archer.frame==frame)
-	duel_archer.tick_duel(v,house_job or duel_stable.frame==frame)
-	duel_barracks.tick(v,house_job or duel_stable.frame==frame or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
-	duel_stable.tick(v,house_job or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame or duel_barracks.frame==frame)
+	duel_ore.tick(v,house_job or duel_roof.roof_last_frame==frame or duel_stable.frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
+	duel_spear.tick_duel(v,house_job or duel_roof.roof_last_frame==frame or duel_stable.frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
+	duel_horse.tick_duel(v,house_job or duel_roof.roof_last_frame==frame or duel_stable.frame==frame or duel_archer.frame==frame)
+	duel_archer.tick_duel(v,house_job or duel_roof.roof_last_frame==frame or duel_stable.frame==frame)
+	duel_barracks.tick(v,house_job or duel_roof.roof_last_frame==frame or duel_stable.frame==frame or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
+	duel_stable.tick(v,house_job or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame or duel_barracks.frame==frame or duel_roof.roof_last_frame==frame)
+	duel_roof.tick_duel(v,house_job or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame or duel_barracks.frame==frame or duel_stable.frame==frame)
 func receipt(v)->Dictionary:
 	var ground_now:bool=false
 	if Scope.active_view(v) and is_instance_valid(v.product_landscape) and ground_bound and textures.has("meadow_diff") and textures.has("earth_diff"):
@@ -597,3 +600,27 @@ class DuelStable extends RefCounted:
 					if _same(r,maps):roles.append({"node":str(r.mesh.name),"role":r.role,"triangles":r.triangles,"old_color_normal":[r.old.albedo_texture.get_width(),r.old.normal_texture.get_width()],"actual_original_2k_map_sizes":[r.material.albedo_texture.get_width(),r.material.normal_texture.get_width(),r.material.roughness_texture.get_width()],"exact_native_source_geometry_pose_layers_shadow_uv":true})
 				if roles.size()==COUNTS.size():current.append({"site":id,"roles":roles,"triangles":747,"actual_shared_existing_r83_originals":true})
 		return {"actual_current":current,"held":blocked.duplicate(),"frame":frame,"cap":CAP,"actual_new_texture_uploads":0,"actual_raster_verified":false,"phone_verified":false}
+
+
+## Exact current native Duel keep roof uses the already-qualified R359
+## slope material, not a new shader or re-encoded donor mesh. The inherited
+## 6P public entry point is not used; admit only native Duel's R83 donor.
+class DuelRoof extends "res://frontier_r351_six_keep_materials.gd":
+	const DuelScope=preload("res://frontier_r62_duel_art_scope.gd")
+	var source_state:int=0
+	func reset():
+		super.reset()
+		source_state=0
+	func _roof_scope(v,k)->bool:
+		return not OS.has_feature("web") and DuelScope.active_view(v) and v.seat==0 and k._full(v) and k._active() and k.full_aux_complete and k.model_id==v.sim.get_instance_id() and k.actual_roles==CASTLE_ROLES and is_instance_valid(k.donor) and k.donor.scene_file_path==k.Asset and k.original.mesh==k.original_mesh and k.original.global_transform.is_equal_approx(k.original_pose)
+	func tick_duel(v,busy:bool)->void:
+		var k=v.duel_detailed_keep
+		if not _roof_scope(v,k) or not _onscreen(v,k):
+			_restore_roof();return
+		var frame:int=Engine.get_process_frames()
+		if busy or k.full_aux_frame==frame or v.r316_duel_worker.r316_last_frame==frame or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return
+		if source_state==0:source_state=1 if FileAccess.get_sha256(k.Asset)==CASTLE_SHA else -1
+		if source_state!=1:return
+		_roof_tick(v,k,frame)
+	func duel_receipt(v)->Dictionary:
+		return _roof_receipt(v,v.duel_detailed_keep)

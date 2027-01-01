@@ -34,7 +34,10 @@ static func setup()->bool:
 	green_finish.emission_operator=BaseMaterial3D.EMISSION_OP_MULTIPLY
 	green_finish.emission_texture=green_finish.albedo_texture
 	green_finish.emission=Color(.72,.82,.62)
-	green_finish.emission_energy_multiplier=.18
+	# The verified R332 texture already restores minified needle color.
+	# Foliage must respond to directional light, not glow from a legacy fill.
+	# If authentication fails preserve the exact old nonqualified fallback.
+	green_finish.emission_energy_multiplier=0.0 if PinePhotoDetail.actual_alpha_aware(green_finish.albedo_texture) else .18
 	for original:ArrayMesh in flora.trees:
 		var a:Array=original.surface_get_arrays(1)
 		var normals:PackedVector3Array=a[Mesh.ARRAY_NORMAL]

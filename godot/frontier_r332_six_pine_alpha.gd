@@ -24,6 +24,7 @@ var material:StandardMaterial3D
 var bound:Dictionary={}
 var source_verified:=false
 var r343_non_emissive_ready:=false
+var shared_initial_mips:=false
 func _restore(id:int):
  var row:Dictionary=bound[id]
  var n:MeshInstance3D=row.piece
@@ -34,7 +35,7 @@ func _restore(id:int):
  bound.erase(id)
 func reset():
  for id:int in bound.keys():_restore(id)
- stage="compressed";error="";compressed.clear();tex=null;material=null;source_verified=false;r343_non_emissive_ready=false
+ stage="compressed";error="";compressed.clear();tex=null;material=null;source_verified=false;r343_non_emissive_ready=false;shared_initial_mips=false
 func _eligible(owner,v,id:int)->MeshInstance3D:
  var n:MeshInstance3D=owner._r293_stock(v,id)
  if n==null or n.layers==0 or n.material_override!=null or n.mesh.get_surface_count()!=2:return null
@@ -83,6 +84,20 @@ func step(owner,v)->bool:
   if id not in ids:_restore(id)
  if v.match_paused or v.debrief!=null or v.match_menu_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return false
  if stage=="compressed":
+  # The shared opening material can already carry the exact R332 mip
+  # chain. Reuse the verified texture, preserving the staged recovery
+  # path below for older/failing sources and never upload it twice.
+  var initial:=_eligible(owner,v,ids[0])
+  if initial!=null:
+   var original:=initial.mesh.surface_get_material(1) as StandardMaterial3D
+   if Detail.actual_alpha_aware(original.albedo_texture) and is_zero_approx(original.emission_energy_multiplier):
+    tex=original.albedo_texture as ImageTexture
+    material=original
+    source_verified=true;shared_initial_mips=true;stage="ready"
+    for id:int in ids:
+     var n:=_eligible(owner,v,id)
+     if n!=null:_bind(id,n)
+    return false
   var started:int=owner._r113_begin_work()
   if started<0:return false
   source_verified=FileAccess.get_sha256(SOURCE)==SOURCE_SHA
@@ -150,4 +165,4 @@ func receipt(owner,v)->Dictionary:
     var original:=n.mesh.surface_get_material(1) as StandardMaterial3D
     if r343_non_emissive_ready and _r343_non_emissive_exact(material,original):
      r343_rows.append({"stock":id,"actual_same_native_mesh_pose_layers":true,"actual_original_emission_energy":original.emission_energy_multiplier,"actual_clone_emission_energy":material.emission_energy_multiplier,"actual_same_albedo_color_and_shading_properties":true,"actual_same_original_alpha_threshold":material.alpha_scissor_threshold})
- return {"schema":"vc-r332-six-original-pine-alpha-aware-fallback/1","state":stage,"error":error,"actual_exact_original_source_verified":source_verified,"actual_current_fallback_rows":rows,"actual_raw_source_sha256":SOURCE_SHA,"actual_derived_mip_sha256":DERIVED_SHA,"source_crop_from_4k_no_upscale":true,"2k_fallback_claim":false,"native_alpha_to_coverage_claim":false,"actual_raster_verified":false,"r343_non_emissive":{"configured_original_energy":R343_LEGACY_FILL_ENERGY,"configured_clone_energy":R343_NON_EMISSIVE_ENERGY,"candidate_ready":r343_non_emissive_ready,"actual_current_rows":r343_rows,"actual_raster_verified":false,"original_shared_material_unchanged":true}}
+ return {"schema":"vc-r332-six-original-pine-alpha-aware-fallback/1","state":stage,"error":error,"actual_exact_original_source_verified":source_verified,"actual_current_fallback_rows":rows,"actual_shared_initial_mips_no_extra_upload":shared_initial_mips,"actual_raw_source_sha256":SOURCE_SHA,"actual_derived_mip_sha256":DERIVED_SHA,"source_crop_from_4k_no_upscale":true,"2k_fallback_claim":false,"native_alpha_to_coverage_claim":false,"actual_raster_verified":false,"r343_non_emissive":{"configured_original_energy":R343_LEGACY_FILL_ENERGY,"configured_clone_energy":R343_NON_EMISSIVE_ENERGY,"candidate_ready":r343_non_emissive_ready,"actual_current_rows":r343_rows,"actual_raster_verified":false,"original_shared_material_unchanged":not shared_initial_mips,"actual_initial_material_uses_verified_mips":shared_initial_mips,"actual_initial_emission_energy":material.emission_energy_multiplier if shared_initial_mips and material!=null else null}}

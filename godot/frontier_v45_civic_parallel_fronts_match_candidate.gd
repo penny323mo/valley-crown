@@ -221,6 +221,15 @@ func _r218_verify_actual_service()->bool:
 func _r341_r102_unit_pursuit()->bool:
 	return open_identity==PARALLEL_MODEL_ID and map!=null and map.get_script()==ParallelMap and map.mirror_layout_id==ParallelMap.CANDIDATE_ID and map.hex and map.width==337 and map.radius==168 and parallel_identity_matches()
 
+# Native R102 keeps eliminated actor IDs and HP for history; those
+# seats cannot act. The normal barracks foundation must not be vetoed
+# by that historical record. All live actors, terrain, sight, routes,
+# charges and every other building/model retain existing authority.
+func construction_actor_blocks(kind:String,actor:Dictionary)->bool:
+	if kind=="barracks" and _r341_r102_unit_pursuit() and openlands_enabled():
+		return actor.hp>0.0 and _live(actor.seat)
+	return super.construction_actor_blocks(kind,actor)
+
 func _r341_unit_pursuit_active()->bool:
 	# Keep the exact prior R218 behavior. R102 uses a separately bounded
 	# current-visible approach that preserves the pursuer's actual sight.

@@ -1987,3 +1987,102 @@ is not an artifact. This change is test infrastructure, not proof of a
 new successful browser run. The prior hosted 4P smoke at e1a0227 and the
 clean export/native-package checks are distinct. Actual latest 4P/6P
 browser and iPhone device results remain unverified pending the run.
+
+### Same-commit 4P and 6P private browser receipt (2027-01-01)
+
+Owner-dispatched canonical check #32, run 53071141419, on
+efd0f87aa12a285467726ba51f4cda06dbf729db completed successfully.
+Artifact 18372669652 ZIP SHA-256
+b8a5e0a0d4f27add3eb2bf124bd291da7184bc2d78d4958a1b91d0120fc6c8c1
+matches GitHub digest; the actual report.json and all four original
+PNG hashes were verified, each image visually inspected. 844×390
+fresh Chrome/SwiftShader, cache disabled, same PCK/WASM.
+
+| Mode | Navigation→title | Start→battle | Completed loopback body bytes | Native model | Errors |
+|---|---:|---:|---:|---|---:|
+| 4P | 6.649 s | 16.034 s | 306,574,509 | 4 keeps, tick 0→5 | 0 |
+| 6P | 6.520 s | 16.906 s | 306,574,543 | 6 keeps, tick 3→9 | 0 |
+
+Official Web export nine files 306,601,995 bytes, PCK 268,451,228
+bytes SHA-256 81ac011ac885363a629004679a1af96bfd7752a865ef98de20ed2270134c8874;
+export errors 0. Six-player browser uses R218 private route, not
+default R102 native. No public publication, physical iPhone,
+long match, FPS, temperature, external connection timing, or
+art-quality acceptance. Browser receipt satisfies instruction 3
+opening diagnostic only. Source development resumes with grouped
+main changes and canonical green check; no public release.
+
+Evidence: https://github.com/penny323mo/valley-crown/actions/runs/53071141419
+and https://github.com/penny323mo/valley-crown/issues/1#issuecomment-8270546576 .
+The diagnostic ZIP is retained seven days by GitHub (until
+2027-01-08 01:48 UTC); no game files in artifact.
+
+### Native Duel central slate roof (re-qualified after instruction 3)
+
+Fresh isolated native Godot 4.6.3 opening from efd0f87 plus this source:
+real title Start → Duel. Body_lead original 128×128 color/normal/ARM
+replaced by authentic original 2048×2048 Poly Haven CC0 slate maps
+at tick 56; projected bounds 97.137×64.514 logical px on the same
+94 triangles. Exact mesh, pose, layers, shadows, four previously
+qualified keep roles retained. Roof upload frames 84–87 distinct
+from other uploads. Offscreen restores original material and re-entry
+at tick 57 reuses the same cached maps. Three parsers and native
+runtime exit 0, no final warnings/errors. This is native material
+binding proof, not a Web or raster/physical-phone quality claim.
+
+### Native R102 ordinary construction after opposing keep defeat
+
+Fresh isolated baseline and candidate model and mounted 6P R102 title
+Start reproduce the live blocker (historic enemy actor still HP95)
+and real opponent keep defeat (other opposing keep alive, no winner).
+Baseline leaves the inactive enemy node visible and blocks ordinary
+paid barracks. Candidate removes this inactive owner's visual node and
+excludes it from ordinary barracks actor blocking, preserving the
+historical dictionary, current sight, own worker, camera and fees.
+Mounted candidate paid 70W at tick 963, bank 217/262/216→217/192/216,
+valid site 6→7, completed at 1159; actual ordinary 30F20W spear spawned
+as fifth troop at 1219. Separate model fixture paid 70W at 1197,
+completed 1395, fifth troop at 1455. Six fresh native runs exit 0,
+no diagnostics; legacy R218 native model logs byte-identical.
+Scope native R102 ordinary barracks, not a new map rule, other building
+admission, R218 mounted Web, phone, or full match proof.
+
+### Actual 4P court edge lifecycle (native first, private Web pending)
+
+Baseline default 4P title Start on efd0f87 had an unmounted R53 forecourt
+and square legacy OccupiedPaving visible. The existing qualified R53
+ground was reachable only through optional artist-bridge readback.
+Exact route now mounts it from native refresh, with existing fallback
+and per-tick/current-sight/explored guards. Real candidate native
+Start with no manual mount or JS bridge: own/allied 81-cell paving
+hidden; 342/334 authorized earth and 35 stone samples each, authentic
+existing 2048² meadow/track and retained 512 gate stone. Two same-tick
+refreshes caused zero new atlas/authority/apron uploads. Actual model,
+map, footprints, fog, paving/query mesh and query pose unchanged,
+natural tick 0→2 same model and court; zero diagnostics, exit 0.
+No new art asset or geometry; private Web/raster and phone performance
+remain to be verified separately.
+
+### Pine opening source and minification correction
+
+Actual native default title Starts, 4P 12 and R102 6P 18 existing
+fallback pine stock meshes, all share authenticated existing
+836×1708 source crop with 11 total alpha-aware mip levels; legacy
+emission energy 0.18 becomes zero if source verification succeeds.
+R332 reuses the same texture instead of uploading again (2/1 eligible
+current slots). Top mip alpha is byte-identical and all RGB at nonzero
+alpha unchanged; only 579,366 transparent-border RGB texels filled.
+Paired geometry/array/AABB checks 12/12 identical, same texture
+dimensions and source stock positions/capacity, no new asset or
+resolution reduction. Both actual native model ticks advanced.
+Existing card silhouettes remain; exact degenerate fallback retains
+prior path if authentication fails. Visual quality and mobile FPS
+require raster/physical-phone evidence, not inferred from binding.
+
+Combined local candidate warm Web import/export completed with 0
+errors and 13 historical duplicate UID warnings in each log; nine
+files 306,605,883 bytes. Local browser diagnostic could not launch:
+system Chromium executable is absent (launcher exit 127), and cloud
+browser could not reach private localhost. No new raster or Web
+gameplay claim from that attempt. Prior #32 screenshots remain the
+most recent verified browser images.

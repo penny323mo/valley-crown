@@ -901,7 +901,15 @@ func _r102_reflow():
 		return
 	super._r102_reflow()
 
+# The native R102 model retains defeated actor history; only the
+# actual current view retires its visual nodes, exactly as R51 does.
+# Keep Web/R218 candidate presentation and all actual living actors.
+var native_r102_defeated_actor_visual_scope:bool=false
+func actor_view_presentable(actor:Dictionary)->bool:
+	return not native_r102_defeated_actor_visual_scope or sim._live(actor.seat)
+
 func refresh(delta:float):
+	native_r102_defeated_actor_visual_scope=not OS.has_feature("web") and ParallelScope.active_view(self) and sim._r341_r102_unit_pursuit()
 	super.refresh(delta)
 	selected_paid_queue.tick(self)
 	r142_keep.r263_tick(self)
