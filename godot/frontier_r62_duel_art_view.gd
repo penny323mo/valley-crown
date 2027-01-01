@@ -13,6 +13,8 @@ const DuelBridge=preload("res://frontier_r62_duel_art_bridge.gd")
 const R72HousePlacement=preload("res://frontier_r72_duel_house_placement.gd")
 const R67Materials=preload("res://frontier_r67_duel_product_materials.gd")
 var duel_product_materials=R67Materials.new()
+const R249DuelBow=preload("res://frontier_r249_native_battle_cues.gd")
+var r249_duel_bow=R249DuelBow.new()
 const R293Woodland=preload("res://frontier_r293_six_woodland.gd")
 var r293_duel_woodland=R293Woodland.new()
 const R83DetailedKeep=preload("res://frontier_r83_duel_detailed_keep.gd")
@@ -549,6 +551,7 @@ func draw_ground(town_court:bool=false):
 	world.add_child(terrain_art.build(sim.map,CELL,sight_texture,true,true,true,true,true,false,true,true))
 
 func _r62_release_landscape():
+	r249_duel_bow.reset()
 	_r146_light_reset_lighting();r146_court.reset()
 	r293_duel_woodland.reset()
 	r316_duel_worker.reset()
@@ -568,8 +571,16 @@ func r62_refresh_actual_landscape()->bool:
 	product_landscape.restore();product_landscape=null
 	return false
 
+func _process(delta:float):
+	super._process(delta)
+	# Inherited process bypasses refresh on pause/menu/rotation/title.
+	# Only the ordinary native Duel cue pipeline is cleared here.
+	if r249_duel_bow._default_duel_route(self) and (orientation_suspended or title_active or match_paused or debrief!=null or match_menu_open()):
+		r249_duel_bow.tick_duel(self,0.)
+
 func refresh(delta:float):
 	super.refresh(delta)
+	r249_duel_bow.tick_duel(self,delta)
 	selected_paid_queue.tick(self)
 	if DuelScope.active_view(self):
 		duel_detailed_keep.refresh(self)

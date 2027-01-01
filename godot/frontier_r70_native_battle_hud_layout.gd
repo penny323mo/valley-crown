@@ -6,6 +6,20 @@ const SafeConsole=preload("res://frontier_v9_pocket_tactical_console.gd")
 const GAP:=7.
 const R126FieldSkin=preload("res://frontier_r126_native_field_skin.gd")
 var r126_field_skin=R126FieldSkin.new()
+const OpeningGuide=preload("res://frontier_native_opening_guide.gd")
+var opening_guide
+func fresh_opening(v):
+	if OS.has_feature("web") or not active(v) or v.practice_guide!=null or v.realm_difficulty!="normal":return
+	var path:String=v.get_script().resource_path
+	var normal_four:bool=path=="res://frontier_r51_spacing_view.gd" and v.sim.players.size()==4 and v.sim.open_identity=="v17_civic_crossroads_timber_model_4p_v1"
+	var normal_six:bool=path=="res://frontier_r46_parallel_fronts_view.gd" and v.sim.players.size()==6 and v.sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and not v.r_native_six_practice_mode() and not v.sim.large_identity() and not v.sim.r218_identity()
+	if not normal_four and not normal_six:return
+	if is_instance_valid(opening_guide):return
+	opening_guide=OpeningGuide.new();opening_guide.mount(v,self);reflow(v)
+func opening_gather(id:int,node:int):
+	if is_instance_valid(opening_guide):opening_guide.note_gather(id,node)
+func opening_move(id:int,to:Vector2i):
+	if is_instance_valid(opening_guide):opening_guide.note_move(id,to)
 var root:Control
 var header:PanelContainer
 var ledger:HBoxContainer
@@ -540,6 +554,9 @@ func reflow(v):
 	root.set_meta("r74_layout_scale",cached_css_scale)
 	root.set_meta("r74_touch_target_logical",touch_min)
 	root.set_meta("r70_hud_layout","bottom_corner_side" if side else "bottom_corner_above_command")
+	if is_instance_valid(opening_guide):
+		var obstacles:Array[Rect2]=[header.get_global_rect(),status_dock.get_global_rect(),nav.get_global_rect(),pause.get_global_rect(),map.get_global_rect(),expand.get_global_rect(),plan.deck,plan.feedback]
+		opening_guide.layout(safe,target,obstacles)
 	# Eligibility recollection is presentation only and bounded to 5 Hz;
 	# actual button press always revalidates fresh model/geometry.
 	var now:=Time.get_ticks_msec()

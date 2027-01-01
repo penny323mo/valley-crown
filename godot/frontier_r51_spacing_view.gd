@@ -789,6 +789,7 @@ func start_lab(count:int,wide:bool)->bool:
 	# hierarchy retains the old native layout; no actual order is replaced.
 	r70_battle_hud=R70BattleHUD.new()
 	if not r70_battle_hud.mount(self):r70_battle_hud=null
+	elif not OS.has_feature("web"):r70_battle_hud.fresh_opening(self)
 	# New fresh camera composition uses current actual own model and HUD.
 	r86_tactical_camera_receipt=R86TacticalCamera.apply(self,true)
 	_r130_apply_lighting()
@@ -1159,14 +1160,22 @@ func _preserve_repeated_home_work(id:int,node:int)->bool:
 	if not sim.home_survey[seat].has(target.pos) or not sim.home_survey[seat].has(a.pos) or not sim._free(a.pos):return false
 	if not visible_now(target.pos) or not sim._visible(seat,target.pos) or not visible_now(a.pos) or not sim._visible(seat,a.pos):return false
 	return true
+func player_move(id:int,to:Vector2i)->bool:
+	var accepted:bool=super.player_move(id,to)
+	if accepted and r70_battle_hud!=null:r70_battle_hud.opening_move(id,to)
+	return accepted
+
 func player_gather(id:int,node:int)->bool:
 	if _preserve_repeated_home_work(id,node):
 		repeated_home_work+=1
 		# Current task acknowledged; native work/path/cargo stays byte-for-byte.
 		show_order_feedback("gather",sim.stock[node].pos)
+		if r70_battle_hud!=null:r70_battle_hud.opening_gather(id,node)
 		return true
 	var accepted:bool=super.player_gather(id,node)
-	if accepted:newly_issued_gather+=1
+	if accepted:
+		newly_issued_gather+=1
+		if r70_battle_hud!=null:r70_battle_hud.opening_gather(id,node)
 	return accepted
 
 func point(screen:Vector2):
@@ -1242,6 +1251,15 @@ func draw_ground(town_court:bool=false):
 
 const R249BattleCues=preload("res://frontier_r249_native_battle_cues.gd")
 var r249_battle_cues=R249BattleCues.new()
+
+func _process(delta:float):
+	super._process(delta)
+	# The inherited process skips refresh in these states. Clear only the
+	# new no-argument native cue route; the historical explicit pilot and
+	# Web route keep their existing behavior.
+	if r249_battle_cues._default_four_route(self) and (orientation_suspended or title_active or match_paused or debrief!=null or match_menu_open()):
+		r249_battle_cues.tick(self,0.)
+
 # Native exact four-view retirement uses existing visual node lifecycle.
 # Cache the route admission once per synchronous refresh, not per actor.
 # The historical model record/HP/orders are untouched.

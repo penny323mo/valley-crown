@@ -2537,3 +2537,48 @@ run of this candidate, no physical iPhone, no new rendered screenshot.
 Private R402 R102 fresh-only Web gate unchanged, Web save/research
 still closed pending actual browser evidence, and 389 remains native
 private only. No public deployment, asset deletion or downgrade.
+
+### 2027-01-01 fifth private integration (after 79ea9a2)
+
+- Actual native private 389 HD restore: four original 2K terrain maps,
+  authored masks and identical immutable ground atlases fresh/restored.
+  Real wood76->0 (6 gathers,19 released cells), paid house126->81W,
+  Save423, exact paused Verify/Continue with both151321-cell fog masks,
+  Resume424; exhausted wood remains hidden, original record unchanged.
+- Actual normal native 4P/6P paid Age II repeat watchtowers, two each
+  at80W25I, distinct builders, 18/26 physical blocked cells; cap2 and
+  protected-road reject without extra fee; 132/91-step actual routes
+  avoid both towers, strict model restore bank/sites/route identical.
+- Actual native wall UI: direct worker touch, real 30W paid wall,
+  three-cell preview; genuine Pause/Save tick17 (40728B), exact paused
+  Verify/Continue, Resume18, completed HP160 tick136. Licensed CC0
+  406-triangle original mesh and two original 2048 material sets.
+  Enemy actual hits160->148->0 t253/383, hidden/unpickable wall and
+  all3 collision cells freed; original saved record unchanged.
+- Real native ranged effects on R51/R102/Duel: committed hits and
+  timing equal prior qualified logs byte-for-byte; bounded tracer,
+  contact, fog/death cleanup, Duel attack10/10 and recoil5/10.
+- Actual five-AI practice selection and compact title: physical
+  844x390 and logical landscape/portrait/rotation targets tested;
+  normal five bots each10 away vs practice each10 home, both live.
+  Real normal paid45W house record40428B t4 verified unchanged
+  after practice, no-save practice rejects save, normal re-entry works.
+  Normal6 opening guide genuine deposit8, paid70W barracks, paid
+  spear, direct ground move then auto-hide; guide absent in practice
+  and native private389 mode106, both live. No 389/practice Web route.
+
+Root warm import4.6.3 exit0, zero errors and 13 historical duplicate
+UID warnings. Initial parallel test processes exited137 externally
+before receipts (cause unverified), two other starts interrupted130
+for resource coordination; retained original logs and serial retries
+all actual PASS. After native tests and final private Web export,
+24 modified/new source blobs (including two generated script UID
+files) exact manifest SHA256
+ e02dea3f075e9f3c7a71665ec85d04cdbf323f7081db6877cdf8dacbd9ecfc13.
+Web export exit0 in21 seconds, zero errors, 13 same old UID warnings;
+nine files306886611 bytes, PCK268735844 bytes SHA256
+6c852fa327a27bf390241a8b88c6a41810a88a2c1380ffcdc6b1f3c620587ea3.
+Private four/R218/R102 stages exact artifact hash and intended argv
+verified; no actual browser test/screenshot or physical iPhone test
+for this candidate. Private R102 fresh-only Web guard unchanged;
+no public deployment, no asset deletion/downgrade.

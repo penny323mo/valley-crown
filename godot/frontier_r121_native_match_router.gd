@@ -16,10 +16,13 @@ const MODES:Dictionary={
 # The normal 337 row, old save namespace and Web tables never admit it.
 const LARGE_MODE:=106
 const LARGE_SAVE_MODE:=107
+const PRACTICE_MODE:=108
 const LARGE_MANIFEST="res://candidate-layout-large-six-research.json"
 const LARGE_MANIFEST_SHA="7d1de790fb07c89bed840a3971fa4bbd5a51e44fa22f30a1f7925c00df50de57"
 const LARGE_NATIVE_ROW:Dictionary={"mode_key":LARGE_MODE,"count":6,"label":"大型六人戰場","detail":"廣域 389 格 · 私人原生 · 不儲存","scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","geometry":"vc_large_parallel_research_geometry_v1","identity":"vc_large_parallel_research_model_v1","width":389,"hex":true,"seed":6}
 const LARGE_SAVE_NATIVE_ROW:Dictionary={"mode_key":LARGE_SAVE_MODE,"count":6,"label":"大型六人戰場・存檔","detail":"廣域 389 格 · 私人原生 · 獨立核驗續玩","scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","geometry":"vc_large_parallel_research_geometry_v1","identity":"vc_large_parallel_research_model_v1","width":389,"hex":true,"seed":6}
+const PRACTICE_NATIVE_ROW:Dictionary={"mode_key":PRACTICE_MODE,"count":6,"label":"3 對 3・練習","detail":"337 格 · 較慢擴張 · 私人原生 · 不儲存","scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","geometry":"v102_parallel_fronts_equal_neutral_geometry_v1","identity":"v102_parallel_fronts_equal_neutral_model_v1","width":337,"hex":true,"seed":6,"difficulty_profile":"practice","controller_profile":"vc-r102-native-six-practice-fresh/1"}
+var practice_native_current:=false
 var large_native_current:=false
 var large_native_mode:=0
 
@@ -52,12 +55,20 @@ func large_native_route_mount_allowed(v:Node)->bool:
 	return r272_pending_count in [LARGE_MODE,LARGE_SAVE_MODE] and _admitted(r272_pending_count) and pending and current_count==4 and actual_source_view_id!=0 and _exact_view(v,_mode_row(r272_pending_count)) and v.title_active and not v.transition_pending
 func large_save_route_allowed(v:Node)->bool:
 	return large_save_native_admitted() and _exact_view(v,LARGE_SAVE_NATIVE_ROW) and ((pending and r272_pending_count==LARGE_SAVE_MODE and actual_source_view_id!=0 and current_count==4) or (not pending and large_native_mode==LARGE_SAVE_MODE and current_count==6))
+# This source-native opt-in is not admitted on Web, alternate command-line
+# geometry or old slots. The user must select the distinct practice card.
+func practice_native_admitted()->bool:
+	return NativeSixCheckpoint.enabled() and ResourceLoader.exists(PRACTICE_NATIVE_ROW.scene) and ResourceLoader.exists("res://frontier_r46_parallel_fronts_practice_ai.gd")
+func practice_route_allowed(v:Node)->bool:
+	return practice_native_admitted() and _exact_view(v,PRACTICE_NATIVE_ROW) and ((pending and r272_pending_count==PRACTICE_MODE and actual_source_view_id!=0 and current_count==4) or (not pending and practice_native_current and current_count==6))
 func _mode_row(count:int)->Dictionary:
+	if count==PRACTICE_MODE:return PRACTICE_NATIVE_ROW
 	if count==LARGE_MODE:return LARGE_NATIVE_ROW
 	if count==LARGE_SAVE_MODE:return LARGE_SAVE_NATIVE_ROW
 	if count==6 and r402_private_six_requested():return R402_WEB_ROW
 	return R272_BALANCED_WEB_ROW if count==6 and r272_private_six_requested() else MODES[count]
 func _admitted(count:int)->bool:
+	if count==PRACTICE_MODE:return practice_native_admitted()
 	if count==LARGE_MODE:return large_private_native_admitted()
 	if count==LARGE_SAVE_MODE:return large_save_native_admitted()
 	if count==6 and (r272_private_six_requested() or r402_private_six_requested()):return true
@@ -83,6 +94,7 @@ func admitted_rows()->Array:
 			if count==2 and NativeDuelCheckpoint.enabled():copy.detail="雙人木材前線 · 197 格 · 手動存檔紀錄"
 			if count==6 and NativeSixCheckpoint.enabled():copy.detail="六人平行前線 · 六角地形 · 手動存檔紀錄"
 			rows.append(copy)
+	if practice_native_admitted():rows.append(PRACTICE_NATIVE_ROW.duplicate(true))
 	if large_private_native_admitted():rows.append(LARGE_NATIVE_ROW.duplicate(true))
 	if large_save_native_admitted():rows.append(LARGE_SAVE_NATIVE_ROW.duplicate(true))
 	return rows
@@ -94,7 +106,7 @@ func _current_hub(v)->bool:
 	return _exact_view(v,MODES[4]) and v.title_active and not v.transition_pending and not v.lab_new_pending and not v.r148_continue_busy and not v.save_busy and is_instance_valid(v.lab_menu) and v.lab_menu.find_child("R118ReadOnlyRecordsModal",true,false)==null
 
 func request_mode(count:int,from_view:Node)->bool:
-	if pending or not _admitted(count) or (not MODES.has(count) and count not in [LARGE_MODE,LARGE_SAVE_MODE]) or not _current_hub(from_view):return false
+	if pending or not _admitted(count) or (not MODES.has(count) and count not in [LARGE_MODE,LARGE_SAVE_MODE,PRACTICE_MODE]) or not _current_hub(from_view):return false
 	if count==4:
 		# Exactly existing direct native start flow, no reentry via router.
 		from_view.request_lab_new(4,true)
@@ -138,6 +150,7 @@ func _switch_mode(count:int,source_id:int):
 		if not _exact_view(v,row):break
 		if _actual_match(v,row):
 			current_count=int(row.count)
+			practice_native_current=count==PRACTICE_MODE
 			large_native_current=count in [LARGE_MODE,LARGE_SAVE_MODE]
 			large_native_mode=count if large_native_current else 0
 			pending=false
@@ -166,7 +179,13 @@ func _actual_match(v,row:Dictionary)->bool:
 	if model.get_script()==null or model.get_script().resource_path!=row.model or model.open_identity!=row.identity or model.players.size()!=row.count or model.map.width!=row.width or model.map.mirror_layout_id!=row.geometry or model.map.hex!=row.hex or v.keep_views.size()!=row.count or v.sight_now.size()!=row.width*row.width or v.sight_then.size()!=row.width*row.width:return false
 	if not is_same(v.bots.match_state,model) or v.bots.human_seat!=0 or model.home_food_handoff_seat!=0:return false
 	for seat:int in range(1,row.count):
+		if row==PRACTICE_NATIVE_ROW and not model._live(seat):continue
 		if not v.bots._selected(seat):return false
+	# Same authored terrain, explicitly distinct native difficulty and
+	# exact practice controller; the standard 6P route cannot alias it.
+	if row==PRACTICE_NATIVE_ROW:
+		if not practice_route_allowed(v) or not v.r_native_six_practice_mode() or v.bots.get_script().resource_path!="res://frontier_r46_parallel_fronts_practice_ai.gd" or not range(1,6).all(func(s):return not model._live(s) or v.bots.practice_scope(s)) or v.r_native_six_save_mode() or v.session_seed!=6 or not is_instance_valid(v.pause_ui) or v.pause_ui.get_script().resource_path!="res://frontier_r46_parallel_fronts_pause.gd":return false
+	elif row.count==6 and (v.r_native_six_practice_mode() or v.bots.get_script().resource_path!="res://frontier_r46_parallel_fronts_ai.gd"):return false
 	# Independent native large row must be reached only from this exact
 	# title dispatch; no direct scene or other six-mode alias.
 	if row==LARGE_NATIVE_ROW:
@@ -199,7 +218,7 @@ func r402_fresh_model_proof(v:Node)->Dictionary:
 	return R402Gate.actual_fresh_model_proof(v.sim)
 
 func return_from_confirmed_match(v:Node)->bool:
-	if pending or current_count not in [2,6] or not _actual_match(v,_mode_row(large_native_mode if large_native_current else current_count)) or (not v.match_paused and v.sim.winner<0):return false
+	if pending or current_count not in [2,6] or not _actual_match(v,_mode_row(PRACTICE_MODE if practice_native_current else (large_native_mode if large_native_current else current_count))) or (not v.match_paused and v.sim.winner<0):return false
 	pending=true;r272_pending_count=0
 	_return_hub.call_deferred("")
 	return true
@@ -220,6 +239,7 @@ func _return_hub(message:String):
 	if _exact_view(v,MODES[4]) and v.title_active and is_instance_valid(v.lab_status) and not message.is_empty():v.lab_status.text=message
 	pending=false
 	current_count=4
+	practice_native_current=false
 	large_native_current=false
 	large_native_mode=0
 	actual_source_view_id=0
@@ -474,7 +494,7 @@ const NativeSixSlot=preload("res://frontier_native_six_manual_slot.gd")
 var native_six_resume_pending:=false
 var native_six_payload:Dictionary={}
 func native_six_route_allowed(v:Node)->bool:
-	return not large_native_current and NativeSixCheckpoint.enabled() and _exact_view(v,MODES[6]) and ((not pending and current_count==6) or (pending and r272_pending_count==6 and actual_source_view_id!=0 and current_count==4))
+	return not practice_native_current and not large_native_current and NativeSixCheckpoint.enabled() and _exact_view(v,MODES[6]) and ((not pending and current_count==6) or (pending and r272_pending_count==6 and actual_source_view_id!=0 and current_count==4))
 var native_six_resume_large:=false
 func _six_resume_source_valid(v:Node,source:Node,large:bool=false)->bool:
 	return (large_save_native_admitted() if large else NativeSixCheckpoint.enabled()) and _exact_view(v,MODES[4]) and current_count==4 and v.title_active and not v.transition_pending and not v.lab_new_pending and not v.r148_continue_busy and not v.save_busy and is_instance_valid(source) and source.get_script()!=null and source.get_script().resource_path=="res://frontier_r122_cinematic_direct_title.gd" and (source.native_large_records_enabled() if large else source.native_six_records_enabled()) and source.owner_view==v and is_instance_valid(v.r118_title_records) and v.r118_title_records.get_parent()==source and is_instance_valid(v.lab_menu) and v.lab_menu.is_ancestor_of(source) and is_instance_valid(source.records_modal)
@@ -517,7 +537,7 @@ func _finish_six_resume(source,id:String,sha:String,tick:int,modal_id:int,button
 	if not accepted or not _actual_match(v,row) or not v.match_paused:
 		await _return_hub("未能恢復六人戰局｜存檔未改動")
 		return
-	current_count=6;large_native_current=large;large_native_mode=key if large else 0;pending=false;r272_pending_count=0;actual_source_view_id=0
+	current_count=6;practice_native_current=false;large_native_current=large;large_native_mode=key if large else 0;pending=false;r272_pending_count=0;actual_source_view_id=0
 	_publish_route_observation(6,true)
 func take_six_resume_payload(v:Node)->Dictionary:
 	if not native_six_resume_pending or not pending or not (large_save_route_allowed(v) if native_six_resume_large else native_six_route_allowed(v)) or not v.title_active or native_six_payload.is_empty():return {}

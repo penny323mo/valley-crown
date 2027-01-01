@@ -148,7 +148,7 @@ func command(action:String):
 	if not native_repeat_kind.is_empty():
 		# The existing same-kind armed button must keep its original cancel
 		# transition; unrelated commands retire this explicit repeat mode.
-		var original_cancel:String={"housing":"grand_house","farm":"grand_farm"}.get(native_repeat_kind,native_repeat_kind)
+		var original_cancel:String={"housing":"grand_house","farm":"grand_farm","watchtower":"watchtower_build"}.get(native_repeat_kind,native_repeat_kind)
 		_native_repeat_clear(action!=original_cancel)
 	if action=="rematch" and _lab_scope() and sim.winner>=0 and Versions.version(bots)==Versions.TIMBER:
 		var count:=lab_count;var wide:=lab_wide
@@ -291,7 +291,7 @@ var native_repeat_receipt:Dictionary={}
 
 func _native_repeat_scope()->bool:
 	if OS.has_feature("web") or not _native_foundation_route() or not is_instance_valid(sim) or sim.players.size() not in [4,6] or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:return false
-	return not staff_overview and not title_active and not transition_pending and not match_paused and not orientation_suspended and not match_menu_open() and not expanded_map_open() and debrief==null and sim.winner<0 and sim._can_order(seat) and not rally_mode and construction_retreat_actor<0 and not is_instance_valid(realm_lobby.layer) and pending in ["housing","farm","barracks","stable"] and _native_foundation_hud()!=null and _native_foundation_hud().active(self)
+	return not staff_overview and not title_active and not transition_pending and not match_paused and not orientation_suspended and not match_menu_open() and not expanded_map_open() and debrief==null and sim.winner<0 and sim._can_order(seat) and not rally_mode and construction_retreat_actor<0 and not is_instance_valid(realm_lobby.layer) and pending in ["housing","farm","barracks","stable","watchtower"] and _native_foundation_hud()!=null and _native_foundation_hud().active(self)
 
 func _native_repeat_workers()->Array[int]:
 	var result:Array[int]=[]
@@ -308,6 +308,7 @@ func _native_repeat_available(kind:String,quantity:int)->bool:
 	if quantity<1 or cost.size()!=3 or bank.size()!=3:return false
 	if kind=="housing" and sim.housing_count(seat)+quantity>MatchModel.GRAND_MAX_HOUSES:return false
 	if kind=="farm" and (sim.players[seat].age<2 or sim.farm_count(seat)+quantity>MatchModel.MAX_FARMS):return false
+	if kind=="watchtower" and (not sim.watchtower_enabled() or sim.players[seat].age<2 or sim.watchtower_count(seat)+quantity>MatchModel.WATCHTOWER_MAX):return false
 	for i:int in 3:
 		if bank[i]<cost[i]*quantity:return false
 	return true

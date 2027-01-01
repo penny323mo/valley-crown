@@ -77,6 +77,9 @@ func setup(count:int,profile:String="classic",map_profile:String="compact",resou
 			var a:Dictionary=people[p.worker_ids[i]]
 			if a.mode!="gather" or a.job!=p.stocks[PARALLEL_JOBS[i]]:return _parallel_abort("parallel native opening job rejected")
 	if alternate and not _r218_verify_actual_service():return _parallel_abort("R218 actual iron service fairness held")
+	if r410_wall_scope():
+		var wall_mask:Array[Vector2i]=[Vector2i.LEFT,Vector2i.ZERO,Vector2i.RIGHT]
+		role_masks[R410_WALL]=wall_mask
 	return true
 
 func openlands_enabled()->bool:
@@ -291,6 +294,7 @@ func _r341_current_hostile_unit(seat:int,target_id:int)->Dictionary:
 # Initial rejection is transactional: the existing actor mode, goal,
 # march, repair/drop state and attack order remain untouched.
 func attack(seat:int,id:int,kind:String,target_id:int)->bool:
+	if kind=="facility" and target_id>=0 and target_id<sites.size() and sites[target_id].kind==R410_WALL:return _r410_wall_attack(seat,id,target_id)
 	if kind!="unit" or not _r341_unit_pursuit_active():return super.attack(seat,id,kind,target_id)
 	var a:Dictionary=_actor(seat,id)
 	if a.is_empty() or a.kind=="worker":return false
@@ -333,6 +337,8 @@ func _r341_halt_unit_pursuit(a:Dictionary):
 
 func _attack_tick(a:Dictionary):
 	var order:Dictionary=a.attack
+	if order.get("kind","")=="facility" and order.id>=0 and order.id<sites.size() and sites[order.id].kind==R410_WALL:
+		_r410_wall_attack_tick(a);return
 	if order.get("kind","")!="unit" or not _r341_unit_pursuit_active():
 		super._attack_tick(a)
 		return
@@ -436,3 +442,102 @@ func training_seconds(seat:int,kind:String)->float:
 		var floor_time:float=ceilf(float(unit_spec(kind).time)*.65/DT-0.000001)*DT
 		return maxf(floor_time,snappedf(normal*float(spec.factors[level]),DT))
 	return normal
+
+# One private native short-wall model slice. No gate, new UI, or public
+# route. Reserve three exact horizontal axial cells through existing
+# global physical occupancy and anti-severance; no seat-aware exceptions.
+const R410_WALL="r410_wall_axis0"
+const R410_WALL_SPEC={"cost":[0,30,0],"seconds":12.0,"hp":160.0}
+const R410_WALL_MAX=1
+func r410_wall_scope()->bool:
+	return not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty() and get_script().resource_path=="res://frontier_v45_civic_parallel_fronts_match_candidate.gd" and _r341_r102_unit_pursuit() and openlands_enabled()
+
+func _building_spec(kind:String)->Dictionary:
+	if kind==R410_WALL:return R410_WALL_SPEC if r410_wall_scope() else {}
+	return super._building_spec(kind)
+
+func foundation_size(kind:String,legacy_pad:bool=false)->Vector2:
+	if kind==R410_WALL and r410_wall_scope() and not legacy_pad:return Vector2(2.38,.35)
+	return super.foundation_size(kind,legacy_pad)
+
+func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
+	if kind!=R410_WALL:return super._build_site(a,kind,center,pad)
+	# Parent build_open owns current full sight, static roads/flag/home
+	# collars and ordinary worker authority before entering this callback.
+	if not r410_wall_scope() or pad>=0 or a.cargo!=0:return false
+	var seat:int=a.seat
+	if sites.filter(func(s):return s.owner==seat and s.kind==R410_WALL and s.hp>0.).size()>=R410_WALL_MAX:return false
+	var blocked:=site_footprint(R410_WALL,center)
+	if blocked.size()!=3 or not blocked.all(func(c):return _visible(seat,c) and _free(c) and not live_flag_stock_at(c)):return false
+	if people.values().any(func(b):return b.hp>0. and _live(b.seat) and b.pos in blocked):return false
+	for p:Vector2i in blocked:blockers[p]=true
+	if not _open_routes_survive(players[seat].entry,seat):
+		for p:Vector2i in blocked:blockers.erase(p)
+		return false
+	var path:=_repair_path(seat,a.pos,site_contact(R410_WALL,center))
+	if path.is_empty() or not _pay(seat,R410_WALL_SPEC.cost):
+		for p:Vector2i in blocked:blockers.erase(p)
+		return false
+	deployment_dirty=true
+	var site_id:int=sites.size()
+	sites.append({"owner":seat,"kind":R410_WALL,"pos":center,"exit":path.goal,"legacy_pad":false,"remaining":R410_WALL_SPEC.seconds,"builder":a.id,"queue":[],"done":false,"hp":R410_WALL_SPEC.hp})
+	_keep_path(a,path)
+	a.job=site_id;a.mode="build"
+	return true
+
+func _target(kind:String,index:int)->Dictionary:
+	if kind=="facility" and index>=0 and index<sites.size() and sites[index].kind==R410_WALL:
+		var s:Dictionary=sites[index]
+		return {"data":s,"owner":s.owner,"pos":s.pos} if r410_wall_scope() and s.hp>0. and _live(s.owner) else {}
+	return super._target(kind,index)
+
+func _estate_farm_target(kind:String,target:Dictionary)->bool:
+	return (kind=="facility" and target.data.kind==R410_WALL and r410_wall_scope()) or super._estate_farm_target(kind,target)
+
+func _r410_wall_attack(seat:int,id:int,target_id:int)->bool:
+	var a:=_actor(seat,id)
+	var s:Dictionary=sites[target_id]
+	if not r410_wall_scope() or a.is_empty() or a.kind=="worker" or allied(seat,s.owner) or s.hp<=0. or not _live(s.owner) or not site_footprint(R410_WALL,s.pos).all(func(c):return _visible(seat,c)):return false
+	var target:=_target("facility",target_id)
+	if target.is_empty():return false
+	var path:=_repair_path(seat,a.pos,_attack_land("facility",target,unit_spec(a.kind)))
+	if not _keep_path(a,path):return false
+	a.attack={"kind":"facility","id":target_id};a.mode="attack"
+	return true
+
+func _r410_wall_attack_tick(a:Dictionary):
+	var s:Dictionary=sites[a.attack.id]
+	if not r410_wall_scope() or allied(a.seat,s.owner) or s.hp<=0. or not _live(s.owner) or not _free(a.pos) or not site_footprint(R410_WALL,s.pos).all(func(c):return _visible(a.seat,c)):
+		a.mode="idle";_clear_path(a);return
+	var target:=_target("facility",a.attack.id)
+	var spec:=unit_spec(a.kind)
+	if not _attack_in_range("facility",target,spec,a.pos):
+		if not _attack_in_range("facility",target,spec,a.goal) or not _visible(a.seat,a.goal) or not _free(a.goal) or a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _free(a.path[a.cursor]):
+			var path:=_repair_path(a.seat,a.pos,_attack_land("facility",target,spec))
+			if not _keep_path(a,path,false):a.mode="idle";_clear_path(a);return
+		_walk(a,spec.speed);return
+	# Existing native damage/cooldown/target destruction, not new combat.
+	super._attack_tick(a)
+
+func _destroy_house(index:int):
+	if index<0 or index>=sites.size() or sites[index].kind!=R410_WALL:
+		super._destroy_house(index);return
+	var s:Dictionary=sites[index]
+	s.hp=0.
+	_cancel_target_repairs(s.owner,"facility",index)
+	for c:Vector2i in site_footprint(R410_WALL,s.pos):
+		# A later replacement on an old historical wall is never erased
+		# by repeating a stale internal destruction callback.
+		if not sites.any(func(other):return not is_same(other,s) and other.get("hp",1.)>0. and c in site_footprint(other.kind,other.pos,other.legacy_pad)):blockers.erase(c)
+	deployment_dirty=true
+	var builder:Dictionary=people.get(s.builder,{})
+	if not builder.is_empty() and builder.mode=="build" and builder.job==index:
+		# Initial and resumed wall builders are unloaded.
+		_clear_path(builder);builder.mode="idle";builder.job=-1
+	s.builder=-1
+
+func _lose_keep(seat:int):
+	if r410_wall_scope():
+		for i:int in sites.size():
+			if sites[i].owner==seat and sites[i].kind==R410_WALL and sites[i].hp>0.:_destroy_house(i)
+	super._lose_keep(seat)

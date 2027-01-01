@@ -4,6 +4,7 @@ extends RefCounted
 const Units=preload("res://frontier_units.gd")
 const Visibility=preload("res://frontier_v9_bounded_visible_combat.gd")
 const SixScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
+const DuelScope=preload("res://frontier_r62_duel_art_scope.gd")
 const META="r67_committed_infantry_presenter"
 const POSE="r67_current_infantry_pose"
 const MAX_LATE_TICKS=2
@@ -20,6 +21,10 @@ static func scope(host)->bool:
  # Private R218, Web and all historic route admissions remain unchanged.
  if path==SixScope.VIEW_PATH:
   return not OS.has_feature("web") and SixScope.active_view(host) and host.sim.open_identity==SixScope.Model.PARALLEL_MODEL_ID and not host.sim.r218_identity() and not host.match_menu_open() and not host.expanded_map_open()
+ # The ordinary native Duel uses the same true original authored
+ # infantry rig and base HP-commit event. No Web or explicit pilot alias.
+ if path==DuelScope.VIEW_PATH:
+  return not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty() and DuelScope.active_view(host) and host.sim.open_identity==DuelScope.MODEL_ID and not host.match_menu_open() and not host.expanded_map_open()
  if path not in ["res://frontier_r51_spacing_view.gd","res://frontier_v37_food_access_view.gd"]:return false
  return host.sim.players.size()==(4 if path.ends_with("r51_spacing_view.gd") else 6) and host._lab_scope() and not host.match_menu_open() and not host.expanded_map_open()
 

@@ -30,6 +30,8 @@ const R366Horse=preload("res://frontier_r219_native_horse_detail.gd")
 var r366_horse=R366Horse.new()
 const R159SixArcher=preload("res://frontier_r159_native_archer_wool.gd")
 var r159_six_archer=R159SixArcher.new()
+const R249SixBow=preload("res://frontier_r249_native_battle_cues.gd")
+var r249_six_bow=R249SixBow.new()
 # R130 private native light rig. Change only the existing physical
 # directional sun/environment after exact fresh native battle mount.
 # No light, caster, contact geometry, postprocess or terrain shader added.
@@ -137,6 +139,8 @@ func _r289_current_aim_ready()->bool:
 
 func _process(delta:float):
 	super._process(delta)
+	# Clear while paused/menu/rotated as well; one post-refresh art pass.
+	r249_six_bow.tick_six(self,delta)
 	# Publish current native route/aim immediately after inherited native
 	# simulation and refresh, before the two optional per-frame art stages.
 	if _r289_current_aim_ready():
@@ -616,6 +620,7 @@ func _r337_direct_rally_eligible()->bool:
 
 func select_facility(picked:int)->bool:
 	var ok:bool=super.select_facility(picked)
+	if ok and r410_wall_site(sim.sites[picked]):status="已選石牆｜防禦建築，沒有訓練。";return true
 	if ok and _r337_direct_rally_eligible():
 		status="已選%s｜點空地設定新兵集合點。" % facility_name(sim.sites[selected_facility].kind)
 	return ok
@@ -696,14 +701,22 @@ func _preserve_repeated_home_work(id:int,node:int)->bool:
 	if not sim.home_survey[seat].has(target.pos) or not sim.home_survey[seat].has(a.pos) or not sim._free(a.pos):return false
 	if not visible_now(target.pos) or not sim._visible(seat,target.pos) or not visible_now(a.pos) or not sim._visible(seat,a.pos):return false
 	return true
+func player_move(id:int,to:Vector2i)->bool:
+	var accepted:bool=super.player_move(id,to)
+	if accepted and r301_battle_hud!=null:r301_battle_hud.opening_move(id,to)
+	return accepted
+
 func player_gather(id:int,node:int)->bool:
 	if _preserve_repeated_home_work(id,node):
 		repeated_home_work+=1
 		# Current task acknowledged; native work/path/cargo stays byte-for-byte.
 		show_order_feedback("gather",sim.stock[node].pos)
+		if r301_battle_hud!=null:r301_battle_hud.opening_gather(id,node)
 		return true
 	var accepted:bool=super.player_gather(id,node)
-	if accepted:newly_issued_gather+=1
+	if accepted:
+		newly_issued_gather+=1
+		if r301_battle_hud!=null:r301_battle_hud.opening_gather(id,node)
 	return accepted
 
 func point(screen:Vector2):
@@ -767,7 +780,7 @@ func _show_lab_menu():
 	selected_paid_queue.reset()
 	_r272_release_route_hold();r272_route_release.clear()
 	_r402_release_route_hold();r402_route_release.clear()
-	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
 	r86_tactical_camera_receipt.clear()
 	set_process(false)
 	lab_ready=false;title_active=true;lab_count=0;lab_wide=false;lab_new_pending=false;transition_pending=false
@@ -795,10 +808,11 @@ func start_lab(count:int,wide:bool)->bool:
 	if count!=6 or not wide or not title_active or transition_pending:return false
 	var routed_web:bool=_r272_routed_variant()
 	var routed_r102_web:bool=_r402_routed_variant()
+	var routed_practice:bool=r_native_six_practice_mode()
 	# No unadmitted standalone/direct six Web start or fallback to R102.
 	if OS.has_feature("web") and (routed_web==routed_r102_web):return false
-	var r:=ParallelEntry.start(ParallelScope.LARGE_PRESET if _large_direct_variant() else (ParallelScope.R218_PRESET if (_r218_direct_variant() or routed_web) else ParallelScope.PRESET),count,session_seed)
-	last_start={"entry":r.get("ok",false),"error":r.get("error",""),"controller":ParallelScope.controller(r.get("model"),r.get("bot")),"precinct":Precinct.ready(),"grand_controls":GrandControls.assets_ready(),"storehouse":StorehouseArt.prepare()}
+	var r:=ParallelEntry.start(ParallelScope.PRACTICE_PRESET if routed_practice else (ParallelScope.LARGE_PRESET if _large_direct_variant() else (ParallelScope.R218_PRESET if (_r218_direct_variant() or routed_web) else ParallelScope.PRESET)),count,session_seed)
+	last_start={"entry":r.get("ok",false),"error":r.get("error",""),"controller":(ParallelScope.practice_controller(r.get("model"),r.get("bot")) if routed_practice else ParallelScope.controller(r.get("model"),r.get("bot"))),"difficulty_profile":("practice" if routed_practice else "normal"),"precinct":Precinct.ready(),"grand_controls":GrandControls.assets_ready(),"storehouse":StorehouseArt.prepare()}
 	if not last_start.entry or not last_start.controller or not last_start.precinct or not last_start.grand_controls or not last_start.storehouse:
 		if is_instance_valid(lab_status):lab_status.text="六人地圖未能建立｜未修改存檔"
 		return false
@@ -813,24 +827,27 @@ func start_lab(count:int,wide:bool)->bool:
 		_show_lab_menu();lab_status.text="未能重建六人戰場";return false
 	bots=r.bot;enable_bots=true
 	last_start["pause_mount"]=_mount_parallel_pause()
-	last_start["bound_controller"]=ParallelScope.controller(sim,bots)
+	last_start["bound_controller"]=ParallelScope.view_controller(self)
 	last_start["view_scope"]=ParallelScope.active_view(self)
 	last_start["no_legacy_save_button"]=is_instance_valid(pause_ui) and not is_instance_valid(pause_ui.save_button)
 	if not last_start.pause_mount or not last_start.bound_controller or not last_start.view_scope or not last_start.no_legacy_save_button:
 		_show_lab_menu();lab_status.text="未能建立獨立六人控制器";return false
-	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text=("大型六人｜手動新增存檔及核驗續玩" if r_native_large_save_mode() else "六人｜手動新增存檔及核驗續玩") if r_native_six_save_mode() else "平行前線｜本次不儲存"
+	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text=_native_six_pause_mode_label()
 	# Reuse existing native field-console hierarchy only after six route
 	# controller + real no-save pause UI are bound. Old UI survives HOLD.
 	if ParallelScope.active_view(self) and (sim.r218_identity() or not OS.has_feature("web") or routed_r102_web):
 		r301_battle_hud=R301HUD.new()
 		if not r301_battle_hud.mount(self):r301_battle_hud=null
+		elif not routed_practice and not sim.large_identity() and not sim.r218_identity() and not OS.has_feature("web"):r301_battle_hud.fresh_opening(self)
 		last_start["r301_native_hud_mounted"]=r301_battle_hud!=null
-	if routed_r102_web and not last_start.get("r301_native_hud_mounted",false):
+	if (routed_r102_web or routed_practice) and not last_start.get("r301_native_hud_mounted",false):
 		_show_lab_menu();lab_status.text="六人原生介面未能建立";return false
 	# Apply one actual native camera plan before first process tick.
 	r86_tactical_camera_receipt=R86TacticalCamera.apply(self,true)
+	# Fresh 389 may now qualify the original-HD ground only. Keep/dressed
+	# stone/ridge/lighting and post-save restored masks retain prior gates.
+	r142_ground.bind(self)
 	if not sim.large_identity():
-		r142_ground.bind(self)
 		r142_keep.bind(self)
 		_r142_light_apply_lighting()
 	if routed_r102_web:
@@ -877,7 +894,7 @@ func _confirm_parallel_title(action:String):
 func _finish_parallel_title(model_id:int):
 	if not save_busy and ParallelScope.active_view(self) and match_paused and sim.get_instance_id()==model_id:
 		if not _r122_return_to_shared_title():
-			if OS.has_feature("web") and (ParallelScope.Model.r272_web_requested() or r402_web_model_admitted()):
+			if r_native_six_practice_mode() or (OS.has_feature("web") and (ParallelScope.Model.r272_web_requested() or r402_web_model_admitted())):
 				if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="返回主選單未能核對｜仍在暫停"
 			else:_show_lab_menu()
 
@@ -919,7 +936,7 @@ func _publish_web_readback():
 
 func set_match_paused(paused:bool,background:bool=false):
 	super.set_match_paused(paused,background)
-	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text=("大型六人｜手動新增存檔及核驗續玩" if r_native_large_save_mode() else "六人｜手動新增存檔及核驗續玩") if r_native_six_save_mode() else "平行前線｜本次不儲存"
+	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text=_native_six_pause_mode_label()
 # Legacy R334 deliberately hides unsupported rematches. Admit only the
 # exact established native R102 six-player route, using its ordinary
 # fresh model/controller and preserving every named save.
@@ -933,6 +950,7 @@ func refresh_result():
 	if is_instance_valid(again):again.text="再戰六人前線";again.show()
 
 func command(action:String):
+	if action=="r410_wall_build":_r410_arm_wall();return
 	if action=="rematch" and _native_r102_rematch_ready():
 		# Newer product parent may have an armed repeat-placement session.
 		# Retire that UI state before leaving the old finished battlefield.
@@ -973,7 +991,7 @@ func _exit_tree():
 	selected_paid_queue.reset()
 	_r272_release_route_hold()
 	_r402_release_route_hold()
-	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
+	_r142_light_reset_lighting();r359_spear.reset();r366_horse.reset();r249_six_bow.reset();r159_six_archer.reset();r316_worker.reset();r293_woodland.reset();r142_keep.reset();r142_ground.reset();r70_native_hd.reset()
 	if six_render_bridge!=null:
 		six_render_bridge.dispose();six_render_bridge=null
 	super._exit_tree()
@@ -985,6 +1003,7 @@ func _exit_tree():
 # the existing private Web R218 route remains separately gated.
 const R301_PORTRAITS={"villager":{"path":"res://ui/portraits/r93/villager.png","sha":"e8e3df4b51be0e3c61ceb0531d1153ce2527a4aa3a5b389928cc72cd64beee45"},"archer":{"path":"res://ui/portraits/r93/archer.png","sha":"3e1bb84b89ec9b2cd4ba4f0bf3c63cd56516b7a6988aa59b706b13477d769afe"},"barracks":{"path":"res://ui/portraits/r104/barracks.png","sha":"bcf6ef672dfc29720e538027de8d15d8d030a37fb1eaf65a3c02728cb7abbd30"},"stable":{"path":"res://ui/portraits/r104/stable.png","sha":"4049070117a066b0984ab0c7bad5e93be7f6c77fd9e66d65cced2ebef0b20aec"},"house":{"path":"res://ui/portraits/r104/house.png","sha":"bce446013e6eb3ffff9e4787e799138b77425c45df3684b3dadee63145d8d8ac"},"farm":{"path":"res://ui/portraits/r104/farm.png","sha":"0bc6925311eb01849d3a4375a9de00d0553ee8aa83f0d576c29483356687b2df"},"storehouse":{"path":"res://ui/portraits/r104/storehouse.png","sha":"b4e55a9b8a33b03e694c0e9b50afbdbcc5960adca3fd0d9cc346eaf21fc05691"}}
 func command_portrait(kind:String)->Texture2D:
+	if kind in [ParallelScope.Model.R410_WALL,"r410_wall"] and ResourceLoader.exists(R410_ICON):return load(R410_ICON) as Texture2D
 	if _lab_scope() and (sim.r218_identity() or r402_web_model_admitted() or (not OS.has_feature("web") and not staff_overview)) and seat==0 and enable_art_portraits and R301_PORTRAITS.has(kind):
 		var pin:Dictionary=R301_PORTRAITS[kind]
 		var key:String="r301:"+kind
@@ -1067,10 +1086,19 @@ const NativeSixSlot=preload("res://frontier_native_six_manual_slot.gd")
 const NativeSixManualPause=preload("res://frontier_native_six_manual_pause.gd")
 var native_six_last_manual:Dictionary={}
 var native_six_last_restore:Dictionary={}
+# Keep the old realm_difficulty rendering gate unchanged; exact route
+# plus separate controller class is the authoritative native profile.
+func r_native_six_practice_mode()->bool:
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	return not OS.has_feature("web") and router!=null and router.has_method("practice_route_allowed") and router.practice_route_allowed(self)
+func _native_six_pause_mode_label()->String:
+	if r_native_six_practice_mode():return "練習｜較慢擴張・本次不儲存"
+	return ("大型六人｜手動新增存檔及核驗續玩" if r_native_large_save_mode() else "六人｜手動新增存檔及核驗續玩") if r_native_six_save_mode() else "平行前線｜本次不儲存"
 func r_native_large_save_mode()->bool:
 	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
 	return ParallelScope.Model.large_save_native_requested() and router!=null and router.large_save_route_allowed(self)
 func r_native_six_save_mode()->bool:
+	if r_native_six_practice_mode():return false
 	if ParallelScope.Model.large_native_requested():return r_native_large_save_mode()
 	if not NativeSixCheckpoint.enabled():return false
 	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
@@ -1095,6 +1123,7 @@ func r_native_six_restore_from_router(router:Node)->bool:
 	var checked:Dictionary=router.take_six_resume_payload(self)
 	if not checked.get("ok",false):return false
 	var r:Dictionary=checked.payload
+	if r.model.sites.any(func(site):return site.kind==ParallelScope.Model.R410_WALL and site.hp>0. and site.done) and not _r410_prepare_art():return false
 	if not ParallelScope.controller(r.model,r.bot) or r.seed!=6 or not Precinct.ready() or not GrandControls.assets_ready() or not StorehouseArt.prepare():return false
 	set_process(false)
 	if sim!=null and sim.watchtower_fired.is_connected(on_tower_fired):sim.watchtower_fired.disconnect(on_tower_fired)
@@ -1108,7 +1137,9 @@ func r_native_six_restore_from_router(router:Node)->bool:
 	if not r.get("control_groups",{}).is_empty():
 		if r_native_large_save_mode() or not is_instance_valid(r301_battle_hud) or not r301_battle_hud.control_group_restore_saved(r.control_groups):return false
 	r86_tactical_camera_receipt.clear()
-	if not sim.large_identity():
+	if sim.large_identity():
+		r142_ground.bind_restored_large(self,checked)
+	else:
 		r142_ground.bind(self)
 		r142_keep.bind(self)
 		_r142_light_apply_lighting()
@@ -1134,6 +1165,7 @@ func r401_offer()->Dictionary:
 func refresh_deck():
 	super.refresh_deck()
 	r401_refresh_research_tile()
+	_r410_refresh_wall_tile()
 func r401_refresh_research_tile():
 	var row:=r401_offer()
 	if row.is_empty() or not is_instance_valid(compact_action_grid):
@@ -1176,3 +1208,157 @@ func r401_issue_research(button_id:int,key:String):
 	if not sim.r401_begin_research(seat,row.facility):status="研究條件已改變，未付款。";return
 	status="已付款開始%s級研究。"%("一" if row.next==1 else "二")
 	refresh(0.0)
+
+# Authentic single horizontal wall, exact native R102 only.
+const R410_ICON="res://ui/r410_wall.svg"
+var r410_wall_button:Button
+var r410_wall_mesh:Mesh
+var r410_wall_materials:Array[StandardMaterial3D]=[]
+var r410_wall_transform:Transform3D
+func r410_wall_site(s:Dictionary)->bool:
+	return sim!=null and sim.has_method("r410_wall_scope") and sim.r410_wall_scope() and s.kind==ParallelScope.Model.R410_WALL
+
+func _r410_ui_scope()->bool:
+	return ParallelScope.active_view(self) and sim.r410_wall_scope() and not title_active and not transition_pending and not orientation_suspended and not match_paused and not expanded_map_open() and not match_menu_open() and debrief==null and sim._can_order(seat) and is_processing_unhandled_input() and not get_viewport().gui_disable_input
+func _r410_wall_workers()->Array:
+	return picked_units().filter(func(id):
+		var a:Dictionary=sim._actor(seat,id,true)
+		return not a.is_empty() and a.cargo==0 and a.mode!="build" and visible_now(a.pos) and sim._visible(seat,a.pos))
+func _r410_wall_count()->int:
+	return sim.sites.filter(func(s):return s.kind==ParallelScope.Model.R410_WALL and s.owner==seat and s.hp>0.).size()
+func _r410_prepare_art()->bool:
+	if not ResourceLoader.exists(R410_ICON):return false
+	if r410_wall_mesh!=null and r410_wall_materials.size()==2:return true
+	if FileAccess.file_exists(CurtainCompound.DONOR) and FileAccess.get_sha256(CurtainCompound.DONOR)!="1611f9ab086942d0b2a97533e02a76a9c4b6423339cfc3534d41422515d061a2":return false
+	var pack:PackedScene=load(CurtainCompound.DONOR)
+	if pack==null:return false
+	var donor:=pack.instantiate()
+	var part:=donor.find_child(CurtainCompound.BACK,true,false) as MeshInstance3D
+	if part==null or part.mesh==null or CurtainCompound.triangle_count(part.mesh)!=406 or part.mesh.get_surface_count()!=2:donor.free();return false
+	var mesh:Mesh=part.mesh
+	# Raw glTF is not included in normal exported PCKs. Pin actual imported
+	# mesh vertex/index arrays as well, and reject mismatched data.
+	var geom_hash:=HashingContext.new();geom_hash.start(HashingContext.HASH_SHA256)
+	for index:int in mesh.get_surface_count():
+		var arrays:Array=mesh.surface_get_arrays(index)
+		geom_hash.update(var_to_bytes(arrays[Mesh.ARRAY_VERTEX]));geom_hash.update(var_to_bytes(arrays[Mesh.ARRAY_INDEX]))
+	if geom_hash.finish().hex_encode()!="a880e61c0a877da2b791d4867142dec350a662be887d71808dc0430507becc20":donor.free();return false
+	# Share existing exact 2K native masonry textures, no new binary asset.
+	var diffuse:Texture2D=r70_native_hd.exact_texture("fort_wall_diff")
+	for role:String in ["normal","arm"]:
+		if not r142_keep.r263_textures.has(role) and not r142_keep._r263_load(role):donor.free();return false
+	if diffuse==null:donor.free();return false
+	var mats:Array[StandardMaterial3D]=[]
+	for slot:int in mesh.get_surface_count():
+		var original:=mesh.surface_get_material(slot) as StandardMaterial3D
+		var role:=CurtainCompound.material_role(original)
+		if role not in ["wall","trim"]:donor.free();return false
+		var mat:=original.duplicate() as StandardMaterial3D
+		mat.albedo_texture=diffuse;mat.normal_texture=r142_keep.r263_textures.normal;mat.normal_enabled=true
+		mat.roughness_texture=r142_keep.r263_textures.arm;mat.roughness_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_GREEN
+		mat.ao_texture=r142_keep.r263_textures.arm;mat.ao_enabled=true;mat.ao_texture_channel=BaseMaterial3D.TEXTURE_CHANNEL_RED
+		mat.metallic=0.;mat.roughness=1.;mat.metallic_specular=.055
+		mat.normal_scale=.30 if role=="wall" else .20
+		mat.uv1_triplanar=true;mat.uv1_world_triplanar=true;mat.uv1_scale=Vector3.ONE*.43
+		mat.albedo_color=Color(1.,1.,1.) if role=="wall" else Color(1.11,1.09,1.04)
+		mat.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		mats.append(mat)
+	r410_wall_transform=CurtainCompound.fit(mesh,Vector3(.35,1.7,2.38),Vector3.ZERO,PI*.5)
+	r410_wall_mesh=mesh;r410_wall_materials=mats;donor.free()
+	return ResourceLoader.exists(R410_ICON)
+
+func placement_ui_kind(kind:String)->bool:
+	return (kind==ParallelScope.Model.R410_WALL and sim!=null and sim.has_method("r410_wall_scope") and sim.r410_wall_scope()) or super.placement_ui_kind(kind)
+func facility_name(kind:String)->String:
+	return "石牆" if kind==ParallelScope.Model.R410_WALL else super.facility_name(kind)
+func compact_grid_armed_button()->Button:
+	if pending==ParallelScope.Model.R410_WALL and is_instance_valid(r410_wall_button):return r410_wall_button
+	return super.compact_grid_armed_button()
+
+func _r410_refresh_wall_tile():
+	if not _r410_ui_scope() or not is_instance_valid(compact_action_grid) or deck_category!="build" or selected_facility>=0 or (_r410_wall_workers().is_empty() and pending!=ParallelScope.Model.R410_WALL) or not _r410_prepare_art():
+		if is_instance_valid(r410_wall_button) and r410_wall_button.visible:r410_wall_button.hide();_r102_reflow()
+		return
+	if not is_instance_valid(r410_wall_button):
+		r410_wall_button=order_button("石牆","r410_wall_build",R410_ICON)
+		r410_wall_button.name="R410WallBuild";r410_wall_button.custom_minimum_size=Vector2(132,116)
+		bind_command_price(r410_wall_button,ParallelScope.Model.R410_WALL,sim.R410_WALL_SPEC.cost)
+		compact_grid_add(r410_wall_button,compact_action_grid)
+		_r102_reflow()
+	var armed:bool=pending==ParallelScope.Model.R410_WALL
+	var already:bool=_r410_wall_count()>=sim.R410_WALL_MAX
+	r410_wall_button.text="取消石牆" if armed else ("石牆：已有" if already else "石牆")
+	r410_wall_button.tooltip_text="第一時代｜30木材｜12秒｜每人一段｜保留全圖通路"
+	r410_wall_button.disabled=not armed and (already or not pending.is_empty() or sim.bank(seat)[1]<30 or _r410_wall_workers().is_empty())
+	if not r410_wall_button.visible:r410_wall_button.show();_r102_reflow()
+
+func _r410_arm_wall():
+	if not _r410_ui_scope() or not is_instance_valid(r410_wall_button) or not r410_wall_button.is_visible_in_tree() or r410_wall_button.disabled:return
+	if pending==ParallelScope.Model.R410_WALL:
+		pending="";status="已取消石牆，未付款。";placement_ui_cancel(ParallelScope.Model.R410_WALL);return
+	if not pending.is_empty() or _r410_wall_workers().is_empty() or _r410_wall_count()>=sim.R410_WALL_MAX or sim.bank(seat)[1]<30 or not _r410_prepare_art():return
+	if has_method("_native_repeat_clear"):call("_native_repeat_clear",true)
+	rally_mode=false;construction_retreat_actor=-1;selected_facility=-1;pending=ParallelScope.Model.R410_WALL;deck_category="build"
+	status="點可見空地建造石牆，未付款。";placement_ui_arm(pending)
+
+func _point_original(screen:Vector2):
+	if pending!=ParallelScope.Model.R410_WALL:
+		super._point_original(screen);return
+	if not _r410_ui_scope() or not _r410_prepare_art():return
+	var cell:=cell_at(ground_on_screen(screen))
+	var cells:Array=sim.site_footprint(pending,cell)
+	if cells.all(func(c):return visible_now(c) and sim._visible(seat,c)):
+		for id:int in _r410_wall_workers():
+			if sim.build_open(seat,id,pending,cell):
+				status="已付款，村民出發建造石牆。";grand_controls.build_site=sim.sites.size()-1;pending="";compact_grid_after_order();return
+	status="揀可見空地，保留通道；未付款。"
+
+func _r410_wall_full_sight(s:Dictionary)->bool:
+	return sim.site_footprint(s.kind,s.pos).all(func(c):return visible_now(c) and sim._visible(seat,c))
+func _r410_wall_hit(i:int,ground:Vector3,ray:Vector3)->bool:
+	var s:Dictionary=sim.sites[i]
+	if not r410_wall_site(s) or s.hp<=0. or not _r410_wall_full_sight(s):return false
+	if cell_at(ground) in sim.site_footprint(s.kind,s.pos):return true
+	return s.done and facilities.has(i) and is_instance_valid(facilities[i].model) and facilities[i].model.visible and absf(ray.y)>.0001 and AABB(where(s.pos)+Vector3(-1.19,0.,-.175),Vector3(2.38,1.7,.35)).intersects_segment(ground,ground+ray*(1.7/ray.y))!=null
+
+func facility_at(ground:Vector3,ray:Vector3)->int:
+	var prior:int=super.facility_at(ground,ray)
+	for i:int in sim.sites.size():
+		var s:Dictionary=sim.sites[i]
+		if s.owner==seat and s.done and _r410_wall_hit(i,ground,ray):
+			if prior<0 or where(s.pos).distance_squared_to(ground)<where(sim.sites[prior].pos).distance_squared_to(ground):prior=i
+	return prior
+func hostile_tower_at(ground:Vector3,ray:Vector3)->int:
+	var prior:int=super.hostile_tower_at(ground,ray)
+	for i:int in sim.sites.size():
+		var s:Dictionary=sim.sites[i]
+		if not sim.allied(seat,s.owner) and _r410_wall_hit(i,ground,ray):
+			if prior<0 or where(s.pos).distance_squared_to(ground)<where(sim.sites[prior].pos).distance_squared_to(ground):prior=i
+	return prior
+func r410_present_wall_site(i:int)->bool:
+	var s:Dictionary=sim.sites[i]
+	if not r410_wall_site(s):return false
+	# Current full visibility only. Never update an unseen hostile wall or
+	# preserve known enemy geometry outside current authorized cells.
+	if s.hp<=0. or not _r410_wall_full_sight(s):
+		seen_sites.erase(i)
+		if selected_facility==i:selected_facility=-1;rally_mode=false
+		if facilities.has(i):
+			facilities[i].foundation.hide()
+			if is_instance_valid(facilities[i].model):facilities[i].model.hide()
+		return true
+	seen_sites[i]=s.done
+	if not facilities.has(i):
+		var foundation:=HallArt.foundation(world,sim.map,sim.site_footprint(s.kind,s.pos))
+		foundation.name="R410PaidWallFoundation"
+		facilities[i]={"foundation":foundation,"model":null}
+	var v:Dictionary=facilities[i]
+	if s.done and not is_instance_valid(v.model):
+		if not _r410_prepare_art():v.foundation.hide();return true
+		var holder:=Node3D.new();holder.name="R410ActualPaidWall";holder.position=where(s.pos);world.add_child(holder)
+		var mesh:=MeshInstance3D.new();mesh.name="R410ExactWallSource";mesh.mesh=r410_wall_mesh;mesh.transform=r410_wall_transform;holder.add_child(mesh)
+		for slot:int in r410_wall_materials.size():mesh.set_surface_override_material(slot,r410_wall_materials[slot])
+		v.model=holder
+	v.foundation.visible=not s.done
+	if is_instance_valid(v.model):v.model.visible=s.done
+	return true

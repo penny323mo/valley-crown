@@ -28,7 +28,7 @@ func _typed_scope(g)->bool:
 	# Guarded march and R401 research are admitted only on ordinary native
 	# R102 routes. A large checkpoint may never silently carry or discard
 	# state for commands that this separate 389 route cannot issue.
-	if _large_profile and g!=null and (not g.r_guard_advance.is_empty() or not g.r401_research_tiers.is_empty() or not g.r401_research_jobs.is_empty()):return false
+	if _large_profile and g!=null and (not g.r_guard_advance.is_empty() or not g.r401_research_tiers.is_empty() or not g.r401_research_jobs.is_empty() or g.sites.any(func(s):return s.kind==Pocket.R410_WALL)):return false
 	return _native_gate() and g!=null and g.players.size()==6 and g.get_script()==Pocket and g.open_identity==_wire_model() and g.map.mirror_layout_id==_wire_map() and g.map.width==_wire_width() and g.map.radius==_wire_radius() and (not _large_profile or g.large_identity()) and g.map.hex and g.openlands_enabled() and g.roster_enabled() and g.satellite_enabled() and g.storehouse_enabled() and g.doctrine_enabled() and g.map.get_script()==OpenMap and g.satellite_fields.size()==Pocket.NEUTRAL_NODES
 
 func _ridge_sha(g)->String:
@@ -52,6 +52,10 @@ func _encode_payload(g)->Dictionary:
 	if not g.r401_research_tiers.is_empty() or not g.r401_research_jobs.is_empty():
 		d["research_r401"]={"tiers":g.r401_research_tiers,"jobs":g.r401_research_jobs}
 	if not g.r_guard_advance.is_empty():d["guard_advance_v1"]=g.r_guard_advance
+	var walls:Array=[]
+	for i:int in g.sites.size():
+		if g.sites[i].kind==Pocket.R410_WALL:walls.append(i)
+	if not walls.is_empty():d["wall_r410_v1"]={"profile":"native_r102_wall_axis0","site_ids":walls}
 	return d
 
 func _save_model(g,tx)->Dictionary:
@@ -83,8 +87,8 @@ func restore_model(text:String)->Dictionary:
 	if not _json_safe(env.payload,MAX_DEPTH*3) or parser.parse(env.payload)!=OK or JSON.stringify(parser.data)!=env.payload:return _fail("satellite_payload_canonical")
 	var d:Variant=_unpack(parser.data)
 	if not error.is_empty() or not d is Dictionary:return _fail("satellite_payload_schema")
-	if not _keys(d,["players","people","stock","outposts","sites","blockers","reclaimed","groups","next_id","ticks","time","hold","winner","reason","handoff","deployment_dirty","count","economy","layout","resource","landscape","settlement","valley_layout","development","satellite_layout","satellite_records","satellite_masks","typed_paths","map_radius","roster_plan","flag_local_sight","civic_keep_cells","ridge_sha256","layout_variant"],["research_r401","guard_advance_v1"]):return _fail("satellite_model_fields")
-	if _large_profile and (d.has("guard_advance_v1") or d.has("research_r401")):return _fail("large_native_unadmitted_optional_state")
+	if not _keys(d,["players","people","stock","outposts","sites","blockers","reclaimed","groups","next_id","ticks","time","hold","winner","reason","handoff","deployment_dirty","count","economy","layout","resource","landscape","settlement","valley_layout","development","satellite_layout","satellite_records","satellite_masks","typed_paths","map_radius","roster_plan","flag_local_sight","civic_keep_cells","ridge_sha256","layout_variant"],["research_r401","guard_advance_v1","wall_r410_v1"]):return _fail("satellite_model_fields")
+	if _large_profile and (d.has("guard_advance_v1") or d.has("research_r401") or d.has("wall_r410_v1")):return _fail("large_native_unadmitted_optional_state")
 	if d.layout_variant!=_wire_map() or not _int_range(d.count,2,6) or d.count!=6 or d.economy!="grand_estates_realm" or d.layout!="stronghold" or d.resource!="belt" or d.landscape!="plain" or d.settlement!=Match.VALLEY_COMPACT_HALL_COMBAT or d.development!=_wire_development() or d.valley_layout!=_wire_map() or d.satellite_layout!=_wire_model()+"-fields":return _fail("satellite_setup_schema")
 	var candidate:=Pocket.new()
 	if not candidate.setup(d.count,"grand_estates_realm","stronghold","belt","plain",Match.VALLEY_COMPACT_HALL_COMBAT,0,_wire_development(),_wire_model()):return _fail("crossroads_unsupported_setup")
@@ -93,6 +97,7 @@ func restore_model(text:String)->Dictionary:
 	# Exact inherited validation calls the V5-specific site/actor additions.
 	if not _validate(candidate,d):return _fail(error)
 	if d.has("research_r401") and not _r401_validate_research(candidate,d):return _fail(error)
+	if not _r410_validate_walls(candidate,d):return _fail(error)
 	# A Crossroads ridge is immutable, unlike temporary sites and depleted stocks.
 	# No valid historical actor route, pose or foundation can intersect it.
 	for actor:Dictionary in d.people.values():
@@ -152,4 +157,35 @@ func _r401_validate_research(g,d:Dictionary)->bool:
 		var spec:Dictionary=g.R401_RESEARCH[job.branch]
 		var hall:Dictionary=d.sites[job.facility]
 		if hall.owner!=seat or hall.kind!=spec.facility or not hall.done or not _int_range(job.ready_tick,d.ticks+1,d.ticks+int(spec.ticks[job.tier-1])):return _bad("r401_research_timer")
+	return true
+
+# The common validators own ordinary site schema, HP, exact live blocker
+# union, typed paths and builder/ownership. Add only exact wall-specific
+# records, including historical destroyed sites; empty old V1 unchanged.
+func _r410_validate_walls(g,d:Dictionary)->bool:
+	var ids:Array=[]
+	var living:Array=[0,0,0,0,0,0]
+	for i:int in d.sites.size():
+		var s:Dictionary=d.sites[i]
+		if s.kind!=Pocket.R410_WALL:continue
+		ids.append(i)
+		if not g.r410_wall_scope() or not _keys(s,["owner","kind","pos","exit","legacy_pad","remaining","builder","queue","done","hp"]) or s.legacy_pad or not s.queue.is_empty() or (not s.done and s.remaining<=.00001):return _bad("r410_wall_schema")
+		var cells:Array[Vector2i]=g.site_footprint(s.kind,s.pos)
+		if cells!=[s.pos+Vector2i.LEFT,s.pos,s.pos+Vector2i.RIGHT] or cells.any(func(c):return g.map.artery_cells.has(c)):return _bad("r410_wall_axis_or_artery")
+		for f:int in g.outposts.size():
+			if g.map.distance(s.pos-g.outposts[f].pos)<=g.map.yard_radius+2 and (f==0 or cells.any(func(c):return g.map.distance(c-g.outposts[f].pos)<=1)):return _bad("r410_wall_flag")
+		for p:Dictionary in g.players:
+			if g.map.distance(s.pos-p.entry)<=g.map.yard_radius+1 and (p.seat!=s.owner or not g._clears_home_drive(p,cells)):return _bad("r410_wall_drive")
+		if s.hp<=0.:
+			if s.builder!=-1:return _bad("r410_wall_destroyed_builder")
+			continue
+		living[s.owner]+=1
+		if living[s.owner]>Pocket.R410_WALL_MAX or d.players[s.owner].hp<=0.:return _bad("r410_wall_owner_cap")
+		if d.people.values().any(func(a):return a.hp>0. and d.players[a.seat].hp>0. and a.pos in cells):return _bad("r410_wall_occupied")
+		if not s.done and s.builder>=1:
+			var a:Dictionary=d.people[s.builder]
+			if a.hp>0. and (a.mode!="build" or a.job!=i or a.cargo!=0 or a.goal!=s.exit):return _bad("r410_wall_builder")
+	if ids.is_empty():return not d.has("wall_r410_v1") or _bad("r410_wall_empty_marker")
+	var marker:Variant=d.get("wall_r410_v1")
+	if not marker is Dictionary or not _keys(marker,["profile","site_ids"]) or marker.profile!="native_r102_wall_axis0" or marker.site_ids!=ids:return _bad("r410_wall_marker")
 	return true

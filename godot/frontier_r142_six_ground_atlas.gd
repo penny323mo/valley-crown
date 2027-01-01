@@ -4,6 +4,7 @@ extends "res://frontier_spacious_civic_atlas.gd"
 const ParallelMap=preload("res://frontier_v45_civic_parallel_fronts_geometry_candidate.gd")
 const SOURCE="res://candidate-layout-balanced-r102.json"
 const R289_SOURCE="res://candidate-layout-balanced-r218.json"
+const LARGE_SOURCE="res://candidate-layout-large-six-research.json"
 var source_manifest_sha:=""
 var source_layout_id:=""
 var mask_error:=""
@@ -28,18 +29,21 @@ var feeder_count:int=0
 
 func static_masks():
 	mask_valid=false;home_radii.clear();source_manifest_sha="";source_layout_id="";mask_error=""
-	if layout.get_script()!=ParallelMap or not layout.candidate_ready or layout.width!=337 or not layout.hex or not is_equal_approx(unit,.85):
+	var large:bool=native_large_road_profile(layout)
+	if layout.get_script()!=ParallelMap or not layout.candidate_ready or (layout.width!=337 and not large) or not layout.hex or not is_equal_approx(unit,.85):
 		mask_error="exact live native six geometry mismatch";return
 	var alternate:bool=layout.mirror_layout_id==ParallelMap.R218_ID and ParallelMap.r218_variant_requested()
-	if layout.mirror_layout_id!=ParallelMap.CANDIDATE_ID and not alternate:
+	if layout.mirror_layout_id!=ParallelMap.CANDIDATE_ID and not alternate and not large:
 		mask_error="exact six layout identity not admitted";return
-	var path:String=R289_SOURCE if alternate else SOURCE
-	var expected:String=ParallelMap.R218_MANIFEST_SHA if alternate else ParallelMap.MANIFEST_SHA
+	var path:String=LARGE_SOURCE if large else (R289_SOURCE if alternate else SOURCE)
+	var expected:String=ParallelMap.LARGE_MANIFEST_SHA if large else (ParallelMap.R218_MANIFEST_SHA if alternate else ParallelMap.MANIFEST_SHA)
 	if FileAccess.get_sha256(path)!=expected:
 		mask_error="exact selected six manifest digest mismatch";return
 	var raw:Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not raw is Dictionary or raw.schema!=layout.mirror_layout_id:
 		mask_error="exact selected six manifest schema mismatch";return
+	if large and (raw.get("map_size")!=389 or raw.get("radius")!=194 or raw.get("model_identity")!="vc_large_parallel_research_model_v1"):
+		mask_error="exact private 389 manifest dimensions or model mismatch";return
 	source_manifest_sha=expected;source_layout_id=layout.mirror_layout_id
 	static_open.resize(layout.width*layout.width);static_open.fill(0)
 	for i:int in static_open.size():static_open[i]=int(layout.static_solid[i]==0)
@@ -128,7 +132,52 @@ func routes_build()->bool:
 func native_r102_road_profile(map_layout)->bool:
 	return not OS.has_feature("web") and map_layout!=null and map_layout.get_script()==ParallelMap and map_layout.candidate_ready and map_layout.mirror_layout_id==ParallelMap.CANDIDATE_ID and map_layout.width==337 and map_layout.hex
 
+# The separate 389 profile authenticates its own manifest only; neither
+# old R102 nor R218 source checks are relaxed, and Web never enters here.
+func native_large_road_profile(map_layout)->bool:
+	return not OS.has_feature("web") and ParallelMap.large_native_requested() and map_layout!=null and map_layout.get_script()==ParallelMap and map_layout.candidate_ready and map_layout.mirror_layout_id==ParallelMap.LARGE_ID and map_layout.width==389 and map_layout.radius==194 and map_layout.hex
+# On verified 389 restore, regenerate only the authenticated initial
+# visual layout. Never reserve or release a cell on the actual live map.
+# Depleted stock remains depleted in the game; its initial designated
+# visual exclusion keeps authored cartways identical to their fresh art.
+static func restored_large_geometry(g):
+	if g==null or not g.large_identity() or not ParallelMap.large_save_native_requested():return null
+	var live=g.map
+	var initial:=ParallelMap.new()
+	if not initial.setup(6,"stronghold","belt","plain",0,ParallelMap.LARGE_ID):return null
+	# Every immutable visual/placement geometry input must still be the
+	# exact actual model's authored layout, not merely a matching width.
+	if live.get_script()!=ParallelMap or live.mirror_layout_id!=initial.mirror_layout_id or live.width!=initial.width or live.radius!=initial.radius or live.hex!=initial.hex or live.profile_id!=initial.profile_id or live.resource_profile!=initial.resource_profile or live.landscape_profile!=initial.landscape_profile or live.resource_pattern!=initial.resource_pattern or live.static_solid!=initial.static_solid or live.seats!=initial.seats or live.neutral!=initial.neutral or live.neutral_stock_rows!=initial.neutral_stock_rows or live.district_cells!=initial.district_cells or live.artery_paths!=initial.artery_paths or live.artery_cells!=initial.artery_cells or live.civic_keep_cells!=initial.civic_keep_cells or live.crossroads_ridges!=initial.crossroads_ridges or live.highland_cells!=initial.highland_cells or live.home_muster_cells!=initial.home_muster_cells or live.opening_roster!=initial.opening_roster:return null
+	var expected_cover:Dictionary={}
+	var expected_reclaimed:Dictionary={}
+	for center:Vector2i in live.stock_mask:
+		if not initial.stock_mask.has(center) or live.stock_mask[center]!=initial.stock_mask[center]:return null
+	for center:Vector2i in initial.stock_mask:
+		var cells:Array=initial.stock_mask[center]
+		if live.stock_mask.has(center):
+			for c:Vector2i in cells:
+				var i:int=initial.index(c)
+				expected_cover[i]=int(expected_cover.get(i,0))+1
+			continue
+		# Only genuine exact initial depleted owned wood or authenticated
+		# finite satellite field can explain a removed original mask.
+		var found:=false
+		for stock:Dictionary in g.stock:
+			if stock.pos!=center or stock.left!=0 or stock.has("farm_site") or stock.has("woodlot_site"):continue
+			var own_wood:bool=stock.source<0 and stock.owner>=0 and stock.kind==1
+			var satellite:bool=g.satellite_fields.has(stock.id) and g.satellite_fields[stock.id].center==center and stock.source==g.satellite_fields[stock.id].proposed_outer_flag
+			if own_wood or satellite:found=true;break
+		if not found:return null
+		for c:Vector2i in cells:
+			if initial.static_solid[initial.index(c)]!=0:return null
+			expected_reclaimed[c]=true
+	if live.stock_cover!=expected_cover or live.reclaimed!=expected_reclaimed or live.solid.size()!=initial.static_solid.size():return null
+	for i:int in live.solid.size():
+		if live.solid[i]!=(1 if initial.static_solid[i]!=0 or expected_cover.has(i) else 0):return null
+	return initial
+
 func exact_road_profile(map_layout)->bool:
+	if native_large_road_profile(map_layout):return true
 	if map_layout==null or map_layout.get_script()!=ParallelMap or not map_layout.candidate_ready or map_layout.width!=337 or not map_layout.hex:return false
 	return native_r102_road_profile(map_layout) or (map_layout.mirror_layout_id==ParallelMap.R218_ID and ParallelMap.r218_variant_requested())
 

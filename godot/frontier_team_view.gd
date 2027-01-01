@@ -3842,12 +3842,15 @@ func _ground_fallback(cell:Vector2i,id:int,used:Dictionary,near:Array=[])->bool:
 			return true
 	return false
 
+func r410_wall_site(_s:Dictionary)->bool:return false
+func r410_present_wall_site(_i:int)->bool:return false
+
 func try_resume_at(cell:Vector2i)->bool:
 	if selected<0:return false
 	for i in sim.sites.size():
 		var site:Dictionary=sim.sites[i]
 		if site.owner!=seat or site.done:continue
-		if compact_fortification_context_active() and site.kind in ["watchtower","storehouse"]:
+		if r410_wall_site(site) or (compact_fortification_context_active() and site.kind in ["watchtower","storehouse"]):
 			var footprint:Array[Vector2i]=sim.site_footprint(site.kind,site.pos)
 			if site.get("hp",0.0)<=0.0 or not cell in footprint or not footprint.all(func(p):return visible_now(p) and sim._visible(seat,p)):continue
 		elif sim._combat_hall(site.kind):
@@ -4341,6 +4344,7 @@ func facility_at(ground:Vector3,ray:Vector3)->int:
 	var best:=INF
 	for i in sim.sites.size():
 		var site:Dictionary=sim.sites[i]
+		if r410_wall_site(site):continue
 		if site.owner!=seat or (not site.done and site.kind!="woodlot") or not visible_now(site.pos) or site.get("hp",1.0)<=0.0:continue
 		var at:Vector3=where(site.pos)
 		if realm_forestry_ui() and site.kind=="woodlot" and sim._visible(seat,site.pos) and cell_at(ground) in sim.site_footprint(site.kind,site.pos):
@@ -4849,6 +4853,7 @@ func refresh(delta:float):
 	if stronghold_dev:refresh_road_reservation()
 	for i in sim.sites.size():
 		var s:Dictionary=sim.sites[i]
+		if r410_present_wall_site(i):continue
 		if restrict_enemy_tower(i):continue
 		if s.kind=="woodlot" and not staff_overview and (not visible_now(s.pos) or not sim._visible(seat,s.pos)):
 			if selected_facility==i:selected_facility=-1;rally_mode=false
