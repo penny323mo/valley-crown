@@ -763,6 +763,7 @@ func player_gather(id:int,node:int)->bool:
 	return accepted
 
 func point(screen:Vector2):
+	if pending==R440_JOB_PENDING:_r440_point(screen);return
 	if sim!=null and pending==ParallelScope.Model.R420_HUB:_r420_point(screen);return
 	repeated_home_work=0;newly_issued_gather=0
 	super.point(screen)
@@ -1001,6 +1002,9 @@ func refresh_result():
 	if is_instance_valid(again):again.text="再戰六人前線";again.show()
 
 func command(action:String):
+	if action=="r440_worker_rally":_r440_arm();return
+	if action=="r440_clear_rally":_r440_clear();return
+	if pending==R440_JOB_PENDING:_r440_cancel()
 	if action=="r435_worker_refuge":_r435_issue_refuge();return
 	if action=="r435_keep_exit":_r435_issue_exit();return
 	if action=="r420_hub_build":_r420_arm();return
@@ -1089,6 +1093,7 @@ func actor_view_presentable(actor:Dictionary)->bool:
 	return sim.r435_actor_exposed(actor.id) and (not native_r102_defeated_actor_visual_scope or sim._live(actor.seat))
 
 func refresh(delta:float):
+	if pending==R440_JOB_PENDING and (not _r440_ui_scope() or r440_armed_model!=sim.get_instance_id()):_r440_cancel()
 	native_r102_defeated_actor_visual_scope=not OS.has_feature("web") and ParallelScope.active_view(self) and sim._r341_r102_unit_pursuit()
 	super.refresh(delta)
 	selected_paid_queue.tick(self)
@@ -1167,6 +1172,7 @@ func r_native_six_save_mode()->bool:
 	return router!=null and router.native_six_route_allowed(self)
 func toggle_match_pause():
 	if save_busy:return
+	if pending==R440_JOB_PENDING:_r440_cancel()
 	super.toggle_match_pause()
 func r_native_six_request_manual_save():
 	if save_busy or not NativeSixCheckpoint.new(r_native_large_save_mode(),r_native_six_practice_mode()).stable(self) or not pause_ui is NativeSixManualPause:return
@@ -1235,6 +1241,7 @@ func refresh_deck():
 	_r413_refresh_gate_tile()
 	_r420_refresh_tiles()
 	_r435_refresh_tiles()
+	_r440_refresh_tiles()
 func r401_refresh_research_tile():
 	var row:=r401_offer()
 	if row.is_empty() or not is_instance_valid(compact_action_grid):
@@ -1343,6 +1350,7 @@ func facility_name(kind:String)->String:
 	if kind==ParallelScope.Model.R420_HUB:return "前線村落"
 	return "石牆" if kind==ParallelScope.Model.R410_WALL else ("城門" if kind==ParallelScope.Model.R411_GATE else super.facility_name(kind))
 func compact_grid_armed_button()->Button:
+	if pending==R440_JOB_PENDING and is_instance_valid(r440_set_button):return r440_set_button
 	if pending==ParallelScope.Model.R420_HUB and is_instance_valid(r420_build_button):return r420_build_button
 	if pending==ParallelScope.Model.R411_GATE and is_instance_valid(r413_gate_button):return r413_gate_button
 	if pending==ParallelScope.Model.R410_WALL and is_instance_valid(r410_wall_button):return r410_wall_button
@@ -1891,3 +1899,127 @@ func _r435_issue_exit():
 		status="已選主城。";refresh(0.);return
 	# Keep context remains valid; disabled reason reflects model result.
 	status="已選主城。";refresh(0.)
+
+# R440 independent worker-job rally. Native military ground rally remains
+# exactly the original pathway. No armed worker order survives a title,
+# pause, stale model or invalid source. Only an explicit resource tap can
+# change the persistent preference, never an ordinary empty-ground tap.
+const R440_JOB_PENDING="r440_worker_job"
+var r440_set_button:Button
+var r440_clear_button:Button
+var r440_armed_source:=-2
+var r440_armed_model:=0
+
+func _r440_ui_scope()->bool:
+	return _r420_ui_scope() and sim.has_method("r440_worker_rally_scope") and sim.r440_worker_rally_scope() and seat==0 and pending in ["",R440_JOB_PENDING] and not rally_mode and construction_retreat_actor<0 and is_instance_valid(compact_action_grid)
+
+func _r440_source()->int:
+	if not _r440_ui_scope():return -2
+	if pending==R440_JOB_PENDING:return r440_armed_source if r440_armed_model==sim.get_instance_id() and sim.r440_rally_source_visible(seat,r440_armed_source) else -2
+	if _r435_keep_selected() and sim.r440_rally_source_visible(seat,-1):return -1
+	if selected_facility>=0 and _r420_visible_site(selected_facility) and sim.r440_rally_source_visible(seat,selected_facility):return selected_facility
+	return -2
+
+func _r440_restore_context(source:int):
+	if source==-1:
+		selected_facility=-1;selected=-1;selected_group.clear()
+		status="已選主城。"
+	elif source>=0 and sim.r440_rally_source_visible(seat,source):
+		selected_facility=source;selected=-1;selected_group.clear()
+		status="已選前線村落。"
+
+func _r440_cancel():
+	if pending!=R440_JOB_PENDING:return
+	var source:int=r440_armed_source
+	var same:bool=sim!=null and r440_armed_model==sim.get_instance_id()
+	pending="";r440_armed_source=-2;r440_armed_model=0
+	if same:_r440_restore_context(source)
+
+func _r440_tile_alive(b:Button)->bool:
+	return is_instance_valid(b) and b.get_parent() in [compact_action_grid,compact_grid_target_row]
+
+func _r440_label(row:Dictionary)->String:
+	if not row.get("configured",false):return "工作集合點\n未設定"
+	if not row.get("available",false):return "工作集合點\n目前不可用"
+	return "工作集合點\n"+["糧食","木材","鐵礦"][row.kind]
+
+func _r440_refresh_tiles():
+	var source:int=_r440_source()
+	var armed:bool=pending==R440_JOB_PENDING and source>=-1
+	var active:bool=source>=-1
+	var changed:=false
+	if active:
+		var row:Dictionary=sim.r440_worker_rally_state(seat,source)
+		if not _r440_tile_alive(r440_set_button):
+			if is_instance_valid(r440_set_button):r440_set_button.hide();r440_set_button.queue_free()
+			r440_set_button=order_button("工作集合點","r440_worker_rally","res://ui/farm.svg")
+			r440_set_button.name="R440WorkerJobRally";r440_set_button.custom_minimum_size=Vector2(148,116)
+			compact_grid_add(r440_set_button,compact_action_grid);changed=true
+		r440_set_button.text="取消工作設定" if armed else _r440_label(row)
+		r440_set_button.tooltip_text="點選目前可見己方資源。只影響新出生村民；按原生採集路線與工作位，不能採集時保持待命。不改現有村民或費用。"
+		r440_set_button.disabled=false
+		if not r440_set_button.visible:r440_set_button.show();changed=true
+		if not armed and row.get("configured",false):
+			if not _r440_tile_alive(r440_clear_button):
+				if is_instance_valid(r440_clear_button):r440_clear_button.hide();r440_clear_button.queue_free()
+				r440_clear_button=order_button("清除工作點","r440_clear_rally")
+				r440_clear_button.name="R440ClearWorkerJob";r440_clear_button.custom_minimum_size=Vector2(148,116)
+				compact_grid_add(r440_clear_button,compact_action_grid);changed=true
+			r440_clear_button.disabled=false;r440_clear_button.tooltip_text="清除新村民工作偏好；已出生或已採集村民不會轉工。"
+			if not r440_clear_button.visible:r440_clear_button.show();changed=true
+		elif is_instance_valid(r440_clear_button) and r440_clear_button.visible:r440_clear_button.hide();changed=true
+	else:
+		if is_instance_valid(r440_set_button) and r440_set_button.visible:r440_set_button.hide();changed=true
+		if is_instance_valid(r440_clear_button) and r440_clear_button.visible:r440_clear_button.hide();changed=true
+	if changed:_r102_reflow()
+
+func _r440_arm():
+	if not _r440_ui_scope() or not _r440_tile_alive(r440_set_button) or not r440_set_button.is_visible_in_tree() or r440_set_button.disabled:return
+	if pending==R440_JOB_PENDING:
+		_r440_cancel();refresh(0.);return
+	var source:int=_r440_source()
+	if source< -1:return
+	if has_method("_native_repeat_clear"):call("_native_repeat_clear",true)
+	r440_armed_source=source;r440_armed_model=sim.get_instance_id();pending=R440_JOB_PENDING
+	status="點己方可見資源｜新村民工作集合點｜未付款。"
+	refresh(0.)
+
+func _r440_clear():
+	if not _r440_ui_scope() or not pending.is_empty() or not _r440_tile_alive(r440_clear_button) or not r440_clear_button.is_visible_in_tree() or r440_clear_button.disabled:return
+	var source:int=_r440_source()
+	if source>=-1 and sim.r440_clear_worker_rally(seat,source):
+		_r440_restore_context(source);refresh(0.)
+
+func _r440_point(screen:Vector2):
+	if not _r440_ui_scope() or r440_armed_model!=sim.get_instance_id():_r440_cancel();return
+	var source:int=_r440_source()
+	if source< -1:_r440_cancel();return
+	var ground:Vector3=ground_on_screen(screen)
+	var cell:Vector2i=cell_at(ground)
+	if not visible_now(cell) or not sim._visible(seat,cell):status="工作點需目前可見己方資源。";return
+	# Respect original actor/building/keep/tower precedence. A farm or
+	# woodlot actual facility hit is an intentional own resource target.
+	var ray:Vector3=-camera.global_transform.basis.z
+	var facility:int=facility_at(ground,ray)
+	if preview_worker_tap_direct_id(screen)>=0 or stronghold_at(cell,ground,ray)>=0 or hostile_tower_at(ground,ray)>=0 or (sim.hall_combat_active() and hostile_hall_at(ground,ray)>=0):
+		status="請點資源本身，工作點未更改。";return
+	var target:=-1
+	if facility>=0:
+		var site:Dictionary=sim.sites[facility]
+		if site.kind=="farm":target=int(site.get("crop",-1))
+		elif site.kind=="woodlot":target=int(site.get("timber",-1))
+	else:
+		# Exact documented native stock/field masks, no nearest guessed
+		# hidden or ambiguous resource. Model validates source/owner/sight.
+		var hits:Array=[]
+		for pile:Dictionary in sim.stock:
+			if not visible_now(pile.pos) or not sim._visible(seat,pile.pos) or not sim.r440_rally_target_valid(seat,source,pile.id):continue
+			if pile.has("farm_site") or pile.has("woodlot_site"):continue
+			var mask:Array=sim.map.stock_mask.get(pile.pos,[])
+			var inside:bool=cell in mask if not mask.is_empty() else sim.map.distance(cell-pile.pos)<=1
+			if sim.satellite_fields.has(pile.id):inside=inside or cell in sim.satellite_contacts(pile.id)
+			if inside:hits.append(pile.id)
+		if hits.size()==1:target=hits[0]
+	if target<0 or not sim.r440_set_worker_rally(seat,source,target):
+		status="只可設定該主城／村落可見、有效嘅資源工作點。";return
+	_r440_cancel();refresh(0.)

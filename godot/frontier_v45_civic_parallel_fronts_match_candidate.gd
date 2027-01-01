@@ -42,7 +42,7 @@ func setup(count:int,profile:String="classic",map_profile:String="compact",resou
 	if count!=6 or (requested_layout_identity!=PARALLEL_MODEL_ID and not alternate and not large) or requested_development!=(LARGE_MODEL_PROFILE if large else PARALLEL_MODEL_PROFILE) or profile!="grand_estates_realm" or map_profile!="stronghold" or resource_profile!="belt" or landscape_profile!="plain" or requested_settlement!=VALLEY_COMPACT_HALL_COMBAT or map_pattern!=0:return false
 	r218_access_evidence.clear()
 	_r401_reset_research()
-	r420_hub_admitted=false;r420_hubs.clear();r435_refuge.clear()
+	r420_hub_admitted=false;r420_hubs.clear();r435_refuge.clear();r440_worker_rallies.clear()
 	open_ready=false;open_identity="";open_failure=""
 	roster_ready=false;roster_identity="";roster_plan.clear();roster_failure="";_roster_used.clear()
 	storehouse_scope=false;doctrine_scope=false;fortified_scope=false
@@ -540,6 +540,7 @@ func _destroy_house(index:int):
 	var s:Dictionary=sites[index]
 	s.hp=0.
 	if s.kind==R420_HUB and r420_hubs.has(index):r420_hubs[index].local={}
+	if s.kind==R420_HUB:r440_worker_rallies.erase(index)
 	_cancel_target_repairs(s.owner,"facility",index)
 	for c:Vector2i in site_footprint(s.kind,s.pos):
 		# A later replacement on an old historical wall is never erased
@@ -553,6 +554,7 @@ func _destroy_house(index:int):
 	s.builder=-1
 
 func _lose_keep(seat:int):
+	if seat==0:r440_worker_rallies.clear()
 	# Explicit game consequence: an intact keep is the refuge's physical
 	# protection; actual keep defeat kills its occupants, never revives or
 	# invisibly relocates a villager. Approaching workers keep old defeat
@@ -713,6 +715,7 @@ func _hire_tick():
 			var id:int=_spawn(s.owner,"worker",c)
 			players[s.owner].worker_ids.append(id)
 			record.local={}
+			_r440_worker_born(s.owner,id,i)
 			break
 
 func resume_construction(seat:int,worker:int,site_id:int)->bool:
@@ -841,3 +844,69 @@ func _r435_prune():
 		var row:Dictionary=r435_refuge[id]
 		if a.is_empty() or a.hp<=0. or not _live(a.seat) or (row.phase=="approach" and (a.mode!="move" or a.goal!=row.contact)):
 			r435_refuge.erase(id)
+
+# R440 native normal human worker resource-job rally. Independent from
+# normal military ground rally: a resource preference, no extra spend,
+# no reassignment of existing workers, and only native gather at birth.
+# Source -1 is own home keep; nonnegative is own completed R420 hub.
+var r440_worker_rallies:Dictionary={}
+
+func r440_worker_rally_scope()->bool:return r420_hub_scope()
+
+func r440_rally_source_visible(seat:int,source:int)->bool:
+	if not r440_worker_rally_scope() or seat!=0 or not _can_order(seat):return false
+	if source==-1:return _visible(seat,players[seat].keep)
+	if source<0 or source>=sites.size() or not r420_hubs.has(source):return false
+	var site:Dictionary=sites[source]
+	return site.kind==R420_HUB and site.owner==seat and site.hp>0. and site.done and site_footprint(R420_HUB,site.pos).all(func(c):return _visible(seat,c))
+
+func _r440_home_target(seat:int,node:int)->bool:
+	var n:Dictionary=stock[node]
+	if n.source>=0 or not home_survey[seat].has(n.pos):return false
+	if node in players[seat].stocks:return true
+	if n.has("farm_site") or n.has("woodlot_site"):
+		var sid:int=n.get("farm_site",n.get("woodlot_site",-1))
+		if sid<0 or sid>=sites.size():return false
+		var site:Dictionary=sites[sid]
+		return site.owner==seat and site.done and site.hp>0. and _visible(seat,site.pos)
+	return false
+
+func r440_rally_target_valid(seat:int,source:int,node:int)->bool:
+	if not r440_rally_source_visible(seat,source) or node<0 or node>=stock.size():return false
+	var n:Dictionary=stock[node]
+	# Visibility before live ownership/quantity. No hidden depletion,
+	# capture or building destruction oracle through the preference UI.
+	if not _visible(seat,n.pos) or n.owner!=seat or n.left<=0:return false
+	if source==-1:return _r440_home_target(seat,node)
+	var flag:int=r420_hubs[source].flag
+	return _r420_ready(seat,source) and n.source==flag and node in outposts[flag].stocks and satellite_fields.has(node) and _satellite_available(seat,node)
+
+func r440_set_worker_rally(seat:int,source:int,node:int)->bool:
+	# Preference only; a later native birth owns actual route/contact
+	# admission, capacity and gather order. No worker/stock/bank changes.
+	if not r440_rally_target_valid(seat,source,node):return false
+	r440_worker_rallies[source]=node
+	return true
+
+func r440_clear_worker_rally(seat:int,source:int)->bool:
+	if not r440_rally_source_visible(seat,source) or not r440_worker_rallies.has(source):return false
+	r440_worker_rallies.erase(source)
+	return true
+
+func r440_worker_rally_state(seat:int,source:int)->Dictionary:
+	if not r440_rally_source_visible(seat,source):return {}
+	var node:int=int(r440_worker_rallies.get(source,-1))
+	if node<0:return {"configured":false,"available":false}
+	var live:bool=r440_rally_target_valid(seat,source,node)
+	# Only expose target id/type/pose if currently legally visible/owned.
+	# A stale preference is reported generically and may be cleared.
+	return {"configured":true,"available":true,"node":node,"kind":stock[node].kind,"position":stock[node].pos} if live else {"configured":true,"available":false}
+
+func _r440_worker_born(seat:int,id:int,source:int):
+	if not r440_worker_rally_scope() or seat!=0 or not r440_worker_rallies.has(source):return
+	var node:int=r440_worker_rallies[source]
+	if not r440_rally_target_valid(seat,source,node):return
+	# Normal typed/native route and gather contact/slot validations own
+	# actual assignment. If a path/slot fails the newborn remains idle;
+	# preference persists and does not retask other workers or retry.
+	gather(seat,id,node)

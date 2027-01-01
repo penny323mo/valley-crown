@@ -1396,7 +1396,13 @@ func _hire_tick():
 		for c:Vector2i in map.area(p.entry,4):
 			if not _free(c) or not _visible(p.seat,c):continue
 			if not r435_exposed_people().any(func(a):return a.hp>0.0 and a.pos==c):at=c;break
-		p.worker_ids.append(_spawn(p.seat,"worker",at))
+		var born_id:int=_spawn(p.seat,"worker",at)
+		p.worker_ids.append(born_id)
+		_r440_worker_born(p.seat,born_id,-1)
+
+# Optional native successor job-rally hook. No historical mode behavior,
+# normal worker queue, fee, spawn cell, cap or military rally changes.
+func _r440_worker_born(_seat:int,_id:int,_source:int):pass
 
 func production_halls_enabled()->bool:return settlement_profile in ["production_halls","production_halls_combat"]
 

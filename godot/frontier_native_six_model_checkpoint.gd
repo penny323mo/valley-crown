@@ -35,6 +35,7 @@ func _typed_scope(g)->bool:
 	if _large_profile and g!=null and (not g.r_guard_advance.is_empty() or not g.r401_research_tiers.is_empty() or not g.r401_research_jobs.is_empty() or g.sites.any(func(s):return s.kind in [Pocket.R410_WALL,Pocket.R411_GATE])):return false
 	if g!=null and g.get_script()==Pocket and not g.r420_hubs.is_empty() and (_large_profile or _practice_profile or not g.r420_hub_scope()):return false
 	if g!=null and g.get_script()==Pocket and not g.r435_refuge.is_empty() and (_large_profile or _practice_profile or not g.r435_refuge_scope()):return false
+	if g!=null and g.get_script()==Pocket and not g.r440_worker_rallies.is_empty() and (_large_profile or _practice_profile or not g.r440_worker_rally_scope()):return false
 	return _native_gate() and g!=null and g.players.size()==6 and g.get_script()==Pocket and g.open_identity==_wire_model() and g.map.mirror_layout_id==_wire_map() and g.map.width==_wire_width() and g.map.radius==_wire_radius() and (not _large_profile or g.large_identity()) and g.map.hex and g.openlands_enabled() and g.roster_enabled() and g.satellite_enabled() and g.storehouse_enabled() and g.doctrine_enabled() and g.map.get_script()==OpenMap and g.satellite_fields.size()==Pocket.NEUTRAL_NODES
 
 func _ridge_sha(g)->String:
@@ -68,6 +69,7 @@ func _encode_payload(g)->Dictionary:
 	if not gates.is_empty():d["gate_r411_v1"]={"profile":"native_r102_gate_axis0_direct_move","sites":gates}
 	if not g.r420_hubs.is_empty():d["hub_r420_v1"]=g.r420_hubs
 	if not g.r435_refuge.is_empty():d["refuge_r435_v1"]=g.r435_refuge
+	if not g.r440_worker_rallies.is_empty():d["worker_rally_r440_v1"]=g.r440_worker_rallies
 	return d
 
 func _save_model(g,tx)->Dictionary:
@@ -99,9 +101,10 @@ func restore_model(text:String)->Dictionary:
 	if not _json_safe(env.payload,MAX_DEPTH*3) or parser.parse(env.payload)!=OK or JSON.stringify(parser.data)!=env.payload:return _fail("satellite_payload_canonical")
 	var d:Variant=_unpack(parser.data)
 	if not error.is_empty() or not d is Dictionary:return _fail("satellite_payload_schema")
-	if not _keys(d,["players","people","stock","outposts","sites","blockers","reclaimed","groups","next_id","ticks","time","hold","winner","reason","handoff","deployment_dirty","count","economy","layout","resource","landscape","settlement","valley_layout","development","satellite_layout","satellite_records","satellite_masks","typed_paths","map_radius","roster_plan","flag_local_sight","civic_keep_cells","ridge_sha256","layout_variant"],["research_r401","guard_advance_v1","wall_r410_v1","gate_r411_v1","hub_r420_v1","refuge_r435_v1"]):return _fail("satellite_model_fields")
+	if not _keys(d,["players","people","stock","outposts","sites","blockers","reclaimed","groups","next_id","ticks","time","hold","winner","reason","handoff","deployment_dirty","count","economy","layout","resource","landscape","settlement","valley_layout","development","satellite_layout","satellite_records","satellite_masks","typed_paths","map_radius","roster_plan","flag_local_sight","civic_keep_cells","ridge_sha256","layout_variant"],["research_r401","guard_advance_v1","wall_r410_v1","gate_r411_v1","hub_r420_v1","refuge_r435_v1","worker_rally_r440_v1"]):return _fail("satellite_model_fields")
 	if (_large_profile or _practice_profile) and d.has("hub_r420_v1"):return _fail("r420_unadmitted_optional_state")
 	if (_large_profile or _practice_profile) and d.has("refuge_r435_v1"):return _fail("r435_unadmitted_optional_state")
+	if (_large_profile or _practice_profile) and d.has("worker_rally_r440_v1"):return _fail("r440_unadmitted_optional_state")
 	if _large_profile and (d.has("guard_advance_v1") or d.has("research_r401") or d.has("wall_r410_v1") or d.has("gate_r411_v1")):return _fail("large_native_unadmitted_optional_state")
 	if d.layout_variant!=_wire_map() or not _int_range(d.count,2,6) or d.count!=6 or d.economy!="grand_estates_realm" or d.layout!="stronghold" or d.resource!="belt" or d.landscape!="plain" or d.settlement!=Match.VALLEY_COMPACT_HALL_COMBAT or d.development!=_wire_development() or d.valley_layout!=_wire_map() or d.satellite_layout!=_wire_model()+"-fields":return _fail("satellite_setup_schema")
 	var candidate:=Pocket.new()
@@ -112,7 +115,7 @@ func restore_model(text:String)->Dictionary:
 	# Exact inherited validation calls the V5-specific site/actor additions.
 	if not _validate(candidate,d):return _fail(error)
 	if d.has("research_r401") and not _r401_validate_research(candidate,d):return _fail(error)
-	if not _r410_validate_walls(candidate,d) or not _r411_validate_gates(candidate,d) or not _r414_validate_repairs(candidate,d) or not _r420_validate_hubs(candidate,d) or not _r435_validate_refuge(candidate,d):return _fail(error)
+	if not _r410_validate_walls(candidate,d) or not _r411_validate_gates(candidate,d) or not _r414_validate_repairs(candidate,d) or not _r420_validate_hubs(candidate,d) or not _r435_validate_refuge(candidate,d) or not _r440_validate_rallies(candidate,d):return _fail(error)
 	# A Crossroads ridge is immutable, unlike temporary sites and depleted stocks.
 	# No valid historical actor route, pose or foundation can intersect it.
 	for actor:Dictionary in d.people.values():
@@ -128,6 +131,7 @@ func restore_model(text:String)->Dictionary:
 	candidate.outposts=d.outposts;candidate.sites=d.sites;candidate.blockers=d.blockers
 	if d.has("hub_r420_v1"):candidate.r420_hubs=d.hub_r420_v1
 	if d.has("refuge_r435_v1"):candidate.r435_refuge=d.refuge_r435_v1
+	if d.has("worker_rally_r440_v1"):candidate.r440_worker_rallies=d.worker_rally_r440_v1
 	candidate.map.reclaimed=d.reclaimed;candidate.next_id=d.next_id;candidate.ticks=d.ticks;candidate.time=d.time
 	candidate.hold=d.hold;candidate.winner=d.winner;candidate.reason=d.reason;candidate.home_food_handoff_seat=d.handoff
 	if d.has("research_r401"):
@@ -153,6 +157,7 @@ func _source_compare(rebuilt,g,depot:bool)->Dictionary:
 	if rebuilt.r401_research_tiers!=g.r401_research_tiers or rebuilt.r401_research_jobs!=g.r401_research_jobs:return _fail("r401_source_research")
 	if rebuilt.r420_hubs!=g.r420_hubs:return _fail("r420_source_hubs")
 	if rebuilt.r435_refuge!=g.r435_refuge:return _fail("r435_source_refuge")
+	if rebuilt.r440_worker_rallies!=g.r440_worker_rallies:return _fail("r440_source_rallies")
 	if rebuilt.open_identity!=g.open_identity or rebuilt.roster_plan!=g.roster_plan or rebuilt.map.radius!=g.map.radius or rebuilt.map.width!=g.map.width or rebuilt.map.base_ring!=g.map.base_ring or rebuilt.map.inner_ring!=g.map.inner_ring or rebuilt.map.civic_keep_cells!=g.map.civic_keep_cells or rebuilt.map.crossroads_ridges!=g.map.crossroads_ridges:return _fail("r102_source_geometry")
 	if rebuilt.map.seats!=g.map.seats or rebuilt.map.neutral!=g.map.neutral or rebuilt.map.home_muster_cells!=g.map.home_muster_cells or rebuilt.map.opening_roster!=g.map.opening_roster or rebuilt.map.artery_paths!=g.map.artery_paths or rebuilt.map.neutral_stock_rows!=g.map.neutral_stock_rows:return _fail("r102_authored_layout")
 	return {"ok":true}
@@ -324,4 +329,27 @@ func _r435_validate_refuge(g,d:Dictionary)->bool:
 			contacts[key]=true
 		else:
 			if not row.has("entered") or not _int_range(row.entered,row.tick,d.ticks) or a.mode!="idle" or a.pos!=p.keep or a.goal!=p.keep or not a.path.is_empty() or a.cursor!=0 or a.pace!=0. or a.work!=0.:return _bad("r435_interior")
+	return true
+
+# Structurally validate persistent preference rather than reauthorize a
+# historical currently hidden/depleted/contested target. The live birth
+# checks ordinary visibility/ownership/contact again, never trusts wire.
+func _r440_validate_rallies(g,d:Dictionary)->bool:
+	if not d.has("worker_rally_r440_v1"):return true
+	var rows:Variant=d.worker_rally_r440_v1
+	if not g.r440_worker_rally_scope() or not rows is Dictionary or rows.is_empty() or rows.size()>2 or d.players[0].hp<=0.:return _bad("r440_marker")
+	for source:Variant in rows:
+		if not _int_range(source,-1,d.sites.size()-1) or not _index(rows[source],d.stock):return _bad("r440_source_or_node")
+		var node:int=rows[source];var n:Dictionary=d.stock[node]
+		if source==-1:
+			if n.source>=0 or not g.home_survey[0].has(n.pos):return _bad("r440_home_node")
+			if node in d.players[0].stocks:continue
+			if not n.has("farm_site") and not n.has("woodlot_site"):return _bad("r440_home_origin")
+			var id:int=n.get("farm_site",n.get("woodlot_site",-1))
+			if not _index(id,d.sites) or d.sites[id].owner!=0 or not d.sites[id].done:return _bad("r440_home_site")
+			if (n.has("farm_site") and (n.farm_owner!=0 or d.sites[id].kind!="farm")) or (n.has("woodlot_site") and (n.woodlot_owner!=0 or d.sites[id].kind!="woodlot")):return _bad("r440_home_owner")
+		else:
+			if not d.has("hub_r420_v1") or not d.hub_r420_v1.has(source):return _bad("r440_missing_hub")
+			var site:Dictionary=d.sites[source];var flag:int=d.hub_r420_v1[source].flag
+			if site.owner!=0 or site.kind!=Pocket.R420_HUB or not site.done or site.hp<=0. or n.source!=flag or node not in d.outposts[flag].stocks or not g.satellite_fields.has(node):return _bad("r440_hub_node")
 	return true
