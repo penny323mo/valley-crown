@@ -2721,3 +2721,50 @@ verified, not actual browser run. No new raster screenshot, physical
 iPhone test or public deployment; no private389/practice Web
 admission and no R102 save/research admission. No asset deletion or
 downgrade.
+
+### 2027-01-01 eighth private integration (after caf931d1)
+
+The previous seventh title regression is fixed on main: Godot's
+unconfigured 64x64 headless dummy window is not a physical canvas.
+The unchanged six-player native smoke reproduced exit1 before the
+fix, then exit0, with explicit 844/667/375/844 layout checks still
+passing. Canonical #40 on caf931d1 succeeded (12/12 actual checks).
+No workflow weakening or native/Web physical measurement change.
+
+- Six-player wall chain: normal explicit touch re-arm and actual
+  individual workers 1/2/3 pay 30W each, bank110->80->50->20;
+  centers(45,-127)/(48,-127)/(51,-127), nine authoritative continuous
+  occupied cells, three visible sections at160HP tick155. Invalid
+  overlap did not charge. Strict active model save round trip exact.
+  Maximum six separately validated sections; full six-section cap,
+  full title Continue and busy/insufficient-worker edge not separately
+  qualified in this receipt. Native only.
+- Standard 4P and 6P roadside landmarks preserve the original 168
+  triangles (96 masonry/72 timber) and use the original shared
+  2048-square stone C/N/ARM maps; exact timber material, banner,
+  placement, layers/shadows and query/authority unchanged. Actual 4P
+  flag1(36,36) tick80 and 6P flag2(0,-90) tick96: camera away fallback
+  and return reuse identical source objects. Central landmark geometry
+  parity checked, not separately approached in the live matches.
+- Actual ordinary paid 4P workshop and siege crew: original 7,304
+  triangles, five surfaces and four rigid wheel bones; positions,
+  indices, UVs/materials exact, normal/tangent repack maximum measured
+  error0.000145823 (not bitwise equality). Actual 12 movement increments
+  roll the wheels by the expected signed distance; real stationary
+  damage at ticks2154/2169, enemy95->91->87; hidden targeting rejected.
+  No new damage calculation, forged animation clip or Web admission.
+
+Combined root native fixtures all exit0, zero diagnostics. Receipt
+SHA256 wall `9c9ff605aa0399f5668b1551397f6e10dc6016764a3af415aca8edab18554392`,
+landmark4 `79313a98df2c95a4ca10192bf849233a7c23d5c567c086f322cfded3ccafffd8`,
+landmark6 `479c6ed97c5ace5bafc3d3e09b349982b0790e108226008eac8be961a6e1d0d0`,
+ram `2b4ea983ea6c462754bc8324be6e44f728db5ddcc0cd7019de07bd530049692f`.
+Godot 4.6.3 warm import exit0,13 historical duplicate UID warnings,
+no errors. Private exact-source Web export19s exit0, nine files
+306955111 bytes, PCK268804344 bytes SHA256
+`ab55af8af5b87f1358b7ae45b462d0c4cb48af1af341b480adb5d4e08e8f9a99`,
+zero export errors, same13 historical warnings. All six source blobs
+(including generated ram script UID) exact before/after export;
+manifest SHA256 `7382b7b6a5813b4e9ea427700dbb444ae8bcb63776989822f446bda43e1505a1`.
+No actual browser or physical iPhone, raster screenshot, public
+release, asset deletion or downgrade.

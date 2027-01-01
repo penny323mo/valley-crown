@@ -1296,9 +1296,10 @@ func _r410_refresh_wall_tile():
 		compact_grid_add(r410_wall_button,compact_action_grid)
 		_r102_reflow()
 	var armed:bool=pending==ParallelScope.Model.R410_WALL
-	var already:bool=_r410_wall_count()>=sim.R410_WALL_MAX
-	r410_wall_button.text="取消石牆" if armed else ("石牆：已有" if already else "石牆")
-	r410_wall_button.tooltip_text="第一時代｜30木材｜12秒｜每人一段｜保留全圖通路"
+	var built:int=_r410_wall_count()
+	var already:bool=built>=sim.R410_WALL_MAX
+	r410_wall_button.text="取消石牆" if armed else ("石牆 %d/%d" % [built,sim.R410_WALL_MAX])
+	r410_wall_button.tooltip_text="第一時代｜每段30木材｜12秒｜可逐段相接（最多%d段）｜保留全圖通路" % sim.R410_WALL_MAX
 	r410_wall_button.disabled=not armed and (already or not pending.is_empty() or sim.bank(seat)[1]<30 or _r410_wall_workers().is_empty())
 	if not r410_wall_button.visible:r410_wall_button.show();_r102_reflow()
 
@@ -1309,7 +1310,7 @@ func _r410_arm_wall():
 	if not pending.is_empty() or _r410_wall_workers().is_empty() or _r410_wall_count()>=sim.R410_WALL_MAX or sim.bank(seat)[1]<30 or not _r410_prepare_art():return
 	if has_method("_native_repeat_clear"):call("_native_repeat_clear",true)
 	rally_mode=false;construction_retreat_actor=-1;selected_facility=-1;pending=ParallelScope.Model.R410_WALL;deck_category="build"
-	status="點可見空地建造石牆，未付款。";placement_ui_arm(pending)
+	status="點可見空地建造一段石牆：30木材，未付款。";placement_ui_arm(pending)
 
 func _point_original(screen:Vector2):
 	if pending not in [ParallelScope.Model.R410_WALL,ParallelScope.Model.R411_GATE]:
@@ -1321,7 +1322,12 @@ func _point_original(screen:Vector2):
 	if cells.all(func(c):return visible_now(c) and sim._visible(seat,c)):
 		for id:int in _r410_wall_workers():
 			if sim.build_open(seat,id,pending,cell):
-				status="已付款，村民出發建造城門。" if is_gate else "已付款，村民出發建造石牆。";grand_controls.build_site=sim.sites.size()-1;pending="";compact_grid_after_order();return
+				status="已付款，村民出發建造城門。" if is_gate else "已付30木材：石牆 %d/%d。再按石牆可接下一段。" % [_r410_wall_count(),sim.R410_WALL_MAX]
+				grand_controls.build_site=sim.sites.size()-1;pending="";compact_grid_after_order()
+				# Leave the build palette open for the next explicitly armed segment.
+				# No automatic re-arm, drag gesture or new model command.
+				if not is_gate:compact_grid_want_open=true
+				return
 	status="揀可見空地，保留通道；未付款。"
 
 func _r410_wall_full_sight(s:Dictionary)->bool:

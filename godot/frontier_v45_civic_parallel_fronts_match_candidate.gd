@@ -450,7 +450,7 @@ func training_seconds(seat:int,kind:String)->float:
 # global physical occupancy and anti-severance; no seat-aware exceptions.
 const R410_WALL="r410_wall_axis0"
 const R410_WALL_SPEC={"cost":[0,30,0],"seconds":12.0,"hp":160.0}
-const R410_WALL_MAX=1
+const R410_WALL_MAX=6 # Six separately paid and validated 3-cell native sections per seat.
 const R411_GATE="r411_gate_axis0"
 const R411_GATE_SPEC={"cost":[0,45,0],"seconds":15.0,"hp":200.0}
 const R411_GATE_MAX=1

@@ -2,6 +2,7 @@ extends Node3D
 ## Dedicated local research scene. No save, networking, or Realm/menu integration.
 const MatchModel=preload("res://frontier_team_match.gd")
 const R67InfantryMotion=preload("res://frontier_r67_committed_infantry_motion.gd")
+const NativeRamWheels=preload("res://frontier_native_ram_wheels.gd")
 const MirrorLayout=preload("res://frontier_map_layout.gd")
 const Valley=preload("res://frontier_realm_valley_layout.gd")
 const MIRROR_UI_READY:=true # private gate; dedicated save slot and full raw verification pending
@@ -4856,6 +4857,7 @@ func refresh(delta:float):
 				if pack!=null:
 					look=Node3D.new();look.name="LicensedCastleSiegeGameArt";world.add_child(look)
 					var visual=pack.instantiate() as Node3D;visual.scale=Vector3.ONE*.145;look.add_child(visual)
+					if NativeRamWheels.scope(self):NativeRamWheels.attach(look,visual)
 					Units.add_markers(look,team,1.8)
 				else:push_error("Licensed siege visual missing")
 			var use_weathered:=compact_weathered_role_active()
@@ -4869,12 +4871,14 @@ func refresh(delta:float):
 			units[a.id]=look
 		var view:Node3D=units[a.id]
 		view.visible=a.hp>0.0 and (sim.allied(seat,a.seat) or visible_now(a.pos)) and actor_view_presentable(a)
+		var before_roll:Vector3=view.position
 		var shift=target-view.position
 		var horse_heading:bool=mounted_heading and a.kind=="horse" and a.hp>0.0 and view.has_meta("mount_body") and view.visible and visible_now(a.pos)
 		if shift.length_squared()>0.0001 and delta>0.0:
 			var heading:float=atan2(shift.x,shift.z)+(PI if horse_heading else 0.)
 			view.rotation.y=lerp_angle(view.rotation.y,heading,minf(1.0,delta*13.0))
 		view.position=view.position.lerp(target,1.0 if delta<=0.0 else minf(1.0,delta*14.0))
+		if a.kind=="siege_crew" and view.visible and visible_now(a.pos):NativeRamWheels.roll(view,before_roll,delta,CELL*2.)
 		# Native cooldown is the existing committed lance-pose envelope,
 		# not a second hit calculation. During it face only the exact target
 		# visible to both model and view; no old targeting yaw or hidden cue.
@@ -5117,6 +5121,7 @@ func refresh(delta:float):
 		for piece in flag_pieces[i]:piece.visible=known
 		var owner:int=flag.owner if staff_overview else seen_flags.get(i,-1)
 		landmarks.set_color(flags[i],Color("#d3bd87") if owner==-1 else TEAMS[sim.players[owner].team])
+	landmarks.refresh_native_hd(self)
 	if is_instance_valid(depot_marker):
 		var own:Dictionary=sim.forward_depot_own_state(seat)
 		var show:bool=not own.is_empty() and own.status!="unobserved" and visible_now(sim.outposts[own.flag].pos) and not staff_overview
