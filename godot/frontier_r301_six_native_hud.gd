@@ -84,6 +84,8 @@ func _current_workers()->Array:
 	return rows.filter(func(r):return view.preview_worker_tap_direct_id(r.screen)==r.id and view.preview_worker_tap_clear_ground(r.screen))
 
 func _r126_actual_command_held(v)->bool:
+	for b:Button in control_group_recalls:
+		if is_instance_valid(b) and b.visible and b.is_pressed():return true
 	if not v.touch.positions.is_empty() or (is_instance_valid(global_idle_button) and global_idle_button.visible and global_idle_button.is_pressed()) or (is_instance_valid(army_button) and army_button.visible and army_button.is_pressed()):return true
 	# Same actual native buttons and press states, no four-player pointer
 	# instrumentation field. A held actual click freezes layout until up.
@@ -95,6 +97,8 @@ func _r301_buttons(v)->Array[Button]:
 	var out:Array[Button]=[]
 	for b in [home,menu,pause,expand,worker_button,global_idle_button,v.compact_grid_reopen,v.compact_grid_close,v.compact_grid_target_button]:
 		if is_instance_valid(b) and b is Button and b not in out:out.append(b)
+	for b:Button in control_group_recalls:
+		if is_instance_valid(b) and b not in out:out.append(b)
 	for group in [v.compact_action_grid,v.compact_grid_target_row,v.compact_grid_tabs]:
 		if not is_instance_valid(group):continue
 		for b in group.find_children("*","Button",true,false):

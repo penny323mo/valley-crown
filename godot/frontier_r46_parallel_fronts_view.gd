@@ -493,6 +493,14 @@ func _unhandled_input(event:InputEvent):
 	var observation:Dictionary={"schema":"vc-r291-native-unhandled-touch-dispatch/1","model":str(model),"route_epoch":epoch,"last_serial":serial,"events":r291_event_rows,"actual_native_handler_observed":true,"actual_native_input_injected":false}
 	JavaScriptBridge.eval("window.ValleyCrownR291NativeTouchDispatch=Object.assign("+JSON.stringify(observation)+",{published_browser_ms:performance.now()})",true)
 
+# Explicit native direct scene only; no shared-title mutation, Web,
+# existing six save namespace, or common router 337-row admission.
+func _large_direct_variant()->bool:
+	if not ParallelScope.Model.large_native_requested() or get_tree().current_scene!=self:return false
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	if ParallelScope.Model.large_save_native_requested():return router!=null and router.large_native_route_mount_allowed(self)
+	return router==null or (not router.pending and router.current_count==4) or (router.has_method("large_native_route_mount_allowed") and router.large_native_route_mount_allowed(self))
+
 # Only explicit direct native scene test, never the common router row,
 # Web, saved session, URL or public route table.
 func _r218_direct_variant()->bool:
@@ -577,6 +585,15 @@ func r402_confirm_web_route(router:Node)->bool:
 
 func _lab_scope()->bool:
 	return lab_ready and lab_wide and lab_count==6 and ParallelScope.model(sim) and realm_difficulty=="normal"
+
+# Private 389 uses the existing exact minimap dirty-cell reverse index.
+# The actual current/explored fog arrays and both R8 textures stay unchanged;
+# only the already-sampled 128x128 RGB minimap producer uses deltas.
+# Normal 337, R218, Web and all older source gates retain parent behavior.
+func _map_bitmap_delta_scope()->bool:
+	if not OS.has_feature("web") and ParallelScope.scene(self) and sim!=null and sim.get_script()==ParallelScope.Model and sim.large_identity() and is_instance_valid(map_panel) and map_panel.realm_style:
+		return true
+	return super._map_bitmap_delta_scope()
 
 # R337: the inherited final blank-ground dispatch already protects all
 # actual actor/facility/keep/tower/resource/flag target picks. R46 lacked
@@ -770,7 +787,8 @@ func _show_lab_menu():
 	var detail:=Label.new();locale.label(detail);detail.text="六人戰場 · 3 對 3\n獨立新戰場，暫不提供儲存或續局";detail.add_theme_font_size_override("font_size",25);detail.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;column.add_child(detail)
 	title_new=Button.new();title_new.name="NewParallelFrontsSix";title_new.text="開始六人平行前線";locale.button(title_new);title_new.custom_minimum_size=Vector2(340,100);title_new.add_theme_font_size_override("font_size",28);column.add_child(title_new)
 	title_new.pressed.connect(request_lab_new.bind(6,true))
-	if _r218_direct_variant() or _r272_routed_variant():heading.text="六人均衡鐵礦前線（私人）";title_new.text="開始均衡鐵礦前線"
+	if _large_direct_variant():heading.text="六人廣域前線（私人）";title_new.text="開始大型六人戰場"
+	elif _r218_direct_variant() or _r272_routed_variant():heading.text="六人均衡鐵礦前線（私人）";title_new.text="開始均衡鐵礦前線"
 	lab_status=Label.new();locale.label(lab_status);lab_status.text=("同等鐵礦服務距離｜實際戰局待驗證" if (_r218_direct_variant() or _r272_routed_variant()) else "對稱初始路距｜AI 戰略尚未完整驗證");lab_status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER;column.add_child(lab_status)
 
 func start_lab(count:int,wide:bool)->bool:
@@ -779,7 +797,7 @@ func start_lab(count:int,wide:bool)->bool:
 	var routed_r102_web:bool=_r402_routed_variant()
 	# No unadmitted standalone/direct six Web start or fallback to R102.
 	if OS.has_feature("web") and (routed_web==routed_r102_web):return false
-	var r:=ParallelEntry.start(ParallelScope.R218_PRESET if (_r218_direct_variant() or routed_web) else ParallelScope.PRESET,count,session_seed)
+	var r:=ParallelEntry.start(ParallelScope.LARGE_PRESET if _large_direct_variant() else (ParallelScope.R218_PRESET if (_r218_direct_variant() or routed_web) else ParallelScope.PRESET),count,session_seed)
 	last_start={"entry":r.get("ok",false),"error":r.get("error",""),"controller":ParallelScope.controller(r.get("model"),r.get("bot")),"precinct":Precinct.ready(),"grand_controls":GrandControls.assets_ready(),"storehouse":StorehouseArt.prepare()}
 	if not last_start.entry or not last_start.controller or not last_start.precinct or not last_start.grand_controls or not last_start.storehouse:
 		if is_instance_valid(lab_status):lab_status.text="六人地圖未能建立｜未修改存檔"
@@ -800,7 +818,7 @@ func start_lab(count:int,wide:bool)->bool:
 	last_start["no_legacy_save_button"]=is_instance_valid(pause_ui) and not is_instance_valid(pause_ui.save_button)
 	if not last_start.pause_mount or not last_start.bound_controller or not last_start.view_scope or not last_start.no_legacy_save_button:
 		_show_lab_menu();lab_status.text="未能建立獨立六人控制器";return false
-	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="六人｜手動新增存檔及核驗續玩" if r_native_six_save_mode() else "平行前線｜本次不儲存"
+	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text=("大型六人｜手動新增存檔及核驗續玩" if r_native_large_save_mode() else "六人｜手動新增存檔及核驗續玩") if r_native_six_save_mode() else "平行前線｜本次不儲存"
 	# Reuse existing native field-console hierarchy only after six route
 	# controller + real no-save pause UI are bound. Old UI survives HOLD.
 	if ParallelScope.active_view(self) and (sim.r218_identity() or not OS.has_feature("web") or routed_r102_web):
@@ -811,9 +829,10 @@ func start_lab(count:int,wide:bool)->bool:
 		_show_lab_menu();lab_status.text="六人原生介面未能建立";return false
 	# Apply one actual native camera plan before first process tick.
 	r86_tactical_camera_receipt=R86TacticalCamera.apply(self,true)
-	r142_ground.bind(self)
-	r142_keep.bind(self)
-	_r142_light_apply_lighting()
+	if not sim.large_identity():
+		r142_ground.bind(self)
+		r142_keep.bind(self)
+		_r142_light_apply_lighting()
 	if routed_r102_web:
 		if not _r402_hold_web_route():
 			_show_lab_menu();lab_status.text="六人 R102 戰場輸入保護未能建立";return false
@@ -837,7 +856,7 @@ func _mount_parallel_pause()->bool:
 	var anchors:Array=[old.open_button.anchor_left,old.open_button.anchor_top,old.open_button.anchor_right,old.open_button.anchor_bottom]
 	var offsets:Array=[old.open_button.offset_left,old.open_button.offset_top,old.open_button.offset_right,old.open_button.offset_bottom]
 	parent.remove_child(old);old.queue_free()
-	pause_ui=NativeSixManualPause.new() if r_native_six_save_mode() else ParallelPause.new()
+	pause_ui=NativeSixManualPause.new(r_native_large_save_mode()) if r_native_six_save_mode() else ParallelPause.new()
 	pause_ui.mount_fresh(parent,locale,map_panel.back(false),realm_high_quality)
 	pause_ui.open_button.anchor_left=anchors[0];pause_ui.open_button.anchor_top=anchors[1];pause_ui.open_button.anchor_right=anchors[2];pause_ui.open_button.anchor_bottom=anchors[3]
 	pause_ui.open_button.offset_left=offsets[0];pause_ui.open_button.offset_top=offsets[1];pause_ui.open_button.offset_right=offsets[2];pause_ui.open_button.offset_bottom=offsets[3]
@@ -900,7 +919,31 @@ func _publish_web_readback():
 
 func set_match_paused(paused:bool,background:bool=false):
 	super.set_match_paused(paused,background)
-	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="六人｜手動新增存檔及核驗續玩" if r_native_six_save_mode() else "平行前線｜本次不儲存"
+	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text=("大型六人｜手動新增存檔及核驗續玩" if r_native_large_save_mode() else "六人｜手動新增存檔及核驗續玩") if r_native_six_save_mode() else "平行前線｜本次不儲存"
+# Legacy R334 deliberately hides unsupported rematches. Admit only the
+# exact established native R102 six-player route, using its ordinary
+# fresh model/controller and preserving every named save.
+func _native_r102_rematch_ready()->bool:
+	return not OS.has_feature("web") and r_native_six_save_mode() and _lab_scope() and ParallelScope.active_view(self) and sim.open_identity==ParallelScope.Model.PARALLEL_MODEL_ID and sim.winner>=0 and debrief!=null and not title_active and not transition_pending and not match_paused and not save_busy
+
+func refresh_result():
+	super.refresh_result()
+	if not _native_r102_rematch_ready():return
+	var again:=debrief.layer.find_child("DebriefRematch",true,false) as Button
+	if is_instance_valid(again):again.text="再戰六人前線";again.show()
+
+func command(action:String):
+	if action=="rematch" and _native_r102_rematch_ready():
+		# Newer product parent may have an armed repeat-placement session.
+		# Retire that UI state before leaving the old finished battlefield.
+		if has_method("_native_repeat_clear"):call("_native_repeat_clear",true)
+		native_six_last_manual.clear()
+		native_six_last_restore.clear()
+		_show_lab_menu()
+		start_lab(6,true)
+		return
+	super.command(action)
+
 func return_to_launch_title():
 	if _lab_scope() and sim.winner>=0 and not _r122_return_to_shared_title():
 		# Web direct six restarts are intentionally prohibited. Preserve the
@@ -984,6 +1027,8 @@ func focus_home():
 
 # Only called after the foregoing existing native pause confirmation/winner.
 func _r122_return_to_shared_title()->bool:
+	if sim!=null and sim.large_identity() and _large_direct_variant():
+		_show_lab_menu();return true
 	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
 	return router!=null and router.return_from_confirmed_match(self)
 
@@ -1022,7 +1067,11 @@ const NativeSixSlot=preload("res://frontier_native_six_manual_slot.gd")
 const NativeSixManualPause=preload("res://frontier_native_six_manual_pause.gd")
 var native_six_last_manual:Dictionary={}
 var native_six_last_restore:Dictionary={}
+func r_native_large_save_mode()->bool:
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	return ParallelScope.Model.large_save_native_requested() and router!=null and router.large_save_route_allowed(self)
 func r_native_six_save_mode()->bool:
+	if ParallelScope.Model.large_native_requested():return r_native_large_save_mode()
 	if not NativeSixCheckpoint.enabled():return false
 	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
 	return router!=null and router.native_six_route_allowed(self)
@@ -1030,14 +1079,14 @@ func toggle_match_pause():
 	if save_busy:return
 	super.toggle_match_pause()
 func r_native_six_request_manual_save():
-	if save_busy or not NativeSixCheckpoint.new().stable(self) or not pause_ui is NativeSixManualPause:return
+	if save_busy or not NativeSixCheckpoint.new(r_native_large_save_mode()).stable(self) or not pause_ui is NativeSixManualPause:return
 	save_busy=true;pause_ui.set_manual_busy(true)
 	_r_native_six_finish_save.call_deferred(sim.get_instance_id(),sim.ticks)
 func _r_native_six_finish_save(model_id:int,tick:int):
 	if not save_busy:return
 	var result:Dictionary={"ok":false,"error":"save_changed_boundary"}
-	if NativeSixCheckpoint.new().stable(self) and sim.get_instance_id()==model_id and sim.ticks==tick and pause_ui is NativeSixManualPause:
-		result=NativeSixSlot.new().save_explicit(self)
+	if NativeSixCheckpoint.new(r_native_large_save_mode()).stable(self) and sim.get_instance_id()==model_id and sim.ticks==tick and pause_ui is NativeSixManualPause:
+		result=NativeSixSlot.new(r_native_large_save_mode()).save_explicit(self)
 	save_busy=false;native_six_last_manual=result
 	if is_instance_valid(pause_ui) and pause_ui is NativeSixManualPause:
 		pause_ui.set_manual_busy(false);pause_ui.report_saved(result)
@@ -1056,16 +1105,19 @@ func r_native_six_restore_from_router(router:Node)->bool:
 	if not rebuilt or not _mount_parallel_pause() or not ParallelScope.active_view(self) or not match_paused or not is_same(sim,r.model) or not is_same(bots,r.bot):return false
 	r301_battle_hud=R301HUD.new()
 	if not r301_battle_hud.mount(self):r301_battle_hud=null
+	if not r.get("control_groups",{}).is_empty():
+		if r_native_large_save_mode() or not is_instance_valid(r301_battle_hud) or not r301_battle_hud.control_group_restore_saved(r.control_groups):return false
 	r86_tactical_camera_receipt.clear()
-	r142_ground.bind(self)
-	r142_keep.bind(self)
-	_r142_light_apply_lighting()
-	var c:Dictionary=NativeSixCheckpoint.new().capture(self)
+	if not sim.large_identity():
+		r142_ground.bind(self)
+		r142_keep.bind(self)
+		_r142_light_apply_lighting()
+	var c:Dictionary=NativeSixCheckpoint.new(r_native_large_save_mode()).capture(self)
 	var equal:bool=c.get("ok",false) and c.tick==checked.tick and c.text.sha256_text()==checked.sha256 and sim.ticks==checked.tick and match_paused and is_instance_valid(r301_battle_hud) and r301_battle_hud.active(self)
 	# Mount a genuine native HUD and keep paused; only ordinary Resume runs.
 	native_six_last_restore={"ok":equal,"tick":sim.ticks,"canonical_match":equal,"paused":match_paused,"storage_write":false,"raster_verified":false}
 	if not equal:return false
-	pause_ui.mode_label.text="已恢復六人戰局｜撳繼續由存檔時間開始"
+	pause_ui.mode_label.text="已恢復大型六人戰局｜撳繼續由存檔時間開始" if r_native_large_save_mode() else "已恢復六人戰局｜撳繼續由存檔時間開始"
 	set_process(true)
 	return true
 

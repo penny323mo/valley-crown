@@ -127,7 +127,7 @@ func _safe_logical()->Dictionary:
 # unchanged Start action and the real existing four-player records action.
 # This layout has no page, modal chooser or extra loading step.
 func _r306_layout_battlefield(area:Dictionary)->bool:
-	if r158_modes.count()<2 or r158_modes.r306_cards.size()!=3:return false
+	if r158_modes.count()<2 or r158_modes.r306_cards.size()!=r158_modes.mode_keys().size():return false
 	var safe:Rect2=area.rect
 	var w:float=safe.size.x;var h:float=safe.size.y
 	var portrait:bool=size.y>size.x*1.05
@@ -240,7 +240,7 @@ func _r306_layout_battlefield(area:Dictionary)->bool:
 # breathe; no additional screen, route, fake battle or viewport. Compact
 # landscape uses only the same three mode buttons, Start and records.
 func _r318_layout_command_rail(area:Dictionary)->bool:
-	if r158_modes.count()<2 or r158_modes.r306_cards.size()!=3 or size.x<size.y*1.18:return false
+	if r158_modes.count()<2 or r158_modes.r306_cards.size()!=r158_modes.mode_keys().size() or size.x<size.y*1.18:return false
 	var safe:Rect2=area.rect
 	var w:float=safe.size.x;var h:float=safe.size.y
 	var scale:float=clampf(1./float(area.px_per_logical),1.,2.4)
@@ -259,7 +259,8 @@ func _r318_layout_command_rail(area:Dictionary)->bool:
 	var small:float=clampf(h*.025,13.,18.)*scale
 	_font(lab_status,small)
 	var status_h:float=maxf(28.,lab_status.get_combined_minimum_size().y+4.)
-	var needed:float=hero_h+3.*row_h+action_h+status_h+gap*5.
+	var n:float=float(r158_modes.mode_keys().size())
+	var needed:float=hero_h+n*row_h+action_h+status_h+gap*(n+2.)
 	if needed>h:return false
 	r158_modes.r306_text_scale=minf(scale,1.20)
 	var x:float=safe.position.x;var y:float=safe.position.y+gap*.5
@@ -273,8 +274,8 @@ func _r318_layout_command_rail(area:Dictionary)->bool:
 	_place(title_en,x+emblem+gap,y+title_size*1.2,rail_w-emblem-gap,small*1.3)
 	mode_name.hide();mode_meta.hide()
 	var row_y:float=y+hero_h
-	if not r158_modes.r318_place_rail(self,Rect2(x,row_y,rail_w,3.*row_h+gap*2.),row_h,gap,touch,safe):return false
-	var ay:float=row_y+3.*row_h+gap*3.
+	if not r158_modes.r318_place_rail(self,Rect2(x,row_y,rail_w,n*row_h+gap*(n-1.)),row_h,gap,touch,safe):return false
+	var ay:float=row_y+n*row_h+gap*n
 	var primary_w:float=clampf(rail_w*.62,primary_min,rail_w-records_min-gap)
 	_place(title_new,x,ay,primary_w,action_h);_place(records_button,x+primary_w+gap,ay,rail_w-primary_w-gap,action_h);records_button.show()
 	var pr:Rect2=title_new.get_global_rect();var rr:Rect2=records_button.get_global_rect()
@@ -408,9 +409,13 @@ func native_duel_records_enabled()->bool:
 const NativeSixTitleRecords=preload("res://frontier_native_six_title_records.gd")
 const NativeSixViewCheckpoint=preload("res://frontier_native_six_view_checkpoint.gd")
 var native_six_records=NativeSixTitleRecords.new()
+var native_large_records=NativeSixTitleRecords.new(true)
+func native_large_records_enabled()->bool:
+	return NativeSixViewCheckpoint.new(true)._native_enabled() and r158_modes.chosen==107 and r158_modes.rows.has(107) and r158_modes.rows[107].identity=="vc_large_parallel_research_model_v1"
 func native_six_records_enabled()->bool:
 	return NativeSixViewCheckpoint.enabled() and r158_modes.chosen==6 and r158_modes.rows.has(6) and r158_modes.rows[6].identity=="v102_parallel_fronts_equal_neutral_model_v1"
 func _open_records():
 	if native_duel_records_enabled():native_duel_records.open(self)
+	elif native_large_records_enabled():native_large_records.open(self)
 	elif native_six_records_enabled():native_six_records.open(self)
 	else:super._open_records()

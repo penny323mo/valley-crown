@@ -832,6 +832,9 @@ var compact_grid_target_button:Button
 var compact_grid_target_index:=-1
 var compact_grid_want_open:=true
 var r348_military_stop_button:Button
+var r_guard_advance_button:Button
+var r_guard_advance_selection:Array=[]
+var r_guard_advance_model:=0
 const REALM_COMPACT_COMMAND_HEADER:=true # Isolated product candidate; classic untouched.
 var match_menu:Control
 var match_nav:Array=[]
@@ -2043,7 +2046,43 @@ func _r348_stop_icon()->ImageTexture:
 	image.load_svg_from_string('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#eeddb8" stroke-width="2"/><rect x="10" y="10" width="12" height="12" rx="1" fill="#eeddb8"/></svg>')
 	return ImageTexture.create_from_image(image)
 
+func _guard_advance_context()->Dictionary:
+	if OS.has_feature("web") or sim.players.size() not in [4,6]:return {}
+	return r348_military_command_context()
+
+func _guard_advance_armed()->bool:
+	var row:=_guard_advance_context()
+	return not row.is_empty() and r_guard_advance_model==sim.get_instance_id() and r_guard_advance_selection==row.ids
+
+func _guard_advance_refresh():
+	var row:=_guard_advance_context()
+	if row.is_empty():
+		r_guard_advance_selection.clear()
+		if is_instance_valid(r_guard_advance_button):r_guard_advance_button.hide();r_guard_advance_button.disabled=true
+		return
+	if not _guard_advance_armed():r_guard_advance_selection.clear()
+	if not is_instance_valid(r_guard_advance_button) or r_guard_advance_button.get_parent()!=compact_action_grid:
+		if is_instance_valid(r_guard_advance_button):r_guard_advance_button.hide();r_guard_advance_button.queue_free()
+		r_guard_advance_button=order_button("警戒行軍","r_guard_advance")
+		r_guard_advance_button.name="NativeGuardAdvance"
+		compact_grid_add(r_guard_advance_button,compact_action_grid)
+	r_guard_advance_button.text="取消行軍" if _guard_advance_armed() else "警戒行軍"
+	r_guard_advance_button.tooltip_text="選可見空地；行軍途中攻擊射程內可見敵軍，之後繼續移動。不追入迷霧。"
+	r_guard_advance_button.disabled=false;r_guard_advance_button.show()
+
+func _guard_advance_toggle():
+	if not is_instance_valid(r_guard_advance_button) or not r_guard_advance_button.is_visible_in_tree() or r_guard_advance_button.disabled or not touch.positions.is_empty():return
+	var row:=_guard_advance_context()
+	if row.is_empty():return
+	if _guard_advance_armed():
+		r_guard_advance_selection.clear();status="已取消警戒行軍目的地。"
+	else:
+		r_guard_advance_selection=row.ids.duplicate();r_guard_advance_model=sim.get_instance_id()
+		status="警戒行軍｜點可見空地。"
+	_guard_advance_refresh()
+
 func _r348_refresh_military_context():
+	_guard_advance_refresh()
 	var row:Dictionary=r348_military_command_context()
 	if row.is_empty():
 		if is_instance_valid(r348_military_stop_button):r348_military_stop_button.hide();r348_military_stop_button.disabled=true
@@ -2091,6 +2130,7 @@ func compact_grid_after_order():
 	if compact_grid_retract_enabled():compact_grid_want_open=not r348_military_command_context().is_empty()
 
 func compact_grid_after_selection():
+	r_guard_advance_selection.clear()
 	if compact_grid_retract_enabled():compact_grid_want_open=true
 
 # Presentation-only deferred refresh after Container has laid out the actual
@@ -3265,7 +3305,10 @@ func _command_original(action:String):
 	if action=="open_match_menu":construction_retreat_actor=-1;open_match_menu();return
 	if match_menu_open():return
 	if debrief!=null and action not in ["rematch","debrief_title"]:return
+	if action=="r_guard_advance":
+		_guard_advance_toggle();return
 	if action=="r348_military_stop":
+		r_guard_advance_selection.clear()
 		_r348_issue_military_stop()
 		return
 	if action=="construction_retreat":
@@ -3675,6 +3718,7 @@ func picked_units()->Array:
 	return selected_group if not selected_group.is_empty() else ([selected] if selected>=0 else [])
 
 func group_attack(kind:String,target:int)->bool:
+	r_guard_advance_selection.clear()
 	# R351 scopes only exact active current two/six product military.
 	# Four-player R232 override, unit pursuit and ordinary context hit
 	# classification remain unchanged.
@@ -3921,11 +3965,13 @@ func refresh_resource_inspection():
 func point(screen:Vector2):
 	if not placement_ui_active():
 		_point_original(screen)
+		r_guard_advance_selection.clear()
 		return
 	if title_active or match_paused or debrief!=null:return
 	var kind:String=str(pending) if not rally_mode and construction_retreat_actor<0 else ""
 	var before:=sim.sites.size()
 	_point_original(screen)
+	r_guard_advance_selection.clear()
 	if placement_ui_kind(kind):
 		placement_ui_attempt(kind,before)
 	else:
@@ -4186,8 +4232,19 @@ func _point_original(screen:Vector2):
 		show_order_feedback("move",cell)
 		compact_grid_after_order()
 		return
+	var guard_action:=_guard_advance_armed()
+	if guard_action and (not visible_now(cell) or not sim._visible(seat,cell)):
+		status="目的地不可見，未下令；請再啟動警戒行軍。";return
+	var guard_ids:Array=r_guard_advance_selection.duplicate() if guard_action else []
+	r_guard_advance_selection.clear()
+	var previous:Dictionary={}
+	for id:int in guard_ids:previous[id]=sim.people[id].duplicate(true)
 	if group_move(cell):
-		status="已落移動指令。"
+		# A partially rejected formation must not arm an unchanged prior
+		# movement. Only actors whose actual native movement was changed.
+		var changed:Array=guard_ids.filter(func(id):return sim.people[id]!=previous[id])
+		var guarding:int=sim.r_guard_advance_arm(seat,changed,_r348_native_r102_stop_view()) if not changed.is_empty() else 0
+		status="警戒行軍 %d 名｜遇敵接戰後繼續。"%guarding if guarding>0 else "已落移動指令。"
 		show_order_feedback("move",cell)
 		compact_grid_after_order()
 
@@ -4684,13 +4741,24 @@ func refresh_paid_workcourt():
 # Presentation extension point: all existing routes retain this exact
 # original troop animation call unless a scoped derived view opts in.
 func present_troop(view:Node3D,a:Dictionary,_delta:float)->void:
-	Units.update_troop(view,{"wait":a.cool},view.position)
+	# Sample the exact motion decision the native rider consumes only on
+	# the current visible R102 mounted product route. The later authored
+	# horse stage may run >100ms after this same frame's native refresh.
+	var mount_sample:bool=a.kind=="horse" and not OS.has_feature("web") and not staff_overview and get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and not sim.r218_identity() and has_method("_lab_scope") and bool(call("_lab_scope")) and a.hp>0.0 and view.visible and visible_now(a.pos)
+	Units.update_troop(view,{"wait":a.cool,"r102_mount_frame_sample":mount_sample},view.position)
 
 func refresh(delta:float):
 	if title_active:return
 	refresh_sight()
 	refresh_order_feedback(delta)
 	var r67_motion=R67InfantryMotion.prepare(self)
+	# Exact native product routes only. Legacy/explicit Web presentation
+	# remains unchanged until its own browser qualification.
+	var worker_native_motion:bool=not OS.has_feature("web") and not staff_overview and get_script().resource_path in ["res://frontier_r51_spacing_view.gd","res://frontier_r62_duel_art_view.gd","res://frontier_r46_parallel_fronts_view.gd"] and has_method("_lab_scope") and bool(call("_lab_scope"))
+	# R102 native cavalry is authored in -Z, unlike the +Z infantry
+	# movement adapter. Restrict the corrected heading to the exact native
+	# product route, not R218, legacy or unqualified Web presentations.
+	var mounted_heading:bool=not OS.has_feature("web") and not staff_overview and get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and not sim.r218_identity() and has_method("_lab_scope") and bool(call("_lab_scope"))
 	var lazy_actors:=realm_actor_lifecycle_enabled()
 	# Before materialization or animation, use the exact existing visibility
 	# rule. Evaluate sight/ownership first, so no hidden HP/pose drives a new
@@ -4726,13 +4794,41 @@ func refresh(delta:float):
 		var view:Node3D=units[a.id]
 		view.visible=a.hp>0.0 and (sim.allied(seat,a.seat) or visible_now(a.pos)) and actor_view_presentable(a)
 		var shift=target-view.position
+		var horse_heading:bool=mounted_heading and a.kind=="horse" and a.hp>0.0 and view.has_meta("mount_body") and view.visible and visible_now(a.pos)
 		if shift.length_squared()>0.0001 and delta>0.0:
-			view.rotation.y=lerp_angle(view.rotation.y,atan2(shift.x,shift.z),minf(1.0,delta*13.0))
+			var heading:float=atan2(shift.x,shift.z)+(PI if horse_heading else 0.)
+			view.rotation.y=lerp_angle(view.rotation.y,heading,minf(1.0,delta*13.0))
 		view.position=view.position.lerp(target,1.0 if delta<=0.0 else minf(1.0,delta*14.0))
+		# Native cooldown is the existing committed lance-pose envelope,
+		# not a second hit calculation. During it face only the exact target
+		# visible to both model and view; no old targeting yaw or hidden cue.
+		if horse_heading and a.mode=="attack" and a.cool>0. and a.pos==a.goal and (a.seat==seat and sim._live(seat) or sim._visible(seat,a.pos)):
+			var aim:Variant=R67InfantryMotion.Visibility.current_yaw(self,view,a.attack)
+			if aim!=null:
+				var mounted_aim:float=float(aim)+PI
+				view.rotation.y=lerp_angle(view.rotation.y,mounted_aim,minf(1.,delta*18.)) if delta>0. and a.cool<.9999 else mounted_aim
 		var marker=view.get_node_or_null("Selection") as Node3D
 		if marker!=null:marker.visible=a.id==selected or a.id in selected_group
 		if a.kind=="worker":
-			Units.update_labor(view,{"building_at_site":a.mode in ["build","repair"] and a.cargo==0 and a.pos==a.goal,"repair_at_site":a.mode=="repair" and a.cargo==0 and a.pos==a.goal,"carry":a.cargo,"phase":a.phase,"load":a.work,"kind":sim.stock[a.job].kind if a.mode=="gather" and a.job>=0 else 0},view.position)
+			# A canceled gather order can deliberately retain historical work
+			# counters. They do not authorize an idle or moving harvest pose.
+			# Use the same own, current visible actor/path, never hidden targets.
+			var labor_pose:Dictionary={"building_at_site":a.mode in ["build","repair"] and a.cargo==0 and a.pos==a.goal,"repair_at_site":a.mode=="repair" and a.cargo==0 and a.pos==a.goal,"carry":a.cargo,"phase":a.phase,"load":a.work,"kind":sim.stock[a.job].kind if a.mode=="gather" and a.job>=0 else 0}
+			# Own living actor itself is an authoritative 8-cell native sight
+			# source (base _visible); no per-worker O(population) visibility
+			# rescan is needed for its own cell or an adjacent path step.
+			if worker_native_motion and a.seat==seat and a.hp>0.0 and sim._live(seat) and view.has_meta("licensed_farmer") and visible_now(a.pos):
+				labor_pose["working_at_stock"]=a.mode=="gather" and a.phase=="seek" and a.cargo==0 and a.pos==a.goal and a.work>0.0 and a.job>=0 and a.job<sim.stock.size() and sim.stock[a.job].owner==a.seat and sim.stock[a.job].left>0 and visible_now(sim.stock[a.job].pos)
+				# Native simulation advances on 100 ms ticks/cell pace; rendering
+				# may see an unchanged pose between two legitimate path steps.
+				# Keep authored walk continuity only while the actual next owned
+				# path cell is current, adjacent and traversable. No fake move.
+				var ordered_motion:bool=false
+				if a.mode in ["move","gather","build","repair","depot_build","house_lost_delivery"] and a.pos!=a.goal and a.cursor>=0 and a.cursor<a.path.size():
+					var next_cell:Vector2i=a.path[a.cursor]
+					ordered_motion=sim.map.distance(next_cell-a.pos)==1 and visible_now(next_cell) and sim._free(next_cell)
+				labor_pose["ordered_motion"]=ordered_motion
+			Units.update_labor(view,labor_pose,view.position)
 		else:
 			if r67_motion==null or not r67_motion.present(self,view,a,delta):present_troop(view,a,delta)
 	for k in sim.players.size():

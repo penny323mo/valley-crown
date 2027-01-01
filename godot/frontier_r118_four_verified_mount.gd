@@ -31,6 +31,9 @@ func mount_verified(v,id:String,expected_sha:String)->Dictionary:
 	v.r86_tactical_camera_receipt.clear()
 	v.r70_battle_hud=NativeHUD.new()
 	if not v.r70_battle_hud.mount(v):v.r70_battle_hud=null
+	if not r.get("control_groups",{}).is_empty():
+		if not is_instance_valid(v.r70_battle_hud) or not v.r70_battle_hud.control_group_restore_saved(r.control_groups):
+			v._show_lab_menu();return fail("continue_control_groups")
 	# Keep restored game paused; ordinary native pause resumes.
 	v.set_process(true)
 	return {"ok":true,"id":id,"tick":v.sim.ticks,"actual_model_id":v.sim.get_instance_id(),"paused":v.match_paused,"view_ui_qualified":false}

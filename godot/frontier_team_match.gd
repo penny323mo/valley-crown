@@ -176,6 +176,7 @@ func setup(count:int,profile:String="classic",map_profile:String="compact",resou
 	home_food_handoff_seat=-1
 	players.clear()
 	people.clear()
+	r_guard_advance.clear()
 	stock.clear()
 	outposts.clear()
 	flag_stock_cells.clear()
@@ -476,6 +477,7 @@ func _check_marches(ids:Array):
 func _keep_path(a:Dictionary,found:Dictionary,new_command:bool=true)->bool:
 	if found.is_empty():return false
 	if new_command:
+		r_guard_advance.erase(a.id)
 		_detach_march(a)
 		a.erase("repair_order")
 		if forward_depot_enabled():
@@ -693,7 +695,7 @@ func r348_military_stop_offer(seat:int,ids:Array,native_r102:bool=false)->Dictio
 		var a:Dictionary=_actor(seat,int(id))
 		if a.is_empty() or a.kind not in ["spear","bow","horse","armour","siege_crew"] or a.cargo!=0 or a.mode not in ["move","attack","idle"] or not _visible(seat,a.pos):return {}
 		chosen.append(id);roster[id]=true
-		if a.mode in ["move","attack"]:active.append(id)
+		if a.mode in ["move","attack"] or r_guard_advance.has(id):active.append(id)
 	return {"ids":chosen,"active":active}
 
 func r348_stop_military(seat:int,ids:Array,native_r102:bool=false)->Array[int]:
@@ -712,6 +714,68 @@ func r348_stop_military(seat:int,ids:Array,native_r102:bool=false)->Array[int]:
 		a.mode="idle";a.attack={};a.job=-1
 		stopped.append(id)
 	return stopped
+
+# Native guarded advance is a continuation of already accepted
+# ordinary movement. Engage only currently visible hostile units already in
+# weapon range, never pursue into fog. Other new orders supersede it.
+var r_guard_advance:Dictionary={}
+func r_guard_advance_arm(seat:int,ids:Array,native_r102:bool=false)->int:
+	var offer:=r348_military_stop_offer(seat,ids,native_r102)
+	if offer.is_empty() or OS.has_feature("web") or players.size() not in [4,6]:return 0
+	var count:=0
+	for id:int in offer.ids:
+		var a:Dictionary=_actor(seat,id)
+		if a.mode!="move" or a.pos==a.goal:continue
+		r_guard_advance[id]={"goal":a.goal,"contact":-1}
+		count+=1
+	return count
+
+# Strict detached checkpoint admission for native exact owners only. Do
+# not require current visibility here: a target can die or leave sight
+# after this actor's turn, and the next actual tick decides whether to resume.
+func r_guard_advance_saved_valid(plans:Variant)->bool:
+	if not plans is Dictionary or plans.is_empty() or players.size() not in [4,6] or plans.size()>players[0].troop_ids.size():return false
+	for id:Variant in plans:
+		if not id is int or id not in players[0].troop_ids or not people.has(id):return false
+		var a:Dictionary=people[id]
+		if a.seat!=0 or a.kind not in ["spear","bow","horse","armour","siege_crew"] or a.cargo!=0:return false
+		var row:Variant=plans[id]
+		if not row is Dictionary or row.size()!=2 or not row.has("goal") or not row.has("contact") or not row.goal is Vector2i or not row.contact is int:return false
+		if map.distance(row.goal)>=map.radius or map.crossroads_ridges.has(row.goal):return false
+		if row.contact==-1:
+			if a.mode not in ["move","idle"] or a.goal!=row.goal or (a.mode=="idle" and a.pos!=row.goal):return false
+		else:
+			if row.contact<1 or not people.has(row.contact) or allied(0,people[row.contact].seat) or a.mode not in ["attack","idle"]:return false
+			if a.mode=="attack" and a.attack!={"kind":"unit","id":row.contact}:return false
+	return true
+
+func _guard_advance_tick(a:Dictionary):
+	var id:int=a.id
+	if not r_guard_advance.has(id):return
+	var plan:Dictionary=r_guard_advance[id]
+	var spec:Dictionary=unit_spec(a.kind)
+	var target:Dictionary=_target("unit",int(plan.contact))
+	if int(plan.contact)>=0:
+		if a.mode=="attack" and not target.is_empty() and _visible(a.seat,target.pos) and _live(target.owner) and target.data.hp>0. and not allied(a.seat,target.owner) and _attack_in_range("unit",target,spec,a.pos):return
+		# Resume the original accepted individual formation slot. If it is
+		# now unknown or blocked, stop rather than invent a hidden detour.
+		var route:Dictionary=_repair_path(a.seat,a.pos,[plan.goal]) if _visible(a.seat,plan.goal) else {}
+		if route.is_empty():
+			r_guard_advance.erase(id);_clear_path(a);a.mode="idle";a.attack={};return
+		_keep_path(a,route);a.mode="move";a.attack={};a.job=-1
+		plan.contact=-1;r_guard_advance[id]=plan
+	if a.mode!="move" or a.pos==plan.goal:
+		r_guard_advance.erase(id);return
+	# Search nearby actors only. Distance first, then current sight before
+	# examining ownership/HP. Stable nearest-target tie by actual ID.
+	var best:=-1;var nearest:=2147483647
+	for foe:Dictionary in people.values():
+		var d:int=map.distance(a.pos-foe.pos)
+		if d>int(spec.range) or not _visible(a.seat,foe.pos):continue
+		if foe.hp<=0. or not _live(foe.seat) or allied(a.seat,foe.seat) or not _attack_in_range("unit",{"pos":foe.pos},spec,a.pos):continue
+		if d<nearest or (d==nearest and foe.id<best):best=foe.id;nearest=d
+	if best>=0 and attack(a.seat,id,"unit",best):
+		plan.contact=best;r_guard_advance[id]=plan
 
 func _deposit_target(a:Dictionary)->Vector2i:
 	var seat:int=a.seat
@@ -2085,7 +2149,9 @@ func advance_ticks(count:int=1):
 		_check_marches(ids)
 		for id in ids:
 			var a:Dictionary=people[id]
-			if a.hp<=0.0 or not _live(a.seat):continue
+			if a.hp<=0.0 or not _live(a.seat):
+				r_guard_advance.erase(id);continue
+			if not r_guard_advance.is_empty():_guard_advance_tick(a)
 			a.cool=maxf(0.0,a.cool-DT)
 			match a.mode:
 				"move":

@@ -239,6 +239,12 @@ func _pose(v,r:Dictionary)->bool:
  var actor:Node3D=r.actor;var rider:Node3D=r.rider;var root:Node3D=r.root;var socket:Node3D=r.socket;var anim:AnimationPlayer=r.anim
  var now:int=Time.get_ticks_msec()
  var moving:bool=int(actor.get_meta("rig_motion_until",-1))>=now
+ # Reuse the actual native rider motion decision within this same frame,
+ # even if other view/art work exceeded its 100ms wall-clock envelope.
+ # No inferred path, hidden target, or prior-frame replay.
+ if _default_native_r102(v):
+  var sample:Dictionary=actor.get_meta("r102_native_mount_motion",{})
+  if int(sample.get("frame",-1))==Engine.get_process_frames():moving=bool(sample.get("moving",false))
  var clip:String=String(r.clip) if v.match_paused and not String(r.clip).is_empty() else ("Walk" if moving else "Idle")
  # Current observed native movement only: no synthetic combat, mount speed,
  # animation equivalence, or reconstructed source pose from model order.

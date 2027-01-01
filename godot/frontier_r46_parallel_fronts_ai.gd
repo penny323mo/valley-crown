@@ -60,7 +60,7 @@ func _outward_step(seat:int,a:Dictionary,flag:int)->Vector2i:
 
 func _r284_authored_assault_scope(i:int)->bool:
 	var g=match_state
-	return i>=0 and i<6 and _lab_model(g) and (g.r218_identity() or (g.open_identity==ParallelModel.PARALLEL_MODEL_ID and g.map.mirror_layout_id==ParallelModel.ParallelMap.CANDIDATE_ID and g.map.base_ring==0 and g.map.hex and g.map.width==337 and g.map.radius==168)) and g.map.get_script()==ParallelModel.ParallelMap and g.map.seats.size()==6 and g.map.home_muster_cells.size()==6
+	return i>=0 and i<6 and _lab_model(g) and (g.r218_identity() or g.large_identity() or (g.open_identity==ParallelModel.PARALLEL_MODEL_ID and g.map.mirror_layout_id==ParallelModel.ParallelMap.CANDIDATE_ID and g.map.base_ring==0 and g.map.hex and g.map.width==337 and g.map.radius==168)) and g.map.get_script()==ParallelModel.ParallelMap and g.map.seats.size()==6 and g.map.home_muster_cells.size()==6
 
 func _known_keep_cell(i:int)->Vector2i:
 	if not _r284_authored_assault_scope(i):return super._known_keep_cell(i)
@@ -178,6 +178,27 @@ func _crew_immediate_danger(seat:int,t:Dictionary)->bool:
 	if not _selected(seat) or _satellite_first_flag()!=0:return super._crew_immediate_danger(seat,t)
 	return _visible_military(seat,t.pos,2)>0
 
+# The same immediate military-only danger rule also applies to an
+# active watchtower counter escort. A nearby harmless worker must not
+# entice all three ordinary guards away from a paid siege crew and make
+# the existing physical mixed-escort gate impossible. Preserve the
+# native nearest/counter ordering for actual visible hostile military.
+func _counter_escort_foe(seat:int,actor:Dictionary)->int:
+	if not _selected(seat) or _satellite_first_flag()!=0:return super._counter_escort_foe(seat,actor)
+	var chosen:int=super._counter_escort_foe(seat,actor)
+	var g=match_state
+	if chosen<0 or g.people[chosen].kind!="worker":return chosen
+	var best:=INF
+	var result:=-1
+	for enemy:Dictionary in g.people.values():
+		if not g._visible(seat,enemy.pos) or enemy.hp<=0. or not g._live(enemy.seat) or g.allied(seat,enemy.seat) or enemy.kind=="worker":continue
+		var distance:int=g.map.distance(enemy.pos-actor.pos)
+		if distance>4:continue
+		var rank:float=float(distance)
+		if g.COUNTER.get(actor.kind,"")==enemy.kind or (actor.kind=="horse" and enemy.kind=="siege_crew"):rank-=2.
+		if rank<best:best=rank;result=enemy.id
+	return result
+
 # Native R102 may legally build paid home facilities beyond the old
 # entry-radius defence circle. Treat a CURRENT visible hostile military
 # already in the real native attack range of such a facility as home
@@ -218,6 +239,64 @@ func _home_enemy(seat:int,p:Dictionary)->bool:
 	if not _selected(seat) or _satellite_first_flag()!=0:return false
 	return not _r102_threatened_home_facility(seat,p).is_empty()
 
+# Shared team sight and local regroup already acknowledge living allies,
+# but the ordinary home-defense selector did not yield a single free
+# soldier to an allied keep actually being struck. Admit one bounded
+# helper, never command the allied roster or empty our own home guard.
+# The return value uses the existing home-defense exclusion from the
+# mobile army; there is no new saved order, target memory or budget.
+func _r102_ally_keep_support(seat:int,p:Dictionary,army:Array)->int:
+	var g=match_state
+	if not _selected(seat) or _satellite_first_flag()!=0 or _home_enemy(seat,p) or army.size()<4:return -1
+	if satellite_expeditions.has(seat) or retained_guards.has(seat) or r102_tactical_reform.plans.has(seat) or not _r359_active_repairs(seat,p).is_empty():return -1
+	var protected:Array=_r165_guard_ids(seat)
+	var available:Array=army.filter(func(a):return a.seat==seat and a.kind in ["spear","bow","horse","armour"] and a.hp>=.65*float(g.unit_spec(a.kind).hp) and g._visible(seat,a.pos) and not counter_active.has(a.id))
+	# Two real healthy ordinary troops must stay inside our original
+	# entry defense radius. Neither is an eligible expedition helper.
+	var home:Array=available.filter(func(a):return g.map.distance(a.pos-p.entry)<=14 and (a.mode=="idle" or (a.mode=="move" and g.map.distance(a.goal-p.entry)<=14)))
+	if home.size()<2:return -1
+	var helpers:Array=available.filter(func(a):return not home.any(func(h):return h.id==a.id) and not protected.has(a.id))
+	if helpers.is_empty():return -1
+	var enemies:Array=[]
+	for a:Dictionary in g.people.values():
+		if not g._visible(seat,a.pos) or a.hp<=0. or a.kind=="worker" or not g._live(a.seat) or g.allied(seat,a.seat):continue
+		enemies.append(a)
+	if enemies.is_empty():return -1
+	var choices:Array=[]
+	for i:int in g.players.size():
+		if i==seat or not g.allied(seat,i):continue
+		var at:Vector2i=_known_keep_cell(i)
+		if not g._visible(seat,at) or not g._live(i):continue
+		var target:Dictionary=g._target("keep",i)
+		if target.is_empty() or target.pos!=at:continue
+		var attackers:Array=enemies.filter(func(a):return a.mode=="attack" and a.attack.get("kind","")=="keep" and a.attack.get("id",-1)==i and g._attack_in_range("keep",target,g.unit_spec(a.kind),a.pos))
+		if attackers.is_empty():continue
+		# Count genuinely visible third-party defenders in their real
+		# physical collar, not teammates' plans or unseen reinforcement.
+		var local:Array=[]
+		for a:Dictionary in g.people.values():
+			if a.seat==seat or not g.allied(seat,a.seat) or not g._visible(seat,a.pos) or not g._live(a.seat) or a.kind not in ["spear","bow","horse","armour"] or a.hp<.4*float(g.unit_spec(a.kind).hp):continue
+			if attackers.any(func(x):return g.map.distance(a.pos-x.pos)<=6):local.append(a)
+		# A single free soldier can cover one missing defender, not
+		# turn a known overwhelming attack into a suicidal response.
+		if attackers.size()!=local.size()+1:continue
+		if enemies.filter(func(a):return g.map.distance(a.pos-at)<=10).size()>local.size()+1:continue
+		for a:Dictionary in helpers:
+			for enemy:Dictionary in attackers:
+				var distance:int=g.map.distance(a.pos-enemy.pos)
+				if distance>12:continue
+				if a.mode=="attack" and a.attack.get("kind","")=="unit" and a.attack.get("id",-1)==enemy.id:return a.id
+				if a.mode!="idle":continue
+				choices.append({"actor":a,"enemy":enemy,"distance":distance})
+	choices.sort_custom(func(a,b):return a.distance<b.distance if a.distance!=b.distance else (a.actor.id<b.actor.id if a.actor.id!=b.actor.id else a.enemy.id<b.enemy.id))
+	for row:Dictionary in choices.slice(0,3):
+		# Native ordinary attack on an actually seen military unit;
+		# don't calculate or command any unseen reinforcement route.
+		if not g.attack(seat,row.actor.id,"unit",row.enemy.id):continue
+		_op_record(seat,"r102_ally_keep_support",row.enemy.id,row.actor.id)
+		return row.actor.id
+	return -1
+
 func _defend_home(seat:int,army:Array)->int:
 	var g=match_state
 	var p:Dictionary=g.players[seat]
@@ -250,7 +329,7 @@ func _defend_home(seat:int,army:Array)->int:
 					return selected.id
 		return super._defend_home(seat,army)
 	var threat:Dictionary=_r102_threatened_home_facility(seat,p)
-	if threat.is_empty():return -1
+	if threat.is_empty():return _r102_ally_keep_support(seat,p,army)
 	var protected_guard:int=int(retained_guards.get(seat,{}).get("guard",-1))
 	var supply_guard:int=int(supply[seat].guard)
 	# Same existing native home response radius of 18, now measured
@@ -1364,6 +1443,134 @@ func _r102_late_managed_replant(seat:int,p:Dictionary)->bool:
 		return true
 	return false
 
+# Mature R102 can exhaust all finite home material long BEFORE it
+# runs out of cash, leaving most villagers idle while a single farm
+# accumulates food. The old field<9 forestry and low-food farm gates
+# miss this case. Recover real production using actual idle home
+# workers, not artificial stock, new slots or a cheaper fee. Existing
+# inherited civic, defence, repair, two-farm/reseed rules stay first.
+func _r102_recover_idle_industry(seat:int,p:Dictionary)->bool:
+	var g=match_state
+	if _satellite_first_flag()!=0 or not _selected(seat) or p.age!=3 or p.age_ready>0 or p.guild_ready>0 or p.worker_ready>0:return false
+	if _home_enemy(seat,p) or satellite_expeditions.has(seat) or retained_guards.has(seat) or r165_plan.has(seat) or r102_tactical_reform.plans.has(seat):return false
+	if g.ticks<int(r102_late_wood_due.get(seat,0)):return false
+	var ordinary:Dictionary=_ordinary_goal(seat,p)
+	var field:int=int(ordinary.field)
+	if field<9 or field-_r165_guard_ids(seat).size()<4:return false
+	if _reserve_need(seat,p,field,_farm(p),g.siege_workshop(seat)).kind!="" or budget.get(seat,[0,0,0])!=[0,0,0]:return false
+	var seen:Dictionary=_visible_force(seat)
+	if seen.spear+seen.bow+seen.horse+seen.armour+seen.siege_crew>0:return false
+	if not _r359_active_repairs(seat,p).is_empty():return false
+	var ids:Array=_idle(seat,p)
+	if ids.size()<3:return false
+	var work:Dictionary=parallel_growth._stock(g,seat,p)
+	if work.active>g.worker_population(seat)-3:return false
+	# Before a new commitment, finish the last genuinely visible,
+	# unassigned finite home bundle even when it is below the inherited
+	# 32-unit sustainable-slot census. No route guessing across fog.
+	var tails:Array=[]
+	var finite:Array=[0,0,0]
+	for id:int in p.stocks:
+		var n:Dictionary=g.stock[id]
+		if n.source>=0 or n.has("farm_site") or n.has("woodlot_site"):continue
+		if not g._visible(seat,n.pos) or n.owner!=seat or n.kind<0 or n.kind>2:return false
+		finite[n.kind]+=int(n.left)
+		if n.left<=0 or n.left>=parallel_growth.MIN_STOCK_PER_SLOT or int(work.assigned.get(id,0))>0:continue
+		tails.append(n)
+	tails.sort_custom(func(x,y):return x.kind>y.kind if x.kind!=y.kind else x.id<y.id)
+	var probes:=0
+	for n:Dictionary in tails:
+		for id:int in ids:
+			if probes>=parallel_growth.MAX_GATHER_PROBES:break
+			probes+=1
+			if not g.gather(seat,id,n.id):continue
+			_op_record(seat,"r102_idle_home_tail_employment",n.id,id)
+			r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_CHECK_TICKS
+			return true
+		if probes>=parallel_growth.MAX_GATHER_PROBES:break
+	if finite[1]!=0 or finite[2]!=0:return false
+	var timber:Dictionary=_r186_visible_timber(seat,p)
+	if not timber.get("known",false) or timber.home_finite!=0 or timber.accessible_visible_neutral!=0:return false
+	# Real paid production and current visible ownership. If a farm is
+	# lost or unfinished, its existing native recovery takes precedence.
+	var farm_count:int=g.farm_count(seat)
+	if farm_count<1 or farm_count>2 or p.crop_delivered<=0:return false
+	var productive:=0
+	for i:int in g.sites.size():
+		var site:Dictionary=g.sites[i]
+		if site.owner!=seat or site.kind!="farm" or site.hp<=0.:continue
+		if not site.done or not g.site_footprint("farm",site.pos).all(func(q):return g.home_survey[seat].has(q) and g._visible(seat,q)):return false
+		var crop:int=site.get("crop",-1)
+		if crop<0 or not g._visible(seat,g.stock[crop].pos) or g.stock[crop].owner!=seat or int(g.stock[crop].get("produced",0))<=0:return false
+		if p.worker_ids.filter(func(id):var a:Dictionary=g.people[id];return a.hp>0. and a.mode=="gather" and a.job==crop and g._visible(seat,a.pos)).size()!=g.farm_capacity():return false
+		productive+=1
+	if productive!=farm_count:return false
+	var reserve:Array=_sum(_sum(ordinary.goal,g.WORKER_COST),g.unit_spec(ordinary.kind).cost)
+	var own:Dictionary=_current_force(seat,p)
+	if own.horse>=2:reserve=_sum(reserve,g.unit_spec("horse").cost)
+	# Restore wood before diverting real scarce building timber. Keep
+	# the next two genuine reseeds funded in addition to all above.
+	reserve=_sum(reserve,_sum(g.WOODLOT_REPLANT_COST,g.WOODLOT_REPLANT_COST))
+	var before:Array=g.bank(seat)
+	var plot:int=g.woodlot_site(seat)
+	if plot<0:
+		# Preserve established two-farm market/reinforcement policy;
+		# this is the actual one-farm severe-idle case it misses.
+		if farm_count!=1 or timber.actual_wood_cargo!=0 or not g.woodlot_available(seat):return false
+		var fee:Array=g.WOODLOT_SPEC.cost
+		reserve[1]=maxi(reserve[1],int(before[1]))
+		if not _afford(p,fee,reserve):return false
+		r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_CHECK_TICKS
+		if not _r186_try_plant(seat,p,ids,before,fee,reserve,{"field":field,"idle_home_workers":ids.size(),"r102_idle_industry":true,"finite":finite,"actual_visible_timber":timber}):return false
+		r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
+		return true
+	var site:Dictionary=g.sites[plot]
+	var mask:Array=g.site_footprint("woodlot",site.pos)
+	if site.owner!=seat or site.hp<=0. or mask.is_empty() or not mask.all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return false
+	if not site.done or not site.has("timber"):return false
+	var node:int=site.timber
+	if not g._visible(seat,g.stock[node].pos) or g.stock[node].owner!=seat:return false
+	if g.stock[node].left>0:
+		# Use a real productive existing paid plot before constructing any
+		# further industry. Native exclusivity/route owns the gather.
+		if not p.worker_ids.any(func(id):var a:Dictionary=g.people[id];return a.hp>0. and a.mode=="gather" and a.job==node):
+			for id:int in ids.slice(0,R186_FORESTRY_NATIVE_ATTEMPTS):
+				if not g.gather(seat,id,node):continue
+				_op_record(seat,"r102_idle_home_woodlot_employment",node,id)
+				r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_CHECK_TICKS
+				return true
+	if int(p.get("managed_wood_delivered",0))<=0:return false
+	if g.stock[node].left==0 and timber.actual_wood_cargo==0 and g.woodlot_replant_available(seat,plot):
+		var fee:Array=g.WOODLOT_REPLANT_COST
+		var seed_reserve:Array=reserve.duplicate()
+		seed_reserve[1]=maxi(seed_reserve[1],int(before[1]))
+		if not _afford(p,fee,seed_reserve):return false
+		r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_CHECK_TICKS
+		for id:int in ids.slice(0,R186_FORESTRY_NATIVE_ATTEMPTS):
+			if not g.replant_woodlot(seat,id,plot):continue
+			_r186_paid_forestry(seat,"r186_paid_woodlot_reseed",plot,id,before,fee,seed_reserve,{"field":field,"idle_home_workers":ids.size(),"r102_idle_industry":true,"finite":finite,"actual_visible_timber":timber},mask,int(g.stock[node].generation))
+			r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
+			return true
+		return false
+	# A second farm is useful even with a large food bank when a real
+	# visible paid market can exchange that surplus and idle residents
+	# have no remaining finite jobs. Require actual verified timber
+	# delivery first so the cost doesn't strand wood industry.
+	if farm_count!=1 or finite[0]!=0 or g.bank(seat)[0]<2*_need(seat,p)[0] or ids.size()<3:return false
+	var market:int=_owned_facility(seat,"market")
+	if market<0:return false
+	var m:Dictionary=g.sites[market]
+	if m.owner!=seat or m.kind!="market" or not m.done or m.hp<=0. or not g.site_footprint("market",m.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return false
+	var fee:Array=g.ESTATE_FARM_SPEC.cost
+	if not _afford(p,fee,reserve):return false
+	r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_CHECK_TICKS
+	var new_farm:int=_r102_second_farm_plot(seat,p,ids)
+	if new_farm<0:return false
+	_paid_civic(seat,"r102_paid_idle_market_farm",new_farm,before,fee)
+	_op_record(seat,"r102_paid_idle_market_farm",new_farm,g.sites[new_farm].builder)
+	r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
+	return true
+
 func _r102_late_force(seat:int,p:Dictionary)->bool:
 	var g=match_state
 	if _satellite_first_flag()!=0 or not _selected(seat) or p.age!=3 or p.age_ready>0 or p.guild_ready>0 or g.worker_population(seat)<8 or p.worker_ready>0:return false
@@ -1562,6 +1769,82 @@ func _r102_paid_research(seat:int,p:Dictionary)->bool:
 		return true
 	return false
 
+# Mature R102 already pays a native population system (14 soldiers,
+# +6 per actually completed house); the earlier field-12 policy was
+# just an emergency-budget limit. A proven productive Age III economy
+# can buy one more normal rank at a time after every existing decision.
+# One modest paid military house may enable a second pair; never fill
+# six housing bonuses on speculative income or alter native costs/caps.
+const R102_PAID_EXTENDED_FIELD:=16
+func _r102_paid_extended_force(seat:int,p:Dictionary)->bool:
+	var g=match_state
+	if _satellite_first_flag()!=0 or not _selected(seat) or p.age!=3 or p.age_ready>0 or p.guild_ready>0 or p.worker_ready>0 or g.worker_population(seat)<10:return false
+	if _home_enemy(seat,p) or satellite_expeditions.has(seat) or retained_guards.has(seat) or r165_plan.has(seat) or r102_tactical_reform.plans.has(seat) or not _r359_active_repairs(seat,p).is_empty():return false
+	var ordinary:Dictionary=_ordinary_goal(seat,p)
+	if ordinary.field<R102_ESTABLISHED_FIELD_CAP or ordinary.field>=R102_PAID_EXTENDED_FIELD or ordinary.field-_r165_guard_ids(seat).size()<8:return false
+	if _reserve_need(seat,p,ordinary.field,_farm(p),g.siege_workshop(seat)).kind!="" or budget.get(seat,[0,0,0])!=[0,0,0]:return false
+	var own:Dictionary=_current_force(seat,p)
+	var seen:Dictionary=_visible_force(seat)
+	if own.spear<2 or own.bow<2 or seen.spear+seen.bow+seen.horse+seen.armour+seen.siege_crew>0:return false
+	var work:Dictionary=parallel_growth._stock(g,seat,p)
+	if not _r102_established_food(seat,p,work) or work.active<5:return false
+	var timber:Dictionary=parallel_growth.r366_managed_timber(g,seat,p)
+	if timber.is_empty() or int(timber.remaining)<=0 or int(p.get("managed_wood_delivered",0))<g.WOODLOT_BATCH:return false
+	# No expanded field while any local paid construction, production,
+	# research, or immediate worker reserve has priority. The normal
+	# placement/native queues own all capacity and actual routes.
+	var hall:int=_owned_facility(seat,"barracks")
+	if hall<0:return false
+	var s:Dictionary=g.sites[hall]
+	if not s.done or not g._live_hall_site(s) or not g._visible(seat,s.pos) or not s.queue.is_empty():return false
+	var population:int=p.troop_ids.filter(func(id):return g.people[id].hp>0.).size()
+	for site:Dictionary in g.sites:
+		if site.owner!=seat or site.hp<=0.:continue
+		if not site.done or not site.queue.is_empty():return false
+	if not g.r401_research_jobs.get(seat,{}).is_empty():return false
+	var spear:Array=g.unit_spec("spear").cost
+	var bow:Array=g.unit_spec("bow").cost
+	var replacement:Array=[]
+	for k:int in 3:replacement.append(maxi(int(spear[k]),int(bow[k])))
+	var reserve:Array=_sum(_sum(replacement,replacement),_sum(g.CLAIM_PRICE,g.WORKER_COST))
+	if own.horse>=2:reserve=_sum(reserve,g.unit_spec("horse").cost)
+	reserve=_sum(reserve,_sum(g.WOODLOT_REPLANT_COST,g.WOODLOT_REPLANT_COST))
+	reserve[2]=maxi(int(reserve[2]),40) # retain actual iron even for ordinary infantry
+	var fee:Array=g.unit_spec(ordinary.kind).cost
+	var cap:int=g.troop_cap(seat)
+	if population<cap:
+		if not _afford(p,fee,reserve):return false
+		# Use existing exact paid-role receipt envelope (age, living
+		# ordinary field), rather than mutate the old field-12 schema.
+		if not _paid_role(seat,p,hall,ordinary.kind,{"age":3,"ordinary_field":ordinary.field}):return false
+		_op_record(seat,"r102_paid_extended_field",hall)
+		return true
+	if cap>=R102_PAID_EXTENDED_FIELD or g.housing_count(seat)>0 or population!=cap:return false
+	# Military housing is a genuine paid capacity investment, never
+	# counted before native completion, and only if we could already
+	# pay two additional ordinary infantry after the house as well as
+	# the complete replacement/worker/claim/two reseed reserve.
+	var cost:Array=g._building_spec("housing").cost
+	var protected:Array=_sum(reserve,_sum(replacement,replacement))
+	if not _afford(p,cost,protected):return false
+	var ids:Array=_idle(seat,p)
+	if ids.size()<2:return false
+	var before:Array=g.bank(seat)
+	var probes:=0
+	for offset:Vector2i in parallel_growth.R135_AXIAL_HOUSE_OFFSETS:
+		var q:Vector2i=p.entry+g.map.seat_local(offset,seat)
+		var mask:Array=g.site_footprint("housing",q)
+		if mask.size()!=13 or not mask.all(func(c):return g._visible(seat,c) and g.home_survey[seat].has(c)):continue
+		var id:int=ids[posmod(probes,ids.size())]
+		probes+=1
+		if g.build_open(seat,id,"housing",q):
+			var site:int=g.sites.size()-1
+			_paid_civic(seat,"r102_paid_military_housing",site,before,cost)
+			_op_record(seat,"r102_paid_military_housing",site,id)
+			return true
+		if probes>=parallel_growth.MAX_PLOT_PROBES:break
+	return false
+
 func _economy(seat:int,p:Dictionary)->void:
 	if not _r359_repair_scope(seat):
 		_r359_previous_economy(seat,p);return
@@ -1599,6 +1882,8 @@ func _economy(seat:int,p:Dictionary)->void:
 	if workers==_r186_worker_state(p) and _r359_active_repairs(seat,p).is_empty():
 		if _r102_second_farm(seat,p):return
 		if _r102_late_managed_replant(seat,p):return
+		if _r102_recover_idle_industry(seat,p):return
 		if _r102_late_wood(seat,p):return
 		if _r102_late_force(seat,p):return
-		_r102_paid_research(seat,p)
+		if _r102_paid_research(seat,p):return
+		_r102_paid_extended_force(seat,p)

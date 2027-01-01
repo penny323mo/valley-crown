@@ -167,6 +167,9 @@ func _stop_owned(seat:int):
 		if a.seat!=seat:continue
 		if not _counter_owned(a) or _stop_counter(seat,a):counter_active.erase(id)
 
+func _counter_escort_foe(seat:int,actor:Dictionary)->int:
+	return _enemy_near(seat,actor,actor.pos,4)
+
 func _escort_follow(seat:int,crew:Dictionary,army:Array):
 	var g=match_state
 	for a:Dictionary in army:
@@ -174,7 +177,7 @@ func _escort_follow(seat:int,crew:Dictionary,army:Array):
 		# Existing attack mode is not automatically a safe escort: a distant
 		# old keep/flag order can march away. Only current visible nearby
 		# ordinary enemy units are valid screening commands.
-		var foe:=_enemy_near(seat,a,a.pos,4)
+		var foe:=_counter_escort_foe(seat,a)
 		if foe>=0 and g.map.distance(g.people[foe].pos-crew.pos)<=4:
 			if not (a.mode=="attack" and a.attack.get("kind","")=="unit" and a.attack.get("id",-1)==foe):g.attack(seat,a.id,"unit",foe)
 			continue
@@ -243,7 +246,7 @@ func _counter_tower(seat:int,army:Array)->bool:
 		# No new advance while currently exposed to ordinary hostile military,
 		# or while an escort is still chasing an old unrelated goal.
 		_escort_follow(seat,crew,escort)
-		if _visible_military(seat,crew.pos,4)>0 or _enemy_near(seat,crew,crew.pos,2)>=0:
+		if _visible_military(seat,crew.pos,4)>0 or _crew_immediate_danger(seat,crew):
 			_stop_counter(seat,crew);counter_active.erase(crew.id);return true
 		var next:=_visible_step(seat,crew,chosen)
 		if next.is_empty():

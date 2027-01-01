@@ -12,6 +12,17 @@ const MODES:Dictionary={
 	4:{"count":4,"label":"2 對 2","detail":"四人木材前線 · 257 格 · 手動存檔紀錄","scene":HUB,"view":"res://frontier_r51_spacing_view.gd","model":"res://frontier_r50_timber_reserved_contacts_candidate.gd","geometry":"v15_civic_crossroads_4p_geometry_v1","identity":"v17_civic_crossroads_timber_model_4p_v1","width":257,"hex":false,"seed":1},
 	6:{"count":6,"label":"3 對 3","detail":"六人平行前線 · 六角地形 · 不儲存","scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","geometry":"v102_parallel_fronts_equal_neutral_geometry_v1","identity":"v102_parallel_fronts_equal_neutral_model_v1","width":337,"hex":true,"seed":6}
 }
+# Distinct private native mode key; actual player count remains six.
+# The normal 337 row, old save namespace and Web tables never admit it.
+const LARGE_MODE:=106
+const LARGE_SAVE_MODE:=107
+const LARGE_MANIFEST="res://candidate-layout-large-six-research.json"
+const LARGE_MANIFEST_SHA="7d1de790fb07c89bed840a3971fa4bbd5a51e44fa22f30a1f7925c00df50de57"
+const LARGE_NATIVE_ROW:Dictionary={"mode_key":LARGE_MODE,"count":6,"label":"大型六人戰場","detail":"廣域 389 格 · 私人原生 · 不儲存","scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","geometry":"vc_large_parallel_research_geometry_v1","identity":"vc_large_parallel_research_model_v1","width":389,"hex":true,"seed":6}
+const LARGE_SAVE_NATIVE_ROW:Dictionary={"mode_key":LARGE_SAVE_MODE,"count":6,"label":"大型六人戰場・存檔","detail":"廣域 389 格 · 私人原生 · 獨立核驗續玩","scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","geometry":"vc_large_parallel_research_geometry_v1","identity":"vc_large_parallel_research_model_v1","width":389,"hex":true,"seed":6}
+var large_native_current:=false
+var large_native_mode:=0
+
 # Existing default Web rows stay 2/4. The additional exact R218 row is
 # exposed only by this distinct source overlay + the sealed private build
 # argument and the actual packaged original R218 manifest digest.
@@ -33,10 +44,22 @@ func r272_private_six_requested()->bool:
 	return OS.has_feature("web") and r272_web_admission_ready and R272_WEB_ARG in OS.get_cmdline_user_args() and not R402Gate.ARG in OS.get_cmdline_user_args()
 func r402_private_six_requested()->bool:
 	return OS.has_feature("web") and r402_web_admission_ready and R402Gate.exact_args(OS.get_cmdline_user_args())
+func large_private_native_admitted()->bool:
+	return not OS.has_feature("web") and OS.get_cmdline_user_args()==PackedStringArray(["--vc-large-six-native-research"]) and FileAccess.file_exists(LARGE_MANIFEST) and FileAccess.get_sha256(LARGE_MANIFEST)==LARGE_MANIFEST_SHA and ResourceLoader.exists(LARGE_NATIVE_ROW.scene) and ResourceLoader.exists(LARGE_NATIVE_ROW.model)
+func large_save_native_admitted()->bool:
+	return NativeSixCheckpoint.new(true)._native_enabled() and FileAccess.file_exists(LARGE_MANIFEST) and FileAccess.get_sha256(LARGE_MANIFEST)==LARGE_MANIFEST_SHA and ResourceLoader.exists(LARGE_SAVE_NATIVE_ROW.scene) and ResourceLoader.exists(LARGE_SAVE_NATIVE_ROW.model)
+func large_native_route_mount_allowed(v:Node)->bool:
+	return r272_pending_count in [LARGE_MODE,LARGE_SAVE_MODE] and _admitted(r272_pending_count) and pending and current_count==4 and actual_source_view_id!=0 and _exact_view(v,_mode_row(r272_pending_count)) and v.title_active and not v.transition_pending
+func large_save_route_allowed(v:Node)->bool:
+	return large_save_native_admitted() and _exact_view(v,LARGE_SAVE_NATIVE_ROW) and ((pending and r272_pending_count==LARGE_SAVE_MODE and actual_source_view_id!=0 and current_count==4) or (not pending and large_native_mode==LARGE_SAVE_MODE and current_count==6))
 func _mode_row(count:int)->Dictionary:
+	if count==LARGE_MODE:return LARGE_NATIVE_ROW
+	if count==LARGE_SAVE_MODE:return LARGE_SAVE_NATIVE_ROW
 	if count==6 and r402_private_six_requested():return R402_WEB_ROW
 	return R272_BALANCED_WEB_ROW if count==6 and r272_private_six_requested() else MODES[count]
 func _admitted(count:int)->bool:
+	if count==LARGE_MODE:return large_private_native_admitted()
+	if count==LARGE_SAVE_MODE:return large_save_native_admitted()
 	if count==6 and (r272_private_six_requested() or r402_private_six_requested()):return true
 	var table:Dictionary=WEB_ADMITTED if OS.has_feature("web") else NATIVE_ADMITTED
 	return table.get(count,false)==true
@@ -60,6 +83,8 @@ func admitted_rows()->Array:
 			if count==2 and NativeDuelCheckpoint.enabled():copy.detail="雙人木材前線 · 197 格 · 手動存檔紀錄"
 			if count==6 and NativeSixCheckpoint.enabled():copy.detail="六人平行前線 · 六角地形 · 手動存檔紀錄"
 			rows.append(copy)
+	if large_private_native_admitted():rows.append(LARGE_NATIVE_ROW.duplicate(true))
+	if large_save_native_admitted():rows.append(LARGE_SAVE_NATIVE_ROW.duplicate(true))
 	return rows
 
 func _exact_view(v,row:Dictionary)->bool:
@@ -69,7 +94,7 @@ func _current_hub(v)->bool:
 	return _exact_view(v,MODES[4]) and v.title_active and not v.transition_pending and not v.lab_new_pending and not v.r148_continue_busy and not v.save_busy and is_instance_valid(v.lab_menu) and v.lab_menu.find_child("R118ReadOnlyRecordsModal",true,false)==null
 
 func request_mode(count:int,from_view:Node)->bool:
-	if pending or not _admitted(count) or not MODES.has(count) or not _current_hub(from_view):return false
+	if pending or not _admitted(count) or (not MODES.has(count) and count not in [LARGE_MODE,LARGE_SAVE_MODE]) or not _current_hub(from_view):return false
 	if count==4:
 		# Exactly existing direct native start flow, no reentry via router.
 		from_view.request_lab_new(4,true)
@@ -100,19 +125,21 @@ func _switch_mode(count:int,source_id:int):
 		if _current_hub(current):_unlock_failed_hub(current,"戰場未能載入")
 		return
 	await tree.scene_changed
-	_clear_route_observations(count)
+	_clear_route_observations(int(row.count))
 	var v:Node=tree.current_scene
 	if not pending or not _exact_view(v,row) or not v.title_active or v.transition_pending:
 		await _return_hub("戰場身份未能核對")
 		return
 	# Only exact native route's own entry method creates model, binds AI,
 	# constructs fog/UI, and starts simulation; never manufacture success.
-	v.request_lab_new(count,true)
+	v.request_lab_new(int(row.count),true)
 	for frame:int in range(120):
 		await tree.process_frame
 		if not _exact_view(v,row):break
 		if _actual_match(v,row):
-			current_count=count
+			current_count=int(row.count)
+			large_native_current=count in [LARGE_MODE,LARGE_SAVE_MODE]
+			large_native_mode=count if large_native_current else 0
 			pending=false
 			r272_pending_count=0
 			actual_source_view_id=0
@@ -122,7 +149,7 @@ func _switch_mode(count:int,source_id:int):
 				pending=true
 				await _return_hub("六人戰場未能解除輸入保護")
 				return
-			_publish_route_observation(count,true)
+			_publish_route_observation(int(row.count),true)
 			return
 		if frame>3 and v.title_active and not v.lab_new_pending and not v.transition_pending:break
 	await _return_hub("戰場未通過原生控制器核對")
@@ -140,6 +167,13 @@ func _actual_match(v,row:Dictionary)->bool:
 	if not is_same(v.bots.match_state,model) or v.bots.human_seat!=0 or model.home_food_handoff_seat!=0:return false
 	for seat:int in range(1,row.count):
 		if not v.bots._selected(seat):return false
+	# Independent native large row must be reached only from this exact
+	# title dispatch; no direct scene or other six-mode alias.
+	if row==LARGE_NATIVE_ROW:
+		if not large_private_native_admitted() or not model.large_identity() or v.session_seed!=6 or not ((pending and r272_pending_count==LARGE_MODE and current_count==4) or (not pending and large_native_mode==LARGE_MODE and current_count==6)):return false
+		if v.r_native_six_save_mode() or not is_instance_valid(v.pause_ui) or v.pause_ui.get_script().resource_path!="res://frontier_r46_parallel_fronts_pause.gd":return false
+	if row==LARGE_SAVE_NATIVE_ROW:
+		if not large_save_route_allowed(v) or not model.large_identity() or v.session_seed!=6 or not v.r_native_six_save_mode() or not v.r_native_large_save_mode() or not is_instance_valid(v.pause_ui) or v.pause_ui.get_script().resource_path!="res://frontier_native_six_manual_pause.gd" or not is_instance_valid(v.pause_ui.manual_button):return false
 	# Six Web must use the actual alternate identity and its real
 	# setup-only six-seat service proof, never the old R102 fallback.
 	if OS.has_feature("web") and row.count==6 and row.identity==R402Gate.MODEL_ID:
@@ -165,7 +199,7 @@ func r402_fresh_model_proof(v:Node)->Dictionary:
 	return R402Gate.actual_fresh_model_proof(v.sim)
 
 func return_from_confirmed_match(v:Node)->bool:
-	if pending or current_count not in [2,6] or not _actual_match(v,_mode_row(current_count)) or (not v.match_paused and v.sim.winner<0):return false
+	if pending or current_count not in [2,6] or not _actual_match(v,_mode_row(large_native_mode if large_native_current else current_count)) or (not v.match_paused and v.sim.winner<0):return false
 	pending=true;r272_pending_count=0
 	_return_hub.call_deferred("")
 	return true
@@ -186,6 +220,8 @@ func _return_hub(message:String):
 	if _exact_view(v,MODES[4]) and v.title_active and is_instance_valid(v.lab_status) and not message.is_empty():v.lab_status.text=message
 	pending=false
 	current_count=4
+	large_native_current=false
+	large_native_mode=0
 	actual_source_view_id=0
 	_publish_route_observation(4,false)
 
@@ -438,42 +474,53 @@ const NativeSixSlot=preload("res://frontier_native_six_manual_slot.gd")
 var native_six_resume_pending:=false
 var native_six_payload:Dictionary={}
 func native_six_route_allowed(v:Node)->bool:
-	return NativeSixCheckpoint.enabled() and _exact_view(v,MODES[6]) and ((not pending and current_count==6) or (pending and r272_pending_count==6 and actual_source_view_id!=0 and current_count==4))
-func _six_resume_source_valid(v:Node,source:Node)->bool:
-	return NativeSixCheckpoint.enabled() and _exact_view(v,MODES[4]) and current_count==4 and v.title_active and not v.transition_pending and not v.lab_new_pending and not v.r148_continue_busy and not v.save_busy and is_instance_valid(source) and source.get_script()!=null and source.get_script().resource_path=="res://frontier_r122_cinematic_direct_title.gd" and source.native_six_records_enabled() and source.owner_view==v and is_instance_valid(v.r118_title_records) and v.r118_title_records.get_parent()==source and is_instance_valid(v.lab_menu) and v.lab_menu.is_ancestor_of(source) and is_instance_valid(source.records_modal)
-func request_six_resume(v:Node,source:Node,id:String,sha:String,tick:int,modal_id:int,button_id:int)->bool:
-	if pending or not _admitted(6) or not _six_resume_source_valid(v,source) or not source.native_six_records.selection_matches(id,sha,tick,modal_id,button_id,false):return false
-	pending=true;r272_pending_count=6;actual_source_view_id=v.get_instance_id();native_six_resume_pending=true;native_six_payload.clear()
-	source.native_six_records.set_loading()
-	_finish_six_resume.call_deferred(source,id,sha,tick,modal_id,button_id,actual_source_view_id)
+	return not large_native_current and NativeSixCheckpoint.enabled() and _exact_view(v,MODES[6]) and ((not pending and current_count==6) or (pending and r272_pending_count==6 and actual_source_view_id!=0 and current_count==4))
+var native_six_resume_large:=false
+func _six_resume_source_valid(v:Node,source:Node,large:bool=false)->bool:
+	return (large_save_native_admitted() if large else NativeSixCheckpoint.enabled()) and _exact_view(v,MODES[4]) and current_count==4 and v.title_active and not v.transition_pending and not v.lab_new_pending and not v.r148_continue_busy and not v.save_busy and is_instance_valid(source) and source.get_script()!=null and source.get_script().resource_path=="res://frontier_r122_cinematic_direct_title.gd" and (source.native_large_records_enabled() if large else source.native_six_records_enabled()) and source.owner_view==v and is_instance_valid(v.r118_title_records) and v.r118_title_records.get_parent()==source and is_instance_valid(v.lab_menu) and v.lab_menu.is_ancestor_of(source) and is_instance_valid(source.records_modal)
+func request_six_resume(v:Node,source:Node,id:String,sha:String,tick:int,modal_id:int,button_id:int,large:bool=false)->bool:
+	var key:int=LARGE_SAVE_MODE if large else 6
+	if pending or not _admitted(key) or not _six_resume_source_valid(v,source,large):return false
+	var records=source.native_large_records if large else source.native_six_records
+	if not records.selection_matches(id,sha,tick,modal_id,button_id,false):return false
+	pending=true;r272_pending_count=key;actual_source_view_id=v.get_instance_id();native_six_resume_pending=true;native_six_resume_large=large;native_six_payload.clear()
+	records.set_loading()
+	_finish_six_resume.call_deferred(source,id,sha,tick,modal_id,button_id,actual_source_view_id,large)
 	return true
-func _six_resume_rejected(source):
-	pending=false;r272_pending_count=0;actual_source_view_id=0;native_six_resume_pending=false;native_six_payload.clear()
-	if is_instance_valid(source):source.native_six_records.restore_rejected()
-func _finish_six_resume(source,id:String,sha:String,tick:int,modal_id:int,button_id:int,source_id:int):
+func _six_resume_rejected(source,large:bool=false):
+	pending=false;r272_pending_count=0;actual_source_view_id=0;native_six_resume_pending=false;native_six_resume_large=false;native_six_payload.clear()
+	if is_instance_valid(source):
+		var records=source.native_large_records if large else source.native_six_records
+		records.restore_rejected()
+func _finish_six_resume(source,id:String,sha:String,tick:int,modal_id:int,button_id:int,source_id:int,large:bool=false):
 	await get_tree().process_frame
 	var current:Node=get_tree().current_scene
-	if not pending or not native_six_resume_pending or r272_pending_count!=6 or not _six_resume_source_valid(current,source) or actual_source_view_id!=source_id or current.get_instance_id()!=source_id or not source.native_six_records.selection_matches(id,sha,tick,modal_id,button_id,true):
-		_six_resume_rejected(source);return
-	var checked:Dictionary=NativeSixSlot.new().read_verified(id)
+	var key:int=LARGE_SAVE_MODE if large else 6
+	if not pending or not native_six_resume_pending or native_six_resume_large!=large or r272_pending_count!=key or not _six_resume_source_valid(current,source,large) or actual_source_view_id!=source_id or current.get_instance_id()!=source_id:
+		_six_resume_rejected(source,large);return
+	var records=source.native_large_records if large else source.native_six_records
+	if not records.selection_matches(id,sha,tick,modal_id,button_id,true):
+		_six_resume_rejected(source,large);return
+	var checked:Dictionary=NativeSixSlot.new(large).read_verified(id)
 	if not checked.ok or checked.sha256!=sha or checked.tick!=tick:
-		_six_resume_rejected(source);return
+		_six_resume_rejected(source,large);return
 	native_six_payload=checked
 	var tree:=get_tree()
-	if tree.change_scene_to_file(MODES[6].scene)!=OK:
-		_six_resume_rejected(source);return
+	var row:Dictionary=_mode_row(key)
+	if tree.change_scene_to_file(row.scene)!=OK:
+		_six_resume_rejected(source,large);return
 	await tree.scene_changed
 	_clear_route_observations(6)
 	var v:Node=tree.current_scene
-	var accepted:bool=native_six_route_allowed(v) and v.title_active and v.r_native_six_restore_from_router(self)
-	native_six_payload.clear();native_six_resume_pending=false
-	if not accepted or not _actual_match(v,MODES[6]) or not v.match_paused:
+	var accepted:bool=(large_save_route_allowed(v) if large else native_six_route_allowed(v)) and v.title_active and v.r_native_six_restore_from_router(self)
+	native_six_payload.clear();native_six_resume_pending=false;native_six_resume_large=false
+	if not accepted or not _actual_match(v,row) or not v.match_paused:
 		await _return_hub("未能恢復六人戰局｜存檔未改動")
 		return
-	current_count=6;pending=false;r272_pending_count=0;actual_source_view_id=0
+	current_count=6;large_native_current=large;large_native_mode=key if large else 0;pending=false;r272_pending_count=0;actual_source_view_id=0
 	_publish_route_observation(6,true)
 func take_six_resume_payload(v:Node)->Dictionary:
-	if not native_six_resume_pending or not pending or not native_six_route_allowed(v) or not v.title_active or native_six_payload.is_empty():return {}
+	if not native_six_resume_pending or not pending or not (large_save_route_allowed(v) if native_six_resume_large else native_six_route_allowed(v)) or not v.title_active or native_six_payload.is_empty():return {}
 	var clear=native_six_payload.duplicate()
 	native_six_payload.clear()
 	return clear

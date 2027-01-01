@@ -6,6 +6,15 @@ const CANDIDATE_ID := "v102_parallel_fronts_equal_neutral_geometry_v1"
 const MANIFEST_SHA := "c7fa574901421f4dfe15f4d37d30956362c8204cd01a8dc6625680ec69c441c2"
 const R218_ID="v218_parallel_fronts_equal_service_geometry_v1"
 const R218_MANIFEST_SHA="8ea6980ea1149125344aefafb012b066d59b30af3f8e9e660e813d1949c8eeaf"
+# Native-only separate large map, never inferred from width/default route.
+const LARGE_ID="vc_large_parallel_research_geometry_v1"
+const LARGE_MANIFEST_SHA="7d1de790fb07c89bed840a3971fa4bbd5a51e44fa22f30a1f7925c00df50de57"
+const LARGE_NATIVE_ARG="--vc-large-six-native-research"
+const LARGE_SAVE_NATIVE_ARG="--vc-large-six-native-save-research"
+static func large_save_native_requested()->bool:
+	return not OS.has_feature("web") and OS.get_cmdline_user_args()==PackedStringArray([LARGE_SAVE_NATIVE_ARG])
+static func large_native_requested()->bool:
+	return (not OS.has_feature("web") and OS.get_cmdline_user_args()==PackedStringArray([LARGE_NATIVE_ARG])) or large_save_native_requested()
 const R218_NATIVE_ARG="--r218-native-six-balanced-ore"
 static func r218_native_requested()->bool:
 	return not OS.has_feature("web") and R218_NATIVE_ARG in OS.get_cmdline_user_args()
@@ -69,15 +78,17 @@ func _insert_mask(mask:Array[Vector2i],owner_cells:Dictionary)->bool:
 func setup(count:int,requested_profile:String="compact",requested_resources:String="classic",requested_landscape:String="plain",requested_pattern:int=0,requested_layout_identity:String=LEGACY_LAYOUT)->bool:
 	candidate_ready=false
 	var alternate:bool=requested_layout_identity==R218_ID and r218_variant_requested()
-	if count!=6 or requested_profile!="stronghold" or requested_resources!="belt" or requested_landscape!="plain" or requested_pattern!=0 or (requested_layout_identity!=CANDIDATE_ID and not alternate):
+	var large:bool=requested_layout_identity==LARGE_ID and large_native_requested()
+	if count!=6 or requested_profile!="stronghold" or requested_resources!="belt" or requested_landscape!="plain" or requested_pattern!=0 or (requested_layout_identity!=CANDIDATE_ID and not alternate and not large):
 		return _abort("explicit R45 parallel-front source candidate identity required")
-	var path:String=get_script().resource_path.get_base_dir().path_join("candidate-layout-balanced-r218.json" if alternate else "candidate-layout-balanced-r102.json")
+	var path:String=get_script().resource_path.get_base_dir().path_join("candidate-layout-large-six-research.json" if large else ("candidate-layout-balanced-r218.json" if alternate else "candidate-layout-balanced-r102.json"))
 	var source:=FileAccess.get_file_as_string(path)
-	if source.sha256_text()!=(R218_MANIFEST_SHA if alternate else MANIFEST_SHA):return _abort("candidate manifest digest mismatch")
+	if source.sha256_text()!=(LARGE_MANIFEST_SHA if large else (R218_MANIFEST_SHA if alternate else MANIFEST_SHA)):return _abort("candidate manifest digest mismatch")
 	var decoded=JSON.parse_string(source)
 	if typeof(decoded)!=TYPE_DICTIONARY or decoded.get("schema","")!=requested_layout_identity:return _abort("candidate manifest schema mismatch")
 	var data:Dictionary=decoded
-	player_count=6;hex=true;radius=168;width=337;keep_radius=4;keep_entry_offset=5;yard_radius=4
+	player_count=6;hex=true;radius=194 if large else 168;width=2*radius+1;keep_radius=4;keep_entry_offset=5;yard_radius=4
+	if int(data.get("radius",-1))!=radius or int(data.get("map_size",-1))!=width:return _abort("candidate explicit dimensions")
 	# The inherited ring geometry methods are NOT supported by this identity.
 	base_ring=0;inner_ring=0;central_gate_half_width=0
 	mirror_layout_id=requested_layout_identity;profile_id=requested_profile;resource_profile=requested_resources;resource_pattern=0;landscape_profile=requested_landscape

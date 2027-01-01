@@ -116,7 +116,10 @@ static func play(view:Node3D, clip:String):
 
 static func update_troop(view:Node3D,u:Dictionary,world:Vector3):
 	if view.has_meta("mount_body"):
-		Mount.animate(view,motion(view,world),float(u.get("wait",0.0)))
+		var moving:bool=motion(view,world)
+		if u.get("r102_mount_frame_sample",false):
+			view.set_meta("r102_native_mount_motion",{"frame":Engine.get_process_frames(),"moving":moving})
+		Mount.animate(view,moving,float(u.get("wait",0.0)))
 		return
 	if not view.has_meta("rig_anim"):return
 	var speed_hint=motion(view,world)
@@ -133,9 +136,12 @@ static func update_labor(view:Node3D,p:Dictionary,world:Vector3):
 		# Preserve legacy builder mode exactly; only qualified farmer uses its
 		# genuine separately retargeted original repair action.
 		play(view,"repair" if view.has_meta("licensed_farmer") and p.get("repair_at_site",false) else "build");return
-	if motion(view,world):
+	# Always update actual render motion history, even when a scoped native
+	# path confirms locomotion between discrete simulation cell updates.
+	var render_motion:bool=motion(view,world)
+	if render_motion or p.get("ordered_motion",false):
 		play(view,"carry_walk" if p.carry>0.0 else "walk")
-	elif p.phase!="home" and p.load>0.0:
+	elif p.get("working_at_stock",p.phase!="home" and p.load>0.0):
 		play(view,"gather_food" if p.kind==0 else "gather_wood")
 	else:
 		play(view,"idle")

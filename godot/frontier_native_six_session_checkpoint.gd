@@ -27,12 +27,20 @@ const Tactical=preload("res://frontier_r66_tactical_regroup.gd")
 const Scope=preload("res://frontier_r46_parallel_fronts_scope.gd")
 const POLICY_FIELDS=["r165_plan","r165_next","r186_forestry_due","r186_forestry_cursor","r102_second_farm_due","r102_second_farm_cursor","r102_late_wood_due"]
 
-func _init():
-	codec=RegionalModelCodec.new()
+const LARGE_FORMAT="valley-crown-session-native-large-six-389-v1"
+const LARGE_KIND="native_parallel_large_6p_389_typed_v1"
+const LARGE_BUILD="native-large-six-389-typed-session-v1-"+RegionalModelCodec.LARGE_FOOTPRINT
+var _large_profile:=false
+func _init(large_profile:bool=false):
+	_large_profile=large_profile
+	codec=RegionalModelCodec.new(large_profile)
+func _wire_kind()->String:return LARGE_KIND if _large_profile else GuardedKind
+func _wire_format()->String:return LARGE_FORMAT if _large_profile else GuardedFormat
+func _wire_build()->String:return LARGE_BUILD if _large_profile else GuardedBuild
 func _kind(bot)->String:
-	return GuardedKind if bot is GuardedAI and bot.get_script()==GuardedAI else ""
+	return _wire_kind() if bot is GuardedAI and bot.get_script()==GuardedAI else ""
 func _profile(g,kind:String)->bool:
-	return kind==GuardedKind and codec._typed_scope(g)
+	return kind==_wire_kind() and codec._typed_scope(g)
 func _guard_active_proofs(bot)->Array:
 	# Historical telemetry is observational, not input. Retain one actual
 	# commitment proof for each outstanding guard, even between delivery
@@ -61,7 +69,7 @@ func _snapshot(bot,kind:String)->Dictionary:
 	d.r102_policy["local_siege_orders"]=bot.r102_local_siege_orders
 	return d
 func _validate(g,bot,d:Dictionary,kind:String)->bool:
-	if kind!=GuardedKind:return _bad("guarded_kind")
+	if kind!=_wire_kind():return _bad("guarded_kind")
 	var old:Dictionary=d.duplicate(true)
 	for field:String in ["retained_guards","guard_active_proofs","r102_policy"]:
 		if not old.has(field):return _bad("guarded_fields")
@@ -102,22 +110,22 @@ func _validate(g,bot,d:Dictionary,kind:String)->bool:
 		if row.guard!=event.guard or row.worker!=event.worker or row.flag!=event.flag or row.started>event.tick:return _bad("renewal_retained_link")
 	return true
 func _save_session(g,bot,seed:int,tx)->Dictionary:
-	if tx!=null or _kind(bot)!=GuardedKind or bot._sequential_scope!=-1 or bot._unified_economy_active or bot._unified_ordinary_resume or bot._doctrine_economy_active or bot._doctrine_ordinary_resume or not is_same(g,bot.match_state) or not _profile(g,GuardedKind) or bot.human_seat!=g.home_food_handoff_seat or not Scope.controller(g,bot) or seed!=6 or bot.r165_decision_seat!=-1 or not is_instance_valid(bot.r102_tactical_reform) or bot.r102_tactical_reform.get_script()!=Tactical or not is_same(bot.r102_tactical_reform.state,g) or bot.parallel_growth.get_script()!=GuardedAI.ParallelGrowth:return _fail("guarded_session_controller_scope")
+	if tx!=null or _kind(bot)!=_wire_kind() or bot._sequential_scope!=-1 or bot._unified_economy_active or bot._unified_ordinary_resume or bot._doctrine_economy_active or bot._doctrine_ordinary_resume or not is_same(g,bot.match_state) or not _profile(g,_wire_kind()) or bot.human_seat!=g.home_food_handoff_seat or not Scope.controller(g,bot) or seed!=6 or bot.r165_decision_seat!=-1 or not is_instance_valid(bot.r102_tactical_reform) or bot.r102_tactical_reform.get_script()!=Tactical or not is_same(bot.r102_tactical_reform.state,g) or bot.parallel_growth.get_script()!=GuardedAI.ParallelGrowth:return _fail("guarded_session_controller_scope")
 	error=""
 	if not _source_path_types(g):return _fail("guarded_session_source_path_types")
 	var m:Dictionary=_encode_model_for_session(g)
 	if not m.ok:return _fail("model_"+m.error)
 	codec.error="";codec.nodes=0
-	var a:Variant=codec._pack(_snapshot(bot,GuardedKind))
+	var a:Variant=codec._pack(_snapshot(bot,_wire_kind()))
 	if not codec.error.is_empty():return _fail("guarded_session_ai_"+codec.error)
-	var body:=JSON.stringify({"kind":GuardedKind,"seed":str(seed),"model":m.text,"ai":JSON.stringify(a)})
-	var text:=JSON.stringify({"format":GuardedFormat,"build":GuardedBuild,"body":body,"sha256":body.sha256_text()})
+	var body:=JSON.stringify({"kind":_wire_kind(),"seed":str(seed),"model":m.text,"ai":JSON.stringify(a)})
+	var text:=JSON.stringify({"format":_wire_format(),"build":_wire_build(),"body":body,"sha256":body.sha256_text()})
 	if text.to_utf8_buffer().size()>C.MAX_TEXT:return _fail("guarded_session_size")
 	var restored:Dictionary=_restore_session_checked(text,tx,g)
 	if not restored.ok:return _fail("guarded_session_roundtrip_"+restored.error)
-	if restored.seed!=seed or restored.kind!=GuardedKind or not codec._source_compare(restored.model,g,false).ok:return _fail("guarded_session_live_source")
+	if restored.seed!=seed or restored.kind!=_wire_kind() or not codec._source_compare(restored.model,g,false).ok:return _fail("guarded_session_live_source")
 	codec.error="";codec.nodes=0
-	var source_again:Variant=codec._pack(_snapshot(bot,GuardedKind))
+	var source_again:Variant=codec._pack(_snapshot(bot,_wire_kind()))
 	if not codec.error.is_empty() or JSON.stringify(source_again)!=JSON.stringify(a):return _fail("guarded_session_live_ai")
 	return {"ok":true,"text":text}
 # Internal serialization only: no successful session is emitted before both
@@ -130,24 +138,24 @@ func _encode_model_for_session(g)->Dictionary:
 	var packed:Variant=m._pack(m._encode_payload(g))
 	if not m.error.is_empty():return m._fail(m.error)
 	var payload:=JSON.stringify(packed)
-	var text:=JSON.stringify({"format":m.POCKET_FORMAT,"model":m.POCKET_MODEL,"map":m.POCKET_MAP,"footprint":m.POCKET_FOOTPRINT,"payload":payload,"sha256":payload.sha256_text()})
+	var text:=JSON.stringify({"format":m._wire_format(),"model":m._wire_model(),"map":m._wire_map(),"footprint":m._wire_footprint(),"payload":payload,"sha256":payload.sha256_text()})
 	if text.to_utf8_buffer().size()>m.MAX_TEXT:return m._fail("satellite_size")
 	return {"ok":true,"text":text}
 func _restore_session(text:String,tx)->Dictionary:
 	return _restore_session_checked(text,tx,null)
 func _restore_session_checked(text:String,tx,live_source)->Dictionary:
-	if tx!=null or OS.has_feature("web") or not OS.get_cmdline_user_args().is_empty():return _fail("guarded_session_witness_session")
+	if tx!=null or not codec._native_gate():return _fail("guarded_session_witness_session")
 	error=""
 	if not codec._json_safe(text,4):return _fail("guarded_session_limits")
 	var parser:=JSON.new()
 	if parser.parse(text)!=OK:return _fail("guarded_session_parse")
 	var env:Variant=parser.data
-	if not env is Dictionary or not _keys(env,["format","build","body","sha256"]) or env.format!=GuardedFormat or env.build!=GuardedBuild or not env.body is String or not env.sha256 is String or env.body.sha256_text()!=env.sha256 or JSON.stringify(env)!=text:return _fail("guarded_session_envelope")
+	if not env is Dictionary or not _keys(env,["format","build","body","sha256"]) or env.format!=_wire_format() or env.build!=_wire_build() or not env.body is String or not env.sha256 is String or env.body.sha256_text()!=env.sha256 or JSON.stringify(env)!=text:return _fail("guarded_session_envelope")
 	if not codec._json_safe(env.body,4) or parser.parse(env.body)!=OK:return _fail("guarded_session_body")
 	var body:Variant=parser.data
-	if not body is Dictionary or not _keys(body,["kind","seed","model","ai"]) or body.kind!=GuardedKind or not body.model is String or not body.ai is String or not codec._integer(body.seed) or JSON.stringify(body)!=env.body:return _fail("guarded_session_body_schema")
+	if not body is Dictionary or not _keys(body,["kind","seed","model","ai"]) or body.kind!=_wire_kind() or not body.model is String or not body.ai is String or not codec._integer(body.seed) or JSON.stringify(body)!=env.body:return _fail("guarded_session_body_schema")
 	var m:Dictionary=codec.restore_model(body.model)
-	if not m.ok or not _profile(m.get("model"),GuardedKind):return _fail("guarded_session_model")
+	if not m.ok or not _profile(m.get("model"),_wire_kind()):return _fail("guarded_session_model")
 	var g=m.model
 	if live_source!=null and not codec._source_compare(g,live_source,false).ok:return _fail("guarded_session_model_source")
 	if not codec._json_safe(body.ai,C.MAX_DEPTH*3) or parser.parse(body.ai)!=OK or JSON.stringify(parser.data)!=body.ai:return _fail("guarded_session_ai_parse")
@@ -157,7 +165,7 @@ func _restore_session_checked(text:String,tx,live_source)->Dictionary:
 	var seed:=int(body.seed)
 	if seed!=6 or d.human!=0:return _fail("r102_seed_or_human")
 	var bot=GuardedAI.new(g,d.human,seed)
-	if not _validate(g,bot,d,GuardedKind):return _fail(error)
+	if not _validate(g,bot,d,_wire_kind()):return _fail(error)
 	if not _restore_path_types(g,d.model_typed_paths):return _fail("guarded_session_path_reconstruction")
 	bot.next_tick=d.next_tick;bot.plans=d.plans;bot.campaigns=d.campaigns;bot.supply=d.supply
 	bot.budget=d.budget;bot.committed=d.committed;bot.observed_orders=d.observed_orders;bot.campaign_orders=d.campaign_orders
@@ -188,9 +196,9 @@ func _restore_session_checked(text:String,tx,live_source)->Dictionary:
 	bot.r102_tactical_reform.cooldown=d.r102_policy.tactical_cooldown
 	bot.r102_local_siege_orders=d.r102_policy.local_siege_orders
 	codec.error="";codec.nodes=0
-	var again:Variant=codec._pack(_snapshot(bot,GuardedKind))
+	var again:Variant=codec._pack(_snapshot(bot,_wire_kind()))
 	if not codec.error.is_empty() or JSON.stringify(again)!=body.ai:return _fail("guarded_session_reencode")
-	return {"ok":true,"model":g,"bot":bot,"kind":GuardedKind,"seed":seed}
+	return {"ok":true,"model":g,"bot":bot,"kind":_wire_kind(),"seed":seed}
 
 
 # All persistent native R102 policy inputs, distinct from per-call scratch

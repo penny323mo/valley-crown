@@ -5,6 +5,12 @@ extends "res://frontier_v35_civic_crossroads_food_access_match.gd"
 const ParallelMap=preload("res://frontier_v45_civic_parallel_fronts_geometry_candidate.gd")
 const PARALLEL_MODEL_PROFILE:="v102_parallel_fronts_equal_neutral_model_profile_v1"
 const PARALLEL_MODEL_ID:="v102_parallel_fronts_equal_neutral_model_v1"
+const LARGE_MODEL_ID="vc_large_parallel_research_model_v1"
+const LARGE_MODEL_PROFILE="vc_large_parallel_research_model_profile_v1"
+static func large_native_requested()->bool:return ParallelMap.large_native_requested()
+static func large_save_native_requested()->bool:return ParallelMap.large_save_native_requested()
+func large_identity()->bool:
+	return large_native_requested() and open_identity==LARGE_MODEL_ID and development_profile==LARGE_MODEL_PROFILE and map!=null and map.get_script()==ParallelMap and map.candidate_ready and map.mirror_layout_id==ParallelMap.LARGE_ID and map.radius==194 and map.width==389 and map.hex
 const R218_MODEL_ID="v218_parallel_fronts_equal_service_model_v1"
 var r218_access_evidence:Dictionary={}
 static func r218_native_requested()->bool:return ParallelMap.r218_native_requested()
@@ -13,7 +19,7 @@ static func r272_web_requested()->bool:return ParallelMap.r272_web_requested()
 func r218_identity()->bool:
 	return r218_variant_requested() and open_identity==R218_MODEL_ID and map.get_script()==ParallelMap and map.candidate_ready and map.mirror_layout_id==ParallelMap.R218_ID
 func parallel_identity_matches()->bool:
-	return (open_identity==PARALLEL_MODEL_ID and map.get_script()==ParallelMap and map.candidate_ready and map.mirror_layout_id==ParallelMap.CANDIDATE_ID) or r218_identity()
+	return (open_identity==PARALLEL_MODEL_ID and map.get_script()==ParallelMap and map.candidate_ready and map.mirror_layout_id==ParallelMap.CANDIDATE_ID) or r218_identity() or large_identity()
 const PARALLEL_JOBS:=[0,0,1,4,2,5,3]
 const NEUTRAL_NODES:=49
 
@@ -32,7 +38,8 @@ func _parallel_abort(reason_text:String)->bool:
 
 func setup(count:int,profile:String="classic",map_profile:String="compact",resource_profile:String="classic",landscape_profile:String="plain",requested_settlement:String="classic",map_pattern:int=0,requested_development:String="standard",requested_layout_identity:String=Layout.LEGACY_LAYOUT)->bool:
 	var alternate:bool=requested_layout_identity==R218_MODEL_ID and r218_variant_requested()
-	if count!=6 or (requested_layout_identity!=PARALLEL_MODEL_ID and not alternate) or requested_development!=PARALLEL_MODEL_PROFILE or profile!="grand_estates_realm" or map_profile!="stronghold" or resource_profile!="belt" or landscape_profile!="plain" or requested_settlement!=VALLEY_COMPACT_HALL_COMBAT or map_pattern!=0:return false
+	var large:bool=requested_layout_identity==LARGE_MODEL_ID and large_native_requested()
+	if count!=6 or (requested_layout_identity!=PARALLEL_MODEL_ID and not alternate and not large) or requested_development!=(LARGE_MODEL_PROFILE if large else PARALLEL_MODEL_PROFILE) or profile!="grand_estates_realm" or map_profile!="stronghold" or resource_profile!="belt" or landscape_profile!="plain" or requested_settlement!=VALLEY_COMPACT_HALL_COMBAT or map_pattern!=0:return false
 	r218_access_evidence.clear()
 	_r401_reset_research()
 	open_ready=false;open_identity="";open_failure=""
@@ -41,7 +48,7 @@ func setup(count:int,profile:String="classic",map_profile:String="compact",resou
 	satellite_ready=false;satellite_layout_identity="";satellite_fields.clear()
 	_roster_boot=false;_doctrine_initializing=false;_fortified_initializing=false
 	var candidate:=ParallelMap.new()
-	if not candidate.setup(count,map_profile,resource_profile,landscape_profile,map_pattern,ParallelMap.R218_ID if alternate else ParallelMap.CANDIDATE_ID):return _parallel_abort("parallel geometry: "+candidate.geometry_error)
+	if not candidate.setup(count,map_profile,resource_profile,landscape_profile,map_pattern,ParallelMap.LARGE_ID if large else (ParallelMap.R218_ID if alternate else ParallelMap.CANDIDATE_ID)):return _parallel_abort("parallel geometry: "+candidate.geometry_error)
 	map=candidate
 	_doctrine_initializing=true
 	var ok:=_allocate_parallel(count,profile,requested_settlement,requested_development)
@@ -73,7 +80,7 @@ func setup(count:int,profile:String="classic",map_profile:String="compact",resou
 	return true
 
 func openlands_enabled()->bool:
-	return open_ready and parallel_identity_matches() and players.size()==6 and development_profile==PARALLEL_MODEL_PROFILE and economy_profile=="grand_estates_realm" and victory_profile=="conquest" and map.profile_id=="stronghold" and map.resource_profile=="belt" and map.landscape_profile=="plain" and map.resource_pattern==0 and valley_compact_hall_combat_enabled()
+	return open_ready and parallel_identity_matches() and players.size()==6 and (development_profile==PARALLEL_MODEL_PROFILE or large_identity()) and economy_profile=="grand_estates_realm" and victory_profile=="conquest" and map.profile_id=="stronghold" and map.resource_profile=="belt" and map.landscape_profile=="plain" and map.resource_pattern==0 and valley_compact_hall_combat_enabled()
 
 func satellite_enabled()->bool:
 	return satellite_ready and satellite_layout_identity==open_identity+"-fields" and doctrine_enabled() and satellite_fields.size()==NEUTRAL_NODES
@@ -173,8 +180,8 @@ func _allocate_parallel(count:int,profile:String,requested_settlement:String,req
 			objective_ids.append(objective)
 			route_lengths.append(path.size()-1)
 			for id:int in outposts[objective].stocks:route_total[stock[id].kind]+=stock[id].left
-		if route_lengths!=[46,65,70] or route_total!=[690,780,255]:return false
-	roster_plan={"plan_id":(R218_MODEL_ID if map.mirror_layout_id==ParallelMap.R218_ID else PARALLEL_MODEL_ID)+"-opening","seats":map.opening_roster.duplicate(true)}
+		if route_lengths!=([57,77,82] if map.mirror_layout_id==ParallelMap.LARGE_ID else [46,65,70]) or route_total!=[690,780,255]:return false
+	roster_plan={"plan_id":(LARGE_MODEL_ID if map.mirror_layout_id==ParallelMap.LARGE_ID else (R218_MODEL_ID if map.mirror_layout_id==ParallelMap.R218_ID else PARALLEL_MODEL_ID))+"-opening","seats":map.opening_roster.duplicate(true)}
 	return true
 
 # Setup-only actual native BFS and actual satellite contact ring, never

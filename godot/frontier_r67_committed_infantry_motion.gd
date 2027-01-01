@@ -3,6 +3,7 @@ extends RefCounted
 ## No new hit calculation, target selection, order, damage, path, save or death.
 const Units=preload("res://frontier_units.gd")
 const Visibility=preload("res://frontier_v9_bounded_visible_combat.gd")
+const SixScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
 const META="r67_committed_infantry_presenter"
 const POSE="r67_current_infantry_pose"
 const MAX_LATE_TICKS=2
@@ -13,6 +14,12 @@ var events:Dictionary={}
 static func scope(host)->bool:
  if host==null or host.get_script()==null or host.sim==null or host.title_active or host.staff_overview or host.transition_pending or host.match_paused or host.orientation_suspended or host.seat!=0 or host.sim.winner>=0:return false
  var path:String=host.get_script().resource_path
+ # The exact default native six-player R102 already emits committed
+ # infantry HP events through the unchanged authoritative parent. Reuse
+ # the existing original clip controller, not the cooldown approximation.
+ # Private R218, Web and all historic route admissions remain unchanged.
+ if path==SixScope.VIEW_PATH:
+  return not OS.has_feature("web") and SixScope.active_view(host) and host.sim.open_identity==SixScope.Model.PARALLEL_MODEL_ID and not host.sim.r218_identity() and not host.match_menu_open() and not host.expanded_map_open()
  if path not in ["res://frontier_r51_spacing_view.gd","res://frontier_v37_food_access_view.gd"]:return false
  return host.sim.players.size()==(4 if path.ends_with("r51_spacing_view.gd") else 6) and host._lab_scope() and not host.match_menu_open() and not host.expanded_map_open()
 
@@ -44,7 +51,14 @@ func prune(tick:int):
   if tick-int(events[id].tick)>MAX_LATE_TICKS:events.erase(id)
 
 static func visible_actor(host,a:Dictionary,view:Node3D)->bool:
- return not a.is_empty() and a.get("kind") in ["spear","bow"] and float(a.get("hp",0.))>0. and is_instance_valid(view) and view.is_visible_in_tree() and host.visible_now(a.pos) and host.sim._visible(host.seat,a.pos)
+ var shown:bool=not a.is_empty() and a.get("kind") in ["spear","bow"] and float(a.get("hp",0.))>0. and is_instance_valid(view) and view.is_visible_in_tree() and host.visible_now(a.pos)
+ if not shown:return false
+ # On the new exact native six route a living owned actor is itself an
+ # authoritative radius-eight sight source, so its own current cell does
+ # not require another all-population native visibility scan per frame.
+ # Every other actor and all target-facing queries retain both authorities.
+ if host.get_script().resource_path==SixScope.VIEW_PATH and not OS.has_feature("web") and host.sim.open_identity==SixScope.Model.PARALLEL_MODEL_ID and not host.sim.r218_identity() and a.seat==host.seat and host.sim._live(a.seat):return true
+ return host.sim._visible(host.seat,a.pos)
 
 static func supported(view:Node3D,a:Dictionary)->bool:
  if not Visibility.supported(view,a):return false

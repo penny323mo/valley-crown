@@ -4,10 +4,14 @@ extends RefCounted
 ## player title remains one original request_lab_new(4,true) action.
 const ROUTER_PATH="/root/R121NativeMatchRouter"
 const ROUTER_SCRIPT="res://frontier_r121_native_match_router.gd"
+const LARGE_MODE:=106
+const LARGE_SAVE_MODE:=107
 const EXPECTED:Dictionary={
 	2:{"scene":"res://frontier_r62_duel_art_view.tscn","view":"res://frontier_r62_duel_art_view.gd","model":"res://frontier_v17_civic_crossroads_timber_match.gd","width":197,"hex":false,"geometry":"v15_civic_crossroads_2p_geometry_v1","identity":"v17_civic_crossroads_timber_model_2p_v1","seed":2,"label":"1 對 1"},
 	4:{"scene":"res://frontier_r51_spacing_view.tscn","view":"res://frontier_r51_spacing_view.gd","model":"res://frontier_r50_timber_reserved_contacts_candidate.gd","width":257,"hex":false,"geometry":"v15_civic_crossroads_4p_geometry_v1","identity":"v17_civic_crossroads_timber_model_4p_v1","seed":1,"label":"2 對 2"},
-	6:{"scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","width":337,"hex":true,"geometry":"v102_parallel_fronts_equal_neutral_geometry_v1","identity":"v102_parallel_fronts_equal_neutral_model_v1","seed":6,"label":"3 對 3"}
+	6:{"scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","width":337,"hex":true,"geometry":"v102_parallel_fronts_equal_neutral_geometry_v1","identity":"v102_parallel_fronts_equal_neutral_model_v1","seed":6,"label":"3 對 3"},
+	LARGE_MODE:{"mode_key":LARGE_MODE,"count":6,"scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","width":389,"hex":true,"geometry":"vc_large_parallel_research_geometry_v1","identity":"vc_large_parallel_research_model_v1","seed":6,"label":"大型六人戰場"},
+	LARGE_SAVE_MODE:{"mode_key":LARGE_SAVE_MODE,"count":6,"scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","width":389,"hex":true,"geometry":"vc_large_parallel_research_geometry_v1","identity":"vc_large_parallel_research_model_v1","seed":6,"label":"大型六人戰場・存檔"}
 }
 var title_ref:WeakRef
 var rows:Dictionary={}
@@ -16,6 +20,12 @@ var chosen:int=4
 var layout_visible:=false
 var geometry_hold:=false
 var last_dispatch_count:int=0
+var large_map_authenticated:=false
+func mode_keys()->Array[int]:
+	var keys:Array[int]=[2,4,6]
+	if rows.has(LARGE_MODE):keys.append(LARGE_MODE)
+	if rows.has(LARGE_SAVE_MODE):keys.append(LARGE_SAVE_MODE)
+	return keys
 
 # The atlas is native Control drawing, not a screenshot. Two/four use
 # labelled team formation only. Six uses authenticated authored static keep
@@ -139,6 +149,37 @@ func _r306_map_data()->Dictionary:
 	r313_map_source_reason="exact_source_verified"
 	return {"positions":positions,"flags":flags}
 
+# Separate authenticated large-map static schematic. No live state, no
+# substitute of old 337 map or synthetic authored positions.
+func _large_map_data()->Dictionary:
+	large_map_authenticated=false
+	var key:int=LARGE_MODE if rows.has(LARGE_MODE) else LARGE_SAVE_MODE
+	if not rows.has(key):return {}
+	var path:="res://candidate-layout-large-six-research.json"
+	if FileAccess.get_sha256(path)!="7d1de790fb07c89bed840a3971fa4bbd5a51e44fa22f30a1f7925c00df50de57":return {}
+	var raw:Variant=JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not raw is Dictionary or raw.get("schema")!=rows[key].geometry or raw.get("model_identity")!=rows[key].identity or raw.get("map_size")!=389 or raw.get("radius")!=194 or not raw.get("seats") is Array or raw.seats.size()!=6 or not raw.get("flags") is Array or raw.flags.size()!=7:return {}
+	var positions:Array=[];var flags:Array=[];var seats:Dictionary={};var keep_cells:Dictionary={};var flag_cells:Dictionary={};var team_count:=[0,0]
+	for r:Variant in raw.seats:
+		if not r is Dictionary or not _r313_integral(r.get("seat"),0,5) or not _r313_integral(r.get("team"),0,1) or not _large_cell(r.get("keep")):return {}
+		var id:int=int(r.seat);var team:int=int(r.team)
+		var c:=Vector2i(int(r.keep[0]),int(r.keep[1]))
+		if seats.has(id) or keep_cells.has(c):return {}
+		seats[id]=true;keep_cells[c]=true;team_count[team]+=1
+		positions.append({"at":Vector2(float(c.x)+float(c.y)*.5,float(c.y)*.8660254)/194.,"team":team})
+	if team_count!=[3,3]:return {}
+	for q:Variant in raw.flags:
+		if not _large_cell(q):return {}
+		var c:=Vector2i(int(q[0]),int(q[1]))
+		if flag_cells.has(c):return {}
+		flag_cells[c]=true
+		flags.append(Vector2(float(c.x)+float(c.y)*.5,float(c.y)*.8660254)/194.)
+	large_map_authenticated=true
+	return {"positions":positions,"flags":flags}
+
+func _large_cell(raw:Variant)->bool:
+	return raw is Array and raw.size()==2 and _r313_integral(raw[0],-194,194) and _r313_integral(raw[1],-194,194) and absi(int(raw[0])+int(raw[1]))<=194
+
 func _r306_label(t,host:Control,text:String,color:Color)->Label:
 	var l:=Label.new();t.locale.label(l);l.text=text;l.horizontal_alignment=HORIZONTAL_ALIGNMENT_LEFT;l.vertical_alignment=VERTICAL_ALIGNMENT_CENTER
 	l.clip_text=true;l.mouse_filter=Control.MOUSE_FILTER_IGNORE;l.add_theme_color_override("font_color",color);host.add_child(l)
@@ -147,6 +188,7 @@ func _r306_label(t,host:Control,text:String,color:Color)->Label:
 # This label reports the existing capability, never implies a slot exists.
 func _r345_save_indicator(count:int)->String:
 	var t=_title()
+	if count==LARGE_SAVE_MODE and rows.has(count):return "核驗續玩"
 	if count in [2,6] and not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty():return "核驗續玩"
 	if count!=4:return "不儲存"
 	if is_instance_valid(t) and t.r148_feature():return "核驗續玩"
@@ -154,6 +196,7 @@ func _r345_save_indicator(count:int)->String:
 
 func _r345_idle_status(count:int)->String:
 	var t=_title()
+	if count==LARGE_SAVE_MODE and rows.has(count):return "暫停時手動存檔 · 核驗後續玩"
 	if count in [2,6] and not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty():return "暫停時手動存檔 · 核驗後續玩"
 	if count!=4:return "本局不設存檔 · 返回主選單即結束"
 	if is_instance_valid(t) and t.r148_feature():return "暫停時手動存檔 · 核驗後續玩"
@@ -164,7 +207,8 @@ func _r345_is_idle(text:String)->bool:
 
 func _r306_mount_cards(t):
 	var map_data:=_r306_map_data()
-	for count:int in [2,4,6]:
+	var large_data:=_large_map_data()
+	for count:int in mode_keys():
 		var card:Control=buttons.get(count)
 		if card==null:
 			var locked:=Panel.new();locked.name="R306UnavailableMode"+str(count);locked.mouse_filter=Control.MOUSE_FILTER_IGNORE
@@ -182,14 +226,15 @@ func _r306_mount_cards(t):
 			btn.add_theme_stylebox_override("pressed",t._button_style(Color("#334934f7"),Color("#e8c982")))
 		card.hide()
 		r306_cards[count]=card
-		var atlas:=ModeAtlas.new();atlas.name="R306StaticModeAtlas";atlas.mouse_filter=Control.MOUSE_FILTER_IGNORE;atlas.seat_count=count;atlas.hex_shape=count==6
+		var atlas:=ModeAtlas.new();atlas.name="R306StaticModeAtlas";atlas.mouse_filter=Control.MOUSE_FILTER_IGNORE;atlas.seat_count=6 if count in [LARGE_MODE,LARGE_SAVE_MODE] else count;atlas.hex_shape=count in [6,LARGE_MODE,LARGE_SAVE_MODE]
 		if count==6 and r306_map_source_authenticated:atlas.authored_positions=map_data.positions;atlas.authored_flags=map_data.flags
+		if count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated:atlas.authored_positions=large_data.positions;atlas.authored_flags=large_data.flags
 		card.add_child(atlas);r306_atlas[count]=atlas
-		var name:String="雙人木材前線" if count==2 else ("四人木材前線" if count==4 else ("均衡鐵礦前線" if rows.has(6) and rows[6].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "六人平行前線"))
-		var spec:String=("%d 格 · %d 名電腦"%[rows[count].width,count-1]) if rows.has(count) else "未開放"
+		var name:String="私人原生 · 大型 3 對 3" if count in [LARGE_MODE,LARGE_SAVE_MODE] else ("雙人木材前線" if count==2 else ("四人木材前線" if count==4 else ("均衡鐵礦前線" if rows.has(6) and rows[6].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "六人平行前線")))
+		var spec:String=("%d 格 · %d 名電腦"%[rows[count].width,rows[count].count-1]) if rows.has(count) else "未開放"
 		var save:String=_r345_save_indicator(count)
 		var state:String="未開放" if not rows.has(count) else ("已選" if count==chosen else "可開始")
-		r306_card_labels[count]=[_r306_label(t,card,EXPECTED[count].label,Color("#f3dfae")),_r306_label(t,card,name,Color("#e0e6d6")),_r306_label(t,card,spec,Color("#bdc6af")),_r306_label(t,card,save+" · "+state if rows.has(count) else state,Color("#d3b77a")),_r306_label(t,card,"主城與據點示意" if count==6 and r306_map_source_authenticated else "隊伍編制示意",Color("#b3c0ab"))]
+		r306_card_labels[count]=[_r306_label(t,card,EXPECTED[count].label,Color("#f3dfae")),_r306_label(t,card,name,Color("#e0e6d6")),_r306_label(t,card,spec,Color("#bdc6af")),_r306_label(t,card,save+" · "+state if rows.has(count) else state,Color("#d3b77a")),_r306_label(t,card,"主城與據點示意" if (count==6 and r306_map_source_authenticated) or (count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated) else "隊伍編制示意",Color("#b3c0ab"))]
 
 func _r306_refresh_cards():
 	for count:int in r306_card_labels:
@@ -198,15 +243,17 @@ func _r306_refresh_cards():
 		labels[0].add_theme_color_override("font_color",Color("#ffe2a0") if count==chosen else Color("#ddd4b4"))
 
 func r306_layout_spec(width:float,height:float,minimum:float,gap:float,force_single:=false)->Dictionary:
-	var columns:int=3 if not force_single and width>=3.*maxf(minimum,172.)+gap*2. else 1
+	var cards:int=mode_keys().size()
+	var columns:int=cards if not force_single and width>=float(cards)*maxf(minimum,172.)+gap*float(cards-1) else 1
+	if cards==4 and columns==1 and width>=2.*maxf(minimum,172.)+gap:columns=2
 	var cell_w:float=(width-gap*float(columns-1))/columns
-	var normal_h:float=maxf(minimum,(222. if columns==3 else 136.)*r306_text_scale)
-	var rows_n:int=1 if columns==3 else 3
+	var normal_h:float=maxf(minimum,(222. if columns>2 else 136.)*r306_text_scale)
+	var rows_n:int=ceili(float(cards)/float(columns))
 	var per_row:float=(height-gap*float(rows_n-1))/float(rows_n)
-	var compact:bool=per_row<maxf(minimum,(172. if columns==3 else 116.)*r306_text_scale)
+	var compact:bool=per_row<maxf(minimum,(172. if columns>2 else 116.)*r306_text_scale)
 	var card_h:float=minf(per_row,maxf(minimum,70.*r306_text_scale)) if compact else minf(normal_h,per_row)
 	var total:float=card_h*rows_n+gap*float(rows_n-1)
-	return {"columns":columns,"card_height":card_h,"total":total,"compact":compact,"fits":cell_w>=maxf(minimum,172. if columns==3 else 182.) and card_h>=minimum and total<=height}
+	return {"columns":columns,"card_height":card_h,"total":total,"compact":compact,"fits":cell_w>=maxf(minimum,172. if columns>1 else 182.) and card_h>=minimum and total<=height}
 
 func _r316_line_width(label:Label)->float:
 	var font:Font=label.get_theme_font("font")
@@ -227,10 +274,10 @@ const R323_ATLAS_MIN_WIDTH:=37.
 const R323_ATLAS_MIN_HEIGHT:=30.
 
 func _r323_atlas_source_kind(count:int)->String:
-	return "authenticated_static_keep_and_objective_positions" if count==6 and r306_map_source_authenticated else "team_formation_only"
+	return "authenticated_static_keep_and_objective_positions" if (count==6 and r306_map_source_authenticated) or (count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated) else "team_formation_only"
 
 func _r323_set_caption(label:Label,count:int):
-	label.text="主城與據點示意" if count==6 and r306_map_source_authenticated else "隊伍編制示意"
+	label.text="主城與據點示意" if (count==6 and r306_map_source_authenticated) or (count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated) else "隊伍編制示意"
 
 func _r323_clear_native_button_ink(b:Button):
 	for key:String in ["font_color","font_hover_color","font_pressed_color","font_hover_pressed_color","font_focus_color","font_disabled_color","font_outline_color"]:b.add_theme_color_override(key,Color.TRANSPARENT)
@@ -265,8 +312,8 @@ func r318_place_rail(t,area:Rect2,row_h:float,gap:float,minimum:float,safe:Rect2
 	r318_rail_active=true;layout_visible=true;geometry_hold=false;r306_columns=1;r306_compact=false
 	r323_atlas_geometry.clear()
 	var rects:Array[Rect2]=[]
-	for index:int in range(3):
-		var count:int=[2,4,6][index]
+	for index:int in range(mode_keys().size()):
+		var count:int=mode_keys()[index]
 		var card:Control=r306_cards[count]
 		var x:float=area.position.x;var y:float=area.position.y+index*(row_h+gap)
 		card.show()
@@ -329,8 +376,8 @@ func r306_place(t,area:Rect2,spec:Dictionary,gap:float,minimum:float,safe:Rect2)
 	var card_w:float=(area.size.x-gap*float(r306_columns-1))/r306_columns
 	var card_h:float=spec.card_height
 	var rects:Array[Rect2]=[]
-	for index:int in range(3):
-		var count:int=[2,4,6][index]
+	for index:int in range(mode_keys().size()):
+		var count:int=mode_keys()[index]
 		var card:Control=r306_cards[count]
 		card.visible=layout_visible
 		if not layout_visible:continue
@@ -356,14 +403,14 @@ func r306_place(t,area:Rect2,spec:Dictionary,gap:float,minimum:float,safe:Rect2)
 			var state_h:float=_r316_line(t,labels[3],13.,inner_w)
 			t._place(labels[0],pad,pad,inner_w,top_h)
 			t._place(labels[3],pad,card_h-pad-state_h,inner_w,state_h)
-		elif r306_columns==3:
+		elif r306_columns>1:
 			var title_h:float=_r316_line(t,labels[0],21.,inner_w)
 			var name_h:float=_r316_line(t,labels[1],14.,inner_w)
 			var spec_h:float=_r316_line(t,labels[2],13.,inner_w)
 			var state_h:float=_r316_line(t,labels[3],13.,inner_w)
 			var caption_h:float=_r316_line(t,labels[4],12.,inner_w)
 			if _r316_line_width(labels[4])>inner_w:
-				labels[4].text="據點示意" if count==6 and r306_map_source_authenticated else "編制示意"
+				labels[4].text="據點示意" if (count==6 and r306_map_source_authenticated) or (count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated) else "編制示意"
 				caption_h=_r316_line(t,labels[4],12.,inner_w)
 			var name_y:float=pad+title_h+caption_gap
 			var top:float=name_y+name_h+caption_gap
@@ -399,7 +446,7 @@ func r306_place(t,area:Rect2,spec:Dictionary,gap:float,minimum:float,safe:Rect2)
 			var state_h:float=_r316_line(t,labels[3],12.,tw)
 			var caption_h:float=_r316_line(t,labels[4],12.,aw)
 			if _r316_line_width(labels[4])>aw:
-				labels[4].text="據點示意" if count==6 and r306_map_source_authenticated else "編制示意"
+				labels[4].text="據點示意" if (count==6 and r306_map_source_authenticated) or (count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated) else "編制示意"
 				caption_h=_r316_line(t,labels[4],12.,aw)
 			var cy:float=card_h-pad-caption_h
 			var caption_fits:bool=_r316_line_width(labels[4])<=aw and cy-pad-caption_gap>=R323_ATLAS_MIN_HEIGHT
@@ -469,11 +516,16 @@ func _exact_rows()->Dictionary:
 	if not admitted is Array:return {}
 	var out:Dictionary={}
 	for row:Variant in admitted:
-		if not row is Dictionary or not row.get("count") is int or not EXPECTED.has(row.count) or out.has(row.count):return {}
-		var expected:Dictionary=EXPECTED[row.count]
+		if not row is Dictionary or not row.get("count") is int:return {}
+		var key:Variant=row.get("mode_key",row.count)
+		if not key is int or not EXPECTED.has(key) or out.has(key):return {}
+		if key==LARGE_MODE and (OS.has_feature("web") or not route.has_method("large_private_native_admitted") or not route.large_private_native_admitted()):return {}
+		if key==LARGE_SAVE_MODE and (OS.has_feature("web") or not route.has_method("large_save_native_admitted") or not route.large_save_native_admitted()):return {}
+		if key not in [LARGE_MODE,LARGE_SAVE_MODE] and (key!=row.count or row.has("mode_key")):return {}
+		var expected:Dictionary=EXPECTED[key]
 		# Only exact source router + sealed private Web mode can present the
 		# alternate balanced identity. Never accept a user-defined alias.
-		if row.count==6 and OS.has_feature("web"):
+		if key==6 and OS.has_feature("web"):
 			if route.has_method("r402_private_six_requested") and route.r402_private_six_requested():
 				pass # exact default expected R102 geometry, no save capability
 			elif route.has_method("r272_private_six_requested") and route.r272_private_six_requested():
@@ -481,10 +533,10 @@ func _exact_rows()->Dictionary:
 				expected["geometry"]="v218_parallel_fronts_equal_service_geometry_v1"
 				expected["identity"]="v218_parallel_fronts_equal_service_model_v1"
 			else:return {}
-		for key:String in expected:
-			if row.get(key)!=expected[key]:return {}
+		for field:String in expected:
+			if row.get(field)!=expected[field]:return {}
 		if not ResourceLoader.exists(row.scene) or not row.get("detail") is String:return {}
-		out[row.count]=row.duplicate(true)
+		out[key]=row.duplicate(true)
 	# Never imply playable alternate routes when the exact hub is not admitted.
 	return out if out.has(4) else {}
 
@@ -492,7 +544,7 @@ func mount(t):
 	title_ref=weakref(t)
 	rows=_exact_rows()
 	if rows.size()<2:return
-	for count:int in [2,4,6]:
+	for count:int in mode_keys():
 		if not rows.has(count):continue
 		var b:=Button.new()
 		b.name="R158NativeMode"+str(count)
@@ -543,14 +595,16 @@ func _update_copy():
 	var label:String=EXPECTED[chosen].label
 	t.title_new.name="NewSpacingFour" if chosen==4 else "R158StartNativeMatch"+str(chosen)
 	t.title_new.text="開始 "+label
-	var six_name:String="均衡鐵礦前線（私人）" if chosen==6 and rows[chosen].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "平行前線"
-	t.mode_name.text=(six_name if chosen==6 else "木材前線")+"  ·  "+label
-	t.mode_meta.text=("%d 格 · %d 名電腦 · "%[rows[chosen].width,chosen-1])+_r345_save_indicator(chosen)
+	var six_name:String="廣域前線（私人）" if chosen in [LARGE_MODE,LARGE_SAVE_MODE] else ("均衡鐵礦前線（私人）" if chosen==6 and rows[chosen].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "平行前線")
+	t.mode_name.text=(six_name if chosen in [6,LARGE_MODE,LARGE_SAVE_MODE] else "木材前線")+"  ·  "+label
+	t.mode_meta.text=("%d 格 · %d 名電腦 · "%[rows[chosen].width,rows[chosen].count-1])+_r345_save_indicator(chosen)
 	t.mode_meta.tooltip_text=rows[chosen].detail
 	_r306_refresh_cards()
 	# Four-player records remain independently reachable for any selected mode.
 	if t.native_duel_records_enabled():
 		t.records_button.text="雙人續玩紀錄";t.records_button.tooltip_text="只限雙人本機紀錄；先選取並核驗，恢復後仍會暫停"
+	elif t.native_large_records_enabled():
+		t.records_button.text="大型六人續玩紀錄";t.records_button.tooltip_text="只限 389 格獨立本機紀錄；核驗後暫停恢復"
 	elif t.native_six_records_enabled():
 		t.records_button.text="六人續玩紀錄";t.records_button.tooltip_text="只限六人本機紀錄；先選取並核驗，恢復後仍會暫停"
 	else:
@@ -585,7 +639,7 @@ func place(x:float,y:float,width:float,height:float,gap:float,minimum:float,show
 	if n==0:return
 	var w:float=(width-gap*float(n-1))/float(n)
 	var i:=0
-	for key:int in [2,4,6]:
+	for key:int in mode_keys():
 		if not buttons.has(key):continue
 		var b:Button=buttons[key]
 		b.visible=layout_visible
@@ -630,10 +684,10 @@ func receipt()->Dictionary:
 	var t=_title()
 	var visible:Array=[]
 	if is_instance_valid(t):
-		for n:int in [2,4,6]:
+		for n:int in mode_keys():
 			if not buttons.has(n):continue
 			var b:Button=buttons[n]
 			if not is_instance_valid(b) or not b.is_visible_in_tree():continue
 			var r:Rect2=b.get_global_rect()
-			visible.append({"count":n,"rect":[r.position.x,r.position.y,r.size.x,r.size.y],"enabled":not b.disabled,"actual_selected":b.button_pressed,"actual_pressed_connections":b.pressed.get_connections().size()})
-	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":last_dispatch_count,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r318_native_command_rail":r318_rail_active,"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r323_actual_atlas_layout":r323_atlas_geometry.duplicate(true),"r306_actual_raster_verified":false}
+			visible.append({"count":rows[n].count,"mode_key":n,"rect":[r.position.x,r.position.y,r.size.x,r.size.y],"enabled":not b.disabled,"actual_selected":b.button_pressed,"actual_pressed_connections":b.pressed.get_connections().size()})
+	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":int(rows[chosen].count) if rows.has(chosen) else chosen,"actual_selected_mode":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":int(rows[last_dispatch_count].count) if rows.has(last_dispatch_count) else last_dispatch_count,"actual_last_request_mode":last_dispatch_count,"large_static_map_authenticated":large_map_authenticated,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r318_native_command_rail":r318_rail_active,"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r323_actual_atlas_layout":r323_atlas_geometry.duplicate(true),"r306_actual_raster_verified":false}

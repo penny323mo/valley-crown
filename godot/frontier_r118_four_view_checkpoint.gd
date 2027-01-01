@@ -19,14 +19,22 @@ func _capture(v,tx)->Dictionary:
 	codec.error="";codec.nodes=0
 	var packed:Variant=codec._pack(memory)
 	if not codec.error.is_empty():return fail("memory_"+codec.error)
-	var body:=JSON.stringify({"session":actual.text,"explored":explored.hex_encode(),"current":v.sight_now.hex_encode(),"memory":JSON.stringify(packed)})
+	var body_fields:Dictionary={"session":actual.text,"explored":explored.hex_encode(),"current":v.sight_now.hex_encode(),"memory":JSON.stringify(packed)}
+	var groups:Dictionary=v.r70_battle_hud.control_group_saved() if is_instance_valid(v.r70_battle_hud) else {}
+	if not groups.is_empty():
+		if not preload("res://frontier_r70_native_battle_hud_layout.gd").control_group_saved_valid(v.sim,groups):return fail("control_groups_schema")
+		codec.error="";codec.nodes=0
+		var gp:Variant=codec._pack(groups)
+		if not codec.error.is_empty():return fail("control_groups_pack")
+		body_fields["control_groups_v1"]=JSON.stringify(gp)
+	var body:=JSON.stringify(body_fields)
 	var text:=JSON.stringify({"format":EXACT_FORMAT,"build":EXACT_BUILD,"body":body,"sha256":body.sha256_text()})
 	if not codec._json_safe(text,4):return fail("view_size")
 	# Full detached native decode from the exact captured envelope before
 	# any local commit; view remains paused and untouched.
 	var roundtrip:Dictionary=_decode(text,null)
 	if not roundtrip.ok:return fail("view_roundtrip_"+roundtrip.error)
-	if roundtrip.memory!=memory or roundtrip.explored!=explored or roundtrip.current!=v.sight_now or v.sim.ticks!=roundtrip.model.ticks:return fail("view_live_roundtrip")
+	if roundtrip.control_groups!=groups or roundtrip.memory!=memory or roundtrip.explored!=explored or roundtrip.current!=v.sight_now or v.sim.ticks!=roundtrip.model.ticks:return fail("view_live_roundtrip")
 	return {"ok":true,"text":text,"tick":v.sim.ticks,"model_id":v.sim.get_instance_id(),"view_ui_qualified":false}
 
 func _decode(text:String,tx)->Dictionary:
@@ -40,7 +48,7 @@ func _decode(text:String,tx)->Dictionary:
 	if not env.body is String or not env.sha256 is String or env.body.sha256_text()!=env.sha256 or JSON.stringify(env)!=text or not codec._json_safe(env.body,4):return fail("view_checksum_or_canonical")
 	if parser.parse(env.body)!=OK:return fail("view_body")
 	var d:Variant=parser.data
-	if not d is Dictionary or not keys(d,["session","explored","current","memory"]) or not d.session is String or not d.explored is String or not d.current is String or not d.memory is String or JSON.stringify(d)!=env.body:return fail("view_fields")
+	if not d is Dictionary or not codec._keys(d,["session","explored","current","memory"],["control_groups_v1"]) or not d.session is String or not d.explored is String or not d.current is String or not d.memory is String or JSON.stringify(d)!=env.body:return fail("view_fields")
 	if not codec._json_safe(d.memory,Codec.MAX_DEPTH*3) or parser.parse(d.memory)!=OK or JSON.stringify(parser.data)!=d.memory:return fail("memory_parse")
 	codec.error="";codec.nodes=0
 	var m:Variant=codec._unpack(parser.data)
@@ -57,7 +65,16 @@ func _decode(text:String,tx)->Dictionary:
 	if explored.hex_encode()!=d.explored or current.hex_encode()!=d.current:return fail("explored_or_current_hex")
 	if s.seed!=1 or s.bot.human_seat!=0 or g.home_food_handoff_seat!=0:return fail("view_human_or_seed")
 	if not validate(g,s.kind,m,explored,current):return fail(error)
-	return {"ok":true,"model":g,"bot":s.bot,"kind":s.kind,"seed":s.seed,"memory":m,"explored":explored,"current":current}
+	var groups:Dictionary={}
+	if d.has("control_groups_v1"):
+		if not d.control_groups_v1 is String or not codec._json_safe(d.control_groups_v1,12) or parser.parse(d.control_groups_v1)!=OK or JSON.stringify(parser.data)!=d.control_groups_v1:return fail("control_groups_parse")
+		codec.error="";codec.nodes=0
+		var decoded:Variant=codec._unpack(parser.data)
+		if not codec.error.is_empty() or not preload("res://frontier_r70_native_battle_hud_layout.gd").control_group_saved_valid(g,decoded):return fail("control_groups_schema")
+		groups=decoded
+		codec.error="";codec.nodes=0
+		if JSON.stringify(codec._pack(groups))!=d.control_groups_v1 or not codec.error.is_empty():return fail("control_groups_canonical")
+	return {"ok":true,"control_groups":groups,"model":g,"bot":s.bot,"kind":s.kind,"seed":s.seed,"memory":m,"explored":explored,"current":current}
 
 func _center_memory_role(g,site:Dictionary)->bool:
 	return site.kind=="storehouse" or super._center_memory_role(g,site)

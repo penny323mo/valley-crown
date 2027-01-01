@@ -17,6 +17,11 @@ var global_idle_button:Button
 var global_idle_cycle:=-1
 var global_idle_receipt:Dictionary={}
 var army_button:Button
+var control_group_recalls:Array[Button]=[]
+var control_group_stores:Array[Button]=[]
+var control_group_slots:Dictionary={}
+var control_group_model:=0
+var control_group_receipt:Dictionary={}
 var army_receipt:Dictionary={}
 var worker_receipt:Dictionary={}
 var worker_cycle:=-1
@@ -172,7 +177,9 @@ func mount(v)->bool:
 	feedback.add_theme_stylebox_override("panel",_panel(Color("#13231ee6"),Color("#9e8d60"),Vector4(6.,3.,6.,3.)))
 	r126_field_skin.apply(self,v,tiles)
 	if _army_shortcut_admitted(v):_mount_army_shortcut(v)
-	if _global_idle_admitted(v):_mount_global_idle(v)
+	if _global_idle_admitted(v):
+		_mount_global_idle(v)
+		_mount_control_groups(v)
 	# Preserve all actual command cell art/minimums and original hint/status.
 	if is_instance_valid(v.hint_label):v.hint_label.add_theme_font_size_override("font_size",16)
 	# Positions only. Real pause remains a child of its pause owner; modal
@@ -190,6 +197,7 @@ func mount(v)->bool:
 		node.minimum_size_changed.connect(_request_reflow,CONNECT_DEFERRED)
 	if is_instance_valid(army_button):army_button.minimum_size_changed.connect(_request_reflow,CONNECT_DEFERRED)
 	if is_instance_valid(global_idle_button):global_idle_button.minimum_size_changed.connect(_request_reflow,CONNECT_DEFERRED)
+	for b:Button in control_group_recalls:b.minimum_size_changed.connect(_request_reflow,CONNECT_DEFERRED)
 	_request_reflow()
 	reflow(v)
 	return true
@@ -300,6 +308,8 @@ func _top_layout(safe:Rect2)->float:
 	var status_horizontal:=_minimum(status_column).x+_minimum(worker_button).x+float(status_row.get_theme_constant("separation"))+status_pad.x
 	if is_instance_valid(army_button) and army_button.visible:status_horizontal+=_minimum(army_button).x+float(status_row.get_theme_constant("separation"))
 	if is_instance_valid(global_idle_button) and global_idle_button.visible:status_horizontal+=_minimum(global_idle_button).x+float(status_row.get_theme_constant("separation"))
+	for b:Button in control_group_recalls:
+		if is_instance_valid(b) and b.visible:status_horizontal+=_minimum(b).x+float(status_row.get_theme_constant("separation"))
 	status_row.vertical=status_horizontal>safe.size.x
 	var sm:=_minimum(status_dock)
 	var home_min:=_minimum(home)
@@ -439,6 +449,8 @@ func _footer_plan(safe:Rect2,side:bool,map_size:Vector2,expand_size:Vector2,fs:V
 # pointer is down. No input interception or model/visibility changes;
 # resize invalidation may still legitimately require new safe bounds.
 func _r126_actual_command_held(v)->bool:
+	for b:Button in control_group_recalls:
+		if is_instance_valid(b) and b.visible and b.is_pressed():return true
 	if is_instance_valid(global_idle_button) and global_idle_button.visible and global_idle_button.is_pressed():return true
 	if is_instance_valid(army_button) and army_button.visible and army_button.is_pressed():return true
 	# Root passive observation can freeze layout before Godot GUI dispatch
@@ -471,7 +483,10 @@ func reflow(v):
 		for b:Button in [home,menu,pause,expand,worker_button]:_button_touch(b,target)
 		if is_instance_valid(army_button):_button_touch(army_button,target)
 		if is_instance_valid(global_idle_button):_button_touch(global_idle_button,target)
+		for b:Button in control_group_recalls:
+			if is_instance_valid(b):_button_touch(b,target)
 		r126_field_skin.resize_dock(v,target)
+	_refresh_control_groups(v,target)
 	var top_bottom:=_top_layout(safe)
 	r126_field_skin.layout_top(self,safe)
 	# Larger actual collapsed atlas on ordinary landscape; fit width/height
@@ -536,6 +551,164 @@ func reflow(v):
 		if is_instance_valid(army_button):army_button.disabled=_army_current_ids().is_empty()
 		if is_instance_valid(global_idle_button):_update_global_idle()
 	busy=false
+
+# Two local tactical control groups: capture the exact current pure military
+# selection and recall only its still-living own members, even off camera.
+# View-only state; exact native 4/6 manual checkpoint may preserve it.
+func _mount_control_groups(v):
+	control_group_recalls.clear()
+	control_group_stores.clear()
+	control_group_slots.clear()
+	control_group_model=v.sim.get_instance_id()
+	control_group_receipt.clear()
+	for i:int in 2:
+		var slot:int=i+1
+		var recall:=Button.new()
+		recall.name="NativeRecallSquad%d"%slot
+		v.locale.button(recall)
+		recall.mouse_filter=Control.MOUSE_FILTER_STOP;recall.focus_mode=Control.FOCUS_NONE
+		r126_field_skin._instrument_button(recall,"deck","隊%d"%slot,Color("#c1a77a"))
+		recall.tooltip_text="選取已編組隊%d並定位；不發出命令。"%slot
+		recall.disabled=true;recall.hide()
+		recall.pressed.connect(_recall_control_group.bind(slot))
+		status_row.add_child(recall);control_group_recalls.append(recall)
+		var save:=Button.new()
+		save.name="NativeStoreSquad%d"%slot
+		v.locale.button(save)
+		save.mouse_filter=Control.MOUSE_FILTER_STOP;save.focus_mode=Control.FOCUS_NONE
+		v.hud_decorate(save)
+		save.text="編隊 %d"%slot
+		save.icon=r126_field_skin._svg_glyph("deck")
+		save.expand_icon=true;save.add_theme_constant_override("icon_max_width",24)
+		save.tooltip_text="把目前選取嘅己方軍隊儲存為隊%d；會覆蓋原編組。"%slot
+		save.disabled=true;save.hide()
+		save.pressed.connect(_store_control_group.bind(slot))
+		v.compact_action_grid.add_child(save);control_group_stores.append(save)
+
+func _control_group_scope()->bool:
+	return is_instance_valid(view) and _global_idle_admitted(view) and _army_scope() and is_instance_valid(view.camera) and view.sim._can_order(view.seat)
+
+func _control_group_alive(slot:int)->Array[int]:
+	var out:Array[int]=[]
+	if not is_instance_valid(view) or not is_instance_valid(view.sim) or control_group_model!=view.sim.get_instance_id():return out
+	for id:int in control_group_slots.get(slot,[]):
+		var a:Dictionary=view.sim._actor(view.seat,id)
+		if not a.is_empty() and id in view.sim.players[view.seat].troop_ids and a.kind in ["spear","bow","horse","armour","siege_crew"]:out.append(id)
+	return out
+
+# Store only living own military, in the exact original slot order. No
+# selection, camera, command, bank or model mutation during checkpoint capture.
+func control_group_saved()->Dictionary:
+	var result:Dictionary={}
+	if not is_instance_valid(view) or not _global_idle_admitted(view) or control_group_model!=view.sim.get_instance_id():return result
+	for slot:int in [1,2]:
+		var live:=_control_group_alive(slot)
+		if not live.is_empty():result[str(slot)]=live
+	return result
+
+static func control_group_saved_valid(model,groups:Variant)->bool:
+	if OS.has_feature("web") or not groups is Dictionary or groups.is_empty() or groups.size()>2 or model==null or model.players.size() not in [4,6]:return false
+	for slot:Variant in groups:
+		if not slot is String or slot not in ["1","2"]:return false
+		var ids:Variant=groups[slot]
+		if not ids is Array or ids.is_empty() or ids.size()>64:return false
+		var seen:Dictionary={}
+		for id:Variant in ids:
+			if not id is int or seen.has(id) or not id in model.players[0].troop_ids or not model.people.has(id):return false
+			var a:Dictionary=model.people[id]
+			if a.seat!=0 or a.hp<=0. or a.kind not in ["spear","bow","horse","armour","siege_crew"]:return false
+			seen[id]=true
+	return true
+
+func control_group_restore_saved(groups:Dictionary)->bool:
+	if not is_instance_valid(view) or not _global_idle_admitted(view) or control_group_model!=view.sim.get_instance_id() or control_group_recalls.size()!=2:return false
+	if not groups.is_empty() and not control_group_saved_valid(view.sim,groups):return false
+	control_group_slots.clear();control_group_receipt.clear()
+	for slot:String in groups:
+		var ids:Array[int]=[];ids.assign(groups[slot])
+		control_group_slots[int(slot)]=ids
+	_request_reflow()
+	return control_group_saved()==groups
+
+func _control_group_current()->Array[int]:
+	var result:Array[int]=[]
+	if not _control_group_scope():return result
+	var row:Dictionary=view.r348_military_command_context()
+	if row.is_empty() or row.ids.size()>64:return result
+	result.assign(row.ids)
+	return result
+
+func _control_group_button_safe(b:Button,recall:bool)->bool:
+	if not _control_group_scope() or not is_instance_valid(b) or b.disabled or not b.is_visible_in_tree():return false
+	var rr:Rect2=b.get_global_rect()
+	var safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
+	if not safe.encloses(rr):return false
+	var clip:Rect2=rr
+	var parent:Node=b.get_parent()
+	while is_instance_valid(parent):
+		if parent is Control and parent.clip_contents:clip=clip.intersection(parent.get_global_rect())
+		parent=parent.get_parent()
+	if minf(clip.size.x,clip.size.y)*cached_css_scale<44.-.01:return false
+	var checks:Array=[header,nav,pause,map,expand,feedback,commands if recall else status_dock]
+	for other in checks:
+		if is_instance_valid(other) and other.is_visible_in_tree() and other.get_global_rect().intersects(rr):return false
+	return true
+
+func _refresh_control_groups(v,target:float):
+	if control_group_recalls.size()!=2 or control_group_stores.size()!=2:return
+	if control_group_model!=v.sim.get_instance_id():
+		control_group_model=v.sim.get_instance_id();control_group_slots.clear();control_group_receipt.clear()
+	var current:Array[int]=_control_group_current()
+	var scope:bool=_control_group_scope()
+	for i:int in 2:
+		var slot:int=i+1
+		var recall:Button=control_group_recalls[i]
+		var save:Button=control_group_stores[i]
+		var live:=_control_group_alive(slot)
+		control_group_slots[slot]=live
+		recall.disabled=not scope or live.is_empty()
+		recall.visible=not live.is_empty()
+		var caption:String="隊%d %d"%[slot,live.size()]
+		if recall.text!=caption:recall.text=caption
+		if not is_instance_valid(save) or save.get_parent()!=v.compact_action_grid:continue
+		save.disabled=current.is_empty()
+		save.visible=not current.is_empty()
+		if not save.is_pressed() and (not save.has_meta("control_group_sized") or (v.sim.players.size()==4 and save.get_meta("control_group_sized")!=target)):
+			save.custom_minimum_size=Vector2(maxf(96.,target),target)
+			save.add_theme_font_size_override("font_size",17)
+			save.set_meta("control_group_sized",target)
+
+func _store_control_group(slot:int):
+	if slot<1 or slot>control_group_stores.size() or not _control_group_button_safe(control_group_stores[slot-1],false):return
+	var ids:=_control_group_current()
+	if ids.is_empty():return
+	var v=view
+	control_group_slots[slot]=ids.duplicate()
+	control_group_receipt={"action":"store","slot":slot,"ids":ids.duplicate(),"tick":v.sim.ticks}
+	v.status="已編隊 %d｜%d 名部隊。"%[slot,ids.size()]
+	_request_reflow()
+
+func _recall_control_group(slot:int):
+	if slot<1 or slot>control_group_recalls.size() or not _control_group_button_safe(control_group_recalls[slot-1],true):return
+	var v=view
+	var ids:=_control_group_alive(slot)
+	if ids.is_empty():return
+	# Validate the complete saved live group before changing selection.
+	for id:int in ids:
+		var a:Dictionary=v.sim._actor(v.seat,id)
+		if a.is_empty() or not v.visible_now(a.pos) or not v.sim._visible(v.seat,a.pos) or not v.units.has(id) or not is_instance_valid(v.units[id]) or not v.units[id].is_visible_in_tree():return
+	var leader:Dictionary=v.sim._actor(v.seat,ids[0])
+	var old_focus:Vector3=v.focus
+	v.depot_abandon_confirm=false
+	v.clear_resource_inspection()
+	if v.placement_ui_active():v.placement_ui_feedback.clear()
+	v.selected_facility=-1
+	v.selected_group.assign(ids)
+	v.selected=ids[0]
+	v.status="已選隊 %d｜%d 名部隊。"%[slot,ids.size()]
+	v.compact_grid_after_selection()
+	v.pan(v.where(leader.pos)-v.focus)
+	control_group_receipt={"action":"recall","slot":slot,"ids":ids.duplicate(),"tick":v.sim.ticks,"before_focus":old_focus,"after_focus":v.focus}
 
 # Local-only global idle-worker camera cycle. Existing visible-worker
 # shortcut and ordinary touch/order dispatch remain independent.

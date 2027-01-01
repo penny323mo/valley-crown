@@ -2408,3 +2408,132 @@ all passed original hash/argv validation; unchanged source original,
 no actual Chrome run or new rendered screenshot. YAML/Bash/JS/Python
 syntax passed. No new public deployment, no asset downsampling/deletion,
 no physical iPhone, full-match, GPU or FPS validation.
+
+### Fourth-batch native strategy, combat, private large battlefield and saves
+
+Source starting Main 80fb179, canonical #35 12/12 actual checks,
+including real native 6P paid housing/Save/Continue. Seventeen
+qualified candidate patches applied sequentially, then two narrow
+integration regression fixes. No extra CI workflow, no public release.
+
+- Actual native R102 late industry: when all ten home natural piles
+  exhausted and 9 workers idle, ordinary paid first woodlot45F8I,
+  second farm100W, existing reseeds20F4I (generation 2/3/4), real
+  managed deposits96W and added farm192F by5900, 5 active vs2 at5200,
+  paid recruits field9->12. Strict recovered industry save 463445
+  characters exact. Actual healthy AgeIII settled economy then
+  ordinary paid bow20F38W tick5031 and spear30F20W tick5096, waits
+  until enough genuine funds, house45W tick6864, completed native
+  capacity20, paid bow7098 and spear7163; field12->16 by7280,
+  equal eleven workers, real 1576F/208W deposits, bank1351/202/47,
+  retained full reserves. Strict 491716-character session exact
+  and next tick7913. Integrated corrected model test exit0 and logs
+  byte-identical to qualified predecessor.
+- Actual native tower assault: normal AI paid workshop100W30I/crew
+  45F65W30I, enemy actual tower paid80W25I. Baseline unarmed hostile
+  worker caused all four escorts to leave and tower remained220HP;
+  corrected native exact R102 maintains escorts, genuine four
+  hits220->100, stopped when actual military approached radius4.
+  Actual allied defense: supported allied keep only when currently
+  attacked/visible and insufficient existing guards, one normally
+  paid bow inflicted 95->70.3 HP, retained home three actors and
+  resources, own attack still first. Both integrated clean logs
+  identical to separate proofs, R218 actual 105 ticks byte-identical.
+  No full AI-versus-AI match or phone FPS claim.
+- Native 4P/6P two tactical groups stored from actual army and paid
+  reinforcement (id40/id60). Camera-offscreen recall selects exact
+  living members, no free orders or cost, actual subsequent movement.
+  Actual enemy killed native member, pruned to survivor; forged
+  enemy/worker/dead ID refused. Optional group checkpoint absent
+  preserves previous bytes. Guarded advance uses ordinary movement
+  and visible enemy in range, resumes exact destination, no chase
+  into fog. Real 4P combined barracks70W/reinforcement30F20W,
+  two stored groups, guarded contact; real Save/Verify/Continue
+  slot57616B tick492, exact active plans and both groups, bank/HP/
+  focus/tick/site unchanged; actual Resume/recall, enemy HP70.3->0,
+  bow goal(52,-23) at580. Actual 6P same real flow slot45156B
+  tick525, resumed contact70.3->45.6, bow goal(51,-139) at593 as
+  hostile retreated, no pursuit. All 2709 source files matched
+  integrated original before/after; no selection/orders on restore.
+- Native animations: actual 4P villager cancel work then direct move,
+  historical model work retained but stale harvest no longer plays;
+  all observed move Walk, settled Idle, genuine gather_wood and
+  cargo carry on reissue. Native6 real three committed bow hits
+  ticks67/77/87, HP95->70.3->45.6->20.9 unchanged, authored attack
+  2/10->10/10 sampled ticks, target hit0->5/10, yaw faces actual
+  visible target; initial hidden rejection preserved. Actual native
+  paid horse84W stable and43F12W15I horse, 12/12 movement heading
+  dot -1->+1, actual hits18 ticks381/391 same, lance faces target,
+  source rig/fees/pose preserved. Combined first horse test had
+  one Idle among twelve move samples from same-frame wallclock
+  expiry; exact scoped Boolean now reused by donor in same process
+  frame. Final exact agent fixture and parsers pass12/12 Walk;
+  unchanged damage, angles and idle on arrival. No fabricated
+  authored mounted thrust (not in current licensed source).
+- Actual private native optional 389 hex battlefield with distinct
+  geometry/model/manifest: equal per seat660F840W240I, six keeps,
+  54 actors, 5 AI, 151321 fog cells vs113569, +33.24% grid,
+  +35.03% walkable area and per-seat land11713.9m2. Actual paid
+  scout reached beyond old radius and paid45W built house. Existing
+  337 normal and R218 unchanged. Key106 with exact native flag
+  remains no-save; separate key107 with explicit native
+  `--vc-large-six-native-save-research` admits distinct strict
+  model/session/view/storage namespace only, no 389 Web or normal
+  admission. Actual title Start, paid house126->81W, real Save
+  tick274 and separate fresh process Verify/Continue exact paused
+  bank163/153/72, house, both151321 fog masks and canonical, Resume275,
+  Return real hub, original record bytes unchanged. Prior 337
+  active guard+group in same isolated data exact Save t15 and
+  Continue/Resume21, actual recall8/9, old absent model/view bytes
+  identical and 389 record unchanged. Larger mode rejects unadmitted
+  group/guard metadata and old storage readers reject its wire.
+  First integrated large negative assertion expected a deeper
+  error than real schema reject, test harness exit10; valid saved
+  record preserved and subsequent actual fresh continuation plus
+  detached model explicit rejection pass, no repeat Start/Save.
+  Original no-save key106 route previously tested; not rerun on
+  exact combined batch. Normal noarg title layout/Start and native
+  337 canonical six paid housing traditional Save/Continue pass.
+- Private native 389 minimap exact existing incremental source
+  updates reuse dirty mask: actual same 54 actors, same seed6
+  tick2->62 8-cell route, 668 new explored; full16384 source
+  RGB samples->75 changed pixels, same128x128 and exact full raw
+  cache oracle, current/explored/presentation/coverage hashes
+  and immediate headless texture readback equal baseline/candidate.
+  Single native sample fog refresh28.244->16.088ms with about
+  720KB CPU reverse/cache; no lowered detail. Both had same
+  immediate headless palette oracle/readback mismatch (baseline
+  harness exit4 on that assertion), not physical raster proof.
+  389 currently does not load all exact 337-specific HD material
+  bindings: not an equal-art memory or speed comparison, no
+  iPhone or GPU performance claim.
+- Real native R102 terminal result: three living keeps820->0
+  only at ticks946/1489/2059, actual player defeat and freeze,
+  six rows and new winner-first two team summaries with genuine
+  kept/civic/army/resource counts. Five requested narrow/portrait
+  logical sizes no horizontal overlap; actual Rematch new exact
+  R102 no old slot mutation + live tick, separate true Return to
+  title. Combined 6P end-to-end passed. Actual Duel terminal
+  detected duplicate team cards (old conditional plus new);
+  remove exactly legacy duplicate and rerun actual paid opposing
+  spear/army, keep820->0 tick999, 2 real seats and 2 team cards,
+  844x390/375x667 geometry and actual Return pass. No 4P terminal
+  full match proof or physical iPhone/raster claim.
+
+Combined before supplemental fixes 27-source Git blob manifest
+SHA 06bb1fe2aa6a5b022075154b43bbfb24c9283c9c6bb6b7befba17b44c553263f
+and exact root warm import4.6.3 exit0, 13 existing duplicate UID
+warnings, zero errors. Integrated canonical native 6P actual paid
+housing/Save/Continue and real title six layout tests + real six
+terminal/rematch all exit0. Two exact tested supplemental fixes
+applied (one debrief line, three mounted same-frame files); final
+28-source manifest a79648011ac363498333c8bc36cb429ef843c6f5f6af2c098d6948b8b188cec1
+matched after final private Web export4.6.3 exit0 no errors, 13
+historical duplicate UID warnings. Nine files 306848059 bytes,
+PCK268697292 bytes SHA256 4fbddaf6eba8a80109b04e40848a658cae2d5d9853de7b30588c78d88368ee44.
+All three exact private stages four/R218/R102 prepared with
+unchanged originals and only intended arguments. No actual browser
+run of this candidate, no physical iPhone, no new rendered screenshot.
+Private R402 R102 fresh-only Web gate unchanged, Web save/research
+still closed pending actual browser evidence, and 389 remains native
+private only. No public deployment, asset deletion or downgrade.

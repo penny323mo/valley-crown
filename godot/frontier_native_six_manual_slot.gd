@@ -8,19 +8,28 @@ const PREFIX="valley-crown.realm.session.six-r102-native.v1."
 const DIRECTORY="user://realm-session-six-r102-native-v1"
 const SUFFIX=".json"
 const MAX_SLOTS=8
+# Isolated prototype storage profile; never infer directory from record bytes.
+const LARGE_PREFIX="valley-crown.realm.session.large-six-389-native.v1."
+const LARGE_DIRECTORY="user://realm-session-large-six-389-native-v1"
+var _large_profile:=false
+func _init(large_profile:bool=false):
+	_large_profile=large_profile
+func _directory()->String:return LARGE_DIRECTORY if _large_profile else DIRECTORY
+func _codec():return ViewCodec.new(_large_profile)
+func _native_enabled()->bool:return _codec()._native_enabled()
 func fail(why:String)->Dictionary:return {"ok":false,"error":why}
 func valid_id(id:String)->bool:
 	if id.length()!=32:return false
 	for c:String in id:
 		if not c in "0123456789abcdef":return false
 	return true
-func _path(id:String)->String:return DIRECTORY+"/"+id+SUFFIX
+func _path(id:String)->String:return _directory()+"/"+id+SUFFIX
 
 func list_ids()->Dictionary:
-	if not ViewCodec.enabled():return fail("six_native_gate")
+	if not _native_enabled():return fail("six_native_gate")
 	var ids:Array=[]
-	if not DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(DIRECTORY)):return {"ok":true,"ids":[]}
-	var dir:=DirAccess.open(DIRECTORY)
+	if not DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(_directory())):return {"ok":true,"ids":[]}
+	var dir:=DirAccess.open(_directory())
 	if dir==null:return fail("storage_unavailable")
 	for file:String in dir.get_files():
 		if file.ends_with(SUFFIX):ids.append(file.trim_suffix(SUFFIX))
@@ -30,7 +39,7 @@ func list_ids()->Dictionary:
 
 func _read_stored(id:String)->Dictionary:
 	if not valid_id(id):return fail("storage_slot_id")
-	if not ViewCodec.enabled():return fail("six_native_gate")
+	if not _native_enabled():return fail("six_native_gate")
 	if not FileAccess.file_exists(_path(id)):return {"ok":true,"found":false,"text":""}
 	var f:=FileAccess.open(_path(id),FileAccess.READ)
 	if f==null:return fail("storage_unavailable")
@@ -46,18 +55,18 @@ func read_verified(id:String)->Dictionary:
 	if not meta is Dictionary or meta.get("format","")!=Transport.STORAGE_FORMAT:return fail("storage_exact_transport")
 	var raw:Dictionary=Transport.new().decode_slot(got.text)
 	if not raw.ok:return fail(raw.error)
-	var result:Dictionary=ViewCodec.new().decode(raw.text)
+	var result:Dictionary=_codec().decode(raw.text)
 	if not result.ok:return fail(result.error)
 	return {"ok":true,"id":id,"text":raw.text,"sha256":raw.text.sha256_text(),"tick":result.model.ticks,"payload":result}
 
 func _create(id:String,stored:String)->Dictionary:
 	if not valid_id(id) or stored.is_empty() or stored.to_utf8_buffer().size()>Transport.MAX_STORED:return fail("storage_size")
-	if not ViewCodec.enabled():return fail("six_native_gate")
+	if not _native_enabled():return fail("six_native_gate")
 	var ids:=list_ids()
 	if not ids.ok or ids.ids.size()>=MAX_SLOTS:return fail("storage_full")
-	var dir_path:=ProjectSettings.globalize_path(DIRECTORY)
+	var dir_path:=ProjectSettings.globalize_path(_directory())
 	if DirAccess.make_dir_recursive_absolute(dir_path)!=OK and not DirAccess.dir_exists_absolute(dir_path):return fail("storage_unavailable")
-	var final_path:=_path(id);var temp:=DIRECTORY+"/"+id+".tmp"
+	var final_path:=_path(id);var temp:=_directory()+"/"+id+".tmp"
 	if FileAccess.file_exists(final_path) or FileAccess.file_exists(temp):return fail("storage_exists")
 	var f:=FileAccess.open(temp,FileAccess.WRITE)
 	if f==null:return fail("storage_unavailable")
@@ -68,11 +77,11 @@ func _create(id:String,stored:String)->Dictionary:
 func save_explicit(v)->Dictionary:
 	# Actual explicit native pause button only.
 	# No timer, automatic save, raw caller text, model/AI-only envelope.
-	if not is_instance_valid(v) or not ViewCodec.new().stable(v):return fail("save_pause_required")
+	if not is_instance_valid(v) or not _codec().stable(v):return fail("save_pause_required")
 	var prior:=list_ids()
 	if not prior.ok:return fail(prior.error)
 	if prior.ids.size()>=MAX_SLOTS:return fail("storage_full")
-	var capture:Dictionary=ViewCodec.new().capture(v)
+	var capture:Dictionary=_codec().capture(v)
 	if not capture.ok:return fail(capture.error)
 	if not Scope.active_view(v) or not v.match_paused or v.sim.get_instance_id()!=capture.model_id or v.sim.ticks!=capture.tick:return fail("save_changed_boundary")
 	var stored:String=Transport.new().encode_slot(capture.text)
@@ -83,4 +92,4 @@ func save_explicit(v)->Dictionary:
 	if not made.ok:return fail(made.error)
 	var checked:=read_verified(id)
 	if not checked.ok or checked.text!=capture.text:return fail("storage_readback")
-	return {"ok":true,"id":id,"tick":checked.tick,"sha256":checked.sha256,"native_six_slot":false}
+	return {"ok":true,"id":id,"tick":checked.tick,"sha256":checked.sha256,"native_six_slot":false,"native_large_six_slot":true} if _large_profile else {"ok":true,"id":id,"tick":checked.tick,"sha256":checked.sha256,"native_six_slot":false}

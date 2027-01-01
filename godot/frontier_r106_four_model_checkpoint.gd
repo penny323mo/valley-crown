@@ -16,6 +16,7 @@ func _extra(g)->Dictionary:
 func _encode_payload(g)->Dictionary:
 	var d:Dictionary=super._encode_payload(g)
 	d["spacing_extra_r106"]=_extra(g)
+	if not g.r_guard_advance.is_empty():d["guard_advance_v1"]=g.r_guard_advance
 	return d
 
 func _counter_table(v:Variant)->bool:
@@ -94,7 +95,7 @@ func _save_model(g,tx)->Dictionary:
 	if not rebuilt.ok:return _fail("r106_live_roundtrip_"+rebuilt.error)
 	var same:Dictionary=_source_compare(rebuilt.model,g,false)
 	if not same.ok:return same
-	if _extra(rebuilt.model)!=_extra(g):return _fail("r106_live_extra_mismatch")
+	if _extra(rebuilt.model)!=_extra(g) or rebuilt.model.r_guard_advance!=g.r_guard_advance:return _fail("r106_live_extra_mismatch")
 	return {"ok":true,"text":text,"model_only":true,"session_or_save_ui_qualified":false}
 
 func _reuse_saved_model(_text:String,_tx)->Dictionary:return _fail("r106_no_transaction")
@@ -108,7 +109,7 @@ func restore_model(text:String)->Dictionary:
 	if not env is Dictionary or not _keys(env,["format","build","payload","sha256"]) or env.format!=EXACT_FORMAT or env.build!=EXACT_BUILD or not env.payload is String or not env.sha256 is String or env.payload.sha256_text()!=env.sha256:return _fail("r106_exact_version")
 	if not _json_safe(env.payload,MAX_DEPTH*3) or parser.parse(env.payload)!=OK or JSON.stringify(parser.data)!=env.payload:return _fail("r106_payload_canonical")
 	var d:Variant=_unpack(parser.data)
-	if not error.is_empty() or not d is Dictionary or not _keys(d,["players","people","stock","outposts","sites","blockers","reclaimed","groups","next_id","ticks","time","hold","winner","reason","handoff","deployment_dirty","count","economy","layout","resource","landscape","settlement","valley_layout","development","satellite_layout","satellite_records","satellite_masks","typed_paths","map_radius","roster_plan","flag_local_sight","civic_keep_cells","ridge_sha256","layout_variant","spacing_extra_r106"]):return _fail("r106_payload_fields")
+	if not error.is_empty() or not d is Dictionary or not _keys(d,["players","people","stock","outposts","sites","blockers","reclaimed","groups","next_id","ticks","time","hold","winner","reason","handoff","deployment_dirty","count","economy","layout","resource","landscape","settlement","valley_layout","development","satellite_layout","satellite_records","satellite_masks","typed_paths","map_radius","roster_plan","flag_local_sight","civic_keep_cells","ridge_sha256","layout_variant","spacing_extra_r106"],["guard_advance_v1"]):return _fail("r106_payload_fields")
 	if d.count!=4 or d.economy!="grand_estates_realm" or d.layout!="stronghold" or d.resource!="belt" or d.landscape!="plain" or d.settlement!=Match.VALLEY_COMPACT_HALL_COMBAT or d.development!=Scope.Model.OPEN_MODEL_PROFILE or d.valley_layout!=Scope.GEOMETRY_ID or d.satellite_layout!=Scope.Model.OPEN_MODEL_IDS[4]+"-fields" or d.layout_variant!=Pocket.VARIANT_ID or d.handoff!=0 or d.winner!=-1:return _fail("r106_model_identity")
 	# Actual exact typed model constructor with normal traffic setup, then
 	# validate the old core against the fresh static authority. Never put
@@ -134,9 +135,18 @@ func restore_model(text:String)->Dictionary:
 	candidate.hold=d.hold;candidate.winner=d.winner;candidate.reason=d.reason;candidate.home_food_handoff_seat=d.handoff
 	if not _typed_scope(candidate) or not _check_extra(candidate,d.spacing_extra_r106):return _fail("r106_detached_extra_"+error)
 	_assign_extra(candidate,d.spacing_extra_r106)
+	if d.has("guard_advance_v1"):
+		if not candidate.r_guard_advance_saved_valid(d.guard_advance_v1):return _fail("r_guard_advance_schema")
+		candidate.r_guard_advance=d.guard_advance_v1
 	candidate.deployment_reachable.clear();candidate.deployment_dirty=true
 	if not d.deployment_dirty:candidate._deployment_routes()
 	error="";nodes=0
 	var rebuilt:Variant=_pack(_encode_payload(candidate))
 	if not error.is_empty() or JSON.stringify(rebuilt)!=env.payload:return _fail("r106_detached_reencode")
 	return {"ok":true,"model":candidate,"model_only":true,"session_or_save_ui_qualified":false}
+
+func _source_compare(rebuilt,g,depot:bool)->Dictionary:
+	var same:Dictionary=super._source_compare(rebuilt,g,depot)
+	if not same.ok:return same
+	if rebuilt.r_guard_advance!=g.r_guard_advance:return _fail("r_guard_advance_source")
+	return same

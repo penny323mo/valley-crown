@@ -13,50 +13,73 @@ const V8_VIEW_PARENT_SHA="4ec6aed397d5ffe0a98a05dbfa9b8fc10ae6dae394421268a5cc0f
 const GUARDED_VIEW_BUILD="native-r102-6p-view-v1-"+Session9.GuardedBuild
 
 static func enabled()->bool:return not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty()
+const LARGE_VIEW_FORMAT="valley-crown-view-native-large-six-389-v1"
+const LARGE_VIEW_BUILD="native-large-six-389-view-v1-"+Session9.LARGE_BUILD
+var _large_profile:=false
+func _init(large_profile:bool=false):
+	_large_profile=large_profile
+func _native_enabled()->bool:
+	return Scope9.Model.large_save_native_requested() if _large_profile else enabled()
+func _wire_identity()->String:return Scope9.Model.LARGE_MODEL_ID if _large_profile else Scope9.Model.PARALLEL_MODEL_ID
+func _wire_kind()->String:return Session9.LARGE_KIND if _large_profile else Session9.GuardedKind
+func _wire_format()->String:return LARGE_VIEW_FORMAT if _large_profile else GUARDED_VIEW_FORMAT
+func _wire_build()->String:return LARGE_VIEW_BUILD if _large_profile else GUARDED_VIEW_BUILD
 func stable(v)->bool:
-	return enabled() and Scope9.active_view(v) and v.sim.open_identity==Scope9.Model.PARALLEL_MODEL_ID and v.match_paused and not v.orientation_suspended and not v.staff_overview and v.debrief==null and not v.pocket_busy and not v._pocket_restoring and not v.external_viewport_recovery_active() and v.enable_bots and v.session_seed==6 and v.pending.is_empty() and not v.rally_mode and v.construction_retreat_actor<0 and not v.depot_abandon_confirm and v.touch.positions.is_empty() and not v.expanded_map_open()
+	return _native_enabled() and Scope9.active_view(v) and v.sim.open_identity==_wire_identity() and v.match_paused and not v.orientation_suspended and not v.staff_overview and v.debrief==null and not v.pocket_busy and not v._pocket_restoring and not v.external_viewport_recovery_active() and v.enable_bots and v.session_seed==6 and v.pending.is_empty() and not v.rally_mode and v.construction_retreat_actor<0 and not v.depot_abandon_confirm and v.touch.positions.is_empty() and not v.expanded_map_open()
 func _capture(v,tx)->Dictionary:
 	if tx!=null or not stable(v):return fail("compact_v9_explicit_scope")
 	if not is_instance_valid(v.camera) or not v.camera is Camera3D or not v.sight_then is PackedByteArray or not v.sight_now is PackedByteArray or v.sight_now.size()!=v.sim.map.width*v.sim.map.width:return fail("compact_v9_render_boundary")
-	var session=Session9.new()
-	if session._kind(v.bots)!=Session9.GuardedKind:return fail("compact_v9_controller")
+	var session=Session9.new(_large_profile)
+	if session._kind(v.bots)!=_wire_kind():return fail("compact_v9_controller")
 	var memory:Dictionary=_live_memory(v)
 	var explored:PackedByteArray=v.sight_then.duplicate()
-	if not validate(v.sim,Session9.GuardedKind,memory,explored,v.sight_now):return fail(error)
+	if not validate(v.sim,_wire_kind(),memory,explored,v.sight_now):return fail(error)
 	var actual:Dictionary=session._save_session(v.sim,v.bots,v.session_seed,null)
 	if not actual.ok:return fail("session_"+actual.error)
 	codec.error="";codec.nodes=0
 	var packed:Variant=codec._pack(memory)
 	if not codec.error.is_empty():return fail("memory_"+codec.error)
-	var body:=JSON.stringify({"session":actual.text,"explored":explored.hex_encode(),"current":v.sight_now.hex_encode(),"memory":JSON.stringify(packed)})
-	var text:=JSON.stringify({"format":GUARDED_VIEW_FORMAT,"build":GUARDED_VIEW_BUILD,"body":body,"sha256":body.sha256_text()})
+	# The 389 native research route does not admit control groups. Reject
+	# even corrupted live state rather than silently discarding a group.
+	if _large_profile and is_instance_valid(v.r301_battle_hud) and not v.r301_battle_hud.control_group_slots.is_empty():return fail("large_native_unadmitted_control_groups")
+	var body_fields:Dictionary={"session":actual.text,"explored":explored.hex_encode(),"current":v.sight_now.hex_encode(),"memory":JSON.stringify(packed)}
+	var groups:Dictionary=v.r301_battle_hud.control_group_saved() if not _large_profile and is_instance_valid(v.r301_battle_hud) else {}
+	if not groups.is_empty():
+		if not preload("res://frontier_r70_native_battle_hud_layout.gd").control_group_saved_valid(v.sim,groups):return fail("control_groups_schema")
+		codec.error="";codec.nodes=0
+		var gp:Variant=codec._pack(groups)
+		if not codec.error.is_empty():return fail("control_groups_pack")
+		body_fields["control_groups_v1"]=JSON.stringify(gp)
+	var body:=JSON.stringify(body_fields)
+	var text:=JSON.stringify({"format":_wire_format(),"build":_wire_build(),"body":body,"sha256":body.sha256_text()})
 	if not codec._json_safe(text,4):return fail("view_size")
 	var rt:Dictionary=_decode(text,null)
 	if not rt.ok:return fail("view_roundtrip_"+rt.error)
-	if rt.memory!=memory or rt.explored!=explored or rt.current!=v.sight_now or rt.model.ticks!=v.sim.ticks:return fail("view_live_roundtrip")
+	if rt.control_groups!=groups or rt.memory!=memory or rt.explored!=explored or rt.current!=v.sight_now or rt.model.ticks!=v.sim.ticks:return fail("view_live_roundtrip")
 	return {"ok":true,"text":text,"tick":v.sim.ticks,"model_id":v.sim.get_instance_id(),"view_ui_qualified":false}
 
 func _decode(text:String,tx)->Dictionary:
-	if not enabled() or tx!=null:return fail("compact_v9_private_gate_or_witness")
+	if not _native_enabled() or tx!=null:return fail("compact_v9_private_gate_or_witness")
 	error=""
 	if not codec._json_safe(text,4):return fail("view_limits")
 	var parser:=JSON.new()
 	if parser.parse(text)!=OK:return fail("view_parse")
 	var env:Variant=parser.data
-	if not env is Dictionary or not keys(env,["format","build","body","sha256"]) or env.format!=GUARDED_VIEW_FORMAT or env.build!=GUARDED_VIEW_BUILD:return fail("view_version")
+	if not env is Dictionary or not keys(env,["format","build","body","sha256"]) or env.format!=_wire_format() or env.build!=_wire_build():return fail("view_version")
 	if not env.body is String or not env.sha256 is String or env.body.sha256_text()!=env.sha256 or JSON.stringify(env)!=text or not codec._json_safe(env.body,4):return fail("view_checksum_or_canonical")
 	if parser.parse(env.body)!=OK:return fail("view_body")
 	var d:Variant=parser.data
-	if not d is Dictionary or not keys(d,["session","explored","current","memory"]) or not d.session is String or not d.explored is String or not d.current is String or not d.memory is String or JSON.stringify(d)!=env.body:return fail("view_fields")
+	if not d is Dictionary or not codec._keys(d,["session","explored","current","memory"],["control_groups_v1"]) or not d.session is String or not d.explored is String or not d.current is String or not d.memory is String or JSON.stringify(d)!=env.body:return fail("view_fields")
+	if _large_profile and d.has("control_groups_v1"):return fail("large_native_unadmitted_control_groups")
 	if not codec._json_safe(d.memory,Codec.MAX_DEPTH*3) or parser.parse(d.memory)!=OK or JSON.stringify(parser.data)!=d.memory:return fail("memory_parse")
 	codec.error="";codec.nodes=0
 	var m:Variant=codec._unpack(parser.data)
 	if not m is Dictionary or not codec.error.is_empty():return fail("memory_schema")
 	codec.error="";codec.nodes=0
 	if JSON.stringify(codec._pack(m))!=d.memory or not codec.error.is_empty():return fail("memory_canonical")
-	var s:Dictionary=Session9.new()._restore_session(d.session,null)
+	var s:Dictionary=Session9.new(_large_profile)._restore_session(d.session,null)
 	if not s.ok:return fail("session_"+s.error)
-	if s.kind!=Session9.GuardedKind or not Scope9.controller(s.model,s.bot):return fail("controller_view_version")
+	if s.kind!=_wire_kind() or not Scope9.controller(s.model,s.bot):return fail("controller_view_version")
 	var g=s.model
 	if d.explored.length()!=2*g.map.width*g.map.width or d.current.length()!=d.explored.length():return fail("explored_or_current_length")
 	var explored:PackedByteArray=d.explored.hex_decode()
@@ -64,7 +87,16 @@ func _decode(text:String,tx)->Dictionary:
 	if explored.hex_encode()!=d.explored or current.hex_encode()!=d.current:return fail("explored_or_current_hex")
 	if s.seed!=6 or s.bot.human_seat!=0 or g.home_food_handoff_seat!=0:return fail("view_human_or_seed")
 	if not validate(g,s.kind,m,explored,current):return fail(error)
-	return {"ok":true,"model":g,"bot":s.bot,"kind":s.kind,"seed":s.seed,"memory":m,"explored":explored,"current":current}
+	var groups:Dictionary={}
+	if d.has("control_groups_v1"):
+		if not d.control_groups_v1 is String or not codec._json_safe(d.control_groups_v1,12) or parser.parse(d.control_groups_v1)!=OK or JSON.stringify(parser.data)!=d.control_groups_v1:return fail("control_groups_parse")
+		codec.error="";codec.nodes=0
+		var decoded:Variant=codec._unpack(parser.data)
+		if not codec.error.is_empty() or not preload("res://frontier_r70_native_battle_hud_layout.gd").control_group_saved_valid(g,decoded):return fail("control_groups_schema")
+		groups=decoded
+		codec.error="";codec.nodes=0
+		if JSON.stringify(codec._pack(groups))!=d.control_groups_v1 or not codec.error.is_empty():return fail("control_groups_canonical")
+	return {"ok":true,"control_groups":groups,"model":g,"bot":s.bot,"kind":s.kind,"seed":s.seed,"memory":m,"explored":explored,"current":current}
 
 func _center_memory_role(g,site:Dictionary)->bool:
 	return site.kind=="storehouse" or super._center_memory_role(g,site)
@@ -76,7 +108,7 @@ func _center_memory_role(g,site:Dictionary)->bool:
 # warehouse historical explored footprint and destroyed-site completeness.
 func validate(g,kind:String,m:Dictionary,explored:PackedByteArray,current:=PackedByteArray())->bool:
 	error=""
-	if not enabled() or kind!=Session9.GuardedKind or not Scope9.model(g) or g.open_identity!=Scope9.Model.PARALLEL_MODEL_ID:return bad("compact_v9_memory_profile")
+	if not _native_enabled() or kind!=_wire_kind() or not Scope9.model(g) or g.open_identity!=_wire_identity():return bad("compact_v9_memory_profile")
 	if g.winner>=0 or not g._live(0) or g.home_food_handoff_seat!=0:return bad("inactive_match")
 	if not keys(m,["seat","focus","zoom","remainder","flags","stocks","sites","keeps","towers","guide"]) or not integer(m.seat,0,0):return bad("memory_fields")
 	var bound:float=g.map.radius*CELL
