@@ -84,7 +84,7 @@ func _current_workers()->Array:
 	return rows.filter(func(r):return view.preview_worker_tap_direct_id(r.screen)==r.id and view.preview_worker_tap_clear_ground(r.screen))
 
 func _r126_actual_command_held(v)->bool:
-	if not v.touch.positions.is_empty() or (is_instance_valid(army_button) and army_button.visible and army_button.is_pressed()):return true
+	if not v.touch.positions.is_empty() or (is_instance_valid(global_idle_button) and global_idle_button.visible and global_idle_button.is_pressed()) or (is_instance_valid(army_button) and army_button.visible and army_button.is_pressed()):return true
 	# Same actual native buttons and press states, no four-player pointer
 	# instrumentation field. A held actual click freezes layout until up.
 	for b:Button in _r301_buttons(v):
@@ -93,7 +93,7 @@ func _r126_actual_command_held(v)->bool:
 
 func _r301_buttons(v)->Array[Button]:
 	var out:Array[Button]=[]
-	for b in [home,menu,pause,expand,worker_button,v.compact_grid_reopen,v.compact_grid_close,v.compact_grid_target_button]:
+	for b in [home,menu,pause,expand,worker_button,global_idle_button,v.compact_grid_reopen,v.compact_grid_close,v.compact_grid_target_button]:
 		if is_instance_valid(b) and b is Button and b not in out:out.append(b)
 	for group in [v.compact_action_grid,v.compact_grid_target_row,v.compact_grid_tabs]:
 		if not is_instance_valid(group):continue
@@ -114,7 +114,11 @@ func _r301_style_action(b:Button,target:float):
 	var scale:float=maxf(.01,cached_css_scale)
 	var font_size:int=ceili(maxf(15.,12./scale))
 	var fee_font:int=ceili(maxf(13.,11./scale))
-	var art:float=ceilf(maxf(28.,23./scale)) if pictured else 0.
+	# Keep the actual distinct role art legible at normal mobile scales;
+	# source textures, names, fee rows and native callbacks stay unchanged.
+	# Native R102 only; private R218/Web keeps the previously admitted rail.
+	var native_product:bool=not OS.has_feature("web") and is_instance_valid(view) and view.sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1"
+	var art:float=ceilf(maxf(42.,32./scale) if native_product else maxf(28.,23./scale)) if pictured else 0.
 	var icon_side:float=ceilf(maxf(22.,18./scale)) if not pictured and b.icon!=null else 0.
 	var left:float=art+8. if pictured else 5.
 	var fee_h:float=0.

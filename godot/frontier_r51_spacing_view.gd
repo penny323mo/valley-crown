@@ -49,7 +49,7 @@ const R212KeepLogistics=preload("res://frontier_r212_native_keep_logistics.gd")
 var r212_keep_logistics=R212KeepLogistics.new()
 const R102PrivateCivic=preload("res://frontier_r102_private_civic_precinct.gd")
 var r102_private_civic=R102PrivateCivic.new()
-const R82Environment=preload("res://frontier_r82_native_environment.gd")
+const R82Environment=preload("res://frontier_r293_six_woodland.gd")
 var r82_environment=R82Environment.new()
 var product_landscape
 var r53_landscape_attempted:=false
@@ -1259,6 +1259,7 @@ func refresh(delta:float):
 	r249_battle_cues.tick(self,delta)
 	if not r70_native_hd.keep_attempted and SpacingScope.active_view(self):r70_native_hd.bind_own_keep(self)
 	if not r78_detailed_keep.attempted and SpacingScope.active_view(self):r78_detailed_keep.bind(self)
+	r82_native_architecture.opening_castle_step(self)
 	r82_environment.refresh(self)
 	r82_native_architecture.tick(self)
 	r184_portal.tick(self)

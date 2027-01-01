@@ -1,5 +1,5 @@
 extends RefCounted
-## Exact current completed own Warden housing roof, native six R218 only.
+## Exact current completed own Warden housing materials, native six R102/R218.
 ## Existing R82 proved source admission, physical tile scale and override
 ## machinery; never replace the donor mesh or touch its authoritative query.
 const Scope=preload("res://frontier_r46_parallel_fronts_scope.gd")
@@ -13,7 +13,7 @@ var reason:=""
 var error_by_site:Dictionary={}
 
 func _scope(v)->bool:
-	return Scope.active_view(v) and v.sim.r218_identity() and "--r126-native-quality-private" in OS.get_cmdline_user_args()
+	return Scope.active_view(v)
 
 func _ready_now(v)->bool:
 	return _scope(v) and not v.match_paused and not v.orientation_suspended and v.debrief==null and not v.match_menu_open() and not v.expanded_map_open() and v.sim.winner<0 and v.pending.is_empty() and v.touch.positions.is_empty() and v.sim.ticks>=40
@@ -40,42 +40,92 @@ func _candidate(v,id:int,h:Node3D)->Dictionary:
 	if not is_finite(scale) or scale<.9 or scale>1.2:return {}
 	return {"mesh":n,"slot":0,"role":p.role,"band":p.band,"triangles":p.triangles,"old":old,"old_size":p.old_size,"old_override":n.get_surface_override_material(0),"old_mesh":n.mesh,"old_transform":n.transform,"r109_house_uv_before":repeat,"r109_house_uv_scale":scale,"r109_house_target":p.target,"r109_house_source_node":p.node,"world_pose":n.global_transform,"layers":n.layers,"shadow":n.cast_shadow}
 
+# Reuse the original source caches owned by the 6P keep and construction.
+# No new texture files, no altered footprint, no replacement query shape.
+const Civic=preload("res://frontier_r102_private_civic_precinct.gd")
+const Timber=preload("res://frontier_r351_six_keep_materials.gd")
+const BANDS=["thatch","daub","dressed","timber"]
+func _exact(t:Texture2D,pin:Dictionary)->bool:
+	return t!=null and t.get_size()==Vector2(pin.size,pin.size) and t.resource_name.contains(pin.sha)
+func _pin(band:String,role:String)->Dictionary:
+	if band=="daub":return Civic.PINS[band+"_"+role]
+	if band=="dressed" and role!="diff":return Architecture.R198_CASTLE_MAP_PINS["r198_dressed_"+role]
+	if band=="timber" and role!="diff":return Timber.FULL_WOOD_AUX["wood_"+role]
+	return Architecture.PINS[band+"_"+role]
+
+func _stage_map(v,band:String,role:String,frame:int)->bool:
+	var key:String=band+"_"+role
+	var pin:Dictionary=_pin(band,role)
+	var tex:Texture2D
+	if band=="daub":
+		var owner=v.r356_daub
+		if not owner.new_assets.has(key):
+			if owner.last_frame==frame:return true
+			owner.last_frame=frame
+			if not owner._load_one(key):return false
+		tex=owner.new_assets.get(key)
+	elif band=="dressed":
+		var owner=v.r142_keep.r296_ashlar
+		var shared:String=key if role=="diff" else "r198_"+key
+		if not owner.textures.has(shared) and not owner._texture(shared):return false
+		tex=owner.textures.get(shared)
+	elif band=="timber":
+		var owner=v.r142_keep.r351_materials
+		var shared:String="wood_color" if role=="diff" else "wood_"+role
+		if owner.pins.is_empty() and not owner._initial_pins():return false
+		if not owner.textures.has(shared):
+			owner.last_frame=frame
+			if not owner._load(shared):return false
+		tex=owner.textures.get(shared)
+	else:
+		if not arch._texture(key):return false
+		tex=arch.textures.get(key)
+	if not _exact(tex,pin):return false
+	arch.textures[key]=tex
+	return true
+
 func tick(v)->void:
 	if not _scope(v):
 		if arch.model_id!=0:_reset()
 		return
 	if arch.model_id!=v.sim.get_instance_id():
 		_reset();arch.model_id=v.sim.get_instance_id()
+	# Retire offscreen, invisible or unavailable paid art; do not alter its model.
+	for id:int in arch.bound.keys():
+		var holder:Node3D=arch._eligible(v,id,true)
+		if holder!=null:continue
+		for row:Dictionary in arch.bound[id]:
+			if is_instance_valid(row.mesh) and row.mesh.mesh==row.old_mesh and row.mesh.get_active_material(row.slot)==row.material:
+				row.mesh.set_surface_override_material(row.slot,row.old_override)
+		arch.bound.erase(id)
 	if not _ready_now(v) or v.sim.ticks<next_probe:return
 	var frame:int=Engine.get_process_frames()
 	if frame==last_frame:return
-	# Deferred after native input publication. Never co-schedule a
-	# decode/upload with a known existing six visual operation.
-	if v.r142_keep.r296_frame==frame or v.r293_woodland.forest_work_frame==frame or v.r316_worker.r316_last_frame==frame:return
+	if v.r142_keep.r296_frame==frame or v.r293_woodland.forest_work_frame==frame or v.r316_worker.r316_last_frame==frame or v.r356_last_frame==frame:return
 	for id:int in v.facilities:
 		if id<0 or id>=v.sim.sites.size() or v.sim.sites[id].kind!="housing" or arch.bound.has(id) or error_by_site.has(id):continue
 		var h:Node3D=arch._eligible(v,id)
 		if h==null:continue
-		var row:Dictionary=_candidate(v,id,h)
-		if row.is_empty():
-			error_by_site[id]="exact current original roof/source identity held"
-			continue
+		var rows:Array=arch._r109_house_candidate(h)
+		if rows.size()!=8:
+			error_by_site[id]="exact current original eight authored house surfaces held";continue
 		last_frame=frame
-		if not arch._band_ready("thatch"):
-			if not arch._load_one("thatch"):
-				reason="exact R110 original photographic source held"
-				error_by_site[id]=reason
-			return
-		# Existing R82 _apply binds all 3 true 2K maps atomically to
-		# the exact existing one roof. Its R109 branch retains authored
-		# UVs with .54m tile repeat, normal scale .65 and ARM channels.
-		if not arch._apply(id,[row]):
-			error_by_site[id]="actual roof assignment held"
-			return
-		var n:MeshInstance3D=row.mesh
-		if n.global_transform!=row.world_pose or n.layers!=row.layers or n.cast_shadow!=row.shadow:
-			n.set_surface_override_material(0,row.old_override);arch.bound.erase(id)
-			error_by_site[id]="actual original pose/layers/shadow held"
+		for band:String in BANDS:
+			for role:String in ["diff","normal","arm"]:
+				var key:String=band+"_"+role
+				if arch.textures.has(key):continue
+				if not _stage_map(v,band,role,frame):
+					reason="exact original paid facade map held "+key
+					error_by_site[id]=reason
+				return
+		for row:Dictionary in rows:
+			row.world_pose=row.mesh.global_transform;row.layers=row.mesh.layers;row.shadow=row.mesh.cast_shadow
+		if not arch._apply(id,rows):error_by_site[id]="exact complete house assignment held";return
+		for row:Dictionary in rows:
+			var n:MeshInstance3D=row.mesh
+			if n.global_transform!=row.world_pose or n.layers!=row.layers or n.cast_shadow!=row.shadow:
+				for rollback:Dictionary in rows:rollback.mesh.set_surface_override_material(rollback.slot,rollback.old_override)
+				arch.bound.erase(id);error_by_site[id]="unchanged pose/layers/shadow guard";return
 		return
 	next_probe=v.sim.ticks+10
 
@@ -191,11 +241,12 @@ func _r355_current_diagnostic(v)->Dictionary:
 func receipt(v)->Dictionary:
 	var rows:Array=[]
 	var current_errors:Array=[]
+	var facades:Array=[]
 	if _scope(v) and arch.model_id==v.sim.get_instance_id():
 		for id in arch.bound:
 			if arch._eligible(v,int(id))==null:continue
 			var band_rows:Array=arch.bound[id]
-			if band_rows.size()!=1:continue
+			if band_rows.size()!=8:continue
 			var r:Dictionary=band_rows[0];var n:MeshInstance3D=r.mesh
 			if not is_instance_valid(n) or n.mesh!=r.old_mesh or n.transform!=r.old_transform or n.global_transform!=r.world_pose or n.layers!=r.layers or n.cast_shadow!=r.shadow or not n.is_visible_in_tree() or n.get_active_material(0)!=r.material:continue
 			var m:StandardMaterial3D=r.material
@@ -203,6 +254,21 @@ func receipt(v)->Dictionary:
 			if m.albedo_texture!=arch.textures.thatch_diff or m.normal_texture!=arch.textures.thatch_normal or m.roughness_texture!=arch.textures.thatch_arm or m.ao_texture!=arch.textures.thatch_arm or not m.normal_enabled or not m.ao_enabled or not is_equal_approx(m.normal_scale,.65) or not m.uv1_scale.is_equal_approx(Vector3(r.r109_house_uv_scale,r.r109_house_uv_scale,1.)):continue
 			if m.albedo_texture.get_size()!=Vector2(2048,2048) or m.normal_texture.get_size()!=Vector2(2048,2048) or m.roughness_texture.get_size()!=Vector2(2048,2048):continue
 			rows.append({"actual_site":id,"actual_role":r.role,"actual_source_triangles":r.triangles,"actual_previous_pixels":[128,0,32],"actual_original_2k_pixels":[2048,2048,2048],"actual_original_sha256":[Architecture.PINS.thatch_diff.sha,Architecture.PINS.thatch_normal.sha,Architecture.PINS.thatch_arm.sha],"actual_native_repeats_before":r.r109_house_uv_before,"actual_native_repeats_after":r.r109_house_uv_before*r.r109_house_uv_scale,"actual_physical_tile_m":.54,"actual_normal_scale":m.normal_scale,"actual_same_mesh_pose_layers_shadow":true})
+		for id in arch.bound:
+			if arch._eligible(v,int(id))==null:continue
+			var actual:Array=[]
+			for r:Dictionary in arch.bound[id]:
+				var n:MeshInstance3D=r.mesh;var m:StandardMaterial3D=r.material
+				if not is_instance_valid(n) or n.mesh!=r.old_mesh or n.global_transform!=r.world_pose or n.layers!=r.layers or n.cast_shadow!=r.shadow or n.get_active_material(r.slot)!=m:continue
+				var pins:Array=[];var pixels:Array=[]
+				for role:String in ["diff","normal","arm"]:
+					var tex:Texture2D=m.albedo_texture if role=="diff" else m.normal_texture if role=="normal" else m.ao_texture
+					var p:Dictionary=_pin(r.band,role)
+					if not _exact(tex,p):break
+					pins.append(p.sha);pixels.append(p.size)
+				if pins.size()==3 and m.roughness_texture==m.ao_texture:
+					actual.append({"role":r.role,"triangles":r.triangles,"band":r.band,"source_pixels":pixels,"sha256":pins,"original_geometry_pose_layers_shadows":true})
+			if actual.size()==8:facades.append({"site":id,"rows":actual,"total_triangles":2006})
 		for id in error_by_site:
 			if arch._eligible(v,int(id))!=null:current_errors.append({"site":id,"reason":error_by_site[id]})
-	return {"schema":"vc-r341-six-current-paid-house-roof/1","actual_scope":_scope(v),"actual_current_own_visible_roofs":rows,"actual_current_errors":current_errors,"source_error":reason,"r355_current_eligibility_diagnostic":_r355_current_diagnostic(v),"geometry_query_authority_changed":false,"actual_raster_verified":false,"phone_verified":false}
+	return {"schema":"vc-r341-six-current-paid-house-roof/1","actual_scope":_scope(v),"actual_current_own_visible_roofs":rows,"actual_current_errors":current_errors,"actual_current_full_paid_houses":facades,"source_error":reason,"r355_current_eligibility_diagnostic":_r355_current_diagnostic(v),"geometry_query_authority_changed":false,"actual_raster_verified":false,"phone_verified":false}

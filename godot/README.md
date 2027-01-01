@@ -2086,3 +2086,244 @@ system Chromium executable is absent (launcher exit 127), and cloud
 browser could not reach private localhost. No new raster or Web
 gameplay claim from that attempt. Prior #32 screenshots remain the
 most recent verified browser images.
+
+### Six-player cloud/fog edge continuity
+
+Actual 27833d3 baseline 4P already had the authenticated cloud, but
+R142 six-player replacement ground lost the existing 512×256 fog
+cloud texture still bound to the water/basin. Candidate restores the
+same exact original resource (SHA-256 77444cb16cf4952106981daa322ebe94cda5c76a5cb5dfb29108108726747cfb)
+and adds inward six-cell edge attenuation only on already-faded
+authorized pixels. Both actual R102 title Start and native R218
+private Start advanced to tick 2, exit 0/no diagnostics, original
+18 primary roads, 60 feeders, 674² authored atlas, 337² legal mask,
+2048² original color/normal, geometry/pose and authority retained.
+Formula-only 34,560 neighbor geometry checks: factor 0..1, known
+center unchanged, unknown faces attenuated. No GPU/raster, Web,
+iPhone or visual acceptance claimed.
+
+### Native 4P same-hall training batch
+
+Actual native 4P title Start and paid 70W barracks (234 build ticks):
+baseline 125F/92W/56I and first paid spear had no batch button despite
+valid helper scope. Candidate same single hall mounts safe 182×64
+logical button, one callback, plan [3,3,3]. Immediate bank
+125/100/56→35/40/56, three ordinary paid 30F20W entries, original
+5.4s FIFO head unchanged; four actual births and queue empty at tick
+488. Native headless logical viewport 1168×540 (request 844×390);
+no physical touch, Web, raster, iPhone, or multi-hall rerun claim.
+Initial fixture stale-bank mismatch retained as HOLD; corrected
+immediate pre-click sample and actual completion pass, exit 0.
+
+### R102 native AI productive one-slot forestry
+
+Controlled native paid baseline and candidate identical setup: two
+productive farms, nine ordinary troops, finite timber exhausted,
+real managed plantation paid 45F8I tick5541, worker40 actual deposit
+8 wood at5888 and [4,1,0] admitted work slots. Baseline field9 and no
+paid reseed by6609 despite bank. Candidate ordinary bow paid 20F38W
+at5902, bank1425/299/141→1405/261/141, retained110F78W8I reserve,
+tenth troop born5972, actual exhausted plot reseeded at6214 with
+20F4I (bank1509/285/141→1489/285/137) and generation2 real delivered
+wood32→40 by6443. Existing receipt/state fields and exact R102
+authority retained. Legacy R218 matched runs fully byte-identical
+SHA d2d16964e9b409fe83497adb8be17accde313724f9072a1ce4fe9aa9973e16e4,
+exit0. Natural five-AI idle-human sample ended at tick1800 (bounded
+timeout, no complete match proof). No browser/phone/public claim.
+
+### Native 6P manual save and Continue
+
+Dedicated strict R102 native model/session/view/chronology codecs
+and immutable six-player slot/records/pause path, segregated from
+Duel and 4P. Existing legacy/WEB route fence is not relaxed.
+Actual 3v3 title Start → paid45W housing (110→65) → real pause Save
+created one immutable 41,296B slot → confirmed return to shared title
+→ 6P records verify → Continue reconstructs exact paused digest at
+tick32 (camera/clock/fog/building/economy) → real Resume tick34.
+Separate cold Godot process actual title selector/verify/Continue
+with the original slot exact paused tick32; real Resume and 60
+ordinary model+bot ticks identical independently decoded state
+tick92; original file unchanged. Native 2P/4P namespaces reject
+actual six slot, remain untouched; 2P/4P/6P labels exclusive.
+Seven fresh Godot-generated UID sidecars unique against tracked UIDs.
+Standalone cold exact full view after paid house 1,532,447B,
+113,569 fog bytes; 180 future model+AI ticks exact. Native late
+paid market exchange 40I→60W 416201B, 80 matching ticks plus corrupt
+fee rejected; actual paid siege attack save394297B, opposing hall
+HP220→190 and matching continuation. Expanded late reinforcement
+fixture did not reproduce a reinforcement by6827 (HOLD, not codec
+pass for scenario); no Web, iPhone, raster, public or arbitrary
+full-match compatibility claim.
+
+### Native 4P mature beech canopy and castle facade staging
+
+Actual opening facade 6,702 tri original 256² ashlar → existing
+authentic 2048² C/N/ARM, local matched isolated baseline tick32 →
+candidate tick16, combined facade with full forest tick20/frame22.
+Wood roles 48+180 tris, maps 2048/1024/1024→2048/2048/2048 original
+shared keys. Actual geometry/pose/layers/shadow/query and resources
+unchanged; material restoration on camera re-entry verified.
+Combined genuine native default 4P starts admit two fully-authenticated
+five-beech groves, each 28,540 tris, actual original stock mesh/query,
+pose, terrain material and rules retained. No temporary 128px bark
+on this 4P route; source verification streaming ≤2MiB chunks, combined
+accounted peak35,651,584 under36,350,636 bytes. Measured headless
+source-stage maximum62.652ms vs prior baseline320.505ms, not phone FPS.
+Actual forest/facade frame uploads disjoint with free frames.
+Trade-off: first full grove tick77/frame67, second tick79/frame69,
+later than previous mixed grove tick47/frame48; no speed gain claim
+or first-frame full canopy. Original fallback retained on auth
+failure/retirement. 6P forest path untouched. No raster or iPhone.
+
+### R102 real tactical pressure excludes defeated seats
+
+Actual native paid-match baseline/candidate each start with four
+hostile actors vs two own, pressure ratio2.0 identical. After genuine
+keep 820→0 tick1460 (other enemy keep820, no winner), historical
+actors still HP95/66 visible. Baseline false ratio2.0 and two retreat
+orders tick1532; candidate no contacts/retreat, guard/bank unchanged,
+native expand resumes scout flag3. Complementary defeated allied
+support scenario tick1742: two active troops face four actual opponents;
+baseline falsely counts dead ally support/no pressure; candidate
+allied strength0, enemy4.1667 vs own2.0833, ratio2.0. Four native runs
+exit0/no diagnostics, exact R102 route only; not whole match,
+legacy/4P route runtime or Web/phone proof.
+
+Combined actual managed-woodlot and strict six-player save codec:
+queued ordinary reinforcement at tick5902, 421,152B session, 60
+future ordinary ticks byte-identical; separate actual paid reseed
+at6214 (20F4I, active12s), strict 426,348B save/restore, 60 future
+ticks equal; original fixture produced generation2 delivered40 vs
+32 by6443. Scheduler boundary fixture faults preserved; no relaxed
+validation or free resource. Independent native scenario only.
+
+### Native 4P/6P global idle worker focus
+
+Existing visible-worker shortcuts exclude genuinely off-screen idle
+workers. New native rail button 54×71 logical, one native callback:
+4P ordinary movement makes two actual idle workers (27/39 ticks),
+select actual army [8,9], pan away, cycle two ids and focus first
+offscreen (6.9,-1433)→(584,260), then second. No model/actor/bank/tick
+mutation on locator; normal worker2 placement (54,-22), paid45W
+bank115/134/32→115/89/32; real movement, completed151ticks. Native
+default6P actual move idle20ticks, offscreen (397,-1362)→(584,260)
+and existing paid house45W bank115/110/24→115/65/24, actual worker
+movement and completion133ticks. All four native runs and two
+parsers exit0/no diagnostics. No new order/gesture or Web/phone
+admission; 6P multi-id cycle not separately tested.
+
+### R102 productive parallel worker and army queues
+
+Controlled real AgeIII, field4 mixed soldiers, eight employed workers,
+16 current work slots, native cap12, no current home/military threat.
+Baseline existing ordinary spear30F20W tick1301 bank222/135/114→192/115/114
+with worker queue idle. Candidate same genuine soldier payment,
+then native keep worker35F15W bank157/100/114; two more normal spear
+fees plus existing claim reserve75F65W retained, same native soldier
+queue6s. Fifth field soldier and ninth villager born, latter1421;
+baseline still eight population. Existing rules/cap/fees retained;
+no new persisted fields. R218 legacy paired native logs exact
+SHA6f3cdd6bbd142f32ec083f05a902afce3566d2f1b2c6659cab84cd8a87842a45.
+No full natural match or this simultaneous queue save/restore
+specific fixture, Web/iPhone/public claims.
+
+### Native R102 6P paid infantry and cavalry technology
+
+AgeII/III native routes already paid; exact native R102 lacked 4P-style
+two-tier production research. Actual native paid barracks, disabled
+AgeI research tile, paid AgeII80F60W30I completed393, pressed infantry
+research tile paid40F25W12I at446, strict pending save/restore395,814B.
+At actual completion646, existing paid queue head6.0→5.9s ordinary
+time decrement (no shortening); future paid spear5.1s vs6.0 and
+actual fifth troop born by756. Learned research state strict restore.
+Separate actual native paid economy: productive farm yields24 food,
+paid guild40I to AgeIII; infantry I/II 40/25/12 and65/45/30,
+cavalry I/II45/20/15 and70/35/35, exact ready ticks,
+future spear6→4.3s and horse9→6.1s. No resource injection,
+no retroactive queue/fee changes. Prior real V1 six slot cold verified
+title Continue paused exact digest and 60 ticks to92 unchanged.
+New research applies exact native R102 only; AI not yet selecting
+research, no R218/Web/iPhone/raster/public or full-match claim.
+
+### Six-player authentic ridge material, deferred until actual discovery
+
+Exact native R102 and R218 maps have 2,164 blocked ridge cells,
+which lacked highland terrain material under plain landscape profile.
+New R142 current-visible-only ground presentation, original 2048²
+CC0 rock full mip texture + existing track soil, exact 337² R8 mask.
+Corrected actual R102 title Start at tick2: no mask/rock allocation
+or attempt. Real native scout id9 accepted order (39,-106)→(83,-102),
+walked actual path, tick82 first authorized ridge (85,-96), deferred
+stage binds same frame. Readback exactly 2,164 mask cells, zero
+extra/missing, actual original mesh/pose, 18 routes/60 feeders,
+R372 fog and source texture retained. No height/map/obstruction/
+resource/visibility authority change. One cosmetic staging frame
+reserved after native simulation and current aim publication.
+Earlier eager R218 source binding passed but corrected deferred
+R218 lifecycle not separately rerun; earlier unproven scout/frame
+budget tests retained as HOLD. Extra decoded rock texture only on
+first actual sight (~16MiB estimated), not measured GPU memory,
+no screenshot/phone/public claim.
+
+### Native six-player completed house authentic materials
+
+Actual default R102 and native direct-private R218 paid45W housing
+(115/110/24→115/65/24) completed148ticks, exact13 legal hex cells.
+Existing licensed Tevy CC0 full R94 Timber Frame House source,
+authored 11 material slots; eight structural slots totaling 2,006
+triangles now admitted with authentic existing full2K C/N/ARM for
+roof/timber/dressed/stone, plaster original2K diffuse and exact1K
+aux maps (not whole-house2K claim). Same source geometry/poses,
+layers/shadows/native contact/query/cell mask, other three slots
+untouched. Actual camera away restore / return rebind both PASS.
+No new model/asset files, resolution downgrade or game rule change.
+Both native runtime exit0, no diagnostics; no Web/raster/phone.
+
+### Native Duel true authored woodland
+
+Actual default Duel baseline six own forest resources each 1,666
+triangles alpha-card fallback, four visible, 25-cell full current.
+Candidate native-only exact scope reuses bounded original-authenticated
+five-beech mature woodland: two visible stocks1/7, 28,540 tris each,
+25 exact cells each; other groves unchanged by cap. Original resource
+mesh/pose/layers/query/fog/locations unchanged, camera retirement and
+return reuse cached source, immediate scope-loss retirement confirmed.
+Source budget accounted peak35,651,584 under36,350,636; source
+work samples max61.113ms /127.456ms, first full grove 12.446s/9.25s
+in independent native runs (variance, no FPS claim), min gap2 and
+no incumbent frame overlap. Final sticky paid-house frame guard
+parser pass, no separate paid-house clash run. Native only,
+no Web/raster/iPhone/public claim.
+
+### Native 4P/6P correct hall eligibility and larger six portraits
+
+Actual baseline completed selected barracks incorrectly enabled cavalry
+button; actual native callback rejected wrong building without debit.
+Exact native 4P/6P presentation now disables incompatible unit and
+shows required hall, retaining the existing real button, source portrait
+and price. Actual 4P paid barracks245ticks then spear paid30F20W
+[163,128,72]→[133,108,72]. Actual 6P barracks cavalry disabled
+with stable requirement; paid stable84W [125,100,64]→[125,16,64],
+completed254ticks; same stable cavalry native enabled, spear/bow
+disabled requiring barracks, normal horse paid43F12W15I
+[141,112,128]→[98,100,113], queue9s. Actual 6P 15 observed tile
+instances across build/economy/train, 13 unique roles, same source
+textures/price/callback; portraits28×28→42×42 logical, 2.25× displayed
+area, contained within tile. Original 128/512 assets unchanged, not
+new icons or resolution upgrade. Six actual native runs, two parsers
+exit0/no diagnostics. AgeIII siege workshop not mounted; no physical
+touch, Web/R218 or phone/raster/public claim.
+
+### Combined second-batch native and private export gate
+
+Combined exact changed/new source blob list before final documentation
+append SHA-256 cf8a748ef5007ef55f6c160c331620aa7bba639075971e096ab236709fb92cc4,
+unchanged after tests. Warm Godot4.6.3 import exit0 zero errors,
+13 historical duplicate UID warnings. Actual combined native R102
+title→paid AgeII→infantry research tile→pending save/restore→learned
+state→actual next troop at tick756 passed, original FIFO head
+6.0→5.9s and future spear5.1s; actual combined runtime exit0.
+Private Web export exit0 zero errors, 13 historical duplicate UID
+warnings, nine files totaling306,699,663 bytes. Documentation append
+only after these tests. No new actual browser raster or iPhone test;
+the previous runner screenshot is not this candidate. No publication.

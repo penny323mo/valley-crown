@@ -44,6 +44,7 @@ func admitted_rows()->Array:
 		if _admitted(count) and ResourceLoader.exists(r.scene):
 			var copy:Dictionary=r.duplicate(true)
 			if count==2 and NativeDuelCheckpoint.enabled():copy.detail="雙人木材前線 · 197 格 · 手動存檔紀錄"
+			if count==6 and NativeSixCheckpoint.enabled():copy.detail="六人平行前線 · 六角地形 · 手動存檔紀錄"
 			rows.append(copy)
 	return rows
 
@@ -400,4 +401,49 @@ func take_duel_resume_payload(v:Node)->Dictionary:
 	if not native_duel_resume_pending or not pending or not native_duel_route_allowed(v) or not v.title_active or native_duel_payload.is_empty():return {}
 	var clear=native_duel_payload.duplicate()
 	native_duel_payload.clear()
+	return clear
+
+const NativeSixCheckpoint=preload("res://frontier_native_six_view_checkpoint.gd")
+const NativeSixSlot=preload("res://frontier_native_six_manual_slot.gd")
+var native_six_resume_pending:=false
+var native_six_payload:Dictionary={}
+func native_six_route_allowed(v:Node)->bool:
+	return NativeSixCheckpoint.enabled() and _exact_view(v,MODES[6]) and ((not pending and current_count==6) or (pending and r272_pending_count==6 and actual_source_view_id!=0 and current_count==4))
+func _six_resume_source_valid(v:Node,source:Node)->bool:
+	return NativeSixCheckpoint.enabled() and _exact_view(v,MODES[4]) and current_count==4 and v.title_active and not v.transition_pending and not v.lab_new_pending and not v.r148_continue_busy and not v.save_busy and is_instance_valid(source) and source.get_script()!=null and source.get_script().resource_path=="res://frontier_r122_cinematic_direct_title.gd" and source.native_six_records_enabled() and source.owner_view==v and is_instance_valid(v.r118_title_records) and v.r118_title_records.get_parent()==source and is_instance_valid(v.lab_menu) and v.lab_menu.is_ancestor_of(source) and is_instance_valid(source.records_modal)
+func request_six_resume(v:Node,source:Node,id:String,sha:String,tick:int,modal_id:int,button_id:int)->bool:
+	if pending or not _admitted(6) or not _six_resume_source_valid(v,source) or not source.native_six_records.selection_matches(id,sha,tick,modal_id,button_id,false):return false
+	pending=true;r272_pending_count=6;actual_source_view_id=v.get_instance_id();native_six_resume_pending=true;native_six_payload.clear()
+	source.native_six_records.set_loading()
+	_finish_six_resume.call_deferred(source,id,sha,tick,modal_id,button_id,actual_source_view_id)
+	return true
+func _six_resume_rejected(source):
+	pending=false;r272_pending_count=0;actual_source_view_id=0;native_six_resume_pending=false;native_six_payload.clear()
+	if is_instance_valid(source):source.native_six_records.restore_rejected()
+func _finish_six_resume(source,id:String,sha:String,tick:int,modal_id:int,button_id:int,source_id:int):
+	await get_tree().process_frame
+	var current:Node=get_tree().current_scene
+	if not pending or not native_six_resume_pending or r272_pending_count!=6 or not _six_resume_source_valid(current,source) or actual_source_view_id!=source_id or current.get_instance_id()!=source_id or not source.native_six_records.selection_matches(id,sha,tick,modal_id,button_id,true):
+		_six_resume_rejected(source);return
+	var checked:Dictionary=NativeSixSlot.new().read_verified(id)
+	if not checked.ok or checked.sha256!=sha or checked.tick!=tick:
+		_six_resume_rejected(source);return
+	native_six_payload=checked
+	var tree:=get_tree()
+	if tree.change_scene_to_file(MODES[6].scene)!=OK:
+		_six_resume_rejected(source);return
+	await tree.scene_changed
+	_clear_route_observations(6)
+	var v:Node=tree.current_scene
+	var accepted:bool=native_six_route_allowed(v) and v.title_active and v.r_native_six_restore_from_router(self)
+	native_six_payload.clear();native_six_resume_pending=false
+	if not accepted or not _actual_match(v,MODES[6]) or not v.match_paused:
+		await _return_hub("未能恢復六人戰局｜存檔未改動")
+		return
+	current_count=6;pending=false;r272_pending_count=0;actual_source_view_id=0
+	_publish_route_observation(6,true)
+func take_six_resume_payload(v:Node)->Dictionary:
+	if not native_six_resume_pending or not pending or not native_six_route_allowed(v) or not v.title_active or native_six_payload.is_empty():return {}
+	var clear=native_six_payload.duplicate()
+	native_six_payload.clear()
 	return clear

@@ -34,6 +34,7 @@ func setup(count:int,profile:String="classic",map_profile:String="compact",resou
 	var alternate:bool=requested_layout_identity==R218_MODEL_ID and r218_variant_requested()
 	if count!=6 or (requested_layout_identity!=PARALLEL_MODEL_ID and not alternate) or requested_development!=PARALLEL_MODEL_PROFILE or profile!="grand_estates_realm" or map_profile!="stronghold" or resource_profile!="belt" or landscape_profile!="plain" or requested_settlement!=VALLEY_COMPACT_HALL_COMBAT or map_pattern!=0:return false
 	r218_access_evidence.clear()
+	_r401_reset_research()
 	open_ready=false;open_identity="";open_failure=""
 	roster_ready=false;roster_identity="";roster_plan.clear();roster_failure="";_roster_used.clear()
 	storehouse_scope=false;doctrine_scope=false;fortified_scope=false
@@ -348,3 +349,83 @@ func _attack_tick(a:Dictionary):
 			_r341_halt_unit_pursuit(a)
 			return
 	_walk(a,float(spec.speed))
+
+# Native R102 independent paid military doctrine (same branch economy as R76).
+const R401_RESEARCH={
+	"infantry":{"facility":"barracks","kinds":["spear","bow","armour"],"costs":[[40,25,12],[65,45,30]],"ticks":[200,320],"factors":[1.0,.85,.72]},
+	"cavalry":{"facility":"stable","kinds":["horse"],"costs":[[45,20,15],[70,35,35]],"ticks":[220,340],"factors":[1.0,.80,.68]}
+}
+var r401_research_tiers:Dictionary={}
+var r401_research_jobs:Dictionary={}
+
+func _r401_reset_research():
+	r401_research_tiers.clear();r401_research_jobs.clear()
+
+func r401_research_scope()->bool:
+	return not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty() and get_script().resource_path=="res://frontier_v45_civic_parallel_fronts_match_candidate.gd" and _r341_r102_unit_pursuit() and players.size()==6
+
+func r401_research_branch(site_id:int)->String:
+	if site_id<0 or site_id>=sites.size():return ""
+	for branch:String in R401_RESEARCH:
+		if sites[site_id].kind==R401_RESEARCH[branch].facility:return branch
+	return ""
+
+func r401_research_level(seat:int,branch:String)->int:
+	if not r401_research_scope() or not R401_RESEARCH.has(branch):return 0
+	return int(r401_research_tiers.get(seat,{}).get(branch,0))
+
+func r401_research_offer(seat:int,facility:int)->Dictionary:
+	if not r401_research_scope() or not _can_order(seat):return {}
+	var branch:=r401_research_branch(facility)
+	if branch.is_empty():return {}
+	var s:Dictionary=sites[facility]
+	if s.owner!=seat or not s.done or s.hp<=0.0 or not _live_hall_site(s) or not _visible(seat,s.pos):return {}
+	var level:=r401_research_level(seat,branch);var spec:Dictionary=R401_RESEARCH[branch]
+	var pending:Dictionary=r401_research_jobs.get(seat,{})
+	if level>=2:return {"branch":branch,"level":level,"facility":facility,"complete":true,"available":false,"pending":pending.duplicate(true)}
+	var next:=level+1;var fee:Array=spec.costs[level].duplicate()
+	var age_ok:bool=players[seat].age>=next+1
+	var affordable:bool=range(3).all(func(i):return players[seat].bank[i]>=fee[i])
+	return {"branch":branch,"level":level,"next":next,"facility":facility,"complete":false,"cost":fee,"ticks":spec.ticks[level],"factor":spec.factors[next],"required_age":next+1,"age_ok":age_ok,"affordable":affordable,"pending":pending.duplicate(true),"available":age_ok and affordable and pending.is_empty()}
+
+func r401_begin_research(seat:int,facility:int)->bool:
+	var row:=r401_research_offer(seat,facility)
+	if row.is_empty() or not row.get("available",false):return false
+	if not _pay(seat,row.cost):return false
+	# One paid independent project per player, associated with actual
+	# completed building. Existing production queues and rally stay intact.
+	r401_research_jobs[seat]={"branch":row.branch,"tier":row.next,"facility":facility,"ready_tick":ticks+int(row.ticks)}
+	return true
+
+func _r401_research_tick():
+	if not r401_research_scope():return
+	for seat:int in r401_research_jobs.keys():
+		var job:Dictionary=r401_research_jobs[seat]
+		var f:int=job.facility
+		# Lost building/eliminated owner: pending project canceled, no refund,
+		# no completion or reset of already learned branch tiers.
+		if not _live(seat) or f<0 or f>=sites.size() or sites[f].owner!=seat or not sites[f].done or not _live_hall_site(sites[f]) or sites[f].hp<=0.0 or r401_research_branch(f)!=job.branch:
+			r401_research_jobs.erase(seat);continue
+		if ticks<int(job.ready_tick):continue
+		var learned:Dictionary=r401_research_tiers.get(seat,{})
+		learned[job.branch]=job.tier;r401_research_tiers[seat]=learned
+		r401_research_jobs.erase(seat)
+
+func _guild_tick():
+	super._guild_tick()
+	_r401_research_tick()
+
+func training_seconds(seat:int,kind:String)->float:
+	var normal:float=super.training_seconds(seat,kind)
+	if not r401_research_scope() or not _live(seat) or normal<=0.0:return normal
+	for branch:String in R401_RESEARCH:
+		var spec:Dictionary=R401_RESEARCH[branch]
+		if kind not in spec.kinds:continue
+		var level:=r401_research_level(seat,branch)
+		if level==0:return normal
+		# Future queue entries only: no shortening of already paid queue
+		# rows. Existing global military charter can stack, bounded to 65%
+		# original training time so the combined economy stays reasonable.
+		var floor_time:float=ceilf(float(unit_spec(kind).time)*.65/DT-0.000001)*DT
+		return maxf(floor_time,snappedf(normal*float(spec.factors[level]),DT))
+	return normal

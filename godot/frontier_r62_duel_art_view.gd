@@ -13,6 +13,8 @@ const DuelBridge=preload("res://frontier_r62_duel_art_bridge.gd")
 const R72HousePlacement=preload("res://frontier_r72_duel_house_placement.gd")
 const R67Materials=preload("res://frontier_r67_duel_product_materials.gd")
 var duel_product_materials=R67Materials.new()
+const R293Woodland=preload("res://frontier_r293_six_woodland.gd")
+var r293_duel_woodland=R293Woodland.new()
 const R83DetailedKeep=preload("res://frontier_r83_duel_detailed_keep.gd")
 var duel_detailed_keep=R83DetailedKeep.new()
 const R316Worker=preload("res://frontier_r316_six_worker_wool.gd")
@@ -548,6 +550,7 @@ func draw_ground(town_court:bool=false):
 
 func _r62_release_landscape():
 	_r146_light_reset_lighting();r146_court.reset()
+	r293_duel_woodland.reset()
 	r316_duel_worker.reset()
 	duel_detailed_keep.reset()
 	if is_instance_valid(product_landscape):product_landscape.restore()
@@ -574,6 +577,9 @@ func refresh(delta:float):
 		duel_product_materials.refresh(self)
 		r146_court.sync(self,DuelScope.active_view(self))
 		r84_sample_actual_pose()
+	elif not OS.has_feature("web"):
+		# Clear authored visual holders immediately when exact native view is lost.
+		r293_duel_woodland.refresh(self,true)
 	# Always allow immediate scope-loss restoration, while upload jobs
 	# run only on the exact active duel admitted by the controller.
 	r316_duel_worker.tick(self)

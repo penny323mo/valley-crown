@@ -4,7 +4,11 @@ extends RefCounted
 const Scope=preload("res://frontier_r46_parallel_fronts_scope.gd")
 const Atlas=preload("res://frontier_r142_six_ground_atlas.gd")
 const Ground=preload("res://frontier_r142_six_ground.gdshader")
-const SHADER_SHA="f6a07564ce0c7dd25b592e61d8454d97f8f78ff7bbe7c591e8e7fa98c3084a3a"
+const SHADER_SHA="5e04bc297561c6504e6c8e54cb3e086f0b8158770ada13e8b111d09bc35bb9e7"
+const CLOUD_SOURCE="res://art/atmosphere/cloud_bank_shape.res"
+const RIDGE_ROCK_SOURCE="res://art/native-r122-ore/boulder_01_diff_2k.jpg.bin"
+const RIDGE_ROCK_SHA="90bbaa17c1fe0254d2b0b6e5148264fa834953a72724d566f14af029eebe3ca3"
+const CLOUD_SOURCE_SHA="77444cb16cf4952106981daa322ebe94cda5c76a5cb5dfb29108108726747cfb"
 const OLD_TERRAIN="res://frontier_team_terrain.gd"
 const REGIONAL_TERRAIN="res://frontier_v15_civic_crossroads_product_terrain.gd"
 const OLD_SHADER_SHAS=["8c5df36d1f88686d5b96d0033d80195f9756d1c7e363120496fe6c97f60710d9","4d39cb111700ebec276c1e2b43507572f0cfe843548fa5410e1ca0ec14d853f9"]
@@ -20,17 +24,86 @@ var normals:Dictionary={}
 var actual_index:int=-1
 var model_id:int=0
 var reason:="not_attempted"
+var r373_ridge_mask:Texture2D
+var r373_ridge_rock:Texture2D
+var r373_ridge_count:=0
+var r373_ridge_checked_tick:=-1
+var r373_ridge_attempted:=false
+var r373_ridge_trigger_cell:=Vector2i.ZERO
+var r373_ridge_trigger_tick:=-1
+var r373_rock_reused:=false
 func reset():
 	if is_instance_valid(land) and land.material_override==current and prior!=null:
 		land.material_override=prior
 		if terrain!=null and actual_index>=0 and actual_index<terrain.art_materials.size() and terrain.art_materials[actual_index]==current:terrain.art_materials[actual_index]=prior
 	land=null;prior=null;current=null;terrain=null;atlas=null;original_mesh=null;normals.clear();actual_index=-1;model_id=0;reason="not_attempted"
+	r373_ridge_mask=null;r373_ridge_rock=null;r373_ridge_count=0
+	r373_ridge_checked_tick=-1;r373_ridge_attempted=false;r373_ridge_trigger_cell=Vector2i.ZERO;r373_ridge_trigger_tick=-1;r373_rock_reused=false
 func _normal(pin:Dictionary)->Texture2D:
 	var raw:=FileAccess.get_file_as_bytes(pin.path)
 	if raw.size()!=pin.bytes or FileAccess.get_sha256(pin.path)!=pin.sha:return null
 	var img:=Image.new()
 	if img.load_jpg_from_buffer(raw)!=OK or img.get_width()!=2048 or img.get_height()!=2048 or img.generate_mipmaps(true)!=OK:return null
 	return ImageTexture.create_from_image(img)
+# Existing exact authored blocked terrain, not a new obstruction. Never
+# derive the mask from all non-walkable cells (buildings/stock/water).
+# The exact layout manifest is already independently authenticated by Atlas.
+func _r373_bind_ridge(v,art,m:ShaderMaterial,earth:Texture2D)->void:
+	var map=v.sim.map
+	if not art.mask_valid or map.crossroads_ridges.size()!=2164 or map.highland_cells!=map.crossroads_ridges:return
+	var image:=Image.create(map.width,map.width,false,Image.FORMAT_R8)
+	if image==null:return
+	image.fill(Color.BLACK)
+	for c:Vector2i in map.crossroads_ridges:
+		if not map.crossroads_ridges[c] or map.distance(c)>=map.radius or map.static_solid[map.index(c)]!=1 or map.can_walk(c) or map.artery_cells.has(c) or int(map.stock_cover.get(map.index(c),0))>0:return
+		if map.district_cells.any(func(d):return d.has(c)):return
+		if art.exact_cpu_legal_image.get_pixelv(c+Vector2i.ONE*map.radius).r>.01:return
+		image.set_pixelv(c+Vector2i.ONE*map.radius,Color.WHITE)
+	var diffuse:Texture2D=null
+	# R350's existing texture is independently hash-checked by its loader;
+	# share that object when already loaded, never decode a duplicate.
+	if v.r350_six_ore!=null and v.r350_six_ore.model_id==v.sim.get_instance_id():
+		var prior_rock:Texture2D=v.r350_six_ore.loader.textures.get("diff")
+		if prior_rock!=null and prior_rock.get_size()==Vector2(2048,2048) and prior_rock.resource_name=="R122 same photogrammetry source diff "+RIDGE_ROCK_SHA:
+			diffuse=prior_rock;r373_rock_reused=true
+	if diffuse==null:
+		var raw:=FileAccess.get_file_as_bytes(RIDGE_ROCK_SOURCE)
+		if raw.size()!=3672483 or FileAccess.get_sha256(RIDGE_ROCK_SOURCE)!=RIDGE_ROCK_SHA:return
+		var rock:=Image.new()
+		if rock.load_jpg_from_buffer(raw)!=OK or rock.get_size()!=Vector2i(2048,2048) or rock.generate_mipmaps()!=OK:return
+		raw.clear()
+		diffuse=ImageTexture.create_from_image(rock)
+	var mask:=ImageTexture.create_from_image(image)
+	if mask==null or mask.get_size()!=Vector2(337,337) or diffuse==null or diffuse.get_size()!=Vector2(2048,2048):return
+	# Same immutable nearest-cell mask texture for inward interpolation;
+	# the second photo is the already-bound genuine 2K dirt (no new upload).
+	m.set_shader_parameter("highland_mask",mask)
+	m.set_shader_parameter("highland_soft",mask)
+	m.set_shader_parameter("highland_rock",diffuse)
+	m.set_shader_parameter("highland_soil",earth)
+	if m.get_shader_parameter("highland_mask")!=mask or m.get_shader_parameter("highland_soft")!=mask or m.get_shader_parameter("highland_rock")!=diffuse or m.get_shader_parameter("highland_soil")!=earth:return
+	m.set_shader_parameter("r373_authored_ridge_surface",true)
+	r373_ridge_mask=mask;r373_ridge_rock=diffuse;r373_ridge_count=map.crossroads_ridges.size()
+
+# Optional material work after the first genuinely visible authored ridge.
+# No opening mask/rock allocation, no background polling once attempted.
+func r373_tick(v)->bool:
+	if r373_ridge_attempted or current==null or atlas==null or not Scope.active_view(v) or v.sim.get_instance_id()!=model_id or not is_instance_valid(land) or land.material_override!=current:return false
+	if v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return false
+	var frame:int=Engine.get_process_frames()
+	if v.r142_keep.r296_frame==frame or (v.r350_six_ore!=null and v.r350_six_ore.last_frame==frame):return false
+	if r373_ridge_checked_tick==v.sim.ticks:return false
+	r373_ridge_checked_tick=v.sim.ticks
+	for c:Vector2i in v.sim.map.crossroads_ridges:
+		# Native exact visible cell and actual model both required, not
+		# explored history or staff view. No source read until this gate.
+		if not v.visible_now(c) or not v.sim._visible(v.seat,c):continue
+		r373_ridge_trigger_cell=c;r373_ridge_trigger_tick=v.sim.ticks
+		r373_ridge_attempted=true
+		_r373_bind_ridge(v,atlas,current,current.get_shader_parameter("track_photo"))
+		return true
+	return false
+
 func bind(v)->bool:
 	reset()
 	if not Scope.active_view(v) or v.staff_overview or v.sim.map.landscape_profile!="plain" or v.sim.map.width!=337 or not v.sim.map.hex or v.sim.ticks>2:reason="exact fresh six native ground required";return false
@@ -55,6 +128,19 @@ func bind(v)->bool:
 	# axial local-grid lookup. Existing minimap/terrain fields are untouched.
 	for key:String in ["water","realm_atmosphere","decor","fog_enabled","sight_cells","sight_soft","cell_size","atlas_radius","hex_layout","staff_overview"]:
 		material.set_shader_parameter(key,old.get_shader_parameter(key))
+	# The existing R95 terrain already loaded the authenticated opaque
+	# cloud data on ground and basin. Preserve it when replacing only the
+	# ground shader, otherwise 6P's ground and basin show different fog.
+	# Never enable the optional effect with an unrecognised texture.
+	var cloud:Texture2D=old.get_shader_parameter("cloud_bank_shape")
+	var cloud_ready:bool=v.terrain_art.cloud_shroud_enabled and old.get_shader_parameter("realm_cloud_shroud")==true and old.get_shader_parameter("realm_atmosphere")==true and cloud!=null and cloud==v.terrain_art.cloud_bank_shape and cloud.resource_path==CLOUD_SOURCE and cloud.get_size()==Vector2(512,256) and FileAccess.get_sha256(CLOUD_SOURCE)==CLOUD_SOURCE_SHA
+	if cloud_ready:
+		material.set_shader_parameter("cloud_bank_shape",cloud)
+		material.set_shader_parameter("realm_cloud_shroud",true)
+		material.set_shader_parameter("r372_inward_hex_fog_edge",true)
+		if material.get_shader_parameter("cloud_bank_shape")!=cloud or material.get_shader_parameter("realm_cloud_shroud")!=true or material.get_shader_parameter("r372_inward_hex_fog_edge")!=true:
+			material.set_shader_parameter("realm_cloud_shroud",false)
+			material.set_shader_parameter("r372_inward_hex_fog_edge",false)
 	material.set_shader_parameter("civic_landscape",true)
 	material.set_shader_parameter("civic_soft_fog",old.get_shader_parameter("civic_soft_fog"))
 	material.set_shader_parameter("realm_meadow_photo",true)
@@ -98,4 +184,7 @@ func receipt(v)->Dictionary:
 	var r289:bool=live and current.get_shader_parameter("r289_six_photo_parity") and current.get_shader_parameter("r289_road_coverage")==atlas.r289_road_atlas and atlas.r289_road_width==674
 	var r331:bool=r289 and atlas.r331_track_valid and current.get_shader_parameter("r331_authored_tracks")==true
 	var r366:bool=r331 and current.get_shader_parameter("r366_six_scan_relief")==true
-	return {"native_r102_original_scan_cartway":r366 and atlas.native_r102_road_profile(v.sim.map) and atlas.source_manifest_sha==atlas.ParallelMap.MANIFEST_SHA,"r366_actual_original_scan_relief_bound":r366,"r366_original_diffuse_normal_dimensions":[2048,2048] if r366 else [],"r366_original_roughness_map_bound":false,"r366_terrain_geometry_changed":false,"r366_actual_raster_verified":false,"r331_actual_cartway_channels_bound":r331,"r331_actual_cartway_mask_dimensions":[674,674] if r331 else [],"r331_actual_primary_track_writes":atlas.r331_primary_writes if r331 else 0,"r331_actual_feeder_track_writes":atlas.r331_feeder_writes if r331 else 0,"r331_actual_world_track_centres_m":[-.62,.62] if r331 else [],"r331_original_photo_diffuse_normal_reused":r331,"r331_new_roughness_map_claim":false,"r289_actual_photo_parity":r289,"r289_actual_source_manifest_sha256":atlas.source_manifest_sha if live else "","r289_actual_layout_identity":atlas.source_layout_id if live else "","r289_actual_road_mask_dimensions":[674,674] if r289 else [],"r289_actual_diffuse_and_normal_width":[2048,2048] if r289 else [],"r289_world_photo_scales":[.32,.41] if r289 else [],"r289_original_roughness_map_bound":false,"schema":"vc-r142-six-native-2k-ground/1","actual_bound":live,"actual_same_native_mesh_and_transform":live,"actual_native_hex_mask":live,"actual_mask_dimensions":[337,337] if live else [],"actual_primary_routes":atlas.primary_count if live else 0,"actual_native_home_feeders":atlas.feeder_count if live else 0,"actual_diffuse_dimensions":[2048,2048] if live else [],"actual_normal_dimensions":[2048,2048] if live else [],"source_shader_sha256":SHADER_SHA,"source_normal_sha256":[NORMALS.r82_leaf_normal.sha,NORMALS.r82_track_normal.sha] if live else [],"actual_mature_road_claim":false,"actual_height_or_query_changed":false,"actual_raster_verified":false,"reason":reason}
+	var cloud:Texture2D=terrain.cloud_bank_shape if live else null
+	var opaque:bool=live and cloud!=null and current.get_shader_parameter("realm_cloud_shroud")==true and current.get_shader_parameter("cloud_bank_shape")==cloud and prior.get_shader_parameter("cloud_bank_shape")==cloud and current.get_shader_parameter("r372_inward_hex_fog_edge")==true
+	var ridge:bool=live and r373_ridge_count==2164 and current.get_shader_parameter("r373_authored_ridge_surface")==true and current.get_shader_parameter("highland_mask")==r373_ridge_mask and current.get_shader_parameter("highland_soft")==r373_ridge_mask and current.get_shader_parameter("highland_rock")==r373_ridge_rock and current.get_shader_parameter("highland_soil")==v.r70_native_hd.textures.get("earth_diff")
+	return {"r373_actual_authored_ridge_surface":ridge,"r373_attempted":r373_ridge_attempted,"r373_trigger_tick":r373_ridge_trigger_tick,"r373_trigger_cell":[r373_ridge_trigger_cell.x,r373_ridge_trigger_cell.y] if r373_ridge_attempted else [],"r373_rock_cache_reused":r373_rock_reused,"r373_actual_ridge_cells":r373_ridge_count if ridge else 0,"r373_source_ground_diffuse_dimensions":[2048,2048] if ridge else [],"r373_added_geometry":false,"r373_actual_raster_verified":false,"r372_actual_existing_cloud_bound":opaque,"r372_cloud_source_dimensions":[512,256] if opaque else [],"r372_inward_fade_only":opaque,"r372_original_fog_textures_preserved":live,"r372_actual_raster_verified":false,"native_r102_original_scan_cartway":r366 and atlas.native_r102_road_profile(v.sim.map) and atlas.source_manifest_sha==atlas.ParallelMap.MANIFEST_SHA,"r366_actual_original_scan_relief_bound":r366,"r366_original_diffuse_normal_dimensions":[2048,2048] if r366 else [],"r366_original_roughness_map_bound":false,"r366_terrain_geometry_changed":false,"r366_actual_raster_verified":false,"r331_actual_cartway_channels_bound":r331,"r331_actual_cartway_mask_dimensions":[674,674] if r331 else [],"r331_actual_primary_track_writes":atlas.r331_primary_writes if r331 else 0,"r331_actual_feeder_track_writes":atlas.r331_feeder_writes if r331 else 0,"r331_actual_world_track_centres_m":[-.62,.62] if r331 else [],"r331_original_photo_diffuse_normal_reused":r331,"r331_new_roughness_map_claim":false,"r289_actual_photo_parity":r289,"r289_actual_source_manifest_sha256":atlas.source_manifest_sha if live else "","r289_actual_layout_identity":atlas.source_layout_id if live else "","r289_actual_road_mask_dimensions":[674,674] if r289 else [],"r289_actual_diffuse_and_normal_width":[2048,2048] if r289 else [],"r289_world_photo_scales":[.32,.41] if r289 else [],"r289_original_roughness_map_bound":false,"schema":"vc-r142-six-native-2k-ground/1","actual_bound":live,"actual_same_native_mesh_and_transform":live,"actual_native_hex_mask":live,"actual_mask_dimensions":[337,337] if live else [],"actual_primary_routes":atlas.primary_count if live else 0,"actual_native_home_feeders":atlas.feeder_count if live else 0,"actual_diffuse_dimensions":[2048,2048] if live else [],"actual_normal_dimensions":[2048,2048] if live else [],"source_shader_sha256":SHADER_SHA,"source_normal_sha256":[NORMALS.r82_leaf_normal.sha,NORMALS.r82_track_normal.sha] if live else [],"actual_mature_road_claim":false,"actual_height_or_query_changed":false,"actual_raster_verified":false,"reason":reason}

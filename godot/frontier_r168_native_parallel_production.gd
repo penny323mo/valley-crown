@@ -92,10 +92,11 @@ func offer(v)->Dictionary:
  # Stable ascending site identity; no hidden terrain or route probing.
  for id:int in g.sites.size():
   if id!=source and _hall(v,id,s.kind) and g.sites[id].queue.size()<4:eligible.append(id)
- # In the exactly scoped local Duel, one production hall should still
- # support a real paid batch. Prefer existing cross-hall copy whenever
- # another valid hall exists; never turn a copy into unstated source work.
- var same_hall:bool=eligible.is_empty() and not OS.has_feature("web") and Duel.active_view(v)
+ # Native Duel and exact native 4P each need batch recruitment when
+ # there is only one production hall. The existing cross-hall offer
+ # retains priority and Web admission does not change.
+ var current_single_hall_route:bool=not OS.has_feature("web") and (Duel.active_view(v) or Scope.active_view(v))
+ var same_hall:bool=eligible.is_empty() and current_single_hall_route
  if eligible.is_empty() and not same_hall:return _no_offer("no_other_current_own_completed_compatible_hall")
  var targets:Array[int]=[]
  var count:int=0

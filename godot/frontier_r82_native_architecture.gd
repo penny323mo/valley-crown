@@ -306,24 +306,29 @@ func _r93_uv_repeats(node:MeshInstance3D,slot:int)->float:
 	if surface_area<=0. or uv_area<=0.:return -1.
 	return sqrt(uv_area/surface_area)
 
-# R198 only upgrades the actual same 6702-triangle Warden dressed ashlar.
-# Retain the already-admitted original 2K diffuse and UVs. Existing paid
-# halls/portal/forge continue sharing the previous exact 1K auxiliary pins.
+# Prioritize the actual initial Warden facade: all three authentic
+# dressed ashlar originals and the two exact timber doors/portcullis
+# original 2K normal/ARM maps. Reuse the existing paid hall source
+# texture cache; the previous authenticated derivatives remain fallback.
 func _r198_castle_keys(band:String)->Array[String]:
 	if band=="dressed" and not failed.has("r198_dressed_normal") and not failed.has("r198_dressed_arm"):
 		return ["dressed_diff","r198_dressed_normal","r198_dressed_arm"]
+	if band=="timber" and not failed.has("barracks_original_timber_normal") and not failed.has("barracks_original_timber_arm"):
+		return ["timber_diff","barracks_original_timber_normal","barracks_original_timber_arm"]
 	return [band+"_diff",band+"_normal",band+"_arm"]
 
-func _r198_castle_load(band:String)->bool:
+func _r198_castle_load(v,band:String)->bool:
 	for key:String in _r198_castle_keys(band):
 		if not textures.has(key):
 			var frame:int=Engine.get_process_frames()
 			if frame==last_upload_frame:return true
 			last_upload_frame=frame
-			var ok:bool=_texture(key)
-			# Failure of the optional original source is disclosed and
-			# falls back on the previously exact verified R82 derivative.
-			return ok or R198_CASTLE_MAP_PINS.has(key)
+			var is_timber_original:bool=key.begins_with("barracks_original_timber_")
+			var ok:bool=_barracks_aux_source(v,key,"castle") if is_timber_original else _texture(key)
+			if is_timber_original and not ok:failed[key]="exact original castle timber auxiliary unavailable"
+			# A failed optional original falls back on the previously
+			# verified derivatives, never an unverified or blank map.
+			return ok or R198_CASTLE_MAP_PINS.has(key) or is_timber_original
 	return true
 
 func _r198_receipt_pin(key:String,band:String,role:String)->Dictionary:
@@ -603,28 +608,42 @@ func _house_aux_step(v)->bool:
 		return true
 	return false
 
+func opening_castle_step(v)->bool:
+	if not Scope.active_view(v) or v.staff_overview:return false
+	if model_id!=v.sim.get_instance_id():
+		reset();model_id=v.sim.get_instance_id()
+	# The opening formerly waited until tick 26 plus the ordinary paid
+	# hall probe interval, leaving the largest facade at 256 px during
+	# the initial view. Start only after four live ticks, never in title
+	# or first-frame initialization. Avoid gesture/modal and simultaneous
+	# forest work. The actual original material stays until a complete
+	# authenticated replacement is committed in its own process frame.
+	if v.sim.ticks<4 or bound.has(-1) or errors.has(-1) or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.pending.is_empty() or not v.touch.positions.is_empty():return false
+	var frame:int=Engine.get_process_frames()
+	# Reserve at most one of every two real frames; current forest
+	# retirement still runs, and source processing progresses on others.
+	if frame%2!=0 or last_upload_frame==frame or v.r82_environment.forest_work_frame==frame:return false
+	var castle:=_castle_eligible(v)
+	if castle==null:return false
+	var castle_rows:=_castle_candidate(castle)
+	if castle_rows.is_empty():
+		errors[-1]="exact current Tevy castle source/role mismatch";return false
+	for row:Dictionary in castle_rows:
+		var band:String=row.band
+		if not _r198_castle_keys(band).all(func(k):return textures.has(k)):
+			if not _r198_castle_load(v,band):errors[-1]="exact castle "+band+" source unavailable"
+			return true
+	last_upload_frame=frame
+	if not _apply(-1,castle_rows):errors[-1]="actual castle texture assignment mismatch"
+	return true
+
 func tick(v)->void:
 	_barracks_aux_retire_invalid(v)
 	_house_aux_retire_invalid(v)
 	if not Scope.active_view(v) or v.staff_overview:return
 	if model_id!=v.sim.get_instance_id():
 		reset();model_id=v.sim.get_instance_id()
-	if v.sim.ticks<next_probe:return
-	# Only after a real detailed castle exists and native battlefield has
-	# advanced; no block on initial renderer/title/first-frame startup.
-	if v.sim.ticks>=26 and not bound.has(-1) and not errors.has(-1):
-		var castle:=_castle_eligible(v)
-		if castle!=null:
-			var castle_rows:=_castle_candidate(castle)
-			if castle_rows.is_empty():errors[-1]="exact current Tevy castle source/role mismatch"
-			else:
-				for row:Dictionary in castle_rows:
-					var band:String=row.band
-					if not _r198_castle_keys(band).all(func(k):return textures.has(k)):
-						if not _r198_castle_load(band):errors[-1]="exact castle "+band+" source unavailable"
-						return
-				if not _apply(-1,castle_rows):errors[-1]="actual castle texture assignment mismatch"
-				return
+	if last_upload_frame==Engine.get_process_frames() or v.sim.ticks<next_probe:return
 	# Private original 2K main masonry, one existing architecture operation.
 	if v.r78_detailed_keep.r263_tick(v):return
 	if _barracks_aux_step(v):return
@@ -697,6 +716,9 @@ func receipt(v)->Dictionary:
 						rows.back()["r198_same_original_uv_mesh_transform"]=true
 						rows.back()["r198_prior_derived_aux_pixels"]=1024
 						rows.back()["r198_optional_aux_error"]=str(failed.get("r198_dressed_normal",failed.get("r198_dressed_arm","")))
+					elif band=="timber":
+						rows.back()["original_castle_timber_2k_aux_bound"]=keys[1]=="barracks_original_timber_normal" and keys[2]=="barracks_original_timber_arm" and m.normal_texture.get_size()==Vector2(2048,2048) and m.ao_texture.get_size()==Vector2(2048,2048)
+						rows.back()["original_castle_timber_aux_error"]=str(failed.get("barracks_original_timber_normal",failed.get("barracks_original_timber_arm","")))
 					rows.back()["native_uv_repeats_before"]=repeat
 					rows.back()["native_uv_repeats_after"]=repeat*expected
 					rows.back()["estimated_logical_photo_tile_pixels_before"]=per_unit/repeat

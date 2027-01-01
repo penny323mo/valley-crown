@@ -30,7 +30,10 @@ var duel_archer:=DuelArcher.new()
 var duel_barracks:=DuelBarracks.new()
 var duel_stable:=DuelStable.new()
 var duel_roof:=DuelRoof.new()
+# Retain a paid house mount across duplicate same-frame refresh callbacks.
+var duel_woodland_house_frame:int=-1
 func reset()->void:
+	duel_woodland_house_frame=-1
 	duel_roof.reset()
 	duel_stable.reset()
 	duel_barracks.reset()
@@ -222,7 +225,9 @@ func refresh(v)->void:
 			if art.visible!=active:_enabled(holder,art,active)
 			if active:_native_house_aux(v,holder,art)
 	# Material stage waits until the same frame's synchronous native art work.
-	if not OS.has_feature("web"):_native_deferred_art.call_deferred(v,house_job)
+	if not OS.has_feature("web"):
+		if house_job:duel_woodland_house_frame=Engine.get_process_frames()
+		_native_deferred_art.call_deferred(v,house_job)
 func _native_deferred_art(v,house_job:bool)->void:
 	# Refresh can schedule more than once per process frame. Give each
 	# stage its own retirement check, but no second heavy art operation.
@@ -234,6 +239,10 @@ func _native_deferred_art(v,house_job:bool)->void:
 	duel_barracks.tick(v,house_job or duel_roof.roof_last_frame==frame or duel_stable.frame==frame or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame)
 	duel_stable.tick(v,house_job or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame or duel_barracks.frame==frame or duel_roof.roof_last_frame==frame)
 	duel_roof.tick_duel(v,house_job or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame or duel_barracks.frame==frame or duel_stable.frame==frame)
+	# Only a free real process frame, after every incumbent art owner.
+	# Existing lifecycle checks always run; the woodland source jobs wait.
+	var woodland_busy:bool=house_job or duel_woodland_house_frame==frame or v.duel_detailed_keep.full_aux_frame==frame or v.r316_duel_worker.r316_last_frame==frame or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame or duel_barracks.frame==frame or duel_stable.frame==frame or duel_roof.roof_last_frame==frame
+	v.r293_duel_woodland.refresh(v,woodland_busy)
 func receipt(v)->Dictionary:
 	var ground_now:bool=false
 	if Scope.active_view(v) and is_instance_valid(v.product_landscape) and ground_bound and textures.has("meadow_diff") and textures.has("earth_diff"):

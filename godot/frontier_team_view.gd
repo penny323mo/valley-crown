@@ -2424,6 +2424,36 @@ func set_deck_category(category:String):
 	deck_category=category
 	refresh_deck()
 
+# Actual typed native 4P/6P production selection must not advertise a
+# unit that the selected hall's unchanged command authority rejects.
+# Retain the original real tile, portrait, fee row and signal. This does
+# not alter generic training, legacy routes, Web, or the model's rules.
+func _native_train_facility_context():
+	var exact:bool=not OS.has_feature("web") and has_method("_r334_exact_native_product_count") and int(call("_r334_exact_native_product_count")) in [4,6] and sim!=null and sim.open_identity in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]
+	var selected_kind:=""
+	if exact and selected_facility>=0 and selected_facility<sim.sites.size():
+		var site:Dictionary=sim.sites[selected_facility]
+		if site.owner==seat and site.done and site.hp>0. and visible_now(site.pos):selected_kind=site.kind
+	for i:int in training_buttons.size():
+		if i>=3:break
+		var b:Button=training_buttons[i]
+		var kind:String=["spear","bow","horse"][i]
+		var required:String=MatchModel.UNIT[kind].facility
+		var wrong:bool=not selected_kind.is_empty() and selected_kind!=required
+		if wrong:
+			if not b.has_meta("native_required_hall_previous"):
+				b.set_meta("native_required_hall_previous",{"text":b.text,"tooltip":b.tooltip_text,"disabled":b.disabled})
+			var before:Dictionary=b.get_meta("native_required_hall_previous")
+			var label:String="%s\n需%s"%[before.text,facility_name(required)]
+			if b.text!=label:b.text=label
+			var tip:String="%s｜需%s"%[before.tooltip,facility_name(required)]
+			if b.tooltip_text!=tip:b.tooltip_text=tip
+			b.disabled=true
+		elif b.has_meta("native_required_hall_previous"):
+			var before:Dictionary=b.get_meta("native_required_hall_previous")
+			b.text=before.text;b.tooltip_text=before.tooltip;b.disabled=before.disabled
+			b.remove_meta("native_required_hall_previous")
+
 func refresh_deck():
 	var can_rally:bool=sim.can_edit_rally(seat,selected_facility) and (not sim.grand_economy() or sim.sites[selected_facility].kind in ["barracks","stable"])
 	var market_context:bool=grand_controls!=null and grand_controls.market_selected()
@@ -2440,6 +2470,7 @@ func refresh_deck():
 	if not pending.is_empty():deck_category=("build" if compact_fortification_context_active() else "train") if pending=="watchtower" else ("economy" if realm_forestry_ui() and pending in ["woodlot","market","forward_depot","forward_depot_assign"] else "build")
 	for b in ordinary_build_buttons:b.visible=deck_category=="build" and not can_rally and not market_context
 	for b in training_buttons:b.visible=deck_category=="train" and not market_context
+	_native_train_facility_context()
 	if is_instance_valid(watchtower_button):
 		var worker_context:bool=grand_controls!=null and grand_controls.worker_selected()
 		watchtower_button.visible=deck_category==("build" if compact_fortification_context_active() else "train") and not market_context and (worker_context or pending=="watchtower")

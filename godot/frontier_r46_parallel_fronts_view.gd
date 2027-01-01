@@ -138,6 +138,9 @@ func _process(delta:float):
 		var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
 		if is_instance_valid(router):router.r328_publish_current_six(self)
 	_r328_publish_current_aim()
+	# One newly authorised ridge texture frame, never alongside later
+	# optional actor art. Simulation/input refresh already completed.
+	if r142_ground.r373_tick(self):return
 	r293_woodland.refresh(self)
 	r316_worker.tick(self)
 	r359_spear.tick_six(self)
@@ -748,7 +751,7 @@ func start_lab(count:int,wide:bool)->bool:
 	last_start["no_legacy_save_button"]=is_instance_valid(pause_ui) and not is_instance_valid(pause_ui.save_button)
 	if not last_start.pause_mount or not last_start.bound_controller or not last_start.view_scope or not last_start.no_legacy_save_button:
 		_show_lab_menu();lab_status.text="未能建立獨立六人控制器";return false
-	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="平行前線｜本次不儲存"
+	if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="六人｜手動新增存檔及核驗續玩" if r_native_six_save_mode() else "平行前線｜本次不儲存"
 	# Reuse existing native field-console hierarchy only after six route
 	# controller + real no-save pause UI are bound. Old UI survives HOLD.
 	if ParallelScope.active_view(self) and (sim.r218_identity() or not OS.has_feature("web")):
@@ -779,7 +782,7 @@ func _mount_parallel_pause()->bool:
 	var anchors:Array=[old.open_button.anchor_left,old.open_button.anchor_top,old.open_button.anchor_right,old.open_button.anchor_bottom]
 	var offsets:Array=[old.open_button.offset_left,old.open_button.offset_top,old.open_button.offset_right,old.open_button.offset_bottom]
 	parent.remove_child(old);old.queue_free()
-	pause_ui=ParallelPause.new()
+	pause_ui=NativeSixManualPause.new() if r_native_six_save_mode() else ParallelPause.new()
 	pause_ui.mount_fresh(parent,locale,map_panel.back(false),realm_high_quality)
 	pause_ui.open_button.anchor_left=anchors[0];pause_ui.open_button.anchor_top=anchors[1];pause_ui.open_button.anchor_right=anchors[2];pause_ui.open_button.anchor_bottom=anchors[3]
 	pause_ui.open_button.offset_left=offsets[0];pause_ui.open_button.offset_top=offsets[1];pause_ui.open_button.offset_right=offsets[2];pause_ui.open_button.offset_bottom=offsets[3]
@@ -787,17 +790,18 @@ func _mount_parallel_pause()->bool:
 	pause_ui.quality_requested.connect(toggle_realm_render_quality)
 	pause_ui.return_requested.connect(_request_parallel_title)
 	pause_ui.confirm_requested.connect(_confirm_parallel_title)
+	if pause_ui is NativeSixManualPause:pause_ui.manual_save_requested.connect(r_native_six_request_manual_save)
 	pause_ui.set_paused(match_paused,false)
 	return not is_instance_valid(pause_ui.save_button) and is_instance_valid(pause_ui.find_child("ReturnPocketTitle",true,false))
 
 func _request_parallel_title():
-	if ParallelScope.active_view(self) and match_paused and pause_ui is ParallelPause:
-		pause_ui.ask("title","返回主選單？此戰局未提供儲存，進度將不保留。")
+	if not save_busy and ParallelScope.active_view(self) and match_paused and pause_ui is ParallelPause:
+		pause_ui.ask("title","返回主選單？未儲存進度不保留；可從六人核驗本機存檔恢復。" if r_native_six_save_mode() else "返回主選單？此戰局未提供儲存，進度將不保留。")
 func _confirm_parallel_title(action:String):
-	if action=="title" and ParallelScope.active_view(self) and match_paused and pause_ui is ParallelPause:
+	if not save_busy and action=="title" and ParallelScope.active_view(self) and match_paused and pause_ui is ParallelPause:
 		_finish_parallel_title.call_deferred(sim.get_instance_id())
 func _finish_parallel_title(model_id:int):
-	if ParallelScope.active_view(self) and match_paused and sim.get_instance_id()==model_id:
+	if not save_busy and ParallelScope.active_view(self) and match_paused and sim.get_instance_id()==model_id:
 		if not _r122_return_to_shared_title():
 			if OS.has_feature("web") and ParallelScope.Model.r272_web_requested():
 				if is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="返回主選單未能核對｜仍在暫停"
@@ -840,7 +844,7 @@ func _publish_web_readback():
 
 func set_match_paused(paused:bool,background:bool=false):
 	super.set_match_paused(paused,background)
-	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="平行前線｜本次不儲存"
+	if _lab_scope() and is_instance_valid(pause_ui.mode_label):pause_ui.mode_label.text="六人｜手動新增存檔及核驗續玩" if r_native_six_save_mode() else "平行前線｜本次不儲存"
 func return_to_launch_title():
 	if _lab_scope() and sim.winner>=0 and not _r122_return_to_shared_title():
 		# Web direct six restarts are intentionally prohibited. Preserve the
@@ -955,3 +959,111 @@ func _r122_observe_current_native_input(input_ready:bool)->Dictionary:
 	var r:Vector2=camera.unproject_position(where(center+Vector2i.DOWN))-origin
 	var picked:Array=picked_units()
 	return {"width":sim.map.width,"radius":sim.map.radius,"hex":sim.map.hex,"current_b64":Marshalls.raw_to_base64(sight_now),"world_input_exclusions":exclusions,"own_current_worker_points":rows,"picked":picked,"pending":pending,"bank":sim.bank(seat),"ground":{"origin_cell":[center.x,center.y],"origin_point":[origin.x,origin.y],"q_axis":[q.x,q.y],"r_axis":[r.x,r.y]}}
+
+const NativeSixCheckpoint=preload("res://frontier_native_six_view_checkpoint.gd")
+const NativeSixSlot=preload("res://frontier_native_six_manual_slot.gd")
+const NativeSixManualPause=preload("res://frontier_native_six_manual_pause.gd")
+var native_six_last_manual:Dictionary={}
+var native_six_last_restore:Dictionary={}
+func r_native_six_save_mode()->bool:
+	if not NativeSixCheckpoint.enabled():return false
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	return router!=null and router.native_six_route_allowed(self)
+func toggle_match_pause():
+	if save_busy:return
+	super.toggle_match_pause()
+func r_native_six_request_manual_save():
+	if save_busy or not NativeSixCheckpoint.new().stable(self) or not pause_ui is NativeSixManualPause:return
+	save_busy=true;pause_ui.set_manual_busy(true)
+	_r_native_six_finish_save.call_deferred(sim.get_instance_id(),sim.ticks)
+func _r_native_six_finish_save(model_id:int,tick:int):
+	if not save_busy:return
+	var result:Dictionary={"ok":false,"error":"save_changed_boundary"}
+	if NativeSixCheckpoint.new().stable(self) and sim.get_instance_id()==model_id and sim.ticks==tick and pause_ui is NativeSixManualPause:
+		result=NativeSixSlot.new().save_explicit(self)
+	save_busy=false;native_six_last_manual=result
+	if is_instance_valid(pause_ui) and pause_ui is NativeSixManualPause:
+		pause_ui.set_manual_busy(false);pause_ui.report_saved(result)
+func r_native_six_restore_from_router(router:Node)->bool:
+	if not r_native_six_save_mode() or not title_active or transition_pending or staff_overview or _pocket_restoring or router!=get_node_or_null("/root/R121NativeMatchRouter"):return false
+	var checked:Dictionary=router.take_six_resume_payload(self)
+	if not checked.get("ok",false):return false
+	var r:Dictionary=checked.payload
+	if not ParallelScope.controller(r.model,r.bot) or r.seed!=6 or not Precinct.ready() or not GrandControls.assets_ready() or not StorehouseArt.prepare():return false
+	set_process(false)
+	if sim!=null and sim.watchtower_fired.is_connected(on_tower_fired):sim.watchtower_fired.disconnect(on_tower_fired)
+	sim=r.model;session_seed=r.seed;lab_count=6;lab_wide=true;lab_ready=true;lab_error="";realm_difficulty="normal"
+	enable_bots=true;_pocket_restoring=true
+	var rebuilt:bool=rebuild_map_view("grand_estates_realm","stronghold",r)
+	_pocket_restoring=false
+	if not rebuilt or not _mount_parallel_pause() or not ParallelScope.active_view(self) or not match_paused or not is_same(sim,r.model) or not is_same(bots,r.bot):return false
+	r301_battle_hud=R301HUD.new()
+	if not r301_battle_hud.mount(self):r301_battle_hud=null
+	r86_tactical_camera_receipt.clear()
+	r142_ground.bind(self)
+	r142_keep.bind(self)
+	_r142_light_apply_lighting()
+	var c:Dictionary=NativeSixCheckpoint.new().capture(self)
+	var equal:bool=c.get("ok",false) and c.tick==checked.tick and c.text.sha256_text()==checked.sha256 and sim.ticks==checked.tick and match_paused and is_instance_valid(r301_battle_hud) and r301_battle_hud.active(self)
+	# Mount a genuine native HUD and keep paused; only ordinary Resume runs.
+	native_six_last_restore={"ok":equal,"tick":sim.ticks,"canonical_match":equal,"paused":match_paused,"storage_write":false,"raster_verified":false}
+	if not equal:return false
+	pause_ui.mode_label.text="已恢復六人戰局｜撳繼續由存檔時間開始"
+	set_process(true)
+	return true
+
+# Native R102 paid research tile uses actual selected hall and exact button identity.
+var r401_research_button:Button
+var r401_research_button_key:=""
+func r401_offer()->Dictionary:
+	if not ParallelScope.active_view(self) or not sim.r401_research_scope() or not is_instance_valid(compact_action_grid) or not touch.positions.is_empty() or match_paused or orientation_suspended or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_facility<0 or deck_category!="train":return {}
+	var row:Dictionary=sim.r401_research_offer(seat,selected_facility)
+	if row.is_empty():return {}
+	var site:Dictionary=sim.sites[selected_facility]
+	if not visible_now(site.pos):return {}
+	return row
+func refresh_deck():
+	super.refresh_deck()
+	r401_refresh_research_tile()
+func r401_refresh_research_tile():
+	var row:=r401_offer()
+	if row.is_empty() or not is_instance_valid(compact_action_grid):
+		if is_instance_valid(r401_research_button):r401_research_button.hide()
+		return
+	var key:String="%d/%s/%d"%[row.facility,row.branch,row.level]
+	if not is_instance_valid(r401_research_button) or r401_research_button.get_parent()!=compact_action_grid or r401_research_button_key!=key:
+		if is_instance_valid(r401_research_button):
+			r401_research_button.hide();r401_research_button.queue_free()
+		var icon:String="res://ui/spearman.svg" if row.branch=="infantry" else "res://ui/cavalry.svg"
+		r401_research_button=order_button("兵種研究","r401_military_research",icon)
+		r401_research_button.name="R401MilitaryResearch"
+		r401_research_button.custom_minimum_size=Vector2(150,116)
+		compact_grid_add(r401_research_button,compact_action_grid)
+		r401_research_button.add_theme_font_size_override("font_size",17)
+		r401_research_button_key=key
+		r401_research_button.pressed.disconnect(command.bind("r401_military_research"))
+		r401_research_button.pressed.connect(r401_issue_research.bind(r401_research_button.get_instance_id(),key))
+	var title:String="步兵操練" if row.branch=="infantry" else "騎兵操練"
+	var job:Dictionary=row.pending
+	r401_research_button.show()
+	if row.complete:
+		r401_research_button.text=title+" II\n研發完成"
+		r401_research_button.tooltip_text="本兵種已完成兩級研究；只加快新訓練，不修改既有隊列。"
+	elif not job.is_empty():
+		var left:int=ceili(float(maxi(0,int(job.ready_tick)-sim.ticks))*sim.DT)
+		r401_research_button.text=title+("\n研究中 %d秒"%left if job.branch==row.branch else "\n另一兵種研究中")
+		r401_research_button.tooltip_text="每人同時最多一項軍事研究；原生計時，原有訓練隊列不變。"
+	elif not row.age_ok:
+		r401_research_button.text=title+(" I" if row.next==1 else " II")+"\n需時代"+("II" if row.required_age==2 else "III")
+		r401_research_button.tooltip_text="先完成真正時代升級。"
+	else:
+		r401_research_button.text=title+(" I" if row.next==1 else " II")+"\n%d糧 %d木 %d鐵\n新訓練 -%d%%"%[row.cost[0],row.cost[1],row.cost[2],roundi((1.-float(row.factor))*100.)]
+		r401_research_button.tooltip_text="%d秒研究；該兵種新訓練時間×%.2f；與全局軍事章程疊加時最低原時間65%%。"%[roundi(float(row.ticks)*sim.DT),row.factor]
+	r401_research_button.disabled=not row.get("available",false)
+
+func r401_issue_research(button_id:int,key:String):
+	var row:=r401_offer()
+	if row.is_empty() or not is_instance_valid(r401_research_button) or r401_research_button.get_instance_id()!=button_id or key!=r401_research_button_key or key!="%d/%s/%d"%[row.facility,row.branch,row.level] or not r401_research_button.is_visible_in_tree() or r401_research_button.disabled or not row.get("available",false):return
+	if not sim.r401_begin_research(seat,row.facility):status="研究條件已改變，未付款。";return
+	status="已付款開始%s級研究。"%("一" if row.next==1 else "二")
+	refresh(0.0)

@@ -7,6 +7,9 @@ uniform bool civic_soft_fog = false;
 uniform bool realm_atmosphere = false;
 // Private appearance-only alternate, never controls sight.
 uniform bool realm_cloud_shroud = false;
+// Exact six current surface only; authenticated original cloud and
+// unchanged nearest-cell mask must be bound before enabling.
+uniform bool r372_inward_hex_fog_edge = false;
 uniform sampler2D cloud_bank_shape : filter_linear, repeat_disable;
 uniform bool realm_meadow_photo = false;
 uniform bool realm_landcover = false;
@@ -44,6 +47,9 @@ uniform bool realm_paid_workcourt=false;
 uniform sampler2D paid_court_authority : filter_nearest,repeat_disable;
 uniform sampler2D paid_court_atlas : filter_linear,repeat_disable;
 uniform bool realm_highlands = false;
+// Existing exact R102/R218 blocked ridges, not the legacy highlands
+// scenario or a new terrain authority. Only current visible pixels.
+uniform bool r373_authored_ridge_surface = false;
 uniform sampler2D highland_mask:filter_nearest,repeat_disable;
 uniform sampler2D highland_soft:filter_linear,repeat_disable;
 uniform sampler2D highland_rock:source_color,filter_linear_mipmap_anisotropic,repeat_enable;
@@ -168,6 +174,34 @@ vec3 unknown_field(vec2 uv,float strength,vec3 cloud) {
 	}
 	return output_color(mix(vec3(0.065,0.088,0.084),slate,strength));
 }
+// Match the square route's current/remembered-to-unknown inward fade
+// using the six actual nearest-cell Voronoi side halfplanes. Neighbour
+// values are only the existing seat-authorized fog texture; no terrain,
+// stock, actor, height or outside-map material is sampled. This factor
+// only attenuates known colour and is exactly zero at unknown faces.
+float r372_hex_edge_fade(vec2 p) {
+ vec2 c=local_grid(p);
+ vec2 local=p/cell_size-vec2(c.x+.5*c.y,.8660254038*c.y);
+ float d=.5;
+ for(int i=0;i<6;i++){
+  vec2 off=vec2(1.,0.);
+  if(i==1)off=vec2(0.,1.);
+  else if(i==2)off=vec2(-1.,1.);
+  else if(i==3)off=vec2(-1.,0.);
+  else if(i==4)off=vec2(0.,-1.);
+  else if(i==5)off=vec2(1.,-1.);
+  vec2 axis=vec2(off.x+.5*off.y,.8660254038*off.y);
+  float edge=max(0.,.5-dot(local,axis));
+  // Skip the centre and noncontending sides without a texture fetch.
+  if(edge>=.46 || edge>=d)continue;
+  vec2 neighbour=c+off;
+  float authorised=0.;
+  if(max(abs(neighbour.x),abs(neighbour.y))<=atlas_radius)
+   authorised=texelFetch(sight_cells,ivec2(neighbour+atlas_radius),0).r;
+  if(authorised<.25)d=edge;
+ }
+ return smoothstep(0.,.46,d);
+}
 float inside_fog_fade(vec2 p,float legal_sight,float atmosphere_strength,vec3 cloud) {
 	if (!fog_enabled || staff_overview || decor) {
 		return 1.0;
@@ -202,6 +236,10 @@ float inside_fog_fade(vec2 p,float legal_sight,float atmosphere_strength,vec3 cl
 	// Only already-disclosed pixels can be darkened, never brighten or
 	// expand nearest-cell authority. Keep full interior/scout center.
 	if(r82_native_detail) legacy*=mix(.86,1.,smoothstep(.20,.93,legacy));
+	// Work only in the already darkened boundary band; fully supported
+	// known interiors avoid all additional neighbour fetches.
+	if(r372_inward_hex_fog_edge && realm_cloud_shroud && hex_layout && !water && atmosphere_strength>0. && legacy<.995)
+		legacy*=r372_hex_edge_fade(p);
 	if (!realm_cloud_shroud || atmosphere_strength<=0.0 || legacy>=.995) return legacy;
 	// Only the already-authorized inward feather changes. Current and
 	// remembered interiors retain exact old values; never reveal unknown
@@ -722,6 +760,31 @@ vec3 highland_ground(vec2 p,vec3 original,vec2 dx,vec2 dy) {
 	// transparent grass holes or material beyond the actual no-build mask.
 	return mix(original,surface_tone,.88+.12*smoothstep(.10,.85,inside));
 }
+// Native R102/R218 plain-profile has authentic blocked ridge polygons;
+// every sampled point must belong to one of those exact cells. Real 2K
+// weathered stone + already-bound 2K soil; no terrain displacement,
+// dynamic stock, road tint, fake shadow or height modification.
+vec3 r373_ridge_surface(vec2 p,vec3 original,vec2 dx,vec2 dy) {
+ vec2 c=local_grid(p);
+ if(max(abs(c.x),abs(c.y))>atlas_radius || texelFetch(highland_mask,ivec2(c+atlas_radius),0).r<.5)return original;
+ vec2 axial=p/cell_size;
+ float r=axial.y/.8660254038;
+ axial=vec2(axial.x-.5*r,r);
+ float inside=texture(highland_soft,(axial+atlas_radius+.5)/(2.*atlas_radius+1.)).r;
+ vec3 rock=palette_photo(textureGrad(highland_rock,p*.29,dx*.29,dy*.29).rgb);
+ vec3 soil=palette_photo(textureGrad(highland_soil,p*.41+vec2(.29,.71),dx*.41,dy*.41).rgb);
+ // Neutral stone material, not the game iron stock's blue tint.
+ float rock_lum=dot(rock,vec3(.22,.70,.08));
+ float earth_lum=dot(soil,vec3(.22,.70,.08));
+ vec3 scree=mix(vec3(.30,.285,.23),soil*vec3(.78,.75,.66),.50);
+ vec3 slate=mix(vec3(.30,.29,.255),rock*vec3(.89,.86,.80),.62);
+ slate*=1.+clamp(rock_lum-.50,-.20,.20)*.18;
+ scree*=1.+clamp(earth_lum-.50,-.20,.20)*.14;
+ vec3 surface=mix(scree,slate,smoothstep(.50,.91,inside));
+ // Exact nearest mask already passed; no blending outside it. Feather
+ // inward and leave the physical ridge boundary and all walkable earth.
+ return mix(original,surface,smoothstep(.48,.88,inside)*.88);
+}
 // Paint the real gate/stall forecourt. Continuous 3× geometric atlas
 // provides rounded local-material lobe, exact nearest authority still
 // rejects every unpaid or partially visible pixel. No extra plane.
@@ -880,6 +943,7 @@ void fragment() {
 				}
 			}
 			if(realm_highlands && !decor)tone=highland_ground(p,tone,surface_dx,surface_dy);
+			if(r373_authored_ridge_surface && !decor && hex_layout && !staff_overview && sight>=.75)tone=r373_ridge_surface(p,tone,surface_dx,surface_dy);
 			if(realm_paid_workcourt && !decor && realm_town_court && realm_meadow_photo){
 				vec4 court=paid_workcourt(p,tone,surface_dx,surface_dy,sight);
 				tone=court.rgb;

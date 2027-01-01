@@ -33,12 +33,19 @@ func _point_safe(enemies:Array,at:Vector2i)->bool:
 	for e:Dictionary in enemies:
 		if state.map.distance(e.pos-at)<=SAFETY_RADIUS:return false
 	return true
+# Exact canonical six-player R102: defeated seats retain historical
+# actor records but native authority no longer advances or admits orders.
+# Never treat those records as live threats or as allied combat support.
+func _r102_live_contact_scope()->bool:
+	return state.get_script()!=null and state.get_script().resource_path=="res://frontier_v45_civic_parallel_fronts_match_candidate.gd" and state.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and state.map.get_script()!=null and state.map.get_script().resource_path=="res://frontier_v45_civic_parallel_fronts_geometry_candidate.gd" and state.map.mirror_layout_id=="v102_parallel_fronts_equal_neutral_geometry_v1" and state.map.hex and state.map.width==337 and state.map.radius==168 and state.players.size()==6
+
 func _contacts(seat:int)->Array:
 	var enemies:Array=[]
+	var r102:bool=_r102_live_contact_scope()
 	for a:Dictionary in state.people.values():
 		# Never derive a decision from hidden opposing HP, role or order.
 		if state.allied(seat,a.seat) or not state._visible(seat,a.pos):continue
-		if a.hp<=0. or a.kind=="worker":continue
+		if a.hp<=0. or a.kind=="worker" or (r102 and not state._live(int(a.seat))):continue
 		enemies.append(a)
 	enemies.sort_custom(func(a,b):return a.id<b.id)
 	return enemies
@@ -53,6 +60,7 @@ func _strength(a:Dictionary)->float:
 	return integrity*power
 func _pressure(seat:int,army:Array,enemies:Array)->Dictionary:
 	var chosen:Dictionary={}
+	var r102:bool=_r102_live_contact_scope()
 	for anchor:Dictionary in army:
 		var opponents:Array=enemies.filter(func(e):return state.map.distance(e.pos-anchor.pos)<=CONTACT_RADIUS)
 		if opponents.size()<2:continue
@@ -62,7 +70,7 @@ func _pressure(seat:int,army:Array,enemies:Array)->Dictionary:
 		# command allied actors and never require their hidden plans/orders.
 		for other:Dictionary in state.people.values():
 			if other.seat==seat or not state.allied(seat,other.seat) or not state._visible(seat,other.pos):continue
-			if other.hp>0. and other.kind!="worker" and state.map.distance(other.pos-anchor.pos)<=SUPPORT_RADIUS:
+			if other.hp>0. and other.kind!="worker" and (not r102 or state._live(int(other.seat))) and state.map.distance(other.pos-anchor.pos)<=SUPPORT_RADIUS:
 				allied_strength+=_strength(other)
 		var own_strength:float=0.
 		var enemy_strength:float=0.

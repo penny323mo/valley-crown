@@ -83,6 +83,7 @@ var forest_load_index:int=0
 var forest_load_compressed:=PackedByteArray()
 var forest_load_raw:=PackedByteArray()
 var forest_work_frame:int=-1
+var forest_reserved_frame:int=-1
 var forest_work_trace:Array[Dictionary]=[]
 var forest_grove_job:Dictionary={}
 var forest_failed_variants:Dictionary={}
@@ -93,7 +94,7 @@ func reset():
 	r332_four_pine.reset()
 	normals.clear();species.clear();leaf_textures.clear();bark_textures.clear();r208_bark_normals.clear();r208_bark_normal_errors.clear();bark_materials.clear();variants.clear();installed.clear();attempted.clear();beech_shade=null
 	material=null;source_attempted=false;ground_error="";forest_error="";model_id=0;checked_tick=-1
-	forest_load_phase="idle";forest_load_index=0;forest_load_compressed.clear();forest_load_raw.clear();forest_work_frame=-1
+	forest_load_phase="idle";forest_load_index=0;forest_load_compressed.clear();forest_load_raw.clear();forest_work_frame=-1;forest_reserved_frame=-1
 	forest_work_trace.clear();forest_grove_job.clear();forest_failed_variants.clear();forest_job_generation=0;forest_coverage_verified.clear()
 	r200_medium.clear();r200_variants.clear();r200_failed.clear();r200_job.clear()
 
@@ -159,7 +160,7 @@ func _r113_hash_matches(bytes:PackedByteArray,expected:String)->bool:
 
 func _r113_begin_work()->int:
 	var frame:int=Engine.get_process_frames()
-	if forest_work_frame==frame:return -1
+	if forest_work_frame==frame or forest_reserved_frame==frame:return -1
 	forest_work_frame=frame
 	return Time.get_ticks_usec()
 
@@ -492,6 +493,9 @@ func _r332_release_stock(id:int):
 	if r332_four_pine.bound.has(id):r332_four_pine._restore(id)
 
 func refresh(v):
+	# Existing visibility/retirement always runs. Only the shared heavy-load
+	# gate defers when the initial castle material reserved this real frame.
+	forest_reserved_frame=v.r82_native_architecture.last_upload_frame
 	if not Scope.active_view(v) or v.sim.get_instance_id()!=model_id:
 		if r332_four_pine.stage!="compressed" or not r332_four_pine.bound.is_empty():r332_four_pine.reset()
 		_r113_cancel_incomplete();r200_job.clear();return

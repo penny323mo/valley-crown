@@ -147,14 +147,14 @@ func _r306_label(t,host:Control,text:String,color:Color)->Label:
 # This label reports the existing capability, never implies a slot exists.
 func _r345_save_indicator(count:int)->String:
 	var t=_title()
-	if count==2 and not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty():return "核驗續玩"
+	if count in [2,6] and not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty():return "核驗續玩"
 	if count!=4:return "不儲存"
 	if is_instance_valid(t) and t.r148_feature():return "核驗續玩"
 	return "手動存檔"
 
 func _r345_idle_status(count:int)->String:
 	var t=_title()
-	if count==2 and not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty():return "暫停時手動存檔 · 核驗後續玩"
+	if count in [2,6] and not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty():return "暫停時手動存檔 · 核驗後續玩"
 	if count!=4:return "本局不設存檔 · 返回主選單即結束"
 	if is_instance_valid(t) and t.r148_feature():return "暫停時手動存檔 · 核驗後續玩"
 	return "暫停時手動存檔 · 暫未開放續玩"
@@ -461,6 +461,8 @@ func _update_copy():
 	# Four-player records remain independently reachable for any selected mode.
 	if t.native_duel_records_enabled():
 		t.records_button.text="雙人續玩紀錄";t.records_button.tooltip_text="只限雙人本機紀錄；先選取並核驗，恢復後仍會暫停"
+	elif t.native_six_records_enabled():
+		t.records_button.text="六人續玩紀錄";t.records_button.tooltip_text="只限六人本機紀錄；先選取並核驗，恢復後仍會暫停"
 	else:
 		t.records_button.text="四人續玩紀錄" if t.r148_feature() else "四人存檔紀錄"
 		t.records_button.tooltip_text="只限四人本機紀錄；先選取並核驗，恢復後仍會暫停" if t.r148_feature() else "只限四人本機紀錄；暫未開放續玩"

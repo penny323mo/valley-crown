@@ -344,6 +344,12 @@ const NativeDuelViewCheckpoint=preload("res://frontier_native_duel_view_checkpoi
 var native_duel_records=NativeDuelTitleRecords.new()
 func native_duel_records_enabled()->bool:
 	return NativeDuelViewCheckpoint.enabled() and r158_modes.chosen==2 and r158_modes.rows.has(2)
+const NativeSixTitleRecords=preload("res://frontier_native_six_title_records.gd")
+const NativeSixViewCheckpoint=preload("res://frontier_native_six_view_checkpoint.gd")
+var native_six_records=NativeSixTitleRecords.new()
+func native_six_records_enabled()->bool:
+	return NativeSixViewCheckpoint.enabled() and r158_modes.chosen==6 and r158_modes.rows.has(6) and r158_modes.rows[6].identity=="v102_parallel_fronts_equal_neutral_model_v1"
 func _open_records():
 	if native_duel_records_enabled():native_duel_records.open(self)
+	elif native_six_records_enabled():native_six_records.open(self)
 	else:super._open_records()

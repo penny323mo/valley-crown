@@ -1321,6 +1321,49 @@ func _r102_market_timber_ready(seat:int,p:Dictionary,full:Array,wood_fee:int)->b
 	if site.owner!=seat or site.kind!="market" or not site.done or site.hp<=0. or not site.market_order.is_empty() or not g.site_footprint("market",site.pos).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return false
 	return _r102_funded_wood_quote(g.bank(seat),full,wood_fee)
 
+# Established R102 farms cannot sustain reinforcements if the only
+# genuine renewable timber job is silently excluded (one managed slot)
+# and every depleted plantation is left unreseeded at field nine.
+# Reuse the native paid replant transaction on the already owned plot;
+# never count future growth as timber or change the ordinary price/cap.
+func _r102_late_managed_replant(seat:int,p:Dictionary)->bool:
+	var g=match_state
+	if _satellite_first_flag()!=0 or not _selected(seat) or p.age!=3 or p.age_ready>0 or p.guild_ready>0 or g.worker_population(seat)<8 or p.worker_ready>0:return false
+	if _home_enemy(seat,p) or satellite_expeditions.has(seat) or retained_guards.has(seat) or r165_plan.has(seat):return false
+	if g.ticks<int(r102_late_wood_due.get(seat,0)):return false
+	var ordinary:Dictionary=_ordinary_goal(seat,p)
+	if ordinary.field<9 or ordinary.field>=R102_ESTABLISHED_FIELD_CAP:return false
+	if _reserve_need(seat,p,ordinary.field,_farm(p),g.siege_workshop(seat)).kind!="" or budget.get(seat,[0,0,0])!=[0,0,0]:return false
+	var enemy:Dictionary=_visible_force(seat);var own:Dictionary=_current_force(seat,p)
+	if enemy.siege_crew>0 or enemy.horse*2>own.spear or enemy.spear*2>own.bow or (enemy.bow>=2 and own.armour<2 and own.spear+own.bow+own.horse>=3) or enemy.spear+enemy.bow+enemy.horse+enemy.armour>ordinary.field:return false
+	var growth:Dictionary=parallel_growth._stock(g,seat,p)
+	if growth.material_slots[1]!=0 or not _r102_established_food(seat,p,growth):return false
+	var timber:Dictionary=_r186_visible_timber(seat,p)
+	if not timber.get("known",false) or timber.home_finite!=0 or timber.accessible_visible_neutral!=0 or timber.actual_wood_cargo!=0:return false
+	var hall:int=_owned_facility(seat,"barracks")
+	if hall<0 or not g.sites[hall].done or not g._live_hall_site(g.sites[hall]) or not g._visible(seat,g.sites[hall].pos) or not g.sites[hall].queue.is_empty():return false
+	var site:int=g.woodlot_site(seat)
+	if site<0 or not g.woodlot_replant_available(seat,site):return false
+	var plot:Dictionary=g.sites[site]
+	var mask:Array=g.site_footprint("woodlot",plot.pos)
+	if mask.is_empty() or not mask.all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):return false
+	if int(p.get("managed_wood_delivered",0))<=0:return false
+	var ids:Array=_idle(seat,p)
+	if ids.is_empty():return false
+	var before:Array=g.bank(seat)
+	var cost:Array=g.WOODLOT_REPLANT_COST.duplicate()
+	var reserve:Array=_sum(_sum(ordinary.goal,g.WORKER_COST),g.unit_spec(ordinary.kind).cost)
+	reserve[1]=before[1] # no wood payment or hypothetical bank credit
+	if cost[1]!=0 or not _afford(p,cost,reserve):return false
+	var generation:int=int(g.stock[plot.timber].generation)
+	r102_late_wood_due[seat]=g.ticks+R186_FORESTRY_PLOT_TICKS
+	for id:int in ids.slice(0,R186_FORESTRY_NATIVE_ATTEMPTS):
+		if not g.replant_woodlot(seat,id,site):continue
+		_r186_paid_forestry(seat,"r186_paid_woodlot_reseed",site,id,before,cost,reserve,{"field":ordinary.field,"r102_established":true,"actual_visible_timber":timber},mask,generation)
+		_r186_note_forestry(seat,"actual_paid_reseed")
+		return true
+	return false
+
 func _r102_late_force(seat:int,p:Dictionary)->bool:
 	var g=match_state
 	if _satellite_first_flag()!=0 or not _selected(seat) or p.age!=3 or p.age_ready>0 or p.guild_ready>0 or g.worker_population(seat)<8 or p.worker_ready>0:return false
@@ -1343,11 +1386,21 @@ func _r102_late_force(seat:int,p:Dictionary)->bool:
 	var reserve:Array=_sum(ordinary.goal,g.WORKER_COST)
 	if not _afford(p,fee,reserve):return false
 	if growth.material_slots[1]<2:
+		if growth.material_slots[1]==1:
+			# A real productive exclusive plantation is precisely one
+			# material slot. Keep two real reseed fees funded (enough
+			# for the ordinary 38W archer as well as the 20W spear).
+			# Current bank alone pays training; no expected timber.
+			var managed:Dictionary=parallel_growth.r366_managed_timber(g,seat,p)
+			if managed.is_empty() or int(managed.remaining)<=0:return false
+			var replant:Array=g.WOODLOT_REPLANT_COST
+			reserve=_sum(reserve,_sum(replant,replant))
+			if not _afford(p,fee,reserve):return false
 		# A paid accessible market may replace zero actual timber slots
 		# only when there is no known alternative. Never count hypothetical
 		# or queued deliveries. Keep a normal replenishment funded after
 		# this additional recruit as well as its full native reserve.
-		if growth.material_slots[1]!=0 or not _r102_market_timber_ready(seat,p,_sum(fee,reserve),fee[1]):return false
+		elif not _r102_market_timber_ready(seat,p,_sum(fee,reserve),fee[1]):return false
 	var population:int=p.troop_ids.filter(func(id):return g.people[id].hp>0.).size()
 	for f:Dictionary in g.sites:
 		if f.owner==seat:population+=f.queue.size()
@@ -1356,6 +1409,44 @@ func _r102_late_force(seat:int,p:Dictionary)->bool:
 	if not _try_recruit(seat,p,hall,ordinary.kind):return false
 	_op_record(seat,"r102_established_paid_reinforcement",hall,-1)
 	military_receipts.append({"tick":g.ticks,"seat":seat,"kind":"r102_established_paid_reinforcement","role":ordinary.kind,"site":hall,"before":before,"after":g.bank(seat),"fee":fee.duplicate(),"reserve":reserve.duplicate(),"field":ordinary.field,"native_cap":g.troop_cap(seat),"target":R102_ESTABLISHED_FIELD_CAP})
+	return true
+
+# A paid ordinary barracks recruit used to end the entire civilian
+# decision, even when the Keep's independent native worker queue was
+# idle and the bank could sustain both. Permit one additional normal
+# resident in this EXACT mature, peaceful R102 case: paid mixed army,
+# existing useful employment, actual housing headroom, and enough bank
+# LEFT OVER for TWO further ordinary fees plus claim. No recruit is
+# delayed, no existing worker/guard is reassigned, no new cap or state.
+func _r102_paid_parallel_hire(seat:int,p:Dictionary,hall:int,ordinary:Dictionary,before:Array)->bool:
+	var g=match_state
+	if _satellite_first_flag()!=0 or not _selected(seat) or p.age!=3 or p.age_ready>0 or p.guild_ready>0 or p.worker_ready>0:return false
+	if g.ticks<int(parallel_growth.due.get(seat,0)) or _home_enemy(seat,p) or satellite_expeditions.has(seat) or retained_guards.has(seat) or r165_plan.has(seat):return false
+	var field:int=int(ordinary.field)
+	var pop:int=g.worker_population(seat)
+	if field<4 or field>=9 or pop<8 or pop>=mini(12,g.worker_cap(seat)):return false
+	if field-_r165_guard_ids(seat).size()<4:return false
+	var own:Dictionary=_current_force(seat,p)
+	var seen:Dictionary=_visible_force(seat)
+	if own.spear<1 or own.bow<1 or seen.spear+seen.bow+seen.horse+seen.armour+seen.siege_crew>0:return false
+	if _reserve_need(seat,p,field,_farm(p),g.siege_workshop(seat)).kind!="" or budget.get(seat,[0,0,0])!=[0,0,0]:return false
+	if hall<0 or hall!=_owned_facility(seat,"barracks"):return false
+	var site:Dictionary=g.sites[hall]
+	if site.owner!=seat or not site.done or not g._live_hall_site(site) or not g._visible(seat,site.pos) or site.queue.size()!=1 or site.queue[0].kind!=ordinary.kind:return false
+	if ordinary.kind not in ["spear","bow"]:return false
+	var military_fee:Array=g.unit_spec(ordinary.kind).cost
+	var bank:Array=g.bank(seat)
+	if not range(3).all(func(k):return before[k]-bank[k]==military_fee[k]):return false
+	var work:Dictionary=parallel_growth._stock(g,seat,p)
+	if work.slots<=pop or work.active<pop or work.nodes.is_empty() or work.material_slots[0]<2 or work.material_slots[1]<2 or not _idle(seat,p).is_empty():return false
+	var reserve:Array=_sum(ordinary.goal,military_fee)
+	var fee:Array=g.WORKER_COST
+	if not _afford(p,fee,reserve):return false
+	if not g.hire_worker(seat):return false
+	_paid_civic(seat,"r102_paid_parallel_worker",pop,bank,fee)
+	_op_record(seat,"competitive_paid_worker",pop,-1)
+	parallel_growth.due[seat]=g.ticks+parallel_growth.DECISION_COOLDOWN
+	parallel_growth._record(g,seat,"paid_worker",{"population":pop,"capacity":g.worker_cap(seat),"target":mini(12,int(work.slots)),"demand":work.slots,"field":field,"before":bank,"after":g.bank(seat),"cost":fee.duplicate(),"reserve":reserve,"ready":p.worker_ready,"r102_parallel_recruit":true,"ordinary_kind":ordinary.kind,"ordinary_fee":military_fee.duplicate(),"actual_hall":hall})
 	return true
 
 func _economy(seat:int,p:Dictionary)->void:
@@ -1371,11 +1462,22 @@ func _economy(seat:int,p:Dictionary)->void:
 	var ready_before:int=p.worker_ready
 	var outer:Array=_r165_outer_priority_stamp()
 	var growth:Array=_r186_growth_stamp()
+	var parallel_hall:int=-1
+	var parallel_ordinary:Dictionary={}
+	if _satellite_first_flag()==0 and p.age==3 and ready_before==0 and g.worker_population(seat)>=8 and g.worker_population(seat)<mini(12,g.worker_cap(seat)):
+		var candidate:int=_owned_facility(seat,"barracks")
+		if candidate>=0 and g.sites[candidate].queue.is_empty():
+			parallel_hall=candidate
+			parallel_ordinary=_ordinary_goal(seat,p)
 	# Existing native purchases, employment, forestry and recovery first.
 	_r359_previous_economy(seat,p)
 	if not _r359_active_repairs(seat,p).is_empty():
 		_r359_guard_existing_repairs(seat,p)
 		return
+	# Only an actual newly paid ordinary queue can share this decision;
+	# all earlier repair, civic, construction, and outer actions still win.
+	if not canceled and parallel_hall>=0 and before!=g.bank(seat) and sites_before==g.sites.size() and ready_before==p.worker_ready and outer==_r165_outer_priority_stamp() and growth==_r186_growth_stamp():
+		_r102_paid_parallel_hire(seat,p,parallel_hall,parallel_ordinary,before)
 	if canceled or before!=g.bank(seat) or sites_before!=g.sites.size() or ready_before!=p.worker_ready:return
 	if workers!=_r186_worker_state(p) or outer!=_r165_outer_priority_stamp() or growth!=_r186_growth_stamp():return
 	_r359_restore_after_battle(seat,p)
@@ -1383,5 +1485,6 @@ func _economy(seat:int,p:Dictionary)->void:
 	# a still-unused ordinary native decision.
 	if workers==_r186_worker_state(p) and _r359_active_repairs(seat,p).is_empty():
 		if _r102_second_farm(seat,p):return
+		if _r102_late_managed_replant(seat,p):return
 		if _r102_late_wood(seat,p):return
 		_r102_late_force(seat,p)

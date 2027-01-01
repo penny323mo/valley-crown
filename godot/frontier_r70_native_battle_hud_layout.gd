@@ -13,6 +13,9 @@ var status_dock:PanelContainer
 var status_row:BoxContainer
 var status_column:VBoxContainer
 var worker_button:Button
+var global_idle_button:Button
+var global_idle_cycle:=-1
+var global_idle_receipt:Dictionary={}
 var army_button:Button
 var army_receipt:Dictionary={}
 var worker_receipt:Dictionary={}
@@ -169,6 +172,7 @@ func mount(v)->bool:
 	feedback.add_theme_stylebox_override("panel",_panel(Color("#13231ee6"),Color("#9e8d60"),Vector4(6.,3.,6.,3.)))
 	r126_field_skin.apply(self,v,tiles)
 	if _army_shortcut_admitted(v):_mount_army_shortcut(v)
+	if _global_idle_admitted(v):_mount_global_idle(v)
 	# Preserve all actual command cell art/minimums and original hint/status.
 	if is_instance_valid(v.hint_label):v.hint_label.add_theme_font_size_override("font_size",16)
 	# Positions only. Real pause remains a child of its pause owner; modal
@@ -185,6 +189,7 @@ func mount(v)->bool:
 	for node:Control in [header,status_dock,nav,pause,expand,worker_button]:
 		node.minimum_size_changed.connect(_request_reflow,CONNECT_DEFERRED)
 	if is_instance_valid(army_button):army_button.minimum_size_changed.connect(_request_reflow,CONNECT_DEFERRED)
+	if is_instance_valid(global_idle_button):global_idle_button.minimum_size_changed.connect(_request_reflow,CONNECT_DEFERRED)
 	_request_reflow()
 	reflow(v)
 	return true
@@ -294,6 +299,7 @@ func _top_layout(safe:Rect2)->float:
 	var status_pad:Vector2=status_dock.get_theme_stylebox("panel").get_minimum_size()
 	var status_horizontal:=_minimum(status_column).x+_minimum(worker_button).x+float(status_row.get_theme_constant("separation"))+status_pad.x
 	if is_instance_valid(army_button) and army_button.visible:status_horizontal+=_minimum(army_button).x+float(status_row.get_theme_constant("separation"))
+	if is_instance_valid(global_idle_button) and global_idle_button.visible:status_horizontal+=_minimum(global_idle_button).x+float(status_row.get_theme_constant("separation"))
 	status_row.vertical=status_horizontal>safe.size.x
 	var sm:=_minimum(status_dock)
 	var home_min:=_minimum(home)
@@ -433,6 +439,7 @@ func _footer_plan(safe:Rect2,side:bool,map_size:Vector2,expand_size:Vector2,fs:V
 # pointer is down. No input interception or model/visibility changes;
 # resize invalidation may still legitimately require new safe bounds.
 func _r126_actual_command_held(v)->bool:
+	if is_instance_valid(global_idle_button) and global_idle_button.visible and global_idle_button.is_pressed():return true
 	if is_instance_valid(army_button) and army_button.visible and army_button.is_pressed():return true
 	# Root passive observation can freeze layout before Godot GUI dispatch
 	# establishes BaseButton.is_pressed; it never replaces actual input.
@@ -463,6 +470,7 @@ func reflow(v):
 		touch_min=target
 		for b:Button in [home,menu,pause,expand,worker_button]:_button_touch(b,target)
 		if is_instance_valid(army_button):_button_touch(army_button,target)
+		if is_instance_valid(global_idle_button):_button_touch(global_idle_button,target)
 		r126_field_skin.resize_dock(v,target)
 	var top_bottom:=_top_layout(safe)
 	r126_field_skin.layout_top(self,safe)
@@ -521,11 +529,87 @@ func reflow(v):
 	# actual button press always revalidates fresh model/geometry.
 	var now:=Time.get_ticks_msec()
 	if is_instance_valid(army_button) and not _army_scope():army_button.disabled=true
+	if is_instance_valid(global_idle_button) and not _global_idle_scope():global_idle_button.disabled=true
 	if now-worker_refresh_ms>=200:
 		worker_refresh_ms=now
 		worker_button.disabled=_current_workers().is_empty()
 		if is_instance_valid(army_button):army_button.disabled=_army_current_ids().is_empty()
+		if is_instance_valid(global_idle_button):_update_global_idle()
 	busy=false
+
+# Local-only global idle-worker camera cycle. Existing visible-worker
+# shortcut and ordinary touch/order dispatch remain independent.
+func _global_idle_admitted(v)->bool:
+	if OS.has_feature("web") or not is_instance_valid(v) or v.seat!=0 or not v._lab_scope():return false
+	var source:String=v.get_script().resource_path
+	return (source=="res://frontier_r51_spacing_view.gd" and v.sim.players.size()==4 and v.sim.open_identity=="v17_civic_crossroads_timber_model_4p_v1") or (source=="res://frontier_r46_parallel_fronts_view.gd" and v.sim.players.size()==6 and v.sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1")
+
+func _mount_global_idle(v):
+	global_idle_button=Button.new()
+	global_idle_button.name="NativeLocateIdleWorker"
+	v.locale.button(global_idle_button)
+	global_idle_button.mouse_filter=Control.MOUSE_FILTER_STOP
+	global_idle_button.focus_mode=Control.FOCUS_NONE
+	r126_field_skin._instrument_button(global_idle_button,"map","待命 0",Color("#d7c18d"))
+	global_idle_button.tooltip_text="定位全地圖己方待命村民；重複點選輪流定位。不下令、不扣費。"
+	global_idle_button.disabled=true
+	global_idle_button.pressed.connect(_locate_global_idle)
+	status_row.add_child(global_idle_button)
+	global_idle_cycle=-1
+	global_idle_receipt.clear()
+
+func _global_idle_scope()->bool:
+	if not is_instance_valid(global_idle_button) or not global_idle_button.is_visible_in_tree() or not is_instance_valid(view) or not _global_idle_admitted(view) or not _worker_scope():return false
+	return view.get_tree().current_scene==view and view.is_processing() and view.is_processing_unhandled_input() and not view.get_viewport().gui_disable_input and view.sim._can_order(view.seat) and is_instance_valid(view.camera)
+
+func _global_idle_ids()->Array[int]:
+	var result:Array[int]=[]
+	if not _global_idle_scope():return result
+	var v=view
+	for id:int in v.sim.players[v.seat].worker_ids:
+		var a:Dictionary=v.sim._actor(v.seat,id,true)
+		if a.is_empty() or a.mode!="idle" or a.cargo!=0 or not v.visible_now(a.pos) or not v.sim._visible(v.seat,a.pos) or not v.units.has(id) or not is_instance_valid(v.units[id]) or not v.units[id].is_visible_in_tree():continue
+		result.append(id)
+	result.sort()
+	return result
+
+func _update_global_idle():
+	var ids:=_global_idle_ids()
+	var caption:="待命 %d"%ids.size()
+	if global_idle_button.text!=caption:global_idle_button.text=caption
+	global_idle_button.disabled=ids.is_empty()
+
+func _locate_global_idle():
+	if not _global_idle_scope() or global_idle_button.disabled:return
+	# Recheck actual target geometry and current roster at the moment of
+	# the native press. A layout HOLD elsewhere does not grant an unsafe target.
+	var rr:Rect2=global_idle_button.get_global_rect()
+	var safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
+	if not safe.encloses(rr) or minf(rr.size.x,rr.size.y)*cached_css_scale<44.-.01:return
+	for obstacle in [header,nav,pause,map,expand,commands,feedback,worker_button,army_button]:
+		if is_instance_valid(obstacle) and obstacle.is_visible_in_tree() and obstacle.get_global_rect().intersects(rr):return
+	var ids:=_global_idle_ids()
+	if ids.is_empty():return
+	var index:int=ids.find(global_idle_cycle)
+	var id:int=ids[(index+1)%ids.size()]
+	var v=view
+	var a:Dictionary=v.sim._actor(v.seat,id,true)
+	var bank:Array=v.sim.bank(v.seat)
+	var actor:Dictionary=a.duplicate(true)
+	var tick:int=v.sim.ticks
+	var old_focus:Vector3=v.focus
+	var old_screen:Vector2=v.camera.unproject_position(v.units[id].position+Vector3.UP*.52)
+	v.depot_abandon_confirm=false
+	v.clear_resource_inspection()
+	if v.placement_ui_active():v.placement_ui_feedback.clear()
+	v.selected_facility=-1
+	v.selected=id
+	v.selected_group.clear()
+	v.status="已定位待命村民 #%d"%id
+	v.compact_grid_after_selection()
+	v.pan(v.where(a.pos)-v.focus)
+	global_idle_cycle=id
+	global_idle_receipt={"actor":id,"ids":ids,"before_focus":old_focus,"after_focus":v.focus,"old_screen":old_screen,"new_screen":v.camera.unproject_position(v.units[id].position+Vector3.UP*.52),"same_bank":bank==v.sim.bank(v.seat),"same_actor":actor==v.sim._actor(v.seat,id,true),"same_tick":tick==v.sim.ticks,"same_selection":v.picked_units()==[id],"native_button":true}
 
 
 # Explicit one-touch military group selection for the exact active
