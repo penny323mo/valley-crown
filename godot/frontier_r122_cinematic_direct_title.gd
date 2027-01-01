@@ -105,7 +105,11 @@ func _safe_logical()->Dictionary:
 	# not a claim of device safe-area or physical CSS measurement.
 	elif DisplayServer.get_name()=="headless" and not OS.has_feature("web"):
 		var physical_size:=Vector2(get_window().size)
-		if bounds.has_area() and physical_size.x>0. and physical_size.y>0.:
+		# Godot's unconfigured headless window is a 64×64 dummy;
+		# it is not a physical canvas. Retain the logical layout
+		# reference there; explicitly sized headless fixtures still
+		# check the real window/viewport ratio.
+		if physical_size!=Vector2(64.,64.) and bounds.has_area() and physical_size.x>0. and physical_size.y>0.:
 			px_per_logical=minf(physical_size.x/bounds.size.x,physical_size.y/bounds.size.y)
 	elif OS.has_feature("web"):
 		# Read only actual canvas DOM geometry and CSS safe insets; no
