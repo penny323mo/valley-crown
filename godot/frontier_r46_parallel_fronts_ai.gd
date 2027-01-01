@@ -101,7 +101,79 @@ func _play(seat:int)->void:
 		r102_tactical_reform.cancel(seat)
 	if not r102_local_siege_visited.has(seat):_r102_stop_local_siege(seat)
 
+# Real local counterforce for an ongoing multi-unit raid. The inherited
+# home_guard excludes only one soldier from all later doctrine branches;
+# beyond the nine-cell self-defense radius other nearby paid troops can
+# otherwise march toward a distant flag while two enemies hit our keep.
+# No saved state, remote recall, injected strength, new fee or hidden map.
+func _r102_home_counterforce(seat:int,army:Array)->Array:
+	var g=match_state
+	if army.is_empty() or not _selected(seat) or _satellite_first_flag()!=0:return army
+	var p:Dictionary=g.players[seat]
+	if not _home_enemy(seat,p):return army
+	var clusters:Dictionary={}
+	for e:Dictionary in g.people.values():
+		if not g._visible(seat,e.pos) or e.hp<=0. or e.kind=="worker" or not g._live(e.seat) or g.allied(seat,e.seat) or e.mode!="attack":continue
+		var kind:String=e.attack.get("kind","");var id:int=e.attack.get("id",-1)
+		if kind=="keep":
+			if id!=seat:continue
+		elif kind=="facility":
+			if id<0 or id>=g.sites.size():continue
+			var site:Dictionary=g.sites[id]
+			if site.owner!=seat or site.hp<=0. or not site.done or not g._visible(seat,site.pos) or not g.site_footprint(site.kind,site.pos,site.get("legacy_pad",false)).all(func(c):return g.home_survey[seat].has(c) and g._visible(seat,c)):continue
+		else:continue
+		var target:Dictionary=g._target(kind,id)
+		if target.is_empty() or not g._visible(seat,target.pos) or not g._attack_in_range(kind,target,g.unit_spec(e.kind),e.pos):continue
+		var key:String=kind+":"+str(id)
+		if not clusters.has(key):clusters[key]={"kind":kind,"id":id,"at":target.pos,"enemies":[]}
+		clusters[key].enemies.append(e)
+	var active:Array=clusters.values().filter(func(q):return q.enemies.size()>=2)
+	if active.is_empty():return army
+	active.sort_custom(func(a,b):
+		if a.enemies.size()!=b.enemies.size():return a.enemies.size()>b.enemies.size()
+		if a.kind!=b.kind:return a.kind=="keep"
+		return a.id<b.id)
+	var raid:Dictionary=active[0]
+	var assigned:Dictionary={};var held:Dictionary={}
+	# Existing home_guard may be absent from `army`; its real local attack
+	# is still counted. Never cancel a lawful existing counterattack.
+	for id:int in p.troop_ids:
+		var a:Dictionary=g.people[id]
+		if a.hp<=0. or a.kind not in ["spear","bow","horse","armour"] or not g._visible(seat,a.pos) or g.map.distance(a.pos-raid.at)>18 or a.mode!="attack" or a.attack.get("kind","")!="unit":continue
+		var foe:int=a.attack.get("id",-1)
+		if not raid.enemies.any(func(e):return e.id==foe):continue
+		assigned[foe]=int(assigned.get(foe,0))+1;held[id]=true
+	var protected:Array=_r165_guard_ids(seat)
+	var supply_id:int=int(supply[seat].guard)
+	var retained_id:int=int(retained_guards.get(seat,{}).get("guard",-1))
+	var ready:Array=army.filter(func(a):return a.seat==seat and a.kind in ["spear","bow","horse","armour"] and a.hp>=.5*float(g.unit_spec(a.kind).hp) and a.mode in ["idle","move"] and not protected.has(a.id) and a.id!=supply_id and a.id!=retained_id and not counter_active.has(a.id) and g._visible(seat,a.pos) and g.map.distance(a.pos-raid.at)<=18)
+	# Match a real uncovered attacker, never overcommit to a tiny raid.
+	# At most two new responders and four native route attempts per beat.
+	var moves:=0;var attempts:=0
+	while moves<2 and attempts<4 and held.size()<mini(3,raid.enemies.size()):
+		var choices:Array=[]
+		for a:Dictionary in ready:
+			for e:Dictionary in raid.enemies:
+				if assigned.has(e.id):continue
+				var d:int=g.map.distance(a.pos-e.pos)
+				if d<=18:choices.append({"actor":a,"enemy":e,"d":d})
+		choices.sort_custom(func(a,b):return a.d<b.d if a.d!=b.d else (a.actor.id<b.actor.id if a.actor.id!=b.actor.id else a.enemy.id<b.enemy.id))
+		if choices.is_empty():break
+		var sent:=false
+		for row:Dictionary in choices:
+			if attempts>=4:break
+			attempts+=1
+			if not g.attack(seat,row.actor.id,"unit",row.enemy.id):continue
+			assigned[row.enemy.id]=1;held[row.actor.id]=true;ready.erase(row.actor);moves+=1
+			_op_record(seat,"r102_home_counterforce",row.enemy.id,row.actor.id)
+			sent=true;break
+		if not sent:break
+	return army.filter(func(a):return not held.has(a.id))
+
 func _expand(seat:int,army:Array):
+	if _selected(seat) and _satellite_first_flag()==0:
+		army=_r102_home_counterforce(seat,army)
+		if army.is_empty():return
 	if _selected(seat) and _satellite_first_flag()==0 and match_state.ticks>=340 and match_state.players[seat].troop_ids.size()>2 and not _home_enemy(seat,match_state.players[seat]) and r102_tactical_reform!=null:
 		r102_reform_visited[seat]=true
 		var protected_guard:int=int(retained_guards.get(seat,{}).get("guard",-1))
@@ -166,6 +238,9 @@ func _r102_local_siege(seat:int,army:Array)->bool:
 	return false
 
 func _castle_pressure(seat:int,army:Array):
+	if _selected(seat) and _satellite_first_flag()==0:
+		army=_r102_home_counterforce(seat,army)
+		if army.is_empty():return
 	if _r102_local_siege(seat,army):return
 	_r102_stop_local_siege(seat)
 	super._castle_pressure(seat,army)

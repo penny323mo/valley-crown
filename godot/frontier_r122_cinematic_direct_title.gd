@@ -425,12 +425,16 @@ const NativeSixTitleRecords=preload("res://frontier_native_six_title_records.gd"
 const NativeSixViewCheckpoint=preload("res://frontier_native_six_view_checkpoint.gd")
 var native_six_records=NativeSixTitleRecords.new()
 var native_large_records=NativeSixTitleRecords.new(true)
+var native_practice_records=NativeSixTitleRecords.new(false,true)
+func native_practice_records_enabled()->bool:
+	return NativeSixViewCheckpoint.new(false,true)._native_enabled() and r158_modes.chosen==108 and r158_modes.rows.has(108) and r158_modes.rows[108].get("controller_profile","")=="vc-r102-native-six-practice-fresh/1"
 func native_large_records_enabled()->bool:
 	return NativeSixViewCheckpoint.new(true)._native_enabled() and r158_modes.chosen==107 and r158_modes.rows.has(107) and r158_modes.rows[107].identity=="vc_large_parallel_research_model_v1"
 func native_six_records_enabled()->bool:
 	return NativeSixViewCheckpoint.enabled() and r158_modes.chosen==6 and r158_modes.rows.has(6) and r158_modes.rows[6].identity=="v102_parallel_fronts_equal_neutral_model_v1"
 func _open_records():
 	if native_duel_records_enabled():native_duel_records.open(self)
+	elif native_practice_records_enabled():native_practice_records.open(self)
 	elif native_large_records_enabled():native_large_records.open(self)
 	elif native_six_records_enabled():native_six_records.open(self)
 	else:super._open_records()

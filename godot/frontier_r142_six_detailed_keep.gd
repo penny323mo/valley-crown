@@ -40,14 +40,30 @@ func reset():
 	r347_edge_attempted=false;r347_edge_reason="not_attempted"
 	super.reset()
 
+# The 389 native title routes are separate identities, not default337 or
+# R218. Only the already authenticated own keep's original query volume
+# may admit the exact replacement. The live footprint check below remains
+# authoritative, including during restored sessions.
+func _native_large_keep_scope(v)->bool:
+	if OS.has_feature("web") or not ParallelScope.active_view(v) or not v.sim.large_identity() or v.get_tree().current_scene!=v or v.sim.players[v.seat].team!=0:return false
+	var router:Node=v.get_node_or_null("/root/R121NativeMatchRouter")
+	if router==null:return false
+	if v.r_native_large_save_mode():return true
+	return router.large_private_native_admitted() and router._exact_view(v,router.LARGE_NATIVE_ROW) and ((router.pending and router.r272_pending_count==router.LARGE_MODE and router.current_count==4 and router.actual_source_view_id!=0) or (not router.pending and router.large_native_mode==router.LARGE_MODE and router.current_count==6))
+
 func bind(v)->bool:
+	var large:bool=v.sim.large_identity()
+	if large:
+		if not _native_large_keep_scope(v):return false
+		var ground:Dictionary=v.r142_ground.receipt(v)
+		if not ground.get("native_large_original_scan_cartway",false) or FileAccess.get_sha256(Asset)!=AssetSHA:return false
 	r296_view=v
 	var ok:bool=super.bind(v)
 	r296_view=null
 	# Initial native ground is already bound at R46 start, so the truly
 	# original earth diffuse and normal are immediately available.
 	# Do not make first-frame terrain blend wait on stone/cap jobs.
-	if ok:_r347_early_court(v)
+	if ok and not large:_r347_early_court(v)
 	return ok
 
 func _r296_scope(v)->bool:
@@ -186,6 +202,23 @@ func _r102_court_stage(v,frame:int)->bool:
 	return _r296_court_tick(v,frame)
 
 func r263_tick(v)->bool:
+	if _native_large_keep_scope(v):
+		# Only central stone at first, using the existing authenticated
+		# 2K diffuse/normal/ARM pipeline. No extra trim/roof/court or caps.
+		if not _r102_dressed_current_screen(v):
+			_r102_restore_core()
+			return false
+		var frame:int=Engine.get_process_frames()
+		if frame==r296_frame or v.sim.ticks<40 or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return false
+		if v.r293_woodland.forest_work_frame==frame or v.r316_worker.r316_last_frame==frame or v.r359_spear.r359_last_frame==frame or v.r366_horse.r366_last_frame==frame or v.r159_six_archer.frame==frame:return false
+		if v.r350_six_ore!=null and v.r350_six_ore.last_frame==frame:return false
+		if r102_core_owned:
+			if not _r263_current(v):
+				_r102_restore_core();r263_failed="native large current core material changed"
+		elif _r263_native_core_stage(v,frame):
+			r102_core_owned=r263_committed
+			return true
+		return false
 	if _r102_default_dressed(v):
 		if not _r102_dressed_current_screen(v):
 			r351_materials._restore_roof()

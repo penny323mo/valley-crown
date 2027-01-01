@@ -2130,6 +2130,7 @@ func compact_grid_after_order():
 	if compact_grid_retract_enabled():compact_grid_want_open=not r348_military_command_context().is_empty()
 
 func compact_grid_after_selection():
+	_native_foundation_inspect_clear()
 	r_guard_advance_selection.clear()
 	if compact_grid_retract_enabled():compact_grid_want_open=true
 
@@ -3698,6 +3699,7 @@ func pixel_scale()->float:
 	return minf(absf(axes.x),absf(axes.y))
 
 func select_rectangle(rect:Rect2):
+	_native_foundation_inspect_clear()
 	if placement_ui_active():placement_ui_feedback.clear()
 	clear_resource_inspection()
 	rally_mode=false
@@ -3965,7 +3967,62 @@ func refresh_resource_inspection():
 		resource_inspection_marker.scale=Vector3.ONE*(float(data.edge)/1.95)
 		resource_inspection_marker.visible=not data.get("satellite",false) and ResourceInspection.marker_visible(self,data)
 
+# Exact local 4P/default R102 native read-only paid foundation inspection.
+# This is not selected_facility and never grants training/repair/rally,
+# issues orders, changes worker state, or becomes checkpoint metadata.
+var native_foundation_inspected_site:=-1
+var native_foundation_inspected_model:=0
+
+func _native_foundation_inspect_scope()->bool:
+	if OS.has_feature("web") or sim==null or not has_method("_r334_exact_native_product_count"):return false
+	if int(call("_r334_exact_native_product_count")) not in [4,6]:return false
+	if sim.get("open_identity") not in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]:return false
+	return not title_active and not staff_overview and not match_paused and not orientation_suspended and not transition_pending and debrief==null and not match_menu_open() and not expanded_map_open() and is_processing_unhandled_input() and not get_viewport().gui_disable_input and not get_viewport().disable_3d and sim._can_order(seat) and pending.is_empty() and not rally_mode and construction_retreat_actor<0 and picked_units().is_empty() and selected_facility<0 and selected_resource<0
+
+func _native_foundation_inspect_clear():
+	native_foundation_inspected_site=-1
+	native_foundation_inspected_model=0
+
+func _native_foundation_inspect_row(id:int)->Dictionary:
+	if not _native_foundation_inspect_scope() or id<0 or id>=sim.sites.size():return {}
+	var site:Dictionary=sim.sites[id]
+	if site.owner!=seat or site.done or site.get("hp",1.0)<=0. or not sim.role_masks.has(site.kind) or not site.has("remaining") or not site.has("builder"):return {}
+	var spec:Dictionary=sim._building_spec(site.kind)
+	if spec.get("cost",[]).size()!=3 or not is_finite(float(site.remaining)) or float(site.remaining)<0.:return {}
+	var footprint:Array=sim.site_footprint(site.kind,site.pos,site.get("legacy_pad",false))
+	if footprint.is_empty() or not footprint.all(func(c):return visible_now(c) and sim._visible(seat,c)):return {}
+	var worker:Dictionary=sim._actor(seat,int(site.builder),true)
+	var builder:int=-1
+	var phase:="stopped"
+	if not worker.is_empty() and worker.mode=="build" and worker.job==id:
+		builder=int(worker.id)
+		if worker.cargo>0:phase="delivery"
+		elif worker.pos==worker.goal and worker.pos==site.exit:phase="working"
+		elif worker.cursor<0 or worker.cursor>=worker.path.size() or not sim._free(worker.path[worker.cursor]):phase="waiting"
+		else:phase="travel"
+	return {"id":id,"kind":site.kind,"remaining":float(site.remaining),"builder":builder,"phase":phase}
+
+func _native_foundation_inspect_pick(cell:Vector2i)->int:
+	if not _native_foundation_inspect_scope():return -1
+	# Exact ground footprint, not a forgiving roof halo. Own current paid
+	# foundations cannot overlap a live stock or another paid footprint.
+	for id:int in sim.sites.size():
+		var site:Dictionary=sim.sites[id]
+		if site.owner!=seat or site.done or site.get("hp",1.0)<=0. or not sim.role_masks.has(site.kind):continue
+		if cell not in sim.site_footprint(site.kind,site.pos,site.get("legacy_pad",false)):continue
+		if not _native_foundation_inspect_row(id).is_empty():return id
+	return -1
+
+func native_foundation_inspector_snapshot()->Dictionary:
+	if native_foundation_inspected_site<0:return {}
+	if sim==null or native_foundation_inspected_model!=sim.get_instance_id():
+		_native_foundation_inspect_clear();return {}
+	var row:=_native_foundation_inspect_row(native_foundation_inspected_site)
+	if row.is_empty():_native_foundation_inspect_clear()
+	return row
+
 func point(screen:Vector2):
+	_native_foundation_inspect_clear()
 	if not placement_ui_active():
 		_point_original(screen)
 		r_guard_advance_selection.clear()
@@ -3995,6 +4052,8 @@ func hostile_context_forgiving_hit(_id:int,_screen:Vector2,_cell:Vector2i)->bool
 func _point_original(screen:Vector2):
 	if title_active or match_paused or debrief!=null:return
 	depot_abandon_confirm=false
+	var inspect_empty:bool=picked_units().is_empty() and selected_facility<0 and selected_resource<0
+	_native_foundation_inspect_clear()
 	clear_resource_inspection()
 	var ray:Vector3=-camera.global_transform.basis.z
 	var at:=ground_on_screen(screen)
@@ -4084,6 +4143,7 @@ func _point_original(screen:Vector2):
 	var hostile_hall_target:=hostile_hall_at(at,ray) if sim.hall_combat_active() else -1
 	var hostile_tower_target:=hostile_tower_at(at,ray)
 	var keep_target:=stronghold_at(cell,at,ray) if stronghold_dev else -1
+	var construction_target:int=_native_foundation_inspect_pick(cell) if inspect_empty and production_target<0 and hostile_hall_target<0 and hostile_tower_target<0 and keep_target<0 else -1
 	var logical_pixels_per_m:=get_viewport().get_visible_rect().size.y/camera.size
 	var direct_actor_radius:=clampf(logical_pixels_per_m*0.8,3.0,DIRECT_ACTOR_RADIUS_MAX)
 	var closest=-1
@@ -4099,7 +4159,7 @@ func _point_original(screen:Vector2):
 	if closest>=0:
 		var a:Dictionary=sim.people[closest]
 		var active_context:bool=CONTEXT_TOUCH_DIRECT_FRIENDLY_READY and picked_units().any(func(id):return not sim._actor(seat,id).is_empty())
-		var open_ground_forgiving:bool=production_target<0 and keep_target<0 and hostile_hall_target<0 and hostile_tower_target<0 and not active_context and not r98_initial_touch_strict_actor
+		var open_ground_forgiving:bool=production_target<0 and keep_target<0 and hostile_hall_target<0 and hostile_tower_target<0 and construction_target<0 and not active_context and not r98_initial_touch_strict_actor
 		if a.seat==seat and (open_ground_forgiving or best<=direct_actor_radius):
 			selected_facility=-1
 			selected=closest
@@ -4126,6 +4186,10 @@ func _point_original(screen:Vector2):
 			selected_facility=-1;selected_resource=satellite_pick;refresh_resource_inspection();return
 	if selected<0:
 		if select_facility(production_target):return
+		if construction_target>=0 and not _native_foundation_inspect_row(construction_target).is_empty():
+			native_foundation_inspected_site=construction_target
+			native_foundation_inspected_model=sim.get_instance_id()
+			return
 		var stock_id:=ResourceInspection.pick(self,cell,screen)
 		if SatelliteFieldArt.is_field(self,stock_id):stock_id=-1 # only exact new field/perimeter picker
 		if stock_id>=0:
@@ -5126,6 +5190,22 @@ func refresh_realm_card(summary:String):
 		realm_card.show();selection_summary.hide()
 		hint_label.text=data.access if data.get("satellite",false) else "採集村民 %d"%data.assigned
 		sync_realm_card_hint()
+		return
+	var foundation:=native_foundation_inspector_snapshot()
+	if not foundation.is_empty():
+		var foundation_kind:String=foundation.kind
+		var foundation_pic:Texture2D=command_portrait("house" if foundation_kind=="housing" else foundation_kind)
+		realm_card_icon.texture=foundation_pic;realm_card_icon.visible=foundation_pic!=null
+		realm_card_title.text="%s｜工程"%facility_name(foundation_kind)
+		# Existing health widget remains a health widget, never present
+		# percentage/timer as HP or create a new command control.
+		realm_card_health.hide();realm_card_value.hide()
+		var detail:String="停工｜待村民"
+		if foundation.builder>=0:
+			var foundation_phase:String={"delivery":"交貨中","travel":"前往工地","waiting":"待通路","working":"施工中"}.get(foundation.phase,"待命")
+			detail="村民 #%d %s"%[foundation.builder,foundation_phase]
+		hint_label.text="已付｜餘%d秒\n%s"%[ceili(float(foundation.remaining)),detail]
+		realm_card.show();selection_summary.hide();sync_realm_card_hint()
 		return
 	var title_text:=""
 	var icon_key:=""

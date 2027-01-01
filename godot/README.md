@@ -2582,3 +2582,67 @@ Private four/R218/R102 stages exact artifact hash and intended argv
 verified; no actual browser test/screenshot or physical iPhone test
 for this candidate. Private R102 fresh-only Web guard unchanged;
 no public deployment, no asset deletion/downgrade.
+
+### 2027-01-01 sixth private integration (after 71aca421)
+
+- Native actual paid gate45W: three real cells closed until build,
+  original licensed CC0 1368-triangle arch with two genuine 2048
+  material sets, allied passage and hostile detour. Exact root
+  practice108 combined gate/pause/profiles proof: completed tick161
+  HP200, worker carrying8 crosses real center, live process freezes
+  tick304 before save and after restore. Actual dedicated40900B
+  practice file, title Verify/Continue, exact new paused actor/gate/
+  cargo/bank/fog/camera/AI timers, Resume305/deposit8 tick312. All
+  three prior normal slots unchanged, cross-profile reject.
+- Actual root gate foundation inspector: paid45W, real portrait and
+  remaining time; hostile attack kills builder HP30->0 in27 ticks,
+  stopped12.2 seconds unchanged, direct successor3 resumes no extra
+  fee/reset. 163 ticks completed, card cleared, own center pass,
+  hostile deny and global blockers unchanged. Earlier genuine
+  independent 4P/6P housing inspection tests also passed.
+- Native pause folio shows actual paused battlefield behind left
+  command panel; actual normal4/6 Save, Resume, cancel/confirm title
+  tested independently. Root practice Save/Continue and real freeze
+  passed; four viewport sizes estimated CSS targets52/50/44.53/52,
+  no overlap, existing one-signal callbacks; not physical touch or
+  raster proof. Quality callback retained, not separately toggled.
+- Private native389 key107 original HD keep: authentic donor15600
+  triangles, retained8570 query,60 footprint cells, original 2K
+  masonry. Root real paid house134->89W, Save297, verified exact
+  paused Continue bank163/161/80 and151321 fog, Resume299. Immutable
+  fresh/restored material/pose/geometry receipt1581B SHA256
+  9afeb753dd0b4c36cc92f0e082c9d3ba692803691e45413af2676db7b3338434.
+- Actual combined Duel transient wounded infantry bar: identical six
+  committed bow hits166/182/194/215/225/235 and HP66->53->40->27->14->1->0,
+  attack10/10 recoil5/10; first true53/66 ratio in 30x5 logical bar,
+  one noninteractive overlay, expiry/offscreen/fog/death clear.
+- Actual nearby AI counterforce: two visible committed keep attackers
+  at475, paid bow56 attacks otherwise uncovered enemy17 instead of
+  leaving home. Genuine damage95->70.3 at486; unchanged normal bank,
+  payments and distant orders, exact strict328610B model save restored.
+  Prospective model baseline/single-attacker/R218 105-tick parity pass;
+  paid facility/castle-specific trigger not separately validated.
+- Prospective exact23 real bounded natural five AI versus passive
+  seat0, no injected resources/direct orders: 3000 ticks294.9s exit0,
+  all AgeII by900 and AgeIII by2100, one keep destroyed, no winner.
+  At3000 live timber bank39/4/43/14 despite food418/301/268/334;
+  no woodlots/markets and only two workshops under construction,
+  no siege crew/research. Observed shortage, not a proved cause;
+  no unqualified economic or late-force change in this integration.
+
+Nine candidate patches exactly matched the preflight23 blob manifest
+3fdc69c83ebe6980d4af19d395d864fc2cc0e8c322d5ef5698519842054f2771;
+removed one trailing blank EOF line from the R102 model (whitespace
+only), root warm import4.6.3 exit0 with 13 historical duplicate UID
+warnings and zero errors, added generated folio .gd.uid. All 24
+modified/new source blobs survived root native tests and final export
+unchanged, manifest SHA256
+c53add60c0f0f163eae42fc2cfe62a8cd72846912145483a30e0c5286f490749.
+Private Web export25s exit0, zero errors and the same13 warnings,
+nine files306926899 bytes, PCK268776132 bytes SHA256
+fed35908ed7a59d832afbc8c401347f4ac141c208e421847f249db78f8a9e788.
+Exact four/R218/R102 private stages prepared, original pins and intended
+argv checked. No actual Web browser game screenshot or physical iPhone
+for this candidate; R102 fresh-only Web guard remains, no private
+practice/389 Web admission or public deployment. No asset deletion or
+downgrade.

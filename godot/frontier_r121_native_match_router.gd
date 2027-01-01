@@ -21,7 +21,7 @@ const LARGE_MANIFEST="res://candidate-layout-large-six-research.json"
 const LARGE_MANIFEST_SHA="7d1de790fb07c89bed840a3971fa4bbd5a51e44fa22f30a1f7925c00df50de57"
 const LARGE_NATIVE_ROW:Dictionary={"mode_key":LARGE_MODE,"count":6,"label":"大型六人戰場","detail":"廣域 389 格 · 私人原生 · 不儲存","scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","geometry":"vc_large_parallel_research_geometry_v1","identity":"vc_large_parallel_research_model_v1","width":389,"hex":true,"seed":6}
 const LARGE_SAVE_NATIVE_ROW:Dictionary={"mode_key":LARGE_SAVE_MODE,"count":6,"label":"大型六人戰場・存檔","detail":"廣域 389 格 · 私人原生 · 獨立核驗續玩","scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","geometry":"vc_large_parallel_research_geometry_v1","identity":"vc_large_parallel_research_model_v1","width":389,"hex":true,"seed":6}
-const PRACTICE_NATIVE_ROW:Dictionary={"mode_key":PRACTICE_MODE,"count":6,"label":"3 對 3・練習","detail":"337 格 · 較慢擴張 · 私人原生 · 不儲存","scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","geometry":"v102_parallel_fronts_equal_neutral_geometry_v1","identity":"v102_parallel_fronts_equal_neutral_model_v1","width":337,"hex":true,"seed":6,"difficulty_profile":"practice","controller_profile":"vc-r102-native-six-practice-fresh/1"}
+const PRACTICE_NATIVE_ROW:Dictionary={"mode_key":PRACTICE_MODE,"count":6,"label":"3 對 3・練習","detail":"337 格 · 較慢擴張 · 私人原生 · 獨立存檔","scene":"res://frontier_r46_parallel_fronts_view.tscn","view":"res://frontier_r46_parallel_fronts_view.gd","model":"res://frontier_v45_civic_parallel_fronts_match_candidate.gd","geometry":"v102_parallel_fronts_equal_neutral_geometry_v1","identity":"v102_parallel_fronts_equal_neutral_model_v1","width":337,"hex":true,"seed":6,"difficulty_profile":"practice","controller_profile":"vc-r102-native-six-practice-fresh/1"}
 var practice_native_current:=false
 var large_native_current:=false
 var large_native_mode:=0
@@ -184,7 +184,7 @@ func _actual_match(v,row:Dictionary)->bool:
 	# Same authored terrain, explicitly distinct native difficulty and
 	# exact practice controller; the standard 6P route cannot alias it.
 	if row==PRACTICE_NATIVE_ROW:
-		if not practice_route_allowed(v) or not v.r_native_six_practice_mode() or v.bots.get_script().resource_path!="res://frontier_r46_parallel_fronts_practice_ai.gd" or not range(1,6).all(func(s):return not model._live(s) or v.bots.practice_scope(s)) or v.r_native_six_save_mode() or v.session_seed!=6 or not is_instance_valid(v.pause_ui) or v.pause_ui.get_script().resource_path!="res://frontier_r46_parallel_fronts_pause.gd":return false
+		if not practice_route_allowed(v) or not v.r_native_six_practice_mode() or v.bots.get_script().resource_path!="res://frontier_r46_parallel_fronts_practice_ai.gd" or not range(1,6).all(func(s):return not model._live(s) or v.bots.practice_scope(s)) or not v.r_native_six_save_mode() or v.session_seed!=6 or not is_instance_valid(v.pause_ui) or v.pause_ui.get_script().resource_path!="res://frontier_native_six_manual_pause.gd" or not is_instance_valid(v.pause_ui.manual_button) or not v.pause_ui._practice_profile:return false
 	elif row.count==6 and (v.r_native_six_practice_mode() or v.bots.get_script().resource_path!="res://frontier_r46_parallel_fronts_ai.gd"):return false
 	# Independent native large row must be reached only from this exact
 	# title dispatch; no direct scene or other six-mode alias.
@@ -496,51 +496,52 @@ var native_six_payload:Dictionary={}
 func native_six_route_allowed(v:Node)->bool:
 	return not practice_native_current and not large_native_current and NativeSixCheckpoint.enabled() and _exact_view(v,MODES[6]) and ((not pending and current_count==6) or (pending and r272_pending_count==6 and actual_source_view_id!=0 and current_count==4))
 var native_six_resume_large:=false
-func _six_resume_source_valid(v:Node,source:Node,large:bool=false)->bool:
-	return (large_save_native_admitted() if large else NativeSixCheckpoint.enabled()) and _exact_view(v,MODES[4]) and current_count==4 and v.title_active and not v.transition_pending and not v.lab_new_pending and not v.r148_continue_busy and not v.save_busy and is_instance_valid(source) and source.get_script()!=null and source.get_script().resource_path=="res://frontier_r122_cinematic_direct_title.gd" and (source.native_large_records_enabled() if large else source.native_six_records_enabled()) and source.owner_view==v and is_instance_valid(v.r118_title_records) and v.r118_title_records.get_parent()==source and is_instance_valid(v.lab_menu) and v.lab_menu.is_ancestor_of(source) and is_instance_valid(source.records_modal)
-func request_six_resume(v:Node,source:Node,id:String,sha:String,tick:int,modal_id:int,button_id:int,large:bool=false)->bool:
-	var key:int=LARGE_SAVE_MODE if large else 6
-	if pending or not _admitted(key) or not _six_resume_source_valid(v,source,large):return false
-	var records=source.native_large_records if large else source.native_six_records
+var native_six_resume_practice:=false
+func _six_resume_source_valid(v:Node,source:Node,large:bool=false,practice:bool=false)->bool:
+	return not (large and practice) and (practice_native_admitted() if practice else (large_save_native_admitted() if large else NativeSixCheckpoint.enabled())) and _exact_view(v,MODES[4]) and current_count==4 and v.title_active and not v.transition_pending and not v.lab_new_pending and not v.r148_continue_busy and not v.save_busy and is_instance_valid(source) and source.get_script()!=null and source.get_script().resource_path=="res://frontier_r122_cinematic_direct_title.gd" and (source.native_practice_records_enabled() if practice else (source.native_large_records_enabled() if large else source.native_six_records_enabled())) and source.owner_view==v and is_instance_valid(v.r118_title_records) and v.r118_title_records.get_parent()==source and is_instance_valid(v.lab_menu) and v.lab_menu.is_ancestor_of(source) and is_instance_valid(source.records_modal)
+func request_six_resume(v:Node,source:Node,id:String,sha:String,tick:int,modal_id:int,button_id:int,large:bool=false,practice:bool=false)->bool:
+	var key:int=PRACTICE_MODE if practice else (LARGE_SAVE_MODE if large else 6)
+	if pending or not _admitted(key) or not _six_resume_source_valid(v,source,large,practice):return false
+	var records=source.native_practice_records if practice else (source.native_large_records if large else source.native_six_records)
 	if not records.selection_matches(id,sha,tick,modal_id,button_id,false):return false
-	pending=true;r272_pending_count=key;actual_source_view_id=v.get_instance_id();native_six_resume_pending=true;native_six_resume_large=large;native_six_payload.clear()
+	pending=true;r272_pending_count=key;actual_source_view_id=v.get_instance_id();native_six_resume_pending=true;native_six_resume_large=large;native_six_resume_practice=practice;native_six_payload.clear()
 	records.set_loading()
-	_finish_six_resume.call_deferred(source,id,sha,tick,modal_id,button_id,actual_source_view_id,large)
+	_finish_six_resume.call_deferred(source,id,sha,tick,modal_id,button_id,actual_source_view_id,large,practice)
 	return true
-func _six_resume_rejected(source,large:bool=false):
-	pending=false;r272_pending_count=0;actual_source_view_id=0;native_six_resume_pending=false;native_six_resume_large=false;native_six_payload.clear()
+func _six_resume_rejected(source,large:bool=false,practice:bool=false):
+	pending=false;r272_pending_count=0;actual_source_view_id=0;native_six_resume_pending=false;native_six_resume_large=false;native_six_resume_practice=false;native_six_payload.clear()
 	if is_instance_valid(source):
-		var records=source.native_large_records if large else source.native_six_records
+		var records=source.native_practice_records if practice else (source.native_large_records if large else source.native_six_records)
 		records.restore_rejected()
-func _finish_six_resume(source,id:String,sha:String,tick:int,modal_id:int,button_id:int,source_id:int,large:bool=false):
+func _finish_six_resume(source,id:String,sha:String,tick:int,modal_id:int,button_id:int,source_id:int,large:bool=false,practice:bool=false):
 	await get_tree().process_frame
 	var current:Node=get_tree().current_scene
-	var key:int=LARGE_SAVE_MODE if large else 6
-	if not pending or not native_six_resume_pending or native_six_resume_large!=large or r272_pending_count!=key or not _six_resume_source_valid(current,source,large) or actual_source_view_id!=source_id or current.get_instance_id()!=source_id:
-		_six_resume_rejected(source,large);return
-	var records=source.native_large_records if large else source.native_six_records
+	var key:int=PRACTICE_MODE if practice else (LARGE_SAVE_MODE if large else 6)
+	if not pending or not native_six_resume_pending or native_six_resume_large!=large or native_six_resume_practice!=practice or r272_pending_count!=key or not _six_resume_source_valid(current,source,large,practice) or actual_source_view_id!=source_id or current.get_instance_id()!=source_id:
+		_six_resume_rejected(source,large,practice);return
+	var records=source.native_practice_records if practice else (source.native_large_records if large else source.native_six_records)
 	if not records.selection_matches(id,sha,tick,modal_id,button_id,true):
-		_six_resume_rejected(source,large);return
-	var checked:Dictionary=NativeSixSlot.new(large).read_verified(id)
+		_six_resume_rejected(source,large,practice);return
+	var checked:Dictionary=NativeSixSlot.new(large,practice).read_verified(id)
 	if not checked.ok or checked.sha256!=sha or checked.tick!=tick:
-		_six_resume_rejected(source,large);return
+		_six_resume_rejected(source,large,practice);return
 	native_six_payload=checked
 	var tree:=get_tree()
 	var row:Dictionary=_mode_row(key)
 	if tree.change_scene_to_file(row.scene)!=OK:
-		_six_resume_rejected(source,large);return
+		_six_resume_rejected(source,large,practice);return
 	await tree.scene_changed
 	_clear_route_observations(6)
 	var v:Node=tree.current_scene
-	var accepted:bool=(large_save_route_allowed(v) if large else native_six_route_allowed(v)) and v.title_active and v.r_native_six_restore_from_router(self)
-	native_six_payload.clear();native_six_resume_pending=false;native_six_resume_large=false
+	var accepted:bool=(practice_route_allowed(v) if practice else (large_save_route_allowed(v) if large else native_six_route_allowed(v))) and v.title_active and v.r_native_six_restore_from_router(self)
+	native_six_payload.clear();native_six_resume_pending=false;native_six_resume_large=false;native_six_resume_practice=false
 	if not accepted or not _actual_match(v,row) or not v.match_paused:
 		await _return_hub("未能恢復六人戰局｜存檔未改動")
 		return
-	current_count=6;practice_native_current=false;large_native_current=large;large_native_mode=key if large else 0;pending=false;r272_pending_count=0;actual_source_view_id=0
+	current_count=6;practice_native_current=practice;large_native_current=large;large_native_mode=key if large else 0;pending=false;r272_pending_count=0;actual_source_view_id=0
 	_publish_route_observation(6,true)
 func take_six_resume_payload(v:Node)->Dictionary:
-	if not native_six_resume_pending or not pending or not (large_save_route_allowed(v) if native_six_resume_large else native_six_route_allowed(v)) or not v.title_active or native_six_payload.is_empty():return {}
+	if not native_six_resume_pending or not pending or not (practice_route_allowed(v) if native_six_resume_practice else (large_save_route_allowed(v) if native_six_resume_large else native_six_route_allowed(v))) or not v.title_active or native_six_payload.is_empty():return {}
 	var clear=native_six_payload.duplicate()
 	native_six_payload.clear()
 	return clear

@@ -15,21 +15,25 @@ const GUARDED_VIEW_BUILD="native-r102-6p-view-v1-"+Session9.GuardedBuild
 static func enabled()->bool:return not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty()
 const LARGE_VIEW_FORMAT="valley-crown-view-native-large-six-389-v1"
 const LARGE_VIEW_BUILD="native-large-six-389-view-v1-"+Session9.LARGE_BUILD
+const PRACTICE_VIEW_FORMAT="valley-crown-view-native-r102-practice-six-v1"
+const PRACTICE_VIEW_BUILD="native-r102-practice-six-view-v1-"+Session9.PRACTICE_BUILD
 var _large_profile:=false
-func _init(large_profile:bool=false):
+var _practice_profile:=false
+func _init(large_profile:bool=false,practice_profile:bool=false):
 	_large_profile=large_profile
+	_practice_profile=practice_profile
 func _native_enabled()->bool:
-	return Scope9.Model.large_save_native_requested() if _large_profile else enabled()
+	return not (_large_profile and _practice_profile) and (Scope9.Model.large_save_native_requested() if _large_profile else enabled())
 func _wire_identity()->String:return Scope9.Model.LARGE_MODEL_ID if _large_profile else Scope9.Model.PARALLEL_MODEL_ID
-func _wire_kind()->String:return Session9.LARGE_KIND if _large_profile else Session9.GuardedKind
-func _wire_format()->String:return LARGE_VIEW_FORMAT if _large_profile else GUARDED_VIEW_FORMAT
-func _wire_build()->String:return LARGE_VIEW_BUILD if _large_profile else GUARDED_VIEW_BUILD
+func _wire_kind()->String:return Session9.PRACTICE_KIND if _practice_profile else (Session9.LARGE_KIND if _large_profile else Session9.GuardedKind)
+func _wire_format()->String:return PRACTICE_VIEW_FORMAT if _practice_profile else (LARGE_VIEW_FORMAT if _large_profile else GUARDED_VIEW_FORMAT)
+func _wire_build()->String:return PRACTICE_VIEW_BUILD if _practice_profile else (LARGE_VIEW_BUILD if _large_profile else GUARDED_VIEW_BUILD)
 func stable(v)->bool:
-	return _native_enabled() and Scope9.active_view(v) and Scope9.controller(v.sim,v.bots) and v.sim.open_identity==_wire_identity() and v.match_paused and not v.orientation_suspended and not v.staff_overview and v.debrief==null and not v.pocket_busy and not v._pocket_restoring and not v.external_viewport_recovery_active() and v.enable_bots and v.session_seed==6 and v.pending.is_empty() and not v.rally_mode and v.construction_retreat_actor<0 and not v.depot_abandon_confirm and v.touch.positions.is_empty() and not v.expanded_map_open()
+	return _native_enabled() and Scope9.active_view(v) and (Scope9.practice_controller(v.sim,v.bots) if _practice_profile else Scope9.controller(v.sim,v.bots)) and v.r_native_six_practice_mode()==_practice_profile and v.sim.open_identity==_wire_identity() and v.match_paused and not v.orientation_suspended and not v.staff_overview and v.debrief==null and not v.pocket_busy and not v._pocket_restoring and not v.external_viewport_recovery_active() and v.enable_bots and v.session_seed==6 and v.pending.is_empty() and not v.rally_mode and v.construction_retreat_actor<0 and not v.depot_abandon_confirm and v.touch.positions.is_empty() and not v.expanded_map_open()
 func _capture(v,tx)->Dictionary:
 	if tx!=null or not stable(v):return fail("compact_v9_explicit_scope")
 	if not is_instance_valid(v.camera) or not v.camera is Camera3D or not v.sight_then is PackedByteArray or not v.sight_now is PackedByteArray or v.sight_now.size()!=v.sim.map.width*v.sim.map.width:return fail("compact_v9_render_boundary")
-	var session=Session9.new(_large_profile)
+	var session=Session9.new(_large_profile,_practice_profile)
 	if session._kind(v.bots)!=_wire_kind():return fail("compact_v9_controller")
 	var memory:Dictionary=_live_memory(v)
 	var explored:PackedByteArray=v.sight_then.duplicate()
@@ -77,9 +81,9 @@ func _decode(text:String,tx)->Dictionary:
 	if not m is Dictionary or not codec.error.is_empty():return fail("memory_schema")
 	codec.error="";codec.nodes=0
 	if JSON.stringify(codec._pack(m))!=d.memory or not codec.error.is_empty():return fail("memory_canonical")
-	var s:Dictionary=Session9.new(_large_profile)._restore_session(d.session,null)
+	var s:Dictionary=Session9.new(_large_profile,_practice_profile)._restore_session(d.session,null)
 	if not s.ok:return fail("session_"+s.error)
-	if s.kind!=_wire_kind() or not Scope9.controller(s.model,s.bot):return fail("controller_view_version")
+	if s.kind!=_wire_kind() or not (Scope9.practice_controller(s.model,s.bot) if _practice_profile else Scope9.controller(s.model,s.bot)):return fail("controller_view_version")
 	var g=s.model
 	if d.explored.length()!=2*g.map.width*g.map.width or d.current.length()!=d.explored.length():return fail("explored_or_current_length")
 	var explored:PackedByteArray=d.explored.hex_decode()
@@ -148,7 +152,7 @@ func validate(g,kind:String,m:Dictionary,explored:PackedByteArray,current:=Packe
 	for id:Variant in m.sites:
 		if not integer(id,0,g.sites.size()-1) or not m.sites[id] is bool:return bad("known_site")
 		var site:Dictionary=g.sites[id]
-		if site.kind==Scope9.Model.R410_WALL:
+		if site.kind in [Scope9.Model.R410_WALL,Scope9.Model.R411_GATE]:
 			if site.hp<=0. or not g.site_footprint(site.kind,site.pos).all(func(q):return live.has(q)) or m.sites[id]!=site.done:return bad("r410_wall_current_memory")
 			continue
 		if (not g.allied(0,site.owner) or (site.kind=="woodlot" and g.realm_forestry_enabled())) and not _known(g,site.pos,explored):return bad("site_hidden")
@@ -180,7 +184,7 @@ func validate(g,kind:String,m:Dictionary,explored:PackedByteArray,current:=Packe
 		if (g.allied(0,player.seat) or live.has(player.keep)) and not m.keeps.has(player.seat):return bad("keep_missing_current")
 	for id:int in g.sites.size():
 		var site:Dictionary=g.sites[id]
-		if site.kind==Scope9.Model.R410_WALL:
+		if site.kind in [Scope9.Model.R410_WALL,Scope9.Model.R411_GATE]:
 			if site.hp>0. and g.site_footprint(site.kind,site.pos).all(func(q):return live.has(q)) and not m.sites.has(id):return bad("r410_wall_missing_current")
 			continue
 		var allied:bool=g.allied(0,site.owner)

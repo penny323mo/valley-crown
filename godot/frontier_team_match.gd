@@ -326,6 +326,13 @@ func _pay(seat:int,cost:Array)->bool:
 func _free(p:Vector2i)->bool:
 	return map.can_walk(p) and not blockers.has(p)
 
+# Explicit transit only. Global occupancy/placement/deployment and all
+# movement endpoints remain _free. Older models expose no passages.
+func _route_passages(_seat:int)->Dictionary:return {}
+func _route_step_allowed(seat:int,p:Vector2i,goal:Vector2i)->bool:
+	return _free(p) or (p!=goal and _route_passages(seat).has(p))
+
+
 # Scratch BFS arrays contain no cached route, visibility or occupancy.
 # Each call uses a fresh epoch and live physical solid/blockers, same
 # neighbor generation order and first accepted goal as the old search.
@@ -336,13 +343,14 @@ var _bfs_blocked:=PackedInt32Array()
 var _bfs_queue:=PackedInt32Array()
 var _bfs_epoch:=0
 
-func _search(start:Vector2i,candidates:Array,home_gather_seat:int=-1)->Dictionary:
+func _search(start:Vector2i,candidates:Array,home_gather_seat:int=-1,route_seat:int=-1)->Dictionary:
+	var passages:=_route_passages(route_seat)
 	var r:int=map.radius
 	var w:int=map.width
 	# Old function permits odd blocked/border start values. Preserve exact
 	# behavior defensively, while normal interior actors use flat scratch.
 	if start.x<=-r or start.x>=r or start.y<=-r or start.y>=r or w<=0:
-		return _search_reference(start,candidates)
+		return _search_reference(start,candidates,route_seat)
 	var board_size:=w*w
 	if _bfs_seen.size()!=board_size:
 		_bfs_seen.resize(board_size);_bfs_seen.fill(0)
@@ -371,6 +379,7 @@ func _search(start:Vector2i,candidates:Array,home_gather_seat:int=-1)->Dictionar
 	for key in blockers:
 		if not key is Vector2i:flat_blockers=false;break
 		var blocked_cell:Vector2i=key
+		if passages.has(blocked_cell):continue
 		if abs(blocked_cell.x)<=r and abs(blocked_cell.y)<=r:
 			_bfs_blocked[(blocked_cell.y+r)*w+blocked_cell.x+r]=epoch
 	_bfs_queue[0]=start_index
@@ -396,7 +405,7 @@ func _search(start:Vector2i,candidates:Array,home_gather_seat:int=-1)->Dictionar
 			if _bfs_seen[land_index]==epoch or solid[land_index]!=0:continue
 			if flat_blockers:
 				if _bfs_blocked[land_index]==epoch:continue
-			elif blockers.has(map.decode(land_index)):continue
+			elif blockers.has(map.decode(land_index)) and not passages.has(map.decode(land_index)):continue
 			_bfs_seen[land_index]=epoch
 			_bfs_parent[land_index]=at_index
 			if _bfs_target[land_index]==epoch:
@@ -410,7 +419,8 @@ func _search(start:Vector2i,candidates:Array,home_gather_seat:int=-1)->Dictionar
 			tail+=1
 	return {}
 
-func _search_reference(start:Vector2i,candidates:Array)->Dictionary:
+func _search_reference(start:Vector2i,candidates:Array,route_seat:int=-1)->Dictionary:
+	var passages:=_route_passages(route_seat)
 	# One breadth-first search finds the closest valid target approach. Real
 	# movement traverses this returned sequence, never the straight line.
 	var goals={}
@@ -428,7 +438,7 @@ func _search_reference(start:Vector2i,candidates:Array)->Dictionary:
 		i+=1
 		for d in dirs:
 			var land=at+d
-			if previous.has(land) or not _free(land):continue
+			if previous.has(land) or not (_free(land) or passages.has(land)):continue
 			previous[land]=at
 			if goals.has(land):
 				var path:Array[Vector2i]=[]
@@ -498,13 +508,13 @@ func _clear_path(a:Dictionary):
 
 func _walk(a:Dictionary,speed:float)->bool:
 	if a.pos==a.goal:return true
-	if a.cursor>=a.path.size() or not _free(a.path[a.cursor]):
+	if a.cursor>=a.path.size() or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal):
 		var gather_seat:=_home_gather_route_seat(a,a.job) if a.mode=="gather" else -1
-		if not _keep_path(a,_search(a.pos,[a.goal],gather_seat),false):return false
+		if not _keep_path(a,_search(a.pos,[a.goal],gather_seat,a.seat),false):return false
 	a.pace+=speed*DT
 	while a.pace>=1.0-0.00001 and a.cursor<a.path.size():
 		var p:Vector2i=a.path[a.cursor]
-		if not _free(p):break
+		if not _route_step_allowed(a.seat,p,a.goal):break
 		a.pace-=1.0
 		a.pos=p
 		a.cursor+=1
@@ -554,6 +564,7 @@ func _repair_visible_cells(seat:int)->Dictionary:
 	return visible
 
 func _repair_path(seat:int,start:Vector2i,contacts:Array)->Dictionary:
+	var passages:=_route_passages(seat)
 	# Search only genuinely visible cells. A hidden occupation or obstacle
 	# cannot change acceptance, the selected contact, or exposed route.
 	var visible:=_repair_visible_cells(seat)
@@ -570,7 +581,7 @@ func _repair_path(seat:int,start:Vector2i,contacts:Array)->Dictionary:
 		var at:Vector2i=q[cursor];cursor+=1
 		for d:Vector2i in dirs:
 			var land:Vector2i=at+d
-			if previous.has(land) or not visible.has(land) or not _free(land):continue
+			if previous.has(land) or not visible.has(land) or not (_free(land) or passages.has(land)):continue
 			previous[land]=at
 			if goals.has(land):
 				var path:Array[Vector2i]=[]
@@ -635,7 +646,7 @@ func _repair_tick(a:Dictionary):
 	if a.pos!=a.goal:
 		# Prevent the generic movement helper from ever choosing an
 		# unseen replacement route when a newly occupied tile blocks us.
-		if a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _free(a.path[a.cursor]):
+		if a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal):
 			var reroute:=_repair_path(a.seat,a.pos,target.contacts)
 			if not _keep_path(a,reroute,false):_stop_repair(a);return
 		if not _walk(a,WORKER_SPEED):return
@@ -660,7 +671,7 @@ func order_move(seat:int,id:int,to:Vector2i)->bool:
 	# Do not let an exact ground order probe an enemy's exhausted stock
 	# through unexplored ground. Ordinary scouting paths are still allowed.
 	if map.reclaimed.has(to) and not _visible(seat,to):return false
-	if not _keep_path(a,_search(a.pos,[to])):return false
+	if not _keep_path(a,_search(a.pos,[to],-1,a.seat)):return false
 	a.mode="move"
 	a.attack={}
 	a.job=-1
@@ -797,7 +808,7 @@ func _home_gather_route_seat(a:Dictionary,node:int)->int:
 func _go_home(a:Dictionary):
 	a.phase="deliver"
 	if forward_depot_enabled() and _start_forward_delivery(a):return
-	_keep_path(a,_search(a.pos,[_deposit_target(a)],_home_gather_route_seat(a,a.job)))
+	_keep_path(a,_search(a.pos,[_deposit_target(a)],_home_gather_route_seat(a,a.job),a.seat))
 
 func gather(seat:int,id:int,node:int)->bool:
 	var a=_actor(seat,id,true)
@@ -822,7 +833,7 @@ func gather(seat:int,id:int,node:int)->bool:
 				if not occupied.has(p) and _visible(seat,p):estate_contact.append(p)
 			if estate_contact.is_empty():return false
 	var around=estate_contact if estate_enabled() and target.has("farm_site") else (map.area(target.pos,3) if target.source<0 else [target.pos])
-	if not _keep_path(a,_search(a.pos,around,_home_gather_route_seat(a,node))):return false
+	if not _keep_path(a,_search(a.pos,around,_home_gather_route_seat(a,node),a.seat)):return false
 	if estate_enabled() and target.has("farm_site"):a.farm_contact=a.goal
 	a.mode="gather"
 	a.job=node
@@ -893,7 +904,7 @@ func _r368_continue_home_material(a:Dictionary,target:Dictionary)->bool:
 	for choice:Dictionary in candidates.slice(0,R368_HOME_MATERIAL_PROBES):
 		var id:int=choice.id
 		var n:Dictionary=stock[id]
-		var found:Dictionary=_search(a.pos,map.area(n.pos,3),_home_gather_route_seat(a,id))
+		var found:Dictionary=_search(a.pos,map.area(n.pos,3),_home_gather_route_seat(a,id),a.seat)
 		if found.is_empty() or not home_survey[seat].has(found.goal) or not _visible(seat,found.goal):continue
 		if not found.cells.all(func(c):return home_survey[seat].has(c) and _visible(seat,c)):continue
 		if not gather(seat,a.id,id):continue
@@ -919,7 +930,7 @@ func _work_gather(a:Dictionary):
 	if a.phase=="deliver":
 		if forward_depot_enabled() and a.has("forward_drop") and _forward_delivery_tick(a):return
 		var destination=_deposit_target(a)
-		if a.goal!=destination:_keep_path(a,_search(a.pos,[destination],_home_gather_route_seat(a,a.job)))
+		if a.goal!=destination:_keep_path(a,_search(a.pos,[destination],_home_gather_route_seat(a,a.job),a.seat))
 		if _walk(a,WORKER_SPEED) and a.pos==destination:
 			_deposit_cargo(a)
 			a.phase="seek"
@@ -935,7 +946,7 @@ func _work_gather(a:Dictionary):
 		var site:Dictionary=sites[target.woodlot_site]
 		if not site.done or site.hp<=0 or site.owner!=a.seat:a.mode="idle";return
 		var contacts:=site_contact("woodlot",site.pos)
-		if not a.goal in contacts or not _visible(a.seat,a.goal) or not _free(a.goal) or (a.pos!=a.goal and (a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _free(a.path[a.cursor]))):
+		if not a.goal in contacts or not _visible(a.seat,a.goal) or not _free(a.goal) or (a.pos!=a.goal and (a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal))):
 			if not gather(a.seat,a.id,target.id):a.mode="idle"
 			return
 	# A legal new foundation may occupy the old approach tile without
@@ -1057,7 +1068,7 @@ func _forward_builder_tick(a:Dictionary):
 		_forward_cancel_builder(a);return
 	var point:Vector2i=outposts[d.flag].pos
 	if a.pos!=point:
-		if a.goal!=point or a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _free(a.path[a.cursor]):
+		if a.goal!=point or a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal):
 			if not _keep_path(a,_repair_path(a.seat,a.pos,[point]),false):_forward_cancel_builder(a);return
 		if not _walk(a,WORKER_SPEED):return
 	if not _forward_flag_live(a.seat,d.flag):_forward_cancel_builder(a);return
@@ -1095,7 +1106,7 @@ func _forward_delivery_tick(a:Dictionary)->bool:
 		a.erase("forward_drop");return false
 	var point:Vector2i=outposts[flag].pos
 	if a.pos!=point:
-		if a.goal!=point or a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _free(a.path[a.cursor]):
+		if a.goal!=point or a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal):
 			if not _keep_path(a,_repair_path(a.seat,a.pos,[point]),false):a.erase("forward_drop");return false
 		if not _walk(a,WORKER_SPEED):return true
 	if not _forward_depot_ready(a.seat,flag):a.erase("forward_drop");return false
@@ -1195,7 +1206,7 @@ func replant_woodlot(seat:int,worker:int,index:int)->bool:
 	if a.is_empty() or a.mode=="build" or a.cargo>0 or not woodlot_replant_available(seat,index):return false
 	var s:Dictionary=sites[index]
 	var contacts:=site_contact(s.kind,s.pos,false)
-	var path:=_repair_path(seat,a.pos,contacts) if realm_forestry_enabled() else _search(a.pos,contacts)
+	var path:=_repair_path(seat,a.pos,contacts) if realm_forestry_enabled() else _search(a.pos,contacts,-1,a.seat)
 	if path.is_empty() or not _pay(seat,WOODLOT_REPLANT_COST):return false
 	_keep_path(a,path)
 	s.done=false;s.replanting=true;s.remaining=WOODLOT_REPLANT_SECONDS;s.builder=worker;s.exit=path.goal
@@ -1588,8 +1599,8 @@ func _build_site(a:Dictionary,kind:String,center:Vector2i,pad:int)->bool:
 	var start:Vector2i=a.pos
 	if a.cargo>0:
 		start=_deposit_target(a)
-		deliver=_search(a.pos,[start])
-	var path=_repair_path(seat,start,approaches) if realm_lot else _search(start,approaches)
+		deliver=_search(a.pos,[start],-1,a.seat)
+	var path=_repair_path(seat,start,approaches) if realm_lot else _search(start,approaches,-1,seat)
 	if path.is_empty() or (a.cargo>0 and deliver.is_empty()) or not _pay(seat,_building_spec(kind).cost):
 		for p in blocked:blockers.erase(p)
 		return false
@@ -1619,7 +1630,7 @@ func resume_construction(seat:int,worker:int,site_id:int)->bool:
 	var approaches:=site_contact(site.kind,site.pos,site.get("legacy_pad",false))
 	var realm_lot:bool=realm_forestry_enabled() and site.kind=="woodlot"
 	if realm_lot and not site_footprint(site.kind,site.pos).all(func(c):return _visible(seat,c)):return false
-	var path=_repair_path(seat,a.pos,approaches) if realm_lot else _search(a.pos,approaches)
+	var path=_repair_path(seat,a.pos,approaches) if realm_lot else _search(a.pos,approaches,-1,a.seat)
 	if not _keep_path(a,path):return false
 	site.builder=worker
 	site.exit=path.goal
@@ -1637,7 +1648,7 @@ func _work_build(a:Dictionary):
 	if site.done:return
 	if _combat_hall(site.kind) and not _live_hall_site(site):
 		if a.cargo>0:
-			_keep_path(a,_search(a.pos,[players[a.seat].entry]));a.mode="house_lost_delivery"
+			_keep_path(a,_search(a.pos,[players[a.seat].entry],-1,a.seat));a.mode="house_lost_delivery"
 		else:_clear_path(a);a.mode="idle";a.job=-1
 		return
 	if a.cargo>0:
@@ -1646,7 +1657,7 @@ func _work_build(a:Dictionary):
 		if not _walk(a,WORKER_SPEED):return
 		var contacts:=site_contact(site.kind,site.pos,site.get("legacy_pad",false))
 		var realm_lot:bool=realm_forestry_enabled() and site.kind=="woodlot"
-		var path=_repair_path(a.seat,a.pos,contacts) if realm_lot else _search(a.pos,contacts)
+		var path=_repair_path(a.seat,a.pos,contacts) if realm_lot else _search(a.pos,contacts,-1,a.seat)
 		_deposit_cargo(a)
 		if path.is_empty():
 			_halt_construction(a,site)
@@ -1657,11 +1668,11 @@ func _work_build(a:Dictionary):
 	# A second paid foundation can occupy our intended approach, or cut
 	# the path to it. Keep the existing contact whenever it is reachable.
 	var realm_lot:bool=realm_forestry_enabled() and site.kind=="woodlot"
-	if a.pos!=a.goal and (a.cursor>=a.path.size() or not _free(a.path[a.cursor]) or (realm_lot and not _visible(a.seat,a.path[a.cursor]))):
-		var path:=_repair_path(a.seat,a.pos,[a.goal]) if realm_lot else _search(a.pos,[a.goal])
+	if a.pos!=a.goal and (a.cursor>=a.path.size() or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal) or (realm_lot and not _visible(a.seat,a.path[a.cursor]))):
+		var path:=_repair_path(a.seat,a.pos,[a.goal]) if realm_lot else _search(a.pos,[a.goal],-1,a.seat)
 		if path.is_empty():
 			var contacts:=site_contact(site.kind,site.pos,site.get("legacy_pad",false))
-			path=_repair_path(a.seat,a.pos,contacts) if realm_lot else _search(a.pos,contacts)
+			path=_repair_path(a.seat,a.pos,contacts) if realm_lot else _search(a.pos,contacts,-1,a.seat)
 			if path.is_empty():
 				_halt_construction(a,site)
 				return
@@ -1863,7 +1874,7 @@ func attack(seat:int,id:int,kind:String,target_id:int)->bool:
 	var target=_target(kind,target_id)
 	if target.is_empty() or target.data.hp<=0.0 or allied(seat,target.owner) or not _visible(seat,target.pos):return false
 	var land:=_attack_land(kind,target,unit_spec(a.kind))
-	var path=_repair_path(seat,a.pos,land) if kind=="facility" and _combat_hall(target.data.kind) else _search(a.pos,land)
+	var path=_repair_path(seat,a.pos,land) if kind=="facility" and _combat_hall(target.data.kind) else _search(a.pos,land,-1,a.seat)
 	if path.is_empty():return false
 	a.attack={"kind":kind,"id":target_id}
 	a.mode="attack"
@@ -1894,6 +1905,7 @@ func _r351_assault_alt(a:Dictionary,target:Dictionary,kind:String,spec:Dictionar
 	# Native geometry chooses square or axial hex adjacency; bound each
 	# detour to six extra cells and total work across this one group tap.
 	var bound:int=mini(56,steps+6)
+	var passages:=_route_passages(a.seat)
 	var dirs:Array=Layout.HEX_DIRS if map.hex else Layout.SQUARE_DIRS
 	var q:Array[Vector2i]=[a.pos]
 	var previous:Dictionary={a.pos:a.pos};var depth:Dictionary={a.pos:0}
@@ -1904,7 +1916,7 @@ func _r351_assault_alt(a:Dictionary,target:Dictionary,kind:String,spec:Dictionar
 		if length>bound:continue
 		for d:Vector2i in dirs:
 			var cell:Vector2i=at+d
-			if previous.has(cell) or reserved.has(cell) or not known.has(cell) or not bool(shown.call(cell)) or not _free(cell):continue
+			if previous.has(cell) or reserved.has(cell) or not known.has(cell) or not bool(shown.call(cell)) or not (_free(cell) or passages.has(cell)):continue
 			previous[cell]=at;depth[cell]=length
 			if goals.has(cell):
 				var route:Array[Vector2i]=[]
@@ -1979,7 +1991,7 @@ func _destroy_production_hall(index:int):
 	var builder:Dictionary=people.get(s.builder,{})
 	if not builder.is_empty() and builder.mode=="build" and builder.job==index:
 		if builder.cargo>0:
-			_keep_path(builder,_search(builder.pos,[players[builder.seat].entry]))
+			_keep_path(builder,_search(builder.pos,[players[builder.seat].entry],-1,builder.seat))
 			builder.mode="house_lost_delivery"
 		else:_clear_path(builder);builder.mode="idle";builder.job=-1
 	s.builder=-1
@@ -2006,7 +2018,7 @@ func _destroy_house(index:int):
 	if not builder.is_empty() and builder.mode=="build" and builder.job==index:
 		# Loaded worker continues real paid-delivery path to home.
 		if builder.cargo>0:
-			_keep_path(builder,_search(builder.pos,[players[builder.seat].entry]))
+			_keep_path(builder,_search(builder.pos,[players[builder.seat].entry],-1,builder.seat))
 			builder.mode="house_lost_delivery"
 		else:_clear_path(builder);builder.mode="idle"
 	s.builder=-1
@@ -2036,18 +2048,25 @@ func _attack_tick(a:Dictionary):
 		return
 	var spec:Dictionary=unit_spec(a.kind)
 	var hall_target:bool=order.kind=="facility" and _combat_hall(target.data.kind)
+	if not _free(a.pos) and _route_passages(a.seat).has(a.pos):
+		# Gate is transit, not a firing/attack destination. Existing
+		# current-visibility policy for a structure contact is retained.
+		if a.goal==a.pos or not _free(a.goal) or a.cursor>=a.path.size() or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal):
+			var retreat:=_repair_path(a.seat,a.pos,_attack_land(order.kind,target,spec)) if hall_target else _search(a.pos,_attack_land(order.kind,target,spec),-1,a.seat)
+			if not _keep_path(a,retreat,false):a.mode="idle";_clear_path(a);return
+		_walk(a,spec.speed);return
 	if hall_target:
 		if not _free(a.pos):
 			a.mode="idle";_clear_path(a);return
 		if not _attack_in_range(order.kind,target,spec,a.pos):
-			if not _attack_in_range(order.kind,target,spec,a.goal) or not _visible(a.seat,a.goal) or not _free(a.goal) or a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _free(a.path[a.cursor]):
+			if not _attack_in_range(order.kind,target,spec,a.goal) or not _visible(a.seat,a.goal) or not _free(a.goal) or a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal):
 				var route:=_repair_path(a.seat,a.pos,_attack_land(order.kind,target,spec))
 				if not _keep_path(a,route,false):a.mode="idle";_clear_path(a);return
 			_walk(a,spec.speed)
 			return
 	if not _attack_in_range(order.kind,target,spec,a.pos):
 		if not _attack_in_range(order.kind,target,spec,a.goal) or (((order.kind=="keep" and map.profile_id=="stronghold") or _estate_farm_target(order.kind,target)) and not _free(a.goal)):
-			_keep_path(a,_search(a.pos,_attack_land(order.kind,target,spec)))
+			_keep_path(a,_search(a.pos,_attack_land(order.kind,target,spec),-1,a.seat))
 		_walk(a,spec.speed)
 		return
 	if a.cool>0.00001:return

@@ -191,7 +191,7 @@ func _r306_label(t,host:Control,text:String,color:Color)->Label:
 # This label reports the existing capability, never implies a slot exists.
 func _r345_save_indicator(count:int)->String:
 	var t=_title()
-	if count==LARGE_SAVE_MODE and rows.has(count):return "核驗續玩"
+	if count in [LARGE_SAVE_MODE,PRACTICE_MODE] and rows.has(count):return "核驗續玩"
 	if count in [2,6] and not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty():return "核驗續玩"
 	if count!=4:return "不儲存"
 	if is_instance_valid(t) and t.r148_feature():return "核驗續玩"
@@ -199,7 +199,7 @@ func _r345_save_indicator(count:int)->String:
 
 func _r345_idle_status(count:int)->String:
 	var t=_title()
-	if count==PRACTICE_MODE:return "練習：較慢擴張 · 本局不設存檔"
+	if count==PRACTICE_MODE:return "練習：較慢擴張 · 獨立核驗存檔"
 	if count==LARGE_SAVE_MODE and rows.has(count):return "暫停時手動存檔 · 核驗後續玩"
 	if count in [2,6] and not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty():return "暫停時手動存檔 · 核驗後續玩"
 	if count!=4:return "本局不設存檔 · 返回主選單即結束"
@@ -207,7 +207,7 @@ func _r345_idle_status(count:int)->String:
 	return "暫停時手動存檔 · 暫未開放續玩"
 
 func _r345_is_idle(text:String)->bool:
-	return text in ["練習：較慢擴張 · 本局不設存檔","新戰局 · 不沿用舊存檔","本局不設存檔 · 返回主選單即結束","暫停時手動存檔 · 核驗後續玩","暫停時手動存檔 · 暫未開放續玩"]
+	return text in ["練習：較慢擴張 · 獨立核驗存檔","新戰局 · 不沿用舊存檔","本局不設存檔 · 返回主選單即結束","暫停時手動存檔 · 核驗後續玩","暫停時手動存檔 · 暫未開放續玩"]
 
 func _r306_mount_cards(t):
 	var map_data:=_r306_map_data()
@@ -234,7 +234,7 @@ func _r306_mount_cards(t):
 		if count in [6,PRACTICE_MODE] and r306_map_source_authenticated:atlas.authored_positions=map_data.positions;atlas.authored_flags=map_data.flags
 		if count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated:atlas.authored_positions=large_data.positions;atlas.authored_flags=large_data.flags
 		card.add_child(atlas);r306_atlas[count]=atlas
-		var name:String="較慢擴張・不儲存" if count==PRACTICE_MODE else ("私人原生 · 大型 3 對 3" if count in [LARGE_MODE,LARGE_SAVE_MODE] else ("雙人木材前線" if count==2 else ("四人木材前線" if count==4 else ("均衡鐵礦前線" if rows.has(6) and rows[6].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "六人平行前線"))))
+		var name:String="較慢擴張・獨立存檔" if count==PRACTICE_MODE else ("私人原生 · 大型 3 對 3" if count in [LARGE_MODE,LARGE_SAVE_MODE] else ("雙人木材前線" if count==2 else ("四人木材前線" if count==4 else ("均衡鐵礦前線" if rows.has(6) and rows[6].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "六人平行前線"))))
 		var spec:String=("%d 格 · %d 名電腦"%[rows[count].width,rows[count].count-1]) if rows.has(count) else "未開放"
 		var save:String=_r345_save_indicator(count)
 		var state:String="未開放" if not rows.has(count) else ("已選" if count==chosen else "可開始")
@@ -656,6 +656,8 @@ func _update_copy():
 	# Four-player records remain independently reachable for any selected mode.
 	if t.native_duel_records_enabled():
 		t.records_button.text="雙人續玩紀錄";t.records_button.tooltip_text="只限雙人本機紀錄；先選取並核驗，恢復後仍會暫停"
+	elif t.native_practice_records_enabled():
+		t.records_button.text="練習續玩紀錄";t.records_button.tooltip_text="只限練習六人獨立紀錄；不讀取普通六人存檔"
 	elif t.native_large_records_enabled():
 		t.records_button.text="大型六人續玩紀錄";t.records_button.tooltip_text="只限 389 格獨立本機紀錄；核驗後暫停恢復"
 	elif t.native_six_records_enabled():

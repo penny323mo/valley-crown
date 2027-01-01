@@ -6,6 +6,25 @@ const BattleArt=preload("res://frontier_battle_fx.gd")
 const SixScope=preload("res://frontier_r46_parallel_fronts_scope.gd")
 const DuelScope=preload("res://frontier_r62_duel_art_scope.gd")
 const SIX_BOW_CAP=6
+const HIT_HEALTH_CAP=12
+const HIT_HEALTH_TICKS=14
+const HIT_HEALTH_SIZE=Vector2(30.,5.)
+const HIT_HEALTH_PALETTE=[Color("#71a8bb"),Color("#ca7266")]
+# The existing field HUD uses #17221e and a #b39a70 border.
+# Draw tiny, unlit, non-interactive, screen-space bars below the HUD.
+class NativeHitHealth extends Node2D:
+	var rows:Array[Dictionary]=[]
+	func set_rows(next:Array[Dictionary]):
+		rows=next
+		visible=not rows.is_empty()
+		queue_redraw()
+	func _draw():
+		for row:Dictionary in rows:
+			var r:Rect2=row.rect
+			draw_rect(r,Color("#17221e"))
+			draw_rect(Rect2(r.position+Vector2.ONE,Vector2((r.size.x-2.)*float(row.ratio),r.size.y-2.)),row.tint)
+			draw_rect(r,Color("#b39a70"),false,1.)
+
 const PROFILE="vc-r249-native-current-committed-unit-cues/1"
 var model
 var view_ref:WeakRef
@@ -13,12 +32,17 @@ var fx
 var admitted:int=0
 var retired:int=0
 var last_tick:int=-1
+var hit_health_recent:Dictionary={}
+var hit_health_layer:CanvasLayer
+var hit_health_overlay:NativeHitHealth
+
 
 func enabled()->bool:return "--r249-native-battle-cues" in OS.get_cmdline_user_args()
 func _scope(v)->bool:
 	return enabled() and Scope.active_view(v) and not v.match_paused and not v.orientation_suspended and v.debrief==null and not v.match_menu_open() and not v.expanded_map_open() and v.sim.winner<0 and is_instance_valid(v.world)
 
 func reset():
+	_hit_health_reset()
 	if is_instance_valid(model):
 		if model.has_signal("r249_unit_strike_committed") and model.r249_unit_strike_committed.is_connected(_record):model.r249_unit_strike_committed.disconnect(_record)
 		if model.has_signal("infantry_visual_action_committed") and model.infantry_visual_action_committed.is_connected(_record_six_bow):model.infantry_visual_action_committed.disconnect(_record_six_bow)
@@ -152,9 +176,14 @@ func _six_current_actor(v,id:int,seen:Dictionary)->bool:
 
 func _record_six_bow(actor_id:int,source_tick:int,action:String):
 	var v=view_ref.get_ref() if view_ref!=null else null
-	if v==null or action!="attack" or not (_scope_six(v) or _scope_four(v) or _scope_duel(v)) or v.sim!=model or not is_instance_valid(fx) or source_tick!=model.ticks:return
+	if v==null or action not in ["attack","hit"] or not (_scope_six(v) or _scope_four(v) or _scope_duel(v)) or v.sim!=model or not is_instance_valid(fx) or source_tick!=model.ticks:return
 	var seen:Dictionary={}
 	if not _six_current_actor(v,actor_id,seen):return
+	# The authoritative base emits "hit" only for a genuinely damaged
+	# living spear/bow. No polling-based fake damage, hidden or historic HP.
+	if action=="hit":
+		_hit_health_admit(v,actor_id,source_tick)
+		return
 	var source:Dictionary=model.people[actor_id]
 	# This existing post-HP-decrease signal is synchronous: the original
 	# current attack ID is still authoritative, not a guessed destination.
@@ -189,6 +218,7 @@ func _tick_native_bow(v,delta:float,count:int):
 		4:allowed=_scope_four(v)
 		6:allowed=_scope_six(v)
 	if not allowed:
+		_hit_health_clear()
 		if is_instance_valid(fx):
 			if not fx.active.is_empty() or fx.geometry.get_surface_count()>0:fx.clear()
 			fx.hide()
@@ -199,6 +229,7 @@ func _tick_native_bow(v,delta:float,count:int):
 		fx=BattleArt.new();fx.name={2:"R62ActualCommittedBowContactFX",4:"R51ActualCommittedBowContactFX",6:"R102ActualCommittedBowContactFX"}[count];v.world.add_child(fx)
 		model.infantry_visual_action_committed.connect(_record_six_bow)
 	fx.show()
+	_hit_health_tick(v)
 	var before:int=fx.active.size()
 	if before==0:return
 	var seen:Dictionary={}
@@ -206,3 +237,73 @@ func _tick_native_bow(v,delta:float,count:int):
 	retired+=before-fx.active.size()
 	if fx.active.is_empty():fx.clear();return
 	fx.advance(delta,func(p):return _six_cell_current(v,v.cell_at(p),seen))
+
+# Current committed infantry health, in the same native-only scope as
+# the original bow contact cue. Store only authorized actor ID and tick;
+# re-read exact current health against current native AND view sight.
+func _hit_health_clear():
+	hit_health_recent.clear()
+	if is_instance_valid(hit_health_overlay):hit_health_overlay.set_rows([])
+
+func _hit_health_reset():
+	_hit_health_clear()
+	if is_instance_valid(hit_health_layer):
+		hit_health_layer.hide()
+		hit_health_layer.queue_free()
+	hit_health_layer=null;hit_health_overlay=null
+
+func _hit_health_admit(v,id:int,source_tick:int):
+	var actor:Dictionary=model.people[id]
+	if actor.kind not in ["spear","bow"] or _rendered(v,id,actor.pos).is_empty():return
+	var hp_max:float=float(model.unit_spec(actor.kind).get("hp",0.))
+	if hp_max<=0. or actor.hp>=hp_max:return
+	if not hit_health_recent.has(id) and hit_health_recent.size()>=HIT_HEALTH_CAP:
+		# Bounded active records; stable oldest-first eviction at ties.
+		var oldest:int=int(hit_health_recent.keys()[0])
+		for other:int in hit_health_recent:
+			if int(hit_health_recent[other])<int(hit_health_recent[oldest]) or (hit_health_recent[other]==hit_health_recent[oldest] and other<oldest):oldest=other
+		hit_health_recent.erase(oldest)
+	hit_health_recent[id]=source_tick
+
+func _hit_health_tick(v):
+	if hit_health_recent.is_empty():
+		if is_instance_valid(hit_health_overlay) and not hit_health_overlay.rows.is_empty():hit_health_overlay.set_rows([])
+		return
+	var seen:Dictionary={}
+	var rows:Array[Dictionary]=[]
+	var bounds:Rect2=v.get_viewport().get_visible_rect()
+	for id:int in hit_health_recent.keys():
+		var age:int=model.ticks-int(hit_health_recent[id])
+		if age<0 or age>=HIT_HEALTH_TICKS or not _six_current_actor(v,id,seen):
+			hit_health_recent.erase(id);continue
+		var actor:Dictionary=model.people[id]
+		var hp:float=float(actor.hp)
+		var hp_max:float=float(model.unit_spec(actor.kind).get("hp",0.))
+		if hp_max<=0. or hp>=hp_max:
+			hit_health_recent.erase(id);continue
+		# No bar at a stale render pose. Existing archer/spear skin height
+		# is ~1.22 world m; project above the current native root/rig.
+		var node:Node3D=v.units[id]
+		var origin:Vector3=node.global_position
+		var actual:Vector3=v.where(actor.pos)
+		var top:Vector3=origin+Vector3.UP*1.42
+		if Vector2(origin.x-actual.x,origin.z-actual.z).length()>v.CELL or v.camera.is_position_behind(top):
+			hit_health_recent.erase(id);continue
+		var at:Vector2=v.camera.unproject_position(top)
+		var p:=Vector2(roundf(at.x-HIT_HEALTH_SIZE.x*.5),roundf(at.y-HIT_HEALTH_SIZE.y*.5))
+		var rect:=Rect2(p,HIT_HEALTH_SIZE)
+		if not bounds.encloses(rect):
+			hit_health_recent.erase(id);continue
+		var team:int=int(model.players[actor.seat].team)
+		if team<0 or team>=HIT_HEALTH_PALETTE.size():
+			hit_health_recent.erase(id);continue
+		rows.append({"id":id,"rect":rect,"ratio":clampf(hp/hp_max,0.,1.),"hp":hp,"hp_max":hp_max,"tint":HIT_HEALTH_PALETTE[team],"hit_tick":int(hit_health_recent[id])})
+	if rows.is_empty():
+		if is_instance_valid(hit_health_overlay):hit_health_overlay.set_rows([])
+		return
+	if not is_instance_valid(hit_health_layer):
+		hit_health_layer=CanvasLayer.new();hit_health_layer.name="R249CurrentInfantryHealthLayer";hit_health_layer.layer=0
+		v.add_child(hit_health_layer)
+		hit_health_overlay=NativeHitHealth.new();hit_health_overlay.name="CurrentInfantryHealth"
+		hit_health_layer.add_child(hit_health_overlay)
+	hit_health_overlay.set_rows(rows)

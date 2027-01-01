@@ -117,7 +117,7 @@ func _work_gather(a:Dictionary):
 	if not _satellite_available(seat,node):
 		_clear_path(a);a.mode="idle";a.job=-1;return
 	var contacts:Array=satellite_contacts(node)
-	if not a.goal in contacts or not _free(a.goal) or not _visible(seat,a.goal) or _satellite_reserved(seat,a.id,node,a.goal) or (a.pos!=a.goal and (a.cursor>=a.path.size() or not _free(a.path[a.cursor]) or not _visible(seat,a.path[a.cursor]))):
+	if not a.goal in contacts or not _free(a.goal) or not _visible(seat,a.goal) or _satellite_reserved(seat,a.id,node,a.goal) or (a.pos!=a.goal and (a.cursor>=a.path.size() or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal) or not _visible(seat,a.path[a.cursor]))):
 		if not gather(seat,a.id,node):
 			_clear_path(a);a.mode="idle";a.job=-1
 		return

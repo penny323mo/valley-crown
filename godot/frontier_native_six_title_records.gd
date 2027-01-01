@@ -15,11 +15,13 @@ var continue_button:Button
 var rows:Dictionary={}
 var verify_ok:=false
 var _large_profile:=false
-func _init(large_profile:bool=false):
+var _practice_profile:=false
+func _init(large_profile:bool=false,practice_profile:bool=false):
 	_large_profile=large_profile
-func _enabled()->bool:return View.new(_large_profile)._native_enabled()
-func _allowed(t)->bool:return t.native_large_records_enabled() if _large_profile else t.native_six_records_enabled()
-func _word(text:String)->String:return text.replace("六人","大型六人") if _large_profile else text
+	_practice_profile=practice_profile
+func _enabled()->bool:return View.new(_large_profile,_practice_profile)._native_enabled()
+func _allowed(t)->bool:return t.native_practice_records_enabled() if _practice_profile else (t.native_large_records_enabled() if _large_profile else t.native_six_records_enabled())
+func _word(text:String)->String:return text.replace("六人","練習六人") if _practice_profile else (text.replace("六人","大型六人") if _large_profile else text)
 func _title():return host.get_ref() if host!=null else null
 func clear_choice():
 	if is_instance_valid(selected) and not selected_id.is_empty():selected.text="核驗存檔 "+selected_id.substr(0,12)
@@ -55,7 +57,7 @@ func _current(modal_id:int)->bool:
 func _refresh(modal_id:int):
 	if not _current(modal_id):return
 	var t=_title()
-	var ids:Dictionary=Slot.new(_large_profile).list_ids()
+	var ids:Dictionary=Slot.new(_large_profile,_practice_profile).list_ids()
 	if not ids.ok:t.records_status.text=_word("未能讀取六人本機紀錄。存檔未有改動。");return
 	if ids.ids.is_empty():t.records_status.text=_word("暫無六人存檔。進入六人戰局後，暫停時可手動新增。");continue_button.text=_word("暫無六人存檔");return
 	t.records_status.text=_word("共有 %d 個六人本機紀錄（最多8個），核驗後可續玩。")%ids.ids.size()
@@ -70,7 +72,7 @@ func _verify(id:String,b:Button,modal_id:int):
 func _finish_verify(id:String,b:Button,modal_id:int):
 	if not _current(modal_id):return
 	var t=_title()
-	var result:Dictionary=Slot.new(_large_profile).read_verified(id)
+	var result:Dictionary=Slot.new(_large_profile,_practice_profile).read_verified(id)
 	busy=false;_rows_disabled(false)
 	if not is_instance_valid(b):return
 	if result.ok:
@@ -82,7 +84,7 @@ func _finish_verify(id:String,b:Button,modal_id:int):
 	else:t.records_status.text=_word("未能核驗此六人存檔。未有修改或刪除。")
 func selection_matches(id:String,sha:String,tick:int,modal_id:int,button_id:int,loading:bool)->bool:
 	var t=_title()
-	return _current(modal_id) and busy==loading and verify_ok and is_instance_valid(continue_button) and continue_button.disabled==loading and continue_button.pressed.get_connections().size()==1 and is_instance_valid(selected) and selected.get_parent()==t.records_body and selected.get_instance_id()==button_id and rows.get(id)==selected and id==selected_id and sha==selected_sha and sha.length()==64 and tick==selected_tick and tick>=0 and Slot.new(_large_profile).valid_id(id)
+	return _current(modal_id) and busy==loading and verify_ok and is_instance_valid(continue_button) and continue_button.disabled==loading and continue_button.pressed.get_connections().size()==1 and is_instance_valid(selected) and selected.get_parent()==t.records_body and selected.get_instance_id()==button_id and rows.get(id)==selected and id==selected_id and sha==selected_sha and sha.length()==64 and tick==selected_tick and tick>=0 and Slot.new(_large_profile,_practice_profile).valid_id(id)
 func set_loading():
 	busy=true;continue_button.disabled=true;continue_button.text=_word("正在恢復六人戰局…");_rows_disabled(true)
 	var t=_title();t.title_new.disabled=true;t.records_button.disabled=true;t.records_close.disabled=true
@@ -98,7 +100,7 @@ func _request_continue():
 	var modal_id:int=t.records_modal.get_instance_id();var bid:int=selected.get_instance_id()
 	if not selection_matches(selected_id,selected_sha,selected_tick,modal_id,bid,false):return
 	var router:Node=t.get_node_or_null("/root/R121NativeMatchRouter")
-	if router==null or not router.request_six_resume(t.owner_view,t,selected_id,selected_sha,selected_tick,modal_id,bid,_large_profile):restore_rejected()
+	if router==null or not router.request_six_resume(t.owner_view,t,selected_id,selected_sha,selected_tick,modal_id,bid,_large_profile,_practice_profile):restore_rejected()
 func close():
 	if busy:return
 	var t=_title()

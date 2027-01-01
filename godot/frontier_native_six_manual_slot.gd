@@ -11,11 +11,14 @@ const MAX_SLOTS=8
 # Isolated prototype storage profile; never infer directory from record bytes.
 const LARGE_PREFIX="valley-crown.realm.session.large-six-389-native.v1."
 const LARGE_DIRECTORY="user://realm-session-large-six-389-native-v1"
+const PRACTICE_DIRECTORY="user://realm-session-six-r102-practice-native-v1"
 var _large_profile:=false
-func _init(large_profile:bool=false):
+var _practice_profile:=false
+func _init(large_profile:bool=false,practice_profile:bool=false):
 	_large_profile=large_profile
-func _directory()->String:return LARGE_DIRECTORY if _large_profile else DIRECTORY
-func _codec():return ViewCodec.new(_large_profile)
+	_practice_profile=practice_profile
+func _directory()->String:return PRACTICE_DIRECTORY if _practice_profile else (LARGE_DIRECTORY if _large_profile else DIRECTORY)
+func _codec():return ViewCodec.new(_large_profile,_practice_profile)
 func _native_enabled()->bool:return _codec()._native_enabled()
 func fail(why:String)->Dictionary:return {"ok":false,"error":why}
 func valid_id(id:String)->bool:
@@ -92,4 +95,5 @@ func save_explicit(v)->Dictionary:
 	if not made.ok:return fail(made.error)
 	var checked:=read_verified(id)
 	if not checked.ok or checked.text!=capture.text:return fail("storage_readback")
+	if _practice_profile:return {"ok":true,"id":id,"tick":checked.tick,"sha256":checked.sha256,"native_six_slot":false,"native_practice_six_slot":true}
 	return {"ok":true,"id":id,"tick":checked.tick,"sha256":checked.sha256,"native_six_slot":false,"native_large_six_slot":true} if _large_profile else {"ok":true,"id":id,"tick":checked.tick,"sha256":checked.sha256,"native_six_slot":false}

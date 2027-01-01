@@ -30,15 +30,20 @@ const POLICY_FIELDS=["r165_plan","r165_next","r186_forestry_due","r186_forestry_
 const LARGE_FORMAT="valley-crown-session-native-large-six-389-v1"
 const LARGE_KIND="native_parallel_large_6p_389_typed_v1"
 const LARGE_BUILD="native-large-six-389-typed-session-v1-"+RegionalModelCodec.LARGE_FOOTPRINT
+const PRACTICE_FORMAT="valley-crown-session-native-r102-practice-6p-v1"
+const PRACTICE_KIND="native_parallel_r102_practice_6p_typed_v1"
+const PRACTICE_BUILD="native-r102-practice-6p-typed-session-v1-"+RegionalModelCodec.PRACTICE_FOOTPRINT
 var _large_profile:=false
-func _init(large_profile:bool=false):
+var _practice_profile:=false
+func _init(large_profile:bool=false,practice_profile:bool=false):
 	_large_profile=large_profile
-	codec=RegionalModelCodec.new(large_profile)
-func _wire_kind()->String:return LARGE_KIND if _large_profile else GuardedKind
-func _wire_format()->String:return LARGE_FORMAT if _large_profile else GuardedFormat
-func _wire_build()->String:return LARGE_BUILD if _large_profile else GuardedBuild
+	_practice_profile=practice_profile
+	codec=RegionalModelCodec.new(large_profile,practice_profile)
+func _wire_kind()->String:return PRACTICE_KIND if _practice_profile else (LARGE_KIND if _large_profile else GuardedKind)
+func _wire_format()->String:return PRACTICE_FORMAT if _practice_profile else (LARGE_FORMAT if _large_profile else GuardedFormat)
+func _wire_build()->String:return PRACTICE_BUILD if _practice_profile else (LARGE_BUILD if _large_profile else GuardedBuild)
 func _kind(bot)->String:
-	return _wire_kind() if bot is GuardedAI and bot.get_script()==GuardedAI else ""
+	return _wire_kind() if bot is GuardedAI and bot.get_script()==(Scope.PracticeAI if _practice_profile else GuardedAI) else ""
 func _profile(g,kind:String)->bool:
 	return kind==_wire_kind() and codec._typed_scope(g)
 func _guard_active_proofs(bot)->Array:
@@ -110,7 +115,7 @@ func _validate(g,bot,d:Dictionary,kind:String)->bool:
 		if row.guard!=event.guard or row.worker!=event.worker or row.flag!=event.flag or row.started>event.tick:return _bad("renewal_retained_link")
 	return true
 func _save_session(g,bot,seed:int,tx)->Dictionary:
-	if tx!=null or _kind(bot)!=_wire_kind() or bot._sequential_scope!=-1 or bot._unified_economy_active or bot._unified_ordinary_resume or bot._doctrine_economy_active or bot._doctrine_ordinary_resume or not is_same(g,bot.match_state) or not _profile(g,_wire_kind()) or bot.human_seat!=g.home_food_handoff_seat or not Scope.controller(g,bot) or seed!=6 or bot.r165_decision_seat!=-1 or not is_instance_valid(bot.r102_tactical_reform) or bot.r102_tactical_reform.get_script()!=Tactical or not is_same(bot.r102_tactical_reform.state,g) or bot.parallel_growth.get_script()!=GuardedAI.ParallelGrowth:return _fail("guarded_session_controller_scope")
+	if tx!=null or _kind(bot)!=_wire_kind() or bot._sequential_scope!=-1 or bot._unified_economy_active or bot._unified_ordinary_resume or bot._doctrine_economy_active or bot._doctrine_ordinary_resume or not is_same(g,bot.match_state) or not _profile(g,_wire_kind()) or bot.human_seat!=g.home_food_handoff_seat or not (Scope.practice_controller(g,bot) if _practice_profile else Scope.controller(g,bot)) or seed!=6 or bot.r165_decision_seat!=-1 or not is_instance_valid(bot.r102_tactical_reform) or bot.r102_tactical_reform.get_script()!=Tactical or not is_same(bot.r102_tactical_reform.state,g) or bot.parallel_growth.get_script()!=GuardedAI.ParallelGrowth:return _fail("guarded_session_controller_scope")
 	error=""
 	if not _source_path_types(g):return _fail("guarded_session_source_path_types")
 	var m:Dictionary=_encode_model_for_session(g)
@@ -164,7 +169,7 @@ func _restore_session_checked(text:String,tx,live_source)->Dictionary:
 	if not codec.error.is_empty() or not d is Dictionary or not d.has("human") or not _int(d.human,-1,g.players.size()-1) or d.human!=g.home_food_handoff_seat:return _fail("guarded_session_ai_human")
 	var seed:=int(body.seed)
 	if seed!=6 or d.human!=0:return _fail("r102_seed_or_human")
-	var bot=GuardedAI.new(g,d.human,seed)
+	var bot=Scope.PracticeAI.new(g,d.human,seed) if _practice_profile else GuardedAI.new(g,d.human,seed)
 	if not _validate(g,bot,d,_wire_kind()):return _fail(error)
 	if not _restore_path_types(g,d.model_typed_paths):return _fail("guarded_session_path_reconstruction")
 	bot.next_tick=d.next_tick;bot.plans=d.plans;bot.campaigns=d.campaigns;bot.supply=d.supply

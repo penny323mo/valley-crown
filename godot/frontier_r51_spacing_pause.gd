@@ -1,5 +1,7 @@
 extends "res://frontier_v9_pocket_player_pause.gd"
 ## Actual independent return confirmation. A save button is never created.
+const NativePauseFolio=preload("res://frontier_native_pause_command_folio.gd")
+var native_pause_folio=NativePauseFolio.new()
 func mount_fresh(parent:Control,locale:RefCounted,skin:StyleBox,high_quality:bool):
 	super.mount(parent,locale,skin,false,false,true,high_quality,false,false,false,false,false,false,false,true)
 	var leave:=find_child("ReturnCompactV6Title",true,false) as Button
@@ -25,6 +27,7 @@ func mount_fresh(parent:Control,locale:RefCounted,skin:StyleBox,high_quality:boo
 		cancel_confirmation()
 		if not action.is_empty():confirm_requested.emit(action))
 	confirmation.hide()
+	native_pause_folio.mount(self)
 func set_paused(paused:bool,background:bool):
 	super.set_paused(paused,background)
 	if paused and is_instance_valid(mode_label):mode_label.text="交通改良｜本次不儲存"

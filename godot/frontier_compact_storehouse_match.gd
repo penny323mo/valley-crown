@@ -137,7 +137,7 @@ func _work_build(a:Dictionary):
 		var s:Dictionary=sites[a.job]
 		if s.hp<=0. or not site_footprint("storehouse",s.pos).all(func(c):return _visible(a.seat,c)):_halt_construction(a,s);return
 		var contacts:=site_contact("storehouse",s.pos)
-		if not a.goal in contacts or not _visible(a.seat,a.goal) or not _free(a.goal) or (a.pos!=a.goal and (a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _free(a.path[a.cursor]))):
+		if not a.goal in contacts or not _visible(a.seat,a.goal) or not _free(a.goal) or (a.pos!=a.goal and (a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal))):
 			var path:=_repair_path(a.seat,a.pos,contacts)
 			if not _keep_path(a,path,false):_halt_construction(a,s);return
 			s.exit=path.goal
@@ -185,7 +185,7 @@ func _work_gather(a:Dictionary):
 	if a.cargo<=0 or not _eligible_source(a.seat,a.job) or not _own_storehouse_ready(a.seat,index):
 		a.erase("storehouse_drop");super._work_gather(a);return
 	var contacts:=site_contact("storehouse",sites[index].pos)
-	if not a.goal in contacts or not _visible(a.seat,a.goal) or not _free(a.goal) or (a.pos!=a.goal and (a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _free(a.path[a.cursor]))):
+	if not a.goal in contacts or not _visible(a.seat,a.goal) or not _free(a.goal) or (a.pos!=a.goal and (a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal))):
 		var path:=_repair_path(a.seat,a.pos,contacts)
 		# A newly obstructed route must still outperform the real current
 		# fully-visible keep route. An unknown/shorter keep comparison is
@@ -240,11 +240,11 @@ func _attack_tick(a:Dictionary):
 			a.mode="idle";_clear_path(a);return
 		# Same physical current-tile condition used by inherited compact
 		# hall combat; no damage from an obstructed/illegal actor position.
-		if not _free(a.pos):
+		if not _free(a.pos) and not _route_passages(a.seat).has(a.pos):
 			a.mode="idle";_clear_path(a);return
 		var target:=_target("facility",order.id);var spec:=unit_spec(a.kind)
-		if not _attack_in_range("facility",target,spec,a.pos):
-			if not _attack_in_range("facility",target,spec,a.goal) or not _visible(a.seat,a.goal) or not _free(a.goal) or a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _free(a.path[a.cursor]):
+		if not _free(a.pos) or not _attack_in_range("facility",target,spec,a.pos):
+			if not _attack_in_range("facility",target,spec,a.goal) or not _visible(a.seat,a.goal) or not _free(a.goal) or a.cursor>=a.path.size() or not _visible(a.seat,a.path[a.cursor]) or not _route_step_allowed(a.seat,a.path[a.cursor],a.goal):
 				var route:=_repair_path(a.seat,a.pos,_attack_land("facility",target,spec))
 				if not _keep_path(a,route,false):a.mode="idle";_clear_path(a);return
 			_walk(a,spec.speed);return
