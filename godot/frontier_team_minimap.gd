@@ -374,8 +374,54 @@ func world_at(local:Vector2)->Vector2:
 	var r:=area()
 	return bounds.position+(local-r.position)/r.size*bounds.size
 
+# Exact native opt-in host uses the existing destination signal.
+# No competing world gesture, fog readback or model mutation.
+var native_navigation_host:WeakRef
+var native_drag_index:=-1
+var native_drag_blocked:=false
+var native_drag_geometry:Array=[]
+var native_drag_last:=Vector2.INF
+
+func native_cancel_drag():
+	if native_drag_index>=0:native_drag_blocked=true
+
+func native_observe_touch(event:InputEventScreenTouch,raw_count:int):
+	if native_drag_index<0:return
+	if event.pressed and raw_count>1:native_cancel_drag()
+	elif not event.pressed and event.index==native_drag_index:
+		native_drag_index=-1;native_drag_blocked=false;native_drag_geometry.clear();native_drag_last=Vector2.INF
+
+func _native_geometry()->Array:
+	return [get_global_transform_with_canvas(),area(),get_viewport_rect()]
+
+func _native_drag_destination(point:Vector2):
+	if not point.is_finite() or not area().has_point(point):return
+	var target:=world_at(point)
+	if target.is_finite() and (not native_drag_last.is_finite() or native_drag_last.distance_to(target)>.05):
+		native_drag_last=target;destination_requested.emit(target)
+
+func _native_touch_navigation(event:InputEvent,host)->bool:
+	if not is_instance_valid(host) or not host.native_minimap_route(self) or not (event is InputEventScreenTouch or event is InputEventScreenDrag):return false
+	# Exact GUI touch never becomes world input. Raw IDs identify the held
+	# finger even if its OS index is not zero.
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			if native_drag_index>=0:native_cancel_drag()
+			elif not event.canceled and host.native_minimap_drag_allowed(self) and host.r_touch_raw_ids.size()==1 and host.r_touch_raw_ids.has(event.index) and area().has_point(event.position):
+				native_drag_index=event.index;native_drag_blocked=false;native_drag_geometry=_native_geometry();native_drag_last=Vector2.INF
+				_native_drag_destination(event.position)
+		elif event.index==native_drag_index:
+			native_drag_index=-1;native_drag_blocked=false;native_drag_geometry.clear();native_drag_last=Vector2.INF
+	elif event.index==native_drag_index and not native_drag_blocked:
+		if not host.native_minimap_drag_allowed(self) or host.r_touch_raw_ids.size()!=1 or not host.r_touch_raw_ids.has(event.index) or native_drag_geometry!=_native_geometry():native_cancel_drag()
+		else:_native_drag_destination(event.position)
+	accept_event()
+	return true
+
 func _gui_input(event:InputEvent):
 	if event.device==InputEvent.DEVICE_ID_EMULATION:return
+	var host=native_navigation_host.get_ref() if native_navigation_host!=null else null
+	if _native_touch_navigation(event,host):return
 	var point=Vector2.INF
 	if event is InputEventScreenTouch and event.pressed and not event.canceled and event.index==0:point=event.position
 	if event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT:point=event.position

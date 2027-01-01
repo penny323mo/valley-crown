@@ -2928,3 +2928,38 @@ initial omitted-argument HOLD log
 No repeat Web export for native-only batch, browser, physical iPhone,
 raster screenshot or public release verified. No new asset file,
 asset deletion or quality downgrade.
+
+### 2027-01-01 thirteenth private integration (after 5c843c03)
+
+- Actual standard native4 and native6 tactical minimap: single
+  touch tap and drag on compact and expanded map moves the camera
+  to the exact target, preserves selected actor8, model, fog, marks,
+  zoom and camera checkpoint memory. Expanded map shares the
+  original bitmap and Return closes it. Second finger cancels a
+  map drag, no leaking world command or stale pointer IDs.
+  Actual target4(10.88,21.76) and6(14.28,24.73369);
+  no actual phone touch or raster claim.
+- Optional native4/6 operational feedback, default off: one voice,
+  low -22dB / normal -14dB, existing four original nonmusical UI
+  cues. New canonical paths use byte-identical existing
+  game/assets/audio/*.wav Git blobs, source notice preserved;
+  generated Godot WAV import metadata and helper UID come from
+  actual import. No external recordings, music, new license, or
+  source alteration. True selection, paid70W barracks, paid spear
+  and committed attack each trigger exactly one cue in both
+  actual fixtures; rapid repeated hit suppressed, mute works,
+  other-owner build/hire silent. Actual attack reduces95->70.3HP
+  and continues while muted. Headless Dummy audio driver only;
+  actual audible quality, iPhone audio behavior and Web not tested.
+
+Combined root four native fixtures all exit0 and zero warnings/errors.
+Log SHA256 minimap4
+`285926d27cb60f0d806662e0b39f6e464954b8c9f59c7db6c42ff9e9b98298ec`,
+minimap6 `63677da02a456afab0e13183753580a444cca2db40dcc00a02297e226119946b`,
+feedback4 `6877ee86aec84c36d2916770429dff54829b61ef201694f10a9a21f091249bdd`,
+feedback6 `c2aa9977f4b993b7d098bfb0d224f5fc5118f4063ea073ac25246af701fa29c8`.
+Godot4.6.3 warm import exit0, 13 existing duplicate UID warnings,
+zero errors. No repeat Web export for native-only batch, browser,
+physical iPhone, raster screenshot or public release verified.
+Four original nonmusical cue copies only; no asset deletion or
+quality downgrade.

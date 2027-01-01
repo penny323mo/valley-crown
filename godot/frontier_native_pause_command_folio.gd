@@ -13,6 +13,7 @@ var panel:Panel
 var title:Label
 var crest:TextureRect
 var separator:ColorRect
+var audio_button:Button
 var shade:ColorRect
 var confirm_panel:Panel
 var confirm_shade:ColorRect
@@ -33,6 +34,14 @@ func mount(v):
 		if n is Label and n!=v.mode_label and n.text=="對局暫停":title=n;break
 	if not is_instance_valid(title):return
 	owner=v;panel=candidate
+	if OS.get_cmdline_user_args().is_empty() and actual_scene.has_method("native_audio_cycle"):
+		audio_button=Button.new();audio_button.name="NativeFeedbackCueLevel";audio_button.text="提示音：關閉"
+		audio_button.tooltip_text="原創操作確認音｜非真實戰場錄音"
+		audio_button.add_theme_font_override("font",owner.resume_button.get_theme_font("font"))
+		panel.add_child(audio_button)
+		audio_button.pressed.connect(func():
+			if is_instance_valid(actual_scene):audio_button.text=actual_scene.native_audio_cycle())
+		audio_button.hide()
 	shade=v.overlay.get_child(0) as ColorRect if v.overlay.get_child_count()>0 else null
 	if is_instance_valid(shade):shade.color=Color("#09130d84")
 	panel.add_theme_stylebox_override("panel",HUD.frame())
@@ -77,6 +86,7 @@ func _actual_controls()->Array[Button]:
 		if is_instance_valid(b):rows.append(b)
 	var quality:Button=owner.quality_button
 	if is_instance_valid(quality) and quality.get_parent()==panel:rows.append(quality)
+	if is_instance_valid(audio_button):rows.append(audio_button)
 	var leave:=panel.get_node_or_null("ReturnPocketTitle") as Button
 	if is_instance_valid(leave):rows.append(leave)
 	return rows
@@ -167,6 +177,15 @@ func _layout():
 	# Only tighten blank header space, never the actual touch target.
 	if height>safe.size.y-margin*2.:
 		header_h=106.;height=header_h+buttons.size()*hit+(buttons.size()-1)*gap+16.
+	# Preserve all existing actions and touch sizes on a cramped device.
+	if is_instance_valid(audio_button):
+		var audio_fits:bool=width>=290. and height<=safe.size.y-margin*2.
+		audio_button.visible=audio_fits
+		if not audio_fits:
+			buttons.erase(audio_button)
+			header_h=132.;height=header_h+buttons.size()*hit+(buttons.size()-1)*gap+16.
+			if height>safe.size.y-margin*2.:
+				header_h=106.;height=header_h+buttons.size()*hit+(buttons.size()-1)*gap+16.
 	_remember([panel,title,owner.mode_label]+buttons)
 	hold=width<290. or height>safe.size.y-margin*2.
 	if hold:

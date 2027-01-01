@@ -11,6 +11,8 @@ signal forward_depot_delivered(owner:int,worker:int,flag:int,kind:int,amount:int
 signal mounted_visual_action_committed(actor_id:int,source_tick:int)
 # R67 presentation-only signal, actual post-damage only; never serialized.
 signal infantry_visual_action_committed(actor_id:int,source_tick:int,action:String)
+# Presentation-only paid acceptance, not an order, saved field or extra fee.
+signal paid_order_visual_committed(owner:int,kind:String,cell:Vector2i,source_tick:int)
 ## Native team simulation prototype, intentionally not connected to the live
 ## two-player Realm. Commands are seat-authorized; this is not a network server.
 const Layout=preload("res://frontier_map_layout.gd")
@@ -1374,6 +1376,7 @@ func hire_worker(seat:int)->bool:
 	var p:Dictionary=players[seat]
 	if p.worker_ready>0 or worker_population(seat)>=worker_cap(seat) or not _pay(seat,WORKER_COST):return false
 	p.worker_ready=ticks+WORKER_TICKS
+	if paid_order_visual_committed.has_connections():paid_order_visual_committed.emit(seat,"train",p.entry,ticks)
 	return true
 
 func _hire_tick():
@@ -1409,7 +1412,9 @@ func build(seat:int,worker:int,kind:String,pad:int)->bool:
 	var reserved:Array=map.seats[seat].yards
 	if pad<0 or pad>=reserved.size() or pad in players[seat].pledges:return false
 	if _large_hall(kind) and not site_footprint(kind,reserved[pad],true).all(func(p):return _visible(seat,p)):return false
-	return _build_site(a,kind,reserved[pad],pad)
+	var accepted:bool=_build_site(a,kind,reserved[pad],pad)
+	if accepted and paid_order_visual_committed.has_connections():paid_order_visual_committed.emit(seat,"build",reserved[pad],ticks)
+	return accepted
 
 func build_open(seat:int,worker:int,kind:String,center:Vector2i)->bool:
 	# Open-ground placements are separate from suggested AI yards. The slot
@@ -1443,7 +1448,9 @@ func build_open(seat:int,worker:int,kind:String,center:Vector2i)->bool:
 		# Only your own home shoulders are freed. Keep a full three-tile
 		# muster/traffic strip through the middle of the old exclusion.
 		if player.seat!=seat or not _clears_home_drive(player,footprint):return false
-	return _build_site(a,kind,center,-1)
+	var accepted:bool=_build_site(a,kind,center,-1)
+	if accepted and paid_order_visual_committed.has_connections():paid_order_visual_committed.emit(seat,"build",center,ticks)
+	return accepted
 
 func _clears_home_drive(player:Dictionary,footprint:Array[Vector2i])->bool:
 	var along:=map.rotate(Vector2i.RIGHT,map.seat_turns(int(player.seat)))
@@ -1721,6 +1728,7 @@ func train(seat:int,facility:int,kind:String)->bool:
 		if other.owner==seat:population+=other.queue.size()
 	if population>=troop_cap(seat) or not _pay(seat,spec.cost):return false
 	s.queue.append({"kind":kind,"left":training_seconds(seat,kind)})
+	if paid_order_visual_committed.has_connections():paid_order_visual_committed.emit(seat,"train",s.pos,ticks)
 	return true
 
 func _deployment_routes()->Dictionary:

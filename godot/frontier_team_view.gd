@@ -4,6 +4,7 @@ const MatchModel=preload("res://frontier_team_match.gd")
 const R67InfantryMotion=preload("res://frontier_r67_committed_infantry_motion.gd")
 const NativeRamWheels=preload("res://frontier_native_ram_wheels.gd")
 const NativeInfantryDeath=preload("res://frontier_native_infantry_death.gd")
+const NativeFeedbackCues=preload("res://frontier_native_feedback_cues.gd")
 const MirrorLayout=preload("res://frontier_map_layout.gd")
 const Valley=preload("res://frontier_realm_valley_layout.gd")
 const MIRROR_UI_READY:=true # private gate; dedicated save slot and full raw verification pending
@@ -1008,6 +1009,10 @@ func browser_visibility_changed(_args:Array):
 func set_match_paused(paused:bool,background:bool=false):
 	if not is_instance_valid(pause_ui) or sim.winner>=0 or match_paused==paused:return
 	match_paused=paused
+	# Stop the optional one-shot immediately rather than waiting for its next process frame.
+	if paused and has_meta(NativeFeedbackCues.META):
+		var native_cue=get_meta(NativeFeedbackCues.META)
+		if is_instance_valid(native_cue):native_cue.stop()
 	r_touch_raw_ids.clear()
 	construction_retreat_actor=-1
 	preview_worker_tap.clear();touch.reset()
@@ -2981,6 +2986,7 @@ func make_ui():
 	var shape:=Vector2(1.0,0.8660254) if sim.map.hex else Vector2.ONE
 	map_panel.set_frame(Rect2(-extent*shape,extent*shape*2.0))
 	map_panel.destination_requested.connect(jump_map)
+	map_panel.native_navigation_host=weakref(self)
 	var raster:int=map_panel.raster_size()
 	map_pixels.resize(raster*raster)
 	realm_map_terrain.resize(map_pixels.size() if map_panel.realm_style else 0)
@@ -3031,6 +3037,7 @@ func make_ui():
 			map_expand_button.offset_left=-232.;map_expand_button.offset_right=-156.;map_expand_button.offset_top=92.;map_expand_button.offset_bottom=168.
 		expanded_map=ExpandedMap.new();expanded_map.mount(root,map_panel,locale)
 		expanded_map.requested.connect(jump_map)
+		expanded_map.map.native_navigation_host=weakref(self)
 		expanded_map.dismissed.connect(close_expanded_map)
 		expanded_map.pause_requested.connect(toggle_match_pause)
 		map_expand_button.pressed.connect(open_expanded_map)
@@ -3624,6 +3631,7 @@ func _r_touch_lifecycle_scope()->bool:
 # Keep raw IDs until physical UP, so a second finger cannot evade the
 # mixed HUD/world suppression after a resize. New taps are not blocked.
 func _r_touch_viewport_changed():
+	_native_minimap_cancel_drag()
 	if touch.positions.is_empty():return
 	preview_worker_tap.clear()
 	touch.reset()
@@ -3643,6 +3651,10 @@ func _input(event:InputEvent):
 			if is_instance_valid(selection_box):selection_box.hide()
 	else:
 		r_touch_raw_ids.erase(e.index)
+	# GUI-consumed touches still have this raw lifecycle. A second finger
+	# anywhere invalidates a minimap drag even if it never reaches GUI.
+	if is_instance_valid(map_panel):map_panel.native_observe_touch(e,r_touch_raw_ids.size())
+	if is_instance_valid(expanded_map) and is_instance_valid(expanded_map.map):expanded_map.map.native_observe_touch(e,r_touch_raw_ids.size())
 
 func _unhandled_input(event:InputEvent):
 	if orientation_suspended or transition_pending or debrief!=null:return
@@ -4579,6 +4591,20 @@ func refresh_sight():
 	terrain_art.update_soft_sight(sight_image)
 	update_map_bitmap()
 
+# Exact human native current 4P and R102 6P only. Older routes/Web keep
+# the original tap-only minimap contract and same existing map/fog data.
+func native_minimap_route(panel:Control)->bool:
+	if OS.has_feature("web") or not has_method("_r334_exact_native_product_count") or int(call("_r334_exact_native_product_count")) not in [4,6] or sim==null or sim.open_identity not in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]:return false
+	return panel==map_panel or (is_instance_valid(expanded_map) and is_instance_valid(expanded_map.map) and panel==expanded_map.map)
+
+func native_minimap_drag_allowed(panel:Control)->bool:
+	if not native_minimap_route(panel) or not panel.is_visible_in_tree() or title_active or transition_pending or orientation_suspended or match_paused or staff_overview or debrief!=null or match_menu_open() or sim.winner>=0 or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d or not touch.positions.is_empty():return false
+	return panel==expanded_map.map if expanded_map_open() else panel==map_panel
+
+func _native_minimap_cancel_drag():
+	if is_instance_valid(map_panel):map_panel.native_cancel_drag()
+	if is_instance_valid(expanded_map) and is_instance_valid(expanded_map.map):expanded_map.map.native_cancel_drag()
+
 func jump_map(ground:Vector2):
 	# Camera jumps cannot change selection, spawn anything or grant knowledge.
 	focus=Vector3(ground.x,0,ground.y)
@@ -4853,12 +4879,17 @@ func present_troop(view:Node3D,a:Dictionary,_delta:float)->void:
 	var mount_sample:bool=a.kind=="horse" and _native_mounted_product_scope() and a.hp>0.0 and view.visible and visible_now(a.pos)
 	Units.update_troop(view,{"wait":a.cool,"r102_mount_frame_sample":mount_sample},view.position)
 
+func native_audio_cycle()->String:
+	var cue=NativeFeedbackCues.prepare(self)
+	return NativeFeedbackCues.LABELS[cue.cycle(self)] if cue!=null else NativeFeedbackCues.LABELS[0]
+
 func refresh(delta:float):
 	if title_active:return
 	refresh_sight()
 	refresh_order_feedback(delta)
 	var r67_motion=R67InfantryMotion.prepare(self)
 	var death_fx=NativeInfantryDeath.prepare(self)
+	var audio_cues=NativeFeedbackCues.prepare(self)
 	# Exact native product routes only. Legacy/explicit Web presentation
 	# remains unchanged until its own browser qualification.
 	var worker_native_motion:bool=not OS.has_feature("web") and not staff_overview and get_script().resource_path in ["res://frontier_r51_spacing_view.gd","res://frontier_r62_duel_art_view.gd","res://frontier_r46_parallel_fronts_view.gd"] and has_method("_lab_scope") and bool(call("_lab_scope"))
@@ -4940,6 +4971,7 @@ func refresh(delta:float):
 			Units.update_labor(view,labor_pose,view.position)
 		else:
 			if r67_motion==null or not r67_motion.present(self,view,a,delta):present_troop(view,a,delta)
+	if audio_cues!=null:audio_cues.observe_selection(self)
 	for k in sim.players.size():
 		var hold:Dictionary=sim.players[k]
 		if sim.allied(seat,k) or visible_now(hold.keep):seen_keeps[k]=hold.hp>0.0
