@@ -2835,3 +2835,43 @@ Godot 4.6.3 warm import exit0, 13 existing duplicate UID warnings and
 zero errors. Web export not repeated for this native-only batch;
 browser, raster screenshot, physical iPhone and public release not
 verified. No new asset file, asset deletion, or quality downgrade.
+
+### 2027-01-01 eleventh private integration (after f4370c12)
+
+- Actual standard native 4P/6P enemy spear and bow deaths: existing
+  original role GLBs and their 1.5s death clip, measured pelvis motion
+  0.798928m. Real lethal hits: 4P ticks270/560, 6P ticks97/163.
+  The actor is removed from gameplay and collision immediately at
+  zero HP; visual-only corpse expires after15 ticks or is retired
+  offscreen without replay. Four actual casualties verified. No
+  staged invented animation; rapid fog changes, tower lethal and
+  own HD body selection were not separately qualified.
+- Actual 4P/6P build affordability: two ordinary paid houses45W each,
+  wood110->65->20. Third precise legal plot is rejected for insufficient
+  funds without a charge, shows 欠25木 / 並非地點不可建, keeps already paid
+  works, and resumes normal paid construction at the same plot after
+  actual collection20->52 wood. Third payment leaves7 wood, and
+  authoritative footprint checks remain unchanged (9/13 cells).
+- Actual standard native 4P compact command palette: maximum logical
+  button height75 (previous isolated baseline150); real 44x44 portraits
+  and original prices/status/callbacks. Three responsive checks at
+  844x390,667x375,844x390 yield estimated minimum touch targets54.17,
+  44.44,54.17 CSS-equivalent pixels; not measured on a phone. Real
+  70W barracks, four paid30F20W spear queues and full-queue rejection
+  preserve population and costs. Actual locked AgeIII workshop label
+  matches authoritative reason and price100W30I across all three
+  tested layouts. No 6P palette claim.
+
+Combined root six native fixtures all exit0 with zero warnings/errors.
+Log SHA256: death4
+`1d2ee5f28025603332931777aebc5b5fc8f490948c957ee94dd73d796735e82e`,
+death6 `d2d44cf12dc8992334abb91aa618730745c67a3990238257667f002b2c2f00a1`,
+afford4 `58ff156563d8fb3e820b944d9dda36cf4e103ce6291ecc75bb4a03b9d9a1fef5`,
+afford6 `4e0bcb58f79db6b43cbe85f4236b28b236c79fc828cfc31df2accd4219953e33`,
+palette4 `7fb0b66a04d13cb6f51bc5c57cc917afcab520bc212368248d4d98284fd58a52`,
+ageiii4 `d366f02a95118910ad5a99cd6d35d5dc5ac64079c5e95d498c6fab84c41769ae`.
+Godot 4.6.3 warm import exit0, 13 historical duplicate UID warnings,
+zero errors; the new helper UID is the actual imported UID.
+Web export not repeated for this native-only batch; browser,
+physical iPhone, raster screenshot and public release unverified.
+No new art file, asset deletion or quality downgrade.

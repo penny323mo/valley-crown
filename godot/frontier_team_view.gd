@@ -3,6 +3,7 @@ extends Node3D
 const MatchModel=preload("res://frontier_team_match.gd")
 const R67InfantryMotion=preload("res://frontier_r67_committed_infantry_motion.gd")
 const NativeRamWheels=preload("res://frontier_native_ram_wheels.gd")
+const NativeInfantryDeath=preload("res://frontier_native_infantry_death.gd")
 const MirrorLayout=preload("res://frontier_map_layout.gd")
 const Valley=preload("res://frontier_realm_valley_layout.gd")
 const MIRROR_UI_READY:=true # private gate; dedicated save slot and full raw verification pending
@@ -4789,15 +4790,20 @@ func actor_view_presentable(_actor:Dictionary)->bool:return true
 func realm_actor_lifecycle_enabled()->bool:
 	return REALM_ACTOR_LIFECYCLE_READY and not staff_overview and realm_difficulty in ["normal","practice"] and sim.economy_profile in ["grand_estates_realm","grand_estates_realm_charter"] and sim.map.profile_id=="stronghold" and sim.map.resource_profile=="belt" and sim.map.landscape_profile!="highlands" and sim.map.resource_pattern==0 and (sim.settlement_profile=="classic" or sim.valley_compact_hall_combat_enabled()) and (sim.development_profile=="standard" or compact_unified_mechanics_active())
 
-func retire_realm_actor_view(id:int):
+func retire_realm_actor_view(id:int,death_fx=null):
 	# Only visual objects; authoritative actor, orders, cohort and memory remain.
 	if units.has(id):
 		var old:Node3D=units[id]
 		units.erase(id)
 		if is_instance_valid(old):
-			old.hide()
-			if old.get_parent()!=null:old.get_parent().remove_child(old)
-			old.queue_free()
+			var visual_death:bool=death_fx!=null and death_fx.admit(self,id,old)
+			if not visual_death:
+				old.hide()
+				if old.get_parent()!=null:old.get_parent().remove_child(old)
+				old.queue_free()
+		if death_fx!=null and sim.people.has(id) and sim.people[id].hp<=0.:
+			selected_group.erase(id)
+			if selected==id:selected=-1 if selected_group.is_empty() else selected_group[0]
 	# Existing own-only occlusion marker must never linger after death.
 	if own_keep_markers.has(id):
 		var marker:Label3D=own_keep_markers[id]
@@ -4852,6 +4858,7 @@ func refresh(delta:float):
 	refresh_sight()
 	refresh_order_feedback(delta)
 	var r67_motion=R67InfantryMotion.prepare(self)
+	var death_fx=NativeInfantryDeath.prepare(self)
 	# Exact native product routes only. Legacy/explicit Web presentation
 	# remains unchanged until its own browser qualification.
 	var worker_native_motion:bool=not OS.has_feature("web") and not staff_overview and get_script().resource_path in ["res://frontier_r51_spacing_view.gd","res://frontier_r62_duel_art_view.gd","res://frontier_r46_parallel_fronts_view.gd"] and has_method("_lab_scope") and bool(call("_lab_scope"))
@@ -4864,7 +4871,7 @@ func refresh(delta:float):
 	# visual decision. Re-entry creates at actual current authorized position.
 	for a in sim.people.values():
 		if lazy_actors and (not (sim.allied(seat,a.seat) or visible_now(a.pos)) or a.hp<=0.0 or not actor_view_presentable(a)):
-			retire_realm_actor_view(a.id)
+			retire_realm_actor_view(a.id,death_fx)
 			continue
 		var target=where(a.pos)
 		# Separate occupants visually; simulation remains on its existing cell.

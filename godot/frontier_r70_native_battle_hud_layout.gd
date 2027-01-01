@@ -4,6 +4,7 @@ extends RefCounted
 ## state, pending cancel, art/price nodes and native world exclusion discovery.
 const SafeConsole=preload("res://frontier_v9_pocket_tactical_console.gd")
 const GAP:=7.
+const FourPalette=preload("res://frontier_r66_command_art_hud.gd")
 const R126FieldSkin=preload("res://frontier_r126_native_field_skin.gd")
 var r126_field_skin=R126FieldSkin.new()
 const OpeningGuide=preload("res://frontier_native_opening_guide.gd")
@@ -501,6 +502,7 @@ func reflow(v):
 			if is_instance_valid(b):_button_touch(b,target)
 		r126_field_skin.resize_dock(v,target)
 	_refresh_control_groups(v,target)
+	FourPalette.prepare_native_four(v,target,cached_css_scale)
 	var top_bottom:=_top_layout(safe)
 	r126_field_skin.layout_top(self,safe)
 	# Larger actual collapsed atlas on ordinary landscape; fit width/height

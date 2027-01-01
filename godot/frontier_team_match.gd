@@ -2082,7 +2082,7 @@ func _attack_tick(a:Dictionary):
 	# No listener/default cost or model/save field, and no target/path/amount.
 	if float(target.data.hp)<actual_prior_target_hp and infantry_visual_action_committed.has_connections():
 		if a.kind in ["spear","bow"]:infantry_visual_action_committed.emit(int(a.id),ticks,"attack")
-		if order.kind=="unit" and target.data.hp>0. and target.data.kind in ["spear","bow"]:infantry_visual_action_committed.emit(int(order.id),ticks,"hit")
+		if order.kind=="unit" and target.data.kind in ["spear","bow"]:infantry_visual_action_committed.emit(int(order.id),ticks,"hit" if target.data.hp>0. else "death")
 	if a.kind=="horse" and float(target.data.hp)<actual_prior_target_hp and mounted_visual_action_committed.has_connections():
 		mounted_visual_action_committed.emit(int(a.id),ticks)
 	if target.data.hp>0.0:return
@@ -2113,7 +2113,7 @@ func _watchtower_tick():
 		var dealt:float=minf(target.hp,hit)
 		target.hp=maxf(0.0,target.hp-hit)
 		s.watch_ready=ticks+WATCHTOWER_INTERVAL
-		if dealt>0. and target.hp>0. and target.kind in ["spear","bow"] and infantry_visual_action_committed.has_connections():infantry_visual_action_committed.emit(int(target.id),ticks,"hit")
+		if dealt>0. and target.kind in ["spear","bow"] and infantry_visual_action_committed.has_connections():infantry_visual_action_committed.emit(int(target.id),ticks,"hit" if target.hp>0. else "death")
 		watchtower_fired.emit(s.owner,i,target.id,dealt)
 
 func claim(seat:int,id:int)->bool:

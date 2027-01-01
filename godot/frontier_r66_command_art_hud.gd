@@ -97,7 +97,7 @@ static func descriptor(v,b:Button)->Dictionary:
 	elif mode=="build":
 		status="選地建造" if not b.disabled else "尚未開放"
 		# Actual existing reasons when available; never infer a generic disabled reason.
-		for token in ["需時代II","需時代III","先升時代II","上限","已有","建造中","原木未盡"]:
+		for token in ["需時代III","需時代II","先升時代II","上限","已有","建造中","原木未盡"]:
 			if token in b.text:status=token;break
 	if b.disabled and shortage.has(true) and (status in ["","選地建造","尚未開放","隊列 0/4"] or (mode=="train" and status!="隊列已滿")):status="資源不足"
 	if b.disabled and status.is_empty():status="暫不可用"
@@ -168,6 +168,98 @@ static func r100_four_scale(v)->Dictionary:
 	if not is_finite(factor) or factor<=0.:return {}
 	return {"factor":factor,"source":source,"actual_css":OS.has_feature("web") and h.cached_css_measured}
 
+# R430 exact normal native four command palette. Keep the actual Button,
+# existing fee labels, actual descriptor and signal. Six/Web unchanged.
+static func prepare_native_four(v,target:float,scale:float):
+	if OS.has_feature("web") or not scope(v) or v.get_script().resource_path!="res://frontier_r51_spacing_view.gd" or v.sim.open_identity!="v17_civic_crossroads_timber_model_4p_v1" or v.realm_difficulty!="normal" or v.practice_guide!=null:return
+	if not is_instance_valid(v.compact_action_grid) or not is_instance_valid(v.compact_grid_target_row):return
+	scale=maxf(.01,scale)
+	# Conservative actual-window estimate for headless fixture only;
+	# R70 still reports its non-CSS logical reference.
+	var physical_scale:float=scale
+	if DisplayServer.get_name()=="headless":
+		var bounds:Vector2=v.get_viewport().get_visible_rect().size
+		var actual:Vector2=Vector2(v.get_window().size)
+		if minf(bounds.x,bounds.y)>0. and minf(actual.x,actual.y)>0.:physical_scale=minf(actual.x/bounds.x,actual.y/bounds.y)
+	var min_target:float=maxf(target,ceilf(44./maxf(.01,physical_scale)))
+	var font_size:int=ceili(maxf(15.,12./scale))
+	var fee_font:int=ceili(maxf(13.,11./scale))
+	for group:Control in [v.compact_action_grid,v.compact_grid_target_row]:
+		for child:Node in group.get_children():
+			if not child is Button or not child.is_visible_in_tree():continue
+			var b:=child as Button
+			var font:Font=b.get_theme_font("font")
+			if font==null:continue
+			var portrait:=b.get_node_or_null("ArtPortrait") as TextureRect
+			var price:=b.get_node_or_null("CommandPrice") as HBoxContainer
+			var pictured:bool=portrait!=null and portrait.visible and portrait.texture!=null
+			var priced:bool=price!=null and price.visible
+			var d:=descriptor(v,b)
+			var art:float=ceilf(maxf(44.,34./scale)) if pictured else 0.
+			var icon_side:float=ceilf(maxf(22.,18./scale)) if not pictured and b.icon!=null else 0.
+			var left:float=art+8. if pictured else 5.
+			var fee_h:=0.;var fee_w:=0.
+			if priced:
+				for node:Node in price.find_children("*","Label",true,false):
+					if node is Label and node.get_theme_font_size("font_size")!=fee_font:node.add_theme_font_size_override("font_size",fee_font)
+				for node:Node in price.find_children("*","TextureRect",true,false):
+					if node is TextureRect:
+						var symbol:=Vector2(ceilf(maxf(14.,12./scale)),ceilf(maxf(16.,12./scale)))
+						if node.custom_minimum_size!=symbol:node.custom_minimum_size=symbol
+				var fee_min:Vector2=price.get_combined_minimum_size()
+				fee_h=ceilf(fee_min.y+2.);fee_w=ceilf(fee_min.x)
+			var line_h:float=font.get_height(font_size)
+			var tw:=0.
+			for raw:String in b.text.split("\n"):tw=maxf(tw,font.get_string_size(raw,HORIZONTAL_ALIGNMENT_LEFT,-1.,font_size).x)
+			var native_text_h:float=line_h*float(b.text.split("\n").size())
+			var wanted_w:float=left+maxf(tw,fee_w)+6.+(icon_side+4. if icon_side>0. else 0.)
+			var wanted_h:float=maxf(art+6.,native_text_h+fee_h+7.)
+			# Reserve actual readable reason, queue and price on the face.
+			# Keep all amounts, not just a tooltip or unlabelled pictogram.
+			if not d.is_empty():
+				var face_art:float=ceilf(42./scale)
+				var title_font:int=maxi(12,roundi(14./scale))
+				var status_font:int=maxi(12,roundi(12./scale))
+				var show_status:bool=d.status not in ["可用","選地建造","可研究"] or d.disabled or d.armed
+				var face_font:Font=v.locale.body
+				var face_body:float=face_font.get_string_size(d.title,HORIZONTAL_ALIGNMENT_LEFT,-1.,title_font).x
+				if show_status:face_body=maxf(face_body,face_font.get_string_size(d.status,HORIZONTAL_ALIGNMENT_LEFT,-1.,status_font).x)
+				var face_fee:=0.
+				for amount:int in d.cost:
+					if amount>0:face_fee+=17./scale+face_font.get_string_size(str(amount),HORIZONTAL_ALIGNMENT_LEFT,-1.,status_font).x
+				face_body=maxf(face_body,face_fee)
+				wanted_w=maxf(wanted_w,face_art+face_body+22./scale)
+				wanted_h=maxf(wanted_h,(18.+(14. if show_status else 0.)+(15. if not d.cost.is_empty() else 0.)+10.)/scale)
+			var wanted:=Vector2(ceilf(maxf(min_target,wanted_w)),ceilf(maxf(min_target,wanted_h)))
+			var sig:String="%s/%s/%s/%s/%s/%s"%[str(wanted),str(font_size),str(fee_h),str(portrait.texture.get_instance_id() if pictured else -1),str(b.icon.get_instance_id() if icon_side>0. else -1),str(b.get_meta("compact_grid_style",""))]
+			if b.get_meta("r430_palette_signature","")==sig and b.custom_minimum_size==wanted:continue
+			b.set_meta("r430_palette_signature",sig)
+			b.set_meta("r430_compact_native_four",true)
+			b.custom_minimum_size=wanted
+			b.add_theme_font_size_override("font_size",font_size)
+			b.text_overrun_behavior=TextServer.OVERRUN_TRIM_ELLIPSIS
+			b.alignment=HORIZONTAL_ALIGNMENT_CENTER
+			if pictured:
+				portrait.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+				portrait.offset_left=3.;portrait.offset_right=3.+art
+				portrait.offset_top=-art*.5;portrait.offset_bottom=art*.5
+				portrait.mouse_filter=Control.MOUSE_FILTER_IGNORE
+			elif icon_side>0.:
+				b.expand_icon=true;b.icon_alignment=HORIZONTAL_ALIGNMENT_LEFT;b.vertical_icon_alignment=VERTICAL_ALIGNMENT_CENTER
+				b.add_theme_constant_override("icon_max_width",ceili(icon_side));b.add_theme_constant_override("h_separation",3)
+			for state:String in ["normal","hover","pressed","disabled"]:
+				var prior:StyleBox=b.get_theme_stylebox(state)
+				if prior==null:continue
+				var st:StyleBox=prior.duplicate()
+				st.content_margin_left=left;st.content_margin_right=4.;st.content_margin_top=3.;st.content_margin_bottom=fee_h+2. if priced else 3.
+				if st is StyleBoxFlat:st.set_corner_radius_all(1)
+				b.add_theme_stylebox_override(state,st)
+			if priced:
+				price.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
+				price.offset_left=left+(icon_side+4. if icon_side>0. else 0.)
+				price.offset_right=-4.;price.offset_top=-fee_h-1.;price.offset_bottom=-1.
+				price.mouse_filter=Control.MOUSE_FILTER_IGNORE
+
 static func refresh(v):
 	refresh_selection_badge(v)
 	var four:bool=v.get_script().resource_path=="res://frontier_r51_spacing_view.gd"
@@ -189,6 +281,7 @@ static func refresh(v):
 				old=new();old.name=FACE;b.add_child(old);old.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 				old.mouse_filter=Control.MOUSE_FILTER_IGNORE;old.focus_mode=Control.FOCUS_NONE;old.z_index=3
 			d["r97_native_four"]=four
+			d["r430_compact_native_four"]=four and not OS.has_feature("web") and bool(b.get_meta("r430_compact_native_four",false))
 			if four:
 				d["r100_scale_source"]=measurement.source
 				d["r100_actual_css_scale"]=measurement.actual_css
@@ -212,6 +305,13 @@ func fee_width(d:Dictionary)->float:
 	return n
 func fits(d:Dictionary)->bool:
 	var r:=size*css_scale
+	if d.get("r430_compact_native_four",false):
+		var show_status:bool=d.status not in ["可用","選地建造","可研究"] or d.disabled or d.armed
+		var available:float=r.x-63.
+		var needed:float=maxf(width(d.title,14.),fee_width(d))
+		if show_status:needed=maxf(needed,width(d.status,12.))
+		var rows:float=18.+(14. if show_status else 0.)+(15. if not d.cost.is_empty() else 0.)
+		return r.y>=maxf(44.,rows+10.) and available>=needed and r.x>=78.
 	# Leave smaller genuine hitboxes untouched rather than clipping a command.
 	return r.x>=78. and r.y>=78. and width(d.title,14.)<r.x-8. and width(d.status,12.)<r.x-8. and fee_width(d)<r.x-8.
 func line(t:String,r:Rect2,y:float,px:float,ink:Color):
@@ -299,6 +399,9 @@ func draw_medallion(r:Rect2):
 	# additional actual button/hitbox.
 	draw_line(Vector2(8.,3.),Vector2(w-8.,3.),edge.lightened(.22),1.5,true)
 	draw_line(Vector2(7.,h-4.),Vector2(w-7.,h-4.),Color("#25362e"),2.,true)
+	if data.get("r430_compact_native_four",false):
+		_draw_compact_content(r,edge)
+		return
 	# Keep every meaningful reason and queue count. Generic availability
 	# duplicates the button's visual state; suppress only that exact copy.
 	var show_status:bool=data.status not in ["可用","選地建造","可研究"] or data.disabled or data.armed
@@ -332,5 +435,44 @@ func draw_medallion(r:Rect2):
 		if data.icons[i]!=null:draw_texture_rect(data.icons[i],Rect2(x,y,11.,11.),false,ink)
 		draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
 		draw_string(body,Vector2(x+13.,y+10.)/css_scale,txt,HORIZONTAL_ALIGNMENT_LEFT,-1,fs(12.),ink)
+		draw_set_transform(Vector2.ZERO,0.,Vector2.ONE/css_scale)
+		x+=13.+width(txt,12.)+4.
+
+# Existing same native command face, now side art and true reason/fee stack.
+# The real hit rectangle remains under this noninteractive canvas.
+func _draw_compact_content(r:Rect2,edge:Color):
+	var h:float=r.size.y
+	var art:=Rect2(5.,4.,42.,h-8.)
+	var body_rect:=Rect2(50.,4.,r.size.x-55.,h-8.)
+	draw_rect(art,Color("#24382f"))
+	draw_line(Vector2(48.,5.),Vector2(48.,h-5.),edge.darkened(.24),1.,true)
+	var pic:Texture2D=data.pic
+	if pic!=null:
+		var crop:Rect2=data.crop
+		var dims:Vector2=crop.size if crop.has_area() else pic.get_size()
+		var factor:float=minf(art.size.x/dims.x,art.size.y/dims.y)
+		var fitted:=Rect2(art.get_center()-dims*factor*.5,dims*factor)
+		var tint:=Color(.68,.72,.69,1.) if data.disabled else Color.WHITE
+		if crop.has_area():draw_texture_rect_region(ATLAS,fitted,crop,tint)
+		else:draw_texture_rect(pic,fitted,false,tint)
+	else:glyph(data.key,art,LIGHT if data.disabled else GOLD)
+	var show_status:bool=data.status not in ["可用","選地建造","可研究"] or data.disabled or data.armed
+	var has_cost:bool=not data.cost.is_empty()
+	var lines:float=18.+(14. if show_status else 0.)+(15. if has_cost else 0.)
+	var y:float=(h-lines)*.5+13.
+	line(data.title,body_rect,y,14.,LIGHT if data.disabled else CREAM)
+	if show_status:
+		y+=14.
+		line(data.status,body_rect,y,12.,RED if data.disabled else GREEN if data.armed else LIGHT)
+	if not has_cost:return
+	y+=4.
+	var x:float=body_rect.get_center().x-fee_width(data)*.5
+	draw_line(Vector2(body_rect.position.x+4.,y-1.),Vector2(body_rect.end.x-4.,y-1.),edge.darkened(.3),.8,true)
+	for i in data.cost.size():
+		if data.cost[i]<=0:continue
+		var txt:=str(data.cost[i]);var ink:=RED if data.shortage[i] else CREAM
+		if data.icons[i]!=null:draw_texture_rect(data.icons[i],Rect2(x,y+1.,11.,11.),false,ink)
+		draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
+		draw_string(body,Vector2(x+13.,y+11.)/css_scale,txt,HORIZONTAL_ALIGNMENT_LEFT,-1,fs(12.),ink)
 		draw_set_transform(Vector2.ZERO,0.,Vector2.ONE/css_scale)
 		x+=13.+width(txt,12.)+4.

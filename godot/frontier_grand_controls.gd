@@ -472,6 +472,13 @@ func refresh():
 		else:_set_slot(1,"","",false)
 	elif worker_selected() or view.pending in ["housing","farm","woodlot","market"]:
 		_set_slot(0,"grand_house","取消民居" if view.pending=="housing" else "民居 45木\n+3村 +6兵",view.pending=="housing" or (g.housing_count(seat)<Model.GRAND_MAX_HOUSES and _afford(Model.GRAND_HOUSE.cost)),"house")
+		if view.pending.is_empty() and view.has_method("native_housing_funds_shortfall") and g.housing_count(seat)<Model.GRAND_MAX_HOUSES:
+			var shortfall:int=int(view.call("native_housing_funds_shortfall"))
+			if shortfall>0:
+				# Same model cost and disabled state. The tile returns to the
+				# original enabled paid command on a genuine wood delivery.
+				buttons[0].text="民居 %d木\n欠%d木"%[g._building_spec("housing").cost[1],shortfall]
+				buttons[0].tooltip_text="資源不足，欠%d木；並非地點不可建。民居增加3村民及6兵額。"%shortfall
 		if g.guild_enabled():_set_slot(1,"grand_farm","取消農田" if view.pending=="farm" else (("農田 100木\n可耕作2人" if g.estate_enabled() else "農田 50木") if age>=2 else "農田\n先升時代II"),view.pending=="farm" or (age>=2 and g.farm_count(seat)<Model.MAX_FARMS and _afford(g._building_spec("farm").cost)),"farm")
 		else:_set_slot(1,"grand_keep","回主城",true)
 	else:

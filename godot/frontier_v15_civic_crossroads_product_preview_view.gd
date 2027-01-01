@@ -168,6 +168,16 @@ func _native_foundation_route()->bool:return false
 func _native_foundation_hud():return null
 func _native_foundation_reason(_kind:String,_center:Vector2i,_ids:Array)->String:return ""
 
+# Local read-only economics, distinct from per-cell red obstruction ink.
+# Only exact native4/6 and ordinary housing; no new build permission.
+func native_housing_funds_shortfall()->int:
+	if OS.has_feature("web") or not _native_foundation_route() or sim==null or sim.players.size() not in [4,6] or not has_method("_r334_exact_native_product_count") or int(call("_r334_exact_native_product_count")) not in [4,6] or sim.open_identity not in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]:return 0
+	var spec:Dictionary=sim._building_spec("housing")
+	var cost:Array=spec.get("cost",[])
+	var bank:Array=sim.bank(seat)
+	if cost.size()!=3 or bank.size()!=3 or cost[0]!=0 or cost[2]!=0:return 0
+	return maxi(0,int(cost[1])-int(bank[1]))
+
 func _native_foundation_touch_scope()->bool:
 	return not OS.has_feature("web") and _native_foundation_route() and get_tree().current_scene==self and is_processing_unhandled_input() and not get_viewport().gui_disable_input and not get_viewport().disable_3d and not match_paused and not orientation_suspended and not match_menu_open() and not expanded_map_open() and debrief==null and sim.winner<0 and not rally_mode and construction_retreat_actor<0 and placement_ui_kind(pending) and touch.positions.size()==1 and r_touch_raw_ids.size()==1 and r_touch_raw_ids.has(touch.positions.keys()[0]) and not touch.boxing and not touch.cancel_until_clear and _native_foundation_hud()!=null and _native_foundation_hud().active(self)
 
@@ -224,8 +234,18 @@ func _native_foundation_touch_update():
 	native_foundation_touch_ink.polygons=rows
 	native_foundation_touch_ink.anchor=at
 	native_foundation_touch_ink.hint=("地基局部清晰｜放手確認" if reason.is_empty() else reason)+"｜未付款"
+	var housing_shortfall:int=native_housing_funds_shortfall() if pending=="housing" else 0
+	if housing_shortfall>0 and blocked_count==0:
+		# Amber is local geometry only; no path/territorial/legal assertion.
+		# If other known denial exists, preserve that original reason.
+		if reason.contains("資源不足") or reason.contains("木材差"):
+			native_foundation_touch_ink.hint="地基局部無障礙｜欠%d木｜未付款"%housing_shortfall
 	native_foundation_touch_key=key
 	native_foundation_touch_receipt={"kind":pending,"center":center,"actual_polygons":rows.duplicate(true),"blocked_count":blocked_count,"local_reason":reason,"full_current_footprint_visible":true,"local_clear_only":blocked_count==0 and reason.is_empty(),"native_legal_permission_claimed":false,"native_paid":false}
+	if housing_shortfall>0:
+		native_foundation_touch_receipt["actual_housing_wood_shortfall"]=housing_shortfall
+		native_foundation_touch_receipt["local_physical_cells_clear"]=blocked_count==0
+		native_foundation_touch_receipt["actual_hint"]=native_foundation_touch_ink.hint
 	native_foundation_touch_ink.show();native_foundation_touch_ink.set_process(true);native_foundation_touch_ink.queue_redraw()
 
 func _input(event:InputEvent):
@@ -445,6 +465,13 @@ func point(screen:Vector2):
 	# Rearm only the next explicit ordinary placement, never a hidden
 	# simulation queue. The already paid site keeps its real builder.
 	if _native_repeat_workers().is_empty() or not _native_repeat_available(kind,1):
+		var housing_shortfall:int=native_housing_funds_shortfall() if kind=="housing" else 0
+		if housing_shortfall>0 and sim.housing_count(seat)<MatchModel.GRAND_MAX_HOUSES:
+			# Previous placement truly paid. The next one is not even armed;
+			# report the real missing wood, not a misleading bad map plot.
+			status="已付款建造民居；連建停止，下一座欠%d木。已付款工程保留。"%housing_shortfall
+			placement_ui_feedback["short"]="已付款｜下一座欠%d木"%housing_shortfall
+			placement_ui_feedback["detail"]=status
 		_native_repeat_clear(false)
 		return
 	pending=kind
