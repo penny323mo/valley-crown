@@ -28,6 +28,103 @@ var mask_valid:=false
 var home_radii:Array=[]
 var primary_count:int=0
 var feeder_count:int=0
+# Separate runtime art coefficients. Original B/A meadow/fallow also
+# affect remembered terrain, so MUST remain byte-identical to the old
+# macro. Existing four-channel road and legal masks remain untouched.
+var r402_district_image:Image
+var r402_district_atlas:ImageTexture
+var r402_district_axes:Array[Dictionary]=[]
+var r402_district_building:=false
+var r402_district_ready:=false
+var r402_district_pixels:=0
+var r402_district_sha:=""
+var r402_district_base_sha:=""
+var r402_district_legal_sha:=""
+var r402_district_road_sha:=""
+const R402_DISTRICT_WIDTH:=337
+
+func _r402_district_lobe(p:Vector2,center:Vector2,radii:Vector2,phase:float)->float:
+	var d:=p-center
+	var rho:float=(d/radii).length()
+	if rho>1.25:return 0.
+	var warp:float=.09*sin(d.x*.19+d.y*.27+phase)+.06*cos(d.x*.33-d.y*.17-phase)
+	return 1.-smoothstep(.48,1.12,rho+warp)
+
+func _r402_district_motif(p:Vector2)->Vector2:
+	var lush:float=maxf(_r402_district_lobe(p,Vector2(-17,-5),Vector2(13,8),.4),.82*_r402_district_lobe(p,Vector2(11,10),Vector2(10,12),1.7))
+	var dry:float=maxf(_r402_district_lobe(p,Vector2(8,-15),Vector2(12,11),2.4),.76*_r402_district_lobe(p,Vector2(-12,14),Vector2(13,8),.9))
+	var clear:float=smoothstep(3.5,7.5,p.length())
+	return Vector2(lush*clear,dry*clear*(1.-lush*.58))
+
+func _macro_origins()->Array[Vector2]:
+	var origins:Array[Vector2]=super._macro_origins()
+	# Called in the existing one-pass macro raster after static_masks.
+	# No art authority is admitted from a detached or unknown layout.
+	if not r402_district_building or not mask_valid or source_manifest_sha!=ParallelMap.MANIFEST_SHA or not private_r402_road_profile(layout) or origins.size()!=6:return origins
+	r402_district_axes.clear()
+	for i:int in 6:
+		var q:Vector2=layout.world_position(layout.seat_local(Vector2i(1,0),i),unit)
+		var r:Vector2=layout.world_position(layout.seat_local(Vector2i(0,1),i),unit)
+		var det:float=q.cross(r)
+		# A true local axial basis, including the reflected 3v3 row.
+		if absf(absf(det)-unit*unit*.8660254037844386)>.00001 or absf(q.length()-unit)>.00001 or absf(r.length()-unit)>.00001:r402_district_axes.clear();return origins
+		r402_district_axes.append({"origin":origins[i],"q":q,"r":r,"det":det})
+	r402_district_image=Image.create(R402_DISTRICT_WIDTH,R402_DISTRICT_WIDTH,false,Image.FORMAT_RG8)
+	if r402_district_image==null:r402_district_axes.clear()
+	return origins
+
+func _r402_district_at(p:Vector2)->Vector2:
+	var result:=Vector2.ZERO
+	for basis:Dictionary in r402_district_axes:
+		var d:Vector2=p-basis.origin
+		# Every nonzero lobe lies within 38m; cheap exact early-out.
+		if d.length_squared()>38.*38.:continue
+		var q:float=d.cross(basis.r)/float(basis.det)
+		var q_axis:Vector2=basis.q
+		var r:float=q_axis.cross(d)/float(basis.det)
+		var local:=Vector2((q+.5*r)*unit,r*.8660254037844386*unit)
+		result=result.max(_r402_district_motif(local))
+	return result
+
+func _macro_with_origins(p:Vector2,origins:Array[Vector2])->Vector2:
+	# Return the ORIGINAL result in all paths. New visual RG image is
+	# generated in the same loop, never modifies existing B/A or road.
+	if r402_district_building and r402_district_image!=null and r402_district_axes.size()==6:
+		var cell:Vector2i=Vector2i((p/unit+Vector2.ONE*float(layout.radius)).round())
+		if cell.x>=0 and cell.y>=0 and cell.x<R402_DISTRICT_WIDTH and cell.y<R402_DISTRICT_WIDTH:
+			var axial:Vector2i=cell-Vector2i.ONE*int(layout.radius)
+			var value:=_r402_district_at(layout.world_position(axial,unit))
+			r402_district_image.set_pixelv(cell,Color(value.x,value.y,0.,1.))
+			r402_district_pixels+=1
+	return super._macro_with_origins(p,origins)
+
+func _r402_district_hash(source:Image)->String:
+	if source==null:return ""
+	var hash:=HashingContext.new()
+	if hash.start(HashingContext.HASH_SHA256)!=OK:return ""
+	if hash.update(source.get_data())!=OK:return ""
+	return hash.finish().hex_encode()
+
+func r402_district_sample(p:Vector2)->Vector2:
+	# Same equilateral axial triangle interpolation as actual shader; CPU sample
+	# only when current human sight has already been checked by caller.
+	if not r402_district_ready or r402_district_image==null:return Vector2.ZERO
+	var physical:=p/unit
+	var r:float=physical.y/.8660254037844386
+	var uv:=Vector2(physical.x-.5*r,r)+Vector2.ONE*float(layout.radius)
+	var lo:=Vector2i(uv.floor())
+	if lo.x<0 or lo.y<0 or lo.x>=R402_DISTRICT_WIDTH-1 or lo.y>=R402_DISTRICT_WIDTH-1:return Vector2.ZERO
+	var frac:=uv-Vector2(lo)
+	var b:=r402_district_image.get_pixelv(lo+Vector2i(1,0))
+	var c:=r402_district_image.get_pixelv(lo+Vector2i(0,1))
+	var m:Color
+	if frac.x+frac.y<=1.:
+		var a:=r402_district_image.get_pixelv(lo)
+		m=a*(1.-frac.x-frac.y)+b*frac.x+c*frac.y
+	else:
+		var d:=r402_district_image.get_pixelv(lo+Vector2i.ONE)
+		m=d*(frac.x+frac.y-1.)+b*(1.-frac.y)+c*(1.-frac.x)
+	return Vector2(m.r,m.g)
 
 func static_masks():
 	mask_valid=false;home_radii.clear();source_manifest_sha="";source_layout_id="";mask_error=""
@@ -215,6 +312,9 @@ func exact_road_profile(map_layout)->bool:
 	return native_r102_road_profile(map_layout) or private_r402_road_profile(map_layout) or (map_layout.mirror_layout_id==ParallelMap.R218_ID and ParallelMap.r218_variant_requested())
 
 func build(map_layout,scale_unit:float)->bool:
+	r402_district_image=null;r402_district_atlas=null;r402_district_axes.clear();r402_district_ready=false;r402_district_pixels=0
+	r402_district_sha="";r402_district_base_sha="";r402_district_legal_sha="";r402_district_road_sha=""
+	r402_district_building=private_r402_road_profile(map_layout)
 	r289_road_image=null;r289_road_atlas=null;r289_road_width=0
 	r331_track_valid=false;r331_primary_writes=0;r331_feeder_writes=0
 	# Exact native R102, already admitted private R402 art, and existing
@@ -229,7 +329,20 @@ func build(map_layout,scale_unit:float)->bool:
 			if not native_r102_road_profile(map_layout) and not private_r402_road_profile(map_layout):return false
 		else:r289_road_image.fill(Color(0.,0.,0.,0.))
 	if not super.build(map_layout,scale_unit):
+		r402_district_building=false;r402_district_image=null;r402_district_axes.clear()
 		r289_road_image=null;r289_road_width=0;return false
+	r402_district_building=false
+	if r402_district_image!=null and r402_district_pixels==R402_DISTRICT_WIDTH*R402_DISTRICT_WIDTH and r402_district_axes.size()==6 and r289_road_image!=null:
+		# Hash fixed generated data and old bound atlas/roads once,
+		# sequentially. No per-frame readback/GPU transfer.
+		r402_district_sha=_r402_district_hash(r402_district_image)
+		r402_district_base_sha=_r402_district_hash(image)
+		r402_district_legal_sha=_r402_district_hash(exact_cpu_legal_image)
+		r402_district_road_sha=_r402_district_hash(r289_road_image)
+		if [r402_district_sha,r402_district_base_sha,r402_district_legal_sha,r402_district_road_sha].all(func(x):return x.length()==64):
+			r402_district_atlas=ImageTexture.create_from_image(r402_district_image)
+			r402_district_ready=r402_district_atlas!=null and r402_district_atlas.get_size()==Vector2(R402_DISTRICT_WIDTH,R402_DISTRICT_WIDTH) and r402_district_atlas.get_format()==Image.FORMAT_RG8
+	if not r402_district_ready:r402_district_image=null;r402_district_atlas=null;r402_district_axes.clear()
 	if r289_road_image!=null:
 		r289_road_atlas=ImageTexture.create_from_image(r289_road_image)
 		if r289_road_atlas==null or r289_road_atlas.get_size()!=Vector2(r289_road_width,r289_road_width):

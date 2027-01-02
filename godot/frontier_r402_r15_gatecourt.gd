@@ -2,12 +2,15 @@ extends RefCounted
 ## Exact earlier authored V16 gatecourt, isolated R402 own visual. Original
 ## R102 60-cell reserve + query + camera remain unchanged. No new assets.
 const Gateway=preload("res://frontier_v16_crossroads_warden_gatecourt.gd")
+const SlateDensity=preload("res://frontier_r402_r15_slate_density.gdshader")
 const SCALE:=.80
 const EXPECTED={"Stone":4264,"Stone_Trim":1361,"Roof_Slate":86,"Door_Wood":68,"Iron":52,"Void":1248,"Banner_Red":1,"Window_Dark":144,"Castle_Stone":160,"Castle_Dark":448,"modular_fort_01_wall_1":736,"modular_fort_01_trim_1":2328}
 const STONE_ROLES=["Stone","Stone_Trim","Castle_Stone","Castle_Dark","modular_fort_01_wall_1","modular_fort_01_trim_1"]
 const ROOF_KEYS=["roof_diff","roof_normal","roof_arm"]
 const TOTAL:=10896
 var visual:MeshInstance3D
+var roof_density:ShaderMaterial
+var roof_density_reason:=""
 var old_rows:Array[Dictionary]=[]
 var materials:Array[Material]=[]
 var model_id:int=0
@@ -25,7 +28,7 @@ func retire():
 		if is_instance_valid(n) and n.mesh==row.mesh:
 			n.layers=row.layers;n.cast_shadow=row.shadow
 	if is_instance_valid(visual):visual.free()
-	visual=null;old_rows.clear();materials.clear();model_id=0;tested_points=0;actual_roles.clear()
+	visual=null;roof_density=null;roof_density_reason="";old_rows.clear();materials.clear();model_id=0;tested_points=0;actual_roles.clear()
 
 func reset():
 	retire();failure=""
@@ -55,6 +58,9 @@ func current(v,k)->bool:
 	for i:int in materials.size():
 		if visual.get_active_material(i)!=materials[i]:return false
 		var role:String=visual.mesh.surface_get_material(i).resource_name
+		if role=="Roof_Slate" and roof_density!=null:
+			if materials[i]!=roof_density or roof_density.shader!=SlateDensity or roof_density.get_shader_parameter("slate_diff")!=k.r351_materials.roof_textures.get("roof_diff") or roof_density.get_shader_parameter("slate_normal")!=k.r351_materials.roof_textures.get("roof_normal") or roof_density.get_shader_parameter("slate_arm")!=k.r351_materials.roof_textures.get("roof_arm"):return false
+			continue
 		var m:=materials[i] as StandardMaterial3D
 		if m==null:return false
 		if role in STONE_ROLES and (m.albedo_texture!=dressed.albedo_texture or m.normal_texture!=dressed.normal_texture or m.ao_texture!=dressed.ao_texture or m.roughness_texture!=m.ao_texture or not m.normal_enabled or not m.ao_enabled or not m.uv1_world_triplanar):return false
@@ -113,6 +119,34 @@ func _roof_material(base:StandardMaterial3D,textures:Dictionary)->StandardMateri
 	m.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
 	return m
 
+# No new surface/geometry. Verify exact imported roof role and all three
+# spatially separate source roof parts before choosing vertex-only UV density.
+func _calibrated_roof(mesh:Mesh,slot:int,textures:Dictionary)->ShaderMaterial:
+	var a:Array=mesh.surface_get_arrays(slot)
+	var idx:PackedInt32Array=a[Mesh.ARRAY_INDEX]
+	var p:PackedVector3Array=a[Mesh.ARRAY_VERTEX]
+	var uv:PackedVector2Array=a[Mesh.ARRAY_TEX_UV]
+	var n:PackedVector3Array=a[Mesh.ARRAY_NORMAL]
+	if not a[Mesh.ARRAY_TANGENT] is PackedFloat32Array or a[Mesh.ARRAY_TANGENT].size()!=p.size()*4 or uv.size()!=p.size() or n.size()!=p.size() or idx.size()!=86*3:
+		roof_density_reason="exact imported source tangents/UV/triangle count held";return null
+	var counts:Dictionary={"hall":0,"west":0,"east":0}
+	for i:int in range(0,idx.size(),3):
+		var kind:String=""
+		for k:int in 3:
+			var vi:int=idx[i+k]
+			if vi<0 or vi>=p.size() or not uv[vi].is_finite():roof_density_reason="exact roof UV/index held";return null
+			var q:Vector3=p[vi]
+			var part:String="hall" if q.z<=.069 else ("west" if q.z>=.197 and q.x< -1.374 else ("east" if q.z>=.197 and q.x>1.374 else ""))
+			if part.is_empty() or (not kind.is_empty() and part!=kind):roof_density_reason="source roof part seam crossed";return null
+			kind=part
+		counts[kind]+=1
+	if counts!={"hall":6,"west":40,"east":40}:roof_density_reason="exact separate roof role counts held";return null
+	var m:=ShaderMaterial.new();m.shader=SlateDensity
+	m.set_shader_parameter("slate_diff",textures.roof_diff)
+	m.set_shader_parameter("slate_normal",textures.roof_normal)
+	m.set_shader_parameter("slate_arm",textures.roof_arm)
+	roof_density_reason="";return m
+
 func tick(v,k)->bool:
 	if is_instance_valid(visual):
 		if not current(v,k):retire()
@@ -144,7 +178,9 @@ func tick(v,k)->bool:
 		var base:=mesh.surface_get_material(i) as StandardMaterial3D
 		var chosen:Material=base
 		if base.resource_name in STONE_ROLES:chosen=_stone_material(base,dressed)
-		elif base.resource_name=="Roof_Slate":chosen=_roof_material(base,k.r351_materials.roof_textures)
+		elif base.resource_name=="Roof_Slate":
+			roof_density=_calibrated_roof(mesh,i,k.r351_materials.roof_textures)
+			chosen=roof_density if roof_density!=null else _roof_material(base,k.r351_materials.roof_textures)
 		if chosen==null:return hold("actual gatecourt material held")
 		visual.set_surface_override_material(i,chosen);materials.append(chosen)
 		if visual.get_active_material(i)!=chosen:return hold("actual gatecourt material assignment held")
@@ -158,4 +194,4 @@ func tick(v,k)->bool:
 
 func receipt(v,k)->Dictionary:
 	var ok:bool=current(v,k)
-	return {"schema":"vc-r402-r15-gatecourt-private/1","actual_visible_composition":ok,"actual_source_v16_gatecourt":ok,"actual_triangles":TOTAL if ok else 0,"actual_gpu_lod_claim":false,"actual_surfaces":12 if ok else 0,"actual_role_counts":actual_roles.duplicate() if ok else {},"actual_uniform_scale":SCALE if ok else 0.,"actual_local_bounds_size":[4.496,3.28,3.444] if ok else [],"actual_unique_projected_vertex_checks":tested_points if ok else 0,"actual_existing_2k_masonry":[2048,2048,2048] if ok else [],"actual_existing_2k_slate":[2048,2048,2048] if ok else [],"actual_original_query_triangles":8570 if ok else 0,"actual_old_query_unchanged":ok,"actual_original_render_shell_retired":ok,"actual_current_footprint_verified":ok,"raw_continuous_pick_evidence_sha256":raw_proof_sha,"raw_continuous_head_evidence_sha256":head_proof_sha,"source_error":failure,"actual_raster_verified":false,"phone_verified":false}
+	return {"schema":"vc-r402-r15-gatecourt-private/1","actual_visible_composition":ok,"actual_source_v16_gatecourt":ok,"actual_triangles":TOTAL if ok else 0,"actual_gpu_lod_claim":false,"actual_surfaces":12 if ok else 0,"actual_role_counts":actual_roles.duplicate() if ok else {},"actual_uniform_scale":SCALE if ok else 0.,"actual_local_bounds_size":[4.496,3.28,3.444] if ok else [],"actual_unique_projected_vertex_checks":tested_points if ok else 0,"actual_existing_2k_masonry":[2048,2048,2048] if ok else [],"actual_existing_2k_slate":[2048,2048,2048] if ok else [],"actual_slate_density_calibrated":ok and roof_density!=null,"actual_slate_uv_scales":[.30,.15] if ok and roof_density!=null else [],"actual_slate_part_triangle_counts":[6,40,40] if ok and roof_density!=null else [],"actual_slate_source_tangent_frame":ok and roof_density!=null,"roof_density_reason":roof_density_reason,"actual_original_query_triangles":8570 if ok else 0,"actual_old_query_unchanged":ok,"actual_original_render_shell_retired":ok,"actual_current_footprint_verified":ok,"raw_continuous_pick_evidence_sha256":raw_proof_sha,"raw_continuous_head_evidence_sha256":head_proof_sha,"source_error":failure,"actual_raster_verified":false,"phone_verified":false}

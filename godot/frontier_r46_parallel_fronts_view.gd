@@ -52,8 +52,9 @@ var r142_light_environment:WorldEnvironment
 var r142_light_light_prior:Dictionary={}
 var r142_light_light_model:int=0
 var r142_light_light_reason:="not_attempted"
+var r142_light_private_balanced:=false
 func _r142_light_reset_lighting():
-	r142_light_sun=null;r142_light_environment=null;r142_light_light_prior.clear();r142_light_light_model=0;r142_light_light_reason="not_attempted"
+	r142_light_sun=null;r142_light_environment=null;r142_light_light_prior.clear();r142_light_light_model=0;r142_light_light_reason="not_attempted";r142_light_private_balanced=false
 func _r142_light_sample_lighting(sun:DirectionalLight3D,holder:WorldEnvironment)->Dictionary:
 	if not is_instance_valid(sun) or not is_instance_valid(holder) or holder.environment==null:return {}
 	var env:Environment=holder.environment
@@ -77,11 +78,14 @@ func _r142_light_apply_lighting()->void:
 	# comes across the visible scene for legible lateral cast shadows.
 	r142_light_light_prior=_r142_light_sample_lighting(sun,holder)
 	var old_mask:int=sun.light_cull_mask
+	# Exact already held private Web R402 only. Preserve the physical
+	# key direction, shadows, caster set, cascade and terrain.
+	r142_light_private_balanced=OS.has_feature("web") and r402_web_route_gate_valid(true)
 	env.ambient_light_color=Color("#b8c1c6")
-	env.ambient_light_energy=.49
+	env.ambient_light_energy=.64 if r142_light_private_balanced else .49
 	sun.rotation_degrees=Vector3(-47.,40.,0.)
-	sun.light_color=Color("#ffe5c9")
-	sun.light_energy=1.15
+	sun.light_color=Color("#fff0df") if r142_light_private_balanced else Color("#ffe5c9")
+	sun.light_energy=.94 if r142_light_private_balanced else 1.15
 	# Two real shadow cascades instead of the prior four. Keep the original
 	# 100m range/fade/blend/cull mask so far-zoom range doesn't regress.
 	sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
@@ -95,7 +99,7 @@ func _r142_light_apply_lighting()->void:
 func _r142_light_current_lighting_receipt()->Dictionary:
 	var known:bool=ParallelScope.active_view(self) and sim.get_instance_id()==r142_light_light_model and is_instance_valid(r142_light_sun) and is_instance_valid(r142_light_environment) and r142_light_sun.get_parent()==world and r142_light_environment.get_parent()==world
 	var actual:Dictionary=_r142_light_sample_lighting(r142_light_sun,r142_light_environment) if known else {}
-	var active:bool=known and not actual.is_empty() and r142_light_sun.shadow_enabled and r142_light_sun.rotation_degrees.is_equal_approx(Vector3(-47.,40.,0.)) and r142_light_sun.light_color.is_equal_approx(Color("#ffe5c9")) and is_equal_approx(r142_light_sun.light_energy,1.15) and r142_light_environment.environment.ambient_light_color.is_equal_approx(Color("#b8c1c6")) and is_equal_approx(r142_light_environment.environment.ambient_light_energy,.49) and r142_light_sun.directional_shadow_mode==DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS and is_equal_approx(r142_light_sun.directional_shadow_split_1,.36) and is_equal_approx(r142_light_sun.directional_shadow_max_distance,float(r142_light_light_prior.get("shadow_max_distance",-1.))) and r142_light_sun.light_cull_mask==int(r142_light_light_prior.get("light_cull_mask",-1))
+	var active:bool=known and not actual.is_empty() and r142_light_sun.shadow_enabled and r142_light_sun.rotation_degrees.is_equal_approx(Vector3(-47.,40.,0.)) and r142_light_sun.light_color.is_equal_approx(Color("#fff0df") if r142_light_private_balanced else Color("#ffe5c9")) and is_equal_approx(r142_light_sun.light_energy,.94 if r142_light_private_balanced else 1.15) and r142_light_environment.environment.ambient_light_color.is_equal_approx(Color("#b8c1c6")) and is_equal_approx(r142_light_environment.environment.ambient_light_energy,.64 if r142_light_private_balanced else .49) and r142_light_sun.directional_shadow_mode==DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS and is_equal_approx(r142_light_sun.directional_shadow_split_1,.36) and is_equal_approx(r142_light_sun.directional_shadow_max_distance,float(r142_light_light_prior.get("shadow_max_distance",-1.))) and r142_light_sun.light_cull_mask==int(r142_light_light_prior.get("light_cull_mask",-1))
 	var screen_shadow:Array=[]
 	if active and is_instance_valid(camera):
 		var ray:Vector3=-r142_light_sun.global_transform.basis.z.normalized()
@@ -104,7 +108,7 @@ func _r142_light_current_lighting_receipt()->Dictionary:
 			var center:Vector3=focus
 			var shadow_delta:Vector2=camera.unproject_position(center+offset)-camera.unproject_position(center)
 			screen_shadow=[shadow_delta.x,shadow_delta.y]
-	return {"schema":R142_LIGHTING_PROFILE,"actual_current_light_properties_bound":active,"actual_live_light":actual,"actual_prior_light":r142_light_light_prior.duplicate(true),"actual_model_instance":str(r142_light_light_model) if known else null,"actual_ground_shadow_projection_per_world_height_logical_px":screen_shadow,"actual_projection_only_not_raster":true,"reason":r142_light_light_reason,"added_light_count":0,"changed_native_visibility_or_caster_set":false,"actual_raster_verified":false,"physical_phone_verified":false}
+	return {"schema":R142_LIGHTING_PROFILE,"actual_current_light_properties_bound":active,"private_r402_balanced_photometric":active and r142_light_private_balanced and r402_web_route_gate_valid(false),"actual_live_light":actual,"actual_prior_light":r142_light_light_prior.duplicate(true),"actual_model_instance":str(r142_light_light_model) if known else null,"actual_ground_shadow_projection_per_world_height_logical_px":screen_shadow,"actual_projection_only_not_raster":true,"reason":r142_light_light_reason,"added_light_count":0,"changed_native_visibility_or_caster_set":false,"actual_raster_verified":false,"physical_phone_verified":false}
 
 
 var title_new:Button

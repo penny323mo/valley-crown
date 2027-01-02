@@ -40,6 +40,10 @@ class ModeAtlas extends Control:
 	var authored_positions:Array=[]
 	var authored_flags:Array=[]
 	var chart_detail:=false
+	var r455_routes:Array=[]
+	var r455_ridge_segments:PackedVector2Array=PackedVector2Array()
+	var r455_ridge_count:=0
+	var r455_route_point_count:=0
 	func _draw():
 		var r:=Rect2(Vector2(5,4),size-Vector2(10,8))
 		if r.size.x<25. or r.size.y<20.:return
@@ -54,8 +58,18 @@ class ModeAtlas extends Control:
 				poly.append(c+Vector2(cos(q),sin(q))*factor)
 		else:
 			for v:Vector2 in [Vector2(-1,-1),Vector2(1,-1),Vector2(1,1),Vector2(-1,1)]:poly.append(c+v*factor)
-		if chart_detail:draw_rect(r,Color("#101b17dc"))
-		draw_colored_polygon(poly,Color("#293e30"))
+		var terrain_chart:bool=chart_detail and r455_routes.size()==18 and r455_ridge_count==2164 and not r455_ridge_segments.is_empty()
+		if chart_detail and not terrain_chart:draw_rect(r,Color("#101b17dc"))
+		draw_colored_polygon(poly,Color("#293e30ef") if terrain_chart else Color("#293e30"))
+		if terrain_chart:
+			# Exact contiguous ridge rows, not fabricated contour scenery.
+			var ridges:=PackedVector2Array()
+			for q:Vector2 in r455_ridge_segments:ridges.append(c+q*factor)
+			draw_multiline(ridges,Color("#0c1b15"),maxf(1.2,factor/168.),true)
+			for route:Dictionary in r455_routes:
+				var points:=PackedVector2Array()
+				for q:Vector2 in route.points:points.append(c+q*factor)
+				draw_polyline(points,Color("#8dc1c4b8") if route.team==0 else Color("#d99b87b8"),1.75,true)
 		poly.append(poly[0]);draw_polyline(poly,Color("#a18a55"),1.5,true)
 		var radius:float=clampf(factor*.10,2.2,9. if chart_detail else 5.)
 		if authored_positions.size()==seat_count:
@@ -114,6 +128,70 @@ func _r313_map_hold(reason:String)->Dictionary:
 	r313_map_source_reason=reason
 	return {}
 
+# The already pinned static R102 map has physically solid ridge cells
+# and eighteen actual authored walkable lanes. This chart shows only
+# those source points, not an unverified live render or hidden match.
+func _r455_chart_point(cell:Vector2i)->Vector2:
+	return Vector2(float(cell.x)+float(cell.y)*.5,float(cell.y)*.8660254)/168.
+
+func _r455_chart_distance(cell:Vector2i)->int:
+	return maxi(maxi(absi(cell.x),absi(cell.y)),absi(cell.x+cell.y))
+
+func _r455_chart_data(raw:Dictionary)->Dictionary:
+	var router:Node=_router()
+	if not OS.has_feature("web") or not is_instance_valid(router) or not router.has_method("r402_private_six_requested") or not bool(router.call("r402_private_six_requested")) or r313_map_source_path!="res://candidate-layout-balanced-r102.json" or not r313_map_digest_verified or not r306_map_source_authenticated:return {}
+	if not raw.get("terrain_ridge_cells") is Array or raw.terrain_ridge_cells.size()!=2164:return {}
+	var ridges:Dictionary={}
+	var ridge_rows:Dictionary={}
+	for point:Variant in raw.terrain_ridge_cells:
+		if not _r313_cell(point):return {}
+		var cell:=Vector2i(int(point[0]),int(point[1]))
+		if _r455_chart_distance(cell)>=168 or ridges.has(cell):return {}
+		ridges[cell]=true
+		if not ridge_rows.has(cell.y):ridge_rows[cell.y]=[]
+		ridge_rows[cell.y].append(cell.x)
+	var flags:Dictionary={}
+	for point:Array in raw.flags:flags[Vector2i(int(point[0]),int(point[1]))]=true
+	var routes:Array=[]
+	var total_points:=0
+	for row:Dictionary in raw.seats:
+		if not _r313_cell(row.get("entry")) or not row.get("routes") is Array or row.routes.size()!=3:return {}
+		var entry:=Vector2i(int(row.entry[0]),int(row.entry[1]))
+		for lane:Variant in row.routes:
+			if not lane is Array or lane.size()<2 or lane.size()>337:return {}
+			var points:=PackedVector2Array()
+			var prior:=entry
+			var prior_step:=Vector2i.ZERO
+			for i:int in lane.size():
+				var point:Variant=lane[i]
+				if not _r313_cell(point):return {}
+				var cell:=Vector2i(int(point[0]),int(point[1]))
+				if ridges.has(cell) or (i==0 and cell!=entry) or (i>0 and _r455_chart_distance(cell-prior)!=1):return {}
+				if i==0:points.append(_r455_chart_point(cell))
+				elif i==1:prior_step=cell-prior
+				elif cell-prior!=prior_step:
+					points.append(_r455_chart_point(prior))
+					prior_step=cell-prior
+				prior=cell
+			if not flags.has(prior):return {}
+			points.append(_r455_chart_point(prior))
+			total_points+=lane.size()
+			routes.append({"team":int(row.team),"points":points})
+	if routes.size()!=18 or total_points!=1104:return {}
+	# Collapse only exact contiguous same-row ridge cells; no convex hull
+	# approximation across gaps, and no combination of distinct ridges.
+	var segments:=PackedVector2Array()
+	var keys:Array=ridge_rows.keys();keys.sort()
+	for y:int in keys:
+		var xs:Array=ridge_rows[y];xs.sort()
+		var first:int=xs[0];var last:=first
+		for i:int in range(1,xs.size()+1):
+			if i<xs.size() and int(xs[i])==last+1:last=int(xs[i]);continue
+			segments.append(_r455_chart_point(Vector2i(first,y))-Vector2(.5/168.,0.))
+			segments.append(_r455_chart_point(Vector2i(last,y))+Vector2(.5/168.,0.))
+			if i<xs.size():first=int(xs[i]);last=first
+	return {"routes":routes,"ridge_segments":segments,"ridge_cells":ridges.size(),"route_points":total_points}
+
 func _r306_map_data()->Dictionary:
 	r306_map_source_authenticated=false
 	r313_map_source_reason="not_read"
@@ -160,7 +238,7 @@ func _r306_map_data()->Dictionary:
 	r313_map_flag_count=flags.size()
 	r306_map_source_authenticated=true
 	r313_map_source_reason="exact_source_verified"
-	return {"positions":positions,"flags":flags}
+	return {"positions":positions,"flags":flags,"r455_chart":_r455_chart_data(raw)}
 
 # Separate authenticated large-map static schematic. No live state, no
 # substitute of old 337 map or synthetic authored positions.
@@ -258,8 +336,12 @@ func _refresh_selected_chart():
 	selected_chart.hex_shape=source.hex_shape
 	selected_chart.authored_positions=source.authored_positions.duplicate(true)
 	selected_chart.authored_flags=source.authored_flags.duplicate()
+	selected_chart.r455_routes=source.r455_routes
+	selected_chart.r455_ridge_segments=source.r455_ridge_segments
+	selected_chart.r455_ridge_count=source.r455_ridge_count
+	selected_chart.r455_route_point_count=source.r455_route_point_count
 	selected_chart.queue_redraw()
-	selected_caption.text="%d 格 · 主城與據點示意"%rows[chosen].width
+	selected_caption.text="%d 格 · 地形路線示意"%rows[chosen].width if selected_chart.r455_routes.size()==18 and selected_chart.r455_ridge_count==2164 else "%d 格 · 主城與據點示意"%rows[chosen].width
 	if source.authored_positions.size()!=source.seat_count:hide_selected_chart()
 
 # Only a roomy native command-rail region; no squeeze of existing touch
@@ -314,6 +396,9 @@ func _r306_mount_cards(t):
 			var square:=_square_atlas_data(count)
 			if not square.is_empty():atlas.authored_positions=square.positions;atlas.authored_flags=square.flags
 		if count in [6,PRACTICE_MODE] and r306_map_source_authenticated:atlas.authored_positions=map_data.positions;atlas.authored_flags=map_data.flags
+		if count==6 and not map_data.get("r455_chart",{}).is_empty():
+			var chart:Dictionary=map_data.r455_chart
+			atlas.r455_routes=chart.routes;atlas.r455_ridge_segments=chart.ridge_segments;atlas.r455_ridge_count=chart.ridge_cells;atlas.r455_route_point_count=chart.route_points
 		if count in [LARGE_MODE,LARGE_SAVE_MODE] and large_map_authenticated:atlas.authored_positions=large_data.positions;atlas.authored_flags=large_data.flags
 		card.add_child(atlas);r306_atlas[count]=atlas
 		var name:String="較慢擴張・獨立存檔" if count==PRACTICE_MODE else ("私人原生 · 大型 3 對 3" if count in [LARGE_MODE,LARGE_SAVE_MODE] else ("雙人木材前線" if count==2 else ("四人木材前線" if count==4 else ("均衡鐵礦前線" if rows.has(6) and rows[6].geometry=="v218_parallel_fronts_equal_service_geometry_v1" else "六人平行前線"))))
@@ -831,4 +916,4 @@ func receipt()->Dictionary:
 			if not is_instance_valid(b) or not b.is_visible_in_tree():continue
 			var r:Rect2=b.get_global_rect()
 			visible.append({"count":rows[n].count,"mode_key":n,"rect":[r.position.x,r.position.y,r.size.x,r.size.y],"enabled":not b.disabled,"actual_selected":b.button_pressed,"actual_pressed_connections":b.pressed.get_connections().size()})
-	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":int(rows[chosen].count) if rows.has(chosen) else chosen,"actual_selected_mode":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":int(rows[last_dispatch_count].count) if rows.has(last_dispatch_count) else last_dispatch_count,"actual_last_request_mode":last_dispatch_count,"large_static_map_authenticated":large_map_authenticated,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r318_native_command_rail":r318_rail_active,"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r323_actual_atlas_layout":r323_atlas_geometry.duplicate(true),"r306_actual_raster_verified":false,"r414_selected_chart":{"actual_visible":is_instance_valid(selected_chart) and selected_chart.is_visible_in_tree(),"actual_mode":chosen,"actual_keep_count":selected_chart.authored_positions.size() if is_instance_valid(selected_chart) else 0,"actual_flag_count":selected_chart.authored_flags.size() if is_instance_valid(selected_chart) else 0,"actual_rect":str(selected_chart.get_global_rect()) if is_instance_valid(selected_chart) else ""}}
+	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":int(rows[chosen].count) if rows.has(chosen) else chosen,"actual_selected_mode":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":int(rows[last_dispatch_count].count) if rows.has(last_dispatch_count) else last_dispatch_count,"actual_last_request_mode":last_dispatch_count,"large_static_map_authenticated":large_map_authenticated,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r318_native_command_rail":r318_rail_active,"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r323_actual_atlas_layout":r323_atlas_geometry.duplicate(true),"r306_actual_raster_verified":false,"r414_selected_chart":{"actual_visible":is_instance_valid(selected_chart) and selected_chart.is_visible_in_tree(),"actual_mode":chosen,"actual_keep_count":selected_chart.authored_positions.size() if is_instance_valid(selected_chart) else 0,"actual_flag_count":selected_chart.authored_flags.size() if is_instance_valid(selected_chart) else 0,"r455_authored_route_count":selected_chart.r455_routes.size() if is_instance_valid(selected_chart) else 0,"r455_authored_route_point_count":selected_chart.r455_route_point_count if is_instance_valid(selected_chart) else 0,"r455_authored_ridge_cell_count":selected_chart.r455_ridge_count if is_instance_valid(selected_chart) else 0,"r455_exact_ridge_row_segment_count":selected_chart.r455_ridge_segments.size()/2 if is_instance_valid(selected_chart) else 0,"r455_actual_caption":selected_caption.text if is_instance_valid(selected_caption) else "","actual_rect":str(selected_chart.get_global_rect()) if is_instance_valid(selected_chart) else ""}}

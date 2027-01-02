@@ -24,6 +24,10 @@ uniform bool r331_authored_tracks=false;
 // R366: calibrated original scan reflectance at close gameplay camera,
 // not high-frequency noise, upscaled terrain or a new terrain authority.
 uniform bool r366_six_scan_relief=false;
+// Separate R402 current-visible visual district coefficients. Existing
+// macro B/A and every road/legal/sight sampler remain original.
+uniform bool r402_macro_districts=false;
+uniform sampler2D r402_district_mask : filter_nearest, repeat_disable;
 uniform sampler2D r289_road_coverage : filter_linear, repeat_disable;
 uniform sampler2D r82_leaf_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D r82_track_normal : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -393,6 +397,59 @@ float r101_decor_interior(vec2 p,vec2 c){
  float sd=min(edge.x,edge.y)>.001?r101_decor_cell(c+step_dir):1.;
  return (1.-edge.x*(1.-sx))*(1.-edge.y*(1.-sy))*(1.-min(edge.x,edge.y)*(1.-sd));
 }
+// Axial center lattice is equilateral. Barycentric triangle sampling
+// preserves the real R102 reflected basis and avoids square-raster seams.
+// These weights are public, visual-only; no hidden stock or terrain input.
+vec2 r402_district_weight(vec2 p) {
+ vec2 w=p/cell_size;
+ float r=w.y/.8660254037844386;
+ vec2 uv=vec2(w.x-.5*r,r)+atlas_radius;
+ ivec2 lo=ivec2(floor(uv));
+ if(any(lessThan(lo,ivec2(0))) || any(greaterThanEqual(lo,ivec2(int(atlas_radius*2.)))))return vec2(0.);
+ vec2 f=fract(uv);
+ vec2 b=texelFetch(r402_district_mask,lo+ivec2(1,0),0).rg;
+ vec2 c=texelFetch(r402_district_mask,lo+ivec2(0,1),0).rg;
+ if(f.x+f.y<=1.){
+  vec2 a=texelFetch(r402_district_mask,lo,0).rg;
+  return a*(1.-f.x-f.y)+b*f.x+c*f.y;
+ }
+ vec2 d=texelFetch(r402_district_mask,lo+ivec2(1,1),0).rg;
+ return d*(f.x+f.y-1.)+b*(1.-f.y)+c*(1.-f.x);
+}
+// R402 only: feather INWARD from actual current legal turf edges.
+// The outer hard gate stays untouched. A non-current neighbour is
+// always treated as excluded BEFORE its legal mask can be sampled.
+// Six equilateral Voronoi faces, not square or axial-grid box faces.
+float r402_district_turf_neighbor(vec2 c) {
+ if(any(greaterThan(abs(c),vec2(atlas_radius))) || abs(c.x+c.y)>=atlas_radius)return 0.;
+ ivec2 ix=ivec2(c+atlas_radius);
+ if(texelFetch(sight_cells,ix,0).r<.75)return 0.;
+ float legal=texelFetch(civic_legal,ix,0).r;
+ if(legal<.25 || legal>=.75)return 0.;
+ if(realm_paid_workcourt && texelFetch(paid_court_authority,ix,0).r>.5)return 0.;
+ return 1.;
+}
+float r402_district_inward_hex(vec2 p,vec2 c) {
+ vec2 center=vec2(c.x+.5*c.y,c.y*.8660254037844386)*cell_size;
+ vec2 off=(p-center)/cell_size;
+ float fade=1.;
+ for(int i=0;i<6;i++){
+  vec2 d=vec2(1.,0.);
+  if(i==1)d=vec2(0.,1.);
+  if(i==2)d=vec2(-1.,1.);
+  if(i==3)d=vec2(-1.,0.);
+  if(i==4)d=vec2(0.,-1.);
+  if(i==5)d=vec2(1.,-1.);
+  vec2 axis=vec2(d.x+.5*d.y,d.y*.8660254037844386);
+  float inward=.5-dot(off,axis);
+  // Skip interior faces. Zero weight at an excluded boundary exactly,
+  // full at .48 cell inward; never extend into a blocked/road/fog cell.
+  if(inward>=.48)continue;
+  if(r402_district_turf_neighbor(c+d)<.5)
+   fade=min(fade,smoothstep(0.,.48,inward));
+ }
+ return fade;
+}
 vec3 photographed_meadow(vec2 p,vec3 original,float grain,vec2 surface_dx,vec2 surface_dy) {
 	vec2 world_uv=(p/cell_size+atlas_radius+.5)/(2.*atlas_radius+1.);
 	vec2 cell=local_grid(p);
@@ -567,6 +624,39 @@ vec3 photographed_meadow(vec2 p,vec3 original,float grain,vec2 surface_dx,vec2 s
    vec3 stone_scan=grit*vec3(.75,.75,.69);
    composed=mix(composed,mix(composed,leaf_scan,.48),leaf_patch*.48);
    composed=mix(composed,mix(vec3(.40,.37,.285),stone_scan,.60),grit_patch*.42);
+  }
+
+  // Contiguous public seat-local meadow ecology. Use existing genuine
+  // 2K scan reflectance and normal, retain exact ground mesh and masks.
+  // Closed/remembered/staff terrain never samples this extra texture.
+  if(r402_macro_districts && r366_six_scan_relief && r331_authored_tracks &&
+      fog_enabled && !staff_overview && sight_at(p)>=.75 && legal>=.25 && legal<.75 &&
+      (!realm_paid_workcourt || texelFetch(paid_court_authority,ivec2(cell+atlas_radius),0).r<.5)){
+   vec2 district=r402_district_weight(p);
+   // Feather only the material at existing road/verge. No path
+   // coverage, cart wear, legal cell or source normal is changed.
+   float road=max(max(r331_route.r,r331_route.g),max(r331_route.b,r331_route.a));
+   float turf=1.-smoothstep(.01,.25,road);
+   float lush_weight=smoothstep(.20,.85,district.r)*turf;
+   float dry_weight=smoothstep(.20,.85,district.g)*(1.-lush_weight*.70)*turf;
+   // At actual geometric hex faces, existing excluded terrain keeps
+   // original reflectance. Fade only current legal side; no hidden
+   // neighbour can influence it except by being treated as excluded.
+   if(max(lush_weight,dry_weight)>.001){
+    float interior=r402_district_inward_hex(p,cell);
+    lush_weight*=interior;
+    dry_weight*=interior;
+   }
+   float actual_macro=clamp(broad_lum/.510,.78,1.22);
+   float actual_leaf=clamp(lum/.510,.76,1.25);
+   float lightness=mix(1.,actual_macro,.65)*mix(1.,actual_leaf,.57);
+   vec3 actual_chroma=clamp((photo/source_mean)/max(actual_leaf,.45),vec3(.90),vec3(1.10));
+   // Lush shaded grass, weathered dry grass, not artificial forest,
+   // farm rows, bare dirt or resources. Same fine scan normal.
+   vec3 lush_scan=vec3(.244,.337,.192)*lightness*mix(vec3(1.),actual_chroma,.50);
+   vec3 dry_scan=vec3(.414,.395,.251)*lightness*mix(vec3(1.),actual_chroma,.60);
+   composed=mix(composed,lush_scan,lush_weight*.75);
+   composed=mix(composed,dry_scan,dry_weight*.75);
   }
   field=mix(field,composed,.86);
  }
