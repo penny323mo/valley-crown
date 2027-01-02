@@ -42,6 +42,15 @@ var global_idle_button:Button
 var global_idle_cycle:=-1
 var global_idle_receipt:Dictionary={}
 var army_button:Button
+# Exact private 4P GUI release, separate from the existing R119 worker token.
+var four_army_press_token:int=0
+var four_army_press_model:int=0
+var four_army_press_epoch:int=-1
+var four_army_press_active:=false
+var four_army_press_blocked:=false
+var four_army_press_pending:=false
+var four_army_press_geometry:Array=[]
+var four_army_late_mount_attempted:=false
 var control_group_recalls:Array[Button]=[]
 var control_group_stores:Array[Button]=[]
 var control_group_slots:Dictionary={}
@@ -481,7 +490,7 @@ func _r126_actual_command_held(v)->bool:
 	for b:Button in control_group_recalls:
 		if is_instance_valid(b) and b.visible and b.is_pressed():return true
 	if is_instance_valid(global_idle_button) and global_idle_button.visible and global_idle_button.is_pressed():return true
-	if is_instance_valid(army_button) and army_button.visible and army_button.is_pressed():return true
+	if is_instance_valid(army_button) and army_button.visible and (army_button.is_pressed() or (_private_four_worker_admitted(v) and (four_army_press_active or four_army_press_pending))):return true
 	# Root passive observation can freeze layout before Godot GUI dispatch
 	# establishes BaseButton.is_pressed; it never replaces actual input.
 	if is_instance_valid(v.r123_command_trace) and v.r123_command_trace.layout_held(v):return true
@@ -507,6 +516,18 @@ func reflow(v):
 	# reduced touch-target claim or a negative/off-screen control rect.
 	touch_reference_hold=desired_target>minf(safe.size.x,safe.size.y)
 	var target:=minf(desired_target,floorf(minf(safe.size.x,safe.size.y)))
+	# R51 builds HUD while process is deliberately held. Exact private
+	# route admission only becomes true after ordinary startup release.
+	# Mount its existing native shortcut once on the actual live reflow,
+	# never during raw/world input or on an old/alternate route.
+	if not is_instance_valid(army_button) and not four_army_late_mount_attempted and _private_four_worker_admitted(v) and v.r_touch_raw_ids.is_empty() and v.touch.positions.is_empty() and is_instance_valid(status_row):
+		four_army_late_mount_attempted=true
+		_mount_army_shortcut(v)
+		if is_instance_valid(army_button):
+			army_button.minimum_size_changed.connect(_request_reflow,CONNECT_DEFERRED)
+			# Existing refresh target may already be cached; size this new
+			# native button explicitly before normal top-layout calculation.
+			_button_touch(army_button,target)
 	if not is_equal_approx(touch_min,target):
 		touch_min=target
 		for b:Button in [home,menu,pause,expand,worker_button]:_button_touch(b,target)
@@ -819,10 +840,10 @@ func _locate_global_idle():
 
 
 # Explicit one-touch military group selection for the exact active
-# native four product (six opts in with its own identity). No Web or
-# other legacy scenes, roster teleport, order, payment or persistent state.
+# native four product and its exact existing private Web route (six
+# retains its own admission). No legacy scene, teleport/order/payment.
 func _army_shortcut_admitted(v)->bool:
-	return not OS.has_feature("web") and v.get_script().resource_path=="res://frontier_r51_spacing_view.gd" and v._lab_scope() and v.sim.players.size()==4 and v.seat==0
+	return _private_four_worker_admitted(v) or (not OS.has_feature("web") and v.get_script().resource_path=="res://frontier_r51_spacing_view.gd" and v._lab_scope() and v.sim.players.size()==4 and v.seat==0)
 
 func _mount_army_shortcut(v):
 	var exact:Texture2D=load("res://ui/portraits/r93/archer.png") if ResourceLoader.exists("res://ui/portraits/r93/archer.png") else null
@@ -837,10 +858,27 @@ func _mount_army_shortcut(v):
 	army_button.icon=exact
 	army_button.disabled=true
 	army_button.pressed.connect(_select_current_army)
+	if _private_four_worker_admitted(v):
+		army_button.button_down.connect(_four_army_down)
+		army_button.button_up.connect(_four_army_up)
 	status_row.add_child(army_button)
 
+func _four_army_safe()->bool:
+	if not is_instance_valid(army_button) or not army_button.is_visible_in_tree() or not cached_css_measured or not is_instance_valid(root) or root.get_meta("r70_hud_geometry_hold",true):return false
+	var safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
+	var rect:Rect2=army_button.get_global_rect()
+	var clip:Rect2=rect.intersection(safe)
+	var parent:Node=army_button.get_parent()
+	while is_instance_valid(parent):
+		if parent is Control and parent.clip_contents:clip=clip.intersection(parent.get_global_rect())
+		parent=parent.get_parent()
+	if clip!=rect or not safe.encloses(rect) or minf(clip.size.x,clip.size.y)*cached_css_scale<44.-.01:return false
+	for obstacle:Control in [header,nav,pause,map,expand,commands,feedback,worker_button]:
+		if is_instance_valid(obstacle) and obstacle.is_visible_in_tree() and rect.intersects(obstacle.get_global_rect()):return false
+	return true
+
 func _army_scope()->bool:
-	return is_instance_valid(army_button) and army_button.is_visible_in_tree() and is_instance_valid(view) and _army_shortcut_admitted(view) and _worker_scope() and view.get_tree().current_scene==view and view.is_processing() and view.is_processing_unhandled_input() and not view.get_viewport().gui_disable_input
+	return (not _private_four_worker_admitted(view) or _four_army_safe()) and is_instance_valid(army_button) and army_button.is_visible_in_tree() and is_instance_valid(view) and _army_shortcut_admitted(view) and _worker_scope() and view.get_tree().current_scene==view and view.is_processing() and view.is_processing_unhandled_input() and not view.get_viewport().gui_disable_input
 
 func _army_current_ids()->Array[int]:
 	var ids:Array[int]=[]
@@ -860,7 +898,44 @@ func _army_current_ids()->Array[int]:
 		ids.append(id)
 	return ids if ids.size()<=64 else []
 
+func _four_army_geometry()->Array:
+	return [army_button.get_global_rect(),view.get_viewport().get_visible_rect(),army_button.get_parent().get_instance_id()]
+
+func _four_army_down():
+	if not _private_four_worker_admitted(view) or not _army_scope() or army_button.disabled:return
+	var router:Node=view.get_node_or_null("/root/R121NativeMatchRouter")
+	if not is_instance_valid(router):return
+	four_army_press_token+=1
+	four_army_press_model=view.sim.get_instance_id()
+	four_army_press_epoch=router.r122_route_epoch
+	four_army_press_active=true
+	four_army_press_pending=false
+	four_army_press_blocked=view.r_touch_raw_ids.size()>1 or not view.touch.positions.is_empty()
+	four_army_press_geometry=_four_army_geometry()
+
+func _four_army_up():
+	four_army_press_active=false
+
 func _select_current_army():
+	if not _private_four_worker_admitted(view):
+		# A mounted private 4P button must never fall through to immediate
+		# native selection if its exact route becomes invalid mid-touch.
+		if OS.has_feature("web") and is_instance_valid(view) and view.get_script()!=null and view.get_script().resource_path=="res://frontier_r51_spacing_view.gd":return
+		_select_current_army_original()
+		return
+	if not is_instance_valid(army_button) or not _army_scope() or army_button.disabled or not four_army_press_active or four_army_press_pending or four_army_press_blocked or four_army_press_model!=view.sim.get_instance_id() or view.r_touch_raw_ids.size()>1 or four_army_press_geometry!=_four_army_geometry():return
+	four_army_press_pending=true
+	_finish_four_army_pressed.call_deferred(four_army_press_token,four_army_press_model,four_army_press_epoch,army_button.get_instance_id())
+
+func _finish_four_army_pressed(token:int,model:int,epoch:int,button_id:int):
+	if token!=four_army_press_token or not four_army_press_pending:return
+	four_army_press_pending=false
+	if four_army_press_active or four_army_press_blocked or not _private_four_worker_admitted(view) or not _army_scope() or view.sim.get_instance_id()!=model or not is_instance_valid(army_button) or army_button.get_instance_id()!=button_id or army_button.disabled or not view.r_touch_raw_ids.is_empty() or not view.touch.positions.is_empty() or four_army_press_geometry!=_four_army_geometry():return
+	var router:Node=view.get_node_or_null("/root/R121NativeMatchRouter")
+	if not is_instance_valid(router) or router.r122_route_epoch!=epoch:return
+	_select_current_army_original()
+
+func _select_current_army_original():
 	var ids:=_army_current_ids()
 	if ids.is_empty() or army_button.disabled:return
 	var v=view
@@ -969,6 +1044,7 @@ func _four_worker_button_up():
 	four_worker_press_active=false
 
 func observe_private_four_worker_raw(event:InputEventScreenTouch):
+	if (four_army_press_active or four_army_press_pending) and _private_four_worker_admitted(view) and (view.r_touch_raw_ids.size()>1 or event.canceled):four_army_press_blocked=true
 	if (not four_worker_press_active and not four_worker_press_pending) or not _private_four_worker_admitted(view):return
 	if view.r_touch_raw_ids.size()>1 or event.canceled:four_worker_press_blocked=true
 
