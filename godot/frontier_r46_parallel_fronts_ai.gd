@@ -88,6 +88,7 @@ var r102_reform_visited:Dictionary={}
 func _init(state,human:int=0,seed_value:int=1):
 	super(state,human,seed_value)
 	r102_tactical_reform=R102TacticalReform.new(state)
+	if _r478_native_scope():state.infantry_visual_action_committed.connect(_r478_observe_actual_keep_hit)
 
 var r102_local_siege_orders:Dictionary={}
 var r102_local_siege_visited:Dictionary={}
@@ -374,7 +375,9 @@ func _castle_pressure(seat:int,army:Array):
 		if army.is_empty():return
 	if _r102_local_siege(seat,army):return
 	_r102_stop_local_siege(seat)
+	if _r478_continue_public_scout(seat,army):return
 	super._castle_pressure(seat,army)
+	if _r478_divert_remote_assault(seat,army):return
 	_r470_native_keep_frontage(seat,army)
 
 # Unlike ordinary attack selection, siege retreat means immediate
@@ -2325,3 +2328,192 @@ func _r470_native_keep_frontage(seat:int,army:Array):
 		_op_record(seat,"r470_native_keep_frontage",int(old_attack.id),int(t.id))
 		if r470_frontage_receipts.size()>=128:r470_frontage_receipts.pop_front()
 		r470_frontage_receipts.append({"tick":g.ticks,"seat":seat,"actor":t.id,"kind":t.kind,"target":old_attack.id,"from":t.pos,"old_goal":old_goal,"new_goal":t.goal,"old_steps":old_steps,"new_steps":t.path.size(),"new_path":t.path.duplicate(),"pace":t.pace,"same_attack":t.attack==old_attack,"remaining_budget":work.left})
+
+# R478 native normal-six only: do not send an entire distant mixed army
+# to a currently-visible low-HP keep already under genuine allied assault.
+# R474 actual baseline: 4 remote mobile, 169-185 actual steps remaining,
+# live enemy keep192.8HP, four allied current in-range hit actors; keep
+# destroyed 100 ticks later, remote four never hit it. Old low-HP target
+# is not changed for the actual local attackers. No live hidden-sector
+# state, fog change, new movement rule, fee, damage, guard or save schema.
+const R478_RECENT_HIT_TICKS:=20
+const R478_MIN_APPROACH_TICKS:=180
+const R478_MAX_HP:=205.0
+const R478_MAX_MOBILE:=8
+var r478_actual_visible_hits:Dictionary={} # transient real signal evidence, not saved
+var r478_remote_scout_receipts:Array=[] # bounded observations, never decision input
+
+func _r478_native_scope()->bool:
+	var g=match_state
+	return g!=null and get_script().resource_path=="res://frontier_r46_parallel_fronts_ai.gd" and _lab_model(g) and g.r410_wall_scope() and not g.r218_identity() and not g.large_identity() and g.open_identity==ParallelModel.PARALLEL_MODEL_ID and g.map.get_script()==ParallelModel.ParallelMap and g.map.mirror_layout_id==ParallelModel.ParallelMap.CANDIDATE_ID and g.map.hex and g.map.width==337 and g.map.radius==168
+
+# Native existing infantry_visual_action_committed action=="attack" is
+# emitted only AFTER actual HP damage. Per-observer receipt admits only
+# other allied actors and targets BOTH current-visible at the actual
+# action, not merely a shared controller row or a predicted hit.
+func _r478_observe_actual_keep_hit(actor_id:int,tick:int,action:String):
+	if action!="attack" or not _r478_native_scope():return
+	var g=match_state
+	var a:Dictionary=g.people.get(actor_id,{})
+	if a.is_empty():return
+	for seat:int in g.players.size():
+		# Current actual ally and visibility must qualify before consulting
+		# attack/target details for this observer.
+		if seat==a.seat or not _selected(seat) or not g.allied(seat,a.seat) or not g._visible(seat,a.pos):continue
+		if a.hp<=0. or a.kind not in ["spear","bow"] or a.mode!="attack" or a.attack.get("kind","")!="keep":continue
+		var id:int=a.attack.get("id",-1)
+		if id<0 or id>=g.players.size() or g.allied(seat,id):continue
+		# Public authored position used solely for the current sight gate.
+		var at:Vector2i=_known_keep_cell(id)
+		if not g._visible(seat,at):continue
+		var target:Dictionary=g._target("keep",id)
+		if target.is_empty() or target.pos!=at or target.data.hp<=0. or not g._attack_in_range("keep",target,g.unit_spec(a.kind),a.pos):continue
+		if not r478_actual_visible_hits.has(seat):r478_actual_visible_hits[seat]=[]
+		var rows:Array=r478_actual_visible_hits[seat]
+		if rows.size()>=32:rows.pop_front()
+		rows.append({"actor":actor_id,"ally":a.seat,"target":id,"tick":tick})
+
+func _r478_guarded_mobile(seat:int,army:Array)->bool:
+	var g=match_state
+	if not _r478_native_scope() or not _selected(seat) or g.players[seat].age!=3 or army.size()<4 or army.size()>R478_MAX_MOBILE:return false
+	if _home_enemy(seat,g.players[seat]) or satellite_expeditions.has(seat) or retained_guards.has(seat) or r102_tactical_reform.plans.has(seat):return false
+	var plan:Dictionary=supply[seat]
+	var guard:int=int(plan.guard)
+	var flag:int=int(plan.flag)
+	# Native real guard remains at its original actual secure flag.
+	# No synthetic permission or taking the protected guard on the scout.
+	if guard<0 or not _flag_secure(seat,flag) or not _guard_actor(seat,flag,guard):return false
+	var protected:Array=_r165_guard_ids(seat)
+	var spear:bool=false;var bow:bool=false
+	for a:Dictionary in army:
+		if a.seat!=seat or a.hp<=0. or a.kind not in ["spear","bow","armour","horse"] or a.id in protected or counter_active.has(a.id) or a.cargo!=0 or a.hp<.65*float(g.unit_spec(a.kind).hp) or not g._visible(seat,a.pos) or _visible_military(seat,a.pos,9)>0:return false
+		if a.kind=="spear":spear=true
+		if a.kind=="bow":bow=true
+	return spear and bow
+
+# Return only actual visible allies still executing legal in-range keep
+# attack, excluding own cohort. Fresh diversion needs recent linked
+# native damage for >=3 actors, no defenders. Continuing a previously
+# accepted ordinary scout after save may use their CURRENT in-range
+# orders; no new diversion until new actual damage signal arrives.
+func _r478_pressure(seat:int,id:int,recent_required:bool)->Dictionary:
+	var g=match_state
+	if id<0 or id>=g.players.size() or g.allied(seat,id):return {}
+	var at:Vector2i=_known_keep_cell(id)
+	if not g._visible(seat,at):return {}
+	var target:Dictionary=g._target("keep",id)
+	if target.is_empty() or target.pos!=at or target.data.hp<=0. or target.data.hp>R478_MAX_HP or _visible_military(seat,at,10)>0:return {}
+	var actual:Array=[]
+	var seen:Array=r478_actual_visible_hits.get(seat,[])
+	for a:Dictionary in g.r435_exposed_people():
+		if a.seat==seat or not g.allied(seat,a.seat) or not g._visible(seat,a.pos) or a.hp<=0. or a.kind not in ["spear","bow"] or not g._live(a.seat) or a.mode!="attack" or a.attack.get("kind","")!="keep" or a.attack.get("id",-1)!=id:continue
+		if not g._attack_in_range("keep",target,g.unit_spec(a.kind),a.pos):continue
+		var latest:int=-1
+		for r:Dictionary in seen:
+			if r.actor==a.id and r.ally==a.seat and r.target==id and g.ticks-int(r.tick)<=R478_RECENT_HIT_TICKS:latest=maxi(latest,int(r.tick))
+		if recent_required and latest<0:continue
+		# After restoring the native saved ordinary scout route, no
+		# synthetic damage history is recovered; current active cooldown
+		# plus physical in-range attack must still support continuation.
+		if not recent_required and latest<0 and a.cool<=0.:continue
+		actual.append({"actor":a.id,"ally":a.seat,"last_actual_hit_tick":latest,"pos":a.pos,"kind":a.kind})
+	if actual.size()<3:return {}
+	return {"id":id,"hp":target.data.hp,"at":at,"allied":actual,"target":target}
+
+func _r478_public_alternate(seat:int,army:Array,old:Dictionary)->Dictionary:
+	var g=match_state
+	var current:Dictionary=campaigns[seat]
+	var choice:Dictionary={}
+	for i:int in g.map.player_count:
+		# Static public authored opponent sector, not actual hidden owner,
+		# HP, occupants, resources, routes or even whether keep still lives.
+		if i==old.id or g.map.seats[i].team==g.map.seats[seat].team or current.cleared.has(i) or current.blocked_sector.get(i,0)>g.ticks:continue
+		if g._visible(seat,_known_keep_cell(i)):continue
+		var waypoint:Vector2i=_public_sector(i)
+		var rank:int=0;var nearer:bool=true
+		for a:Dictionary in army:
+			var spec:Dictionary=g.unit_spec(a.kind)
+			var direct:int=maxi(0,g.map.distance(a.pos-old.at)-g._attack_center_reach("keep",spec))
+			var remaining:int=a.path.size()-a.cursor
+			var alternate:int=g.map.distance(a.pos-waypoint)
+			# Current native proof has 242-309 lower-bound ETA. 180
+			# ticks stays conservative against quarter-HP and three
+			# actually-current allied hit actors; no prediction of a
+			# guaranteed collapse, no future stock or unseen enemy read.
+			var eta:int=ceili(maxf(0.,float(direct)-a.pace)/(float(spec.speed)*g.DT))
+			if remaining<60 or eta<R478_MIN_APPROACH_TICKS or alternate+20>direct or alternate+20>remaining:nearer=false;break
+			rank+=alternate
+		if nearer and (choice.is_empty() or rank<int(choice.rank) or (rank==int(choice.rank) and i<int(choice.sector))):choice={"sector":i,"point":waypoint,"rank":rank}
+	return choice
+
+func _r478_divert_remote_assault(seat:int,army:Array)->bool:
+	# Cheap existing order/HP/scope gates before costly local threat
+	# scans. No additional route search on ordinary intact campaigns.
+	if not _r478_native_scope() or not _selected(seat) or army.size()<4 or army.size()>R478_MAX_MOBILE:return false
+	var g=match_state
+	var attack:Dictionary=army[0].attack
+	if attack.get("kind","")!="keep":return false
+	var old:Dictionary=_r478_pressure(seat,int(attack.id),true)
+	if old.is_empty() or not _r478_guarded_mobile(seat,army):return false
+	for a:Dictionary in army:
+		if a.mode!="attack" or a.attack!=attack or g._attack_in_range("keep",old.target,g.unit_spec(a.kind),a.pos):return false
+	var alternate:Dictionary=_r478_public_alternate(seat,army,old)
+	if alternate.is_empty():return false
+	var waypoint:Vector2i=alternate.point
+	# Only the already-selected public scout point is preflighted
+	# with the existing ordinary movement path authority. Do NOT use
+	# hidden route length/cells to rank sectors or inspect their contents.
+	# Same synchronous destination for all; no terrain changes between
+	# native validation and order_move. No direct _keep_path/mode setter.
+	for a:Dictionary in army:
+		if g._search(a.pos,[waypoint],-1,seat).is_empty():return false
+	var accepted:Array=[]
+	var evidence:Array=[]
+	for a:Dictionary in army:
+		var prior:int=a.path.size()-a.cursor
+		var from:Vector2i=a.pos
+		if not g.order_move(seat,a.id,waypoint):
+			# Native authority retains the final word. Unexpected partial
+			# rejection can only return actual accepted actors to the
+			# still-visible same original lawful native attack.
+			for id:int in accepted:g.attack(seat,id,"keep",old.id)
+			return false
+		accepted.append(a.id)
+		evidence.append({"actor":a.id,"from":from,"prior_steps":prior,"actual_goal":a.goal,"actual_scout_steps":a.path.size(),"public_distance":g.map.distance(from-waypoint)})
+	if accepted.size()!=army.size():return false
+	campaigns[seat].sector=alternate.sector
+	campaigns[seat].flag=-1
+	for id:int in accepted:_op_record(seat,"r478_remote_public_scout",alternate.sector,id)
+	if r478_remote_scout_receipts.size()>=64:r478_remote_scout_receipts.pop_front()
+	r478_remote_scout_receipts.append({"tick":g.ticks,"seat":seat,"old_keep":old.id,"old_hp":old.hp,"allied_actual_hits":old.allied,"sector":alternate.sector,"public_point":waypoint,"actors":evidence,"supply_flag":supply[seat].flag,"supply_guard":supply[seat].guard})
+	return true
+
+func _r478_continue_public_scout(seat:int,army:Array)->bool:
+	if not _r478_native_scope() or not _selected(seat) or army.size()<4 or army.size()>R478_MAX_MOBILE:return false
+	var g=match_state
+	var sector:int=int(campaigns[seat].sector)
+	if sector<0 or sector>=g.map.player_count or g.map.seats[sector].team==g.map.seats[seat].team or campaigns[seat].cleared.has(sector) or g._visible(seat,_known_keep_cell(sector)):return false
+	var waypoint:Vector2i=_public_sector(sector)
+	var ids:Array=[]
+	for a:Dictionary in army:
+		if a.mode!="move" or a.goal!=waypoint:return false
+		ids.append(a.id)
+	# Existing persistent campaign receipt confirms this exact native
+	# scout order. No private saved schema; no synthetic receipt for
+	# pre-existing move, no extra steering when original guard is lost.
+	var recognized:Dictionary={}
+	for k:int in range(campaign_orders.size()-1,maxi(-1,campaign_orders.size()-129),-1):
+		var r:Array=campaign_orders[k]
+		if int(r[1])!=seat or int(r[4]) not in ids or recognized.has(int(r[4])):continue
+		if r[2]!="r478_remote_public_scout" or int(r[3])!=sector:return false
+		recognized[int(r[4])]=true
+		if recognized.size()==ids.size():break
+	if recognized.size()!=ids.size() or not _r478_guarded_mobile(seat,army):return false
+	# Remain on the already-authorized public scout only while another
+	# genuinely observed vulnerable keep still has current allied in-range
+	# attacks and no visible defenders. If pressure ends, alternate
+	# becomes visible, or home/guard/local conditions change, inherited
+	# normal keep/field screen/defence decisions immediately resume.
+	for i:int in g.map.player_count:
+		if i!=sector and not _r478_pressure(seat,i,false).is_empty():return true
+	return false

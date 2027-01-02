@@ -367,6 +367,33 @@ func _attack_tick(a:Dictionary):
 			return
 	_walk(a,float(spec.speed))
 
+# R477 explicit stop for ONE current own unloaded civilian. Reuse the
+# already-authorized R102 new-order path installer; no cargo, paid work,
+# resources, construction reservation or worker position may be changed.
+# Loaded delivery is deliberately refused, not silently discarded or paid.
+func r477_worker_stop_offer(seat:int,id:int,private_view:Node=null)->Dictionary:
+	if not _r341_r102_unit_pursuit() or not r348_military_stop_scope(seat,not OS.has_feature("web") and OS.get_cmdline_user_args().is_empty(),private_view):return {}
+	if id not in players[seat].worker_ids:return {}
+	var a:Dictionary=_actor(seat,id,true)
+	if a.is_empty() or not _visible(seat,a.pos):return {}
+	if a.cargo!=0 or a.material!=-1 or a.has("crop_origin") or a.has("woodlot_origin") or a.has("satellite_origin"):return {"id":id,"enabled":false,"reason":"delivery"}
+	if a.mode=="build" or a.mode=="repair" or a.mode=="depot_build" or r435_refuge.has(id):return {"id":id,"enabled":false,"reason":"paid_work"}
+	if a.mode=="idle":return {"id":id,"enabled":false,"reason":"idle"}
+	if a.mode not in ["move","gather"] or (a.mode=="gather" and (a.phase!="seek" or a.job<0 or a.job>=stock.size())) or not a.attack.is_empty():return {}
+	return {"id":id,"enabled":true,"reason":"unloaded_order"}
+
+func r477_stop_worker(seat:int,id:int,private_view:Node=null)->bool:
+	var offer:Dictionary=r477_worker_stop_offer(seat,id,private_view)
+	if offer.is_empty() or not offer.enabled:return false
+	var a:Dictionary=_actor(seat,id,true)
+	# Exact same empty-path ordinary installer as native military stop.
+	# This releases stale traffic/optional delivery path claims through
+	# the inherited new-command cleanup; it does not route or teleport.
+	if not _keep_path(a,{"goal":a.pos,"cells":[]}):return false
+	a.mode="idle";a.job=-1;a.attack={};a.phase="seek";a.work=0.
+	a.erase("farm_contact")
+	return true
+
 # Native R102 independent paid military doctrine (same branch economy as R76).
 const R401_RESEARCH={
 	"infantry":{"facility":"barracks","kinds":["spear","bow","armour"],"costs":[[40,25,12],[65,45,30]],"ticks":[200,320],"factors":[1.0,.85,.72]},

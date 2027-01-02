@@ -30,6 +30,106 @@ var r473_press_pending:=false
 var r473_press_blocked:=false
 var r473_press_geometry:Array=[]
 
+# R477 selected current worker Stop, exact released R402 only.
+var r477_worker_stop_button:Button
+var r477_press_token:=0
+var r477_press_model:=0
+var r477_press_epoch:=-1
+var r477_press_actor:=-1
+var r477_press_active:=false
+var r477_press_pending:=false
+var r477_press_blocked:=false
+var r477_press_geometry:Array=[]
+
+func _r477_offer(v)->Dictionary:
+	if not _r473_live(v) or not r301_layout_ready or not active(v) or not v.sim._can_order(v.seat) or not is_instance_valid(v.compact_action_grid) or not v.compact_action_grid.is_visible_in_tree() or not v.compact_grid_retract_enabled() or not v.pending.is_empty() or v.rally_mode or v.construction_retreat_actor>=0 or v.selected_facility>=0 or v.selected_resource>=0 or not v.touch.positions.is_empty() or is_instance_valid(v.realm_lobby.layer):return {}
+	var ids:Array=v.picked_units()
+	if ids.size()!=1:return {}
+	var id:int=ids[0]
+	var a:Dictionary=v.sim._actor(v.seat,id,true)
+	if a.is_empty() or not v.visible_now(a.pos) or not v.units.has(id) or not is_instance_valid(v.units[id]) or not v.units[id].is_visible_in_tree():return {}
+	return v.sim.r477_worker_stop_offer(v.seat,id,v)
+
+func _r477_refresh(v):
+	var offer:Dictionary=_r477_offer(v)
+	if offer.is_empty():
+		if is_instance_valid(r477_worker_stop_button):r477_worker_stop_button.disabled=true;r477_worker_stop_button.hide()
+		return
+	if not is_instance_valid(r477_worker_stop_button) or r477_worker_stop_button.get_parent()!=v.compact_action_grid:
+		if is_instance_valid(r477_worker_stop_button):r477_worker_stop_button.hide();r477_worker_stop_button.queue_free()
+		var b:Button=v.order_button("停止村民","r477_worker_stop")
+		var links:Array=b.pressed.get_connections()
+		if links.size()!=1:b.free();return
+		var original:Callable=links[0].callable
+		if original.get_object()!=v or original.get_method()!="command" or original.get_bound_arguments()!=["r477_worker_stop"]:b.free();return
+		b.pressed.disconnect(original)
+		b.name="R477StopSelectedWorker"
+		b.icon=v._r348_stop_icon()
+		b.expand_icon=true
+		b.add_theme_constant_override("icon_max_width",27)
+		b.button_down.connect(_r477_down.bind(b.get_instance_id()))
+		b.button_up.connect(_r477_up.bind(b.get_instance_id()))
+		b.pressed.connect(_r477_pressed.bind(b.get_instance_id()))
+		r477_worker_stop_button=b
+		v.compact_grid_add(b,v.compact_action_grid)
+	var title:String="停止村民" if offer.enabled else ("搬運中" if offer.reason=="delivery" else ("工作中" if offer.reason=="paid_work" else "已待命"))
+	if r477_worker_stop_button.text!=title:r477_worker_stop_button.text=title
+	r477_worker_stop_button.tooltip_text="只停止未搬貨的採集／移動。已裝貨、建造或維修不會被取消。"
+	r477_worker_stop_button.disabled=not offer.enabled
+	r477_worker_stop_button.show()
+
+func _r477_geometry()->Array:
+	return [r477_worker_stop_button.get_global_rect(),view.get_viewport().get_visible_rect()]
+
+func _r477_safe(instance:int)->bool:
+	var b:=r477_worker_stop_button
+	if not is_instance_valid(b) or b.get_instance_id()!=instance or b.get_parent()!=view.compact_action_grid or not b.is_visible_in_tree() or b.disabled or not cached_css_measured or not is_instance_valid(root) or root.get_meta("r70_hud_geometry_hold",true):return false
+	var safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
+	var rect:Rect2=b.get_global_rect()
+	var clip:Rect2=rect.intersection(safe)
+	var parent:Node=b.get_parent()
+	while is_instance_valid(parent):
+		if parent is Control and parent.clip_contents:clip=clip.intersection(parent.get_global_rect())
+		parent=parent.get_parent()
+	if clip!=rect or not safe.encloses(rect) or minf(clip.size.x,clip.size.y)*cached_css_scale<44.-.01:return false
+	for other:Button in _r301_buttons(view):
+		if other!=b and other.is_visible_in_tree() and rect.intersects(other.get_global_rect()):return false
+	var links:Array=b.pressed.get_connections()
+	if links.size()!=1:return false
+	var cb:Callable=links[0].callable
+	return cb.get_object()==self and cb.get_method()=="_r477_pressed" and cb.get_bound_arguments()==[instance]
+
+func _r477_down(instance:int):
+	var row:Dictionary=_r477_offer(view)
+	if row.is_empty() or not row.enabled or not _r477_safe(instance):return
+	r477_press_token+=1
+	r477_press_model=view.sim.get_instance_id()
+	r477_press_epoch=view.get_node("/root/R121NativeMatchRouter").r122_route_epoch
+	r477_press_actor=row.id
+	r477_press_active=true
+	r477_press_pending=false
+	r477_press_blocked=view.r_touch_raw_ids.size()>1 or not view.touch.positions.is_empty()
+	r477_press_geometry=_r477_geometry()
+
+func _r477_up(instance:int):
+	if is_instance_valid(r477_worker_stop_button) and r477_worker_stop_button.get_instance_id()==instance:r477_press_active=false
+
+func _r477_pressed(instance:int):
+	if not r477_press_active or r477_press_pending or r477_press_blocked or not _r473_live(view) or not _r477_safe(instance) or view.sim.get_instance_id()!=r477_press_model or view.r_touch_raw_ids.size()>1 or r477_press_geometry!=_r477_geometry():return
+	r477_press_pending=true
+	_r477_finish.call_deferred(r477_press_token,instance)
+
+func _r477_finish(token:int,instance:int):
+	if token!=r477_press_token or not r477_press_pending:return
+	r477_press_pending=false
+	if r477_press_active or r477_press_blocked or not _r473_live(view) or view.sim.get_instance_id()!=r477_press_model or view.get_node("/root/R121NativeMatchRouter").r122_route_epoch!=r477_press_epoch or not _r477_safe(instance) or not view.r_touch_raw_ids.is_empty() or not view.touch.positions.is_empty() or r477_press_geometry!=_r477_geometry():return
+	var row:Dictionary=_r477_offer(view)
+	if row.is_empty() or row.id!=r477_press_actor or not row.enabled:return
+	if not view.sim.r477_stop_worker(view.seat,row.id,view):return
+	view.status="村民已待命｜可重新下令。"
+	view.compact_grid_want_open=true
+	view.refresh(0.)
+
 func _init():
 	r126_field_skin=SixSkin.new()
 
@@ -113,6 +213,7 @@ func _r473_army_up():
 	r473_press_active=false
 
 func r473_observe_raw(event:InputEventScreenTouch):
+	if (r477_press_active or r477_press_pending) and (view.r_touch_raw_ids.size()>1 or event.canceled):r477_press_blocked=true
 	if (not r473_press_active and not r473_press_pending) or not _r473_live(view):return
 	if view.r_touch_raw_ids.size()>1 or event.canceled:r473_press_blocked=true
 
@@ -167,6 +268,7 @@ func _current_workers()->Array:
 	return rows.filter(func(r):return view.preview_worker_tap_direct_id(r.screen)==r.id and view.preview_worker_tap_clear_ground(r.screen))
 
 func _r126_actual_command_held(v)->bool:
+	if r477_press_active or r477_press_pending:return true
 	if _r473_web_army_mount(v) and is_instance_valid(army_button) and (r473_press_active or r473_press_pending):return true
 	for b:Button in control_group_recalls:
 		if is_instance_valid(b) and b.visible and b.is_pressed():return true
@@ -361,6 +463,7 @@ func reflow(v):
 	var target:float=minf(ceilf(maxf(54.,44./cached_css_scale)),floorf(minf(safe.size.x,safe.size.y)))
 	_r359_refresh_batch(v)
 	_r467_cancel_refresh(v)
+	_r477_refresh(v)
 	_r301_prepare_touch(v,target)
 	super.reflow(v)
 

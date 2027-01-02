@@ -2127,10 +2127,71 @@ func _r475_role_rows(row:Dictionary)->Dictionary:
 		groups[actor.kind].append(id)
 	return groups if groups.size()>1 else {}
 
+# R476 health belongs to each actual currently visible selected role.
+# The existing R475 role rows are the sole source of identities; no
+# other actors, historical HP, new controls, or simulation operations.
+func _r476_role_health(groups:Dictionary)->Dictionary:
+	var health:Dictionary={}
+	for role:String in groups.keys():
+		var hp:=0.
+		var maximum:=0.
+		for id:int in groups[role]:
+			var actor:Dictionary=sim._actor(seat,id)
+			if actor.is_empty() or actor.kind!=role or actor.hp<=0. or not visible_now(actor.pos) or not sim._visible(seat,actor.pos):return {}
+			var limit:float=float(sim.unit_spec(role).get("hp",0.))
+			if limit<=0.:return {}
+			hp+=clampf(float(actor.hp),0.,limit);maximum+=limit
+		health[role]={"count":groups[role].size(),"hp":ceili(hp),"max":ceili(maximum),"raw_hp":hp,"raw_max":maximum}
+	return health
+
+func _r476_mixed_role_card(full_hint:String):
+	if _r452_private_r402_stop_view()==null or not is_instance_valid(realm_card) or not realm_card.is_visible_in_tree() or not is_instance_valid(realm_card_title) or not is_instance_valid(realm_card_hint) or not is_instance_valid(realm_card_icon):return
+	var groups:=_r475_role_rows(r348_military_command_context())
+	if groups.is_empty():return
+	var health:=_r476_role_health(groups)
+	if health.size()!=groups.size():return
+	var abbreviated:Dictionary={"spear":"槍","bow":"弓","horse":"騎","armour":"甲","siege_crew":"攻城"}
+	var parts:Array[String]=[]
+	var detail:Array[String]=[]
+	var count:=0;var total:=0.;var maximum:=0.
+	for role:String in NATIVE_MUSTER_ROLES:
+		if not health.has(role):continue
+		var info:Dictionary=health[role]
+		parts.append("%s%d %d/%d"%[abbreviated[role],info.count,info.hp,info.max])
+		detail.append("%s ×%d 生命%d/%d"%[unit_name(role),info.count,info.hp,info.max])
+		count+=info.count;total+=info.raw_hp;maximum+=info.raw_max
+	# Existing two-line inspector, no extra row, layer, padding or input.
+	# Don't attribute aggregate HP to the first role's portrait.
+	var stack:Control=realm_card_icon.get_parent().get_parent() as Control
+	if not is_instance_valid(stack):return
+	stack.hide()
+	var font:Font=realm_card_title.get_theme_font("font")
+	var px:int=realm_card_title.get_theme_font_size("font_size")
+	# Same existing 215 logical context minimum; also respect the actual
+	# current card rectangle. Font metrics decide which truthful line fits.
+	var width:float=maxf(0.,minf(215.,realm_card.size.x)-4.)
+	var choices:Array[String]=[]
+	if parts.size()==2:choices.append("·".join(parts))
+	choices.append("%d名｜總生命%d/%d"%[count,ceili(total),ceili(maximum)])
+	choices.append("總生命%d/%d"%[ceili(total),ceili(maximum)])
+	choices.append("部隊%d名"%count)
+	var line:String=choices[-1]
+	if font!=null:
+		for candidate:String in choices:
+			if font.get_string_size(candidate,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x<=width:
+				line=candidate;break
+	realm_card_title.text=line
+	realm_card_title.set_meta("r476_mixed_health_title",true)
+	realm_card_title.tooltip_text="；".join(detail)
+	# Keep the real existing order/status line untouched. Full per-role
+	# detail remains available on the original R475 role action tiles.
+	realm_card_hint.tooltip_text=full_hint+"｜"+"；".join(detail)
+
 func _r475_role_refresh(row:Dictionary):
 	# No new controls on native, other Web or modal routes.
 	if r475_role_buttons.is_empty() and _r452_private_r402_stop_view()==null:return
 	var groups:=_r475_role_rows(row)
+	var health:=_r476_role_health(groups)
 	for role:String in NATIVE_MUSTER_ROLES:
 		if role=="worker":continue
 		var b:Button=r475_role_buttons.get(role) as Button
@@ -2151,7 +2212,9 @@ func _r475_role_refresh(row:Dictionary):
 			b.button_up.connect(_r475_role_up.bind(role,b.get_instance_id()))
 			compact_grid_add(b,compact_action_grid)
 			r475_role_buttons[role]=b
-		b.text="選%s ×%d"%[unit_name(role),groups[role].size()]
+		var caption:String="選%s ×%d"%[unit_name(role),groups[role].size()]
+		if health.has(role):caption+="\n生命%d/%d"%[health[role].hp,health[role].max]
+		if b.text!=caption:b.text=caption
 		b.tooltip_text="只選目前已選取且可見的%s；不改動任何部隊命令。"%unit_name(role)
 		b.disabled=false;b.show()
 
@@ -5469,6 +5532,7 @@ func sync_realm_card_hint():
 			if parts.size()==3 and String(parts[1]).is_valid_int():display_hint="已停止%s名\n可再下令"%parts[1]
 	realm_card_hint.text=display_hint
 	realm_card_hint.tooltip_text=full_hint
+	_r476_mixed_role_card(full_hint)
 	hint_label.hide()
 
 # Exact native standard 4/6 product only; never expose experimental/Web
@@ -5571,6 +5635,8 @@ func native_muster_refresh():
 
 func refresh_realm_card(summary:String):
 	if not is_instance_valid(realm_card):return
+	if is_instance_valid(realm_card_title) and realm_card_title.has_meta("r476_mixed_health_title"):
+		realm_card_title.remove_meta("r476_mixed_health_title");realm_card_title.tooltip_text=""
 	hint_label.show()
 	realm_card.hide()
 	if is_instance_valid(native_muster_grid):native_muster_grid.hide()
