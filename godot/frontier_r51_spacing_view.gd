@@ -37,6 +37,8 @@ const R95LeadRoof=preload("res://frontier_r95_native_lead_roof.gd")
 var r95_lead_roof=R95LeadRoof.new()
 const R83WorkerDetail=preload("res://frontier_r83_native_worker_detail.gd")
 var r83_worker_detail=R83WorkerDetail.new()
+const R472WorkerDetail=preload("res://frontier_r316_six_worker_wool.gd")
+var r472_worker_admitted:bool=false
 const R130ArmoredSpear=preload("res://frontier_r130_native_armored_spear.gd")
 var r130_armored_spear=R130ArmoredSpear.new()
 const R159ArcherWool=preload("res://frontier_r159_native_archer_wool.gd")
@@ -1293,6 +1295,13 @@ func refresh(delta:float):
 	r82_native_architecture.tick(self)
 	r184_portal.tick(self)
 	r95_lead_roof.tick(self)
+	# Retain a single worker-art controller/cache. Exact private Web four
+	# uses the source-qualified R472 adapter; all other modes retain R83.
+	var worker_web_four:bool=r82_environment._r457_web_four(self)
+	if worker_web_four!=r472_worker_admitted:
+		r83_worker_detail.reset()
+		r472_worker_admitted=worker_web_four
+		r83_worker_detail=R472WorkerDetail.new() if worker_web_four else R83WorkerDetail.new()
 	r83_worker_detail.tick(self)
 	r130_armored_spear.tick(self)
 	r159_archer_wool.tick(self)
@@ -1421,6 +1430,8 @@ func _r53_release_landscape():
 	r159_archer_wool.reset()
 	r130_armored_spear.reset()
 	r83_worker_detail.reset()
+	if r472_worker_admitted:
+		r83_worker_detail=R83WorkerDetail.new();r472_worker_admitted=false
 	r95_lead_roof.reset()
 	r184_portal.reset()
 	r82_native_architecture.reset()

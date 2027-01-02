@@ -482,6 +482,8 @@ func _native_foundation_reason(kind:String,center:Vector2i,ids:Array)->String:re
 
 func _input(event:InputEvent):
 	super._input(event)
+	# R473 observes only the already tracked real pointer lifecycle.
+	if OS.has_feature("web") and event is InputEventScreenTouch and event.device!=InputEvent.DEVICE_ID_EMULATION and r301_battle_hud!=null and r301_battle_hud.active(self):r301_battle_hud.r473_observe_raw(event)
 	if event is InputEventScreenTouch and is_instance_valid(r420_ink) and (r_touch_raw_ids.size()>1 or touch.cancel_until_clear):r420_ink.hide()
 
 func _unhandled_input(event:InputEvent):
@@ -709,8 +711,11 @@ var r345_formation_model_id:=0
 var r345_formation_anchor:=Vector2i.ZERO
 var r345_formation_goals:Dictionary={}
 
+func _r474_private_formation_route()->bool:
+	return OS.has_feature("web") and R402Gate.exact_args(OS.get_cmdline_user_args()) and r402_web_route_gate_valid(false) and not _r455_team_spectator_active()
+
 func r345_formation_current_at(cell:Vector2i)->bool:
-	return ParallelScope.active_view(self) and R345SixFormation.admitted(sim) and r345_formation_model_id==sim.get_instance_id() and r345_formation_tick==sim.ticks and r345_formation_anchor==cell and not r345_formation_goals.is_empty()
+	return ParallelScope.active_view(self) and R345SixFormation.admitted(sim,_r474_private_formation_route()) and r345_formation_model_id==sim.get_instance_id() and r345_formation_tick==sim.ticks and r345_formation_anchor==cell and not r345_formation_goals.is_empty()
 
 func r345_formation_expected_goal(id:int,cell:Vector2i)->Variant:
 	# Only for the synchronous semantic order postcondition below. Does not
@@ -719,12 +724,13 @@ func r345_formation_expected_goal(id:int,cell:Vector2i)->Variant:
 
 func group_move(cell:Vector2i)->bool:
 	r345_formation_tick=-1;r345_formation_model_id=0;r345_formation_goals.clear()
-	if not ParallelScope.active_view(self) or not R345SixFormation.admitted(sim) or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:
+	var private_web:bool=_r474_private_formation_route()
+	if not ParallelScope.active_view(self) or not R345SixFormation.admitted(sim,private_web) or get_tree().current_scene!=self or not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d:
 		return super.group_move(cell)
-	if OS.has_feature("web") and not r272_web_route_gate_valid(false):return super.group_move(cell)
+	if OS.has_feature("web") and not private_web and not r272_web_route_gate_valid(false):return super.group_move(cell)
 	if match_paused or orientation_suspended or transition_pending or match_menu_open() or expanded_map_open() or debrief!=null or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_group.size()<2:
 		return super.group_move(cell)
-	var planned:Dictionary=R345SixFormation.issue(sim,seat,picked_units(),cell,visible_now)
+	var planned:Dictionary=R345SixFormation.issue(sim,seat,picked_units(),cell,visible_now,private_web)
 	if planned.is_empty():return super.group_move(cell)
 	if planned.ordered.is_empty():
 		status="未能完整排列部隊｜原有指令保留，請揀另一片可見空地。"

@@ -4,6 +4,7 @@ extends RefCounted
 ## Ordinary single/mixed/unknown exploration commands remain with caller.
 const Scope=preload("res://frontier_r46_parallel_fronts_scope.gd")
 const Layout=preload("res://frontier_map_layout.gd")
+const PrivateR402=preload("res://frontier_r402_private_r102_gate.gd")
 const MAX_GROUP:=64
 const MAX_RADIUS:=10
 const MAX_VISITED:=18000
@@ -53,13 +54,20 @@ static func _route(g,start:Vector2i,wanted:Array,known:Dictionary,cache:Dictiona
 static func native_r102(g)->bool:
 	return g!=null and g.has_method("r410_wall_scope") and g.r410_wall_scope()
 
-static func admitted(g)->bool:
-	return Scope.model(g) and (g.r218_identity() or native_r102(g))
+# R474: exact released R402 caller opt-in only. The helper checks
+# original packed args/manifest/model and never creates a route grant.
+# No native fortification passages, research or storage admission.
+static func private_r102(g,requested:bool)->bool:
+	return requested and PrivateR402.enabled() and Scope.model(g) and g.get_script().resource_path==PrivateR402.MODEL and g.open_identity==PrivateR402.MODEL_ID and g.map.mirror_layout_id==PrivateR402.GEOMETRY_ID and not g.r218_identity() and not g.large_identity()
 
-static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionary:
-	# Only exact existing R218 or default native R102. Live R46 view
-	# and contextual input admission remains the caller responsibility.
-	if not admitted(g) or seat!=0 or ids.size()<2 or not g._can_order(seat):return {}
+static func admitted(g,private_web:bool=false)->bool:
+	return Scope.model(g) and (g.r218_identity() or native_r102(g) or private_r102(g,private_web))
+
+static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable,private_web:bool=false)->Dictionary:
+	# Live R46 caller still owns exact active route, contextual input and
+	# current local visibility. Existing native/R218 default unchanged.
+	if not admitted(g,private_web) or seat!=0 or ids.size()<2 or not g._can_order(seat):return {}
+	var r102_live_roster:bool=native_r102(g) or private_r102(g,private_web)
 	var actors:Array=[];var chosen:Dictionary={};var origin:=Vector2.ZERO
 	for id:int in ids:
 		var a:Dictionary=g._actor(seat,id)
@@ -91,7 +99,7 @@ static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionar
 	for other:Dictionary in g.people.values():
 		# Check authorized cell before live health and selected occupancy.
 		if not known.has(other.pos):continue
-		if other.hp<=0. or chosen.has(other.id) or (native_r102(g) and not g._live(other.seat)):continue
+		if other.hp<=0. or chosen.has(other.id) or (r102_live_roster and not g._live(other.seat)):continue
 		occupied[other.pos]=true
 		# Keep another human cohort's known reserved destinations out of
 		# this formation too. Do not inspect or reserve enemy future goals.
@@ -158,8 +166,8 @@ static func plan(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionar
 	result.reason="complete known plan"
 	return result
 
-static func issue(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable)->Dictionary:
-	var result:=plan(g,seat,ids,anchor,shown)
+static func issue(g,seat:int,ids:Array,anchor:Vector2i,shown:Callable,private_web:bool=false)->Dictionary:
+	var result:=plan(g,seat,ids,anchor,shown,private_web)
 	if result.is_empty():return {}
 	result.ordered=[]
 	if result.orders.is_empty():return result

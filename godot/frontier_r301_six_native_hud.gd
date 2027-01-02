@@ -20,6 +20,16 @@ var r467_cancel_button:Button
 var r467_cancel_display:Dictionary={}
 var r467_cancel_model:=0
 
+# R473 uses the original native army selection and current visible roster.
+# Only the new exact private Web button must wait for raw touch release.
+var r473_press_token:=0
+var r473_press_model:=0
+var r473_press_epoch:=-1
+var r473_press_active:=false
+var r473_press_pending:=false
+var r473_press_blocked:=false
+var r473_press_geometry:Array=[]
+
 func _init():
 	r126_field_skin=SixSkin.new()
 
@@ -50,8 +60,78 @@ func mount(v)->bool:
 	reflow(v)
 	return true
 
+# Mount is allowed during the existing authentic private route rebuild.
+# Selection remains disabled until the actual held model is released.
+func _r473_web_army_mount(v)->bool:
+	return OS.has_feature("web") and is_instance_valid(v) and v.get_script()!=null and v.get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and route_scope(v) and v.r402_web_model_admitted()
+
 func _army_shortcut_admitted(v)->bool:
-	return not OS.has_feature("web") and route_scope(v) and v.sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1"
+	return (not OS.has_feature("web") and route_scope(v) and v.sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1") or _r473_web_army_mount(v)
+
+func _mount_army_shortcut(v):
+	super._mount_army_shortcut(v)
+	if not _r473_web_army_mount(v) or not is_instance_valid(army_button):return
+	army_button.button_down.connect(_r473_army_down)
+	army_button.button_up.connect(_r473_army_up)
+
+func _r473_live(v)->bool:
+	return _r473_web_army_mount(v) and v.r402_web_route_gate_valid(false) and v._r289_current_aim_ready() and v.get_tree().current_scene==v
+
+func _r473_army_safe()->bool:
+	if not is_instance_valid(army_button) or not army_button.is_visible_in_tree() or not cached_css_measured or not is_instance_valid(root) or root.get_meta("r70_hud_geometry_hold",true):return false
+	var safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
+	var rect:Rect2=army_button.get_global_rect()
+	var clip:Rect2=rect.intersection(safe)
+	var parent:Node=army_button.get_parent()
+	while is_instance_valid(parent):
+		if parent is Control and parent.clip_contents:clip=clip.intersection(parent.get_global_rect())
+		parent=parent.get_parent()
+	if clip!=rect or not safe.encloses(rect) or minf(clip.size.x,clip.size.y)*cached_css_scale<44.-.01:return false
+	for obstacle:Control in [header,nav,pause,map,expand,commands,feedback,worker_button]:
+		if is_instance_valid(obstacle) and obstacle.is_visible_in_tree() and rect.intersects(obstacle.get_global_rect()):return false
+	return true
+
+func _army_scope()->bool:
+	if not super._army_scope():return false
+	return not OS.has_feature("web") or (_r473_live(view) and _r473_army_safe())
+
+func _r473_geometry()->Array:
+	return [army_button.get_global_rect(),view.get_viewport().get_visible_rect()]
+
+func _r473_army_down():
+	if not _r473_live(view) or not _army_scope() or army_button.disabled:return
+	var router:Node=view.get_node_or_null("/root/R121NativeMatchRouter")
+	r473_press_token+=1
+	r473_press_model=view.sim.get_instance_id()
+	r473_press_epoch=router.r122_route_epoch
+	r473_press_active=true
+	r473_press_pending=false
+	r473_press_blocked=view.r_touch_raw_ids.size()>1 or not view.touch.positions.is_empty()
+	r473_press_geometry=_r473_geometry()
+
+func _r473_army_up():
+	r473_press_active=false
+
+func r473_observe_raw(event:InputEventScreenTouch):
+	if (not r473_press_active and not r473_press_pending) or not _r473_live(view):return
+	if view.r_touch_raw_ids.size()>1 or event.canceled:r473_press_blocked=true
+
+func _select_current_army():
+	if not OS.has_feature("web"):
+		super._select_current_army()
+		return
+	# Only the original mounted pressed callback may queue local selection.
+	if not _r473_live(view) or not _army_scope() or army_button.disabled or not r473_press_active or r473_press_pending or r473_press_blocked or r473_press_model!=view.sim.get_instance_id() or view.r_touch_raw_ids.size()>1 or r473_press_geometry!=_r473_geometry():return
+	r473_press_pending=true
+	_r473_finish_army.call_deferred(r473_press_token,r473_press_model,r473_press_epoch,army_button.get_instance_id())
+
+func _r473_finish_army(token:int,model:int,epoch:int,button_id:int):
+	if token!=r473_press_token or not r473_press_pending:return
+	r473_press_pending=false
+	if r473_press_active or r473_press_blocked or not _r473_live(view) or not _army_scope() or view.sim.get_instance_id()!=model or army_button.get_instance_id()!=button_id or army_button.disabled or not view.r_touch_raw_ids.is_empty() or not view.touch.positions.is_empty() or r473_press_geometry!=_r473_geometry():return
+	var router:Node=view.get_node_or_null("/root/R121NativeMatchRouter")
+	if router.r122_route_epoch!=epoch:return
+	super._select_current_army()
 
 func _worker_scope()->bool:
 	var mounted:bool=is_instance_valid(worker_button) and is_instance_valid(view) and active(view) and worker_button.is_visible_in_tree()
@@ -87,6 +167,7 @@ func _current_workers()->Array:
 	return rows.filter(func(r):return view.preview_worker_tap_direct_id(r.screen)==r.id and view.preview_worker_tap_clear_ground(r.screen))
 
 func _r126_actual_command_held(v)->bool:
+	if _r473_web_army_mount(v) and is_instance_valid(army_button) and (r473_press_active or r473_press_pending):return true
 	for b:Button in control_group_recalls:
 		if is_instance_valid(b) and b.visible and b.is_pressed():return true
 	if not v.touch.positions.is_empty() or (is_instance_valid(global_idle_button) and global_idle_button.visible and global_idle_button.is_pressed()) or (is_instance_valid(army_button) and army_button.visible and army_button.is_pressed()):return true
@@ -98,6 +179,7 @@ func _r126_actual_command_held(v)->bool:
 
 func _r301_buttons(v)->Array[Button]:
 	var out:Array[Button]=[]
+	if _r473_web_army_mount(v) and is_instance_valid(army_button):out.append(army_button)
 	for b in [home,menu,pause,expand,worker_button,global_idle_button,v.compact_grid_reopen,v.compact_grid_close,v.compact_grid_target_button]:
 		if is_instance_valid(b) and b is Button and b not in out:out.append(b)
 	for b:Button in control_group_recalls:

@@ -835,6 +835,19 @@ var compact_grid_target_button:Button
 var compact_grid_target_index:=-1
 var compact_grid_want_open:=true
 var r348_military_stop_button:Button
+# R475 local mixed military role filter in the original command grid.
+# Private fresh R402 only; never a simulation command or persistent state.
+var r475_role_buttons:Dictionary={}
+var r475_press_token:=0
+var r475_press_active:=false
+var r475_press_pending:=false
+var r475_press_blocked:=false
+var r475_press_role:=""
+var r475_press_model:=0
+var r475_press_epoch:=-1
+var r475_press_ids:Array=[]
+var r475_press_subset:Array=[]
+var r475_press_geom:Array=[]
 var r_guard_advance_button:Button
 var r_guard_advance_selection:Array=[]
 var r_guard_advance_model:=0
@@ -2100,6 +2113,112 @@ func _guard_advance_toggle():
 		status="警戒行軍｜點可見空地。"
 	_guard_advance_refresh()
 
+# This shares the exact existing released R402 pure military context.
+# Each role is a subset of the player's CURRENT selection, not an order
+# or a whole-map query. Unknown/unseen/dead actors fail closed.
+func _r475_role_rows(row:Dictionary)->Dictionary:
+	if _r452_private_r402_stop_view()==null or not _r454_private_production_context() or row.is_empty() or row.ids.size()<2 or row.ids.size()>64:return {}
+	if not r_guard_advance_selection.is_empty():return {}
+	var groups:Dictionary={}
+	for id:int in row.ids:
+		var actor:Dictionary=sim._actor(seat,id)
+		if actor.is_empty() or actor.hp<=0. or id not in sim.players[seat].troop_ids or not visible_now(actor.pos) or not sim._visible(seat,actor.pos) or actor.kind not in ["spear","bow","horse","armour","siege_crew"]:return {}
+		if not groups.has(actor.kind):groups[actor.kind]=[]
+		groups[actor.kind].append(id)
+	return groups if groups.size()>1 else {}
+
+func _r475_role_refresh(row:Dictionary):
+	# No new controls on native, other Web or modal routes.
+	if r475_role_buttons.is_empty() and _r452_private_r402_stop_view()==null:return
+	var groups:=_r475_role_rows(row)
+	for role:String in NATIVE_MUSTER_ROLES:
+		if role=="worker":continue
+		var b:Button=r475_role_buttons.get(role) as Button
+		if not groups.has(role):
+			if is_instance_valid(b):b.hide();b.disabled=true
+			continue
+		if not is_instance_valid(b) or b.get_parent()!=compact_action_grid:
+			var tex:Texture2D=command_portrait(NATIVE_MUSTER_PORTRAITS[role])
+			if tex==null and role=="armour":tex=load("res://ui/armour.png") as Texture2D
+			if tex==null:continue
+			b=Button.new();b.name="R475RoleFilter_"+role
+			locale.button(b);hud_decorate(b)
+			b.mouse_filter=Control.MOUSE_FILTER_STOP;b.focus_mode=Control.FOCUS_NONE
+			if not set_portrait_tile(b,NATIVE_MUSTER_PORTRAITS[role]):
+				b.icon=tex;b.expand_icon=true
+			b.pressed.connect(_r475_role_pressed.bind(role,b.get_instance_id()))
+			b.button_down.connect(_r475_role_down.bind(role,b.get_instance_id()))
+			b.button_up.connect(_r475_role_up.bind(role,b.get_instance_id()))
+			compact_grid_add(b,compact_action_grid)
+			r475_role_buttons[role]=b
+		b.text="選%s ×%d"%[unit_name(role),groups[role].size()]
+		b.tooltip_text="只選目前已選取且可見的%s；不改動任何部隊命令。"%unit_name(role)
+		b.disabled=false;b.show()
+
+func _r475_role_geometry(b:Button)->Array:
+	return [b.get_global_rect(),get_viewport().get_visible_rect()]
+
+func _r475_role_button_safe(role:String,instance:int)->bool:
+	if _r452_private_r402_stop_view()==null or not _r454_private_production_context() or not is_instance_valid(compact_action_grid):return false
+	var b:Button=r475_role_buttons.get(role) as Button
+	if not is_instance_valid(b) or b.get_instance_id()!=instance or b.get_parent()!=compact_action_grid or not b.is_visible_in_tree() or b.disabled or not touch.positions.is_empty():return false
+	var h=get("r301_battle_hud")
+	if h==null or not h.active(self) or not h.cached_css_measured or not is_instance_valid(h.root) or h.root.get_meta("r70_hud_geometry_hold",true):return false
+	var safe:Rect2=h.root.get_meta("r70_hud_safe_rect",Rect2())
+	var rect:Rect2=b.get_global_rect()
+	var clip:Rect2=rect.intersection(safe)
+	var parent:Node=b.get_parent()
+	while is_instance_valid(parent):
+		if parent is Control and parent.clip_contents:clip=clip.intersection(parent.get_global_rect())
+		parent=parent.get_parent()
+	if clip!=rect or not safe.encloses(rect) or minf(clip.size.x,clip.size.y)*h.cached_css_scale<44.-.01:return false
+	for item:Button in h._r301_buttons(self):
+		if item!=b and item.is_visible_in_tree() and rect.intersects(item.get_global_rect()):return false
+	var connections:Array=b.pressed.get_connections()
+	return connections.size()==1 and connections[0].get("callable",Callable())==Callable(self,"_r475_role_pressed").bind(role,instance)
+
+func _r475_role_down(role:String,instance:int):
+	if not _r475_role_button_safe(role,instance):return
+	var row:=r348_military_command_context()
+	var roles:=_r475_role_rows(row)
+	if not roles.has(role):return
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	if not is_instance_valid(router):return
+	r475_press_token+=1;r475_press_active=true;r475_press_pending=false
+	r475_press_blocked=r_touch_raw_ids.size()>1 or not touch.positions.is_empty()
+	r475_press_role=role;r475_press_model=sim.get_instance_id();r475_press_epoch=router.r122_route_epoch
+	r475_press_ids=row.ids.duplicate();r475_press_subset=roles[role].duplicate()
+	r475_press_geom=_r475_role_geometry(r475_role_buttons[role])
+
+func _r475_role_up(role:String,instance:int):
+	if role==r475_press_role and is_instance_valid(r475_role_buttons.get(role)) and r475_role_buttons[role].get_instance_id()==instance:r475_press_active=false
+
+func _r475_role_pressed(role:String,instance:int):
+	if not r475_press_active or r475_press_pending or r475_press_blocked or role!=r475_press_role or not _r475_role_button_safe(role,instance) or r475_press_model!=sim.get_instance_id() or r_touch_raw_ids.size()>1 or r475_press_geom!=_r475_role_geometry(r475_role_buttons[role]):return
+	r475_press_pending=true
+	_r475_role_finish.call_deferred(r475_press_token,role,instance)
+
+func _r475_role_finish(token:int,role:String,instance:int):
+	if token!=r475_press_token or not r475_press_pending:return
+	r475_press_pending=false
+	if r475_press_active or r475_press_blocked or not _r475_role_button_safe(role,instance) or sim.get_instance_id()!=r475_press_model or not r_touch_raw_ids.is_empty() or not touch.positions.is_empty() or r475_press_geom!=_r475_role_geometry(r475_role_buttons[role]):return
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	if not is_instance_valid(router) or router.r122_route_epoch!=r475_press_epoch:return
+	var row:=r348_military_command_context()
+	var roles:=_r475_role_rows(row)
+	if not roles.has(role) or row.ids!=r475_press_ids or roles[role]!=r475_press_subset:return
+	var ids:Array=roles[role]
+	# Same local-selection effects as existing army/box selection.
+	# Only selected IDs and presentation change; no payment or actor write.
+	depot_abandon_confirm=false
+	clear_resource_inspection()
+	if placement_ui_active():placement_ui_feedback.clear()
+	selected_facility=-1
+	selected_group.assign(ids)
+	selected=ids[0]
+	status="已選 %s ×%d"%[unit_name(role),ids.size()]
+	compact_grid_after_selection()
+
 func _r348_refresh_military_context():
 	_guard_advance_refresh()
 	var row:Dictionary=r348_military_command_context()
@@ -2116,6 +2235,7 @@ func _r348_refresh_military_context():
 			compact_grid_heading.show()
 	if row.is_empty():
 		if is_instance_valid(r348_military_stop_button):r348_military_stop_button.hide();r348_military_stop_button.disabled=true
+		_r475_role_refresh(row)
 		return
 	# Only pure military selection hides unrelated building/training/economy
 	# category controls. Next ordinary refresh restores their original rules
@@ -2139,6 +2259,7 @@ func _r348_refresh_military_context():
 	r348_military_stop_button.tooltip_text="停止目前移動／攻擊；不撤銷付費訓練，不改變血量，並可再點地面或敵軍下令。"
 	r348_military_stop_button.disabled=row.active.is_empty()
 	r348_military_stop_button.show()
+	_r475_role_refresh(row)
 
 func _r348_issue_military_stop():
 	if not is_instance_valid(r348_military_stop_button) or not r348_military_stop_button.is_inside_tree() or not r348_military_stop_button.is_visible_in_tree() or r348_military_stop_button.disabled or not touch.positions.is_empty():return
@@ -2734,6 +2855,7 @@ func resource_stat(parent:Control,kind:int):
 	resource_values.append(amount)
 
 func make_ui():
+	r475_role_buttons.clear();r475_press_token+=1;r475_press_active=false;r475_press_pending=false;r475_press_blocked=false
 	native_muster_grid=null;native_muster_cells.clear()
 	compact_hall_feedback=null
 	r102_feedback=null;r102_command=null;r102_command_row=null
@@ -3693,6 +3815,7 @@ func _r_touch_lifecycle_scope()->bool:
 # Keep raw IDs until physical UP, so a second finger cannot evade the
 # mixed HUD/world suppression after a resize. New taps are not blocked.
 func _r_touch_viewport_changed():
+	if r475_press_active or r475_press_pending:r475_press_blocked=true
 	_native_minimap_cancel_drag()
 	if touch.positions.is_empty():return
 	preview_worker_tap.clear()
@@ -3713,6 +3836,7 @@ func _input(event:InputEvent):
 			if is_instance_valid(selection_box):selection_box.hide()
 	else:
 		r_touch_raw_ids.erase(e.index)
+	if (r475_press_active or r475_press_pending) and (r_touch_raw_ids.size()>1 or e.canceled):r475_press_blocked=true
 	# GUI-consumed touches still have this raw lifecycle. A second finger
 	# anywhere invalidates a minimap drag even if it never reaches GUI.
 	if is_instance_valid(map_panel):map_panel.native_observe_touch(e,r_touch_raw_ids.size())
