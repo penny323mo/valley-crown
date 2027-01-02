@@ -621,6 +621,7 @@ func r402_confirm_web_route(router:Node)->bool:
 	_r402_release_route_hold();set_process(true)
 	r402_route_release["actual_process_running"]=is_processing()
 	r402_route_release["actual_input_released"]=not get_viewport().gui_disable_input and is_processing_unhandled_input()
+	if r402_route_release.actual_process_running and r402_route_release.actual_input_released:_r441_gather_connect(router)
 	return r402_route_release.actual_process_running and r402_route_release.actual_input_released
 
 func _lab_scope()->bool:
@@ -744,12 +745,125 @@ func _preserve_repeated_home_work(id:int,node:int)->bool:
 	if not sim.home_survey[seat].has(target.pos) or not sim.home_survey[seat].has(a.pos) or not sim._free(a.pos):return false
 	if not visible_now(target.pos) or not sim._visible(seat,target.pos) or not visible_now(a.pos) or not sim._visible(seat,a.pos):return false
 	return true
+# R441: a human's ordinary resource tap while carrying a home bundle
+# records a replacement gather intent, never discards or pre-credits cargo.
+# Only the exact fresh-only R402 Web route opts in. Nothing is serialized.
+var r441_gather_after_delivery:Dictionary={}
+var r441_gather_delivery_model:WeakRef
+var r441_gather_delivery_signal:Callable
+var r441_gather_point_active:bool=false
+var r441_gather_deferred_count:int=0
+var r441_gather_same_count:int=0
+var r441_gather_target_kind:int=-1
+
+func _r441_gather_scope()->bool:
+	return OS.has_feature("web") and R402Gate.exact_args(OS.get_cmdline_user_args()) and r402_web_route_gate_valid(false) and not title_active and not transition_pending and not staff_overview and seat==0
+
+func _r441_gather_disconnect():
+	var model:RefCounted=(r441_gather_delivery_model.get_ref() if r441_gather_delivery_model!=null else null) as RefCounted
+	if is_instance_valid(model) and r441_gather_delivery_signal.is_valid() and model.is_connected("resource_deposited",r441_gather_delivery_signal):model.disconnect("resource_deposited",r441_gather_delivery_signal)
+	r441_gather_delivery_model=null
+	r441_gather_delivery_signal=Callable()
+	r441_gather_after_delivery.clear()
+	r441_gather_point_active=false
+
+func _r441_gather_connect(router:Node):
+	_r441_gather_disconnect()
+	if not _r441_gather_scope():return
+	var cb:=Callable(self,"_r441_gather_delivered").bind(sim.get_instance_id(),router.r122_route_epoch)
+	if sim.connect("resource_deposited",cb)!=OK:return
+	r441_gather_delivery_model=weakref(sim)
+	r441_gather_delivery_signal=cb
+
+func _r441_gather_current()->bool:
+	return _r441_gather_scope() and r441_gather_delivery_model!=null and is_same(r441_gather_delivery_model.get_ref(),sim) and r441_gather_delivery_signal.is_valid() and sim.is_connected("resource_deposited",r441_gather_delivery_signal)
+
+func _r441_home_stock(id:int,require_left:bool=true)->Dictionary:
+	if id<0 or id>=sim.stock.size() or id not in sim.players[seat].stocks:return {}
+	var p:Dictionary=sim.stock[id]
+	if p.id!=id or p.owner!=seat or p.source>=0 or p.kind not in [0,1,2] or p.has("farm_site") or p.has("woodlot_site") or (require_left and p.left<=0):return {}
+	return p
+
+func _r441_visible_target(id:int)->Dictionary:
+	var p:=_r441_home_stock(id)
+	return p if not p.is_empty() and visible_now(p.pos) and sim._visible(seat,p.pos) else {}
+
+func _r441_gather_name(kind:int)->String:
+	return ["糧食","木材","鐵礦"][kind]
+
+func _r441_defer_gather(id:int,node:int)->bool:
+	if not r441_gather_point_active or not _r441_gather_current() or id not in picked_units():return false
+	var a:Dictionary=sim._actor(seat,id,true)
+	if a.is_empty() or a.mode!="gather" or a.phase!="deliver" or a.cargo<=0 or not visible_now(a.pos) or not sim._visible(seat,a.pos):return false
+	var origin:=_r441_home_stock(a.job,false)
+	var target:=_r441_visible_target(node)
+	if origin.is_empty() or target.is_empty() or origin.kind!=a.material:return false
+	# The actual native contextual callback supplied this stock; validate
+	# ordinary home-stock route from the existing delivery destination.
+	# This is only a read-only route preflight; the real gather runs later.
+	if node==a.job:
+		r441_gather_after_delivery.erase(id)
+		r441_gather_same_count+=1
+		return true
+	if sim._search(sim._deposit_target(a),sim.map.area(target.pos,3),sim._home_gather_route_seat(a,node),seat).is_empty():return false
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	r441_gather_after_delivery[id]={"model":sim.get_instance_id(),"epoch":router.r122_route_epoch,"origin":a.job,"material":a.material,"amount":a.cargo,"target":node,"kind":target.kind,"delivery_tick":-1}
+	r441_gather_deferred_count+=1;r441_gather_target_kind=target.kind
+	return true
+
+func _r441_gather_delivered(owner:int,id:int,kind:int,amount:int,_crop:int,model:int,epoch:int):
+	if owner!=seat or not _r441_gather_current() or sim.get_instance_id()!=model or not r441_gather_after_delivery.has(id):return
+	var row:Dictionary=r441_gather_after_delivery[id]
+	if row.model!=model or row.epoch!=epoch or row.delivery_tick>=0 or row.material!=kind or row.amount!=amount:return
+	var a:Dictionary=sim._actor(seat,id,true)
+	# Signal is emitted only after original bank credit and cargo clear, but
+	# before _work_gather's own seek reset/requeue. Do not alter this callback.
+	if a.is_empty() or a.mode!="gather" or a.phase!="deliver" or a.job!=row.origin or a.cargo!=0 or a.material!=-1:return
+	row.delivery_tick=sim.ticks
+
+func _r441_prune_gather():
+	for id:int in r441_gather_after_delivery.keys():
+		var row:Dictionary=r441_gather_after_delivery[id]
+		var a:Dictionary=sim._actor(seat,id,true)
+		var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+		if row.model!=sim.get_instance_id() or row.epoch!=router.r122_route_epoch or a.is_empty() or _r441_visible_target(row.target).is_empty() or a.mode!="gather" or a.phase!="deliver" or a.job!=row.origin or a.material!=row.material or a.cargo!=row.amount:
+			r441_gather_after_delivery.erase(id)
+			if id in picked_units():status="已取消交收後採集安排；原有有效指令保留。"
+
+func advance_one():
+	# Exactly one inherited native simulation tick first. It performs the
+	# old cargo delivery and original work continuation before retargeting.
+	if r441_gather_after_delivery.is_empty():super.advance_one();return
+	if not _r441_gather_current():r441_gather_after_delivery.clear();super.advance_one();return
+	_r441_prune_gather()
+	var tick:int=sim.ticks
+	super.advance_one()
+	if sim.ticks!=tick+1:return
+	if not _r441_gather_current():r441_gather_after_delivery.clear();return
+	for id:int in r441_gather_after_delivery.keys():
+		var row:Dictionary=r441_gather_after_delivery[id]
+		if row.delivery_tick!=sim.ticks:continue
+		# Consume exactly once, even if the new ordinary gather is rejected.
+		r441_gather_after_delivery.erase(id)
+		var a:Dictionary=sim._actor(seat,id,true)
+		var target:=_r441_visible_target(row.target)
+		if a.is_empty() or target.is_empty() or a.cargo!=0 or a.material!=-1 or a.mode not in ["gather","idle"] or a.phase!="seek":
+			if id in picked_units():status="已完成交收；新採集目標已不可用。"
+			continue
+		var accepted:bool=super.player_gather(id,row.target)
+		if accepted:
+			if r301_battle_hud!=null:r301_battle_hud.opening_gather(id,row.target)
+			if id in picked_units():status="已交收，村民出發採集%s。" % _r441_gather_name(row.kind)
+		elif id in picked_units():status="已完成交收；新採集路徑不可用，保留原有效工作。"
+
 func player_move(id:int,to:Vector2i)->bool:
 	var accepted:bool=super.player_move(id,to)
+	if accepted:r441_gather_after_delivery.erase(id)
 	if accepted and r301_battle_hud!=null:r301_battle_hud.opening_move(id,to)
 	return accepted
 
 func player_gather(id:int,node:int)->bool:
+	if _r441_defer_gather(id,node):return true
 	if _preserve_repeated_home_work(id,node):
 		repeated_home_work+=1
 		# Current task acknowledged; native work/path/cargo stays byte-for-byte.
@@ -758,6 +872,7 @@ func player_gather(id:int,node:int)->bool:
 		return true
 	var accepted:bool=super.player_gather(id,node)
 	if accepted:
+		r441_gather_after_delivery.erase(id)
 		newly_issued_gather+=1
 		if r301_battle_hud!=null:r301_battle_hud.opening_gather(id,node)
 	return accepted
@@ -766,7 +881,16 @@ func point(screen:Vector2):
 	if pending==R440_JOB_PENDING:_r440_point(screen);return
 	if sim!=null and pending==ParallelScope.Model.R420_HUB:_r420_point(screen);return
 	repeated_home_work=0;newly_issued_gather=0
+	r441_gather_deferred_count=0;r441_gather_same_count=0;r441_gather_target_kind=-1
+	r441_gather_point_active=_r441_gather_current() and not match_paused and not orientation_suspended and not match_menu_open() and not expanded_map_open() and debrief==null and pending.is_empty() and not rally_mode and construction_retreat_actor<0 and not get_viewport().gui_disable_input and not get_viewport().disable_3d
 	super.point(screen)
+	r441_gather_point_active=false
+	if r441_gather_deferred_count>0:
+		status="%d名村民先交收，再轉採%s；已出發%d名。" % [r441_gather_deferred_count,_r441_gather_name(r441_gather_target_kind),newly_issued_gather] if newly_issued_gather>0 else "%d名村民先交收，再轉採%s。" % [r441_gather_deferred_count,_r441_gather_name(r441_gather_target_kind)]
+		return
+	if r441_gather_same_count>0 and newly_issued_gather==0:
+		status="村民先交收，再繼續原有採集。"
+		return
 	if repeated_home_work>0 and newly_issued_gather==0:
 		status="村民繼續採集；原有工作進度保留。"
 
@@ -821,6 +945,7 @@ func r98_native_first_touch_strict_actor()->bool:
 	return ParallelScope.active_view(self) and preview_first_worker_tap_active()
 
 func _show_lab_menu():
+	_r441_gather_disconnect()
 	if is_instance_valid(r420_ink):r420_ink.hide()
 	r420_armed_flag=-1;r420_preview_active=false;r420_preview_confirmable=false;r420_armed_model=0
 	_native_foundation_touch_hide()
@@ -1050,6 +1175,7 @@ func external_viewport_resume_ready()->bool:return false
 func external_viewport_recovery_snapshot()->Dictionary:return {}
 func external_viewport_resume_from_bridge()->bool:return false
 func _exit_tree():
+	_r441_gather_disconnect()
 	selected_paid_queue.reset()
 	_r272_release_route_hold()
 	_r402_release_route_hold()

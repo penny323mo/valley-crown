@@ -9,6 +9,8 @@ const Architecture=preload("res://frontier_r82_native_architecture.gd")
 const R296Court=preload("res://frontier_r296_six_forecourt.gdshader")
 const R306Caps=preload("res://frontier_r306_six_fort_caps.gd")
 const R351Materials=preload("res://frontier_r351_six_keep_materials.gd")
+const R15Gatecourt=preload("res://frontier_r402_r15_gatecourt.gd")
+var r15_gatecourt=R15Gatecourt.new()
 var r351_materials=R351Materials.new()
 var r306_caps=R306Caps.new()
 const R296_PATH_NORMAL={"path":"res://art/native-r82-environment/grass_path_2_nor_gl_2k.jpg.bin","bytes":2506245,"sha":"e25c3e4574021fafb3737c56a2b7373c84f1f0b9bce99b94c2b565b8cd7fd55e"}
@@ -31,6 +33,7 @@ var r296_dressed_error:=""
 var r102_core_owned:=false
 
 func reset():
+	r15_gatecourt.reset()
 	_r102_restore_core()
 	r351_materials.reset()
 	r306_caps.reset()
@@ -65,6 +68,56 @@ func bind(v)->bool:
 	# Do not make first-frame terrain blend wait on stone/cap jobs.
 	if ok and not large:_r347_early_court(v)
 	return ok
+
+# The already-admitted private R402 game may paint only its actual
+# occupied own apron. No other six Web route, data, or admission changes.
+# Require the exact earlier ground art proof plus real held/active view.
+func _r402_apron_scope(v,held:bool)->bool:
+	if not OS.has_feature("web") or not ParallelScope.active_view(v) or v.get_tree().current_scene!=v or v.seat!=0 or v.staff_overview or v.sim.open_identity!=ParallelScope.Model.PARALLEL_MODEL_ID or v.sim.map.mirror_layout_id!=ParallelScope.Geometry.CANDIDATE_ID or v.sim.r218_identity() or not v.r402_web_route_gate_valid(held):return false
+	var ground:Dictionary=v.r142_ground.receipt(v)
+	if not ground.get("private_r402_original_scan_cartway",false) or not ground.get("actual_same_native_mesh_and_transform",false) or not ground.get("r372_original_fog_textures_preserved",false):return false
+	if held:
+		var router:Node=v.get_node_or_null("/root/R121NativeMatchRouter")
+		if not is_instance_valid(router) or not router.pending or router.current_count!=4 or router.r272_pending_count!=6 or router.r402_fresh_model_proof(v).is_empty():return false
+	return true
+
+# Only improve the actual apron, not the donor geometry, walls, trims,
+# other six material lanes or query. One later full-PBR upload step at a
+# time; the early existing-authored feathered path requires no upload.
+func _r402_apron_tick(v)->bool:
+	if not _r102_dressed_current_screen(v):
+		_r296_restore_court()
+		return false
+	if not r347_edge_attempted and _r347_early_court(v):return true
+	if not r347_edge_stage or not is_instance_valid(r296_paving) or not r296_error.is_empty():return false
+	# Keep the already-qualified woodland lane ahead of supplemental 2K
+	# cobble uploads and leave at least one real process frame between jobs.
+	if not v.r293_woodland.r293_ready or not v.r293_woodland.r338_beech.ready:return false
+	var frame:int=Engine.get_process_frames()
+	if frame-r296_frame<2 or v.sim.ticks<40 or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return false
+	if v.r293_woodland.forest_work_frame==frame or v.r316_worker.r316_last_frame==frame or v.r359_spear.r359_last_frame==frame or v.r366_horse.r366_last_frame==frame or v.r159_six_archer.frame==frame:return false
+	if v.r350_six_ore!=null and v.r350_six_ore.last_frame==frame:return false
+	return _r296_court_tick(v,frame)
+
+# R402 admits one more exact authored keep material after the completed
+# apron and woodland stages, never a different route or replacement mesh.
+# Reuse the existing verified 6702-triangle dressed role and source maps.
+func _r402_dressed_tick(v)->bool:
+	if not _r102_dressed_current_screen(v):
+		r15_gatecourt.retire()
+		_r296_restore_dressed()
+		return false
+	if r347_edge_reason!="full_original_cobble_bound" or not is_instance_valid(r296_paving) or r296_paving.material_override!=r296_material:return false
+	if not v.r293_woodland.r293_ready or not v.r293_woodland.r338_beech.ready:return false
+	var frame:int=Engine.get_process_frames()
+	if frame-r296_frame<2 or v.sim.ticks<40 or v.match_paused or v.orientation_suspended or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():return false
+	if v.r293_woodland.forest_work_frame==frame or v.r316_worker.r316_last_frame==frame or v.r359_spear.r359_last_frame==frame or v.r366_horse.r366_last_frame==frame or v.r159_six_archer.frame==frame or v.r356_last_frame==frame:return false
+	if v.r350_six_ore!=null and v.r350_six_ore.last_frame==frame:return false
+	if actual_roles!={"dark_l1":1260,"dressed_l1":6702,"iron_l1":84,"lead_l1":94,"stone_l1":7232,"wood_l1":228}:return false
+	if r15_gatecourt.current(v,self):return false
+	if _r296_dressed_tick(v,frame):return true
+	if r15_gatecourt.tick(v,self):r296_frame=frame;return true
+	return false
 
 func _r296_scope(v)->bool:
 	return ParallelScope.active_view(v) and v.sim.r218_identity() and _r263_requested()
@@ -202,6 +255,14 @@ func _r102_court_stage(v,frame:int)->bool:
 	return _r296_court_tick(v,frame)
 
 func r263_tick(v)->bool:
+	# R402 may mount the zero-upload early apron during the genuine held
+	# opening. Do not retire it or start supplemental work until the
+	# unchanged existing router has released that same model/input.
+	if not _r402_apron_scope(v,false):r15_gatecourt.retire()
+	if _r402_apron_scope(v,true):return false
+	if _r402_apron_scope(v,false):
+		if _r402_apron_tick(v):return true
+		return _r402_dressed_tick(v)
 	if _native_large_keep_scope(v):
 		# Only central stone at first, using the existing authenticated
 		# 2K diffuse/normal/ARM pipeline. No extra trim/roof/court or caps.
@@ -361,7 +422,7 @@ func _r296_restore_court():
 
 func _r347_early_court(v)->bool:
 	if r347_edge_attempted or r296_paving!=null:return false
-	if not _r296_scope(v) or not current_visible_detail(v):return false
+	if not (_r296_scope(v) or _r402_apron_scope(v,true) or _r402_apron_scope(v,false)) or not current_visible_detail(v):return false
 	r347_edge_attempted=true
 	var paving:=v.keep_views[v.seat].get_node_or_null("OccupiedPaving") as MeshInstance3D
 	if not is_instance_valid(paving) or not paving.is_visible_in_tree() or paving.mesh==null or paving.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or Curtain.triangle_count(paving.mesh)!=366:
@@ -485,7 +546,15 @@ func receipt(v)->Dictionary:
 	result["r296_native_six_masonry_forecourt"]={"actual_dressed_donor_6702_triangles":6702 if dressed_ok else 0,"actual_dressed_original_2k_diffuse_normal_arm":[2048,2048,2048] if dressed_ok else [],"actual_dressed_world_repeats":[r296_dressed.native_repeat,r296_dressed.native_repeat*.20] if dressed_ok else [],"actual_dressed_source_mesh_unchanged":dressed_ok,"dressed_error":r296_dressed_error,"actual_same_curtain_material_slots":curtain_rows.size() if _r263_current(v) and curtain_rows.size()==2 else 0,"actual_original_masonry_2k_slots":r263_rows.size() if _r263_current(v) else 0,"actual_existing_court_bound":ready,"actual_same_paving_mesh_pose":ready,"actual_cobble_diffuse_normal_arm_pixels":[2048,2048,2048] if ready else [],"actual_path_diffuse_normal_pixels":[2048,2048] if ready else [],"actual_existing_terrain_blend":ready,"new_ground_or_query_geometry":false,"actual_raster_verified":false,"reason":r296_error}
 	var edge:bool=current_visible_detail(v) and is_instance_valid(r296_paving) and r296_paving.is_visible_in_tree() and r296_paving.mesh==r296_mesh and r296_paving.global_transform.is_equal_approx(r296_pose) and r296_paving.material_override==r296_material and r296_material.shader==R296Court and r296_material.get_shader_parameter("earth")==v.r70_native_hd.textures.get("earth_diff") and r296_material.get_shader_parameter("earth_normal")==r296_path_normal
 	var early:bool=edge and r347_edge_stage and r296_prev!=null and r296_material.get_shader_parameter("pavers")==r296_prev.get_shader_parameter("pavers") and r296_material.get_shader_parameter("pavers_normal")==r296_prev.get_shader_parameter("pavers_normal") and r296_material.get_shader_parameter("pavers_arm")==r296_prev.get_shader_parameter("pavers_arm")
-	result["r347_native_six_natural_apron"]={"actual_edge_shader_bound":edge,"actual_same_native_mesh_pose":edge,"actual_original_2k_path_pair":[2048,2048] if edge else [],"actual_early_unchanged_cobble":[512,512,512] if early else [],"actual_full_original_cobble":[2048,2048,2048] if ready else [],"edge_fade_world_m":[1.86,2.67] if edge else [],"max_variation_world_m":.105 if edge else 0.,"new_early_texture_uploads":0,"reason":r347_edge_reason,"full_cobble_error":r296_error,"actual_raster_verified":false,"geometry_query_fog_changed":false}
+	result["r347_native_six_natural_apron"]={"private_r402_current_apron":edge and _r402_apron_scope(v,false),"private_r402_full_cobble":ready and _r402_apron_scope(v,false),"actual_edge_shader_bound":edge,"actual_same_native_mesh_pose":edge,"actual_original_2k_path_pair":[2048,2048] if edge else [],"actual_early_unchanged_cobble":[512,512,512] if early else [],"actual_full_original_cobble":[2048,2048,2048] if ready else [],"edge_fade_world_m":[1.86,2.67] if edge else [],"max_variation_world_m":.105 if edge else 0.,"new_early_texture_uploads":0,"reason":r347_edge_reason,"full_cobble_error":r296_error,"actual_raster_verified":false,"geometry_query_fog_changed":false}
+	result["r402_private_keep_dressed"]={"exact_released_scope":_r402_apron_scope(v,false),"actual_visible_6702_triangle_role":dressed_ok and _r402_apron_scope(v,false),"actual_original_2k_maps":[2048,2048,2048] if dressed_ok and _r402_apron_scope(v,false) else [],"actual_original_mesh_query_retained":dressed_ok and _r402_apron_scope(v,false),"source_error":r296_dressed_error,"actual_raster_verified":false}
+	result["r402_r15_gatecourt_composition"]=r15_gatecourt.receipt(v,self)
+	if result.r402_r15_gatecourt_composition.actual_visible_composition:
+		result["actual_visible_detail"]=false
+		result["source_triangles"]=0
+		result["actual_mesh_roles"]={}
+		result["native_2k_structural_slots"]=[]
+		result["actual_original_fallback_retained"]=true
 	result["r306_six_authentic_coping_gate"]=r306_caps.receipt(v,self)
 	result["r351_native_six_keep_wood_iron"]=r351_materials.receipt(v,self)
 	return result

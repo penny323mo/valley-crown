@@ -110,6 +110,30 @@ func _r301_buttons(v)->Array[Button]:
 # and original fee labels stay intact. No action renamed or invented.
 # Use a side portrait and a short text/fee stack instead of portrait +
 # text + fee stacked vertically as oversized mobile webpage cards.
+# Exact released R402 private six route, no native/legacy Web admission.
+func _r450_r402_dossier_scope(v)->bool:
+	if not OS.has_feature("web") or not is_instance_valid(v) or not active(v) or not cached_css_measured or not v.r402_web_route_gate_valid(false):return false
+	return v.sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and v.get_tree().current_scene==v and not v.staff_overview
+
+# Consolidate selection/context and its actual command deck into one
+# right-hand dossier. Keep the real minimap on the left and the existing
+# controller/feedback nodes untouched. Only adopt the side-by-side plan
+# when both existing minima fit; compact portrait and stacked fallback
+# keep exactly the original safe planner for narrow/short displays.
+func _footer_plan(safe:Rect2,side:bool,map_size:Vector2,expand_size:Vector2,fs:Vector2,ds:Vector2)->Dictionary:
+	var old:Dictionary=super._footer_plan(safe,side,map_size,expand_size,fs,ds)
+	if not _r450_r402_dossier_scope(view) or not side or safe.size.x<safe.size.y*1.35 or not old.width_ok:return old
+	var deck:Rect2=old.deck
+	var atlas:Rect2=old.map
+	var open_map:Rect2=old.expand
+	var gap:float=ceilf(2./cached_css_scale)
+	var proposed:=Rect2(Vector2(deck.position.x-gap-fs.x,safe.end.y-fs.y),fs)
+	var atlas_right:float=maxf(atlas.end.x,open_map.end.x)
+	if proposed.position.x<atlas_right+GAP or not safe.encloses(proposed) or proposed.intersects(deck) or proposed.intersects(atlas) or proposed.intersects(open_map):return old
+	old.feedback=proposed
+	old.clear_y=minf(minf(atlas.position.y,open_map.position.y),minf(proposed.position.y,deck.position.y))
+	return old
+
 func _r301_style_action(b:Button,target:float):
 	var portrait:=b.get_node_or_null("ArtPortrait") as TextureRect
 	var price:=b.get_node_or_null("CommandPrice") as HBoxContainer
@@ -121,7 +145,7 @@ func _r301_style_action(b:Button,target:float):
 	# Keep the actual distinct role art legible at normal mobile scales;
 	# source textures, names, fee rows and native callbacks stay unchanged.
 	# Native R102 only; private R218/Web keeps the previously admitted rail.
-	var native_product:bool=not OS.has_feature("web") and is_instance_valid(view) and view.sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1"
+	var native_product:bool=(not OS.has_feature("web") and is_instance_valid(view) and view.sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1") or _r450_r402_dossier_scope(view)
 	var art:float=ceilf(maxf(42.,32./scale) if native_product else maxf(28.,23./scale)) if pictured else 0.
 	var icon_side:float=ceilf(maxf(22.,18./scale)) if not pictured and b.icon!=null else 0.
 	var left:float=art+8. if pictured else 5.
@@ -142,7 +166,7 @@ func _r301_style_action(b:Button,target:float):
 		fee_h=ceilf(fee_min.y+2.)
 		fee_w=ceilf(fee_min.x)
 	var font:Font=b.get_theme_font("font")
-	var sig:String="%s/%s/%s/%s/%s/%s/%s/%s"%[str(target),str(font_size),b.text,str(portrait.texture.get_instance_id() if pictured else -1),str(b.icon.get_instance_id() if icon_side>0. else -1),str(fee_w),str(fee_h),str(b.get_meta("compact_grid_style",""))]
+	var sig:String="%s/%s/%s/%s/%s/%s/%s/%s/%s"%[str(target),str(font_size),str(art),b.text,str(portrait.texture.get_instance_id() if pictured else -1),str(b.icon.get_instance_id() if icon_side>0. else -1),str(fee_w),str(fee_h),str(b.get_meta("compact_grid_style",""))]
 	if b.get_meta("r301_compact_art_signature","")==sig and b.custom_minimum_size==b.get_meta("r301_last_min",Vector2.ZERO):return
 	b.set_meta("r301_compact_art_signature",sig)
 	b.add_theme_font_size_override("font_size",font_size)
@@ -206,6 +230,16 @@ func _r338_tab(b:Button,target:float):
 func _r301_prepare_touch(v,target:float):
 	# Retain the exact native retract/reopen/cancel flow; no custom UI
 	# overlay, action replication, hidden disabled button or new animation.
+	if _r450_r402_dossier_scope(v) and is_instance_valid(v.realm_card_icon) and is_instance_valid(v.realm_card_value):
+		# Original portrait texture/health value; resize only the same UI
+		# controls so the native selection reads at mobile CSS size.
+		var portrait_size:=Vector2(ceilf(34./cached_css_scale),ceilf(32./cached_css_scale))
+		if v.realm_card_icon.custom_minimum_size!=portrait_size:v.realm_card_icon.custom_minimum_size=portrait_size
+		var hp_font:int=ceili(maxf(13.,12./cached_css_scale))
+		if v.realm_card_value.get_theme_font_size("font_size")!=hp_font:v.realm_card_value.add_theme_font_size_override("font_size",hp_font)
+		if is_instance_valid(v.realm_card_health):
+			var hp_size:=Vector2(portrait_size.x,ceilf(15./cached_css_scale))
+			if v.realm_card_health.custom_minimum_size!=hp_size:v.realm_card_health.custom_minimum_size=hp_size
 	var grid:GridContainer=v.compact_action_grid
 	if grid.get_theme_constant("h_separation")!=3:grid.add_theme_constant_override("h_separation",3)
 	if grid.get_theme_constant("v_separation")!=3:grid.add_theme_constant_override("v_separation",3)
@@ -255,6 +289,19 @@ func _r341_worker_shortcut_observation(v)->Dictionary:
 	var model_id:String=str(v.sim.get_instance_id())
 	return {"schema":"vc-r341-six-native-worker-shortcut-observer/1","actual_current_model_instance":model_id,"actual_button_name":String(worker_button.name),"actual_button_instance":str(button_id),"actual_original_pressed_connections_unchanged":unchanged,"actual_exact_existing_callback":exact,"actual_pressed_connections":sig.size(),"actual_last_native_selection":worker_receipt.duplicate(true),"actual_last_selection_current_model":not worker_receipt.is_empty() and worker_receipt.get("model_instance","")==model_id,"actual_observation_only":true}
 
+func _r450_dossier_receipt(v,safe:Rect2)->Dictionary:
+	if not _r450_r402_dossier_scope(v):return {}
+	var deck:Rect2=commands.get_global_rect()
+	var info:Rect2=feedback.get_global_rect()
+	var atlas:Rect2=map.get_global_rect()
+	var full_map:Rect2=expand.get_global_rect()
+	var portrait:TextureRect=v.realm_card_icon
+	var health:ProgressBar=v.realm_card_health
+	var selected:bool=is_instance_valid(v.realm_card) and v.realm_card.is_visible_in_tree()
+	var actual_gap:float=(deck.position.x-info.end.x)*cached_css_scale
+	var adjacent:bool=absf(deck.end.y-info.end.y)*cached_css_scale<1. and actual_gap>=0. and actual_gap<4.
+	return {"schema":"vc-r450-private-r402-native-selection-dossier/1","actual_current_model":str(v.sim.get_instance_id()),"actual_selected":selected,"actual_feedback_command_adjacent":adjacent,"actual_feedback_command_gap_css":actual_gap if adjacent else null,"actual_feedback_rect":[info.position.x,info.position.y,info.size.x,info.size.y],"actual_command_rect":[deck.position.x,deck.position.y,deck.size.x,deck.size.y],"actual_nonoverlap_safe":safe.encloses(info) and safe.encloses(deck) and not info.intersects(deck) and not info.intersects(atlas) and not info.intersects(full_map) and not deck.intersects(atlas) and not deck.intersects(full_map),"actual_original_feedback":feedback==v.r102_feedback,"actual_original_command":commands==v.r102_command,"actual_selected_portrait_css":[portrait.size.x*cached_css_scale,portrait.size.y*cached_css_scale] if selected and is_instance_valid(portrait) and portrait.is_visible_in_tree() else [],"actual_selected_portrait_source":portrait.texture.resource_path if selected and is_instance_valid(portrait) and portrait.is_visible_in_tree() and portrait.texture!=null else "","actual_health_value":v.realm_card_value.text if selected and is_instance_valid(health) and health.is_visible_in_tree() else "","actual_raster_verified":false,"phone_verified":false}
+
 func receipt(v)->Dictionary:
 	if not active(v) or not r301_layout_ready:return {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":false}
 	var safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
@@ -280,7 +327,7 @@ func receipt(v)->Dictionary:
 	var viewport_rect:Rect2=v.get_viewport().get_visible_rect()
 	var clipped:Rect2=command_rect.intersection(viewport_rect)
 	var share:float=clipped.get_area()/viewport_rect.get_area() if viewport_rect.get_area()>0. else 0.
-	return {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":true,"r338_real_command_dock_rect":[command_rect.position.x,command_rect.position.y,command_rect.size.x,command_rect.size.y],"r338_actual_visible_viewport_area_share":share,"r338_actual_command_dock_css_size":[clipped.size.x*cached_css_scale,clipped.size.y*cached_css_scale] if cached_css_measured else [],"r338_actual_close_native_icon_only":is_instance_valid(v.compact_grid_close) and v.compact_grid_close.text.is_empty() and v.compact_grid_close.icon!=null,"r338_actual_layout_variant":"side_portrait_measured_native_command_rail","actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"actual_css_measurement":cached_css_measured,"actual_css_scale":cached_css_scale if cached_css_measured else null,"actual_all_visible_44css_targets":cached_css_measured and geometry_ok,"actual_geometry_hold":root.get_meta("r70_hud_geometry_hold",true) or not geometry_ok,"actual_all_native_pressed_signals_unchanged":signals_ok,"actual_visible_icon_buttons":visible_art,"actual_native_buttons":rows,"r341_native_worker_shortcut":_r341_worker_shortcut_observation(v),"r341_native_house_thatch":v.r341_house_thatch_receipt() if v.has_method("r341_house_thatch_receipt") else {},"r345_native_paid_barracks_masonry":v.r345_barracks_masonry_receipt() if v.has_method("r345_barracks_masonry_receipt") else {},"r359_paid_batch_training":_r359_batch_receipt(v),"actual_original_command_grid":commands==v.r102_command,"actual_original_minimap":map==v.map_panel,"actual_original_pause":pause==v.pause_ui.open_button,"actual_city_actions_remain_native":v.grand_controls.compact_grid_mode and v.grand_controls.buttons.all(func(b):return b.get_parent()==v.compact_action_grid),"actual_instrument_skin":r126_field_skin_receipt(),"actual_raster_verified":false,"phone_verified":false}
+	return {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":true,"r450_private_selection_dossier":_r450_dossier_receipt(v,safe),"r338_real_command_dock_rect":[command_rect.position.x,command_rect.position.y,command_rect.size.x,command_rect.size.y],"r338_actual_visible_viewport_area_share":share,"r338_actual_command_dock_css_size":[clipped.size.x*cached_css_scale,clipped.size.y*cached_css_scale] if cached_css_measured else [],"r338_actual_close_native_icon_only":is_instance_valid(v.compact_grid_close) and v.compact_grid_close.text.is_empty() and v.compact_grid_close.icon!=null,"r338_actual_layout_variant":"side_portrait_measured_native_command_rail","actual_safe_rect":[safe.position.x,safe.position.y,safe.size.x,safe.size.y],"actual_css_measurement":cached_css_measured,"actual_css_scale":cached_css_scale if cached_css_measured else null,"actual_all_visible_44css_targets":cached_css_measured and geometry_ok,"actual_geometry_hold":root.get_meta("r70_hud_geometry_hold",true) or not geometry_ok,"actual_all_native_pressed_signals_unchanged":signals_ok,"actual_visible_icon_buttons":visible_art,"actual_native_buttons":rows,"r341_native_worker_shortcut":_r341_worker_shortcut_observation(v),"r341_native_house_thatch":v.r341_house_thatch_receipt() if v.has_method("r341_house_thatch_receipt") else {},"r345_native_paid_barracks_masonry":v.r345_barracks_masonry_receipt() if v.has_method("r345_barracks_masonry_receipt") else {},"r359_paid_batch_training":_r359_batch_receipt(v),"actual_original_command_grid":commands==v.r102_command,"actual_original_minimap":map==v.map_panel,"actual_original_pause":pause==v.pause_ui.open_button,"actual_city_actions_remain_native":v.grand_controls.compact_grid_mode and v.grand_controls.buttons.all(func(b):return b.get_parent()==v.compact_action_grid),"actual_instrument_skin":r126_field_skin_receipt(),"actual_raster_verified":false,"phone_verified":false}
 
 func _r359_batch_scope(v)->bool:
 	# Preserve the qualified R218 behavior. Admit only the exact default
