@@ -891,16 +891,18 @@ func start_lab(count:int,wide:bool)->bool:
 		_show_lab_menu();lab_status.text="六人原生介面未能建立";return false
 	# Apply one actual native camera plan before first process tick.
 	r86_tactical_camera_receipt=R86TacticalCamera.apply(self,true)
+	# Hold only the already admitted R402 fresh scene before the same
+	# synchronous art binding. The original router remains the sole
+	# owner of tick-zero verification and subsequent input release.
+	if routed_r102_web and not _r402_hold_web_route():
+		_show_lab_menu();lab_status.text="六人 R102 戰場輸入保護未能建立";return false
 	# Fresh 389 may now qualify the original-HD ground only. Keep/dressed
 	# stone/ridge/lighting and post-save restored masks retain prior gates.
 	r142_ground.bind(self)
 	r142_keep.bind(self)
 	if not sim.large_identity():
 		_r142_light_apply_lighting()
-	if routed_r102_web:
-		if not _r402_hold_web_route():
-			_show_lab_menu();lab_status.text="六人 R102 戰場輸入保護未能建立";return false
-		return true
+	if routed_r102_web:return true
 	if routed_web:
 		# Router must confirm the actual alternate model, six keeps,
 		# native five AIs, fog and no-save UI before the game clock/input.

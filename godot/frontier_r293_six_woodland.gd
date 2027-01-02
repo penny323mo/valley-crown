@@ -111,17 +111,79 @@ const R299_WEB_PACKED_AUTH:Array[Dictionary]=[
 	{"path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png.import","sha":"186c799bd4378e9414c889191b45cb3c5e1e41ba90ecea449666ae24b3eb5ed9","bytes":309},
 	{"path":"res://.godot/imported/tevy-european-beech-lod2-standard_beech_leaves_normal.png-2c4f7c55eab347c3849a4bfbede57524.ctex","sha":"72226f64d891209c321ebe8d2cfbe800205c5445689ae4b9663538346d750af0","bytes":226356},
 ]
+# Private R402 only: imported PackedScene binary resource IDs may vary by
+# clean import. Authenticate all nine stable remap/material dependencies
+# exactly, then the actual authored three meshes (indices, positions, UV,
+# normals/tangents, COLOR_0, hierarchy transforms, texture links). R218
+# retains all ten original binary pins. Quantization tolerances are in
+# source-space: positions 1e-5, UV/transforms 1e-6, directions 1e-4.
+# Pins derived from exact original CC0 GLB SHA in TREES.beech on Godot 4.6.3.
+const R402_BEECH_SEMANTIC:Dictionary={
+	"tevy-european-beech-lod2-standard_branches_lod2":{"albedo_path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_color_128.png","colors":"d518c95d089d643a90f1fcc3ab38146a1304dca6e515183fc1d7f94eb9a070ec","indices":"4338c3dfeabeb41936d17e03bde415ee81b0a7403d440c399ddf757991612a39","material":"beech_bark_lod2","normal":"47266b8a58f342cf9f3c6d7814bea44fcc7867a23403b3749f908dd31ef25d08","normal_path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png","positions":"669f57bcdf0bf91c34fecb30b35350fca5318688a00956fef12fb0dc44188579","tangent":"4244a43aca517b0a5d181c993eb7474414109933c2d22052028042c08049a824","transform":"d0eb1dfd4cad457d208baf4f300542dc92d1dd7c610d16011dc103d452adf0d3","uv":"c5d03189bc4e7cc01f48084b5bf68674087471f1cf66d87000a8a9b412e8f339"},
+	"tevy-european-beech-lod2-standard_leaves_lod2":{"albedo_path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_color_512.png","colors":"c25bb7636acc21ad588db43242ad026f2f8517ee9a78816f20d06f0c23cd391a","indices":"6057f5ed319dbd85d017b0f190ccde33fc168c0478e1341d442cde63c6e39909","material":"beech_leaves_lod2","normal":"805ee10dc6481a2eb93d13daf09e32ba2365faff29c98d9d7ede5377a34e12ad","normal_path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_leaves_normal.png","positions":"3be6c06d5947094c8f955b5e651f067bcc94e9a1f374d9a95e3d2316345b1288","tangent":"d06c8e71a6e4fcbd7558126ce865e86b01a942f27a70c27e5eefb3f7d7203c30","transform":"f14362dc8d720c6bf2f1227ed219b4f174189414c9c9929ef2b6a58602abd085","uv":"552219440331761bd8fee897b1bd63f06ac41afbdd77a6342177409cd72a3445"},
+	"tevy-european-beech-lod2-standard_trunk_lod2":{"albedo_path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_color_128.png","colors":"b82c87c089b3fdf1b4bbf35b729fe8a181ce1e32249e0ab7ae8481960b928536","indices":"508f5fe64ca6a4808787371a9601a8c3653c74ff9f439a08f04d15759da83742","material":"beech_bark_lod2","normal":"0fcc263919db5f6e0038e679083d74a7334cd30dbb2d8185b024ba9ebb623db2","normal_path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png","positions":"10bdcf49cda80f0d7f15b0097a334fabe48e22a8b75167c6666fb3d4403e4a99","tangent":"ec809aeaa589d66af987477299557505a17cf215d6f44fc81b66beb50ef24677","transform":"db2e36009d8a9ac755168b8ce002101930ea28126d341775cc64659e6e8b0f50","uv":"321048ac5521aada154e7d60e8f5b094bba4b555b16d812d3b1ce921e0040fa4"},
+}
+var r402_auth_active:bool=false
+var r402_scene_observed_sha:String=""
+var r402_semantic_verified:bool=false
+var r402_actual_semantic:Dictionary={}
+
+func _r402_digest(values:PackedInt32Array)->String:
+	var ctx:=HashingContext.new()
+	if ctx.start(HashingContext.HASH_SHA256)!=OK:return ""
+	if ctx.update(values.to_byte_array())!=OK:return ""
+	return ctx.finish().hex_encode()
+func _r402_quant_array(values:Variant,factor:float)->String:
+	var nums:=PackedInt32Array()
+	if values is PackedVector3Array:
+		for p:Vector3 in values:nums.append(roundi(p.x*factor));nums.append(roundi(p.y*factor));nums.append(roundi(p.z*factor))
+	elif values is PackedVector2Array:
+		for p:Vector2 in values:nums.append(roundi(p.x*factor));nums.append(roundi(p.y*factor))
+	elif values is PackedFloat32Array:
+		for p:float in values:nums.append(roundi(p*factor))
+	elif values is PackedColorArray:
+		for p:Color in values:
+			for i in 4:nums.append(roundi(p[i]*factor))
+	elif values is PackedInt32Array:nums=values
+	else:return ""
+	return _r402_digest(nums)
+func _r402_signature(row:Dictionary)->Dictionary:
+	var mesh:Mesh=row.mesh;var a:Array=mesh.surface_get_arrays(row.slot)
+	var t:Transform3D=row.transform;var tr:=PackedVector3Array([t.basis.x,t.basis.y,t.basis.z,t.origin])
+	var m:StandardMaterial3D=row.material
+	return {"positions":_r402_quant_array(a[Mesh.ARRAY_VERTEX],100000.),"indices":_r402_quant_array(a[Mesh.ARRAY_INDEX],1.),"uv":_r402_quant_array(a[Mesh.ARRAY_TEX_UV],1000000.),"normal":_r402_quant_array(a[Mesh.ARRAY_NORMAL],10000.),"tangent":_r402_quant_array(a[Mesh.ARRAY_TANGENT],10000.),"colors":_r402_quant_array(a[Mesh.ARRAY_COLOR],255.),"transform":_r402_quant_array(tr,1000000.),"material":m.resource_name,"albedo_path":m.albedo_texture.resource_path if m.albedo_texture!=null else "","normal_path":m.normal_texture.resource_path if m.normal_texture!=null else ""}
+
+func _r402_semantic_auth(rows:Array)->bool:
+	if not r402_auth_active:return true
+	r402_semantic_verified=false;r402_actual_semantic.clear()
+	if rows.size()!=R402_BEECH_SEMANTIC.size() or r402_scene_observed_sha.is_empty():return false
+	var current:Dictionary={}
+	for row:Dictionary in rows:
+		var key:String=row.mesh.resource_name
+		if not R402_BEECH_SEMANTIC.has(key) or current.has(key):return false
+		var signature:Dictionary=_r402_signature(row)
+		if signature!=R402_BEECH_SEMANTIC[key]:return false
+		current[key]=signature
+	r402_actual_semantic=current;r402_semantic_verified=true
+	return true
+
+# Only the router-released, exact private balanced R102 Web route. No
+# public/default Web, historical R218, unheld title, or debug direct view.
+func _r293_web_r402(v)->bool:
+	return OS.has_feature("web") and ParallelScope.active_view(v) and v.sim.open_identity==ParallelScope.Model.PARALLEL_MODEL_ID and v.sim.map.mirror_layout_id==ParallelScope.Geometry.CANDIDATE_ID and not v.sim.r218_identity() and v.has_method("r402_web_route_gate_valid") and v.r402_web_route_gate_valid(false)
+
 var r299_auth_index:int=0
 var r299_verified_packed:Dictionary={}
 var r299_native_raw_verified:=false
 
-func _r299_auth_source_step()->bool:
+func _r299_auth_source_step(v)->bool:
 	# Same ten exact Web source hashes, bounded to at most four files and
 	# 384 KiB per actual process frame. This changes scheduling, not trust.
 	# Native's one authentic GLB SHA remains unchanged.
 	if not OS.has_feature("web"):
 		r299_native_raw_verified=FileAccess.file_exists(TREES.beech.path) and FileAccess.get_sha256(TREES.beech.path)==TREES.beech.sha
 		return r299_native_raw_verified
+	r402_auth_active=_r293_web_r402(v)
 	if r299_auth_index>=R299_WEB_PACKED_AUTH.size():return false
 	var count:=0;var group_bytes:=0
 	while r299_auth_index<R299_WEB_PACKED_AUTH.size() and count<R357_AUTH_MAX_FILES:
@@ -132,14 +194,27 @@ func _r299_auth_source_step()->bool:
 		var stream:=FileAccess.open(pin.path,FileAccess.READ)
 		if stream==null or stream.get_length()!=size:return false
 		stream=null
-		if FileAccess.get_sha256(pin.path)!=pin.sha:return false
-		r299_verified_packed[pin.path]=pin.sha;r299_auth_index+=1;count+=1;group_bytes+=size
+		var actual_sha:String=FileAccess.get_sha256(pin.path)
+		if r402_auth_active and r299_auth_index==1:
+			# Only this already-size-checked imported SCN receives semantic
+			# authentication. Never count it as a verified byte pin.
+			if actual_sha.length()!=64:return false
+			r402_scene_observed_sha=actual_sha
+		else:
+			if actual_sha!=pin.sha:return false
+			r299_verified_packed[pin.path]=pin.sha
+		r299_auth_index+=1;count+=1;group_bytes+=size
 	if count<=0:return false
 	r357_auth_group_sizes.append(count);r357_auth_group_bytes.append(group_bytes)
 	return true
 
+func _r299_packed_chain_ready()->bool:
+	if not OS.has_feature("web"):return r299_native_raw_verified
+	if r402_auth_active:return r299_verified_packed.size()==R299_WEB_PACKED_AUTH.size()-1 and not r402_scene_observed_sha.is_empty()
+	return r299_verified_packed.size()==R299_WEB_PACKED_AUTH.size()
+
 func _r299_source_authenticated()->bool:
-	return r299_verified_packed.size()==R299_WEB_PACKED_AUTH.size() if OS.has_feature("web") else r299_native_raw_verified
+	return _r299_packed_chain_ready() and (not r402_auth_active or r402_semantic_verified)
 
 func _r293_native_r102(v)->bool:
 	# This exact native six route is already admitted by the canonical
@@ -186,7 +261,7 @@ func _r293_reset_keep_four_ground():
 func _r293_scope(v)->bool:
 	# The original R218 (including its exact private Web route) stays
 	# separate. Native R102 now shares the same exact asset and cell gates.
-	return _r293_square(v) or (ParallelScope.active_view(v) and (v.sim.r218_identity() or _r293_native_r102(v) or _r293_native_large(v)) and not v.staff_overview)
+	return _r293_square(v) or (ParallelScope.active_view(v) and (v.sim.r218_identity() or _r293_native_r102(v) or _r293_native_large(v) or _r293_web_r402(v)) and not v.staff_overview)
 
 func _r293_restore(id:int):
 	var row:Dictionary=r293_bound[id]
@@ -210,6 +285,7 @@ func reset():
 	r357_auth_group_sizes.clear();r357_auth_group_bytes.clear();r357_early_ready=false;r357_early_hold=""
 	r357_original_rows.clear();r357_early_mount_tick=-1;r357_first_final_tick=-1;r357_promoted_count=0
 	r299_auth_index=0;r299_verified_packed.clear();r299_native_raw_verified=false
+	r402_auth_active=false;r402_scene_observed_sha="";r402_semantic_verified=false;r402_actual_semantic.clear()
 	super.reset()
 
 func _r293_four_hash_reset():
@@ -234,7 +310,7 @@ func _r357_prepare_early_species()->bool:
 	# Material provenance is deliberately staged: leaf 2048 is already
 	# genuine qualified R82; bark remains the exact imported 128x256 band
 	# only until authentic later atlas and normal decoding have completed.
-	if not _r299_source_authenticated() or not forest_coverage_verified.has("beech") or not leaf_textures.has("beech") or leaf_textures.beech.get_size()!=Vector2(2048,2048):return false
+	if not _r299_packed_chain_ready() or not forest_coverage_verified.has("beech") or not leaf_textures.has("beech") or leaf_textures.beech.get_size()!=Vector2(2048,2048):return false
 	var path:String=TREES.beech.path
 	if not ResourceLoader.exists(path,"PackedScene"):return false
 	var pack:=ResourceLoader.load(path,"PackedScene") as PackedScene
@@ -265,6 +341,7 @@ func _r357_prepare_early_species()->bool:
 			if first:bounds=AABB(q,Vector3.ZERO);first=false
 			else:bounds=bounds.expand(q)
 	if geometry_guard.source_rows.size()!=3 or total!=TREES.beech.triangles or alpha_count!=1 or bounds.size.y<10. or minf(bounds.size.x,bounds.size.z)<3.:return false
+	if not _r402_semantic_auth(original_rows):r293_error="R402 imported authored beech semantic signature held";return false
 	# Use the same exact real crown depth shader from R338 for the initial
 	# 2K leaf material. Authenticate both crown variants separately while
 	# retaining original temporary bark; the future full-bark material
@@ -376,12 +453,12 @@ func _r293_load(v)->bool:
 	var label:String=r293_stage
 	if r293_stage=="species_auth":
 		label="species_auth:"+R299_WEB_PACKED_AUTH[r299_auth_index].path if OS.has_feature("web") and r299_auth_index<R299_WEB_PACKED_AUTH.size() else "species_auth:native_raw"
-		ok=_r299_auth_source_step()
-		if ok and _r299_source_authenticated():r293_stage="compressed"
+		ok=_r299_auth_source_step(v)
+		if ok and _r299_packed_chain_ready():r293_stage="compressed"
 	elif r293_stage=="species_early":
 		ok=_r357_prepare_early_species()
 		if ok:r357_early_ready=true;r293_stage="compressed"
-		else:label="species_early_authored_source"
+		else:label="species_early_authored_source:"+r293_error if r402_auth_active else "species_early_authored_source"
 	elif r293_stage=="species":
 		ok=_r299_source_authenticated() and _r357_finish_species_materials()
 		if not ok:label="species_final_authored_materials:"+forest_error
@@ -404,7 +481,7 @@ func _r293_load(v)->bool:
 				ok=forest_load_raw.size()==pin.raw_bytes
 				if ok:r293_stage="raw_sha"
 			"raw_sha":
-				if _r293_square(v) and item in ["leaf","bark"]:
+				if (_r293_square(v) or _r293_web_r402(v)) and item in ["leaf","bark"]:
 					label=item+":raw_sha_chunk:"+str(r293_four_hash_offset)
 					ok=_r293_four_hash_step(item,pin)
 				else:
@@ -842,11 +919,12 @@ func refresh(v,duel_busy:bool=false):
 	# Exact default native keep facade owns this source-work frame.
 	# Current grove restoration/shadow lifecycle above still runs.
 	var large:bool=_r293_native_large(v)
-	if ((large or (_r293_native_r102(v) and OS.get_cmdline_user_args().is_empty())) and v.r142_keep.r296_frame==Engine.get_process_frames()):return
+	var web_r402:bool=_r293_web_r402(v)
+	if ((large or web_r402 or (_r293_native_r102(v) and OS.get_cmdline_user_args().is_empty())) and v.r142_keep.r296_frame==Engine.get_process_frames()):return
 	# The actual R330 first-raster trees are legacy pine cards until
 	# authenticated beech arrives. Repair the exact source's dark
 	# minified alpha edges; then continue original beech loading.
-	if not large and r332_pine.step(self,v):return
+	if not large and not web_r402 and r332_pine.step(self,v):return
 	if not _r357_work_allowed(v):return
 	var ids:Array=[]
 	for id:int in v.resource_views:
@@ -864,7 +942,7 @@ func refresh(v,duel_busy:bool=false):
 	# Keep it until all authentic beech bark/normal material stages are
 	# ready; do not show the provisional 128px bark used by prior six.
 	var early_ids:Array=ids.filter(func(id):return id not in r360_early_attempted_ids)
-	if not large and not _r293_square(v) and r357_early_ready and r360_early_depth.ready and not r293_ready and r360_early_attempted_ids.size()<R357_EARLY_MAX_GROVES and not early_ids.is_empty() and r293_bound.size()<R357_EARLY_MAX_GROVES:
+	if not large and not web_r402 and not _r293_square(v) and r357_early_ready and r360_early_depth.ready and not r293_ready and r360_early_attempted_ids.size()<R357_EARLY_MAX_GROVES and not early_ids.is_empty() and r293_bound.size()<R357_EARLY_MAX_GROVES:
 		var early_started:int=_r113_begin_work()
 		if early_started<0:return
 		var early_id:int=early_ids[0];r360_early_attempted_ids.append(early_id)
@@ -886,6 +964,7 @@ func refresh(v,duel_busy:bool=false):
 			for early_id:int in r293_bound.keys():
 				if r293_bound[early_id].get("r357_early",false):_r293_restore(early_id)
 			r360_early_depth.reset()
+			if web_r402:_r293_hold("R402 complete authenticated beech material held: "+r338_beech.error)
 		return
 	for early_id:int in r293_bound.keys():
 		if not r293_bound[early_id].get("r357_early",false):continue
@@ -900,7 +979,7 @@ func refresh(v,duel_busy:bool=false):
 	# Private 389 retains its original pine until the complete existing
 	# source material pipeline is authenticated. Do not show provisional
 	# 128px bark or a non-final source material as an upgrade.
-	if large and not r338_beech.ready:return
+	if (large or web_r402) and not r338_beech.ready:return
 	if _r293_strategic(v) and r338_beech.ready:
 		_r293_strategic_step(v);return
 	if r293_bound.size()>=R293_MAX_GROVES or ids.is_empty():return
@@ -937,7 +1016,7 @@ func _r293_receipt(v)->Dictionary:
 					var node:MeshInstance3D=row.nodes[index]
 					if not is_instance_valid(node) or not node.transform.is_equal_approx(row.r348_planned_local_poses[index]):pose_ok=false;break
 				rows.append({"stock":id,"r338_actual_finished_leaf_parts":roles.filter(func(r):return r.get("r338_actual_source_luminance_lighting",false)).size(),"r338_actual_finished_bark_parts":roles.filter(func(r):return r.get("r338_actual_bark_photo_pbr",false)).size(),"actual_source_mesh_parts":roles,"actual_triangles":total, "actual_tree_count":count,"actual_grove_height":row.height,"old_grove_height":row.old_height,"r348_actual_mature_uniform_source_scale":row.r348_mature and not row.r353_dense and pose_ok,"r348_actual_tree_heights_m":row.r348_heights if pose_ok and not row.r353_dense else [],"r348_same_source_geometry_and_triangle_budget":pose_ok and count==R293_TREES,"r353_actual_dense_authored_grove":row.r353_dense and pose_ok and count==R353_DENSE_TREES and roles.all(func(r):return r.get("r338_actual_same_mesh_and_source_vertices",false)),"r353_actual_tree_heights_m":row.r348_heights if pose_ok and row.r353_dense else [],"r353_actual_source_triangle_budget":total if pose_ok else null,"native_resource_mesh_and_query_retained":true,"native_r102_guarded_shadow":row.get("r102_shadow_receipt",{})})
-	return {"schema":R293_PROFILE,"native_r102_exact_art_scope":_r293_native_r102(v),"native_large_exact_art_scope":_r293_native_large(v),"native_large_full_material_before_mount":_r293_native_large(v),"native_four_exact_art_scope":_r293_four(v),"native_duel_exact_art_scope":_r293_duel(v),"native_duel_full_material_before_mount":_r293_duel(v),"actual_duel_tracked_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_duel(v) else 0,"native_four_legacy_source_fallback":r293_four_legacy,"native_four_full_material_before_mount":_r293_four(v),"native_four_minimum_process_frame_gap":R293_FOUR_WORK_FRAME_GAP,"native_four_stream_hash_chunk_cap":R293_FOUR_HASH_CHUNK,"actual_four_tracked_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_four(v) else 0,"r357_progressive_native_beech":{"actual_auth_groups_file_counts":r357_auth_group_sizes.duplicate(),"actual_auth_groups_bytes":r357_auth_group_bytes.duplicate(),"source_auth_group_max_files":R357_AUTH_MAX_FILES,"source_auth_group_max_bytes":R357_AUTH_MAX_BYTES,"actual_provisional_current_groves":_r357_provisional_receipt(v),"actual_provisional_mount_tick":r357_early_mount_tick if r357_early_mount_tick>=0 else null,"actual_first_final_mount_tick":r357_first_final_tick if r357_first_final_tick>=0 else null,"actual_in_place_full_promotion_count":r357_promoted_count,"provisional_cap":R357_EARLY_MAX_GROVES,"r360_actual_provisional_attempted_ids":r360_early_attempted_ids.duplicate(),"r360_actual_provisional_mount_ticks":r360_early_mount_ticks.duplicate(),"r360_depth_shader_ready":r360_early_depth.ready,"r360_provisional_authored_triangles_cap":R357_EARLY_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"provisional_is_final_quality":false,"actual_operation_trace":forest_work_trace.duplicate(true),"source_Rgba_mips_byte_cap":R357_BEHIND_FRAME_SOURCE_RAW_BUDGET,"platform_memory_or_phone_FPS_claim":false,"early_hold":r357_early_hold,"actual_raster_verified":false},"r338_native_beech_depth":{"actual_source_material_ready":r338_beech.ready,"error":r338_beech.error,"actual_raster_verified":false},"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_STRATEGIC_GROVE_CAP if _r293_strategic(v) else R293_MAX_GROVES,"native_strategic_whole_source_tree_budget":R293_STRATEGIC_TREE_BUDGET if _r293_strategic(v) else 0,"native_strategic_base_triangle_budget":R293_STRATEGIC_TREE_BUDGET*R353_TREE_TRIANGLES if _r293_strategic(v) else 0,"native_strategic_no_gpu_lod_claim":true,"r353_max_authored_trees_per_grove":R353_DENSE_TREES,"r353_max_authored_triangles_two_groves":R293_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb") if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}
+	return {"schema":R293_PROFILE,"r402_exact_private_web_scope":_r293_web_r402(v),"r402_full_material_before_mount":_r293_web_r402(v),"r402_imported_scene_observed_sha256":r402_scene_observed_sha if r402_auth_active else "","r402_actual_authored_semantic_verified":r402_semantic_verified if r402_auth_active else false,"r402_actual_semantic_roles":r402_actual_semantic.keys() if r402_semantic_verified else [],"r402_actual_semantic_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_web_r402(v) else 0,"native_r102_exact_art_scope":_r293_native_r102(v),"native_large_exact_art_scope":_r293_native_large(v),"native_large_full_material_before_mount":_r293_native_large(v),"native_four_exact_art_scope":_r293_four(v),"native_duel_exact_art_scope":_r293_duel(v),"native_duel_full_material_before_mount":_r293_duel(v),"actual_duel_tracked_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_duel(v) else 0,"native_four_legacy_source_fallback":r293_four_legacy,"native_four_full_material_before_mount":_r293_four(v),"native_four_minimum_process_frame_gap":R293_FOUR_WORK_FRAME_GAP,"native_four_stream_hash_chunk_cap":R293_FOUR_HASH_CHUNK,"actual_four_tracked_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_four(v) else 0,"r357_progressive_native_beech":{"actual_auth_groups_file_counts":r357_auth_group_sizes.duplicate(),"actual_auth_groups_bytes":r357_auth_group_bytes.duplicate(),"source_auth_group_max_files":R357_AUTH_MAX_FILES,"source_auth_group_max_bytes":R357_AUTH_MAX_BYTES,"actual_provisional_current_groves":_r357_provisional_receipt(v),"actual_provisional_mount_tick":r357_early_mount_tick if r357_early_mount_tick>=0 else null,"actual_first_final_mount_tick":r357_first_final_tick if r357_first_final_tick>=0 else null,"actual_in_place_full_promotion_count":r357_promoted_count,"provisional_cap":R357_EARLY_MAX_GROVES,"r360_actual_provisional_attempted_ids":r360_early_attempted_ids.duplicate(),"r360_actual_provisional_mount_ticks":r360_early_mount_ticks.duplicate(),"r360_depth_shader_ready":r360_early_depth.ready,"r360_provisional_authored_triangles_cap":R357_EARLY_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"provisional_is_final_quality":false,"actual_operation_trace":forest_work_trace.duplicate(true),"source_Rgba_mips_byte_cap":R357_BEHIND_FRAME_SOURCE_RAW_BUDGET,"platform_memory_or_phone_FPS_claim":false,"early_hold":r357_early_hold,"actual_raster_verified":false},"r338_native_beech_depth":{"actual_source_material_ready":r338_beech.ready,"error":r338_beech.error,"actual_raster_verified":false},"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_STRATEGIC_GROVE_CAP if _r293_strategic(v) else R293_MAX_GROVES,"native_strategic_whole_source_tree_budget":R293_STRATEGIC_TREE_BUDGET if _r293_strategic(v) else 0,"native_strategic_base_triangle_budget":R293_STRATEGIC_TREE_BUDGET*R353_TREE_TRIANGLES if _r293_strategic(v) else 0,"native_strategic_no_gpu_lod_claim":true,"r353_max_authored_trees_per_grove":R353_DENSE_TREES,"r353_max_authored_triangles_two_groves":R293_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_remap_and_semantic_auth_r402" if r402_auth_active else ("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb")) if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}
 
 
 func receipt(v)->Dictionary:

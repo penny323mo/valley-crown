@@ -2,6 +2,8 @@ extends "res://frontier_spacious_civic_atlas.gd"
 ## Authored R102 native axial geometry only. No mutable game, stock, fog,
 ## reservations or unit input. Existing physical world projection retained.
 const ParallelMap=preload("res://frontier_v45_civic_parallel_fronts_geometry_candidate.gd")
+const R402Gate=preload("res://frontier_r402_private_r102_gate.gd")
+var r402_web_road_layout_id:int=0
 const SOURCE="res://candidate-layout-balanced-r102.json"
 const R289_SOURCE="res://candidate-layout-balanced-r218.json"
 const LARGE_SOURCE="res://candidate-layout-large-six-research.json"
@@ -129,6 +131,23 @@ func routes_build()->bool:
 # raster may reuse the original R218 presentation, but never the R218
 # manifest or Web admission. The rest of static_masks validates the
 # real selected map's 109 exact resource masks.
+# Private R402 fresh renderer only. The real router already holds the
+# scene at tick zero with input and process stopped. Do not use the mere
+# Web flag, matching width, or native R102 identity as admission.
+# This authorizes only painting the existing static road atlas.
+func authorize_r402_web_road(v)->bool:
+	r402_web_road_layout_id=0
+	if not R402Gate.enabled() or not is_instance_valid(v) or v.get_tree().current_scene!=v or not v.r402_web_model_admitted() or not v.r402_web_route_gate_valid(true):return false
+	var router:Node=v.get_node_or_null("/root/R121NativeMatchRouter")
+	if not is_instance_valid(router) or not router.pending or router.r272_pending_count!=6 or router.current_count!=4 or router.r402_fresh_model_proof(v).is_empty():return false
+	var m=v.sim.map
+	if m==null or m.get_script()!=ParallelMap or not m.candidate_ready or m.mirror_layout_id!=ParallelMap.CANDIDATE_ID or m.width!=337 or m.radius!=168 or not m.hex or FileAccess.get_sha256(SOURCE)!=ParallelMap.MANIFEST_SHA:return false
+	r402_web_road_layout_id=m.get_instance_id()
+	return true
+
+func private_r402_road_profile(map_layout)->bool:
+	return r402_web_road_layout_id!=0 and OS.has_feature("web") and R402Gate.exact_args(OS.get_cmdline_user_args()) and map_layout!=null and map_layout.get_instance_id()==r402_web_road_layout_id and map_layout.get_script()==ParallelMap and map_layout.candidate_ready and map_layout.mirror_layout_id==ParallelMap.CANDIDATE_ID and map_layout.width==337 and map_layout.radius==168 and map_layout.hex
+
 func native_r102_road_profile(map_layout)->bool:
 	return not OS.has_feature("web") and map_layout!=null and map_layout.get_script()==ParallelMap and map_layout.candidate_ready and map_layout.mirror_layout_id==ParallelMap.CANDIDATE_ID and map_layout.width==337 and map_layout.hex
 
@@ -193,13 +212,13 @@ static func _checked_initial_ground(g,initial):
 func exact_road_profile(map_layout)->bool:
 	if native_large_road_profile(map_layout):return true
 	if map_layout==null or map_layout.get_script()!=ParallelMap or not map_layout.candidate_ready or map_layout.width!=337 or not map_layout.hex:return false
-	return native_r102_road_profile(map_layout) or (map_layout.mirror_layout_id==ParallelMap.R218_ID and ParallelMap.r218_variant_requested())
+	return native_r102_road_profile(map_layout) or private_r402_road_profile(map_layout) or (map_layout.mirror_layout_id==ParallelMap.R218_ID and ParallelMap.r218_variant_requested())
 
 func build(map_layout,scale_unit:float)->bool:
 	r289_road_image=null;r289_road_atlas=null;r289_road_width=0
 	r331_track_valid=false;r331_primary_writes=0;r331_feeder_writes=0
-	# Exact native R102 + pre-existing alternate R218. No new Web route,
-	# new source image or change to the ordinary 337² native legal mask.
+	# Exact native R102, already admitted private R402 art, and existing
+	# alternate R218. No new route, image source, or legal mask.
 	if exact_road_profile(map_layout):
 		r289_road_width=map_layout.width*R289_ROAD_SUBDIVISION
 		r289_road_image=Image.create(r289_road_width,r289_road_width,false,Image.FORMAT_RGBA8)
@@ -207,7 +226,7 @@ func build(map_layout,scale_unit:float)->bool:
 			r289_road_width=0
 			# Optional new R102 atlas allocation must not forfeit its
 			# original native 2K material or coarse legal road fallback.
-			if not native_r102_road_profile(map_layout):return false
+			if not native_r102_road_profile(map_layout) and not private_r402_road_profile(map_layout):return false
 		else:r289_road_image.fill(Color(0.,0.,0.,0.))
 	if not super.build(map_layout,scale_unit):
 		r289_road_image=null;r289_road_width=0;return false
