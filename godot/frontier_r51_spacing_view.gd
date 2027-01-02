@@ -1305,6 +1305,7 @@ func refresh(delta:float):
 	if SpacingScope.active_view(self) and terrain_art!=null and terrain_art.paid_court_enabled:
 		if not is_instance_valid(product_landscape) or product_landscape.last_tick!=sim.ticks or product_landscape.last_sight!=sight_now or product_landscape.last_explored!=sight_then:
 			r53_refresh_actual_landscape()
+	_r465_private_square_scan_turf()
 	r89_courtyard.sync(self,SpacingScope.active_view(self))
 	r106_cobblestone.tick(self)
 	r102_private_civic.tick(self)
@@ -1341,6 +1342,22 @@ func _unhandled_input(event:InputEvent):
 	r90_compact_aim.after_touch(self,row)
 
 func r78_detailed_keep_receipt()->Dictionary:return r78_detailed_keep.receipt(self)
+# Candidate only: existing true private route and already-mapped original
+# 2048 input objects on the real product landscape, no new GPU resources.
+func _r465_private_square_scan_turf()->void:
+	if not OS.has_feature("web") or not is_instance_valid(product_landscape):return
+	var m:ShaderMaterial=product_landscape.material
+	if m==null or m.shader==null or m.shader.resource_path!="res://frontier_v19_timber_gate_forecourt_ground.gdshader":return
+	if m.get_shader_parameter("r465_square_scan_turf")==true:return
+	if not r82_environment._r457_web_four(self):return
+	if not m.get_shader_parameter("r82_native_detail") or not m.get_shader_parameter("r98_natural_landscape") or m.get_shader_parameter("sight_cells")!=sight_texture:return
+	if m.get_shader_parameter("meadow_photo")!=r70_native_hd.textures.get("meadow_diff") or m.get_shader_parameter("track_photo")!=r70_native_hd.textures.get("earth_diff"):return
+	if m.get_shader_parameter("r82_leaf_normal")!=r82_environment.normals.get("r82_leaf_normal") or m.get_shader_parameter("r82_track_normal")!=r82_environment.normals.get("r82_track_normal"):return
+	for key:String in ["meadow_photo","track_photo","r82_leaf_normal","r82_track_normal"]:
+		var texture:Texture2D=m.get_shader_parameter(key)
+		if texture==null or texture.get_size()!=Vector2(2048,2048):return
+	m.set_shader_parameter("r465_square_scan_turf",true)
+
 func r82_native_environment_receipt()->Dictionary:return r82_environment.receipt(self)
 func r114_authored_market_receipt()->Dictionary:return r114_authored_market.receipt(self)
 func r116_market_hd_receipt()->Dictionary:return r116_market_hd.receipt(self)

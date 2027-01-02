@@ -1,12 +1,30 @@
 extends "res://frontier_r70_native_battle_hud_layout.gd"
 ## Reuse the qualified native 4P instrument and actual action containers
-## in the exact fresh duel only. No 4P worker bridge or Web selection feature.
+## in the exact fresh duel only. The existing native worker shortcut may
+## be used in the explicitly admitted private Web duel, never via 4P bridge.
 const Duel=preload("res://frontier_r62_duel_art_scope.gd")
 const ParallelProduction=preload("res://frontier_r168_native_parallel_production.gd")
 var parallel_production=ParallelProduction.new()
 const PROFILE="vc-r239-duel-native-field-instrument/1"
 var studio:Dictionary={}
 var settled:Dictionary={}
+# Touch-to-mouse emulation dispatches the GUI mouse release *before*
+# the matching raw ScreenTouch release in Godot 4.6.3. Preserve the real
+# native pressed signal, then validate once after raw cleanup. A second
+# finger at any time during this exact button gesture invalidates it.
+var duel_worker_press_token:int=0
+var duel_worker_press_model:int=0
+var duel_worker_press_active:=false
+var duel_worker_press_blocked:=false
+var duel_worker_press_pending:=false
+
+
+# Exact private fresh duel, not legacy/default Web or any new admission.
+# Use the existing native mounted route and actual original Button only.
+func _private_duel_worker_admitted(v)->bool:
+	if not OS.has_feature("web") or OS.get_cmdline_user_args()!=PackedStringArray(["--vc-four-startup-memory-probe"]) or not Duel.active_view(v) or not v.is_inside_tree() or v.get_tree().current_scene!=v:return false
+	var router:Node=v.get_node_or_null("/root/R121NativeMatchRouter")
+	return is_instance_valid(router) and router.get_script()!=null and router.get_script().resource_path=="res://frontier_r121_native_match_router.gd" and not router.pending and router.current_count==2
 
 func active(v)->bool:
 	return Duel.active_view(v) and super.active(v)
@@ -18,28 +36,75 @@ func mount(v)->bool:
 	v.grand_controls._restore_unified_header()
 	if not super.mount(v):return false
 	if OS.has_feature("web"):
+		worker_button.button_down.connect(_duel_worker_button_down)
+		worker_button.button_up.connect(_duel_worker_button_up)
+	if OS.has_feature("web") and not _private_duel_worker_admitted(v):
 		worker_button.hide()
 		worker_button.disabled=true
 	reflow(v)
 	return true
 # R70 supplies the exact existing local-only selection callback and
 # current visible owned worker query. In the duel, do not depend on the
-# nonexistent 4P external renderer/bridge; Web remains hidden/unadmitted.
-# Reuse the already proven R70 current on-screen military selection
-# exactly for local Duel. Web remains unadmitted as for worker selection.
+# nonexistent 4P external renderer/bridge. Only the exact private duel
+# can use this existing selection-only native callback on Web.
+# The military shortcut remains local-only, unchanged.
 func _army_shortcut_admitted(v)->bool:
 	return not OS.has_feature("web") and Duel.active_view(v)
 
 func _worker_scope()->bool:
 	var mounted:bool=is_instance_valid(worker_button) and is_instance_valid(view) and active(view) and worker_button.is_visible_in_tree()
-	worker_scope_diagnostic={"mounted_visible_button":mounted,"native_local":not OS.has_feature("web")}
-	if not mounted or OS.has_feature("web"):return false
+	var private_web:bool=mounted and _private_duel_worker_admitted(view)
+	worker_scope_diagnostic={"mounted_visible_button":mounted,"native_local":not OS.has_feature("web"),"actual_exact_private_duel_web":private_web}
+	if not mounted or (OS.has_feature("web") and not private_web):return false
 	var v=view
 	var g:Dictionary={"exact_active_native_duel_model":Duel.active_view(v),"actual_native_3d":not v.get_viewport().disable_3d,"actual_native_route":v.exact_open_pad_fallback_active(),"orientation_current":not v.orientation_suspended,"transition_clear":not v.transition_pending,"unpaused":not v.match_paused,"no_debrief":v.debrief==null,"no_match_menu":not v.match_menu_open(),"no_expanded_map":not v.expanded_map_open(),"match_active":v.sim.winner<0,"no_rally":not v.rally_mode,"no_pending":v.pending.is_empty(),"no_construction_retreat":v.construction_retreat_actor<0,"no_world_gesture":v.touch.positions.is_empty(),"no_realm_lobby":not is_instance_valid(v.realm_lobby.layer),"native_input_live":v.get_tree().current_scene==v and v.is_processing() and v.is_processing_unhandled_input() and not v.get_viewport().gui_disable_input}
 	worker_scope_diagnostic.merge(g,true)
 	var ok:bool=g.values().all(func(x):return bool(x))
 	worker_scope_diagnostic["eligible_scope"]=ok
 	return ok
+
+func _worker_world_exclusions()->Array:
+	# The actual duel owns the native canvas and its current clipped
+	# STOP/Button hierarchy. Never instantiate or pretend a 4P bridge.
+	if OS.has_feature("web"):
+		return view._web72_exclusions() if is_instance_valid(view) and _private_duel_worker_admitted(view) else []
+	return super._worker_world_exclusions()
+
+func _duel_worker_button_down():
+	if not is_instance_valid(view) or not _private_duel_worker_admitted(view):return
+	duel_worker_press_token+=1
+	duel_worker_press_model=view.sim.get_instance_id()
+	duel_worker_press_active=true
+	duel_worker_press_pending=false
+	duel_worker_press_blocked=view.r_touch_raw_ids.size()>1 or not view.touch.positions.is_empty()
+
+func _duel_worker_button_up():
+	duel_worker_press_active=false
+
+# Called only after the existing real R62 raw lifecycle observes an
+# actual touch. Never consumes, redirects, synthesizes or initiates input.
+func observe_private_duel_worker_raw(event:InputEventScreenTouch):
+	if (not duel_worker_press_active and not duel_worker_press_pending) or not is_instance_valid(view) or not _private_duel_worker_admitted(view):return
+	if view.r_touch_raw_ids.size()>1 or event.canceled:duel_worker_press_blocked=true
+
+func _select_current_worker():
+	if not OS.has_feature("web"):
+		super._select_current_worker()
+		return
+	# Godot's emulated mouse pressed signal may precede the actual raw UP.
+	# It remains the single authority. Do not select during button_down,
+	# raw events or button_up; schedule at most one deferred completion.
+	if not is_instance_valid(view) or not _private_duel_worker_admitted(view) or not duel_worker_press_active or duel_worker_press_pending or duel_worker_press_blocked or duel_worker_press_model!=view.sim.get_instance_id() or view.r_touch_raw_ids.size()>1:return
+	duel_worker_press_pending=true
+	_finish_duel_worker_pressed.call_deferred(duel_worker_press_token,duel_worker_press_model,worker_button.get_instance_id())
+
+func _finish_duel_worker_pressed(token:int,model:int,button_id:int):
+	if token!=duel_worker_press_token or not duel_worker_press_pending:return
+	duel_worker_press_pending=false
+	if duel_worker_press_active or duel_worker_press_blocked or not is_instance_valid(view) or not _private_duel_worker_admitted(view) or view.sim.get_instance_id()!=model or not is_instance_valid(worker_button) or worker_button.get_instance_id()!=button_id or not worker_button.is_visible_in_tree() or worker_button.disabled or not view.r_touch_raw_ids.is_empty() or not view.touch.positions.is_empty():return
+	# Original callback rechecks today's actual current visible workers
+	# and makes only its original selection-only presentation update.
+	super._select_current_worker()
 
 func _current_workers()->Array:
 	var rows:Array=super._current_workers()
@@ -131,6 +196,14 @@ func reflow(v):
 	# Do not move a held actual button. Native safe-area invalidation may
 	# still reflow after an actual resize, as inherited R70.
 	if not safe_dirty and (_r126_actual_command_held(v) or (is_instance_valid(parallel_production.button) and parallel_production.button.is_pressed())):return
+	# Route can finish mounting after the HUD: admit the actual existing
+	# control only after router settlement, then run ordinary safe reflow.
+	if OS.has_feature("web") and is_instance_valid(worker_button):
+		var admitted:bool=_private_duel_worker_admitted(v)
+		if worker_button.visible!=admitted:
+			worker_button.visible=admitted
+			worker_button.disabled=true
+			safe_dirty=true
 	var area:Rect2=_safe(v)
 	if not area.has_area():return
 	var side:float=ceilf(maxf(48.,44./maxf(cached_css_scale,.001)))
@@ -151,7 +224,7 @@ func reflow(v):
 	super.reflow(v)
 	parallel_production.refresh(v)
 	var committed_safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
-	settled={"schema":PROFILE,"actual_4p_layout_reused":true,"actual_duel_route":Duel.active_view(v),"actual_safe_rect":[committed_safe.position.x,committed_safe.position.y,committed_safe.size.x,committed_safe.size.y],"actual_geometry_hold":root.get_meta("r70_hud_geometry_hold",true),"actual_css_measured":cached_css_measured,"actual_scale":cached_css_scale,"actual_touch_min":touch_min,"actual_unsupported_worker_control_hidden":not worker_button.visible,"actual_worker_control_supported_native":not OS.has_feature("web") and worker_button.visible,"actual_studio_roles":studio.keys(),"actual_raster_verified":false}
+	settled={"schema":PROFILE,"actual_4p_layout_reused":true,"actual_duel_route":Duel.active_view(v),"actual_safe_rect":[committed_safe.position.x,committed_safe.position.y,committed_safe.size.x,committed_safe.size.y],"actual_geometry_hold":root.get_meta("r70_hud_geometry_hold",true),"actual_css_measured":cached_css_measured,"actual_scale":cached_css_scale,"actual_touch_min":touch_min,"actual_unsupported_worker_control_hidden":not worker_button.visible,"actual_worker_control_supported_native":not OS.has_feature("web") and worker_button.visible,"actual_private_duel_worker_control_supported":_private_duel_worker_admitted(v) and worker_button.visible,"actual_studio_roles":studio.keys(),"actual_raster_verified":false}
 
 func receipt(v)->Dictionary:
 	if not active(v):return {"schema":PROFILE,"actual_mounted":false}

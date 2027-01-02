@@ -4,7 +4,7 @@ extends RefCounted
 const Scope=preload("res://frontier_r51_spacing_scope.gd")
 const TownStone=preload("res://frontier_realm_stone_forecourt.gd")
 const ROOT="res://art/native-r106-cobblestone/"
-const PBR_SHADER_SHA="3ad12d57b6aed5e136c60e33656bccdbff37f87fe543f8983021aa01eaeaa53e"
+const PBR_SHADER_SHA="e6ab7d4922d3af6c2890f1fc7b45c0682461946600c0be3040f61fc61edefef7"
 const PBR_FLAG="r109_cobble_full_pbr"
 const PINS={
  "diff":{"file":"cobblestone_floor_001_diff_2k.jpg.bin","bytes":2394580,"sha":"cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc"},

@@ -19,6 +19,8 @@ const R293Woodland=preload("res://frontier_r293_six_woodland.gd")
 var r293_duel_woodland=R293Woodland.new()
 const R83DetailedKeep=preload("res://frontier_r83_duel_detailed_keep.gd")
 var duel_detailed_keep=R83DetailedKeep.new()
+const R459Gatecourt=preload("res://frontier_r459_private_duel_gatecourt.gd")
+var r459_gatecourt=R459Gatecourt.new()
 const R316Worker=preload("res://frontier_r316_six_worker_wool.gd")
 var r316_duel_worker=R316Worker.new()
 const R87DuelCamera=preload("res://frontier_r87_duel_tactical_camera.gd")
@@ -486,6 +488,14 @@ func _native_foundation_route()->bool:return DuelScope.active_view(self)
 func _native_foundation_hud():return r239_duel_hud
 func _native_foundation_reason(kind:String,center:Vector2i,ids:Array)->String:return str(_r305_open_build_reason(kind,center,ids).get("detail",""))
 
+func _input(event:InputEvent):
+	super._input(event)
+	# Existing raw touch lifecycle runs first, including GUI-consumed
+	# fingers. This exact private HUD only records whether its original
+	# real button gesture gained a second finger or was canceled.
+	if OS.has_feature("web") and event is InputEventScreenTouch and event.device!=InputEvent.DEVICE_ID_EMULATION and r239_duel_hud!=null and r239_duel_hud.active(self):
+		r239_duel_hud.observe_private_duel_worker_raw(event)
+
 func _unhandled_input(event:InputEvent):
 	if not event is InputEventScreenTouch or event.device==InputEvent.DEVICE_ID_EMULATION or not DuelScope.active_view(self):
 		super._unhandled_input(event);return
@@ -568,7 +578,7 @@ func _publish_web_readback():
 		var cx:Vector2=camera.unproject_position(center+Vector3.RIGHT*CELL)-cp
 		var cz:Vector2=camera.unproject_position(center+Vector3.BACK*CELL)-cp
 		var ground:Dictionary={"origin_cell":[center.x/CELL,center.z/CELL],"origin_point":[cp.x,cp.y],"x_axis":[cx.x,cx.y],"z_axis":[cz.x,cz.y]}
-		result.merge({"tick":sim.ticks,"seats":sim.players.size(),"width":sim.map.width,"radius":sim.map.radius,"hex":sim.map.hex,"keep_nodes":keep_views.size(),"fog_size":sight_now.size(),"ground":ground,"current_b64":Marshalls.raw_to_base64(sight_now),"world_input_exclusions":exclusions,"own_current_worker_points":actors,"picked":picked_units(),"pending":pending,"bank":sim.bank(seat),"sites":sites,"paid_event":web72_paid_event,"material_bindings":duel_product_materials.receipt(self),"native_detailed_keep":duel_detailed_keep.receipt(self),"r316_native_duel_worker_wool":r316_duel_worker.receipt(self),"r146_native_organic_court":r146_court.receipt(self,DuelScope.active_view(self)),"r146_native_lighting":_r146_light_current_lighting_receipt(),"native_tactical_camera":r87_tactical_camera_receipt.duplicate(true),"actual_native_world_touch_trace":r84_touch_trace,"native_observed_ms":Time.get_ticks_msec(),"mount":last_start},true)
+		result.merge({"tick":sim.ticks,"seats":sim.players.size(),"width":sim.map.width,"radius":sim.map.radius,"hex":sim.map.hex,"keep_nodes":keep_views.size(),"fog_size":sight_now.size(),"ground":ground,"current_b64":Marshalls.raw_to_base64(sight_now),"world_input_exclusions":exclusions,"own_current_worker_points":actors,"picked":picked_units(),"pending":pending,"bank":sim.bank(seat),"sites":sites,"paid_event":web72_paid_event,"material_bindings":duel_product_materials.receipt(self),"native_detailed_keep":duel_detailed_keep.receipt(self),"r459_private_duel_gatecourt":r459_gatecourt.receipt(self),"r316_native_duel_worker_wool":r316_duel_worker.receipt(self),"r146_native_organic_court":r146_court.receipt(self,DuelScope.active_view(self)),"r146_native_lighting":_r146_light_current_lighting_receipt(),"native_tactical_camera":r87_tactical_camera_receipt.duplicate(true),"actual_native_world_touch_trace":r84_touch_trace,"native_observed_ms":Time.get_ticks_msec(),"mount":last_start},true)
 	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
 	if router!=null:result["route_epoch"]=router.r122_route_epoch
 	JavaScriptBridge.eval("window.ValleyCrownR87NativeReadback=Object.assign("+JSON.stringify(result)+",{published_browser_ms:performance.now()})",true)
@@ -625,6 +635,7 @@ func _r62_release_landscape():
 	_r146_light_reset_lighting();r146_court.reset()
 	r293_duel_woodland.reset()
 	r316_duel_worker.reset()
+	r459_gatecourt.reset()
 	duel_detailed_keep.reset()
 	if is_instance_valid(product_landscape):product_landscape.restore()
 	product_landscape=null;r62_landscape_attempted=false
@@ -658,7 +669,9 @@ func refresh(delta:float):
 		duel_product_materials.refresh(self)
 		r146_court.sync(self,DuelScope.active_view(self))
 		r84_sample_actual_pose()
-	elif not OS.has_feature("web"):
+	elif OS.has_feature("web"):
+		if is_instance_valid(r459_gatecourt.visual):r459_gatecourt.retire()
+	else:
 		# Clear authored visual holders immediately when exact native view is lost.
 		r293_duel_woodland.refresh(self,true)
 	# Always allow immediate scope-loss restoration, while upload jobs

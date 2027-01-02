@@ -16,6 +16,9 @@ var r359_batch_button:Button
 var r359_batch_display:Dictionary={}
 var r359_batch_last:Dictionary={}
 var r359_batch_model:=0
+var r467_cancel_button:Button
+var r467_cancel_display:Dictionary={}
+var r467_cancel_model:=0
 
 func _init():
 	r126_field_skin=SixSkin.new()
@@ -275,6 +278,7 @@ func reflow(v):
 	if not safe.has_area():return
 	var target:float=minf(ceilf(maxf(54.,44./cached_css_scale)),floorf(minf(safe.size.x,safe.size.y)))
 	_r359_refresh_batch(v)
+	_r467_cancel_refresh(v)
 	_r301_prepare_touch(v,target)
 	super.reflow(v)
 
@@ -519,3 +523,66 @@ func _r359_batch_receipt(v)->Dictionary:
 		var rect:Rect2=r359_batch_button.get_global_rect()
 		offer={"source":fresh.source,"role":fresh.role,"actual_displayed_native_plan":fresh.plan.duplicate(),"actual_compatible_halls":fresh.halls.duplicate(),"actual_displayed_fee":fresh.total.duplicate(),"actual_current_button_press_safe":_r359_batch_button_safe(v),"actual_rect":[rect.position.x,rect.position.y,rect.size.x,rect.size.y],"actual_pressed_signal_count":r359_batch_button.pressed.get_connections().size()}
 	return {"schema":"vc-r359-six-native-paid-batch/1","actual_button_mounted":mounted,"offer":offer,"actual_last_native_order":r359_batch_last.duplicate(true) if is_instance_valid(v.sim) and v.sim.get_instance_id()==r359_batch_model else {},"native_train_only":true,"native_batch_limit":R359_BATCH_LIMIT,"existing_queue_and_price_preserved":true,"actual_raster_verified":false,"phone_verified":false}
+
+# R467 separate exact normal R102 queue correction action; old R218 and
+# legacy routes retain their original buttons and logic.
+func _r467_cancel_offer(v)->Dictionary:
+	# The real model and native GUI are verified; keep this new surface
+	# out of Web until a genuine private R402 refund touch qualifies.
+	if OS.has_feature("web"):return {}
+	if not route_scope(v) or v.sim.open_identity!="v102_parallel_fronts_equal_neutral_model_v1" or v.realm_difficulty!="normal" or not r301_layout_ready or not active(v) or not is_instance_valid(root) or not is_instance_valid(v.compact_action_grid) or not v.compact_action_grid.is_visible_in_tree() or not v.compact_grid_retract_enabled():return {}
+	var live:bool=v.r402_web_route_gate_valid(false) if OS.has_feature("web") else v.exact_open_pad_fallback_active()
+	if not live or v.deck_category!="train" or v.get_viewport().disable_3d or v.get_viewport().gui_disable_input or not v.is_processing() or not v.is_processing_unhandled_input() or v.orientation_suspended or v.match_paused or v.transition_pending or v.title_active or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or v.staff_overview or not v.pending.is_empty() or v.rally_mode or v.construction_retreat_actor>=0 or is_instance_valid(v.realm_lobby.layer) or v.sim.winner>=0 or not v.sim._can_order(v.seat):return {}
+	var id:int=v.selected_facility
+	if id<0 or id>=v.sim.sites.size() or not _r359_batch_hall(v,id,v.sim.sites[id].kind):return {}
+	return v.sim.r467_cancel_tail_offer(v.seat,id)
+
+func _r467_cancel_refresh(v):
+	if not is_instance_valid(v.sim):return
+	var fresh:Dictionary=_r467_cancel_offer(v)
+	if fresh.is_empty():
+		r467_cancel_display.clear()
+		if is_instance_valid(r467_cancel_button):r467_cancel_button.disabled=true;r467_cancel_button.hide()
+		return
+	if not is_instance_valid(r467_cancel_button) or r467_cancel_button.get_parent()!=v.compact_action_grid:
+		if is_instance_valid(r467_cancel_button):r467_cancel_button.hide();r467_cancel_button.queue_free()
+		var b:Button=v.order_button("取消末列","r467_cancel_paid_tail")
+		var connections:Array=b.pressed.get_connections()
+		if connections.size()!=1:b.free();return
+		var original:Callable=connections[0].callable
+		if original.get_object()!=v or original.get_method()!="command" or original.get_bound_arguments()!=["r467_cancel_paid_tail"]:b.free();return
+		b.pressed.disconnect(original)
+		b.name="R467CancelPaidTail"
+		b.pressed.connect(_r467_cancel_issue.bind(v,b.get_instance_id()))
+		r467_cancel_button=b
+		v.compact_grid_add(b,v.compact_action_grid)
+	r467_cancel_display=fresh.duplicate(true)
+	r467_cancel_model=v.sim.get_instance_id()
+	var art:Texture2D=v.command_portrait(R359_BATCH_ART[fresh.kind])
+	if r467_cancel_button.icon!=art:r467_cancel_button.icon=art
+	r467_cancel_button.expand_icon=true
+	var label:String="取消末列%s\n退%s"%[v.unit_name(fresh.kind),_r359_batch_cost_text(fresh.fee)]
+	if r467_cancel_button.text!=label:r467_cancel_button.text=label
+	r467_cancel_button.tooltip_text="只取消最後一名尚未開始訓練的單位，退回原有費用。正在訓練的首項不受影響。"
+	r467_cancel_button.disabled=false;r467_cancel_button.show()
+
+func _r467_cancel_issue(v,instance:int):
+	if not is_instance_valid(r467_cancel_button) or r467_cancel_button.get_instance_id()!=instance or r467_cancel_button.get_parent()!=v.compact_action_grid or not r467_cancel_button.is_visible_in_tree() or r467_cancel_button.disabled or not v.touch.positions.is_empty() or not is_instance_valid(v.sim) or v.sim.get_instance_id()!=r467_cancel_model:return
+	var safe:Rect2=root.get_meta("r70_hud_safe_rect",Rect2())
+	if not safe.has_area() or root.get_meta("r70_hud_geometry_hold",true) or (OS.has_feature("web") and not cached_css_measured):return
+	var rect:Rect2=r467_cancel_button.get_global_rect()
+	var clip:Rect2=rect.intersection(safe)
+	var parent:Node=r467_cancel_button.get_parent()
+	while is_instance_valid(parent):
+		if parent is Control and parent.clip_contents:clip=clip.intersection(parent.get_global_rect())
+		parent=parent.get_parent()
+	if not safe.encloses(rect) or minf(clip.size.x,clip.size.y)*cached_css_scale<44.-.01:return
+	var connections:Array=r467_cancel_button.pressed.get_connections()
+	if connections.size()!=1 or connections[0].callable!=Callable(self,"_r467_cancel_issue").bind(v,instance):return
+	var fresh:Dictionary=_r467_cancel_offer(v)
+	if fresh.is_empty() or fresh!=r467_cancel_display:
+		v.status="隊列已改變，未取消。";v.refresh(0.);return
+	if v.sim.r467_cancel_paid_tail(v.seat,fresh.facility,fresh):
+		v.status="已取消末列%s，退%s。"%[v.unit_name(fresh.kind),_r359_batch_cost_text(fresh.fee)]
+	else:v.status="未取消，請檢查隊列。"
+	v.refresh(0.)

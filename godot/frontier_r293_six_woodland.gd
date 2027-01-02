@@ -124,7 +124,17 @@ const R402_BEECH_SEMANTIC:Dictionary={
 	"tevy-european-beech-lod2-standard_trunk_lod2":{"albedo_path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_color_128.png","colors":"b82c87c089b3fdf1b4bbf35b729fe8a181ce1e32249e0ab7ae8481960b928536","indices":"508f5fe64ca6a4808787371a9601a8c3653c74ff9f439a08f04d15759da83742","material":"beech_bark_lod2","normal":"0fcc263919db5f6e0038e679083d74a7334cd30dbb2d8185b024ba9ebb623db2","normal_path":"res://art/native-r96-forest/tevy-european-beech-lod2-standard_beech_bark_normal_128.png","positions":"10bdcf49cda80f0d7f15b0097a334fabe48e22a8b75167c6666fb3d4403e4a99","tangent":"ec809aeaa589d66af987477299557505a17cf215d6f44fc81b66beb50ef24677","transform":"db2e36009d8a9ac755168b8ce002101930ea28126d341775cc64659e6e8b0f50","uv":"321048ac5521aada154e7d60e8f5b094bba4b555b16d812d3b1ce921e0040fa4"},
 }
 var r402_auth_active:bool=false
+# A packed SCN is an imported container, not the canonical authored GLB.
+# Godot 4.6.3 may serialize different internal IDs/compressed containers;
+# only the exact private semantic route may observe this bounded size.
+const R402_BEECH_SCENE_PATH="res://.godot/imported/tevy-european-beech-lod2-standard.glb-ceecf4cc67f6faab70b01e17a67e06db.scn"
+const R402_BEECH_SCENE_MIN_BYTES:=280000
+const R402_BEECH_SCENE_MAX_BYTES:=289999
+const R402_BEECH_SOURCE_RECEIPT={"path":"res://art/native-r96-forest/european-beech-CONVERSION-RECEIPT.json","bytes":5008,"sha":"e25779c026ccb035c08fe7487723714a35aa90952404cab674434b4969cd60c2"}
 var r402_scene_observed_sha:String=""
+var r402_scene_observed_bytes:int=0
+var r402_source_receipt_verified:bool=false
+var r299_auth_failure:String=""
 var r402_semantic_verified:bool=false
 var r402_actual_semantic:Dictionary={}
 
@@ -156,7 +166,7 @@ func _r402_signature(row:Dictionary)->Dictionary:
 func _r402_semantic_auth(rows:Array)->bool:
 	if not r402_auth_active:return true
 	r402_semantic_verified=false;r402_actual_semantic.clear()
-	if rows.size()!=R402_BEECH_SEMANTIC.size() or r402_scene_observed_sha.is_empty():return false
+	if rows.size()!=R402_BEECH_SEMANTIC.size() or not r402_source_receipt_verified or r402_scene_observed_sha.is_empty() or r402_scene_observed_bytes<R402_BEECH_SCENE_MIN_BYTES or r402_scene_observed_bytes>R402_BEECH_SCENE_MAX_BYTES:return false
 	var current:Dictionary={}
 	for row:Dictionary in rows:
 		var key:String=row.mesh.resource_name
@@ -195,32 +205,52 @@ var r299_auth_index:int=0
 var r299_verified_packed:Dictionary={}
 var r299_native_raw_verified:=false
 
+func _r299_auth_fail(path:String,reason:String)->bool:
+	r299_auth_failure=path+":"+reason
+	return false
+
 func _r299_auth_source_step(v)->bool:
-	# Same ten exact Web source hashes, bounded to at most four files and
-	# 384 KiB per actual process frame. This changes scheduling, not trust.
-	# Native's one authentic GLB SHA remains unchanged.
+	# Actual per-frame 4-member / 384KiB cap, including source receipt.
+	# Native exact original GLB and historical R218 imported pins remain.
+	r299_auth_failure=""
 	if not OS.has_feature("web"):
 		r299_native_raw_verified=FileAccess.file_exists(TREES.beech.path) and FileAccess.get_sha256(TREES.beech.path)==TREES.beech.sha
 		return r299_native_raw_verified
 	r402_auth_active=_r293_web_r402(v) or _r455_web_duel(v) or _r457_web_four(v)
 	if r299_auth_index>=R299_WEB_PACKED_AUTH.size():return false
 	var count:=0;var group_bytes:=0
+	if r402_auth_active and not r402_source_receipt_verified:
+		# Exact existing archive receipt names the canonical 829176-byte
+		# original decoded GLB and SHA; raw GLB itself is not in Web PCK.
+		var source:Dictionary=R402_BEECH_SOURCE_RECEIPT
+		var receipt:=FileAccess.open(source.path,FileAccess.READ)
+		if receipt==null:return _r299_auth_fail(source.path,"missing original conversion receipt")
+		var receipt_size:int=receipt.get_length()
+		receipt.close()
+		if receipt_size!=source.bytes or FileAccess.get_sha256(source.path)!=source.sha:return _r299_auth_fail(source.path,"original conversion receipt mismatch")
+		r402_source_receipt_verified=true
+		count=1;group_bytes=receipt_size
 	while r299_auth_index<R299_WEB_PACKED_AUTH.size() and count<R357_AUTH_MAX_FILES:
 		var pin:Dictionary=R299_WEB_PACKED_AUTH[r299_auth_index]
-		var size:int=pin.bytes
-		if size<=0 or size>R357_AUTH_MAX_BYTES:return false
-		if group_bytes+size>R357_AUTH_MAX_BYTES:break
+		var semantic_scene:bool=r402_auth_active and r299_auth_index==1 and pin.path==R402_BEECH_SCENE_PATH
 		var stream:=FileAccess.open(pin.path,FileAccess.READ)
-		if stream==null or stream.get_length()!=size:return false
-		stream=null
+		if stream==null:return _r299_auth_fail(pin.path,"missing packed source")
+		var size:int=stream.get_length()
+		stream.close()
+		if size<=0 or size>R357_AUTH_MAX_BYTES:return _r299_auth_fail(pin.path,"packed length exceeds group cap")
+		if semantic_scene:
+			if size<R402_BEECH_SCENE_MIN_BYTES or size>R402_BEECH_SCENE_MAX_BYTES:return _r299_auth_fail(pin.path,"imported scene outside bounded semantic container size "+str(size))
+		elif size!=int(pin.bytes):return _r299_auth_fail(pin.path,"exact packed length mismatch "+str(size))
+		if group_bytes+size>R357_AUTH_MAX_BYTES:break
 		var actual_sha:String=FileAccess.get_sha256(pin.path)
-		if r402_auth_active and r299_auth_index==1:
-			# Only this already-size-checked imported SCN receives semantic
-			# authentication. Never count it as a verified byte pin.
-			if actual_sha.length()!=64:return false
-			r402_scene_observed_sha=actual_sha
+		if semantic_scene:
+			# Record, do not trust this variable binary hash. Every original
+			# vertex/UV/normal/tangent/color/index/transform and material
+			# fingerprint still has to match before any authored mount.
+			if actual_sha.length()!=64:return _r299_auth_fail(pin.path,"imported scene digest absent")
+			r402_scene_observed_sha=actual_sha;r402_scene_observed_bytes=size
 		else:
-			if actual_sha!=pin.sha:return false
+			if actual_sha!=pin.sha:return _r299_auth_fail(pin.path,"exact packed SHA mismatch")
 			r299_verified_packed[pin.path]=pin.sha
 		r299_auth_index+=1;count+=1;group_bytes+=size
 	if count<=0:return false
@@ -229,7 +259,7 @@ func _r299_auth_source_step(v)->bool:
 
 func _r299_packed_chain_ready()->bool:
 	if not OS.has_feature("web"):return r299_native_raw_verified
-	if r402_auth_active:return r299_verified_packed.size()==R299_WEB_PACKED_AUTH.size()-1 and not r402_scene_observed_sha.is_empty()
+	if r402_auth_active:return r299_verified_packed.size()==R299_WEB_PACKED_AUTH.size()-1 and r402_source_receipt_verified and not r402_scene_observed_sha.is_empty() and r402_scene_observed_bytes>=R402_BEECH_SCENE_MIN_BYTES and r402_scene_observed_bytes<=R402_BEECH_SCENE_MAX_BYTES
 	return r299_verified_packed.size()==R299_WEB_PACKED_AUTH.size()
 
 func _r299_source_authenticated()->bool:
@@ -282,6 +312,130 @@ func _r293_scope(v)->bool:
 	# separate. Native R102 now shares the same exact asset and cell gates.
 	return _r293_square(v) or (ParallelScope.active_view(v) and (v.sim.r218_identity() or _r293_native_r102(v) or _r293_native_large(v) or _r293_web_r402(v)) and not v.staff_overview)
 
+# Additional medium tier for the already-qualified exact private Web
+# 2/4/R102 routes only. Preserve two primary dense groves and reuse the
+# same three authenticated original Mesh/material resources. No new
+# texture loads, no downsample or new shadows/stock/query objects.
+const R462_WEB_MEDIUM_GROVES:=2
+const R462_WEB_MEDIUM_TREES:=3
+const R462_WEB_MEDIUM_FRAME_GAP:=3
+const R462_WEB_MEDIUM_SCREEN_ENTER:=.15
+const R462_WEB_MEDIUM_SCREEN_RETAIN:=.08
+var r462_web_medium_failed:Dictionary={}
+var r462_web_medium_last_frame:int=-100
+func _r462_web_medium_scope(v)->bool:
+	return _r455_web_duel(v) or _r457_web_four(v) or (_r293_web_r402(v) and (not v.has_method("_r455_team_spectator_active") or not v._r455_team_spectator_active()))
+func _r462_web_medium_ids()->Array:
+	return r293_bound.keys().filter(func(id):return r293_bound[id].get("r462_web_medium",false))
+func _r458_web_primary_count()->int:
+	return r293_bound.size()-_r462_web_medium_ids().size()
+func _r462_web_medium_source_ready()->bool:
+	return r293_ready and r338_beech.ready and r402_auth_active and r402_semantic_verified and _r299_source_authenticated() and r293_error.is_empty() and species.has("beech") and species.beech.rows.size()==3
+func _r462_web_medium_step(v,ids:Array)->void:
+	if not _r462_web_medium_source_ready() or _r458_web_primary_count()<R293_MAX_GROVES or _r462_web_medium_ids().size()>=R462_WEB_MEDIUM_GROVES:return
+	var frame:int=Engine.get_process_frames()
+	if frame-r462_web_medium_last_frame<R462_WEB_MEDIUM_FRAME_GAP:return
+	for id:int in ids:
+		if r462_web_medium_failed.has(id):continue
+		var piece:=_r293_stock(v,id)
+		if piece==null or piece.layers==0 or _r456_duel_screen_fraction(v,piece)<R462_WEB_MEDIUM_SCREEN_ENTER:continue
+		var started:int=_r113_begin_work()
+		if started<0:return
+		r462_web_medium_last_frame=frame
+		var prior_stock:Dictionary=v.sim.stock[id]
+		var prior_mask:Array=v.sim.map.stock_mask[prior_stock.pos]
+		var prior_query=piece.get_meta("belt_original_mesh")
+		var prior_mesh:Mesh=piece.mesh
+		var prior:Dictionary={"stock":id,"actual_prior_full_current_mask_cells":prior_mask.size(),"actual_prior_full_current":prior_mask.all(func(c):return _current(v,c)),"actual_prior_projected_fraction":_r456_duel_screen_fraction(v,piece),"actual_prior_projected_rect":_r462_web_medium_screen_rect(v,piece),"actual_prior_layers":piece.layers,"actual_prior_mesh":str(prior_mesh.get_instance_id()),"actual_prior_query":str(prior_query.get_instance_id()) if prior_query is Mesh else "","actual_prior_stock_left":prior_stock.left,"actual_prior_owner":prior_stock.owner,"actual_prior_kind":prior_stock.kind,"actual_prior_tick":v.sim.ticks,"actual_prior_process_frame":frame}
+		var ok:bool=_r293_mount(v,id,piece,false,R462_WEB_MEDIUM_TREES)
+		if ok:
+			var row:Dictionary=r293_bound[id]
+			# Existing _mount must prove exact three-tree source reuse and
+			# legal fit; no dense substitution or hidden card suppression.
+			ok=row.r353_tree_count==R462_WEB_MEDIUM_TREES and row.nodes.size()==R462_WEB_MEDIUM_TREES*3 and not row.r357_early and prior.actual_prior_full_current and prior.actual_prior_projected_fraction>=R462_WEB_MEDIUM_SCREEN_ENTER and prior.actual_prior_layers!=0 and not prior.actual_prior_query.is_empty() and piece.mesh==prior_mesh and piece.get_meta("belt_original_mesh")==prior_query and v.sim.stock[id].left==prior.actual_prior_stock_left and _r293_stock(v,id)==piece
+			if ok:
+				row["r462_web_medium"]=true
+				prior["actual_same_stock_query_mesh_quantity_at_mount"]=true
+				row["r462_prior_eligible"]=prior
+				r293_bound[id]=row
+			else:_r293_restore(id)
+		if not ok:r462_web_medium_failed[id]=true
+		_r113_record_work(v,"r462_private_web_three_tree_medium",started,ok)
+		return
+func _r462_web_medium_screen_rect(v,piece:MeshInstance3D)->Array:
+	var bounds:=Rect2();var first:=true
+	for vertex:Vector3 in _corners(piece.mesh.get_aabb()):
+		var point:Vector3=piece.global_transform*vertex
+		if not point.is_finite() or v.camera.is_position_behind(point):return []
+		var screen:Vector2=v.camera.unproject_position(point)
+		if not screen.is_finite():return []
+		bounds=Rect2(screen,Vector2.ZERO) if first else bounds.expand(screen);first=false
+	return [bounds.position.x,bounds.position.y,bounds.size.x,bounds.size.y] if bounds.has_area() else []
+func _r462_web_medium_receipt(v)->Dictionary:
+	var rows:Array=[]
+	var candidates:Array=[]
+	var primary:int=0
+	var primary_mesh_ids:Dictionary={};var primary_material_ids:Dictionary={}
+	if _r462_web_medium_scope(v) and r293_model==v.sim.get_instance_id():
+		# Collect only complete, current authenticated primary render rows.
+		# Never grant reuse evidence from a stale/failing partial row.
+		if _r462_web_medium_source_ready():
+			for primary_id:int in r293_bound:
+				var primary_row:Dictionary=r293_bound[primary_id]
+				if primary_row.get("r462_web_medium",false) or primary_row.get("r357_early",false):continue
+				var primary_piece:=_r293_stock(v,primary_id)
+				var primary_holder:Node3D=primary_row.holder
+				var count:int=int(primary_row.r353_tree_count)
+				if primary_piece==null or primary_piece!=primary_row.piece or primary_piece.mesh!=primary_row.old_mesh or primary_piece.layers!=0 or not is_instance_valid(primary_holder) or primary_holder.get_parent()!=primary_piece or not primary_holder.is_visible_in_tree() or count not in [R293_TREES,R353_DENSE_TREES] or primary_row.nodes.size()!=count*3 or primary_row.r348_planned_local_poses.size()!=count*3:continue
+				var mesh_ids:Dictionary={};var material_ids:Dictionary={}
+				var total:int=0;var primary_valid:=true
+				for i:int in primary_row.nodes.size():
+					var node:MeshInstance3D=primary_row.nodes[i]
+					if not is_instance_valid(node) or not node.is_visible_in_tree() or node.get_parent()!=primary_holder:primary_valid=false;break
+					var source:Dictionary=species.beech.rows[posmod(i,3)]
+					var prior:StandardMaterial3D=source.material
+					if floori(float(i)/3.) in [1,3] and prior.albedo_texture==leaf_textures.beech:prior=beech_shade
+					var current:Material=node.get_active_material(0)
+					var finished:Dictionary=r338_beech.current(self,node,0)
+					if node.mesh!=source.mesh or current==null or current!=r338_beech.pick(prior) or node.layers!=primary_row.layers or not node.transform.is_equal_approx(primary_row.r348_planned_local_poses[i]) or not finished.get("r338_actual_same_mesh_and_source_vertices",false) or not finished.get("actual_albedo_bound",false):primary_valid=false;break
+					mesh_ids[str(node.mesh.get_instance_id())]=true
+					material_ids[str(current.get_instance_id())]=true
+					total+=int((node.mesh as ArrayMesh).surface_get_array_index_len(0)/3)
+				if primary_valid and total==count*R353_TREE_TRIANGLES:
+					primary+=1
+					primary_mesh_ids.merge(mesh_ids,true)
+					primary_material_ids.merge(material_ids,true)
+		for id:int in _r462_web_medium_ids():
+			var row:Dictionary=r293_bound[id]
+			var piece:=_r293_stock(v,id)
+			if piece==null or piece!=row.piece or piece.mesh!=row.old_mesh or piece.layers!=0 or not is_instance_valid(row.holder) or not row.holder.is_visible_in_tree() or row.nodes.size()!=9:continue
+			var actual_parts:Array=[];var tri:int=0;var valid:=true
+			for i:int in row.nodes.size():
+				var n:MeshInstance3D=row.nodes[i]
+				if not is_instance_valid(n):valid=false;break
+				var source:Dictionary=species.beech.rows[posmod(i,3)]
+				var mat:StandardMaterial3D=source.material
+				if floori(float(i)/3.) in [1,3] and mat.albedo_texture==leaf_textures.beech:mat=beech_shade
+				var finished:Dictionary=r338_beech.current(self,n,0)
+				if not n.is_visible_in_tree() or n.mesh!=source.mesh or n.get_active_material(0)!=r338_beech.pick(mat) or not n.transform.is_equal_approx(row.r348_planned_local_poses[i]) or n.cast_shadow!=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF or not finished.get("r338_actual_same_mesh_and_source_vertices",false) or not finished.get("actual_albedo_bound",false):valid=false;break
+				var mid:String=str(n.mesh.get_instance_id());var sid:String=str(n.get_active_material(0).get_instance_id())
+				if not primary_mesh_ids.has(mid) or not primary_material_ids.has(sid):valid=false;break
+				tri+=int(n.mesh.surface_get_array_index_len(0)/3)
+				actual_parts.append({"mesh":str(n.mesh.get_instance_id()),"material":str(n.get_active_material(0).get_instance_id()),"source_role":n.mesh.surface_get_material(0).resource_name})
+			if valid and tri==R462_WEB_MEDIUM_TREES*R353_TREE_TRIANGLES:
+				rows.append({"stock":id,"actual_full_current_mask_cells":v.sim.map.stock_mask[v.sim.stock[id].pos].size(),"actual_prior_mesh_query_retained":true,"actual_admission":row.get("r462_prior_eligible",{}),"actual_screen_fraction":_r456_duel_screen_fraction(v,piece),"actual_prior_projected_rect":_r462_web_medium_screen_rect(v,piece),"actual_source_parts":actual_parts,"actual_triangles":tri,"actual_source_material_reused":true,"actual_shadow_parts_on":0})
+		# Only current whole-stock and screen-intersecting legacy geometry;
+		# do not expose hidden or unavailable records through this receipt.
+		for id:int in v.resource_views:
+			if r293_bound.has(id):continue
+			var piece:=_r293_stock(v,id)
+			if piece==null or piece.layers==0:continue
+			var fraction:float=_r456_duel_screen_fraction(v,piece)
+			if fraction>=R462_WEB_MEDIUM_SCREEN_ENTER:
+				candidates.append({"stock":id,"actual_screen_fraction":fraction,"actual_prior_projected_rect":_r462_web_medium_screen_rect(v,piece),"actual_full_current_mask_cells":v.sim.map.stock_mask[v.sim.stock[id].pos].size()})
+				if candidates.size()>=8:break
+	return {"schema":"vc-r462-private-web-medium-authored-woodland/1","actual_scope":_r462_web_medium_scope(v),"actual_primary_count":primary,"actual_primary_mesh_ids":primary_mesh_ids.keys(),"actual_primary_material_ids":primary_material_ids.keys(),"actual_medium":rows,"actual_current_eligible_legacy":candidates,"max_extra_medium_groves":R462_WEB_MEDIUM_GROVES,"max_total_groves":R293_MAX_GROVES+R462_WEB_MEDIUM_GROVES,"max_total_source_triangles":(R293_MAX_GROVES*R353_DENSE_TREES+R462_WEB_MEDIUM_GROVES*R462_WEB_MEDIUM_TREES)*R353_TREE_TRIANGLES,"actual_extra_texture_or_mesh_upload_claim":false,"actual_raster_verified":false,"phone_verified":false}
+
 func _r293_restore(id:int):
 	var row:Dictionary=r293_bound[id]
 	var piece:MeshInstance3D=row.piece
@@ -298,13 +452,13 @@ func reset():
 	r360_early_depth.reset();r360_early_attempted_ids.clear();r360_early_mount_ticks.clear()
 	r332_pine.reset()
 	for id:int in r293_bound.keys():_r293_restore(id)
-	r293_bound.clear();r293_rejected.clear();r293_strategic_failed.clear();r293_model=0;r293_four_legacy=false;r293_four_cadence=false;r293_four_architecture_frame=-1;r293_four_last_work_frame=-100
+	r293_bound.clear();r293_rejected.clear();r293_strategic_failed.clear();r462_web_medium_failed.clear();r462_web_medium_last_frame=-100;r293_model=0;r293_four_legacy=false;r293_four_cadence=false;r293_four_architecture_frame=-1;r293_four_last_work_frame=-100
 	_r293_four_hash_reset();r293_four_hash_peak_source_bytes=0
 	r293_index=0;r293_stage="species_auth";r293_ready=false;r293_error="";r293_source_hull.clear()
 	r357_auth_group_sizes.clear();r357_auth_group_bytes.clear();r357_early_ready=false;r357_early_hold=""
 	r357_original_rows.clear();r357_early_mount_tick=-1;r357_first_final_tick=-1;r357_promoted_count=0
 	r299_auth_index=0;r299_verified_packed.clear();r299_native_raw_verified=false
-	r402_auth_active=false;r402_scene_observed_sha="";r402_semantic_verified=false;r402_actual_semantic.clear()
+	r402_auth_active=false;r402_scene_observed_sha="";r402_scene_observed_bytes=0;r402_source_receipt_verified=false;r299_auth_failure="";r402_semantic_verified=false;r402_actual_semantic.clear()
 	super.reset()
 
 func _r293_four_hash_reset():
@@ -473,6 +627,7 @@ func _r293_load(v)->bool:
 	if r293_stage=="species_auth":
 		label="species_auth:"+R299_WEB_PACKED_AUTH[r299_auth_index].path if OS.has_feature("web") and r299_auth_index<R299_WEB_PACKED_AUTH.size() else "species_auth:native_raw"
 		ok=_r299_auth_source_step(v)
+		if not ok and not r299_auth_failure.is_empty():label="species_auth:"+r299_auth_failure
 		if ok and _r299_packed_chain_ready():r293_stage="compressed"
 	elif r293_stage=="species_early":
 		ok=_r357_prepare_early_species()
@@ -995,6 +1150,7 @@ func refresh(v,duel_busy:bool=false):
 	for id:int in r293_bound.keys():
 		var row:Dictionary=r293_bound[id];var piece:=_r293_stock(v,id)
 		if piece!=row.piece or piece==null or piece.mesh!=row.old_mesh or piece.layers!=0:_r293_restore(id)
+		elif row.get("r462_web_medium",false) and (not _r462_web_medium_scope(v) or _r456_duel_screen_fraction(v,piece)<R462_WEB_MEDIUM_SCREEN_RETAIN):_r293_restore(id)
 		elif web_screen_square and _r456_duel_screen_fraction(v,piece)<R456_DUEL_SCREEN_RETAIN:_r293_restore(id)
 	# Validate full exact source and conservative projected current ground
 	# before enabling any shadow; immediately restore OFF on fog loss.
@@ -1069,10 +1225,24 @@ func refresh(v,duel_busy:bool=false):
 	if (large or web_r402 or web_screen_square) and not r338_beech.ready:return
 	if _r293_strategic(v) and r338_beech.ready:
 		_r293_strategic_step(v);return
-	if r293_bound.size()>=R293_MAX_GROVES or ids.is_empty():return
+	# Exact current private Web only: never reduce the two primary
+	# admissions. If one leaves, an already mounted medium can be
+	# promoted on the same one-art-operation frame.
+	if _r462_web_medium_scope(v):
+		if _r458_web_primary_count()>=R293_MAX_GROVES:
+			_r462_web_medium_step(v,ids);return
+		var primary_ids:Array=ids.duplicate()
+		for medium_id:int in _r462_web_medium_ids():
+			if not r293_rejected.has(medium_id):primary_ids.append(medium_id)
+		primary_ids.sort_custom(func(a,b):return v.camera.unproject_position(v.where(v.sim.stock[a].pos)).distance_squared_to(centre)<v.camera.unproject_position(v.where(v.sim.stock[b].pos)).distance_squared_to(centre))
+		ids=primary_ids
+	elif r293_bound.size()>=R293_MAX_GROVES:return
+	if ids.is_empty():return
 	var started:int=_r113_begin_work()
 	if started<0:return
-	var id:int=ids[0];var ok:bool=_r293_mount(v,id,_r293_stock(v,id))
+	var id:int=ids[0]
+	if r293_bound.has(id) and r293_bound[id].get("r462_web_medium",false):_r293_restore(id)
+	var ok:bool=_r293_mount(v,id,_r293_stock(v,id))
 	if not ok:r293_rejected[id]="exact stock full current axial fit held"
 	_r113_record_work(v,"six_beech_mount",started,ok)
 
@@ -1103,7 +1273,11 @@ func _r293_receipt(v)->Dictionary:
 					var node:MeshInstance3D=row.nodes[index]
 					if not is_instance_valid(node) or not node.transform.is_equal_approx(row.r348_planned_local_poses[index]):pose_ok=false;break
 				rows.append({"stock":id,"r338_actual_finished_leaf_parts":roles.filter(func(r):return r.get("r338_actual_source_luminance_lighting",false)).size(),"r338_actual_finished_bark_parts":roles.filter(func(r):return r.get("r338_actual_bark_photo_pbr",false)).size(),"actual_source_mesh_parts":roles,"actual_triangles":total, "actual_tree_count":count,"actual_grove_height":row.height,"old_grove_height":row.old_height,"r348_actual_mature_uniform_source_scale":row.r348_mature and not row.r353_dense and pose_ok,"r348_actual_tree_heights_m":row.r348_heights if pose_ok and not row.r353_dense else [],"r348_same_source_geometry_and_triangle_budget":pose_ok and count==R293_TREES,"r353_actual_dense_authored_grove":row.r353_dense and pose_ok and count==R353_DENSE_TREES and roles.all(func(r):return r.get("r338_actual_same_mesh_and_source_vertices",false)),"r353_actual_tree_heights_m":row.r348_heights if pose_ok and row.r353_dense else [],"r353_actual_source_triangle_budget":total if pose_ok else null,"native_resource_mesh_and_query_retained":true,"r456_actual_prior_mesh_projected_viewport_fraction":_r456_duel_screen_fraction(v,piece) if _r455_web_duel(v) or _r457_web_four(v) else null,"native_r102_guarded_shadow":row.get("r102_shadow_receipt",{}),"r402_guarded_shadow":row.get("r402_shadow_receipt",{})})
-	return {"schema":R293_PROFILE,"r457_exact_private_web_four_scope":_r457_web_four(v),"r457_four_full_material_before_mount":_r457_web_four(v),"r457_four_authored_semantic_verified":_r457_web_four(v) and r402_semantic_verified,"r457_four_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r457_web_four(v) else 0,"r455_exact_private_web_duel_scope":_r455_web_duel(v),"r455_duel_full_material_before_mount":_r455_web_duel(v),"r455_duel_authored_semantic_verified":_r455_web_duel(v) and r402_semantic_verified,"r455_duel_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r455_web_duel(v) else 0,"r402_exact_private_web_scope":_r293_web_r402(v),"r402_full_material_before_mount":_r293_web_r402(v),"r402_imported_scene_observed_sha256":r402_scene_observed_sha if r402_auth_active else "","r402_actual_authored_semantic_verified":r402_semantic_verified if r402_auth_active else false,"r402_actual_semantic_roles":r402_actual_semantic.keys() if r402_semantic_verified else [],"r402_actual_semantic_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_web_r402(v) else 0,"native_r102_exact_art_scope":_r293_native_r102(v),"native_large_exact_art_scope":_r293_native_large(v),"native_large_full_material_before_mount":_r293_native_large(v),"native_four_exact_art_scope":_r293_four(v),"native_duel_exact_art_scope":_r293_duel(v),"native_duel_full_material_before_mount":_r293_duel(v),"actual_duel_tracked_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_duel(v) else 0,"native_four_legacy_source_fallback":r293_four_legacy,"native_four_full_material_before_mount":_r293_four(v),"native_four_minimum_process_frame_gap":R293_FOUR_WORK_FRAME_GAP,"native_four_stream_hash_chunk_cap":R293_FOUR_HASH_CHUNK,"actual_four_tracked_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_four(v) else 0,"r357_progressive_native_beech":{"actual_auth_groups_file_counts":r357_auth_group_sizes.duplicate(),"actual_auth_groups_bytes":r357_auth_group_bytes.duplicate(),"source_auth_group_max_files":R357_AUTH_MAX_FILES,"source_auth_group_max_bytes":R357_AUTH_MAX_BYTES,"actual_provisional_current_groves":_r357_provisional_receipt(v),"actual_provisional_mount_tick":r357_early_mount_tick if r357_early_mount_tick>=0 else null,"actual_first_final_mount_tick":r357_first_final_tick if r357_first_final_tick>=0 else null,"actual_in_place_full_promotion_count":r357_promoted_count,"provisional_cap":R357_EARLY_MAX_GROVES,"r360_actual_provisional_attempted_ids":r360_early_attempted_ids.duplicate(),"r360_actual_provisional_mount_ticks":r360_early_mount_ticks.duplicate(),"r360_depth_shader_ready":r360_early_depth.ready,"r360_provisional_authored_triangles_cap":R357_EARLY_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"provisional_is_final_quality":false,"actual_operation_trace":forest_work_trace.duplicate(true),"source_Rgba_mips_byte_cap":R357_BEHIND_FRAME_SOURCE_RAW_BUDGET,"platform_memory_or_phone_FPS_claim":false,"early_hold":r357_early_hold,"actual_raster_verified":false},"r338_native_beech_depth":{"actual_source_material_ready":r338_beech.ready,"error":r338_beech.error,"actual_raster_verified":false},"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_STRATEGIC_GROVE_CAP if _r293_strategic(v) else R293_MAX_GROVES,"native_strategic_whole_source_tree_budget":R293_STRATEGIC_TREE_BUDGET if _r293_strategic(v) else 0,"native_strategic_base_triangle_budget":R293_STRATEGIC_TREE_BUDGET*R353_TREE_TRIANGLES if _r293_strategic(v) else 0,"native_strategic_no_gpu_lod_claim":true,"r353_max_authored_trees_per_grove":R353_DENSE_TREES,"r353_max_authored_triangles_two_groves":R293_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_remap_and_semantic_auth_r402" if r402_auth_active else ("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb")) if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}
+				if row.get("r462_web_medium",false):
+					var medium_row:Dictionary=rows.back();medium_row["r462_private_web_medium"]=true
+	var result:Dictionary={"schema":R293_PROFILE,"r457_exact_private_web_four_scope":_r457_web_four(v),"r457_four_full_material_before_mount":_r457_web_four(v),"r457_four_authored_semantic_verified":_r457_web_four(v) and r402_semantic_verified,"r457_four_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r457_web_four(v) else 0,"r455_exact_private_web_duel_scope":_r455_web_duel(v),"r455_duel_full_material_before_mount":_r455_web_duel(v),"r455_duel_authored_semantic_verified":_r455_web_duel(v) and r402_semantic_verified,"r455_duel_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r455_web_duel(v) else 0,"r402_exact_private_web_scope":_r293_web_r402(v),"r402_full_material_before_mount":_r293_web_r402(v),"r402_imported_scene_observed_sha256":r402_scene_observed_sha if r402_auth_active else "","r402_imported_scene_observed_bytes":r402_scene_observed_bytes if r402_auth_active else 0,"r402_actual_original_conversion_receipt_verified":r402_source_receipt_verified if r402_auth_active else false,"r402_actual_original_conversion_receipt_sha256":R402_BEECH_SOURCE_RECEIPT.sha if r402_auth_active and r402_source_receipt_verified else "","r299_actual_auth_failure":r299_auth_failure,"r402_actual_authored_semantic_verified":r402_semantic_verified if r402_auth_active else false,"r402_actual_semantic_roles":r402_actual_semantic.keys() if r402_semantic_verified else [],"r402_actual_semantic_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_web_r402(v) else 0,"native_r102_exact_art_scope":_r293_native_r102(v),"native_large_exact_art_scope":_r293_native_large(v),"native_large_full_material_before_mount":_r293_native_large(v),"native_four_exact_art_scope":_r293_four(v),"native_duel_exact_art_scope":_r293_duel(v),"native_duel_full_material_before_mount":_r293_duel(v),"actual_duel_tracked_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_duel(v) else 0,"native_four_legacy_source_fallback":r293_four_legacy,"native_four_full_material_before_mount":_r293_four(v),"native_four_minimum_process_frame_gap":R293_FOUR_WORK_FRAME_GAP,"native_four_stream_hash_chunk_cap":R293_FOUR_HASH_CHUNK,"actual_four_tracked_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_four(v) else 0,"r357_progressive_native_beech":{"actual_auth_groups_file_counts":r357_auth_group_sizes.duplicate(),"actual_auth_groups_bytes":r357_auth_group_bytes.duplicate(),"source_auth_group_max_files":R357_AUTH_MAX_FILES,"source_auth_group_max_bytes":R357_AUTH_MAX_BYTES,"actual_provisional_current_groves":_r357_provisional_receipt(v),"actual_provisional_mount_tick":r357_early_mount_tick if r357_early_mount_tick>=0 else null,"actual_first_final_mount_tick":r357_first_final_tick if r357_first_final_tick>=0 else null,"actual_in_place_full_promotion_count":r357_promoted_count,"provisional_cap":R357_EARLY_MAX_GROVES,"r360_actual_provisional_attempted_ids":r360_early_attempted_ids.duplicate(),"r360_actual_provisional_mount_ticks":r360_early_mount_ticks.duplicate(),"r360_depth_shader_ready":r360_early_depth.ready,"r360_provisional_authored_triangles_cap":R357_EARLY_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"provisional_is_final_quality":false,"actual_operation_trace":forest_work_trace.duplicate(true),"source_Rgba_mips_byte_cap":R357_BEHIND_FRAME_SOURCE_RAW_BUDGET,"platform_memory_or_phone_FPS_claim":false,"early_hold":r357_early_hold,"actual_raster_verified":false},"r338_native_beech_depth":{"actual_source_material_ready":r338_beech.ready,"error":r338_beech.error,"actual_raster_verified":false},"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_MAX_GROVES+R462_WEB_MEDIUM_GROVES if _r462_web_medium_scope(v) else (R293_STRATEGIC_GROVE_CAP if _r293_strategic(v) else R293_MAX_GROVES),"native_strategic_whole_source_tree_budget":R293_STRATEGIC_TREE_BUDGET if _r293_strategic(v) else 0,"native_strategic_base_triangle_budget":R293_STRATEGIC_TREE_BUDGET*R353_TREE_TRIANGLES if _r293_strategic(v) else 0,"native_strategic_no_gpu_lod_claim":true,"r353_max_authored_trees_per_grove":R353_DENSE_TREES,"r353_max_authored_triangles_two_groves":R293_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_remap_and_semantic_auth_r402" if r402_auth_active else ("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb")) if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}
+	if _r462_web_medium_scope(v):result["r462_private_medium_woodland"]=_r462_web_medium_receipt(v)
+	return result
 
 
 func receipt(v)->Dictionary:

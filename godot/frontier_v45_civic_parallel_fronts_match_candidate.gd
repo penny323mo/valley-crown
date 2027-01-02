@@ -448,6 +448,37 @@ func training_seconds(seat:int,kind:String)->float:
 		return maxf(floor_time,snappedf(normal*float(spec.factors[level]),DT))
 	return normal
 
+# R467: cancel only the not-yet-started tail of an actual paid FIFO.
+# No head refund, no active/blocked deployment cancel, no enemy/AI
+# refund, no price override and no new persisted state. R102 only.
+func r467_cancel_tail_offer(seat:int,facility:int)->Dictionary:
+	if seat!=0 or not _r341_r102_unit_pursuit() or not openlands_enabled() or not _can_order(seat) or facility<0 or facility>=sites.size():return {}
+	var site:Dictionary=sites[facility]
+	if site.owner!=seat or not site.done or site.hp<=0. or not _live_hall_site(site) or not _visible(seat,site.pos) or site.kind not in ["barracks","stable"] or site.queue.size()<2 or site.queue.size()>4:return {}
+	var tail:Dictionary=site.queue[-1]
+	var kind:String=tail.get("kind","")
+	# Prices for these three kinds are immutable UNIT costs; research
+	# modifies future training duration only, never the charged price.
+	if kind not in ["spear","bow","horse"] or tail.has("retry_at") or float(tail.get("left",0.))<=0.:return {}
+	var spec:Dictionary=unit_spec(kind)
+	if spec.is_empty() or spec.facility!=site.kind:return {}
+	var fee:Array=spec.cost.duplicate()
+	for k:int in 3:
+		# Preserve checkpoint economy bound (MAX_TICKS*10).
+		if players[seat].bank[k]+int(fee[k])>1000000000:return {}
+	var kinds:Array=[]
+	for item:Dictionary in site.queue:kinds.append(item.kind)
+	return {"facility":facility,"kind":kind,"fee":fee,"queue_count":site.queue.size(),"queue_kinds":kinds,"tail":tail.duplicate(true)}
+
+func r467_cancel_paid_tail(seat:int,facility:int,expected:Dictionary)->bool:
+	var fresh:Dictionary=r467_cancel_tail_offer(seat,facility)
+	if fresh.is_empty() or fresh!=expected:return false
+	# Synchronous transaction: actual paid unstarted order removed,
+	# original head/remainder not edited. No spawn or paid callback.
+	sites[facility].queue.pop_back()
+	for k:int in 3:players[seat].bank[k]+=int(fresh.fee[k])
+	return true
+
 # One private native short-wall model slice. No gate, new UI, or public
 # route. Reserve three exact horizontal axial cells through existing
 # global physical occupancy and anti-severance; no seat-aware exceptions.

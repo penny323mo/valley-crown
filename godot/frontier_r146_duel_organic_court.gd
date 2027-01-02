@@ -3,7 +3,7 @@ extends "res://frontier_r89_native_courtyard.gd"
 ## helper. Preserve every old occupied tile/query, but only retire the
 ## beige renderer plinth after exact current 81-cell atlas is uploaded.
 const DuelScope=preload("res://frontier_r62_duel_art_scope.gd")
-const SHADER_SHA="66bada841fce7f47d54553329aaba662a4c205ef275666a61d79fe5f7ee125d2"
+const SHADER_SHA="a859540ae9baf56e5fac22a7dc25d93c4dd1ac95e2cc9cc679060eb756d405ca"
 func _ground(v,scope_ok:bool)->Dictionary:
  if not scope_ok or not DuelScope.active_view(v) or not is_instance_valid(v.world) or not is_instance_valid(v.product_landscape) or v.staff_overview or v.seat!=0:return {}
  var land=v.product_landscape

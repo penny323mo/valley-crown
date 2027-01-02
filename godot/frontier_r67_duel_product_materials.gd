@@ -69,7 +69,7 @@ func _ground(v)->void:
 	if ground_bound or ground_attempted:return
 	if not Scope.active_view(v) or not is_instance_valid(v.product_landscape) or v.terrain_art==null:return
 	var mat:ShaderMaterial=v.product_landscape.material as ShaderMaterial
-	if mat==null or mat.shader==null or mat.shader.code.sha256_text()!="66bada841fce7f47d54553329aaba662a4c205ef275666a61d79fe5f7ee125d2":return
+	if mat==null or mat.shader==null or mat.shader.code.sha256_text()!="a859540ae9baf56e5fac22a7dc25d93c4dd1ac95e2cc9cc679060eb756d405ca":return
 	ground_attempted=true
 	var meadow:Texture2D=_texture("meadow_diff")
 	var earth:Texture2D=_texture("earth_diff")
@@ -100,6 +100,17 @@ func _ground(v)->void:
 		if mat.get_shader_parameter("r93_meadow_normal")!=meadow_normal or mat.get_shader_parameter("r93_track_normal")!=earth_normal:
 			ground_normal_error="actual shader normal binding readback";return
 		mat.set_shader_parameter("r93_ground_photo_relief",true)
+func _r465_private_square_scan_turf(v)->void:
+	if not OS.has_feature("web") or not ground_bound or not is_instance_valid(v.product_landscape):return
+	var mat:ShaderMaterial=v.product_landscape.material
+	if mat==null or mat.shader==null or mat.shader.resource_path!="res://frontier_r146_duel_forecourt_ground.gdshader" or mat.get_shader_parameter("r465_square_scan_turf")==true:return
+	if not v.r293_duel_woodland._r455_web_duel(v) or v.r_native_duel_save_mode() or not mat.get_shader_parameter("r93_ground_photo_relief") or mat.get_shader_parameter("sight_cells")!=v.sight_texture:return
+	for i:int in 4:
+		var role:String=["meadow_diff","earth_diff","meadow_normal","earth_normal"][i]
+		var key:String=["meadow_photo","track_photo","r93_meadow_normal","r93_track_normal"][i]
+		var texture:Texture2D=textures.get(role)
+		if texture==null or texture.get_size()!=Vector2(2048,2048) or mat.get_shader_parameter(key)!=texture:return
+	mat.set_shader_parameter("r465_square_scan_turf",true)
 func _material(m:StandardMaterial3D,band:String)->StandardMaterial3D:
 	var diffuse:Texture2D=_texture(band+"_diff")
 	var normal:Texture2D=_texture(band+"_normal")
@@ -207,6 +218,7 @@ func _enabled(holder:Node3D,art:Node3D,active:bool)->void:
 func refresh(v)->void:
 	if not Scope.active_view(v):return
 	_ground(v)
+	_r465_private_square_scan_turf(v)
 	var house_job:=false
 	for id:Variant in v.facilities:
 		if id<0 or id>=v.sim.sites.size():continue
@@ -238,7 +250,8 @@ func _private_web_duel_woodland(v,house_job:bool)->void:
 	# current stock restoration. No other native-only art lane is admitted.
 	var frame:int=Engine.get_process_frames()
 	var busy:bool=house_job or duel_woodland_house_frame==frame or v.duel_detailed_keep.full_aux_frame==frame or v.r316_duel_worker.r316_last_frame==frame
-	v.r293_duel_woodland.refresh(v,busy)
+	var gatecourt_work:bool=v.r459_gatecourt.tick_duel(v,busy)
+	v.r293_duel_woodland.refresh(v,busy or gatecourt_work or v.r459_gatecourt.last_work_frame==frame)
 func _native_deferred_art(v,house_job:bool)->void:
 	# Refresh can schedule more than once per process frame. Give each
 	# stage its own retirement check, but no second heavy art operation.
@@ -254,6 +267,28 @@ func _native_deferred_art(v,house_job:bool)->void:
 	# Existing lifecycle checks always run; the woodland source jobs wait.
 	var woodland_busy:bool=house_job or duel_woodland_house_frame==frame or v.duel_detailed_keep.full_aux_frame==frame or v.r316_duel_worker.r316_last_frame==frame or duel_ore.last_frame==frame or duel_spear.r359_last_frame==frame or duel_horse.r366_last_frame==frame or duel_archer.frame==frame or duel_barracks.frame==frame or duel_stable.frame==frame or duel_roof.roof_last_frame==frame
 	v.r293_duel_woodland.refresh(v,woodland_busy)
+func _r465_actual_current_ground_objects(v)->Dictionary:
+	if not OS.has_feature("web") or not Scope.scene(v) or not is_instance_valid(v.world) or not is_instance_valid(v.product_landscape) or v.terrain_art==null:return {}
+	var land=v.product_landscape
+	var ground:=v.world.find_child("ContinuousLandscape",true,false) as MeshInstance3D
+	var mat:ShaderMaterial=land.material
+	if ground==null or ground.mesh==null or ground.material_override!=mat or mat==null or mat.shader==null or not mat.get_shader_parameter("r465_square_scan_turf") or land.layout!=v.sim.map or not mat.get_shader_parameter("r93_ground_photo_relief"):return {}
+	var atlas=v.terrain_art.civic_atlas
+	if atlas==null:return {}
+	var expected:Dictionary={"meadow_photo":textures.get("meadow_diff"),"track_photo":textures.get("earth_diff"),"r93_meadow_normal":textures.get("meadow_normal"),"r93_track_normal":textures.get("earth_normal")}
+	var source_objects:Dictionary={}
+	for key:String in expected:
+		var t:Texture2D=expected[key]
+		if t==null or t.get_size()!=Vector2(2048,2048) or mat.get_shader_parameter(key)!=t:return {}
+		source_objects[key]=str(t.get_instance_id())
+	var masks:Dictionary={"sight_cells":v.sight_texture,"civic_atlas":atlas.atlas,"civic_legal":atlas.legal_mask,"mature_road_atlas":atlas.mature_atlas,"projected_wheel_atlas":atlas.projected_wheel_atlas,"paid_court_authority":land.authority,"paid_court_atlas":land.texture,"timber_gate_authority":land.apron_authority,"timber_gate_mask":land.apron_texture}
+	var mask_objects:Dictionary={}
+	for key:String in masks:
+		var t:Texture2D=masks[key]
+		if t==null or mat.get_shader_parameter(key)!=t:return {}
+		mask_objects[key]=str(t.get_instance_id())
+	return {"actual_ground_mesh":str(ground.mesh.get_instance_id()),"actual_ground_material":str(mat.get_instance_id()),"actual_ground_transform":str(ground.global_transform),"source_objects":source_objects,"mask_objects":mask_objects,"actual_source_size":[2048,2048],"actual_authoritative_mask_bindings_unchanged":true,"actual_shader_sha":mat.shader.code.sha256_text()}
+
 func receipt(v)->Dictionary:
 	var ground_now:bool=false
 	if Scope.active_view(v) and is_instance_valid(v.product_landscape) and ground_bound and textures.has("meadow_diff") and textures.has("earth_diff"):
@@ -286,7 +321,7 @@ func receipt(v)->Dictionary:
 					roles.append({"role":role,"diff_sha256":PINS[r.band+"_diff"].sha,"normal_sha256":normal_pin.sha,"arm_sha256":arm_pin.sha,"diff_size":m.albedo_texture.get_width(),"normal_size":m.normal_texture.get_width(),"arm_size":m.roughness_texture.get_width()})
 			if roles.size()==3:
 				houses.append({"site":id,"actual_footprint_cells":9,"actual_source":DONOR,"native_geometry_triangles":1779,"roles":roles,"actual_query_body_swapped":holder.get_meta("town_body_meshes",[])==holder.get_meta("r67_new_body",[])})
-	return {"schema":"vc-r67-duel-native-material-binding/1","r455_private_duel_woodland":v.r293_duel_woodland.receipt(v) if v.r293_duel_woodland._r455_web_duel(v) else {},"actual_ground_bound":ground_now,"ground_sizes":[2048,2048] if ground_now else [],"ground_source_shas":[PINS.meadow_diff.sha,PINS.earth_diff.sha] if ground_now else [],"ground_error":ground_error,"actual_ground_normals_bound":normal_now,"ground_normal_sizes":[2048,2048] if normal_now else [],"ground_normal_source_shas":[PINS.meadow_normal.sha,PINS.earth_normal.sha] if normal_now else [],"ground_normal_error":ground_normal_error,"paid_houses":houses,"duel_original_ore":duel_ore.receipt(v),"duel_authored_spear":duel_spear.duel_receipt(v),"house_errors":house_error.duplicate(),"actual_raster_verified":false}
+	return {"schema":"vc-r67-duel-native-material-binding/1","r455_private_duel_woodland":v.r293_duel_woodland.receipt(v) if v.r293_duel_woodland._r455_web_duel(v) else {},"r465_actual_current_ground_objects":_r465_actual_current_ground_objects(v),"r465_actual_original_scan_turf":ground_now and normal_now and v.product_landscape.material.get_shader_parameter("r465_square_scan_turf")==true,"actual_ground_bound":ground_now,"ground_sizes":[2048,2048] if ground_now else [],"ground_source_shas":[PINS.meadow_diff.sha,PINS.earth_diff.sha] if ground_now else [],"ground_error":ground_error,"actual_ground_normals_bound":normal_now,"ground_normal_sizes":[2048,2048] if normal_now else [],"ground_normal_source_shas":[PINS.meadow_normal.sha,PINS.earth_normal.sha] if normal_now else [],"ground_normal_error":ground_normal_error,"paid_houses":houses,"duel_original_ore":duel_ore.receipt(v),"duel_authored_spear":duel_spear.duel_receipt(v),"house_errors":house_error.duplicate(),"actual_raster_verified":false}
 
 ## Native 1v1 same-Boulder01 original photo binding only; exact current square mask, original mesh/pose/query retained.
 class DuelOre extends RefCounted:

@@ -4,6 +4,8 @@ render_mode cull_disabled, specular_disabled;
 uniform bool water = false;
 // R043 private scene only. Old exact shader unchanged.
 uniform bool district_landscape=false;
+// Private square native photometric turf, admitted by existing route and exact source.
+uniform bool r465_square_scan_turf=false;
 uniform bool district_contact_enabled=false;
 // Independent, exact currently authorized Timber gate approach.
 uniform sampler2D timber_gate_mask : filter_linear,repeat_disable;
@@ -417,7 +419,7 @@ vec3 photographed_meadow(vec2 p,vec3 original,float grain,vec2 surface_dx,vec2 s
 	vec3 photo;
 	vec3 broad;
 	if(r130_photo_filter){
-		photo=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*1.65,surface_dy*.32*1.65).rgb);
+		photo=palette_photo(textureGrad(meadow_photo,p*.32,surface_dx*.32*(r465_square_scan_turf?1.18:1.65),surface_dy*.32*(r465_square_scan_turf?1.18:1.65)).rgb);
 		broad=palette_photo(textureGrad(meadow_photo,rp*.123+vec2(.37,.64),r130_dx*.123*6.,r130_dy*.123*6.).rgb);
 	}else{
 		// Same unbiased original derivatives in the non-current
@@ -514,6 +516,23 @@ vec3 photographed_meadow(vec2 p,vec3 original,float grain,vec2 surface_dx,vec2 s
   vec3 macro_chroma=clamp((broad/source_mean)/max(macro_luma,.45),vec3(.91),vec3(1.09));
   composed*=mix(1.,macro_luma,.58)*mix(1.,micro_luma,.52);
   composed*=mix(vec3(1.),macro_chroma,.48);
+  // Same two actual licensed 2K photo samples, same world coordinates,
+  // same broad atlas, no extra sampler/read or texture allocation.
+  // This keeps genuine photographed leaf/soil contrast at RTS scale
+  // instead of replacing most of it with a nearly flat procedural hue.
+  // Broad turf crosses unwalkable/occupied cells without using them as
+  // an art mask. Existing exact legal road and paid-court layers remain
+  // composed afterward unchanged. This is not extra height or blocking.
+  if(r465_square_scan_turf){
+   vec3 authentic=mix(vec3(.309,.362,.211),vec3(.205,.310,.156),damp);
+   authentic=mix(authentic,vec3(.439,.407,.260),dry);
+   float detail=clamp(lum/.510,.70,1.30);
+   float broad_scan=clamp(broad_lum/.510,.73,1.27);
+   vec3 chroma=clamp((photo/source_mean)/max(detail,.45),vec3(.84),vec3(1.16));
+   authentic*=mix(1.,detail,.88)*mix(1.,broad_scan,.70);
+   authentic*=mix(vec3(1.),chroma,.45);
+   composed=authentic;
+  }
   // Small coherent embedded leaf/litter and mineral patches from the
   // actual licensed ground photographs, never extra resource objects.
   // Unreserved, current legal turf only: no patch placed onto roads,
@@ -740,7 +759,10 @@ vec4 r93_world_relief(vec2 p,vec2 dx,vec2 dy,float grain){
 		mat2 rotation=mat2(vec2(.9063,.4226),vec2(-.4226,.9063));
 		src_n=textureGrad(r93_track_normal,rotation*p*.27+vec2(.29,.71),rotation*dx*.27*footprint,rotation*dy*.27*footprint).rgb*2.-1.;
 		src_n.xy=transpose(rotation)*src_n.xy;
-	}else src_n=textureGrad(r93_meadow_normal,p*.32,dx*.32*footprint,dy*.32*footprint).rgb*2.-1.;
+	}else {
+      float turf_footprint=r465_square_scan_turf?1.18:footprint;
+      src_n=textureGrad(r93_meadow_normal,p*.32,dx*.32*turf_footprint,dy*.32*turf_footprint).rgb*2.-1.;
+    }
 	float strength=road?.46:.30;
 	float fade=(1.-smoothstep(.17,.58,grain))*.86*smoothstep(.035,.15,abs(earth-.32));
 	return vec4(normalize(vec3(src_n.x*strength,max(src_n.z,.22),src_n.y*strength)),fade);
