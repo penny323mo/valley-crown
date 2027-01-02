@@ -687,7 +687,7 @@ func order_move(seat:int,id:int,to:Vector2i)->bool:
 # R348: explicit human stop, only exact current native 2/4/6 product
 # models. Existing model command APIs own this validated new idle order.
 # No AI, stance, automatic counter, cost or persistent field is added.
-func r348_military_stop_scope(seat:int,native_r102:bool=false)->bool:
+func r348_military_stop_scope(seat:int,native_r102:bool=false,private_r402_view:Node=null)->bool:
 	if seat!=0 or not _can_order(seat) or home_food_handoff_seat!=seat or map==null or get_script()==null:return false
 	if economy_profile!="grand_estates_realm" or victory_profile!="conquest" or not has_method("openlands_enabled") or not bool(call("openlands_enabled")) or not has_method("roster_enabled") or not bool(call("roster_enabled")) or not has_method("satellite_enabled") or not bool(call("satellite_enabled")):return false
 	match get_script().resource_path:
@@ -696,15 +696,18 @@ func r348_military_stop_scope(seat:int,native_r102:bool=false)->bool:
 		"res://frontier_r50_timber_reserved_contacts_candidate.gd":
 			return players.size()==4 and get("open_identity")=="v17_civic_crossroads_timber_model_4p_v1" and not map.hex and map.width==257 and map.radius==128 and map.mirror_layout_id=="v15_civic_crossroads_4p_geometry_v1" and has_method("traffic_scope") and bool(call("traffic_scope")) and has_method("throughput_scope") and bool(call("throughput_scope"))
 		"res://frontier_v45_civic_parallel_fronts_match_candidate.gd":
-			if native_r102 and not OS.has_feature("web"):
+			# Separate actual current-view witness; no existing default caller
+			# can opt a Web model in merely by passing native_r102=true.
+			var private_r402:bool=OS.has_feature("web") and is_instance_valid(private_r402_view) and private_r402_view.is_inside_tree() and private_r402_view.get_tree().current_scene==private_r402_view and private_r402_view.get_script()!=null and private_r402_view.get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and private_r402_view.get("sim")==self and private_r402_view.has_method("r402_web_route_gate_valid") and bool(private_r402_view.call("r402_web_route_gate_valid",false))
+			if (native_r102 and not OS.has_feature("web")) or private_r402:
 				# Explicit local view opt-in only. Keep every existing default
 				# R218/structure-assault/material-handoff caller unchanged.
 				return players.size()==6 and map.hex and map.width==337 and map.radius==168 and map.mirror_layout_id=="v102_parallel_fronts_equal_neutral_geometry_v1" and get("open_identity")=="v102_parallel_fronts_equal_neutral_model_v1" and has_method("parallel_identity_matches") and bool(call("parallel_identity_matches"))
 			return players.size()==6 and map.hex and map.width==337 and map.radius==168 and has_method("r218_identity") and bool(call("r218_identity"))
 	return false
 
-func r348_military_stop_offer(seat:int,ids:Array,native_r102:bool=false)->Dictionary:
-	if not r348_military_stop_scope(seat,native_r102) or ids.is_empty() or ids.size()>64:return {}
+func r348_military_stop_offer(seat:int,ids:Array,native_r102:bool=false,private_r402_view:Node=null)->Dictionary:
+	if not r348_military_stop_scope(seat,native_r102,private_r402_view) or ids.is_empty() or ids.size()>64:return {}
 	var roster:Dictionary={};var active:Array[int]=[];var chosen:Array[int]=[]
 	# All selected actors must be live, owned human military, not workers
 	# or other players. Validate the complete selection before any mutation.
@@ -716,8 +719,8 @@ func r348_military_stop_offer(seat:int,ids:Array,native_r102:bool=false)->Dictio
 		if a.mode in ["move","attack"] or r_guard_advance.has(id):active.append(id)
 	return {"ids":chosen,"active":active}
 
-func r348_stop_military(seat:int,ids:Array,native_r102:bool=false)->Array[int]:
-	var offer:=r348_military_stop_offer(seat,ids,native_r102)
+func r348_stop_military(seat:int,ids:Array,native_r102:bool=false,private_r402_view:Node=null)->Array[int]:
+	var offer:=r348_military_stop_offer(seat,ids,native_r102,private_r402_view)
 	if offer.is_empty() or offer.active.is_empty():return []
 	var stopped:Array[int]=[]
 	# There is no yield between full authorization and ordinary path

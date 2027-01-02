@@ -321,6 +321,13 @@ func after_event(v,before:Dictionary):
 	before["after"]=_public_actor(v,selected)
 	if before.get("kind","")=="first_selection":
 		before["actual_native_selection_accepted"]=not before.down and not before.canceled and before.get("actual_same_selection_down_candidate",false) and before.get("actual_selection_candidate_matched",false) and not selected.is_empty() and selected.id==before.get("actual_candidate_actor",-1) and v.picked_units()==[selected.id]
+		# A real exact DOWN capture may complete selection even though
+		# the worker moved away from the original finger by release. Keep
+		# the older direct-at-release proof separate and unchanged.
+		var capture:Dictionary=v.r247_exact_press_release_receipt
+		var captured:bool=not before.down and not before.canceled and not capture.is_empty() and capture.actual_exact_live_press_capture and capture.actual_native_selection_completed and capture.actual_same_native_press_owner and capture.actual_current_own_visible_at_release and capture.model_instance==before.actual_model_instance and capture.route_epoch==before.route_epoch and capture.index==before.index and capture.release_tick==v.sim.ticks and capture.actual_unchanged_actor and capture.actual_unchanged_bank and capture.actual_selection_only and not capture.actual_fresh_release_hit_claimed and not selected.is_empty() and selected.id==capture.actor and v.picked_units()==[capture.actor]
+		before["actual_native_exact_press_capture_selection_accepted"]=captured
+		if captured:before["actual_native_exact_press_capture_receipt"]=capture.duplicate(true)
 		before["actual_native_order_accepted"]=false
 	else:
 		var a:Dictionary=_selected(v)

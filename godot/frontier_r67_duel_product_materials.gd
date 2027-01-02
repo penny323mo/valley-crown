@@ -228,6 +228,17 @@ func refresh(v)->void:
 	if not OS.has_feature("web"):
 		if house_job:duel_woodland_house_frame=Engine.get_process_frames()
 		_native_deferred_art.call_deferred(v,house_job)
+	elif v.r293_duel_woodland._r455_web_duel(v):
+		if house_job:duel_woodland_house_frame=Engine.get_process_frames()
+		_private_web_duel_woodland.call_deferred(v,house_job)
+func _private_web_duel_woodland(v,house_job:bool)->void:
+	if not is_instance_valid(v):return
+	# Existing keep/worker/paid-house stage has first use of the real frame.
+	# The same R293 owner handles scope loss, two-frame cadence and actual
+	# current stock restoration. No other native-only art lane is admitted.
+	var frame:int=Engine.get_process_frames()
+	var busy:bool=house_job or duel_woodland_house_frame==frame or v.duel_detailed_keep.full_aux_frame==frame or v.r316_duel_worker.r316_last_frame==frame
+	v.r293_duel_woodland.refresh(v,busy)
 func _native_deferred_art(v,house_job:bool)->void:
 	# Refresh can schedule more than once per process frame. Give each
 	# stage its own retirement check, but no second heavy art operation.
@@ -275,7 +286,7 @@ func receipt(v)->Dictionary:
 					roles.append({"role":role,"diff_sha256":PINS[r.band+"_diff"].sha,"normal_sha256":normal_pin.sha,"arm_sha256":arm_pin.sha,"diff_size":m.albedo_texture.get_width(),"normal_size":m.normal_texture.get_width(),"arm_size":m.roughness_texture.get_width()})
 			if roles.size()==3:
 				houses.append({"site":id,"actual_footprint_cells":9,"actual_source":DONOR,"native_geometry_triangles":1779,"roles":roles,"actual_query_body_swapped":holder.get_meta("town_body_meshes",[])==holder.get_meta("r67_new_body",[])})
-	return {"schema":"vc-r67-duel-native-material-binding/1","actual_ground_bound":ground_now,"ground_sizes":[2048,2048] if ground_now else [],"ground_source_shas":[PINS.meadow_diff.sha,PINS.earth_diff.sha] if ground_now else [],"ground_error":ground_error,"actual_ground_normals_bound":normal_now,"ground_normal_sizes":[2048,2048] if normal_now else [],"ground_normal_source_shas":[PINS.meadow_normal.sha,PINS.earth_normal.sha] if normal_now else [],"ground_normal_error":ground_normal_error,"paid_houses":houses,"duel_original_ore":duel_ore.receipt(v),"duel_authored_spear":duel_spear.duel_receipt(v),"house_errors":house_error.duplicate(),"actual_raster_verified":false}
+	return {"schema":"vc-r67-duel-native-material-binding/1","r455_private_duel_woodland":v.r293_duel_woodland.receipt(v) if v.r293_duel_woodland._r455_web_duel(v) else {},"actual_ground_bound":ground_now,"ground_sizes":[2048,2048] if ground_now else [],"ground_source_shas":[PINS.meadow_diff.sha,PINS.earth_diff.sha] if ground_now else [],"ground_error":ground_error,"actual_ground_normals_bound":normal_now,"ground_normal_sizes":[2048,2048] if normal_now else [],"ground_normal_source_shas":[PINS.meadow_normal.sha,PINS.earth_normal.sha] if normal_now else [],"ground_normal_error":ground_normal_error,"paid_houses":houses,"duel_original_ore":duel_ore.receipt(v),"duel_authored_spear":duel_spear.duel_receipt(v),"house_errors":house_error.duplicate(),"actual_raster_verified":false}
 
 ## Native 1v1 same-Boulder01 original photo binding only; exact current square mask, original mesh/pose/query retained.
 class DuelOre extends RefCounted:

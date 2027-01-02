@@ -200,10 +200,71 @@ func preview_worker_tap_direct_id(screen:Vector2)->int:
 	if not preview_first_worker_tap_active():return super.preview_worker_tap_direct_id(screen)
 	return r247_first_pick(screen).actor
 
+# Exact current native press ownership, private normal 1v1 Web only.
+# The existing touch.finish discriminator still owns tap/drag/cancel and
+# raw second-finger suppression. The legacy forgiving body path is unchanged.
+const R247_EXACT_PRESS_MAX_MS:=1500
+var r247_exact_press_release_receipt:Dictionary={}
+
+func _r247_exact_press_scope()->bool:
+	if not OS.has_feature("web") or OS.get_cmdline_user_args()!=PackedStringArray(["--vc-four-startup-memory-probe"]) or not DuelScope.active_view(self) or get_tree().current_scene!=self:return false
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	return is_instance_valid(router) and not router.pending and router.current_count==2 and preview_first_worker_tap_active()
+
+func preview_worker_tap_begin(index:int,screen:Vector2):
+	super.preview_worker_tap_begin(index,screen)
+	if preview_worker_tap.is_empty() or not _r247_exact_press_scope() or r_touch_raw_ids.size()!=1 or not r_touch_raw_ids.has(index):return
+	var id:int=preview_worker_tap.worker
+	# The actual inherited strict native body-center hit must agree at
+	# DOWN. Neither previously published aim ID nor forgiving-body-only
+	# hit qualifies for the new capture.
+	if super.preview_worker_tap_direct_id(screen)!=id or not r84_own_worker(id):return
+	if _web72_exclusions().any(func(r):return Rect2(r[0],r[1],r[2],r[3]).has_point(screen)):return
+	var router:Node=get_node("/root/R121NativeMatchRouter")
+	preview_worker_tap["r247_exact_live_press"]=true
+	preview_worker_tap["r247_press_screen"]=screen
+	preview_worker_tap["r247_press_route_epoch"]=router.r122_route_epoch
+
 func preview_worker_tap_release(index:int,screen:Vector2)->bool:
-	# The inherited actual selection effect remains unchanged. A real
-	# captured first tap can no longer resolve to an old moving worker
-	# whose current body no longer intersects the bounded live hit.
+	r247_exact_press_release_receipt.clear()
+	if preview_worker_tap.get("r247_exact_live_press",false):
+		var intent:Dictionary=preview_worker_tap.duplicate()
+		preview_worker_tap.clear()
+		# Invalid capture consumes this tap. It must never retarget a
+		# different worker or convert an old press into gather/move.
+		if not _r247_exact_press_scope() or index!=intent.index or sim.get_instance_id()!=intent.match or not touch.positions.is_empty() or not r_touch_raw_ids.is_empty():return true
+		var router:Node=get_node("/root/R121NativeMatchRouter")
+		if router.r122_route_epoch!=intent.r247_press_route_epoch:return true
+		if camera.global_transform!=intent.camera or camera.size!=intent.zoom or get_viewport().get_visible_rect()!=intent.viewport or get_viewport().get_stretch_transform()!=intent.stretch:return true
+		if screen.distance_to(intent.r247_press_screen)*maxf(.01,gesture_pixel_scale())>=12.:return true
+		if not preview_worker_tap_clear_ground(screen) or _web72_exclusions().any(func(r):return Rect2(r[0],r[1],r[2],r[3]).has_point(screen)):return true
+		var elapsed:int=Time.get_ticks_msec()-int(intent.ms)
+		var ticks:int=sim.ticks-int(intent.tick)
+		if elapsed<0 or elapsed>R247_EXACT_PRESS_MAX_MS or ticks<0 or ticks>PREVIEW_WORKER_TAP_MAX_TICKS:return true
+		var id:int=intent.worker
+		if not r84_own_worker(id):return true
+		var worker:Dictionary=sim._actor(seat,id,true)
+		var node:Node3D=units[id]
+		if not node.is_visible_in_tree() or node.position.distance_to(intent.root)>PREVIEW_WORKER_TAP_MAX_WORLD:return true
+		var current:Vector3=node.position+Vector3.UP*.52
+		if camera.is_position_behind(current) or not get_viewport().get_visible_rect().has_point(camera.unproject_position(current)):return true
+		# Selection-only completion of the real live DOWN. The actor may
+		# now have moved off the finger; no fresh release hit is claimed.
+		var release_direct_matches:bool=super.preview_worker_tap_direct_id(screen)==id
+		var displacement:float=node.position.distance_to(intent.root)
+		var bank:Array=sim.bank(seat)
+		var actor_before:Dictionary=worker.duplicate(true)
+		depot_abandon_confirm=false
+		clear_resource_inspection()
+		if placement_ui_active():placement_ui_feedback.clear()
+		selected_facility=-1
+		selected=id
+		selected_group.clear()
+		status="已選取 %s #%d" % [unit_name(worker.kind),id]
+		compact_grid_after_selection()
+		r247_exact_press_release_receipt={"actual_exact_live_press_capture":true,"actual_native_selection_completed":picked_units()==[id],"actor":id,"model_instance":str(sim.get_instance_id()),"route_epoch":router.r122_route_epoch,"index":index,"press_tick":intent.tick,"release_tick":sim.ticks,"actual_elapsed_ms":elapsed,"actual_tick_span":ticks,"press_point":[intent.r247_press_screen.x,intent.r247_press_screen.y],"release_point":[screen.x,screen.y],"actual_same_native_press_owner":true,"actual_current_own_visible_at_release":true,"actual_unchanged_actor":sim._actor(seat,id,true)==actor_before,"actual_unchanged_bank":sim.bank(seat)==bank,"actual_selection_only":true,"actual_fresh_release_hit_claimed":false,"actual_original_direct_release_matches_captured":release_direct_matches,"actual_world_displacement":displacement}
+		return true
+	# Historical forgiving body/legacy fallback is unchanged.
 	if not preview_worker_tap.is_empty() and preview_first_worker_tap_active():
 		var expected:int=preview_worker_tap.get("worker",-1)
 		if preview_worker_tap_direct_id(screen)!=expected:
@@ -438,6 +499,7 @@ func _unhandled_input(event:InputEvent):
 		point_row={"actor":candidate,"point":[at.x,at.y],"offset_px":at.distance_to(screen)}
 	var intent_before:int=prior_intent if r84_own_worker(prior_intent) else -1
 	var r235_event:Dictionary=r235_aim.before_event(self,event)
+	r247_exact_press_release_receipt.clear()
 	super._unhandled_input(event)
 	r235_aim.after_event(self,r235_event)
 	if OS.has_feature("web"):_r235_publish_aim()

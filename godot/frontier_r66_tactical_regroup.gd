@@ -159,8 +159,13 @@ func _regroup_orders(seat:int,row:Dictionary,army:Array,enemies:Array,accepted:C
 			_record(seat,"retreat_order",{"actor":a.id,"anchor":at,"slot":q,"flag":row.flag})
 			break
 	return owned_order
-func tick(seat:int,army:Array,accepted:Callable)->bool:
-	if army.size()<2:
+# Only the exact R102 casualty-muster caller may protect a lone living
+# survivor. Existing local pressure still requires at least TWO currently
+# visible opponents and the same real strength disadvantage/safe rally.
+# All other callers retain their existing two-person minimum.
+func tick(seat:int,army:Array,accepted:Callable,post_loss_muster:bool=false)->bool:
+	var lone_survivor:bool=post_loss_muster and army.size()==1 and _r102_live_contact_scope() and seat>0 and seat<state.players.size() and state.players[seat].troop_ids.any(func(id):return state.people[id].hp<=0.)
+	if army.size()<2 and not lone_survivor:
 		cancel(seat);return false
 	# Stable ordering; all passed actors are already live and own.
 	var live:Array=army.duplicate()

@@ -2040,12 +2040,20 @@ func compact_grid_context(can_rally:bool,market_context:bool):
 func _r348_native_r102_stop_view()->bool:
 	return not OS.has_feature("web") and get_script()!=null and get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and has_method("_r334_exact_native_product_count") and int(call("_r334_exact_native_product_count"))==6 and sim!=null and sim.get("open_identity")=="v102_parallel_fronts_equal_neutral_model_v1"
 
+# Only the already released exact R402 six private Web view gets the
+# existing Stop capability. Native/R218 and other default callers retain
+# their original scopes; no Guard March or other feature is admitted.
+func _r452_private_r402_stop_view()->Node:
+	if not OS.has_feature("web") or get_script()==null or get_script().resource_path!="res://frontier_r46_parallel_fronts_view.gd" or not has_method("_r334_exact_native_product_count") or int(call("_r334_exact_native_product_count"))!=6 or sim==null or sim.get("open_identity")!="v102_parallel_fronts_equal_neutral_model_v1" or not has_method("r402_web_route_gate_valid") or not bool(call("r402_web_route_gate_valid",false)):return null
+	return self
+
 func r348_military_command_context()->Dictionary:
 	if not is_instance_valid(compact_action_grid) or not compact_grid_retract_enabled() or not has_method("_r334_exact_native_product_count") or int(call("_r334_exact_native_product_count"))==0:return {}
 	if not is_processing_unhandled_input() or get_viewport().gui_disable_input or get_viewport().disable_3d or title_active or staff_overview or orientation_suspended or match_paused or transition_pending or debrief!=null or match_menu_open() or expanded_map_open() or not pending.is_empty() or rally_mode or construction_retreat_actor>=0 or selected_facility>=0 or selected_resource>=0:return {}
-	if OS.has_feature("web") and sim.players.size()==6 and (not has_method("r272_web_route_gate_valid") or not bool(call("r272_web_route_gate_valid",false))):return {}
+	var private_r402:Node=_r452_private_r402_stop_view()
+	if OS.has_feature("web") and sim.players.size()==6 and private_r402==null and (not has_method("r272_web_route_gate_valid") or not bool(call("r272_web_route_gate_valid",false))):return {}
 	if get_script().resource_path=="res://frontier_r51_spacing_view.gd" and bool(get("r252_loading")):return {}
-	var offer:Dictionary=sim.r348_military_stop_offer(seat,picked_units(),_r348_native_r102_stop_view())
+	var offer:Dictionary=sim.r348_military_stop_offer(seat,picked_units(),_r348_native_r102_stop_view(),private_r402)
 	if offer.is_empty():return {}
 	for id:int in offer.ids:
 		var actor:Dictionary=sim._actor(seat,id)
@@ -2095,6 +2103,17 @@ func _guard_advance_toggle():
 func _r348_refresh_military_context():
 	_guard_advance_refresh()
 	var row:Dictionary=r348_military_command_context()
+	# Exact released private R402 military-only strip. The inspector
+	# already supplies role/selection identity; don't squeeze a duplicate
+	# heading beside the measured close button. Restore on other contexts.
+	if is_instance_valid(compact_grid_heading):
+		var compact_military:bool=not row.is_empty() and _r452_private_r402_stop_view()!=null
+		if compact_military:
+			if compact_grid_heading.visible:compact_grid_heading.hide()
+			compact_grid_heading.set_meta("r453_private_military_heading_hidden",true)
+		elif compact_grid_heading.has_meta("r453_private_military_heading_hidden"):
+			compact_grid_heading.remove_meta("r453_private_military_heading_hidden")
+			compact_grid_heading.show()
 	if row.is_empty():
 		if is_instance_valid(r348_military_stop_button):r348_military_stop_button.hide();r348_military_stop_button.disabled=true
 		return
@@ -2125,7 +2144,8 @@ func _r348_issue_military_stop():
 	if not is_instance_valid(r348_military_stop_button) or not r348_military_stop_button.is_inside_tree() or not r348_military_stop_button.is_visible_in_tree() or r348_military_stop_button.disabled or not touch.positions.is_empty():return
 	var row:=r348_military_command_context()
 	if row.is_empty() or row.active.is_empty():return
-	var stopped:Array[int]=sim.r348_stop_military(seat,row.ids,_r348_native_r102_stop_view())
+	var private_r402:Node=_r452_private_r402_stop_view()
+	var stopped:Array[int]=sim.r348_stop_military(seat,row.ids,_r348_native_r102_stop_view(),private_r402)
 	if stopped.is_empty():return
 	status="已停止 %d 名部隊｜可重新下令。"%stopped.size()
 	# Keep the selected soldiers and their command context, not another
@@ -2485,11 +2505,17 @@ func set_deck_category(category:String):
 # Actual typed native 4P/6P production selection must not advertise a
 # unit that the selected hall's unchanged command authority rejects.
 # Retain the original real tile, portrait, fee row and signal. This does
-# not alter generic training, legacy routes, Web, or the model's rules.
+# not alter generic training, legacy routes, other Web or the model's rules.
+# Exact current private six Web facility presentation only. The model's
+# train(), payment, queue and authority remain precisely unchanged.
+func _r454_private_production_context()->bool:
+	return OS.has_feature("web") and get_script()!=null and get_script().resource_path=="res://frontier_r46_parallel_fronts_view.gd" and is_inside_tree() and get_tree().current_scene==self and sim!=null and sim.players.size()==6 and sim.open_identity=="v102_parallel_fronts_equal_neutral_model_v1" and seat==0 and has_method("r402_web_route_gate_valid") and bool(call("r402_web_route_gate_valid",false)) and not title_active and not transition_pending and not staff_overview and not match_paused and not orientation_suspended and debrief==null and not match_menu_open() and not expanded_map_open() and is_processing_unhandled_input() and not get_viewport().gui_disable_input and not get_viewport().disable_3d and sim._can_order(seat)
+
 func native_selected_train_capacity()->Dictionary:
 	# Exact production authority: training reserves population before
 	# birth, including paid queues in every own hall, not just alive units.
-	if OS.has_feature("web") or not has_method("_r334_exact_native_product_count") or int(call("_r334_exact_native_product_count")) not in [4,6] or sim==null or sim.open_identity not in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]:return {}
+	var native_product:bool=not OS.has_feature("web") and has_method("_r334_exact_native_product_count") and int(call("_r334_exact_native_product_count")) in [4,6] and sim!=null and sim.open_identity in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]
+	if not native_product and not _r454_private_production_context():return {}
 	if selected_facility<0 or selected_facility>=sim.sites.size():return {}
 	var site:Dictionary=sim.sites[selected_facility]
 	if site.owner!=seat or site.kind not in ["barracks","stable","siege_workshop"] or not site.done or site.hp<=0. or not sim._live_hall_site(site) or not visible_now(site.pos) or not sim._visible(seat,site.pos):return {}
@@ -2506,11 +2532,12 @@ func native_selected_train_capacity()->Dictionary:
 	return {"kind":site.kind,"alive":alive,"queued":queued,"reserved":alive+queued,"cap":cap,"hall_queue":site.queue.size(),"reason":reason}
 
 func _native_train_facility_context():
-	var exact:bool=not OS.has_feature("web") and has_method("_r334_exact_native_product_count") and int(call("_r334_exact_native_product_count")) in [4,6] and sim!=null and sim.open_identity in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]
+	var private_r402:bool=_r454_private_production_context()
+	var exact:bool=private_r402 or (not OS.has_feature("web") and has_method("_r334_exact_native_product_count") and int(call("_r334_exact_native_product_count")) in [4,6] and sim!=null and sim.open_identity in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"])
 	var selected_kind:=""
 	if exact and selected_facility>=0 and selected_facility<sim.sites.size():
 		var site:Dictionary=sim.sites[selected_facility]
-		if site.owner==seat and site.done and site.hp>0. and visible_now(site.pos):selected_kind=site.kind
+		if site.owner==seat and site.done and site.hp>0. and visible_now(site.pos) and (not private_r402 or (site.kind in ["barracks","stable","siege_workshop"] and sim._visible(seat,site.pos))):selected_kind=site.kind
 	var capacity:=native_selected_train_capacity()
 	for i:int in training_buttons.size():
 		if i>=3:break
@@ -2518,7 +2545,18 @@ func _native_train_facility_context():
 		var kind:String=["spear","bow","horse"][i]
 		var required:String=MatchModel.UNIT[kind].facility
 		var wrong:bool=not selected_kind.is_empty() and selected_kind!=required
+		# In an actual selected production hall the incompatible role is
+		# never executable. Hide only that tile from the current rail; the
+		# original refresh reinstates visibility on a different context.
+		if private_r402 and wrong and not capacity.is_empty():b.hide()
 		var reason:String=("需"+facility_name(required)) if wrong else str(capacity.get("reason",""))
+		var missing:Array[String]=[]
+		if private_r402 and not wrong and not capacity.is_empty():
+			var bank:Array=sim.bank(seat)
+			var cost:Array=sim.unit_spec(kind).cost
+			for k:int in 3:
+				if bank[k]<cost[k]:missing.append("%s欠%d"%[["糧","木","鐵"][k],cost[k]-bank[k]])
+			if reason.is_empty() and not missing.is_empty():reason="資源不足"
 		if not reason.is_empty():
 			if not b.has_meta("native_required_hall_previous"):
 				b.set_meta("native_required_hall_previous",{"text":b.text,"tooltip":b.tooltip_text,"disabled":b.disabled})
@@ -2526,6 +2564,11 @@ func _native_train_facility_context():
 			var label:String="%s\n%s"%[before.text,reason]
 			var tip:String="%s｜%s"%[before.tooltip,reason]
 			if not capacity.is_empty():tip+="｜現役%d、已付排隊%d、兵額%d/%d"%[capacity.alive,capacity.queued,capacity.reserved,capacity.cap]
+			if not missing.is_empty():tip+="｜"+"、".join(missing)
+			# Keep the private compact role label and genuine price row
+			# at its existing width/height. Capacity/error state is visible
+			# on the disabled tile plus the actual hall inspector.
+			if private_r402 and not wrong and not capacity.is_empty():label=before.text
 			if b.text!=label:b.text=label
 			if b.tooltip_text!=tip:b.tooltip_text=tip
 			b.disabled=true
@@ -5181,6 +5224,7 @@ func refresh(delta:float):
 						if not visible_now(c):fully_known=false;break
 				piece.get_meta("realm_stock_photo").visible=fully_known
 				piece.get_meta("realm_stock_original").visible=not fully_known
+				PhotoBerry.present_mature(self,pile,piece,fully_known)
 			if piece.has_meta("belt_photo_mesh"):
 				# Photo materials have no per-fragment fog sampler. The complete
 				# legal physical mask must be in current sight; at any fog edge
@@ -5263,8 +5307,18 @@ func refresh(delta:float):
 func sync_realm_card_hint():
 	if not is_instance_valid(realm_card_hint):return
 	var compact_order:bool=deck_category=="train" and is_instance_valid(watchtower_button) and watchtower_button.visible
-	realm_card_hint.text=hint_label.text.replace("｜","\n") if compact_order and hint_label.text in ["點資源採集｜點地面移動","點敵人攻擊｜點地面移動"] else hint_label.text
-	realm_card_hint.tooltip_text=hint_label.text
+	var full_hint:String=hint_label.text
+	var compact_private_military:bool=is_instance_valid(compact_grid_heading) and compact_grid_heading.has_meta("r453_private_military_heading_hidden") and _r452_private_r402_stop_view()!=null
+	var display_hint:String=full_hint.replace("｜","\n") if compact_order and full_hint in ["點資源採集｜點地面移動","點敵人攻擊｜點地面移動"] else full_hint
+	if compact_private_military:
+		# Short two-line display only. The actual full status/tooltip,
+		# selected role, HP and underlying command remain unchanged.
+		if full_hint=="點敵人攻擊｜點地面移動":display_hint="點地面移動\n點敵軍攻擊"
+		elif full_hint.begins_with("已停止 ") and full_hint.ends_with(" 名部隊｜可重新下令。"):
+			var parts:PackedStringArray=full_hint.split(" ")
+			if parts.size()==3 and String(parts[1]).is_valid_int():display_hint="已停止%s名\n可再下令"%parts[1]
+	realm_card_hint.text=display_hint
+	realm_card_hint.tooltip_text=full_hint
 	hint_label.hide()
 
 # Exact native standard 4/6 product only; never expose experimental/Web
@@ -5447,6 +5501,30 @@ func refresh_realm_card(summary:String):
 			var count_workers:int=sim.players[seat].worker_ids.filter(func(w):return sim.people[w].hp>0 and sim.people[w].mode=="gather" and sim.people[w].job==site.get("timber",-1)).size()
 			realm_card_title.text="林場 %d/32木"%st.remaining if st.done else "林場"
 			hint_label.text=("第%d期｜採集%d/1"%[st.generation,count_workers] if st.remaining>0 else "已採完｜補種12秒") if st.done else ("補種中 %d秒"%ceili(st.plant_left) if site.get("replanting",false) else "建造中 %d秒"%ceili(st.plant_left))
+		elif _r454_private_production_context() and not rally_mode and pending.is_empty() and site.kind in ["barracks","stable","siege_workshop"]:
+			var cap_info:=native_selected_train_capacity()
+			if not cap_info.is_empty():
+				# Always current actual FIFO state, including the empty
+				# queue after a unit really deploys. No historical order
+				# text masquerading as active production.
+				var queue_head:String="待訓練"
+				var fifo:Array[String]=[]
+				for item:Dictionary in site.queue:
+					fifo.append("%s %s"%[unit_name(item.kind),"%d秒"%ceili(item.left) if item.left>0. else "待出兵"])
+				if not fifo.is_empty():queue_head=fifo[0]
+				var queue_text:String="隊列%d/4"%cap_info.hall_queue
+				if cap_info.hall_queue>=4:queue_text="隊列滿4/4"
+				var reserved:String="兵%d/%d"%[cap_info.reserved,cap_info.cap]
+				if cap_info.reserved>=cap_info.cap:reserved="兵額滿%d/%d"%[cap_info.reserved,cap_info.cap]
+				# Two compact lines inside the original role inspector;
+				# maintain actual health/portrait and all original actions.
+				hint_label.text="%s\n%s｜%s"%[queue_head,queue_text,reserved]
+				sync_realm_card_hint()
+				var actual_fifo:String="未有付費單位" if fifo.is_empty() else " → ".join(fifo)
+				realm_card_hint.tooltip_text="隊列%d/4；現役%d、已付排隊%d、兵額%d/%d；先後：%s。"%[cap_info.hall_queue,cap_info.alive,cap_info.queued,cap_info.reserved,cap_info.cap,actual_fifo]
+				if not cap_info.reason.is_empty():realm_card_hint.tooltip_text+=" "+cap_info.reason
+				return
+			hint_label.text=status
 		elif premium_realm_hud() and site.kind in ["barracks","stable","siege_workshop"] and not site.queue.is_empty():
 			var head:Dictionary=site.queue[0]
 			hint_label.text="%s %d秒｜隊列 %d/4"%[unit_name(head.kind),ceili(head.left),site.queue.size()] if head.left>0. else "%s｜出兵待空地"%unit_name(head.kind)

@@ -154,6 +154,9 @@ func _r289_current_aim_ready()->bool:
 
 func _process(delta:float):
 	super._process(delta)
+	# Current source and padded shadow envelope must be retired even if
+	# another optional art job owns this frame. Native lanes are untouched.
+	r293_woodland.r402_guarded_shadow_tick(self)
 	if is_instance_valid(r420_ink) and not _r420_ui_scope():r420_ink.hide()
 	# Clear while paused/menu/rotated as well; one post-refresh art pass.
 	r249_six_bow.tick_six(self,delta)
@@ -1104,6 +1107,7 @@ func _publish_web_readback():
 		result["r142_native_lighting"]=_r142_light_current_lighting_receipt()
 		result["r301_native_hud"]=r301_battle_hud.receipt(self) if r301_battle_hud!=null else {"schema":"vc-r301-six-native-field-hud/1","actual_mounted":false}
 		result["r293_native_woodland"]=r293_woodland.receipt(self)
+		result["r402_mature_berry_thicket"]=PhotoBerry.mature_receipt(self)
 		result["r316_native_worker_wool"]=r316_worker.receipt(self)
 		result["r359_native_six_authored_spear"]=r359_spear.six_receipt(self)
 		result["r366_native_six_authored_cavalry"]=r366_horse.six_receipt(self)

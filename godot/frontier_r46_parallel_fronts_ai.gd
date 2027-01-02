@@ -93,10 +93,12 @@ var r102_local_siege_orders:Dictionary={}
 var r102_local_siege_visited:Dictionary={}
 func _play(seat:int)->void:
 	r102_local_siege_visited.erase(seat)
-	if r102_tactical_reform!=null and _selected(seat) and _satellite_first_flag()==0 and _home_enemy(seat,match_state.players[seat]):
+	r448_home_preserve.erase(seat)
+	if r102_tactical_reform!=null and _selected(seat) and _satellite_first_flag()==0 and _home_enemy(seat,match_state.players[seat]) and _r448_pursued_homeward(seat).is_empty():
 		r102_tactical_reform.cancel(seat)
 	r102_reform_visited.erase(seat)
 	super._play(seat)
+	r448_home_preserve.erase(seat)
 	if r102_tactical_reform!=null and not r102_reform_visited.has(seat):
 		r102_tactical_reform.cancel(seat)
 	if not r102_local_siege_visited.has(seat):_r102_stop_local_siege(seat)
@@ -170,7 +172,136 @@ func _r102_home_counterforce(seat:int,army:Array)->Array:
 		if not sent:break
 	return army.filter(func(a):return not held.has(a.id))
 
+# R446: the actual Realm casualty muster used to call _threat_order
+# before moving home; a lone/two-person survivor could retain a losing
+# attack and never enter the existing local tactical reform. Keep every
+# inherited priority and reuse the real visible-disadvantage, safe
+# rally, bounded route, timeout and quiet release policy. No new combat
+# rule, army minimum for attack, paid queue, free HP, or hidden scouting.
+var r446_muster_receipts:Array=[] # observation only
+func _r446_muster_order(seat:int,action:String,target:int,actor:int):
+	_op_record(seat,action,target,actor)
+	var g=match_state
+	var unit:Dictionary=g.people[actor]
+	var plan:Dictionary=r102_tactical_reform.plans.get(seat,{})
+	if r446_muster_receipts.size()>=256:r446_muster_receipts.pop_front()
+	r446_muster_receipts.append({"tick":g.ticks,"seat":seat,"actor":actor,"action":action,"target":target,"role":unit.kind,"hp":unit.hp,"pos":unit.pos,"goal":unit.goal,"mode":unit.mode,"started":plan.get("started",-1),"rally":plan.get("at",Vector2i.ZERO),"historical_losses":g.players[seat].troop_ids.filter(func(id):return g.people[id].hp<=0.)})
+
+# R448: during a real short final home rally, crossing the old home
+# enemy entry radius must not pull pursued, outnumbered survivors BACK
+# into the pursuers when a distinct actual home defender can engage.
+# Only protect existing native moves, never send another retreat order.
+# Real visible threats to the keep/facility/workers/other units remain
+# immediate original authority, including threats not yet in attack range.
+var r448_home_preserve:Dictionary={} # ephemeral single decision, never persisted
+var r448_home_route_receipts:Array=[] # observations only
+func _r448_pursued_homeward(seat:int)->Array:
+	var g=match_state
+	if get_script().resource_path!="res://frontier_r46_parallel_fronts_ai.gd" or not _selected(seat) or _satellite_first_flag()!=0 or not _lab_model(g) or g.r218_identity() or g.large_identity() or r102_tactical_reform==null:return []
+	var p:Dictionary=g.players[seat]
+	if not _home_enemy(seat,p) or not _r102_threatened_home_facility(seat,p).is_empty() or satellite_expeditions.has(seat) or retained_guards.has(seat):return []
+	var plan:Dictionary=r102_tactical_reform.plans.get(seat,{})
+	if plan.is_empty() or plan.flag!=-1 or plan.at!=p.entry or g.ticks-plan.started>=r102_tactical_reform.REGROUP_LIMIT:return []
+	var live:Array=p.troop_ids.filter(func(id):return g.people[id].hp>0.)
+	if live.size()>=5:return [] # no interference with mature castle doctrine
+	var enemies:Array=r102_tactical_reform._contacts(seat)
+	if not r102_tactical_reform._rally_valid(seat,plan,enemies):return []
+	var routed:Array=[]
+	var protected:Array=_r165_guard_ids(seat)
+	for id:int in live:
+		if not plan.slots.has(id) or id in protected or counter_active.has(id):continue
+		var actor:Dictionary=g.people[id]
+		var slot:Vector2i=plan.slots[id]
+		if actor.kind not in ["spear","bow","horse","armour"] or actor.mode!="move" or actor.goal!=slot or actor.pos==slot or not g._visible(seat,actor.pos):continue
+		if g.map.distance(actor.pos-p.entry)>18 or actor.path.size()-actor.cursor>18 or actor.cursor>=actor.path.size() or g.map.distance(slot-p.entry)>r102_tactical_reform.REFORM_RADIUS:continue
+		if not r102_tactical_reform._safe_slot(seat,slot,enemies):continue
+		routed.append(id)
+	if routed.is_empty():return []
+	# All visible armed contacts in the original home radius must be
+	# pursuing these exact routed actors, not merely moving toward home.
+	# Any actual critical structure attack or armed threat in native range
+	# of an owned home facility yields to the original immediate defense.
+	var pursued:Array=[]
+	var local_pursuit:bool=false
+	var keep_target:Dictionary=g._target("keep",seat)
+	for enemy:Dictionary in enemies:
+		var at_home:bool=g.map.distance(enemy.pos-p.entry)<=14
+		var action:Dictionary=enemy.attack
+		if not keep_target.is_empty() and g._visible(seat,keep_target.pos) and g._attack_in_range("keep",keep_target,g.unit_spec(enemy.kind),enemy.pos):return []
+		if enemy.mode=="attack" and action.get("kind","")=="keep" and action.get("id",-1)==seat:return []
+		if enemy.mode=="attack" and action.get("kind","")=="facility":
+			var site_target:int=action.get("id",-1)
+			if site_target>=0 and site_target<g.sites.size():
+				var site:Dictionary=g.sites[site_target]
+				if g._visible(seat,site.pos) and site.owner==seat and site.hp>0.:return []
+		if enemy.mode=="attack" and action.get("kind","")=="unit":
+			var unit_target:int=action.get("id",-1)
+			if unit_target in routed:
+				if unit_target not in pursued:pursued.append(unit_target)
+				if at_home:local_pursuit=true
+				continue
+			if unit_target in p.worker_ids:
+				var victim:Dictionary=g.people[unit_target]
+				if victim.hp>0. and g.home_survey[seat].has(victim.pos):return []
+		if at_home:return []
+	if pursued.is_empty() or not local_pursuit:return []
+	# Protect only the already routed actors actually being pursued.
+	# A distinct healthy local ordinary defender must still be available.
+	for id:int in live:
+		if id in pursued or id in protected or counter_active.has(id):continue
+		var actor:Dictionary=g.people[id]
+		if actor.kind not in ["spear","bow","horse","armour"] or actor.hp<.5*float(g.unit_spec(actor.kind).hp) or not g._visible(seat,actor.pos) or g.map.distance(actor.pos-p.entry)>18:continue
+		if actor.mode in ["idle","move"] or (actor.mode=="attack" and actor.attack.get("kind","")=="unit" and enemies.any(func(e):return e.id==actor.attack.get("id",-1) and g.map.distance(e.pos-p.entry)<=14)):
+			return pursued
+	return []
+
+func _r448_hold_routes(seat:int,army:Array)->Array:
+	var row:Dictionary=r448_home_preserve.get(seat,{})
+	if row.is_empty():return army
+	var current:Array=_r448_pursued_homeward(seat)
+	var g=match_state
+	var defender:Dictionary=g.people.get(row.defender,{})
+	if current.is_empty() or not row.actors.all(func(id):return id in current) or defender.is_empty() or defender.hp<=0. or defender.mode!="attack" or defender.attack.get("kind","")!="unit" or defender.attack.get("id",-1)!=row.target:
+		r448_home_preserve.erase(seat)
+		r102_tactical_reform.cancel(seat)
+		return army
+	var actor_rows:Array=[]
+	for t:Dictionary in army:
+		if t.id not in row.actors:continue
+		actor_rows.append({"actor":t.id,"hp":t.hp,"pos":t.pos,"goal":t.goal,"mode":t.mode,"remaining":t.path.size()-t.cursor})
+	if actor_rows.is_empty():return army
+	r102_reform_visited[seat]=true
+	if r448_home_route_receipts.size()>=256:r448_home_route_receipts.pop_front()
+	r448_home_route_receipts.append({"tick":g.ticks,"seat":seat,"actors":actor_rows,"defender":row.defender,"target":row.target,"plan_started":r102_tactical_reform.plans[seat].started,"keep_hp":g.players[seat].hp})
+	return army.filter(func(t):return t.id not in row.actors)
+
+func _muster(seat:int,army:Array):
+	if r448_home_preserve.has(seat):
+		var remaining:Array=_r448_hold_routes(seat,army)
+		if remaining.size()<army.size():
+			if not remaining.is_empty():super._muster(seat,remaining)
+			return
+	var g=match_state
+	if get_script().resource_path=="res://frontier_r46_parallel_fronts_ai.gd" and _selected(seat) and _satellite_first_flag()==0 and _lab_model(g) and not g.r218_identity() and not g.large_identity() and r102_tactical_reform!=null and army.size()>0 and army.size()<3:
+		var p:Dictionary=g.players[seat]
+		var casualties:Array=p.troop_ids.filter(func(id):return g.people[id].hp<=0.)
+		# Realm already chose casualty muster after native _defend_home.
+		# Never steal a home/facility defender, retained guard, active
+		# expedition, or reserved supply guard from its existing priority.
+		if not casualties.is_empty() and not _home_enemy(seat,p) and _r102_threatened_home_facility(seat,p).is_empty() and not satellite_expeditions.has(seat) and not retained_guards.has(seat):
+			var guard:int=int(supply[seat].guard)
+			var mobile:Array=army.filter(func(t):return t.seat==seat and t.hp>0. and t.kind in ["spear","bow","horse","armour"] and t.id!=guard and not counter_active.has(t.id) and g._visible(seat,t.pos))
+			# Do not shrink away a protected member or impact a crew route:
+			# this optional policy applies only to the full unreserved muster.
+			if mobile.size()==army.size():
+				r102_reform_visited[seat]=true
+				if r102_tactical_reform.tick(seat,mobile,Callable(self,"_r446_muster_order"),true):return
+	super._muster(seat,army)
+
 func _expand(seat:int,army:Array):
+	if r448_home_preserve.has(seat):
+		army=_r448_hold_routes(seat,army)
+		if army.is_empty():return
 	if _selected(seat) and _satellite_first_flag()==0:
 		army=_r102_home_counterforce(seat,army)
 		if army.is_empty():return
@@ -373,6 +504,26 @@ func _r102_ally_keep_support(seat:int,p:Dictionary,army:Array)->int:
 	return -1
 
 func _defend_home(seat:int,army:Array)->int:
+	var pursued:Array=_r448_pursued_homeward(seat)
+	if pursued.is_empty():return _r448_existing_defend_home(seat,army)
+	var g=match_state
+	var available:Array=army.filter(func(a):return a.id not in pursued)
+	var defender:int=_r448_existing_defend_home(seat,available)
+	# A free potential defender is not enough: require an ACTUAL original
+	# native attack against a visible local pursuer. Otherwise immediately
+	# return the full force to unchanged original defense.
+	if defender>=0 and defender not in _r165_guard_ids(seat) and not counter_active.has(defender):
+		var a:Dictionary=g.people[defender]
+		var foe:int=int(a.attack.get("id",-1))
+		if a.mode=="attack" and a.attack.get("kind","")=="unit" and g.people.has(foe):
+			var e:Dictionary=g.people[foe]
+			if e.hp>0. and not g.allied(seat,e.seat) and g._visible(seat,e.pos) and g.map.distance(e.pos-g.players[seat].entry)<=14 and e.mode=="attack" and e.attack.get("kind","")=="unit" and e.attack.get("id",-1) in pursued:
+				r448_home_preserve[seat]={"actors":pursued,"defender":defender,"target":foe}
+				return defender
+	r102_tactical_reform.cancel(seat)
+	return _r448_existing_defend_home(seat,army)
+
+func _r448_existing_defend_home(seat:int,army:Array)->int:
 	var g=match_state
 	var p:Dictionary=g.players[seat]
 	if not _selected(seat) or _satellite_first_flag()!=0:return super._defend_home(seat,army)
