@@ -45,6 +45,8 @@ const R219HorseDetail=preload("res://frontier_r219_native_horse_detail.gd")
 var r219_horse_detail=R219HorseDetail.new()
 const R78DetailedKeep=preload("res://frontier_r78_native_detailed_keep.gd")
 var r78_detailed_keep=R78DetailedKeep.new()
+const R458Gatecourt=preload("res://frontier_r458_private_four_gatecourt.gd")
+var r458_gatecourt=R458Gatecourt.new()
 const R212KeepLogistics=preload("res://frontier_r212_native_keep_logistics.gd")
 var r212_keep_logistics=R212KeepLogistics.new()
 const R102PrivateCivic=preload("res://frontier_r102_private_civic_precinct.gd")
@@ -987,6 +989,14 @@ func _publish_web_readback():
 		result["native_hud"]=r70_native_hud_receipt()
 		result["native_current_portrait_art"]=r97_visible_native_portrait_receipt()
 		result["native_detailed_keep"]=r78_detailed_keep_receipt()
+		result["r458_private_four_gatecourt"]=r458_gatecourt.receipt(self)
+		if result["r458_private_four_gatecourt"].actual_visible_composition:
+			result["retained_inactive_four_tevy_provenance"]=result["native_detailed_keep"]
+			result["native_detailed_keep"]={"actual_visible_detail":false,"retained_query_and_art_provenance":true}
+			result["native_architecture_hd"]["retained_inactive_four_castle_roles"]=result["native_architecture_hd"].get("current_onscreen_castle_roles",[])
+			result["native_architecture_hd"]["current_onscreen_castle_roles"]=[]
+			result["retained_inactive_four_lead_provenance"]=result["native_lead_roof"]
+			result["native_lead_roof"]={"actual_bound":false,"retained_castle_material_provenance":true}
 		result["native_keep_logistics"]=r212_keep_logistics.receipt(self)
 		result["native_private_civic"]=r102_private_civic.receipt(self)
 		if result["native_private_civic"].actual_view_active:
@@ -1278,6 +1288,7 @@ func refresh(delta:float):
 	if not r70_native_hd.keep_attempted and SpacingScope.active_view(self):r70_native_hd.bind_own_keep(self)
 	if not r78_detailed_keep.attempted and SpacingScope.active_view(self):r78_detailed_keep.bind(self)
 	r82_native_architecture.opening_castle_step(self)
+	r458_gatecourt.tick(self)
 	r82_environment.refresh(self)
 	r82_native_architecture.tick(self)
 	r184_portal.tick(self)
@@ -1386,6 +1397,7 @@ func _r53_release_landscape():
 	r82_native_architecture.reset()
 	r82_environment.reset()
 	r212_keep_logistics.reset()
+	r458_gatecourt.reset()
 	r78_detailed_keep.reset()
 	r70_native_hd.reset()
 

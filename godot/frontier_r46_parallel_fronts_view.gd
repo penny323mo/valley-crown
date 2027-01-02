@@ -150,7 +150,7 @@ var r289_aim_last_model:int=0
 var r289_aim_previous:Dictionary={}
 var r289_aim_sequence:int=0
 func _r289_current_aim_ready()->bool:
-	return OS.has_feature("web") and ((ParallelScope.Model.r272_web_requested() and r272_web_route_gate_valid(false)) or r402_web_route_gate_valid(false)) and not title_active and not transition_pending and not match_paused and not orientation_suspended and debrief==null and not match_menu_open() and not expanded_map_open() and not staff_overview and sim.winner<0 and is_processing() and is_processing_unhandled_input() and not get_viewport().gui_disable_input and is_instance_valid(camera)
+	return not _r455_team_spectator_active() and OS.has_feature("web") and ((ParallelScope.Model.r272_web_requested() and r272_web_route_gate_valid(false)) or r402_web_route_gate_valid(false)) and not title_active and not transition_pending and not match_paused and not orientation_suspended and debrief==null and not match_menu_open() and not expanded_map_open() and not staff_overview and sim.winner<0 and is_processing() and is_processing_unhandled_input() and not get_viewport().gui_disable_input and is_instance_valid(camera)
 
 func _process(delta:float):
 	super._process(delta)
@@ -885,6 +885,7 @@ func player_gather(id:int,node:int)->bool:
 	return accepted
 
 func point(screen:Vector2):
+	if _r455_team_spectator_active():return
 	if pending==R440_JOB_PENDING:_r440_point(screen);return
 	if sim!=null and pending==ParallelScope.Model.R420_HUB:_r420_point(screen);return
 	repeated_home_work=0;newly_issued_gather=0
@@ -1137,6 +1138,7 @@ func refresh_result():
 	if is_instance_valid(again):again.text="再戰六人前線";again.show()
 
 func command(action:String):
+	if _r455_team_spectator_active() and action not in ["home","open_match_menu","close_match_menu"]:return
 	if action=="r440_worker_rally":_r440_arm();return
 	if action=="r440_clear_rally":_r440_clear();return
 	if pending==R440_JOB_PENDING:_r440_cancel()
@@ -1214,6 +1216,7 @@ func command_portrait(kind:String)->Texture2D:
 	return super.command_portrait(kind)
 
 func _r102_reflow():
+	_r455_present_spectator()
 	if r301_battle_hud!=null and is_instance_valid(r301_battle_hud.root) and r301_battle_hud.root.is_inside_tree():
 		# During temporary staff/modal states never run old anchored layout
 		# against already reparented controls. Resume on genuine active view.
@@ -1228,7 +1231,85 @@ var native_r102_defeated_actor_visual_scope:bool=false
 func actor_view_presentable(actor:Dictionary)->bool:
 	return sim.r435_actor_exposed(actor.id) and (not native_r102_defeated_actor_visual_scope or sim._live(actor.seat))
 
+# R455: the standard six-seat player's own keep has genuinely fallen,
+# but the match still belongs to the living teams. One presentation
+# reset per actual model; no new save field, fake death, early result,
+# new fog/sight, or changes to original model/AI ticks.
+const R455_SPECTATOR_TEXT="主城失守｜觀戰隊友，戰局尚未結束"
+var r455_spectator_model:int=0
+func _r455_team_spectator_active()->bool:
+	if sim==null or not ParallelScope.active_view(self) or sim.open_identity!=ParallelScope.Model.PARALLEL_MODEL_ID or sim.r218_identity() or sim.large_identity() or r_native_six_practice_mode():return false
+	if OS.has_feature("web") and not r402_web_route_gate_valid(false):return false
+	return sim.winner<0 and sim.players[seat].hp<=0. and not sim._can_order(seat)
+
+func _r455_clear_personal_orders():
+	if not _r455_team_spectator_active() or r455_spectator_model==sim.get_instance_id():return
+	r455_spectator_model=sim.get_instance_id()
+	# Restore original GUI ownership of a reparented cancel button first.
+	compact_grid_restore_target()
+	if has_method("_native_repeat_clear"):call("_native_repeat_clear",false)
+	selected=-1;selected_group.clear();selected_facility=-1
+	clear_resource_inspection();_native_foundation_inspect_clear()
+	pending="";rally_mode=false;construction_retreat_actor=-1;depot_abandon_confirm=false
+	placement_ui_feedback.clear();r_guard_advance_selection.clear()
+	r440_armed_source=-2;r440_armed_model=0
+	r420_armed_model=0;r420_armed_flag=-1;r420_preview_active=false;r420_preview_confirmable=false
+	r316_attempt_kind="";r316_cache_key.clear();r316_cached_preview.clear()
+	r441_gather_after_delivery.clear();r441_gather_point_active=false
+	if is_instance_valid(r420_ink):r420_ink.hide()
+	if is_instance_valid(r316_ink):r316_ink.hide()
+	r_touch_raw_ids.clear();preview_worker_tap.clear();touch.reset();_native_minimap_cancel_drag()
+	r98_initial_touch_strict_actor=false
+	if is_instance_valid(selection_box):selection_box.hide()
+	order_feedback_remaining=0.
+	if is_instance_valid(order_feedback_marker):order_feedback_marker.hide()
+	if is_instance_valid(rally_marker):rally_marker.hide()
+	selected_paid_queue.reset()
+	compact_grid_want_open=false
+	if r301_battle_hud!=null:r301_battle_hud.control_group_slots.clear()
+	status=R455_SPECTATOR_TEXT
+	# Web accessibility mirrors only the local truthful phase. Existing
+	# finished-round announcement still owns actual team result.
+	announce_round(R455_SPECTATOR_TEXT,"spectating")
+
+func _r455_hide_paid_surface(control:Control):
+	if not is_instance_valid(control):return
+	for child:Node in control.find_children("*","Button",true,false):
+		var b:=child as Button
+		if b!=null:b.disabled=true
+	var own_button:=control as Button
+	if own_button!=null:own_button.disabled=true
+	control.hide()
+
+func _r455_present_spectator():
+	if not _r455_team_spectator_active():return
+	status=R455_SPECTATOR_TEXT
+	# Reapply after the existing HUD refresh/reflow can repopulate buttons.
+	# No signals replaced; actual navigation/minimap/pause and team debrief
+	# are siblings of the retired paid command surface.
+	_r455_hide_paid_surface(r102_command)
+	if grand_controls!=null:
+		for b:Button in grand_controls.buttons:_r455_hide_paid_surface(b)
+		_r455_hide_paid_surface(grand_controls.economy_toggle)
+		if is_instance_valid(grand_controls.caption):grand_controls.caption.text="主城失守"
+	if r301_battle_hud!=null:
+		for b in [r301_battle_hud.worker_button,r301_battle_hud.global_idle_button,r301_battle_hud.army_button]:
+			if is_instance_valid(b):_r455_hide_paid_surface(b)
+		for b:Button in r301_battle_hud.control_group_recalls:_r455_hide_paid_surface(b)
+		for b:Button in r301_battle_hud.control_group_stores:_r455_hide_paid_surface(b)
+		if is_instance_valid(r301_battle_hud.opening_guide):r301_battle_hud.opening_guide.hide()
+	if is_instance_valid(realm_hud_title):realm_hud_title.text="觀戰"
+	if is_instance_valid(realm_card):realm_card.hide()
+	if is_instance_valid(selection_summary):selection_summary.hide()
+	if is_instance_valid(native_muster_grid):native_muster_grid.hide()
+	if is_instance_valid(hint_label):
+		hint_label.text="主城失守｜觀戰隊友\n戰局尚未結束"
+		hint_label.tooltip_text=R455_SPECTATOR_TEXT
+		hint_label.show()
+	if is_instance_valid(r102_feedback):r102_feedback.show()
+
 func refresh(delta:float):
+	_r455_clear_personal_orders()
 	if pending==R440_JOB_PENDING and (not _r440_ui_scope() or r440_armed_model!=sim.get_instance_id()):_r440_cancel()
 	native_r102_defeated_actor_visual_scope=not OS.has_feature("web") and ParallelScope.active_view(self) and sim._r341_r102_unit_pursuit()
 	super.refresh(delta)
@@ -1240,6 +1321,7 @@ func refresh(delta:float):
 		for node in yard_nodes:node.hide()
 	if _r420_ui_scope() and selected_facility>=0 and _r420_visible_site(selected_facility) and is_instance_valid(hint_label):hint_label.text=_r420_local_summary(selected_facility)
 	if _r435_ui_scope() and _r435_keep_selected() and is_instance_valid(hint_label):hint_label.text=_r435_summary()
+	_r455_present_spectator()
 
 func focus_home():
 	super.focus_home()

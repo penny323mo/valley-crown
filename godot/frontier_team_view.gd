@@ -2177,7 +2177,13 @@ func _r100_refresh_command_faces():
 	if not is_inside_tree():return
 	R66CommandArtHUD.refresh(self)
 
+# Only an exact child may enter a personal-elimination spectator
+# phase. The native team winner remains authoritative; legacy routes
+# are never changed by this default-false presentation/input hook.
+func _r455_team_spectator_active()->bool:return false
+
 func compact_grid_manual(open:bool):
+	if _r455_team_spectator_active():return
 	if not compact_grid_retract_enabled() or title_active or match_paused or transition_pending or not pending.is_empty() or rally_mode or construction_retreat_actor>=0:return
 	compact_grid_want_open=open
 	compact_grid_present()
@@ -2219,6 +2225,12 @@ func compact_grid_restore_target():
 
 func compact_grid_present():
 	if not compact_grid_retract_enabled() or not is_instance_valid(compact_grid_tabs) or not is_instance_valid(compact_grid_target_row):return
+	if _r455_team_spectator_active():
+		compact_grid_restore_target()
+		compact_grid_tabs.hide();compact_action_grid.hide();compact_grid_target_row.hide()
+		if is_instance_valid(compact_grid_reopen):compact_grid_reopen.hide()
+		if is_instance_valid(compact_grid_close):compact_grid_close.hide()
+		return
 	var targeting:bool=not pending.is_empty() or rally_mode or construction_retreat_actor>=0
 	var candidate:Button=compact_grid_armed_button() if targeting else null
 	# GrandControls.refresh and refresh_deck have already applied exact
@@ -3381,6 +3393,7 @@ func command(action:String):
 		placement_ui_feedback.clear()
 
 func _command_original(action:String):
+	if _r455_team_spectator_active() and action not in ["home","open_match_menu","close_match_menu"]:return
 	if action=="close_match_menu" and match_menu_open():close_match_menu();return
 	if title_active or transition_pending or match_paused:return
 	if action=="open_match_menu":construction_retreat_actor=-1;open_match_menu();return
@@ -3735,7 +3748,7 @@ func _unhandled_input(event:InputEvent):
 		pan_pixels(-event.relative)
 	elif event is InputEventScreenTouch:
 		if event.pressed:
-			if preview_worker_tap_scope():preview_worker_tap_begin(event.index,event.position)
+			if preview_worker_tap_scope() and not _r455_team_spectator_active():preview_worker_tap_begin(event.index,event.position)
 			touch.begin(event.index,event.position)
 			if _r_touch_lifecycle_scope() and r_touch_raw_ids.size()>1:
 				touch.cancel_until_clear=true
@@ -3754,7 +3767,7 @@ func _unhandled_input(event:InputEvent):
 				r98_initial_touch_strict_actor=false
 			else:
 				preview_worker_tap.clear()
-				if result.kind=="box" and pending.is_empty():select_rectangle(result.rect)
+				if result.kind=="box" and pending.is_empty() and not _r455_team_spectator_active():select_rectangle(result.rect)
 	elif event is InputEventScreenDrag:
 		var result:Dictionary=touch.drag(event.index,event.position,gesture_pixel_scale())
 		if result.kind=="camera":
@@ -3770,7 +3783,7 @@ func _unhandled_input(event:InputEvent):
 			else:
 				camera.size=clampf(camera.size*result.scale,12.0,145.0)
 				pan_pixels(-result.center_delta)
-		elif result.kind=="box_preview" and pending.is_empty():
+		elif result.kind=="box_preview" and pending.is_empty() and not _r455_team_spectator_active():
 			selection_box.position=result.rect.position
 			selection_box.size=result.rect.size
 			selection_box.show()
@@ -3784,6 +3797,7 @@ func pixel_scale()->float:
 	return minf(absf(axes.x),absf(axes.y))
 
 func select_rectangle(rect:Rect2):
+	if _r455_team_spectator_active():return
 	_native_foundation_inspect_clear()
 	if placement_ui_active():placement_ui_feedback.clear()
 	clear_resource_inspection()
@@ -4112,6 +4126,7 @@ func native_foundation_inspector_snapshot()->Dictionary:
 	return row
 
 func point(screen:Vector2):
+	if _r455_team_spectator_active():return
 	_native_foundation_inspect_clear()
 	if not placement_ui_active():
 		_point_original(screen)
@@ -4645,10 +4660,21 @@ func refresh_sight():
 	terrain_art.update_soft_sight(sight_image)
 	update_map_bitmap()
 
-# Exact human native current 4P and R102 6P only. Older routes/Web keep
-# the original tap-only minimap contract and same existing map/fog data.
+# Native 4P/6P retain their exact tested contract. Only the two explicitly
+# admitted private Web products add the same camera-only minimap sweep.
+# This predicate may also hold while the expanded map is open: no native
+# world input is admitted by the modal, and the drag guard below remains
+# responsible for pause/resize/gesture cancellation.
 func native_minimap_route(panel:Control)->bool:
-	if OS.has_feature("web") or not has_method("_r334_exact_native_product_count") or int(call("_r334_exact_native_product_count")) not in [4,6] or sim==null or sim.open_identity not in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]:return false
+	if not has_method("_r334_exact_native_product_count") or sim==null:return false
+	var count:int=int(call("_r334_exact_native_product_count"))
+	if OS.has_feature("web"):
+		if count==2:
+			if not has_method("r455_duel_web_minimap_scope") or not bool(call("r455_duel_web_minimap_scope")):return false
+		elif count==6:
+			if get_script()==null or get_script().resource_path!="res://frontier_r46_parallel_fronts_view.gd" or sim.open_identity!="v102_parallel_fronts_equal_neutral_model_v1" or not has_method("r402_web_route_gate_valid") or not bool(call("r402_web_route_gate_valid",false)):return false
+		else:return false
+	elif count not in [4,6] or sim.open_identity not in ["v17_civic_crossroads_timber_model_4p_v1","v102_parallel_fronts_equal_neutral_model_v1"]:return false
 	return panel==map_panel or (is_instance_valid(expanded_map) and is_instance_valid(expanded_map.map) and panel==expanded_map.map)
 
 func native_minimap_drag_allowed(panel:Control)->bool:

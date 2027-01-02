@@ -124,6 +124,14 @@ func _ready():
 func _lab_scope()->bool:
 	return lab_ready and lab_wide and lab_count==2 and DuelScope.model(sim) and realm_difficulty=="normal"
 
+# Exact fresh private duel only; the shared minimap gesture changes no
+# selection, fog, game command or model. Do not gate on world aim: the
+# expanded native tactical map is a deliberate separate GUI modal.
+func r455_duel_web_minimap_scope()->bool:
+	if not OS.has_feature("web") or OS.get_cmdline_user_args()!=PackedStringArray(["--vc-four-startup-memory-probe"]) or not is_inside_tree() or get_tree().current_scene!=self or not DuelScope.active_view(self):return false
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	return is_instance_valid(router) and router.get_script()!=null and router.get_script().resource_path=="res://frontier_r121_native_match_router.gd" and not router.pending and router.current_count==2
+
 func exact_open_pad_fallback_active()->bool:return _lab_scope() and not staff_overview
 func preview_worker_tap_scope()->bool:return exact_open_pad_fallback_active()
 # R247: exact duel initial touch only, live rendered body bounds. Preserve

@@ -181,6 +181,16 @@ func _r455_web_duel(v)->bool:
 	if not is_instance_valid(router) or router.get_script()==null or router.get_script().resource_path!="res://frontier_r121_native_match_router.gd":return false
 	return not router.pending and router.current_count==2 and not router.r402_private_six_requested() and not router.r272_private_six_requested() and router._actual_match(v,router._mode_row(2))
 
+# Existing direct private 4P title route only. The exact native fresh
+# model/controller and no-legacy-save proof are already required by
+# R51.start_lab. Manual-create-only records stay unchanged.
+func _r457_web_four(v)->bool:
+	if not OS.has_feature("web") or OS.get_cmdline_user_args()!=PackedStringArray(["--vc-four-startup-memory-probe"]) or not Scope.active_view(v) or v.get_tree().current_scene!=v:return false
+	var router:Node=v.get_node_or_null("/root/R121NativeMatchRouter")
+	if not is_instance_valid(router) or router.get_script()==null or router.get_script().resource_path!="res://frontier_r121_native_match_router.gd":return false
+	if router.pending or router.current_count!=4 or router.r402_private_six_requested() or router.r272_private_six_requested() or not router._actual_match(v,router._mode_row(4)):return false
+	return not v.r148_continue_enabled() and v.last_start.get("entry",false) and v.last_start.get("rebuild",false) and v.last_start.get("bound_controller",false) and v.last_start.get("view_scope",false) and v.last_start.get("no_legacy_save_button",false)
+
 var r299_auth_index:int=0
 var r299_verified_packed:Dictionary={}
 var r299_native_raw_verified:=false
@@ -192,7 +202,7 @@ func _r299_auth_source_step(v)->bool:
 	if not OS.has_feature("web"):
 		r299_native_raw_verified=FileAccess.file_exists(TREES.beech.path) and FileAccess.get_sha256(TREES.beech.path)==TREES.beech.sha
 		return r299_native_raw_verified
-	r402_auth_active=_r293_web_r402(v) or _r455_web_duel(v)
+	r402_auth_active=_r293_web_r402(v) or _r455_web_duel(v) or _r457_web_four(v)
 	if r299_auth_index>=R299_WEB_PACKED_AUTH.size():return false
 	var count:=0;var group_bytes:=0
 	while r299_auth_index<R299_WEB_PACKED_AUTH.size() and count<R357_AUTH_MAX_FILES:
@@ -250,7 +260,7 @@ func _r293_strategic(v)->bool:
 	return not OS.has_feature("web") and _r293_four(v) and not r293_four_legacy
 
 func _r293_square(v)->bool:
-	return _r293_four(v) or _r293_duel(v) or _r455_web_duel(v)
+	return _r293_four(v) or _r293_duel(v) or _r455_web_duel(v) or _r457_web_four(v)
 
 func bind_ground(v)->bool:
 	var ok:bool=super.bind_ground(v)
@@ -968,6 +978,10 @@ func refresh(v,duel_busy:bool=false):
 	if _r293_duel(v) or _r455_web_duel(v):
 		r293_four_architecture_frame=Engine.get_process_frames() if duel_busy or v.sim.ticks<4 else -1
 	else:r293_four_architecture_frame=v.r82_native_architecture.last_upload_frame if r293_four_cadence else -1
+	var web_four:bool=_r457_web_four(v)
+	if web_four and not r293_error.is_empty():
+		for id:int in r293_bound.keys():_r293_restore(id)
+		return # Preserve exact original pine + existing ground; no second loader.
 	if _r293_four(v) and r293_four_legacy:
 		super.refresh(v);return
 	if _r293_four(v) and not r293_error.is_empty():
@@ -977,10 +991,11 @@ func refresh(v,duel_busy:bool=false):
 		_r293_reset_keep_four_ground();r293_model=v.sim.get_instance_id()
 		r293_four_legacy=true;super.refresh(v);return
 	var web_duel:bool=_r455_web_duel(v)
+	var web_screen_square:bool=web_duel or web_four
 	for id:int in r293_bound.keys():
 		var row:Dictionary=r293_bound[id];var piece:=_r293_stock(v,id)
 		if piece!=row.piece or piece==null or piece.mesh!=row.old_mesh or piece.layers!=0:_r293_restore(id)
-		elif web_duel and _r456_duel_screen_fraction(v,piece)<R456_DUEL_SCREEN_RETAIN:_r293_restore(id)
+		elif web_screen_square and _r456_duel_screen_fraction(v,piece)<R456_DUEL_SCREEN_RETAIN:_r293_restore(id)
 	# Validate full exact source and conservative projected current ground
 	# before enabling any shadow; immediately restore OFF on fog loss.
 	# Web and R218 native retain the sealed original OFF state.
@@ -994,13 +1009,13 @@ func refresh(v,duel_busy:bool=false):
 	# The actual R330 first-raster trees are legacy pine cards until
 	# authenticated beech arrives. Repair the exact source's dark
 	# minified alpha edges; then continue original beech loading.
-	if not large and not web_r402 and not web_duel and r332_pine.step(self,v):return
+	if not large and not web_r402 and not web_screen_square and r332_pine.step(self,v):return
 	if not _r357_work_allowed(v):return
 	var ids:Array=[]
 	for id:int in v.resource_views:
 		if r293_bound.has(id) or r293_rejected.has(id):continue
 		var piece:=_r293_stock(v,id)
-		if piece!=null and piece.layers!=0 and (not web_duel or _r456_duel_screen_fraction(v,piece)>=R456_DUEL_SCREEN_ENTER):ids.append(id)
+		if piece!=null and piece.layers!=0 and (not web_screen_square or _r456_duel_screen_fraction(v,piece)>=R456_DUEL_SCREEN_ENTER):ids.append(id)
 	if ids.is_empty() and r293_bound.is_empty():return
 	var centre:Vector2=v.get_viewport().get_visible_rect().get_center()
 	ids.sort_custom(func(a,b):return v.camera.unproject_position(v.where(v.sim.stock[a].pos)).distance_squared_to(centre)<v.camera.unproject_position(v.where(v.sim.stock[b].pos)).distance_squared_to(centre))
@@ -1036,6 +1051,7 @@ func refresh(v,duel_busy:bool=false):
 			r360_early_depth.reset()
 			if web_r402:_r293_hold("R402 complete authenticated beech material held: "+r338_beech.error)
 			elif web_duel:_r293_hold("Private Duel complete authenticated beech material held: "+r338_beech.error)
+			elif web_four:_r293_hold("Private Four complete authenticated beech material held: "+r338_beech.error)
 		return
 	for early_id:int in r293_bound.keys():
 		if not r293_bound[early_id].get("r357_early",false):continue
@@ -1050,7 +1066,7 @@ func refresh(v,duel_busy:bool=false):
 	# Private 389 retains its original pine until the complete existing
 	# source material pipeline is authenticated. Do not show provisional
 	# 128px bark or a non-final source material as an upgrade.
-	if (large or web_r402 or web_duel) and not r338_beech.ready:return
+	if (large or web_r402 or web_screen_square) and not r338_beech.ready:return
 	if _r293_strategic(v) and r338_beech.ready:
 		_r293_strategic_step(v);return
 	if r293_bound.size()>=R293_MAX_GROVES or ids.is_empty():return
@@ -1086,8 +1102,8 @@ func _r293_receipt(v)->Dictionary:
 				for index:int in row.nodes.size():
 					var node:MeshInstance3D=row.nodes[index]
 					if not is_instance_valid(node) or not node.transform.is_equal_approx(row.r348_planned_local_poses[index]):pose_ok=false;break
-				rows.append({"stock":id,"r338_actual_finished_leaf_parts":roles.filter(func(r):return r.get("r338_actual_source_luminance_lighting",false)).size(),"r338_actual_finished_bark_parts":roles.filter(func(r):return r.get("r338_actual_bark_photo_pbr",false)).size(),"actual_source_mesh_parts":roles,"actual_triangles":total, "actual_tree_count":count,"actual_grove_height":row.height,"old_grove_height":row.old_height,"r348_actual_mature_uniform_source_scale":row.r348_mature and not row.r353_dense and pose_ok,"r348_actual_tree_heights_m":row.r348_heights if pose_ok and not row.r353_dense else [],"r348_same_source_geometry_and_triangle_budget":pose_ok and count==R293_TREES,"r353_actual_dense_authored_grove":row.r353_dense and pose_ok and count==R353_DENSE_TREES and roles.all(func(r):return r.get("r338_actual_same_mesh_and_source_vertices",false)),"r353_actual_tree_heights_m":row.r348_heights if pose_ok and row.r353_dense else [],"r353_actual_source_triangle_budget":total if pose_ok else null,"native_resource_mesh_and_query_retained":true,"r456_actual_prior_mesh_projected_viewport_fraction":_r456_duel_screen_fraction(v,piece) if _r455_web_duel(v) else null,"native_r102_guarded_shadow":row.get("r102_shadow_receipt",{}),"r402_guarded_shadow":row.get("r402_shadow_receipt",{})})
-	return {"schema":R293_PROFILE,"r455_exact_private_web_duel_scope":_r455_web_duel(v),"r455_duel_full_material_before_mount":_r455_web_duel(v),"r455_duel_authored_semantic_verified":_r455_web_duel(v) and r402_semantic_verified,"r455_duel_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r455_web_duel(v) else 0,"r402_exact_private_web_scope":_r293_web_r402(v),"r402_full_material_before_mount":_r293_web_r402(v),"r402_imported_scene_observed_sha256":r402_scene_observed_sha if r402_auth_active else "","r402_actual_authored_semantic_verified":r402_semantic_verified if r402_auth_active else false,"r402_actual_semantic_roles":r402_actual_semantic.keys() if r402_semantic_verified else [],"r402_actual_semantic_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_web_r402(v) else 0,"native_r102_exact_art_scope":_r293_native_r102(v),"native_large_exact_art_scope":_r293_native_large(v),"native_large_full_material_before_mount":_r293_native_large(v),"native_four_exact_art_scope":_r293_four(v),"native_duel_exact_art_scope":_r293_duel(v),"native_duel_full_material_before_mount":_r293_duel(v),"actual_duel_tracked_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_duel(v) else 0,"native_four_legacy_source_fallback":r293_four_legacy,"native_four_full_material_before_mount":_r293_four(v),"native_four_minimum_process_frame_gap":R293_FOUR_WORK_FRAME_GAP,"native_four_stream_hash_chunk_cap":R293_FOUR_HASH_CHUNK,"actual_four_tracked_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_four(v) else 0,"r357_progressive_native_beech":{"actual_auth_groups_file_counts":r357_auth_group_sizes.duplicate(),"actual_auth_groups_bytes":r357_auth_group_bytes.duplicate(),"source_auth_group_max_files":R357_AUTH_MAX_FILES,"source_auth_group_max_bytes":R357_AUTH_MAX_BYTES,"actual_provisional_current_groves":_r357_provisional_receipt(v),"actual_provisional_mount_tick":r357_early_mount_tick if r357_early_mount_tick>=0 else null,"actual_first_final_mount_tick":r357_first_final_tick if r357_first_final_tick>=0 else null,"actual_in_place_full_promotion_count":r357_promoted_count,"provisional_cap":R357_EARLY_MAX_GROVES,"r360_actual_provisional_attempted_ids":r360_early_attempted_ids.duplicate(),"r360_actual_provisional_mount_ticks":r360_early_mount_ticks.duplicate(),"r360_depth_shader_ready":r360_early_depth.ready,"r360_provisional_authored_triangles_cap":R357_EARLY_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"provisional_is_final_quality":false,"actual_operation_trace":forest_work_trace.duplicate(true),"source_Rgba_mips_byte_cap":R357_BEHIND_FRAME_SOURCE_RAW_BUDGET,"platform_memory_or_phone_FPS_claim":false,"early_hold":r357_early_hold,"actual_raster_verified":false},"r338_native_beech_depth":{"actual_source_material_ready":r338_beech.ready,"error":r338_beech.error,"actual_raster_verified":false},"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_STRATEGIC_GROVE_CAP if _r293_strategic(v) else R293_MAX_GROVES,"native_strategic_whole_source_tree_budget":R293_STRATEGIC_TREE_BUDGET if _r293_strategic(v) else 0,"native_strategic_base_triangle_budget":R293_STRATEGIC_TREE_BUDGET*R353_TREE_TRIANGLES if _r293_strategic(v) else 0,"native_strategic_no_gpu_lod_claim":true,"r353_max_authored_trees_per_grove":R353_DENSE_TREES,"r353_max_authored_triangles_two_groves":R293_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_remap_and_semantic_auth_r402" if r402_auth_active else ("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb")) if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}
+				rows.append({"stock":id,"r338_actual_finished_leaf_parts":roles.filter(func(r):return r.get("r338_actual_source_luminance_lighting",false)).size(),"r338_actual_finished_bark_parts":roles.filter(func(r):return r.get("r338_actual_bark_photo_pbr",false)).size(),"actual_source_mesh_parts":roles,"actual_triangles":total, "actual_tree_count":count,"actual_grove_height":row.height,"old_grove_height":row.old_height,"r348_actual_mature_uniform_source_scale":row.r348_mature and not row.r353_dense and pose_ok,"r348_actual_tree_heights_m":row.r348_heights if pose_ok and not row.r353_dense else [],"r348_same_source_geometry_and_triangle_budget":pose_ok and count==R293_TREES,"r353_actual_dense_authored_grove":row.r353_dense and pose_ok and count==R353_DENSE_TREES and roles.all(func(r):return r.get("r338_actual_same_mesh_and_source_vertices",false)),"r353_actual_tree_heights_m":row.r348_heights if pose_ok and row.r353_dense else [],"r353_actual_source_triangle_budget":total if pose_ok else null,"native_resource_mesh_and_query_retained":true,"r456_actual_prior_mesh_projected_viewport_fraction":_r456_duel_screen_fraction(v,piece) if _r455_web_duel(v) or _r457_web_four(v) else null,"native_r102_guarded_shadow":row.get("r102_shadow_receipt",{}),"r402_guarded_shadow":row.get("r402_shadow_receipt",{})})
+	return {"schema":R293_PROFILE,"r457_exact_private_web_four_scope":_r457_web_four(v),"r457_four_full_material_before_mount":_r457_web_four(v),"r457_four_authored_semantic_verified":_r457_web_four(v) and r402_semantic_verified,"r457_four_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r457_web_four(v) else 0,"r455_exact_private_web_duel_scope":_r455_web_duel(v),"r455_duel_full_material_before_mount":_r455_web_duel(v),"r455_duel_authored_semantic_verified":_r455_web_duel(v) and r402_semantic_verified,"r455_duel_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r455_web_duel(v) else 0,"r402_exact_private_web_scope":_r293_web_r402(v),"r402_full_material_before_mount":_r293_web_r402(v),"r402_imported_scene_observed_sha256":r402_scene_observed_sha if r402_auth_active else "","r402_actual_authored_semantic_verified":r402_semantic_verified if r402_auth_active else false,"r402_actual_semantic_roles":r402_actual_semantic.keys() if r402_semantic_verified else [],"r402_actual_semantic_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_web_r402(v) else 0,"native_r102_exact_art_scope":_r293_native_r102(v),"native_large_exact_art_scope":_r293_native_large(v),"native_large_full_material_before_mount":_r293_native_large(v),"native_four_exact_art_scope":_r293_four(v),"native_duel_exact_art_scope":_r293_duel(v),"native_duel_full_material_before_mount":_r293_duel(v),"actual_duel_tracked_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_duel(v) else 0,"native_four_legacy_source_fallback":r293_four_legacy,"native_four_full_material_before_mount":_r293_four(v),"native_four_minimum_process_frame_gap":R293_FOUR_WORK_FRAME_GAP,"native_four_stream_hash_chunk_cap":R293_FOUR_HASH_CHUNK,"actual_four_tracked_source_hash_peak_bytes":r293_four_hash_peak_source_bytes if _r293_four(v) else 0,"r357_progressive_native_beech":{"actual_auth_groups_file_counts":r357_auth_group_sizes.duplicate(),"actual_auth_groups_bytes":r357_auth_group_bytes.duplicate(),"source_auth_group_max_files":R357_AUTH_MAX_FILES,"source_auth_group_max_bytes":R357_AUTH_MAX_BYTES,"actual_provisional_current_groves":_r357_provisional_receipt(v),"actual_provisional_mount_tick":r357_early_mount_tick if r357_early_mount_tick>=0 else null,"actual_first_final_mount_tick":r357_first_final_tick if r357_first_final_tick>=0 else null,"actual_in_place_full_promotion_count":r357_promoted_count,"provisional_cap":R357_EARLY_MAX_GROVES,"r360_actual_provisional_attempted_ids":r360_early_attempted_ids.duplicate(),"r360_actual_provisional_mount_ticks":r360_early_mount_ticks.duplicate(),"r360_depth_shader_ready":r360_early_depth.ready,"r360_provisional_authored_triangles_cap":R357_EARLY_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"provisional_is_final_quality":false,"actual_operation_trace":forest_work_trace.duplicate(true),"source_Rgba_mips_byte_cap":R357_BEHIND_FRAME_SOURCE_RAW_BUDGET,"platform_memory_or_phone_FPS_claim":false,"early_hold":r357_early_hold,"actual_raster_verified":false},"r338_native_beech_depth":{"actual_source_material_ready":r338_beech.ready,"error":r338_beech.error,"actual_raster_verified":false},"r332_native_pine_fallback":r332_pine.receipt(self,v),"actual_current_groves":rows,"max_current_groves":R293_STRATEGIC_GROVE_CAP if _r293_strategic(v) else R293_MAX_GROVES,"native_strategic_whole_source_tree_budget":R293_STRATEGIC_TREE_BUDGET if _r293_strategic(v) else 0,"native_strategic_base_triangle_budget":R293_STRATEGIC_TREE_BUDGET*R353_TREE_TRIANGLES if _r293_strategic(v) else 0,"native_strategic_no_gpu_lod_claim":true,"r353_max_authored_trees_per_grove":R353_DENSE_TREES,"r353_max_authored_triangles_two_groves":R293_MAX_GROVES*R353_DENSE_TREES*R353_TREE_TRIANGLES,"actual_source_mesh_sha256":TREES.beech.sha if r293_ready else "","r299_source_auth_mode":("packed_remap_and_semantic_auth_r402" if r402_auth_active else ("packed_import_and_remap_chain" if OS.has_feature("web") else "native_original_glb")) if _r299_source_authenticated() else "", "r299_original_authored_glb_sha256":TREES.beech.sha if _r299_source_authenticated() else "", "r299_actual_raw_glb_verified":r299_native_raw_verified,"r299_actual_verified_packed_paths":r299_verified_packed.duplicate(), "r299_web_raw_glb_verified":false,"actual_source_leaf_mips":forest_coverage_verified.get("beech",{}),"source_state":r293_stage,"source_error":r293_error,"fit_holds":r293_rejected.size(),"actual_raster_verified":false,"phone_verified":false,"native_geometry_or_economy_changed":false}
 
 
 func receipt(v)->Dictionary:
