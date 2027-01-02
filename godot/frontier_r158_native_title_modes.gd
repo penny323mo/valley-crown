@@ -3,6 +3,8 @@ extends RefCounted
 ## admitted rows are the sole source of alternate modes. Standalone four
 ## player title remains one original request_lab_new(4,true) action.
 const OpenlandsGeometry=preload("res://frontier_v15_civic_crossroads_geometry.gd")
+const HomeStockSource=preload("res://frontier_map_layout.gd")
+const ParallelStockGeometry=preload("res://frontier_v45_civic_parallel_fronts_geometry_candidate.gd")
 const ROUTER_PATH="/root/R121NativeMatchRouter"
 const ROUTER_SCRIPT="res://frontier_r121_native_match_router.gd"
 const LARGE_MODE:=106
@@ -39,11 +41,25 @@ class ModeAtlas extends Control:
 	var hex_shape:=false
 	var authored_positions:Array=[]
 	var authored_flags:Array=[]
+	var authored_home_stocks:Array=[]
+	var show_home_stocks:=false
 	var chart_detail:=false
 	var r455_routes:Array=[]
 	var r455_ridge_segments:PackedVector2Array=PackedVector2Array()
 	var r455_ridge_count:=0
 	var r455_route_point_count:=0
+	# The chart and legend use the same native vector draw operations.
+	static func draw_stock_marker(target:CanvasItem,at:Vector2,kind:int,marker:float):
+		if kind==0:
+			target.draw_circle(at,marker+.7,Color("#14221a"),true,-1.,true)
+			target.draw_circle(at,marker,Color("#efcb82"),true,-1.,true)
+		elif kind==1:
+			var box:=Rect2(at-Vector2.ONE*marker,Vector2.ONE*marker*2.)
+			target.draw_rect(box.grow(.6),Color("#14221a"));target.draw_rect(box,Color("#82bb69"))
+		else:
+			var shape:=PackedVector2Array([at+Vector2(0.,-marker-1.),at+Vector2(marker+1.,marker),at+Vector2(-marker-1.,marker)])
+			target.draw_colored_polygon(shape,Color("#c8dbe8"))
+			shape.append(shape[0]);target.draw_polyline(shape,Color("#14221a"),.65,true)
 	func _draw():
 		var r:=Rect2(Vector2(5,4),size-Vector2(10,8))
 		if r.size.x<25. or r.size.y<20.:return
@@ -71,7 +87,17 @@ class ModeAtlas extends Control:
 				for q:Vector2 in route.points:points.append(c+q*factor)
 				draw_polyline(points,Color("#8dc1c4b8") if route.team==0 else Color("#d99b87b8"),1.75,true)
 		poly.append(poly[0]);draw_polyline(poly,Color("#a18a55"),1.5,true)
-		var radius:float=clampf(factor*.10,2.2,9. if chart_detail else 5.)
+		var stock_chart:bool=chart_detail and show_home_stocks and authored_home_stocks.size()==seat_count*10
+		if stock_chart:
+			# Static map key: actual source cells, not vegetation render.
+			# Shape plus color distinguishes each of three stock categories.
+			var marker:float=clampf(factor*.018,1.8,2.6)
+			for row:Dictionary in authored_home_stocks:
+				var at:Vector2=c+row.at*factor
+				draw_stock_marker(self,at,int(row.kind),marker)
+		# Existing team markers remain distinct; a smaller marker on this
+		# resource chart avoids covering close authored home stock centres.
+		var radius:float=clampf(factor*.10,2.2,5. if stock_chart else (9. if chart_detail else 5.))
 		if authored_positions.size()==seat_count:
 			# Gold diamonds are neutral objective centres, not invented roads.
 			var d:float=clampf(factor*.042,1.35,5.)
@@ -96,6 +122,44 @@ class ModeAtlas extends Control:
 					var a:=c+Vector2(side*factor*.50,step)
 					draw_circle(a,radius+1.,Color("#101b17"))
 					draw_circle(a,radius,Color("#80bac9") if team==0 else Color("#c88775"))
+
+# Actual native vector markers, not font-dependent geometric glyphs.
+# Use the same locale font as the map caption for supported text only.
+class StockLegend extends Control:
+	const PREFIX:="主城資源"
+	const LABELS:Array[String]=["糧","木","鐵"]
+	const SHAPES:Array[String]=["circle","square","triangle"]
+	const COLORS:Array[String]=["#efcb82","#82bb69","#c8dbe8"]
+	var locale_font:Font
+	var font_px:int=17
+	var last_draw_size:=Vector2.ZERO
+	var drawn_markers:Array=[]
+	func _text_width(value:String)->float:
+		return ceilf(locale_font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1.,font_px).x)
+	func wanted_width()->float:
+		if locale_font==null:return INF
+		var width:float=_text_width(PREFIX)+10.+24.
+		for value:String in LABELS:width+=14.+4.+_text_width(value)+9.
+		return width
+	func wanted_height()->float:
+		return maxf(28.,ceilf(locale_font.get_height(font_px))+10.) if locale_font!=null else INF
+	func _draw():
+		drawn_markers.clear();last_draw_size=Vector2.ZERO
+		if locale_font==null or size.x<wanted_width() or size.y<wanted_height():return
+		var x:float=(size.x-wanted_width())*.5+12.
+		var baseline:float=(size.y-locale_font.get_height(font_px))*.5+locale_font.get_ascent(font_px)
+		draw_string(locale_font,Vector2(x,baseline),PREFIX,HORIZONTAL_ALIGNMENT_LEFT,-1.,font_px,Color("#f1d8a4"))
+		x+=_text_width(PREFIX)+10.
+		for kind:int in LABELS.size():
+			var at:=Vector2(x+7.,size.y*.5)
+			ModeAtlas.draw_stock_marker(self,at,kind,4.5)
+			x+=18.
+			draw_string(locale_font,Vector2(x,baseline),LABELS[kind],HORIZONTAL_ALIGNMENT_LEFT,-1.,font_px,Color("#f1d8a4"))
+			drawn_markers.append({"kind":kind,"shape":SHAPES[kind],"color":COLORS[kind],"label":LABELS[kind],"actual_local_center":[at.x,at.y]})
+			x+=_text_width(LABELS[kind])+9.
+		last_draw_size=size
+	func drawn_ready()->bool:
+		return is_visible_in_tree() and last_draw_size==size and drawn_markers.size()==3
 
 var r306_cards:Dictionary={}
 var r306_card_labels:Dictionary={}
@@ -192,6 +256,39 @@ func _r455_chart_data(raw:Dictionary)->Dictionary:
 			if i<xs.size():first=int(xs[i]);last=first
 	return {"routes":routes,"ridge_segments":segments,"ridge_cells":ridges.size(),"route_points":total_points}
 
+# Existing private Web title routes only. This does not admit a mode;
+# all real router/title/start decisions remain in the existing code.
+func _home_resource_chart_scope()->bool:
+	if not OS.has_feature("web"):return false
+	var args:PackedStringArray=OS.get_cmdline_user_args()
+	var router:Node=_router()
+	if not is_instance_valid(router):return false
+	return args==PackedStringArray(["--vc-four-startup-memory-probe"]) or (args==PackedStringArray(["--vc-four-startup-memory-probe","--r402-private-six-r102-web"]) and router.has_method("r402_private_six_requested") and bool(router.call("r402_private_six_requested")))
+
+# Authenticated R102 map's native local stock plan and actual seat
+# reflection. Do not synthesize neutral/satellite nodes or invoke setup.
+func _six_home_resource_data(raw:Dictionary)->Array:
+	if not _home_resource_chart_scope() or r313_map_source_path!="res://candidate-layout-balanced-r102.json" or not r313_map_digest_verified or not r306_map_source_authenticated or not raw.get("local_stocks") is Array or raw.local_stocks.size()!=10:return []
+	var kinds:Array[int]=[0,0,0]
+	for item:Variant in raw.local_stocks:
+		if not item is Dictionary or not _r313_cell(item.get("cell")) or not _r313_integral(item.get("kind"),0,2):return []
+		var kind:int=int(item.kind)
+		if not _r313_integral(item.get("amount"),[330,140,120][kind],[330,140,120][kind]):return []
+		kinds[kind]+=1
+	if kinds!=[2,6,2]:return []
+	var map:=ParallelStockGeometry.new()
+	var seen:Dictionary={}
+	var stocks:Array=[]
+	for seat:Dictionary in raw.seats:
+		var id:=int(seat.seat)
+		var keep:=Vector2i(int(seat.keep[0]),int(seat.keep[1]))
+		for local:Dictionary in raw.local_stocks:
+			var cell:Vector2i=keep+map.seat_local(Vector2i(int(local.cell[0]),int(local.cell[1])),id)
+			if _r455_chart_distance(cell)>=168 or seen.has(cell):return []
+			seen[cell]=true
+			stocks.append({"seat":id,"kind":int(local.kind),"cell":[cell.x,cell.y],"at":_r455_chart_point(cell)})
+	return stocks if stocks.size()==60 else []
+
 func _r306_map_data()->Dictionary:
 	r306_map_source_authenticated=false
 	r313_map_source_reason="not_read"
@@ -238,7 +335,7 @@ func _r306_map_data()->Dictionary:
 	r313_map_flag_count=flags.size()
 	r306_map_source_authenticated=true
 	r313_map_source_reason="exact_source_verified"
-	return {"positions":positions,"flags":flags,"r455_chart":_r455_chart_data(raw)}
+	return {"positions":positions,"flags":flags,"r455_chart":_r455_chart_data(raw),"home_stocks":_six_home_resource_data(raw)}
 
 # Separate authenticated large-map static schematic. No live state, no
 # substitute of old 337 map or synthetic authored positions.
@@ -321,13 +418,39 @@ func _square_atlas_data(count:int)->Dictionary:
 		for y:int in [spec[3]+7,-spec[3]-7]:flags.append(Vector2(0,y)/radius)
 	else:
 		for seat:int in count:flags.append(Vector2(keeps[seat]+keeps[(seat+1)%count])*.5/radius)
-	return {"positions":positions,"flags":flags}
+	var stocks:Array=[]
+	if _home_resource_chart_scope():
+		# Same fields that determine V15's actual seat-local reflection.
+		# The first six stock offsets and kinds come from the original
+		# constants; later four use the exact V15 rear timber belts.
+		map.mirror_layout_id=rows[count].geometry;map.profile_id="stronghold"
+		map.resource_profile="belt";map.resource_pattern=0;map.landscape_profile="plain"
+		var local:Array=HomeStockSource.VALLEY_STOCKS_2 if count==2 else HomeStockSource.VALLEY_STOCKS_4
+		var rear:Array=OpenlandsGeometry.REAR_WOOD_BELTS[count]
+		if local.size()==10 and rear.size()==4 and HomeStockSource.PILES.size()==6:
+			var seen:Dictionary={}
+			var valid:bool=true
+			for seat:int in count:
+				for i:int in 10:
+					var offset:Vector2i=local[i] if i<6 else rear[i-6]
+					var kind:int=int(HomeStockSource.PILES[i][1]) if i<6 else 1
+					var cell:Vector2i=keeps[seat]+map.seat_local(offset,seat)
+					if maxi(absi(cell.x),absi(cell.y))>=int(radius) or seen.has(cell) or kind not in [0,1,2]:valid=false;break
+					seen[cell]=true
+					stocks.append({"seat":seat,"kind":kind,"cell":[cell.x,cell.y],"at":Vector2(cell)/radius})
+				if not valid:break
+			if not valid or stocks.size()!=count*10:stocks.clear()
+	return {"positions":positions,"flags":flags,"home_stocks":stocks}
 
 var selected_chart:ModeAtlas
 var selected_caption:Label
+var selected_stock_legend:StockLegend
+var selected_stock_backing:Panel
 func hide_selected_chart():
-	if is_instance_valid(selected_chart):selected_chart.hide()
+	if is_instance_valid(selected_chart):selected_chart.hide();selected_chart.show_home_stocks=false
 	if is_instance_valid(selected_caption):selected_caption.hide()
+	if is_instance_valid(selected_stock_legend):selected_stock_legend.hide();selected_stock_legend.drawn_markers.clear();selected_stock_legend.last_draw_size=Vector2.ZERO
+	if is_instance_valid(selected_stock_backing):selected_stock_backing.hide()
 
 func _refresh_selected_chart():
 	if not is_instance_valid(selected_chart) or not r306_atlas.has(chosen):return
@@ -336,6 +459,11 @@ func _refresh_selected_chart():
 	selected_chart.hex_shape=source.hex_shape
 	selected_chart.authored_positions=source.authored_positions.duplicate(true)
 	selected_chart.authored_flags=source.authored_flags.duplicate()
+	selected_chart.authored_home_stocks=source.authored_home_stocks.duplicate(true)
+	if selected_chart.authored_home_stocks.size()!=selected_chart.seat_count*10:
+		selected_chart.show_home_stocks=false
+		if is_instance_valid(selected_stock_legend):selected_stock_legend.hide()
+		if is_instance_valid(selected_stock_backing):selected_stock_backing.hide()
 	selected_chart.r455_routes=source.r455_routes
 	selected_chart.r455_ridge_segments=source.r455_ridge_segments
 	selected_chart.r455_ridge_count=source.r455_ridge_count
@@ -353,25 +481,48 @@ func place_selected_chart(t,room:Rect2,safe:Rect2)->bool:
 	_refresh_selected_chart()
 	if selected_chart.authored_positions.size()!=selected_chart.seat_count:return false
 	var caption_h:float=32.
+	var legend_h:=0.
 	var side:float=minf(minf(room.size.x,room.size.y-caption_h),290.)
-	var x:float=room.get_center().x-side*.5
-	var y:float=room.end.y-side-caption_h
 	t._font(selected_caption,17.)
+	# Preserve the original map/terrain caption and previous title
+	# validation. Resource legend consumes only the same chart room.
+	if is_instance_valid(selected_stock_legend) and selected_chart.authored_home_stocks.size()==selected_chart.seat_count*10:
+		selected_stock_legend.locale_font=selected_caption.get_theme_font("font")
+		selected_stock_legend.font_px=selected_caption.get_theme_font_size("font_size")
+		var wanted_h:float=selected_stock_legend.wanted_height()
+		var smaller:float=minf(minf(room.size.x,room.size.y-caption_h-wanted_h),290.)
+		if smaller>=240. and selected_stock_legend.wanted_width()<=smaller and _r316_line_width(selected_caption)<=smaller:
+			legend_h=wanted_h;side=smaller;selected_chart.show_home_stocks=true
+	var x:float=room.get_center().x-side*.5
+	var y:float=room.end.y-side-caption_h-legend_h
 	if _r316_line_width(selected_caption)>side:return false
 	t._place(selected_caption,x,y+side,side,caption_h)
 	t._place(selected_chart,x,y,side,side)
-	if not safe.encloses(selected_chart.get_global_rect()) or not safe.encloses(selected_caption.get_global_rect()) or not room.encloses(selected_chart.get_global_rect()) or not room.encloses(selected_caption.get_global_rect()):return false
+	if legend_h>0.:
+		t._place(selected_stock_backing,x,y+side,side,caption_h+legend_h)
+		t._place(selected_stock_legend,x,y+side+caption_h,side,legend_h)
+	var chart_rects:Array[Rect2]=[selected_chart.get_global_rect(),selected_caption.get_global_rect()]
+	if legend_h>0.:chart_rects.append(selected_stock_legend.get_global_rect())
+	for r:Rect2 in chart_rects:
+		if not safe.encloses(r) or not room.encloses(r):return false
 	for b:Control in [t.title_new,t.records_button,t.lab_status,t.art_mark,t.build_mark]:
-		if b.visible and (b.get_global_rect().intersects(selected_chart.get_global_rect()) or b.get_global_rect().intersects(selected_caption.get_global_rect())):return false
+		if b.visible and chart_rects.any(func(r):return b.get_global_rect().intersects(r)):return false
 	for card:Control in r306_cards.values():
-		if card.visible and (card.get_global_rect().intersects(selected_chart.get_global_rect()) or card.get_global_rect().intersects(selected_caption.get_global_rect())):return false
-	selected_chart.show();selected_caption.show();return true
+		if card.visible and chart_rects.any(func(r):return card.get_global_rect().intersects(r)):return false
+	selected_chart.show();selected_caption.show();selected_chart.queue_redraw()
+	if legend_h>0.:
+		selected_stock_backing.show();selected_stock_legend.show();selected_stock_legend.queue_redraw()
+	return true
 
 func _r306_mount_cards(t):
 	var map_data:=_r306_map_data()
 	var large_data:=_large_map_data()
 	selected_chart=ModeAtlas.new();selected_chart.name="R414SelectedStrategicAtlas";selected_chart.chart_detail=true;selected_chart.mouse_filter=Control.MOUSE_FILTER_IGNORE;t.add_child(selected_chart)
+	selected_stock_backing=Panel.new();selected_stock_backing.name="StaticHomeStockBacking";selected_stock_backing.mouse_filter=Control.MOUSE_FILTER_IGNORE;t.add_child(selected_stock_backing)
+	selected_stock_backing.add_theme_stylebox_override("panel",t._button_style(Color("#101b17f5"),Color("#a18a55")))
 	selected_caption=_r306_label(t,t,"",Color("#f1d8a4"));selected_caption.name="R414SelectedStrategicCaption";selected_caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	selected_stock_legend=StockLegend.new();selected_stock_legend.name="StaticHomeStockLegend";selected_stock_legend.mouse_filter=Control.MOUSE_FILTER_IGNORE;t.add_child(selected_stock_legend)
+	selected_stock_legend.tooltip_text="原生開局主城資源；不含中立及外圍資源全圖。"
 	hide_selected_chart()
 	for count:int in mode_keys():
 		var card:Control=buttons.get(count)
@@ -394,8 +545,9 @@ func _r306_mount_cards(t):
 		var atlas:=ModeAtlas.new();atlas.name="R306StaticModeAtlas";atlas.mouse_filter=Control.MOUSE_FILTER_IGNORE;atlas.seat_count=6 if count in [LARGE_MODE,LARGE_SAVE_MODE,PRACTICE_MODE] else count;atlas.hex_shape=count in [6,LARGE_MODE,LARGE_SAVE_MODE,PRACTICE_MODE]
 		if count in [2,4]:
 			var square:=_square_atlas_data(count)
-			if not square.is_empty():atlas.authored_positions=square.positions;atlas.authored_flags=square.flags
+			if not square.is_empty():atlas.authored_positions=square.positions;atlas.authored_flags=square.flags;atlas.authored_home_stocks=square.get("home_stocks",[])
 		if count in [6,PRACTICE_MODE] and r306_map_source_authenticated:atlas.authored_positions=map_data.positions;atlas.authored_flags=map_data.flags
+		if count==6:atlas.authored_home_stocks=map_data.get("home_stocks",[])
 		if count==6 and not map_data.get("r455_chart",{}).is_empty():
 			var chart:Dictionary=map_data.r455_chart
 			atlas.r455_routes=chart.routes;atlas.r455_ridge_segments=chart.ridge_segments;atlas.r455_ridge_count=chart.ridge_cells;atlas.r455_route_point_count=chart.route_points
@@ -916,4 +1068,4 @@ func receipt()->Dictionary:
 			if not is_instance_valid(b) or not b.is_visible_in_tree():continue
 			var r:Rect2=b.get_global_rect()
 			visible.append({"count":rows[n].count,"mode_key":n,"rect":[r.position.x,r.position.y,r.size.x,r.size.y],"enabled":not b.disabled,"actual_selected":b.button_pressed,"actual_pressed_connections":b.pressed.get_connections().size()})
-	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":int(rows[chosen].count) if rows.has(chosen) else chosen,"actual_selected_mode":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":int(rows[last_dispatch_count].count) if rows.has(last_dispatch_count) else last_dispatch_count,"actual_last_request_mode":last_dispatch_count,"large_static_map_authenticated":large_map_authenticated,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r318_native_command_rail":r318_rail_active,"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r323_actual_atlas_layout":r323_atlas_geometry.duplicate(true),"r306_actual_raster_verified":false,"r414_selected_chart":{"actual_visible":is_instance_valid(selected_chart) and selected_chart.is_visible_in_tree(),"actual_mode":chosen,"actual_keep_count":selected_chart.authored_positions.size() if is_instance_valid(selected_chart) else 0,"actual_flag_count":selected_chart.authored_flags.size() if is_instance_valid(selected_chart) else 0,"r455_authored_route_count":selected_chart.r455_routes.size() if is_instance_valid(selected_chart) else 0,"r455_authored_route_point_count":selected_chart.r455_route_point_count if is_instance_valid(selected_chart) else 0,"r455_authored_ridge_cell_count":selected_chart.r455_ridge_count if is_instance_valid(selected_chart) else 0,"r455_exact_ridge_row_segment_count":selected_chart.r455_ridge_segments.size()/2 if is_instance_valid(selected_chart) else 0,"r455_actual_caption":selected_caption.text if is_instance_valid(selected_caption) else "","actual_rect":str(selected_chart.get_global_rect()) if is_instance_valid(selected_chart) else ""}}
+	return {"schema":"vc-r158-native-inline-mode-title/1","actual_router_attached":is_instance_valid(_router()),"actual_router_admitted_modes":rows.keys(),"actual_visible_modes":visible,"actual_selected_count":int(rows[chosen].count) if rows.has(chosen) else chosen,"actual_selected_mode":chosen,"actual_layout_hold":geometry_hold,"actual_default_four":chosen==4,"actual_primary_name":String(t.title_new.name) if is_instance_valid(t) else "","actual_last_request_count":int(rows[last_dispatch_count].count) if rows.has(last_dispatch_count) else last_dispatch_count,"actual_last_request_mode":last_dispatch_count,"large_static_map_authenticated":large_map_authenticated,"actual_new_match_confirmed":false,"actual_native_authority_changed":false,"public_admission_changed":false,"r306_battlefield_cards":r306_cards.size(),"r318_native_command_rail":r318_rail_active,"r306_static_six_map_authenticated":r306_map_source_authenticated,"r313_static_six_map_source_reason":r313_map_source_reason,"r313_static_six_map_source_path":r313_map_source_path,"r313_static_six_map_digest_verified":r313_map_digest_verified,"r313_static_six_map_actual_seat_count":r313_map_seat_count,"r313_static_six_map_actual_flag_count":r313_map_flag_count,"r306_columns":r306_columns,"r306_compact":r306_compact,"r323_actual_atlas_layout":r323_atlas_geometry.duplicate(true),"r306_actual_raster_verified":false,"r414_selected_chart":{"actual_visible":is_instance_valid(selected_chart) and selected_chart.is_visible_in_tree(),"actual_mode":chosen,"actual_keep_count":selected_chart.authored_positions.size() if is_instance_valid(selected_chart) else 0,"actual_flag_count":selected_chart.authored_flags.size() if is_instance_valid(selected_chart) else 0,"r455_authored_route_count":selected_chart.r455_routes.size() if is_instance_valid(selected_chart) else 0,"r455_authored_route_point_count":selected_chart.r455_route_point_count if is_instance_valid(selected_chart) else 0,"r455_authored_ridge_cell_count":selected_chart.r455_ridge_count if is_instance_valid(selected_chart) else 0,"r455_exact_ridge_row_segment_count":selected_chart.r455_ridge_segments.size()/2 if is_instance_valid(selected_chart) else 0,"r455_actual_caption":selected_caption.text if is_instance_valid(selected_caption) else "","actual_home_resource_chart_visible":is_instance_valid(selected_chart) and selected_chart.is_visible_in_tree() and selected_chart.show_home_stocks and selected_chart.authored_home_stocks.size()==selected_chart.seat_count*10 and is_instance_valid(selected_stock_legend) and selected_stock_legend.is_visible_in_tree(),"actual_home_resource_legend":"主城資源 糧 木 鐵" if is_instance_valid(selected_stock_legend) and selected_stock_legend.drawn_ready() else "","actual_native_legend_markers":selected_stock_legend.drawn_markers.duplicate(true) if is_instance_valid(selected_stock_legend) and selected_stock_legend.drawn_ready() else [],"actual_native_legend_backing_visible":is_instance_valid(selected_stock_backing) and selected_stock_backing.is_visible_in_tree(),"actual_native_legend_size":[selected_stock_legend.size.x,selected_stock_legend.size.y] if is_instance_valid(selected_stock_legend) and selected_stock_legend.drawn_ready() else [],"actual_static_home_resource_cells":selected_chart.authored_home_stocks.map(func(r):return [r.seat,r.kind,r.cell]) if is_instance_valid(selected_chart) and selected_chart.is_visible_in_tree() and selected_chart.show_home_stocks else [],"actual_rect":str(selected_chart.get_global_rect()) if is_instance_valid(selected_chart) else ""}}
