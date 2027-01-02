@@ -375,6 +375,7 @@ func _castle_pressure(seat:int,army:Array):
 	if _r102_local_siege(seat,army):return
 	_r102_stop_local_siege(seat)
 	super._castle_pressure(seat,army)
+	_r470_native_keep_frontage(seat,army)
 
 # Unlike ordinary attack selection, siege retreat means immediate
 # military danger. Native worker actors cannot attack. A currently
@@ -2261,3 +2262,66 @@ func _r445_idle_timber(seat:int,p:Dictionary)->bool:
 		r445_idle_timber_receipts.append({"tick":g.ticks,"seat":seat,"worker":choice.worker,"node":choice.node,"bank_before":bank,"bank_after":g.bank(seat),"native_role":ordinary.kind,"native_fee":g.unit_spec(ordinary.kind).cost,"goal":ordinary.goal,"field":ordinary.field,"hall":hall,"position_before":before_pos,"native_goal":actor.goal,"native_mode":actor.mode,"native_job":actor.job,"native_cargo":actor.cargo,"visible_finite_remaining":choice.remaining,"prior_assigned":choice.assigned,"native_slots":choice.slots,"deposited_before":p.deposited[1]})
 		return true
 	return false
+
+# R470: normal native R102 only. Existing natural conquest evidence has
+# multiple same-seat spears/bows/armour sharing identical keep contacts.
+# Keep the real inherited assault acceptance, escort, defender/guard,
+# attack target, payment, damage and cooldown completely authoritative.
+# As the already-qualified duel bot does, use the existing local visible
+# frontage helper only for still-approaching ordinary soldiers. No new
+# collision, model/save/visibility field, hidden enemy route or Web gate.
+var r470_frontage_receipts:Array=[] # bounded observations, never decisions
+func _r470_native_keep_frontage(seat:int,army:Array):
+	var g=match_state
+	if get_script().resource_path!="res://frontier_r46_parallel_fronts_ai.gd" or not _selected(seat) or not _lab_model(g) or g.r218_identity() or g.large_identity() or not g.r410_wall_scope() or g.open_identity!=ParallelModel.PARALLEL_MODEL_ID or g.map.get_script()!=ParallelModel.ParallelMap or g.map.mirror_layout_id!=ParallelModel.ParallelMap.CANDIDATE_ID or not g.map.hex or g.map.width!=337 or g.map.radius!=168 or army.size()<2:return
+	if _home_enemy(seat,g.players[seat]) or satellite_expeditions.has(seat) or retained_guards.has(seat) or army.any(func(a):return counter_active.has(a.id)):return
+	var candidates:Array=[]
+	var p:Dictionary=g.players[seat]
+	for t:Dictionary in army:
+		if t.hp<=0. or t.seat!=seat or t.kind not in ["spear","bow","horse","armour"] or t.mode!="attack" or t.attack.get("kind","")!="keep" or t.id==int(supply[seat].guard) or counter_active.has(t.id):continue
+		var target:Dictionary=g._target("keep",t.attack.get("id",-1))
+		if target.is_empty() or g.allied(seat,target.owner) or not g._visible(seat,target.pos) or not g._visible(seat,t.pos) or not g._visible(seat,t.goal):continue
+		# The inherited castle field-screen/regroup threshold retains
+		# priority even if an older ordinary attack order still exists.
+		if _visible_military(seat,target.pos,10)>=army.size():continue
+		var spec:Dictionary=g.unit_spec(t.kind)
+		# Never move an actor already in native range or with no actual
+		# approach. The existing helper owns the six-cell detour ceiling.
+		var left:int=t.path.size()-t.cursor
+		if left<=0 or left>50 or g._attack_in_range("keep",target,spec,t.pos):continue
+		var shared:bool=false
+		for id:int in p.troop_ids:
+			if id==t.id:continue
+			var other:Dictionary=g._actor(seat,id)
+			if other.is_empty() or other.mode!="attack" or other.attack!=t.attack:continue
+			if other.goal==t.goal or other.pos==t.goal:shared=true;break
+		if shared:candidates.append(t)
+	if candidates.is_empty():return
+	# Short reach retains front contact choice ahead of archers, then
+	# stable real actor ID. Re-check live reservations inside each call.
+	candidates.sort_custom(func(x,y):
+		var xr:int=int(g.unit_spec(x.kind).range);var yr:int=int(g.unit_spec(y.kind).range)
+		return xr<yr or (xr==yr and x.id<y.id))
+	var known:Dictionary=g._repair_visible_cells(seat)
+	var work:Dictionary={"left":1600} # existing duel AI local budget
+	var shown:Callable=func(q):return known.has(q) and g._visible(seat,q)
+	var accepted:int=0
+	for t:Dictionary in candidates:
+		if accepted>=2 or work.left<=0:break
+		var target:Dictionary=g._target("keep",t.attack.get("id",-1))
+		if target.is_empty() or g.allied(seat,target.owner) or not g._visible(seat,target.pos):continue
+		var spec:Dictionary=g.unit_spec(t.kind)
+		if g._attack_in_range("keep",target,spec,t.pos):continue
+		var old_goal:Vector2i=t.goal
+		var old_steps:int=t.path.size()-t.cursor
+		var old_pace:float=t.pace
+		var old_attack:Dictionary=t.attack.duplicate(true)
+		var route:Dictionary=g._r351_assault_alt(t,target,"keep",spec,shown,known,work)
+		if route.is_empty() or route.goal==old_goal:continue
+		if not g._keep_path(t,route,false):continue
+		# Same preservation as the human native frontage path; this is
+		# already-paid movement, not a new attack, no timing reset.
+		t.pace=old_pace;accepted+=1
+		_op_record(seat,"r470_native_keep_frontage",int(old_attack.id),int(t.id))
+		if r470_frontage_receipts.size()>=128:r470_frontage_receipts.pop_front()
+		r470_frontage_receipts.append({"tick":g.ticks,"seat":seat,"actor":t.id,"kind":t.kind,"target":old_attack.id,"from":t.pos,"old_goal":old_goal,"new_goal":t.goal,"old_steps":old_steps,"new_steps":t.path.size(),"new_path":t.path.duplicate(),"pace":t.pace,"same_attack":t.attack==old_attack,"remaining_budget":work.left})

@@ -89,8 +89,17 @@ func _r464_web_duel(v)->bool:
  var start:Dictionary=v.last_start
  return start.get("entry",false) and start.get("rebuild",false) and start.get("bound_controller",false) and start.get("view_scope",false) and start.get("no_legacy_save_button",false)
 
+# R469: exact private released six-player balanced Web only. Reuse the
+# already-qualified R464 source closure, never the historical R218 import
+# or a held title, native research route, restore or spectator model.
+func _r469_web_six(v)->bool:
+ return OS.has_feature("web") and ParallelScope.active_view(v) and v.get_tree().current_scene==v and v.r293_woodland._r293_web_r402(v) and v.r402_web_route_gate_valid(false) and not v._r455_team_spectator_active()
+
+func _r469_private_source(v)->bool:
+ return _r464_web_duel(v) or _r469_web_six(v)
+
 func _r316_scope(v)->bool:
- return ((ParallelScope.active_view(v) and (v.sim.r218_identity() or _r316_native_r102(v))) or _r316_native_duel(v) or _r464_web_duel(v)) and not v.staff_overview and not v.orientation_suspended
+ return ((ParallelScope.active_view(v) and (v.sim.r218_identity() or _r316_native_r102(v))) or _r316_native_duel(v) or _r469_private_source(v)) and not v.staff_overview and not v.orientation_suspended
 
 func reset()->void:
  super.reset()
@@ -271,6 +280,13 @@ func tick(v)->void:
   var web_frame:int=Engine.get_process_frames()
   if v.sim.ticks<40 or web_frame%4!=3 or v.duel_detailed_keep.full_aux_frame==web_frame or v.duel_product_materials.duel_woodland_house_frame==web_frame or v.r293_duel_woodland.forest_work_frame==web_frame or v.r459_gatecourt.last_work_frame==web_frame:
    r325_stage="private_duel_shared_art_stage_held";return
+ # After the real existing ground/keep/woodland art stages. Reserve
+ # at most one in four frames, never alongside the earlier actual art
+ # jobs. The later production/actor scheduler already sees last_frame.
+ if _r469_web_six(v):
+  var six_frame:int=Engine.get_process_frames()
+  if v.sim.ticks<40 or six_frame%4!=3 or v.r142_keep.r296_frame==six_frame or v.r293_woodland.forest_work_frame==six_frame:
+   r325_stage="private_six_shared_art_stage_held";return
  if v.match_paused or v.debrief!=null or v.match_menu_open() or v.expanded_map_open() or not v.touch.positions.is_empty() or not v.pending.is_empty():
   r325_stage="input_or_modal_held";return
  var candidates:Array=[]
@@ -286,11 +302,11 @@ func tick(v)->void:
  var frame:int=Engine.get_process_frames()
  if r316_last_frame==frame:return
  r316_last_frame=frame
- if not (_r464_packed_chain_ready() if _r464_web_duel(v) else _r316_authenticated()):
+ if not (_r464_packed_chain_ready() if _r469_private_source(v) else _r316_authenticated()):
   r325_stage="packed_source_auth"
-  if not _r316_auth_step(_r464_web_duel(v)):error="exact original worker native/packed source held"
+  if not _r316_auth_step(_r469_private_source(v)):error="exact original worker native/packed source held"
   return
- if _r464_web_duel(v) and not r464_source_receipt_verified:error="exact private Duel source receipt held";return
+ if _r469_private_source(v) and not r464_source_receipt_verified:error="exact private worker source receipt held";return
  if donor_mesh==null:
   r325_stage="original_authored_body"
   if not _load_donor():error="exact original nine-role source held"
@@ -298,9 +314,9 @@ func tick(v)->void:
  # Existing exact warm SCN is still byte-authenticated. A differing
  # generated SCN must satisfy every actual raw mesh/material role before
  # any donor bind or original 2K texture allocation.
- if _r464_web_duel(v) and not _r316_authenticated():
+ if _r469_private_source(v) and not _r316_authenticated():
   r325_stage="original_authored_surface_fingerprint"
-  if not _r464_actual_surface_fingerprint():error="exact private Duel original surface fingerprint held"
+  if not _r464_actual_surface_fingerprint():error="exact private worker original surface fingerprint held"
   return
  for pin:Dictionary in R193WorkerWool.PINS:
   if r193_worker_wool.textures.has(pin.key):continue
@@ -325,7 +341,7 @@ func tick(v)->void:
  r316_ready=true
  # Wool has completed; load at most one additional genuine leather map
  # or bind one currently owned visible authored body per process-frame.
- if not _r316_native_duel(v) and not _r464_web_duel(v) and _r355_current_leather_step(chosen):return
+ if not _r316_native_duel(v) and not _r469_private_source(v) and _r355_current_leather_step(chosen):return
  r316_next_tick=v.sim.ticks+13
 
 func _r355_current_leather_step(chosen:Array)->bool:
@@ -379,4 +395,8 @@ func receipt(v)->Dictionary:
    if roles.size()!=2:continue
    var anim:AnimationPlayer=row.anim
    rows.append({"id":id,"actual_original_body_triangles":16816,"old_body_triangles":5150,"native_tool_triangles":264,"actual_same_skin_and_animation_object":true,"actual_same_body_pose_and_selection_node":true,"actual_native_clip":str(anim.current_animation),"actual_native_clip_position":anim.current_animation_position,"actual_logical_projected_height":current.height,"roles":roles,"r355_actual_current_original_leather":r224_worker_leather.current(self,row,current.height)})
- return {"schema":"vc-r464-private-duel-original-authored-worker-wool/1" if _r464_web_duel(v) else ("vc-r316-native-duel-original-authored-worker-wool/1" if _r316_native_duel(v) else "vc-r316-six-original-authored-worker-wool/1"),"r464_exact_private_duel":_r464_web_duel(v),"r464_original_source_receipt_verified":r464_source_receipt_verified if _r464_web_duel(v) else false,"r464_actual_observed_scene_sha":r464_scene_observed_sha if _r464_web_duel(v) else "","r464_actual_semantic_verified":r464_semantic_verified if _r464_web_duel(v) else false,"r464_actual_semantic_role_count":r464_semantic_role_count if _r464_web_duel(v) else 0,"r464_actual_auth_mode":("exact_warm_scene" if r316_verified.has(R464_DUEL_SCENE.path) else ("all_original_surface_payloads" if r464_semantic_verified else "held")) if _r464_web_duel(v) else "","r464_actual_pinned_scene_sha":r316_verified.get(R464_DUEL_SCENE.path,"") if _r464_web_duel(v) else "","r464_actual_shared_wool_texture_objects":r193_worker_wool.textures.values().map(func(t):return str(t.get_instance_id())) if _r464_web_duel(v) else [],"native_duel_exact_worker_art_scope":_r316_native_duel(v),"native_r102_exact_worker_art_scope":_r316_native_r102(v),"actual_current_rows":rows,"source_geometry_sha256":ASSET_SHA,"source_native_rig_sha256":R316_NATIVE_RIG_SHA,"actual_source_authenticated":_r316_authenticated(),"r325_stage":r325_stage,"r325_actual_auth_process_jobs":r325_auth_frames,"r325_actual_authenticated_bytes":r325_auth_bytes,"r325_first_successful_native_bind_tick":r325_first_bound_tick,"r325_actual_uploaded_texture_count":r193_worker_wool.textures.size(),"r325_actual_source_detail_prepared":detail_mesh!=null,"actual_web_packed_files_verified":r316_verified.size(),"bound_cap":R316_CAP,"ready":r316_ready,"r355_exact_original_leather_enabled":not _r316_native_duel(v) and r224_worker_leather.enabled(),"r355_exact_original_leather_uploaded":r224_worker_leather.textures.size(),"r355_exact_original_leather_error":r224_worker_leather.error,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false,"error":error}
+ var six:bool=_r469_web_six(v)
+ var six_source:Dictionary={}
+ if six:
+  six_source={"actual_exact_released_private_six":true,"actual_original_source_receipt_verified":r464_source_receipt_verified,"actual_observed_scene_sha":r464_scene_observed_sha,"actual_semantic_verified":r464_semantic_verified,"actual_semantic_role_count":r464_semantic_role_count,"actual_auth_mode":("exact_warm_scene" if r316_verified.has(R464_DUEL_SCENE.path) else ("all_original_surface_payloads" if r464_semantic_verified else "held")),"actual_pinned_scene_sha":r316_verified.get(R464_DUEL_SCENE.path,""),"actual_shared_wool_texture_objects":r193_worker_wool.textures.values().map(func(t):return str(t.get_instance_id())),"actual_last_art_job_process_frame":r316_last_frame}
+ return {"schema":"vc-r469-private-six-original-authored-worker-wool/1" if six else "vc-r464-private-duel-original-authored-worker-wool/1" if _r464_web_duel(v) else ("vc-r316-native-duel-original-authored-worker-wool/1" if _r316_native_duel(v) else "vc-r316-six-original-authored-worker-wool/1"),"r469_private_six":six_source,"r464_exact_private_duel":_r464_web_duel(v),"r464_original_source_receipt_verified":r464_source_receipt_verified if _r464_web_duel(v) else false,"r464_actual_observed_scene_sha":r464_scene_observed_sha if _r464_web_duel(v) else "","r464_actual_semantic_verified":r464_semantic_verified if _r464_web_duel(v) else false,"r464_actual_semantic_role_count":r464_semantic_role_count if _r464_web_duel(v) else 0,"r464_actual_auth_mode":("exact_warm_scene" if r316_verified.has(R464_DUEL_SCENE.path) else ("all_original_surface_payloads" if r464_semantic_verified else "held")) if _r464_web_duel(v) else "","r464_actual_pinned_scene_sha":r316_verified.get(R464_DUEL_SCENE.path,"") if _r464_web_duel(v) else "","r464_actual_shared_wool_texture_objects":r193_worker_wool.textures.values().map(func(t):return str(t.get_instance_id())) if _r464_web_duel(v) else [],"native_duel_exact_worker_art_scope":_r316_native_duel(v),"native_r102_exact_worker_art_scope":_r316_native_r102(v),"actual_current_rows":rows,"source_geometry_sha256":ASSET_SHA,"source_native_rig_sha256":R316_NATIVE_RIG_SHA,"actual_source_authenticated":_r316_authenticated(),"r325_stage":r325_stage,"r325_actual_auth_process_jobs":r325_auth_frames,"r325_actual_authenticated_bytes":r325_auth_bytes,"r325_first_successful_native_bind_tick":r325_first_bound_tick,"r325_actual_uploaded_texture_count":r193_worker_wool.textures.size(),"r325_actual_source_detail_prepared":detail_mesh!=null,"actual_web_packed_files_verified":r316_verified.size(),"bound_cap":R316_CAP,"ready":r316_ready,"r355_exact_original_leather_enabled":not _r316_native_duel(v) and not six and r224_worker_leather.enabled(),"r355_exact_original_leather_uploaded":r224_worker_leather.textures.size(),"r355_exact_original_leather_error":r224_worker_leather.error,"full_body_hd_claim":false,"actual_raster_verified":false,"actual_phone_verified":false,"error":error}

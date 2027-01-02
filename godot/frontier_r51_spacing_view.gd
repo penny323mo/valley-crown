@@ -1326,10 +1326,22 @@ func _native_foundation_route()->bool:return SpacingScope.active_view(self) and 
 func _native_foundation_hud():return r70_battle_hud
 func _native_foundation_reason(kind:String,center:Vector2i,ids:Array)->String:return r281_open_build_reason(kind,center,ids)
 
+# Existing private native-only 4P route; no optional external host
+# is needed for the original local worker-selection button.
+func private_four_worker_no_bridge_scope()->bool:
+	if not OS.has_feature("web") or OS.get_cmdline_user_args()!=PackedStringArray(["--vc-four-startup-memory-probe"]) or spacing_render_bridge!=null or not SpacingScope.active_view(self) or not is_inside_tree() or get_tree().current_scene!=self:return false
+	var router:Node=get_node_or_null("/root/R121NativeMatchRouter")
+	if not is_instance_valid(router) or router.get_script()==null or router.get_script().resource_path!="res://frontier_r121_native_match_router.gd" or router.pending or router.current_count!=4 or router.r402_private_six_requested() or router.r272_private_six_requested() or not router._actual_match(self,router._mode_row(4)):return false
+	return not r148_continue_enabled() and last_start.get("entry",false) and last_start.get("rebuild",false) and last_start.get("bound_controller",false) and last_start.get("view_scope",false) and last_start.get("no_legacy_save_button",false) and not r252_loading and not save_busy and not r148_continue_busy and is_processing() and is_processing_unhandled_input() and not get_viewport().gui_disable_input and not get_viewport().disable_3d
+
 func _input(event:InputEvent):
 	if r252_loading:
 		get_viewport().set_input_as_handled();return
 	super._input(event)
+	# Exact private 4P worker shortcut observes only the already-tracked
+	# real raw input lifecycle, never consumes or dispatches any event.
+	if OS.has_feature("web") and event is InputEventScreenTouch and event.device!=InputEvent.DEVICE_ID_EMULATION and r70_battle_hud!=null and r70_battle_hud.active(self):
+		r70_battle_hud.observe_private_four_worker_raw(event)
 	if is_instance_valid(r123_command_trace):r123_command_trace.raw_root_input(self,event)
 
 func _unhandled_input(event:InputEvent):

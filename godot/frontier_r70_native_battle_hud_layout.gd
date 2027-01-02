@@ -28,6 +28,16 @@ var status_dock:PanelContainer
 var status_row:BoxContainer
 var status_column:VBoxContainer
 var worker_button:Button
+# Exact private native-only 4P worker button. Godot's emulated mouse
+# release precedes original raw ScreenTouch UP; keep one real pressed
+# authority and finish only after raw cleanup. All other routes retain
+# the existing immediate callback.
+var four_worker_press_token:int=0
+var four_worker_press_model:int=0
+var four_worker_press_active:=false
+var four_worker_press_blocked:=false
+var four_worker_press_pending:=false
+var four_worker_press_geometry:Array=[]
 var global_idle_button:Button
 var global_idle_cycle:=-1
 var global_idle_receipt:Dictionary={}
@@ -181,6 +191,9 @@ func mount(v)->bool:
 	worker_button.add_theme_stylebox_override("hover",v.panel_skin(Color("#3b5147"),Color("#e4c78f")))
 	worker_button.add_theme_stylebox_override("pressed",v.panel_skin(Color("#576248"),Color("#e6cb86")))
 	worker_button.pressed.connect(_select_current_worker)
+	if OS.has_feature("web") and v.get_script()!=null and v.get_script().resource_path=="res://frontier_r51_spacing_view.gd" and OS.get_cmdline_user_args()==PackedStringArray(["--vc-four-startup-memory-probe"]):
+		worker_button.button_down.connect(_four_worker_button_down)
+		worker_button.button_up.connect(_four_worker_button_up)
 	worker_button.disabled=true
 	status_row.add_child(worker_button)
 	c.custom_minimum_size.x=0.
@@ -464,6 +477,7 @@ func _footer_plan(safe:Rect2,side:bool,map_size:Vector2,expand_size:Vector2,fs:V
 # pointer is down. No input interception or model/visibility changes;
 # resize invalidation may still legitimately require new safe bounds.
 func _r126_actual_command_held(v)->bool:
+	if _private_four_worker_admitted(v) and is_instance_valid(worker_button) and worker_button.visible and (worker_button.is_pressed() or four_worker_press_active or four_worker_press_pending):return true
 	for b:Button in control_group_recalls:
 		if is_instance_valid(b) and b.visible and b.is_pressed():return true
 	if is_instance_valid(global_idle_button) and global_idle_button.visible and global_idle_button.is_pressed():return true
@@ -862,12 +876,16 @@ func _select_current_army():
 	v.compact_grid_after_selection()
 	army_receipt={"model_instance":str(v.sim.get_instance_id()),"actual_tick":v.sim.ticks,"selected":v.picked_units().duplicate(),"authority":"native_local_selection_only"}
 
+func _private_four_worker_admitted(v)->bool:
+	return OS.has_feature("web") and is_instance_valid(v) and v.get_script()!=null and v.get_script().resource_path=="res://frontier_r51_spacing_view.gd" and v.has_method("private_four_worker_no_bridge_scope") and bool(v.call("private_four_worker_no_bridge_scope"))
+
 func _worker_scope()->bool:
 	var mounted:=is_instance_valid(worker_button) and is_instance_valid(view) and active(view) and worker_button.is_visible_in_tree()
 	worker_scope_diagnostic={"mounted_visible_button":mounted,"web_runtime":OS.has_feature("web"),"native_local":not OS.has_feature("web")}
 	if not mounted:return false
 	var v=view
-	var g:Dictionary={"exact_active_native_model":v.exact_open_pad_fallback_active(),"actual_native_3d":not v.get_viewport().disable_3d,"actual_native_surface_web":v.r90_compact_aim.native_surface(v) if OS.has_feature("web") else true,"actual_native_local_no_external_bridge_required":not OS.has_feature("web"),"native_local_bridge_not_external":v.spacing_render_bridge==null or v.spacing_render_bridge.transition_state=="native","orientation_current":not v.orientation_suspended,"transition_clear":not v.transition_pending,"unpaused":not v.match_paused,"no_debrief":v.debrief==null,"no_match_menu":not v.match_menu_open(),"no_expanded_map":not v.expanded_map_open(),"match_active":v.sim.winner<0,"no_rally":not v.rally_mode,"no_pending":v.pending.is_empty(),"no_construction_retreat":v.construction_retreat_actor<0,"no_world_gesture":v.touch.positions.is_empty(),"no_realm_lobby":not is_instance_valid(v.realm_lobby.layer)}
+	var private_four:bool=_private_four_worker_admitted(v)
+	var g:Dictionary={"exact_active_native_model":v.exact_open_pad_fallback_active(),"actual_native_3d":not v.get_viewport().disable_3d,"actual_private_four_native_no_bridge":private_four,"actual_native_surface_web":(private_four or v.r90_compact_aim.native_surface(v)) if OS.has_feature("web") else true,"actual_native_local_no_external_bridge_required":not OS.has_feature("web"),"native_local_bridge_not_external":v.spacing_render_bridge==null or v.spacing_render_bridge.transition_state=="native","orientation_current":not v.orientation_suspended,"transition_clear":not v.transition_pending,"unpaused":not v.match_paused,"no_debrief":v.debrief==null,"no_match_menu":not v.match_menu_open(),"no_expanded_map":not v.expanded_map_open(),"match_active":v.sim.winner<0,"no_rally":not v.rally_mode,"no_pending":v.pending.is_empty(),"no_construction_retreat":v.construction_retreat_actor<0,"no_world_gesture":v.touch.positions.is_empty(),"no_realm_lobby":not is_instance_valid(v.realm_lobby.layer)}
 	worker_scope_diagnostic.merge(g,true)
 	# On Web require existing strict live native surface/lease; on native
 	# require the genuine exact active local route and enabled viewport,
@@ -878,7 +896,7 @@ func _worker_scope()->bool:
 
 func _worker_world_exclusions()->Array:
 	var v=view
-	if OS.has_feature("web"):
+	if OS.has_feature("web") and not _private_four_worker_admitted(v):
 		# Existing actual current native bridge, never create a test bridge.
 		return v.spacing_render_bridge._world_input_exclusions()
 	# Same actual visible GUI STOP/Button and ancestor clip contract used by
@@ -905,6 +923,7 @@ func _current_workers()->Array:
 	var v=view
 	var vp:Rect2=v.get_viewport().get_visible_rect()
 	var exclusions:Array=_worker_world_exclusions()
+	var private_four:bool=_private_four_worker_admitted(v)
 	for id:int in v.sim.players[v.seat].worker_ids:
 		var row:Dictionary={"id":id,"eligible":false,"reason":"actor_missing"}
 		worker_eligibility_diagnostic.append(row)
@@ -925,12 +944,49 @@ func _current_workers()->Array:
 		if exclusions.any(func(x):return Rect2(x[0],x[1],x[2],x[3]).has_point(screen)):continue
 		row.reason="cargo_or_active_construction"
 		if a.cargo!=0 or a.mode=="build":continue
+		# Same current strict direct/clear context used by qualified 2P
+		# and 6P mobile shortcut; no off-camera/historical actor target.
+		if private_four and (v.preview_worker_tap_direct_id(screen)!=id or not v.preview_worker_tap_clear_ground(screen)):
+			row.reason="native_context";continue
 		row.reason="eligible";row.eligible=true
 		rows.append({"id":id,"screen":screen,"mode":a.mode,"tier":0 if a.mode=="idle" else 1,"cargo":a.cargo})
 	rows.sort_custom(func(a,b):return a.tier<b.tier if a.tier!=b.tier else a.id<b.id)
 	return rows
 
+func _four_worker_geometry()->Array:
+	return [worker_button.get_global_rect(),view.get_viewport().get_visible_rect()]
+
+func _four_worker_button_down():
+	if not _private_four_worker_admitted(view) or not is_instance_valid(worker_button):return
+	four_worker_press_token+=1
+	four_worker_press_model=view.sim.get_instance_id()
+	four_worker_press_active=true
+	four_worker_press_pending=false
+	four_worker_press_blocked=view.r_touch_raw_ids.size()>1 or not view.touch.positions.is_empty()
+	four_worker_press_geometry=_four_worker_geometry()
+
+func _four_worker_button_up():
+	four_worker_press_active=false
+
+func observe_private_four_worker_raw(event:InputEventScreenTouch):
+	if (not four_worker_press_active and not four_worker_press_pending) or not _private_four_worker_admitted(view):return
+	if view.r_touch_raw_ids.size()>1 or event.canceled:four_worker_press_blocked=true
+
 func _select_current_worker():
+	if not _private_four_worker_admitted(view):
+		_select_current_worker_original()
+		return
+	if not is_instance_valid(worker_button) or not four_worker_press_active or four_worker_press_pending or four_worker_press_blocked or four_worker_press_model!=view.sim.get_instance_id() or view.r_touch_raw_ids.size()>1 or four_worker_press_geometry!=_four_worker_geometry():return
+	four_worker_press_pending=true
+	_finish_four_worker_pressed.call_deferred(four_worker_press_token,four_worker_press_model,worker_button.get_instance_id())
+
+func _finish_four_worker_pressed(token:int,model:int,button_id:int):
+	if token!=four_worker_press_token or not four_worker_press_pending:return
+	four_worker_press_pending=false
+	if four_worker_press_active or four_worker_press_blocked or not _private_four_worker_admitted(view) or view.sim.get_instance_id()!=model or not is_instance_valid(worker_button) or worker_button.get_instance_id()!=button_id or not worker_button.is_visible_in_tree() or worker_button.disabled or not view.r_touch_raw_ids.is_empty() or not view.touch.positions.is_empty() or four_worker_press_geometry!=_four_worker_geometry():return
+	_select_current_worker_original()
+
+func _select_current_worker_original():
 	# Triggered only by the actual native Button.pressed signal. No bridge
 	# command token, no model order, no synthetic touch or historical aim.
 	var rows:=_current_workers()
